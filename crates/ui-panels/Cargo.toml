@@ -1,0 +1,49 @@
+[package]
+name = "waraq-ui-panels"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+description = "Sections, dialogs, docking and rails of the waraq UI library"
+
+[lib]
+# Every test lives in the `it` integration binary.
+test = false
+
+[lints]
+workspace = true
+
+[features]
+suite = ["testing", "waraq-ui-widgets/suite"]
+default = []
+# `waraq_ui::testing` with `testing::internals`.
+testing = ["waraq-ui-widgets/testing"]
+
+[dependencies]
+waraq-ui-widgets = { workspace = true }
+waraq-behavior = { workspace = true }
+waraq-keymap = { workspace = true, features = ["egui"] }
+waraq-theme = { workspace = true }
+waraq-ui-macros = { workspace = true }
+egui = { workspace = true }
+waraq-host = { workspace = true }
+# `dialog::UnsavedChangesDialog` answers a `waraq_quit` close.
+waraq-quit = { workspace = true }
+waraq-i18n = { workspace = true, features = ["collate"] }
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[dev-dependencies]
+waraq-ui-panels = { path = ".", features = ["suite"] }
+waraq-behavior = { workspace = true }
+waraq-keymap = { workspace = true, features = ["egui"] }
+waraq-theme = { workspace = true }
+egui = { workspace = true }
+serde = { workspace = true }
+toml = { version = "1.1", default-features = false, features = ["std", "parse", "serde"] }
+
+[[test]]
+name = "it"
+path = "tests/it/main.rs"
+harness = false

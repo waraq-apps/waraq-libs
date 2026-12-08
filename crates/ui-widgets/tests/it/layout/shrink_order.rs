@@ -2,6 +2,7 @@
 //! content, content made to be cut gives way before labels, and a wrapping text keeps its words whole; a row that
 //! does not scroll drops a text it cannot show at its readable least.
 
+use egui::{Rect, Vec2};
 use waraq_ui::buttons::{Button, Link};
 use waraq_ui::contract::{Bind, Entry, Show as _, ShowContainer as _};
 use waraq_ui::display::{Elide, Text};
@@ -11,7 +12,6 @@ use waraq_ui::pickers::Select;
 use waraq_ui::primitives::Wrap;
 use waraq_ui::testing::{Fixture, last_pass_measuring_runs, trial};
 use waraq_ui::text::TextField;
-use egui::{Rect, Vec2};
 
 const ROOM: Vec2 = Vec2::new(800.0, 600.0);
 const SLACK: f32 = 0.5;

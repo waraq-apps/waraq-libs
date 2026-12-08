@@ -2,11 +2,11 @@
 
 use super::ColorStrip;
 use crate::AreaMode;
+use egui::Ui;
 use waraq_theme::{ColorModel, HsbModel, Srgba};
 use waraq_ui::contract::{Props as _, Show as _, Validity};
 use waraq_ui::runtime::env::Message;
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
 
 #[story(ColorStrip<'static>, covers = [Default], drive = Drive::Step)]
 fn color_strip(ui: &mut Ui, data: &mut StoryData) -> StoryOutput {

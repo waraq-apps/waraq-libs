@@ -1,9 +1,9 @@
 //! `ColumnGroup`: what a row's width report costs a measuring run.
 
+use egui::Ui;
 use waraq_behavior::ColumnKey;
 use waraq_ui::layout::{ColumnGroup, ambient_width};
 use waraq_ui::testing::{Frames, measured_contributions, measuring_run, trial};
-use egui::Ui;
 
 /// The column the rows report to.
 const MARKS: ColumnKey = ColumnKey::new("marks");

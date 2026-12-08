@@ -5,8 +5,8 @@
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
-use waraq_settings::{LegacyFile, LocalStorageFiles, Location, OpenOptions, SectionError, Settings, SettingsFiles, SettingsStore, Source};
 use serde::{Deserialize, Serialize};
+use waraq_settings::{LegacyFile, LocalStorageFiles, Location, OpenOptions, SectionError, Settings, SettingsFiles, SettingsStore, Source};
 use wasm_bindgen_test::{wasm_bindgen_test, wasm_bindgen_test_configure};
 
 wasm_bindgen_test_configure!(run_in_browser);

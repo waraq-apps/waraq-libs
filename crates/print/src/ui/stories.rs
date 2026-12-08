@@ -5,6 +5,8 @@ use super::{
     Destination, DriverControls, Duplex, PrintDialog, PrintLayout, PrintMarks, PrintMode, PrintPanel, PrintPanelLayout, PrintPresets, PrintSection,
     PrintSheet, Printer, Settings, SheetPage,
 };
+use egui::load::SizedTexture;
+use egui::{Color32, ColorImage, Pos2, Rect, TextureId, Ui, Vec2, pos2};
 use waraq_ui::contract::{Bind, Show as _, Validity};
 use waraq_ui::patterns::form_dialogs::{DialogFields, PagerUnit, PanePager, Param, ParamKind};
 use waraq_ui::patterns::presets::{PresetError, PresetRow};
@@ -12,8 +14,6 @@ use waraq_ui::primitives::TextureCache;
 use waraq_ui::runtime::env::Message;
 use waraq_ui::testing::pictures::sample_picture;
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::load::SizedTexture;
-use egui::{Color32, ColorImage, Pos2, Rect, TextureId, Ui, Vec2, pos2};
 
 fn printers() -> Vec<Printer> {
     vec![

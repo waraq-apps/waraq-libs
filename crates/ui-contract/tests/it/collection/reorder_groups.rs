@@ -2,13 +2,13 @@
 //! itself, and the drop a release would make, reported while the drag is held.
 
 use super::kit::{Dismissed, List, ROW_H, Row, Words};
+use egui::{Pos2, Rect, Ui, Vec2};
+use std::cell::RefCell;
 use waraq_ui::contract::{CollectionEvent, CollectionResponse, PendingDrop, Props as _, SelectMode, ShowCollection as _};
 use waraq_ui::runtime::drag;
 use waraq_ui::testing::layout::in_region;
 use waraq_ui::testing::pointer::{moved, press, release};
 use waraq_ui::testing::{Frames, trial};
-use egui::{Pos2, Rect, Ui, Vec2};
-use std::cell::RefCell;
 
 const ORIGIN: Pos2 = Pos2::new(10.0, 10.0);
 const VIEW: Vec2 = Vec2::new(300.0, 200.0);

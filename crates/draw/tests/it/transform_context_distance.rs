@@ -1,5 +1,9 @@
 //! A host-selected context-menu reach is in device pixels, not document units.
 
+use egui::accesskit::{Action, ActionRequest, TreeId};
+use egui::{Key, Modifiers, Pos2, Vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::geometry::quad::BoxState;
 use waraq_behavior::kurbo::{Affine, Point, Rect};
 use waraq_behavior::{CanvasTransform, CanvasView};
@@ -11,10 +15,6 @@ use waraq_ui::contract::overlay::Opener;
 use waraq_ui::menu::Menu;
 use waraq_ui::runtime::env::Env;
 use waraq_ui::testing::{Fixture, pointer, trial};
-use egui::accesskit::{Action, ActionRequest, TreeId};
-use egui::{Key, Modifiers, Pos2, Vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 const FRAME: Rect = Rect::new(400.0, 300.0, 600.0, 450.0);
 

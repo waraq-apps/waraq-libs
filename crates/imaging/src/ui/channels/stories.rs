@@ -1,8 +1,8 @@
 //! Stories of `ChannelsPanel`: alpha and spot channels; Quick Mask and a layer mask; a multichannel document.
 
+use egui::Ui;
 use waraq_theme::Srgba;
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
 
 use super::{ChannelKind, ChannelRow, ChannelsOutput, ChannelsPanel, ColorIndicates};
 

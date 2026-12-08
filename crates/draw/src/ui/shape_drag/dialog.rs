@@ -5,6 +5,10 @@ use std::cell::RefCell;
 use std::ops::RangeInclusive;
 use std::rc::Rc;
 
+use egui::Ui;
+use kurbo::{Point, Rect};
+use serde::{Deserialize, Serialize};
+use serde_json::{Value, json};
 use waraq_behavior::Mixed;
 use waraq_theme::variant::Tone;
 use waraq_ui::choice::Checkbox;
@@ -18,10 +22,6 @@ use waraq_ui::runtime::env::{Env, Label, UnitKind, Units};
 use waraq_ui::runtime::memory::{SaveKey, saved_value, set_saved_value};
 use waraq_ui::sections::DialogRole;
 use waraq_ui::text::{LinkMode, LinkedFields, LinkedLayout, NumberField, RangeAlert};
-use egui::Ui;
-use kurbo::{Point, Rect};
-use serde::{Deserialize, Serialize};
-use serde_json::{Value, json};
 
 use super::ShapeKind;
 use super::words::CreateShapeWords;

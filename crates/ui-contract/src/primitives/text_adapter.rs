@@ -9,11 +9,11 @@ use crate::runtime::egui::{clipboard, focus as egui_focus, input as egui_input, 
 use crate::runtime::focus::{EditSet, KeepKeys, KeyUse};
 use crate::runtime::keys::{self, Intents};
 use crate::runtime::{commands, ime, wheel};
-use waraq_behavior::{EditCommand, EditorInput, Intent, PartKey, TextPos};
-use waraq_keymap::Mods;
 use egui::{Context, Id, Pos2, Rect, Ui};
 use std::any::Any;
 use std::sync::Arc;
+use waraq_behavior::{EditCommand, EditorInput, Intent, PartKey, TextPos};
+use waraq_keymap::Mods;
 
 /// How a typing run ended, as the adapter saw it.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

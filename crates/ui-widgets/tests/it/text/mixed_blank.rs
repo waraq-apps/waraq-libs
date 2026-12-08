@@ -1,14 +1,14 @@
 //! A Mixed text field shows no text, whatever its codec: typing starts from empty text and the codec parses what is
 //! typed, and empty text leaves the value Mixed without an event.
 
+use egui::{Key, Modifiers};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::Mixed;
 use waraq_theme::Rgba;
 use waraq_ui::contract::{Bind, Show as _};
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui::text::HexField;
-use egui::{Key, Modifiers};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 type Rig = (Fixture, Rc<RefCell<Mixed<Rgba>>>, Rc<Cell<usize>>);
 

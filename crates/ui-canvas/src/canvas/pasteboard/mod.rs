@@ -19,11 +19,11 @@ use crate::runtime::memory::Remember as _;
 use crate::style::{
     ComponentStyle, DataColor, RuleLook, RuleWidth, StyleColor, StyleCx, SurfaceEdge, SurfaceKind, SurfaceStyle, SurroundLook, TypeRole,
 };
+use egui::{Color32, CornerRadius, Pos2, Rect, Response, Vec2};
 use waraq_behavior::kurbo::{Point, Rect as DocRect};
 use waraq_behavior::{CancelReason, CanvasView, EditEvent, GestureId, HitLevel, HitPriority, HitShape, Metrics, Mixed, PartKey, Sense};
 use waraq_keymap::Mods;
 use waraq_theme::Rgba;
-use egui::{Color32, CornerRadius, Pos2, Rect, Response, Vec2};
 
 /// A page name: `NAME.at(i)` for page `i`, in the order of the frames given.
 const NAME: PartKey = PartKey::new("name");

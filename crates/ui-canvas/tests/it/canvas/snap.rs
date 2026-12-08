@@ -1,6 +1,10 @@
 //! `Snap` (cw.C16): the canvas's one snapping, over its targets, at the tolerance of the view it shows, gated by View >
 //! Snap and the suspend key of its options (Control of the OS by default, or Alt).
 
+use egui::{Modifiers, Rect};
+use std::cell::RefCell;
+use std::rc::Rc;
+use std::sync::Arc;
 use waraq_behavior::geometry::{SnapKind, SnapOptions, SnapSuspend, SnapTarget, SnapTargets};
 use waraq_behavior::kurbo::{Point, Rect as DocRect, Vec2};
 use waraq_behavior::{Axis, CancelReason, CanvasView};
@@ -8,10 +12,6 @@ use waraq_keymap::{Mods, Platform};
 use waraq_ui::canvas::{CanvasTool, GestureSnap, Snap, ToolAction, ToolContext, ToolPath, ToolPointer, canvas_snap};
 use waraq_ui::primitives::Draw;
 use waraq_ui::testing::{ToolFixture, trial};
-use egui::{Modifiers, Rect};
-use std::cell::RefCell;
-use std::rc::Rc;
-use std::sync::Arc;
 
 /// The point the recording tool snaps each pass: 3 document units from the vertical guide at x = 100 and 2 from the
 /// horizontal one at y = 200.

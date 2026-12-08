@@ -1,8 +1,8 @@
 //! Tests for the portable install.
 
 use super::*;
-use waraq_ui::testing::trial;
 use std::io::Write;
+use waraq_ui::testing::trial;
 
 /// Validation of the installed copy is part of the transaction, while a backup still exists.
 #[trial]

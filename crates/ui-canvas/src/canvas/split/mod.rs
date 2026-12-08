@@ -25,10 +25,10 @@ use crate::primitives::{PaintShape, StrokeWidth};
 use crate::runtime::env::{AppValues, EnvValue, Label, in_room};
 use crate::runtime::focus::KeyUse;
 use crate::style::{ComponentStyle, StyleColor, StyleCx};
-use waraq_behavior::dock::arrange_rects;
-use waraq_behavior::{Axis, CanvasView, Flow, HitLevel, HitPriority, Metrics, PartKey, Sense};
 use egui::{CornerRadius, Pos2, Rect, Response, Ui, Vec2};
 use std::sync::Arc;
+use waraq_behavior::dock::arrange_rects;
+use waraq_behavior::{Axis, CanvasView, Flow, HitLevel, HitPriority, Metrics, PartKey, Sense};
 
 const DIVIDER: PartKey = PartKey::new("divider");
 const PANE: PartKey = PartKey::new("pane");

@@ -1,9 +1,9 @@
 //! `ToneRamp`: a gradient bar through evenly spaced stops.
 
+use egui::{Response, Vec2};
 use waraq_behavior::{Axis, Input, Metrics, Sense};
 use waraq_ui::contract::{Common, Component, Cx, DisabledLook, MeasureCx, PaintUi, Role};
 use waraq_ui::style::{ComponentStyle, DataColor, StyleCx};
-use egui::{Response, Vec2};
 
 /// The style of a tone ramp: the thickness it asks for when nothing sizes it.
 #[derive(Clone, Debug, PartialEq, ComponentStyle)]

@@ -1,7 +1,7 @@
 #![cfg(feature = "g726")]
 
-use waraq_audio::g726::{BitPacking, BitRate, Decoder, Encoder, decode, decode_interleaved, encode, encode_interleaved};
 use std::process::Command;
+use waraq_audio::g726::{BitPacking, BitRate, Decoder, Encoder, decode, decode_interleaved, encode, encode_interleaved};
 
 fn pearson_correlation(x: &[i16], y: &[i16]) -> f64 {
     let n = x.len().min(y.len());

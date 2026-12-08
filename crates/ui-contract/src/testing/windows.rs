@@ -1,9 +1,9 @@
 //! The window host's fixtures: install inputs that open no OS windows, and the scripted system.
 
 use crate::runtime::InstallSpec;
+use std::sync::Arc;
 use waraq_host::InlineJobs;
 use waraq_host::target::ShellInfo;
-use std::sync::Arc;
 
 pub use crate::runtime::egui::fixture::{FullOutput, RawInput, dragged_id, record_input_hooks};
 
@@ -61,8 +61,8 @@ fn a_dialog_opens_on_its_owners_monitor() {
 #[cfg(feature = "suite")]
 #[crate::testing::trial]
 fn tool_and_dialog_windows_carry_a_floating_x11_type() {
-    use waraq_host::target::WindowKind;
     use egui::X11WindowType;
+    use waraq_host::target::WindowKind;
 
     let of = crate::runtime::windows::x11_window_type;
     assert_eq!(of(WindowKind::Tool), X11WindowType::Utility);
@@ -182,8 +182,8 @@ fn a_hidden_tool_window_still_links_its_nested_tool_window_to_the_document() {
 #[cfg(feature = "suite")]
 #[crate::testing::trial]
 fn a_tool_window_saved_at_a_tiles_size_reopens_within_its_limits_and_owner() {
-    use waraq_host::target::WindowKind;
     use egui::vec2;
+    use waraq_host::target::WindowKind;
 
     let restore = crate::runtime::windows::restored_size;
     let tile = vec2(1280.0, 1400.0);

@@ -4,9 +4,9 @@
 use super::{EDGE, ItemsHooks, ScrollPos};
 use crate::contract::collection::CollectionEvent;
 use crate::contract::{Collection, Cx, PartsCx};
+use egui::Rect;
 use waraq_behavior::hit::LINE_REACH;
 use waraq_behavior::{HitLevel, HitPriority, ItemLayout as _, Sense};
-use egui::Rect;
 
 impl<C: Collection> ItemsHooks<'_, '_, C> {
     /// Declares the band of the line under the pointer, while the edge press's modifiers are held and its test takes

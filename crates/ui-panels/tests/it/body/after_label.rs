@@ -1,12 +1,12 @@
 //! A label after its control adds the gap and its own width to the container, not the rest of the row.
 
+use egui::{Vec2, vec2};
 use waraq_ui::choice::Checkbox;
 use waraq_ui::contract::{Bind, FieldLayout, Show as _, ShowContainer as _};
 use waraq_ui::dialog::Dialog;
 use waraq_ui::form::Field;
 use waraq_ui::testing::snapshot::layer_rects;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Vec2, vec2};
 
 /// The width of a content-sized dialog holding one checkbox field laid out as `layout`, in a window of `room`.
 fn dialog_width(layout: FieldLayout, room: Vec2) -> f32 {

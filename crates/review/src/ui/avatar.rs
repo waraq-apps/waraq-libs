@@ -1,11 +1,11 @@
 //! `Avatar`: a person's round face, the initials of their name on their colour.
 
+use egui::{Color32, Rect, Response, Vec2};
 use waraq_behavior::{Metrics, Sense};
 use waraq_theme::variant::Variant;
 use waraq_ui::contract::{Common, Component, Cx, MeasureCx, NoValue, Outcome, PaintUi, Props as _, Role, clicked};
 use waraq_ui::primitives::{Draw, PaintShape, StrokeWidth, TextRun};
 use waraq_ui::style::{ComponentStyle, DataColor, FocusLook, StyleColor, StyleCx, TypeRole};
-use egui::{Color32, Rect, Response, Vec2};
 
 use crate::collab::initials;
 

@@ -2,6 +2,9 @@
 //! passes into a `Bar` and shows it with `MemoView`. These trials use views written that way (the code a host copies):
 //! idle frames replay them, a change to what one holds runs only that one, and an event leaves through an `Outbox`.
 
+use egui::{Pos2, Rect, Shape, Ui, Vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::IconId;
 use waraq_ui::bars::{Bar, BarHome, BarItem, BarItems, BarKind, StatusMessage, StatusProgress};
 use waraq_ui::buttons::IconButton;
@@ -13,9 +16,6 @@ use waraq_ui::runtime::commands::CommandScope;
 use waraq_ui::runtime::env::Label;
 use waraq_ui::testing::layout::in_region;
 use waraq_ui::testing::{Fixture, Frames, MemoRun, audit_replays, last_frame_memo_runs, trial};
-use egui::{Pos2, Rect, Shape, Ui, Vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 /// The tool commands of the toolbar.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, CommandSet)]

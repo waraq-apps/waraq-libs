@@ -27,11 +27,11 @@ mod params;
 mod tables;
 mod transform;
 
-use waraq_media::bitstream::BitWriter;
-use waraq_media::{CodecId, CodecParams};
 use frame::{FrameCoder, SliceKind};
 use params::{LOG2_MAX_POC_LSB, LOG2_MIN_CB, MAX_MERGE_CAND, SeqParams};
 use params::{NAL_IDR_N_LP, NAL_TRAIL_R, nal_unit};
+use waraq_media::bitstream::BitWriter;
+use waraq_media::{CodecId, CodecParams};
 
 /// Profile written in the parameter sets.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]

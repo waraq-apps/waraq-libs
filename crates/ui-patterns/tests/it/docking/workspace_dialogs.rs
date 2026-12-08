@@ -1,15 +1,15 @@
 //! New Workspace and Delete Workspace answer what `WorkspaceAsk` asks, with the set's refusals.
 
+use egui::Vec2;
+use serde_json::json;
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_behavior::dock::{NamedWorkspace, Workspace, WorkspaceChrome, WorkspaceKeeps, WorkspaceSet};
 use waraq_ui::dialog::{DialogHost, DialogResult, StackDialog};
 use waraq_ui::docking::WorkspaceCommands;
 use waraq_ui::patterns::dock::{DeleteWorkspaceDialog, HostedNewWorkspace, NewWorkspace, NewWorkspaceDialog, WorkspaceSwitcher};
 use waraq_ui::runtime::commands::CommandRef;
 use waraq_ui::testing::{Fixture, trial};
-use egui::Vec2;
-use serde_json::json;
-use std::cell::RefCell;
-use std::rc::Rc;
 
 /// Essentials built in; Review and Mine saved, Mine current.
 fn workspaces() -> WorkspaceSet<u32> {

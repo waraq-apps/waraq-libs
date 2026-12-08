@@ -8,9 +8,9 @@ use std::fs::File;
 use std::io::{Read, Seek, SeekFrom};
 use std::path::Path;
 
+use serde::{Deserialize, Serialize};
 use waraq_tiff::makernote::{MakerNoteKind, parse_makernote};
 use waraq_tiff::{Ifd, Tiff};
-use serde::{Deserialize, Serialize};
 
 use crate::strip_exif_header;
 

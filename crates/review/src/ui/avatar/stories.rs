@@ -1,9 +1,9 @@
 //! Stories of `Avatar`.
 
 use super::Avatar;
+use egui::Ui;
 use waraq_ui::contract::{Props as _, Show as _};
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
 
 #[story(Avatar, covers = [Default], drive = Drive::Never)]
 fn avatar_accent(ui: &mut Ui, _: &mut StoryData) -> StoryOutput {

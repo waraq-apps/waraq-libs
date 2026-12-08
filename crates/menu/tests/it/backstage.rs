@@ -3,6 +3,7 @@
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
+use egui::{Key, Modifiers};
 use waraq_behavior::IconId;
 use waraq_menu::ribbon::{BackLook, BackstageCommands, BackstageEntry, BackstageEvent, BackstageView};
 use waraq_ui::buttons::Button;
@@ -14,7 +15,6 @@ use waraq_ui::runtime::frame::discard_pass;
 use waraq_ui::shell::{AppShell, PageKind};
 use waraq_ui::testing::{Fixture, Target, trial};
 use waraq_ui::text::TextField;
-use egui::{Key, Modifiers};
 
 const HOME: u32 = 0;
 const NEW: u32 = 1;

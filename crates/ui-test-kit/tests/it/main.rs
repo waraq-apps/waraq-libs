@@ -1,9 +1,9 @@
 //! The kit's window driver gives focus and close requests to one child of several.
 
-use waraq_ui_test_kit::windows::Windows;
 use egui::{ViewportBuilder, ViewportId, ViewportInfo};
 use std::cell::RefCell;
 use std::collections::BTreeMap;
+use waraq_ui_test_kit::windows::Windows;
 
 /// What each of three children saw in a frame: (close requested, focused).
 fn run(kit: &Windows) -> BTreeMap<&'static str, (bool, bool)> {

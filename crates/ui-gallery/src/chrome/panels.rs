@@ -12,6 +12,9 @@ use waraq_theme::Explained;
 use waraq_theme::report::ContrastReport;
 use waraq_theme_editor::{AppLayerEditor, Problems, ThemeSubject, ThemeWorkspace, TokenBrowser, TokenDetail};
 
+use egui::Ui;
+use std::collections::HashMap;
+use std::sync::Arc;
 use waraq_ui::buttons::IconButton;
 use waraq_ui::contract::{
     Bind, CollectionEvent, MemoProps, MemoView, Outbox, Props as _, RowAlign, Scroll, SelectMode, Show as _, ShowCollection as _, ShowContainer as _,
@@ -25,9 +28,6 @@ use waraq_ui::sections::Section;
 use waraq_ui::style::TypeRole;
 use waraq_ui::testing::{StoryData, story_props};
 use waraq_ui::text::TextField;
-use egui::Ui;
-use std::collections::HashMap;
-use std::sync::Arc;
 
 /// The story each component's card shows, by the component's registered name and the story's name.
 pub(super) type StoryOf = HashMap<&'static str, &'static str>;

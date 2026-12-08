@@ -1,11 +1,11 @@
 //! The brush Size row ([`BrushSizeField`]): a number field over a log slider.
 
+use egui::{Response, Ui};
 use waraq_ui::contract::{Bind, EditResponse, Outcome, Props as _, Show as _};
 use waraq_ui::form::SliderField;
 use waraq_ui::runtime::env::{Label, UnitKind};
 use waraq_ui::text::RangeAlert;
 use waraq_ui::value_drag::SliderScale;
-use egui::{Response, Ui};
 
 /// What [`BrushSizeField::show`] reports.
 #[derive(Debug)]

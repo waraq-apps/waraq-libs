@@ -1,5 +1,6 @@
 //! `CompareCaption`: label, name, stars, flag and colour dot.
 
+use egui::{Color32, Rect, Ui};
 use waraq_behavior::{IconId, Proposal};
 use waraq_i18n::Format;
 use waraq_theme::Srgba;
@@ -12,7 +13,6 @@ use waraq_ui::primitives::IconSpec;
 use waraq_ui::runtime::env::Env;
 use waraq_ui::style::{DataColor, TypeRole};
 use waraq_ui::tile_grid::TileFlag;
-use egui::{Color32, Rect, Ui};
 
 use super::CompareWords;
 

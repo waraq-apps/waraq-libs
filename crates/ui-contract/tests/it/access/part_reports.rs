@@ -1,14 +1,14 @@
 //! A component with many parts reports each part's sub-node with work that grows with its parts, not with their
 //! square: an overlay that declares a node for every anchor of a large path reports them every frame.
 
+use egui::{Id, Rect, Vec2, vec2};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_behavior::PartKey;
 use waraq_ui::contract::{Access, Common, Component, Cx, MeasureCx, Name, PartsCx, Props as _, Role, Show as _};
 use waraq_ui::style::StyleCx;
 use waraq_ui::testing::{Fixture, last_pass_part_reads, trial};
 use waraq_ui_test_kit::contract::PlainStyle;
-use egui::{Id, Rect, Vec2, vec2};
-use std::cell::Cell;
-use std::rc::Rc;
 
 const DOT: PartKey = PartKey::new("dot");
 /// The side of a dot's square and the number of dots in a row.

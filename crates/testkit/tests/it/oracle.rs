@@ -1,8 +1,8 @@
 #![cfg(not(any(target_arch = "wasm32", target_os = "espidf")))]
 
-use waraq_testkit::oracle::{self, Outcome};
 use std::cell::Cell;
 use std::process::{Command, Output};
+use waraq_testkit::oracle::{self, Outcome};
 
 /// No test or workflow sets this variable, so a missing program skips.
 const UNSET_REQUIRED_VAR: &str = "WARAQ_TESTKIT_ORACLE_TEST_UNSET_REQUIRED";

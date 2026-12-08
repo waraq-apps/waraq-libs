@@ -3,6 +3,7 @@
 
 use super::model::RulerLine;
 use super::words::RulerWords;
+use egui::{Response, Ui};
 use waraq_ui::buttons::Button;
 use waraq_ui::canvas::CanvasRulers;
 use waraq_ui::choice::Checkbox;
@@ -12,7 +13,6 @@ use waraq_ui::form::Field;
 use waraq_ui::layout_components::Row;
 use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::style::TypeRole;
-use egui::{Response, Ui};
 
 /// The digits of a readout.
 const DECIMALS: usize = 2;

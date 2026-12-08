@@ -1,10 +1,10 @@
 //! Stories of `EyedropperBar`.
 
 use super::{EyedropperBar, EyedropperOptions, SampleSize, SampleSizeSelect};
+use egui::Ui;
 use waraq_ui::bars::{Bar, BarKind};
 use waraq_ui::contract::ShowContainer as _;
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
 
 #[story(SampleSizeSelect<'static>, covers = [], drive = Drive::Never)]
 fn sample_size_select(ui: &mut Ui, data: &mut StoryData) -> StoryOutput {

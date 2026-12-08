@@ -1,7 +1,7 @@
+use egui::{Rect, vec2};
 use waraq_text::ui::character::{CharacterControls, CharacterRows, CharacterValues, Kerning, Leading};
 use waraq_theme::TextSize;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Rect, vec2};
 
 #[trial]
 fn character_fields_are_readable_when_the_panel_is_narrowed() {
@@ -50,10 +50,10 @@ fn the_properties_rows_leave_out_baseline_shift_and_the_style_toggles() {
 /// target changes, the controls drop it, though the new target has the same values, and Enter commits nothing.
 #[trial]
 fn changing_the_edit_target_drops_an_unfinished_value_in_every_number_field() {
-    use waraq_text::ui::character::CharacterChange;
     use egui::{Key, Modifiers};
     use std::cell::{Cell, RefCell};
     use std::rc::Rc;
+    use waraq_text::ui::character::CharacterChange;
 
     let rows =
         CharacterRows::default().with(CharacterRows::ROTATION, true).with(CharacterRows::EAST_ASIAN, true).with(CharacterRows::MIDDLE_EASTERN, true);
@@ -119,12 +119,12 @@ fn changing_the_edit_target_drops_an_unfinished_value_in_every_number_field() {
 #[cfg(feature = "font-picker")]
 #[trial]
 fn changing_the_edit_target_drops_an_unfinished_axis_value() {
-    use waraq_font_manager::axes::FontAxis;
-    use waraq_text::ui::character::{AxesLayout, CharacterChange, FaceAxes};
-    use waraq_ui::contract::Role;
     use egui::{Key, Modifiers};
     use std::cell::{Cell, RefCell};
     use std::rc::Rc;
+    use waraq_font_manager::axes::FontAxis;
+    use waraq_text::ui::character::{AxesLayout, CharacterChange, FaceAxes};
+    use waraq_ui::contract::Role;
 
     for layout in [AxesLayout::Sliders, AxesLayout::Button] {
         let target = Rc::new(Cell::new(0_u32));
@@ -300,8 +300,8 @@ fn the_digits_select_reports_the_picked_tag() {
 
 #[trial]
 fn character_scale_menus_apply_the_selected_percentage() {
-    use waraq_text::ui::character::CharacterChange;
     use std::{cell::RefCell, rc::Rc};
+    use waraq_text::ui::character::CharacterChange;
 
     for (label, expected) in
         [("Vertical scale", CharacterChange::VerticalScale(125.0)), ("Horizontal scale", CharacterChange::HorizontalScale(125.0))]

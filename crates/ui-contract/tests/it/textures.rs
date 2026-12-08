@@ -1,6 +1,11 @@
 //! A picture that failed to load is asked for again only when its revision changes; inline renders keep to the
 //! pass's budget.
 
+use egui::{Color32, ColorImage, Context};
+use std::any::Any;
+use std::cell::Cell;
+use std::sync::atomic::{AtomicUsize, Ordering};
+use std::sync::{Arc, Weak};
 use waraq_host::queue::Cancel;
 use waraq_host::{InlineJobs, ManualJobs};
 use waraq_ui::primitives::textures::{ThumbRender, ThumbRequest, ThumbSource, ThumbnailOptions, Thumbnails};
@@ -8,11 +13,6 @@ use waraq_ui::primitives::{
     LoadFailure, LoadResult, LoadedPicture, LoaderOptions, Priority, Revision, TextureBudget, TextureLoader, TextureState, TextureStoreOptions,
 };
 use waraq_ui::testing::{Frames, trial};
-use egui::{Color32, ColorImage, Context};
-use std::any::Any;
-use std::cell::Cell;
-use std::sync::atomic::{AtomicUsize, Ordering};
-use std::sync::{Arc, Weak};
 
 /// The frames the failed revision is asked for after its failure is stored.
 const ASKED_AGAIN: usize = 4;

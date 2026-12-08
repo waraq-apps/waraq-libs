@@ -1,10 +1,10 @@
 //! Drag and drop: what a reorder of the list means for layers, effects and Smart Filters, the
 //! payload that footer buttons accept, and the stacking commands.
 
+use std::sync::Arc;
 use waraq_behavior::{Cursor, DropOperation, EditEvent, IconId, Mixed, PaintedCursor};
 use waraq_keymap::Mods;
 use waraq_ui::contract::{DropAt, ListDrag, ReorderMove};
-use std::sync::Arc;
 
 use super::LayersPanelCommands;
 use super::events::{LayerDrop, LayerMove, LayerPosition, LayersEvent, MaskMove, RowTransfer, SubRowMove};

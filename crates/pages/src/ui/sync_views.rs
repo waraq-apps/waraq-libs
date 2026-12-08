@@ -8,6 +8,7 @@
 pub(crate) mod stories;
 
 use super::view::{PageViewOutput, PageViewState};
+use egui::{Rect, Response, Ui, pos2};
 use waraq_behavior::Proposal;
 use waraq_ui::canvas::{SplitAt, SplitLayout, SplitViews};
 use waraq_ui::contract::{Bind, EditResponse, Outcome, Pad, Show as _, ShowContainer as _};
@@ -15,7 +16,6 @@ use waraq_ui::display::{Elide, Shade, Text};
 use waraq_ui::layout_components::Stack;
 use waraq_ui::runtime::env::Label;
 use waraq_ui::style::{SurfaceKind, TypeRole};
-use egui::{Rect, Response, Ui, pos2};
 
 /// Which half leads.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]

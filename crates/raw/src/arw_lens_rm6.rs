@@ -48,8 +48,8 @@
 use crate::opcodes::max_radius;
 use crate::shared::fit_radial_warp;
 use crate::{Opcode, Rect};
-use waraq_tiff::Ifd;
 use std::ops::RangeInclusive;
+use waraq_tiff::Ifd;
 
 pub(crate) const DISTORTION_PARAMS: u16 = 0x7037;
 pub(crate) const VIGNETTING_PARAMS: u16 = 0x7032;

@@ -18,6 +18,8 @@ use crate::runtime::commands;
 use crate::runtime::env::Label;
 use crate::runtime::focus::{ActivateKeys, KeepKeys, KeyUse};
 use crate::style::{ComponentStyle, FocusLook, StyleCx, UiTokens};
+use egui::{Color32, CornerRadius, Pos2, Rect, Response, Vec2, pos2};
+use std::ops::Deref;
 use waraq_behavior::canvas::zoom;
 use waraq_behavior::kurbo::{Point, Size};
 use waraq_behavior::{
@@ -25,8 +27,6 @@ use waraq_behavior::{
     PressPhase, Proposal, Sense, ZoomScheme,
 };
 use waraq_keymap::{Chord, Key, Mods};
-use egui::{Color32, CornerRadius, Pos2, Rect, Response, Vec2, pos2};
-use std::ops::Deref;
 
 pub(super) const WELL: PartKey = PartKey::new("well");
 const PROXY: PartKey = PartKey::new("proxy");

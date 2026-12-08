@@ -6,10 +6,10 @@ use waraq_ui::testing::trial;
 
 #[trial]
 fn selected_path_menu_replaces_path_rows_without_radio_or_check_marks() {
+    use std::{cell::RefCell, rc::Rc};
     use waraq_draw::ui::symmetry::{SymmetryChoice, SymmetryCommand, SymmetryMenu, SymmetryPathRow};
     use waraq_ui::contract::Role;
     use waraq_ui::testing::Fixture;
-    use std::{cell::RefCell, rc::Rc};
 
     let picked = Rc::new(RefCell::new(None));
     let seen = Rc::clone(&picked);
@@ -41,10 +41,10 @@ fn selected_path_menu_replaces_path_rows_without_radio_or_check_marks() {
 
 #[trial]
 fn selected_path_requires_active_symmetry_target_and_permission_while_legacy_rows_keep_radio_roles() {
+    use std::{cell::Cell, rc::Rc};
     use waraq_draw::ui::symmetry::{SymmetryChoice, SymmetryMenu, SymmetryPathRow};
     use waraq_ui::contract::Role;
     use waraq_ui::testing::Fixture;
-    use std::{cell::Cell, rc::Rc};
 
     for (current, target, can_set) in [
         (SymmetryChoice::Off, true, true),
@@ -84,10 +84,10 @@ fn selected_path_requires_active_symmetry_target_and_permission_while_legacy_row
 
 #[trial]
 fn last_used_follows_off_and_hide_ends_the_menu_named_show_while_hidden() {
+    use std::{cell::RefCell, rc::Rc};
     use waraq_draw::ui::symmetry::{SymmetryChoice, SymmetryCommand, SymmetryMenu};
     use waraq_ui::contract::Role;
     use waraq_ui::testing::Fixture;
-    use std::{cell::RefCell, rc::Rc};
 
     let open = |current: SymmetryChoice, last_used: bool, hidden: bool| {
         let picked = Rc::new(RefCell::new(Vec::new()));
@@ -157,12 +157,12 @@ fn segments_clip_to_the_page_and_vanish_when_the_centre_line_misses_it() {
 /// reaches the handles, and a press away from them is spent by the session's tool, so it never paints.
 #[trial]
 fn the_open_transform_symmetry_takes_escape_and_every_press_on_the_canvas() {
+    use std::cell::RefCell;
+    use std::rc::Rc;
     use waraq_draw::ui::symmetry::{SymmetryHandles, SymmetryTool, SymmetryTransform};
     use waraq_ui::canvas::{Canvas, ToolHost, tool_pass};
     use waraq_ui::contract::{Bind, Show as _, ShowContainer as _};
     use waraq_ui::testing::Fixture;
-    use std::cell::RefCell;
-    use std::rc::Rc;
 
     #[derive(Default)]
     struct Seen {
@@ -203,12 +203,12 @@ fn the_open_transform_symmetry_takes_escape_and_every_press_on_the_canvas() {
 /// `TURN_STEP_DEGREES` counted from 0, not from the angle the drag started at.
 #[trial]
 fn the_handles_move_the_centre_and_turn_in_steps_with_shift() {
+    use std::cell::RefCell;
+    use std::rc::Rc;
     use waraq_draw::ui::symmetry::{SymmetryHandles, SymmetryTransform, TURN_STEP_DEGREES};
     use waraq_ui::canvas::Canvas;
     use waraq_ui::contract::{Bind, Role, Show as _, ShowContainer as _};
     use waraq_ui::testing::Fixture;
-    use std::cell::RefCell;
-    use std::rc::Rc;
 
     let page = Size::new(400.0, 300.0);
     // A start rotation that is no multiple of the step, so a snap relative to the start differs from an absolute one.
@@ -298,12 +298,12 @@ fn segment_counts_stay_inside_each_modes_range() {
 /// A drag of the centre in Transform Symmetry keeps the segment count: Radial 7 stays Radial 7.
 #[trial]
 fn moving_a_radial_centre_keeps_its_segment_count() {
+    use std::cell::RefCell;
+    use std::rc::Rc;
     use waraq_draw::ui::symmetry::{SymmetryHandles, SymmetryTransform};
     use waraq_ui::canvas::Canvas;
     use waraq_ui::contract::{Bind, Role, Show as _, ShowContainer as _};
     use waraq_ui::testing::Fixture;
-    use std::cell::RefCell;
-    use std::rc::Rc;
 
     let page = Size::new(400.0, 300.0);
     let start = Symmetry::new(SymmetryMode::Radial, Point::new(200.0, 150.0), 0.0).and_then(|s| s.with_count(7)).expect("Radial 7");
@@ -330,9 +330,9 @@ fn moving_a_radial_centre_keeps_its_segment_count() {
 /// The menu lists Radial... and Mandala... after the straight modes, and picking one reports its mode.
 #[trial]
 fn the_menu_offers_radial_and_mandala_after_the_straight_modes() {
+    use std::{cell::RefCell, rc::Rc};
     use waraq_draw::ui::symmetry::{SymmetryChoice, SymmetryCommand, SymmetryMenu};
     use waraq_ui::testing::Fixture;
-    use std::{cell::RefCell, rc::Rc};
 
     let picked = Rc::new(RefCell::new(None));
     let seen = Rc::clone(&picked);

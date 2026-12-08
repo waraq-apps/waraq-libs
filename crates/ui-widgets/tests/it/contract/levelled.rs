@@ -4,13 +4,13 @@
 use std::cell::Cell;
 use std::rc::Rc;
 
+use egui::{Id, Shape};
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{Show as _, ShowContainer as _};
 use waraq_ui::display::{Elide, Text};
 use waraq_ui::layout::levelled_unit;
 use waraq_ui::layout_components::Row;
 use waraq_ui::testing::{Fixture, is_measuring, trial};
-use egui::{Id, Shape};
 
 /// The continuous unit's text: an elided line that cuts from its end.
 const LINE: &str = "Quarterly report of the northern region, second draft";

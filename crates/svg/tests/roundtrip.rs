@@ -1,5 +1,6 @@
 //! Round-trip tests for shared SVG syntax across paths, clips, styles, text, and units.
 
+use kurbo::{BezPath, Point};
 use waraq_svg::doc_style::{
     Cap, FillRule, Join, PaintRef, Style, cascade, length_strict, parse_dash_array, parse_font_size, parse_opacity, parse_viewbox,
     symbol_percent_basis, viewbox_transform_with,
@@ -9,7 +10,6 @@ use waraq_svg::preflight::{Limits, parse_text};
 use waraq_svg::simple_css::{StyleSheet, parse as parse_css, quote_css_string};
 use waraq_svg::transform_compat::{css_transform_to_svg, parse_transform};
 use waraq_svg::write::{Attribute, Element, Scene, SvgWriter, path_data};
-use kurbo::{BezPath, Point};
 
 #[test]
 fn roundtrip_paths_through_writer_and_parser() {

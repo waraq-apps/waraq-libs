@@ -4,6 +4,7 @@
 use std::borrow::Cow;
 use std::cell::RefCell;
 
+use egui::{Context, Response, Ui};
 use waraq_behavior::{DisplayOrder, IconId, ItemSource, Selection};
 use waraq_ui::choice::{Checkbox, Radio, RadioGroup};
 use waraq_ui::contract::{
@@ -23,7 +24,6 @@ use waraq_ui::runtime::overlay::CloseReason;
 use waraq_ui::runtime::words::CommonWords;
 use waraq_ui::sections::{DialogRole, FooterButton};
 use waraq_ui::text::TextField;
-use egui::{Context, Response, Ui};
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

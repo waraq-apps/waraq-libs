@@ -5,10 +5,10 @@ use crate::contract::{Access, Common, Component, Cx, MeasureCx, PaintUi, Props a
 use crate::primitives::{Revision, Serials, TextureState, TextureStore, TextureStoreOptions};
 use crate::runtime::env::Label;
 use crate::style::{ComponentStyle, StyleColor, StyleCx};
-use waraq_behavior::kurbo::{Point, Rect};
-use waraq_behavior::{Input, Metrics};
 use egui::epaint::{Mesh, Vertex};
 use egui::{Color32, ColorImage, Response, Shape, pos2};
+use waraq_behavior::kurbo::{Point, Rect};
+use waraq_behavior::{Input, Metrics};
 
 /// The share of the tone's colour a full-coverage texel shows; the texture holds coverage only.
 const LIGHT_SHARE: f32 = 0.25;

@@ -1,7 +1,7 @@
 //! The in-cell editor of the grid: the draft, its modes and formula point mode.
 
-use waraq_behavior::{EditorInput, Granularity, MoveMods, NavMove, TextPos};
 use std::ops::Range;
+use waraq_behavior::{EditorInput, Granularity, MoveMods, NavMove, TextPos};
 
 use super::{CellAt, CellRange, absolute_range_reference};
 

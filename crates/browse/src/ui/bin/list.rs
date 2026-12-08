@@ -4,6 +4,7 @@ use std::collections::hash_map::DefaultHasher;
 use std::hash::{Hash, Hasher};
 use std::sync::Arc;
 
+use egui::Ui;
 use waraq_behavior::{ColumnKey, ColumnWidth, DisplayOrder, EditEvent, GesturePhase, IconId, ItemSource, Mixed};
 use waraq_i18n::Collator;
 use waraq_theme::variant::Tone;
@@ -17,7 +18,6 @@ use waraq_ui::primitives::textures::TextureKey;
 use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::table::Table;
 use waraq_ui::tile_grid::{BadgeKind, TileStatus, TileWords};
-use egui::Ui;
 
 use super::icon::paint_thumb;
 use super::{BinEntry, BinEvent, BinItem, BinModel, BinState, MAX_DEPTH, OpenHow, ViewIn, ViewOut};

@@ -3,13 +3,13 @@
 use super::{MarginHandles, PageEdges};
 use crate::setup::Margins;
 use crate::ui::fixtures::fitted_page;
+use egui::{Ui, Vec2};
 use waraq_behavior::CanvasView;
 use waraq_behavior::kurbo::Point;
 use waraq_ui::canvas::Canvas;
 use waraq_ui::contract::{Bind, Show as _, ShowContainer as _, Validity};
 use waraq_ui::runtime::env::{Message, UnitKind};
 use waraq_ui::testing::{Drive, Fixture, StoryData, StoryOutput, story};
-use egui::{Ui, Vec2};
 
 /// How far the drag moves the left edge, in drag thresholds.
 const DRAG_THRESHOLDS: f32 = 12.0;

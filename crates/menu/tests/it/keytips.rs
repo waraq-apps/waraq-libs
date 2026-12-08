@@ -7,6 +7,7 @@ use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 use std::sync::Arc;
 
+use egui::{Event, Id, Key, Modifiers, Pos2, Rect, Sense};
 use waraq_behavior::{IconId, Input};
 use waraq_host::target::Os;
 use waraq_i18n::Folder;
@@ -25,7 +26,6 @@ use waraq_ui::testing::input::key_reached;
 use waraq_ui::testing::pointer::{moved, press, release};
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui::text::TextField;
-use egui::{Event, Id, Key, Modifiers, Pos2, Rect, Sense};
 
 /// The commands of the trial's controls and sequences.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, CommandSet)]

@@ -2,14 +2,14 @@
 //! body shows no bar when the content fits the view at the full width, and scrolls to the end of the content it lays
 //! out beside the bar when it does not.
 
+use egui::{Pos2, Rect, Ui, Vec2};
+use std::cell::Cell;
 use waraq_behavior::ColumnKey;
 use waraq_ui::contract::{ContainerProps, Props as _, Scroll, Show as _, ShowContainer as _, Sizing};
 use waraq_ui::layout::ambient_width;
 use waraq_ui::testing::layout::Block;
 use waraq_ui::testing::{Frames, is_measuring, pointer, trial};
 use waraq_ui_test_kit::body::Slab;
-use egui::{Pos2, Rect, Ui, Vec2};
-use std::cell::Cell;
 
 /// The container's rect.
 const AT: Rect = Rect { min: Pos2::new(20.0, 20.0), max: Pos2::new(220.0, 120.0) };

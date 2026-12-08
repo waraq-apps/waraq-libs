@@ -1,9 +1,9 @@
 //! The focus ring of focusable parts: Tab to each part of a story and the paint step rings it, as it rings a button.
 //! A collection rings its focused parts but not itself, since its lead item shows the focus.
 
+use egui::{Key, Modifiers, Rect, Shape};
 use waraq_behavior::PartKey;
 use waraq_ui::testing::{Fixture, Registry, trial};
-use egui::{Key, Modifiers, Rect, Shape};
 
 /// The story named `name`, settled.
 fn story(name: &str) -> Fixture {

@@ -2,8 +2,8 @@
 //! settings, the process/strategy axes match D-06, there is no per-shape operation
 //! field (D-05), and invalid settings are rejected with `DocError::Model`.
 
-use waraq_stencilwaraq_document::{DocError, Document, Operation, OperationKind, OperationSettings, Process, Strategy, Tab, Tip};
 use kurbo::BezPath;
+use waraq_stencilwaraq_document::{DocError, Document, Operation, OperationKind, OperationSettings, Process, Strategy, Tab, Tip};
 
 fn rect_path(x: f64, y: f64, w: f64, h: f64) -> BezPath {
     let mut p = BezPath::new();

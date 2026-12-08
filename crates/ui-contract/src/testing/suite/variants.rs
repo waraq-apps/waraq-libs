@@ -10,9 +10,9 @@ use crate::testing::access::{is_interactive, violations};
 use crate::testing::fixture::Fixture;
 use crate::testing::relations::mirrored;
 use crate::testing::story::Story;
-use waraq_behavior::{Input, MotionMode};
 use egui::{Key, Modifiers};
 use std::sync::Arc;
+use waraq_behavior::{Input, MotionMode};
 
 pub(super) const CASES: &[Case] = &[
     Case::new("disabled", ANY, disabled_changes_nothing),

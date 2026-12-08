@@ -1,17 +1,17 @@
 //! `FileListPicker` and the Files row of `ParamRows`, against a file service that holds its picks until the test
 //! answers them.
 
+use egui::Rect;
+use std::cell::{Cell, RefCell};
+use std::path::PathBuf;
+use std::rc::Rc;
+use std::sync::Arc;
 use waraq_host::{AppInfo, Host, PickId, Picked, ScriptedFiles};
 use waraq_theme::Size;
 use waraq_ui::contract::Bind;
 use waraq_ui::patterns::form_dialogs::{DialogFields, FieldValue, FileList, FileListPicker, Param, ParamRows};
 use waraq_ui::runtime::requests::ListingRequest;
 use waraq_ui::testing::{Fixture, trial};
-use egui::Rect;
-use std::cell::{Cell, RefCell};
-use std::path::PathBuf;
-use std::rc::Rc;
-use std::sync::Arc;
 
 fn host_with(files: &Arc<ScriptedFiles>) -> Arc<Host> {
     Arc::new(Host::builder(AppInfo { id: "test", name: "Test", version: "1.0" }).files(files.clone()).build())

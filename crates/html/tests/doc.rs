@@ -1,9 +1,9 @@
 //! HTML documents (feature `flow`): the HTML parts of WordWaraq's cross-format and MathML tests
 //! (`crates/formats/src/tests.rs`, `mathml.rs`): equations through HTML, hostile input, entities.
 
+use std::time::{Duration, Instant};
 use waraq_flow::{FBlock, Inline};
 use waraq_html::doc::{import, inlines_html, parse};
-use std::time::{Duration, Instant};
 
 fn equations(html: &str) -> Vec<(String, bool)> {
     let mut out = Vec::new();

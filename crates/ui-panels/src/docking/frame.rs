@@ -5,13 +5,13 @@ use super::config::DockConfig;
 use super::event::HidePanels;
 use super::targets::{DockSizes, DockSpot, DockTargets};
 use super::tree;
-use waraq_behavior::DockSide;
-use waraq_behavior::dock::{Column, Floating, Group, Layout, Node, PanelPlace, SplitSize, node_at};
 use egui::{Context, Id, Pos2, Rect, Vec2};
 use std::borrow::Cow;
 use std::collections::HashMap;
 use std::fmt::Debug;
 use std::hash::Hash;
+use waraq_behavior::DockSide;
+use waraq_behavior::dock::{Column, Floating, Group, Layout, Node, PanelPlace, SplitSize, node_at};
 
 /// A layout as it is shown: a maximized frame alone, hidden panels left out.
 #[derive(Debug)]

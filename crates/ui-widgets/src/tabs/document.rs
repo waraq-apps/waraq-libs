@@ -13,10 +13,10 @@ use crate::contract::{
 use crate::layout_components::Row;
 use crate::runtime::drag::OsFile;
 use crate::runtime::env::Label;
-use waraq_behavior::{EditEvent, SelectionChange, keyed};
 use egui::{Pos2, Response, Ui};
 use std::borrow::Cow;
 use std::hash::Hash;
+use waraq_behavior::{EditEvent, SelectionChange, keyed};
 
 /// A document as its tab shows it.
 #[derive(Clone, Debug, PartialEq)]

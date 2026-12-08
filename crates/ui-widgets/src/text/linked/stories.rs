@@ -4,9 +4,9 @@ use super::{LinkMode, LinkedFields, LinkedLayout};
 use crate::contract::{Bind, Props as _, Show as _, SideLabel, Validity};
 use crate::runtime::env::{Message, UnitKind};
 use crate::testing::{Drive, StoryData, StoryOutput, story};
+use egui::Ui;
 use waraq_behavior::Mixed;
 use waraq_theme::ControlSize;
-use egui::Ui;
 
 #[story(LinkedFields<'static, 2>, covers = [Default], drive = Drive::Type("120"))]
 fn linked_fields(ui: &mut Ui, data: &mut StoryData) -> StoryOutput {

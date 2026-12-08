@@ -1,10 +1,10 @@
 //! Story of `ColorHud`: open with a start colour. The pick follows the runtime's pass pointer, which the HUD trials move.
 
 use super::ColorHud;
+use egui::{Ui, pos2};
 use waraq_theme::Srgba;
 use waraq_ui::contract::Bind;
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::{Ui, pos2};
 
 const START: Srgba = Srgba::rgb(0.4, 0.6, 0.8);
 

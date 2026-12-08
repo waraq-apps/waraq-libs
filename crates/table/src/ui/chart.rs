@@ -1,9 +1,9 @@
 //! A chart drawn from a primitive list.
 
+use egui::{CornerRadius, Pos2, Rect, pos2, vec2};
 use waraq_theme::TypeRole;
 use waraq_ui::primitives::{DataStrokeWidth, Draw, PaintShape, TextRun};
 use waraq_ui::style::{DataColor, StyleColor};
-use egui::{CornerRadius, Pos2, Rect, pos2, vec2};
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

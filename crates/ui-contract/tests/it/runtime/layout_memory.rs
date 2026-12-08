@@ -1,13 +1,13 @@
 //! Layout memory's handoffs: what a run hands forward reaches code that reads it later in the pass.
 
+use egui::{Id, Rect, UiBuilder, Vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_ui::contract::{MemoView, Props as _, Show as _, ShowContainer as _, Sizing};
 use waraq_ui::runtime::layout_memory;
 use waraq_ui::testing::layout::Block;
 use waraq_ui::testing::{Fixture, MemoRun, last_frame_memo_runs, trial};
 use waraq_ui_test_kit::contract::Panel;
-use egui::{Id, Rect, UiBuilder, Vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 /// Where the view in these trials hands forward the width it measured.
 fn handed() -> Id {

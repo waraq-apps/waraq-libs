@@ -2,9 +2,9 @@
 
 use super::{StyleAttribute, StyleOptionValues, TextStyleOptions};
 use crate::ui::character::{CharacterValues, Kerning, Leading, ParagraphValues, TextAlign};
+use egui::Ui;
 use waraq_theme::Rgba;
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
 
 fn families() -> Vec<String> {
     ["Hack", "Ubuntu", "Noto Serif"].map(str::to_owned).to_vec()

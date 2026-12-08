@@ -3,6 +3,7 @@
 //! edges, the depth of the upper and lower ellipse (in units of the half axis) and how far the contents wrap round.
 //! Five handles set them and the app rebuilds the mesh from them.
 
+use egui::{CornerRadius, Pos2, Rect, Response, Vec2};
 use waraq_behavior::kurbo::{Point, Vec2 as DocVec};
 use waraq_behavior::{
     CancelReason, CursorIcon, HitLevel, HitPriority, HitShape, Metrics, NavShape, PartKey, PointerButton, PressPhase, PressState, Roving, Sense,
@@ -17,7 +18,6 @@ use waraq_ui::primitives::{PaintShape, StrokeWidth};
 use waraq_ui::runtime::env::Label;
 use waraq_ui::runtime::focus::KeyUse;
 use waraq_ui::style::{ComponentStyle, HandleLook, StyleColor, StyleCx};
-use egui::{CornerRadius, Pos2, Rect, Response, Vec2};
 
 use super::WarpMesh;
 

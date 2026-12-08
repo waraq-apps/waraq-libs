@@ -4,6 +4,8 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
+use egui::load::SizedTexture;
+use egui::{ColorImage, CornerRadius, Rect, Response, Ui, Vec2, vec2};
 use waraq_behavior::{CanvasTransform, Proposal};
 use waraq_ui::contract::{
     Bind, Common, Component, Container, ContainerProps, Cx, Held, NoValue, Outcome, PaintUi, Props, Role, Show as _, ShowContainer as _, Sizing,
@@ -15,8 +17,6 @@ use waraq_ui::primitives::{ContentPainterCx, PaintShape, StrokeWidth};
 use waraq_ui::runtime::access::Access;
 use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::style::StyleCx;
-use egui::load::SizedTexture;
-use egui::{ColorImage, CornerRadius, Rect, Response, Ui, Vec2, vec2};
 
 use super::pill::RenderPill;
 use super::{CompareCaption, CompareTileStyle, CompareWords};

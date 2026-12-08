@@ -1,5 +1,5 @@
-use waraq_sourcemap::{Limits, SourceMap, SourceMapError, parse};
 use serde_json::json;
+use waraq_sourcemap::{Limits, SourceMap, SourceMapError, parse};
 
 fn with(max_entries: usize) -> Limits {
     Limits { max_entries, ..Limits::default() }

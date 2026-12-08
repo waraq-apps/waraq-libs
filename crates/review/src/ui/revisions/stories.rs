@@ -2,8 +2,8 @@
 
 use super::RevisionsPanel;
 use crate::revisions::{Revision, RevisionKind};
-use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
 use egui::Ui;
+use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
 
 fn changes() -> Vec<Revision> {
     vec![

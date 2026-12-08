@@ -1,12 +1,12 @@
 //! The reset a double click asks for: a pointer control's value goes back to its binding's reset value, and a text
 //! field's double click is left to its text.
 
+use egui::{Pos2, Ui, Vec2};
 use waraq_behavior::{EditEvent, Input};
 use waraq_ui::contract::{Bind, BindMut, Common, Component, Cx, Edit as _, EditResponse, Props as _, Role, Show as _};
 use waraq_ui::style::StyleCx;
 use waraq_ui::testing::{Frames, pointer, trial};
 use waraq_ui_test_kit::contract::PlainStyle;
-use egui::{Pos2, Ui, Vec2};
 
 /// A pointer leaf over a `u8` binding.
 #[derive(Component)]

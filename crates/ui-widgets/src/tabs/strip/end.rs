@@ -10,10 +10,10 @@ use crate::primitives::IconSpec;
 use crate::runtime::commands::CommandRef;
 use crate::runtime::env::Label;
 use crate::style::StyleCx;
+use egui::Ui;
 use waraq_behavior::PartRef;
 use waraq_behavior::fit::{FitItem, FitKeep};
 use waraq_theme::Variant;
-use egui::Ui;
 
 /// What an end item does when pressed.
 #[derive(Clone)]

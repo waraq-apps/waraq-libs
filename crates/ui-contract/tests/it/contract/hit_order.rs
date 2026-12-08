@@ -1,14 +1,14 @@
 //! The stacking order of a component's `over` parts and the children it shows from `paint_over` (8.3): one rule, a
 //! later child ranks above an earlier `over` part.
 
+use egui::{Pos2, Rect, Response, Ui, Vec2};
+use std::cell::RefCell;
 use waraq_behavior::{PartKey, PressPhase, Sense};
 use waraq_ui::contract::{Common, Component, Container, ContainerProps, Cx, PaintUi, PartsCx, Pointer as _, Props as _, Role, ShowContainer as _};
 use waraq_ui::style::StyleCx;
 use waraq_ui::testing::pointer::{moved, press, release};
 use waraq_ui::testing::{Frames, trial};
 use waraq_ui_test_kit::contract::{PlainStyle, Probe, Seen};
-use egui::{Pos2, Rect, Response, Ui, Vec2};
-use std::cell::RefCell;
 
 const OVER_PART: PartKey = PartKey::new("grip");
 

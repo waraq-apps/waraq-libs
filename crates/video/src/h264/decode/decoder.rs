@@ -14,10 +14,10 @@ use crate::h264::decode::slice::{NalHeader, Poc, PocState, SliceHeader, SliceTyp
 use crate::h264::decode::slicedec::{PicState, SliceDecoder};
 use crate::h264::decode::transform::LevelScale;
 use crate::h264::decode::{ColorInfo, Picture};
-use waraq_media::bitstream::{BitReader, annexb_nals, length_prefixed_nals, unescape_rbsp};
 use std::collections::{HashMap, VecDeque};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
+use waraq_media::bitstream::{BitReader, annexb_nals, length_prefixed_nals, unescape_rbsp};
 
 /// Most pictures one `decode` call may start: a chunk is an access unit, or a few in a transport
 /// stream packet. Each picture is a full frame, and small slices make them cheap to ask for.

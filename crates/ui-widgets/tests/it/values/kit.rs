@@ -1,10 +1,10 @@
 //! A value component for the trials: a track that scrubs an `f32`, written with the derives.
 
+use egui::{Pos2, Rect, Vec2};
+use std::cell::Cell;
 use waraq_behavior::{CancelReason, EditEvent, EditEvents, GesturePhase, PartKey, PressPhase, Sense};
 use waraq_ui::contract::{Bind, BindMut, Common, Component, Cx, Edit as _, EditResponse, MeasureCx, PartsCx, Pointer as _, Role, Styled as _};
 use waraq_ui::style::{ComponentStyle, Flags, StyleCx};
-use egui::{Pos2, Rect, Vec2};
-use std::cell::Cell;
 
 const TRACK: PartKey = PartKey::new("track");
 

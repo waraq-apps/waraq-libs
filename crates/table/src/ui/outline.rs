@@ -1,5 +1,6 @@
 //! The outline bands of grouped rows and columns.
 
+use egui::{CornerRadius, Pos2, Rect, Response, Vec2, pos2, vec2};
 use waraq_behavior::{Metrics, NavShape, PartKey, PartRef, Roving, Sense};
 use waraq_theme::{Stateful, TypeRole};
 use waraq_ui::contract::{
@@ -8,7 +9,6 @@ use waraq_ui::contract::{
 use waraq_ui::primitives::{PaintShape, RectSide, RuleKind, StrokeWidth, TextRun};
 use waraq_ui::runtime::env::Label;
 use waraq_ui::style::{ComponentStyle, FocusLook, StyleColor, StyleCx, TextLook};
-use egui::{CornerRadius, Pos2, Rect, Response, Vec2, pos2, vec2};
 
 use super::grid::{CellAt, CellRange, SheetGeometry, column_letters};
 

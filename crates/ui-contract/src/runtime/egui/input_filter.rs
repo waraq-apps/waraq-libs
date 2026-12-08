@@ -7,8 +7,8 @@
 
 use std::collections::HashMap;
 
-use waraq_keymap::Chord;
 use egui::{Context, Event, ViewportId};
+use waraq_keymap::Chord;
 
 use super::injected::{egui_modifiers, key_press, key_release};
 use super::memory::Service;

@@ -5,8 +5,8 @@
 //! capability behind it. A list under a heading the provider cannot fill reads
 //! to a user as a broken window, so the heading goes too.
 
-use waraq_cloud::{Capability, Entry, EntryKind};
 use egui::{RichText, Ui};
+use waraq_cloud::{Capability, Entry, EntryKind};
 
 use super::{
     CloudApp, Link, Source, browse, column, converse, dim, document_name, entry_row, fill, link, load_shared, open_entry, opens, parent_of, save_as,

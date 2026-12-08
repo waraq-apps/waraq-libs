@@ -25,8 +25,8 @@ pub mod vad;
 #[cfg(feature = "candle")]
 pub mod whisper;
 
-use waraq_time::{TICKS_PER_SECOND, Tick};
 pub use transcript::{Speaker, Transcript, Word, normalize_word};
+use waraq_time::{TICKS_PER_SECOND, Tick};
 
 /// The sample rate every transcriber takes.
 pub const SAMPLE_RATE: u32 = 16_000;

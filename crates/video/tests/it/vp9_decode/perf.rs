@@ -3,8 +3,8 @@
 
 use super::common;
 
-use waraq_video::vp9::decode::Decoder;
 use std::time::Instant;
+use waraq_video::vp9::decode::Decoder;
 
 fn bench(frames: &[&[u8]], threads: usize, iters: usize) -> (usize, f64) {
     let mut best = f64::MAX;

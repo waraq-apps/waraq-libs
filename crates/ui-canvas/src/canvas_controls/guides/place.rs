@@ -1,10 +1,10 @@
 //! Where guides are and how they move: screen segments, keyboard order and the edits of a vector of guides.
 
 use crate::canvas::{Guide, GuideKey};
+use egui::{Pos2, Rect};
 use waraq_behavior::geometry::across_axis;
 use waraq_behavior::kurbo::{Point, Rect as DocRect};
 use waraq_behavior::{Axis, CanvasView};
-use egui::{Pos2, Rect};
 
 /// How far past the canvas edge a guide on the edge may sit: rounding can put it just outside.
 const EDGE_SLACK: f32 = 0.5;

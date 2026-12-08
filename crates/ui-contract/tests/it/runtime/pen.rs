@@ -1,13 +1,13 @@
 //! The pen feed: the tablet's readings pair with the pointer moves of the pass that carries them.
 
+use egui::{Event, Pos2, ViewportId};
+use std::cell::RefCell;
 use waraq_behavior::{PointerEvent, PointerKind, PointerSample};
 use waraq_ui::runtime::frame;
 use waraq_ui::runtime::pen::PenSource;
 use waraq_ui::runtime::pointer::with_pass_pointer;
 use waraq_ui::testing::pointer::{self, moved};
 use waraq_ui::testing::{Frames, install_spec, trial};
-use egui::{Event, Pos2, ViewportId};
-use std::cell::RefCell;
 
 /// The pressure each pointer move of the running pass carries.
 fn move_pressures(ctx: &egui::Context) -> Vec<Option<f32>> {

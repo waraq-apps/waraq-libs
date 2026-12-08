@@ -3,6 +3,8 @@
 use std::borrow::Cow;
 use std::ops::RangeInclusive;
 
+use egui::{Rect, Response, Ui};
+use std::sync::Arc;
 use waraq_behavior::{CancelReason, ColumnWidth, DisplayOrder, EditEvent, EditEvents, IconId, ItemSource, Mixed, Selection, Value};
 use waraq_theme::variant::Tone;
 use waraq_ui::choice::{Checkbox, Segmented};
@@ -18,8 +20,6 @@ use waraq_ui::primitives::{ContentPainterCx, IconSpec};
 use waraq_ui::runtime::env::{Env, Label, UnitKind};
 use waraq_ui::style::TypeRole;
 use waraq_ui::text::NumberField;
-use egui::{Rect, Response, Ui};
-use std::sync::Arc;
 
 use super::{
     DashAlign, DashUnit, LineCap, LineJoin, LineStyle, StrokeAlign, StrokeChoiceRow, StrokeField, StrokeMixed, StrokePreview, StrokeSections,

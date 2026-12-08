@@ -23,11 +23,11 @@
 
 mod read;
 
-pub use waraq_timeline::report::{self, Level, Report};
 pub use read::{
     ColorComponent, Document, Item, Keyframe, MAX_DOCUMENT_BYTES, MAX_FRAME_PIXELS, MAX_FRAME_SIDE, Marker, MarkerKind, Param, ProjectEntry,
     Sequence, SourceBin, SourceTransition, SubclipRange, SyntheticMedia, Track, Value, level_db, read, read_input,
 };
+pub use waraq_timeline::report::{self, Level, Report};
 
 /// Error from the reader. Unsupported *features* never error; they go in the [`Report`].
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]

@@ -1,15 +1,15 @@
 //! The style step and what the pipeline keeps of a component's inputs: app replacements, style-affecting app
 //! values, faces, the shown value and memory eviction.
 
+use egui::{Context, Response, Vec2};
+use std::cell::RefCell;
+use std::sync::atomic::{AtomicU32, Ordering};
+use std::sync::{Arc, Mutex};
 use waraq_behavior::Mixed;
 use waraq_ui::contract::{Bind, BindMut, Common, Component, Cx, Edit as _, EditResponse, Props as _, Remember as _, Role, Show as _};
 use waraq_ui::style::StyleCx;
 use waraq_ui::testing::{Frames, trial};
 use waraq_ui_test_kit::contract::{PlainStyle, Probe, Seen};
-use egui::{Context, Response, Vec2};
-use std::cell::RefCell;
-use std::sync::atomic::{AtomicU32, Ordering};
-use std::sync::{Arc, Mutex};
 
 static CLONES: AtomicU32 = AtomicU32::new(0);
 

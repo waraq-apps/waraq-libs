@@ -8,8 +8,8 @@ use crate::layout_components::Stack;
 use crate::primitives::{Checker, Revision};
 use crate::runtime::pending::Pending;
 use crate::testing::{Drive, StoryData, StoryOutput, story};
-use waraq_behavior::PixelSize;
 use egui::{Color32, ColorImage, Ui};
+use waraq_behavior::PixelSize;
 
 /// The story image's size in pixels.
 const IMAGE: PixelSize = PixelSize::new(320, 200);

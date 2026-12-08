@@ -1,6 +1,11 @@
 //! The selection tools on the tool host: each test drives one tool through a `ToolFixture` with injected pointer input
 //! and a fake `SelectionProbe`, then reads the events the tool reports.
 
+use egui::{Key, Modifiers, Pos2, Rect as ScreenRect, pos2};
+use kurbo::{Point, Rect, Vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
+use std::sync::Arc;
 use waraq_behavior::geometry::{Constraint, SelectionOperation, SnapKind, SnapOptions, SnapTarget, SnapTargets};
 use waraq_behavior::{Axis, CancelReason, EditEvent, PixelSize, PointerButton};
 use waraq_imaging::ui::select::{
@@ -11,11 +16,6 @@ use waraq_keymap::{Mods, Platform};
 use waraq_ui::canvas::{CanvasTool, Snap, ToolAccess, ToolContext, ToolHost, ToolInput, ToolKey, ToolPath, ToolPointer};
 use waraq_ui::primitives::Draw;
 use waraq_ui::testing::{ToolFixture, pointer, trial};
-use egui::{Key, Modifiers, Pos2, Rect as ScreenRect, pos2};
-use kurbo::{Point, Rect, Vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
-use std::sync::Arc;
 
 const SIZE: PixelSize = PixelSize::new(400, 300);
 const NONE: Mods = Mods::NONE;

@@ -1,14 +1,14 @@
 //! The page range field's menu of the app's page choices, and the page-range row of a parameter dialog.
 
+use egui::{Key, Modifiers};
+use serde_json::json;
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_pages::ui::{PageRangeChoices, PageRangeField, PageRangeOptions};
 use waraq_pages::{PageRange, PageScope, Subset};
 use waraq_ui::contract::{Bind, Entry};
 use waraq_ui::patterns::form_dialogs::{DialogFields, FieldValue, Param, ParamRows, set_param_field};
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Key, Modifiers};
-use serde_json::json;
-use std::cell::RefCell;
-use std::rc::Rc;
 
 /// The menu button lists the app's entries and a pick reports their pages; a field given no entries has no button.
 #[trial]

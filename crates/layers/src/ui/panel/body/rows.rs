@@ -1,11 +1,11 @@
 //! The display order over the layer tree, reveal plan and toggle sweeps.
 
+use std::borrow::Cow;
+use std::sync::Arc;
 use waraq_behavior::{ColumnKey, DisplayOrder, ItemSource, Selection};
 use waraq_keymap::Mods;
 use waraq_ui::contract::{BodyCx, MemoKey, MemoProps, OpenChange, Revision, SweepApply, Tracked};
 use waraq_ui::list::{ThumbTarget, tree_steps};
-use std::borrow::Cow;
-use std::sync::Arc;
 
 use super::super::context::PanelContext;
 use super::super::events::LayerColumn;

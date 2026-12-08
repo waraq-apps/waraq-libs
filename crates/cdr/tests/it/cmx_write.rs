@@ -1,12 +1,12 @@
 //! Writing `.cmx` files: what [`write_cmx`] writes reads back through [`read_cmx`] as the same
 //! drawing, and what it can't hold is refused or reported.
 
+use proptest::prelude::*;
 use waraq_cdr::model::{
     Align, Blend, Cap, Color, Drawing, Flags, Geometry, Join, Layer, LayerKind, Matrix, Object, Outline, Page, Paragraph, Path, Pt, Run, Segment,
     Shape, SubPath, Text,
 };
 use waraq_cdr::{Error, Limits, MAX_CURVE_POINTS, Written, is_cmx, read_cmx};
-use proptest::prelude::*;
 
 /// [`waraq_cdr::write_cmx`] within the default limits.
 fn write_cmx(d: &Drawing) -> Result<Written, Error> {

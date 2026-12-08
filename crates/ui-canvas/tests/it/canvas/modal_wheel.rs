@@ -1,5 +1,8 @@
 //! The wheel over a canvas a modal covers.
 
+use egui::{Response, TouchPhase, Vec2};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_behavior::CanvasView;
 use waraq_behavior::kurbo::{Point, Size};
 use waraq_ui::canvas::{Canvas, CanvasSpace, NavigationOptions, WheelScheme, canvas_space};
@@ -7,9 +10,6 @@ use waraq_ui::contract::{Common, Component, Container, ContainerProps, Cx, Mount
 use waraq_ui::style::StyleCx;
 use waraq_ui::testing::{Fixture, Frames, pointer, trial};
 use waraq_ui_test_kit::contract::PlainStyle;
-use egui::{Response, TouchPhase, Vec2};
-use std::cell::Cell;
-use std::rc::Rc;
 
 /// A modal layer with an empty body.
 #[derive(waraq_ui::contract::Component)]

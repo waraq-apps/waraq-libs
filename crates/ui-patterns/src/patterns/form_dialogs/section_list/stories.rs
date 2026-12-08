@@ -7,9 +7,9 @@ use crate::list::{ListRow, RowInk};
 use crate::runtime::env::Label;
 use crate::style::TypeRole;
 use crate::testing::{Drive, StoryData, StoryOutput, story};
-use waraq_behavior::{DisplayOrder, ItemSource};
 use egui::Ui;
 use std::borrow::Cow;
+use waraq_behavior::{DisplayOrder, ItemSource};
 
 /// The story's sections.
 const SECTIONS: [&str; 5] = ["General", "Compression", "Marks", "Output", "Advanced"];

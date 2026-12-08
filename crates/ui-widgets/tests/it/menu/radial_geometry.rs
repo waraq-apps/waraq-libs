@@ -1,12 +1,12 @@
 //! The radial menu's geometry: slot angles, sectors, hits, keeping the ring and its caption on screen, and small
 //! sizes.
 
+use egui::{Pos2, Rect, Vec2, pos2, vec2};
 use waraq_ui::menu::{
     BUTTON_IN_CONTROLS, MAX_ITEMS, RADIUS_IN_CONTROLS, RadialRing, RingHit, caption_rect, fit_center, hit, nearest_enabled, slot_angle,
     slot_direction,
 };
 use waraq_ui::testing::trial;
-use egui::{Pos2, Rect, Vec2, pos2, vec2};
 
 const MIDDLE: Pos2 = pos2(400.0, 300.0);
 /// A standard control's height.

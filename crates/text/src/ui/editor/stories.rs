@@ -5,6 +5,7 @@ use super::{CaretAffinity, ClickRuns, TextReplacement};
 
 use std::ops::Range;
 
+use egui::{Pos2, Rect, Ui, Vec2};
 use waraq_behavior::kurbo::{Point, Vec2 as DocVec};
 use waraq_behavior::{CanvasView, Mixed};
 use waraq_ui::canvas::Canvas;
@@ -12,7 +13,6 @@ use waraq_ui::contract::{Bind, Show as _, ShowContainer as _, Validity};
 use waraq_ui::runtime::env::{Env, Message};
 use waraq_ui::testing::canvas_story::{FontOutline, StoryPicture, paint_shapes, show_document, text_shapes};
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, stage_fitting, story};
-use egui::{Pos2, Rect, Ui, Vec2};
 
 use super::{CaretLine, EditKind, EditorMode, HostLine, HostRun, TextEditor, TextEditorHost, TextSelection};
 

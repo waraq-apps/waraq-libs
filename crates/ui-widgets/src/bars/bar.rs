@@ -12,10 +12,10 @@ use crate::runtime::access::Name;
 use crate::runtime::commands::{CommandSet as _, Commands as _};
 use crate::runtime::env::Label;
 use crate::style::{ComponentStyle, GlyphRole, Stateful, StyleColor, StyleCx, SurfaceKind, SurfaceLook};
-use waraq_behavior::{IconId, Metrics, NavShape, Roving, Sense};
-use waraq_theme::ControlSize;
 use egui::{Response, Ui};
 use std::num::NonZeroU8;
+use waraq_behavior::{IconId, Metrics, NavShape, Roving, Sense};
+use waraq_theme::ControlSize;
 
 /// The bar's surface, keeping the same arrangement in each look.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]

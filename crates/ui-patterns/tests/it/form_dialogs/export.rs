@@ -1,5 +1,9 @@
 //! The export dialogs' own logic: the settings a document can take and what Export As answers.
 
+use egui::{Key, Modifiers, Vec2};
+use std::cell::RefCell;
+use std::path::PathBuf;
+use std::rc::Rc;
 use waraq_behavior::PixelSize;
 use waraq_ui::contract::{Bind, Role, SaveKey};
 use waraq_ui::dialog::{DialogHost, DialogResult, StackDialog};
@@ -10,10 +14,6 @@ use waraq_ui::patterns::form_dialogs::{
 use waraq_ui::runtime::requests::PathRequest;
 use waraq_ui::testing::focus::AccessActionKind;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Key, Modifiers, Vec2};
-use std::cell::RefCell;
-use std::path::PathBuf;
-use std::rc::Rc;
 
 fn document() -> PixelSize {
     PixelSize::new(1200, 800)

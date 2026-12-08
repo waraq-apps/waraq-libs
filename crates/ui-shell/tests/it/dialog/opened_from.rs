@@ -1,5 +1,8 @@
 //! A dialog a layer's body opens on the window's dialog host shows its popups as children of that layer.
 
+use egui::{Pos2, Ui};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{Bind, Show as _, ShowContainer as _};
 use waraq_ui::dialog::{DialogId, DialogResult, DialogStack, StackDialog, dialog_id};
@@ -8,9 +11,6 @@ use waraq_ui::runtime::env::WindowKey;
 use waraq_ui::shell::{AppShell, WindowDialogs};
 use waraq_ui::testing::contract::clicked;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Pos2, Ui};
-use std::cell::Cell;
-use std::rc::Rc;
 
 /// A popover on the dialog host; it finishes with Cancel once it closes.
 struct StopPopover {

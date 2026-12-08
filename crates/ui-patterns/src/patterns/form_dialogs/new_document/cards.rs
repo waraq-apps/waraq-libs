@@ -13,11 +13,11 @@ use crate::runtime::env::{Env, EnvValue, Label, UnitKind};
 use crate::style::TypeRole;
 use crate::tabs::{Tab, TabKind, TabStrip};
 use crate::tile_grid::{CardText, ColumnRule, Tile, TileGrid};
-use waraq_behavior::{DisplayOrder, ItemSource, Selection, SelectionChange, keyed};
 use egui::epaint::PathShape;
 use egui::{CornerRadius, Rect, Stroke, StrokeKind, Ui, pos2, vec2};
 use std::borrow::Cow;
 use std::cell::Cell;
+use waraq_behavior::{DisplayOrder, ItemSource, Selection, SelectionChange, keyed};
 
 /// A tab of the preset browser.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]

@@ -1,8 +1,8 @@
 //! Where a layer sits and how it sizes: anchors, places, viewport shares, fit, resize and size limits.
 
 use crate::style::UiTokens;
-use waraq_behavior::overlay::{Align, Side};
 use egui::{Align2, Pos2, Rect, Vec2};
+use waraq_behavior::overlay::{Align, Side};
 
 /// Where an overlay hangs from.
 #[derive(Clone, Debug, PartialEq)]

@@ -5,6 +5,8 @@
 //! The answer is the app's to carry out (convert, assign, discard) and, with "Remember this
 //! choice", to store as its Color Settings policy for that colour mode; the dialog only asks.
 
+use egui::{Context, Ui};
+use serde_json::{Value, json};
 use waraq_cms::ColorSpace;
 use waraq_cms::profile::Profile;
 use waraq_ui::choice::{Checkbox, Radio, RadioGroup};
@@ -14,8 +16,6 @@ use waraq_ui::pickers::Select;
 use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::runtime::words::CommonWords;
 use waraq_ui::sections::{DialogRole, FooterButton};
-use egui::{Context, Ui};
-use serde_json::{Value, json};
 
 use crate::display::MonitorProblem;
 

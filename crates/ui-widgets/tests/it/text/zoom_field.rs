@@ -1,6 +1,10 @@
 //! The zoom field's own text format and its refusal signal, the presses that keep its typed zoom unapplied, and the
 //! edit commands it keeps from the app with only a caret.
 
+use egui::{Event, Key, Modifiers, Pos2, Rect, Response, Ui, Vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
+use std::sync::Arc;
 use waraq_behavior::canvas::zoom;
 use waraq_behavior::kurbo::{Point, Size};
 use waraq_behavior::{CanvasView, PartKey, Sense};
@@ -15,10 +19,6 @@ use waraq_ui::style::StyleCx;
 use waraq_ui::testing::{Fixture, pointer, trial};
 use waraq_ui::text::{InvalidZoom, ZoomField};
 use waraq_ui_test_kit::contract::PlainStyle;
-use egui::{Event, Key, Modifiers, Pos2, Rect, Response, Ui, Vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
-use std::sync::Arc;
 
 /// The document the field zooms, in document units: its lowest zoom is far below every zoom the trials type.
 const DOCUMENT: Size = Size::new(2000.0, 1500.0);

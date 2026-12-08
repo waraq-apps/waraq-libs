@@ -2,10 +2,10 @@
 //! pointer warp, monitors). egui-free. `SystemWindows` is the running platform's, `ListingWindows` the running
 //! platform's with the monitors from a listing the app supplies, `FakeSystem` the scripted implementation for tests.
 
-use waraq_behavior::Monitor;
 use std::sync::Mutex;
 #[cfg(not(target_arch = "wasm32"))]
 use std::time::{Duration, Instant};
+use waraq_behavior::Monitor;
 
 /// The mouse buttons the OS reports down, with no egui types.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -557,10 +557,10 @@ mod tests {
     #[cfg(not(target_arch = "wasm32"))]
     mod listing {
         use super::super::{ListingWindows, RELIST_AFTER, WindowSystem, for_placement_with, from_edges, monitors_of_displays, one_scale_only};
-        use waraq_behavior::{Monitor, MonitorKey};
         use std::sync::atomic::{AtomicUsize, Ordering};
         use std::sync::{Arc, Mutex};
         use std::time::{Duration, Instant};
+        use waraq_behavior::{Monitor, MonitorKey};
 
         fn monitor(name: &str, pos: [i32; 2], size: [u32; 2], scale: f32) -> Monitor {
             Monitor::new(MonitorKey::new(name, size), pos, size, scale)

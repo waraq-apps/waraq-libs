@@ -2,6 +2,8 @@
 //! in the canvas's arena, so a press on an end or a bend stays with the handles and one elsewhere
 //! reaches the Connector tool.
 
+use egui::{Pos2, Rect, Response, Vec2};
+use kurbo::Point;
 use waraq_behavior::geometry::turn_to_45;
 use waraq_behavior::{Axis, CancelReason, CursorIcon, HitLevel, HitPriority, HitShape, Metrics, NavShape, PartKey, PressPhase, Roving, Sense};
 use waraq_keymap::Mods;
@@ -13,8 +15,6 @@ use waraq_ui::contract::{
 use waraq_ui::runtime::env::Label;
 use waraq_ui::runtime::focus::KeyUse;
 use waraq_ui::style::{ComponentStyle, StyleCx};
-use egui::{Pos2, Rect, Response, Vec2};
-use kurbo::Point;
 
 use super::overlay::{ConnectorLook, paint_handles, paint_route, paint_sites};
 use super::place::{Placed, end_at, geometry, glued, stepped_end, visible_bends};

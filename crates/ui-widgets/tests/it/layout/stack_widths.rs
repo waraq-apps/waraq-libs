@@ -3,6 +3,9 @@
 //! instead of letting it widen the stack (a Print page's settings column, `WrapWidth::Column`), and breaks a wrapping
 //! row there too.
 
+use egui::{Rect, Vec2};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_ui::buttons::Button;
 use waraq_ui::choice::{Radio, RadioGroup};
 use waraq_ui::contract::{
@@ -11,9 +14,6 @@ use waraq_ui::contract::{
 use waraq_ui::display::Text;
 use waraq_ui::layout_components::{Row, Stack};
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Rect, Vec2};
-use std::cell::Cell;
-use std::rc::Rc;
 
 /// A paragraph far longer than any column.
 const LONG: &str = "Save a copy in another format. Printing goes through a PDF you can print from any viewer, and the pages you pick \

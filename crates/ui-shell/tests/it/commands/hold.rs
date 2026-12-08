@@ -1,5 +1,6 @@
 //! The hold wait: a key with a single and a hold binding runs one or the other by how long it stayed down.
 
+use egui::{Key, Modifiers, Ui};
 use waraq_ui::runtime::commands::{
     AppCatalog, Binding, CommandDef, CommandGate, CommandInput, CommandKind, CommandRef, FirePhase, Scope, Trigger, keymap_builds,
 };
@@ -9,7 +10,6 @@ use waraq_ui::shell::AppShell;
 use waraq_ui::testing::focus::key_release;
 use waraq_ui::testing::input::key_press;
 use waraq_ui::testing::{Frames, trial};
-use egui::{Key, Modifiers, Ui};
 
 const TAP: &str = "trialHold.tap";
 const HOLD: &str = "trialHold.hold";
@@ -102,10 +102,10 @@ fn keys_act_in_the_order_they_went_down() {
 /// A text field that has the keys ends the wait: the press starts none and the release runs neither the tap nor the hold.
 #[trial]
 fn a_modal_typing_or_a_claim_ends_the_wait_without_firing() {
+    use std::cell::{Cell, RefCell};
     use waraq_ui::contract::{Bind, Props as _, Show as _};
     use waraq_ui::testing::pointer::{moved, press, release};
     use waraq_ui::text::TextField;
-    use std::cell::{Cell, RefCell};
 
     let name = RefCell::new(String::new());
     let field = Cell::new(egui::Rect::NOTHING);

@@ -4,8 +4,8 @@ use super::Node;
 use crate::contract::{DropOperation, MeasureCx, PaintUi};
 use crate::primitives::{Draw, IconSpec};
 use crate::style::{DataColor, StyleCx};
-use waraq_keymap::Mods;
 use egui::{Pos2, Rect, Vec2};
+use waraq_keymap::Mods;
 
 /// The key of a node.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]

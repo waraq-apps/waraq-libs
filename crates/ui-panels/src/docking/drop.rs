@@ -10,10 +10,10 @@ use super::{DockSpot, DockTargets, FloatSpace, GroupDrag, PanelDrag, PanelKey, P
 use crate::contract::{Component, Cx, DropMark, DropOperation, DropTarget, Pointer as _};
 use crate::runtime::drag::{self, DragPreview};
 use crate::runtime::env::{AppValues, EnvValue, EnvView, Label};
-use waraq_behavior::dock::{Action, DockEdge, DockPlacement, Layout, Node, Permissions, Target};
-use waraq_behavior::{CancelReason, DockSide};
 use egui::{Context, Id, Pos2, Rect, Vec2};
 use std::hash::Hash;
+use waraq_behavior::dock::{Action, DockEdge, DockPlacement, Layout, Node, Permissions, Target};
+use waraq_behavior::{CancelReason, DockSide};
 
 /// What a dock drag moves: one panel, or the whole group, floating window or column of a panel.
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]

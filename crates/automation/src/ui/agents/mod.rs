@@ -6,6 +6,7 @@ mod words;
 
 pub use words::AgentsWords;
 
+use egui::{Response, Ui};
 use waraq_behavior::NumberCodec;
 use waraq_host::{PickId, PickRequest};
 use waraq_theme::variant::Tone;
@@ -19,7 +20,6 @@ use waraq_ui::patterns::preferences::{PathSetting, SettingsDraft};
 use waraq_ui::pickers::Select;
 use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::text::NumberField;
-use egui::{Response, Ui};
 
 use crate::agents::{AgentLinkStatus, AgentSettings, WhenAppClosed};
 

@@ -6,6 +6,7 @@
 
 use std::time::Duration;
 
+use egui::Ui;
 use waraq_theme::Srgba;
 use waraq_ui::canvas::{PixelRect, RasterSource};
 use waraq_ui::contract::Job;
@@ -14,7 +15,6 @@ use waraq_ui::patterns::form_dialogs::{Param, ParamKind};
 use waraq_ui::primitives::textures::{FakeThumbSource, ThumbSource, ThumbnailOptions, Thumbnails};
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
 use waraq_ui::value_drag::SliderScale;
-use egui::Ui;
 
 use super::{
     EffectChange, EffectLayer, EffectParameters, EffectStack, FilterCatalog, FilterCategory, FilterGalleryEvent, FilterGalleryOpen,

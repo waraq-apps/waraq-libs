@@ -1,8 +1,8 @@
 //! Filter Gallery's session: the effect-layer stack.
 
+use serde_json::{Value, json};
 use waraq_ui::dialog::FieldRefusal;
 use waraq_ui::patterns::form_dialogs::{DialogFields, set_param_field};
-use serde_json::{Value, json};
 
 use super::catalog::FilterCatalog;
 

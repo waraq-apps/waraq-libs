@@ -2,14 +2,14 @@
 //! last-shown frame must be re-issued by the replay. Otherwise the pass the view runs again reads the container as
 //! gone and closes a menu it still shows.
 
+use egui::{Id, Key, Modifiers, Ui};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{MemoProps, MemoView, Show as _, ShowContainer as _, Trigger};
 use waraq_ui::menu::{Menu, MenuItem};
 use waraq_ui::runtime::focus::{self, FocusTarget};
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Id, Key, Modifiers, Ui};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 thread_local! {
     /// The id of the "Options" opener's response, from its last run.

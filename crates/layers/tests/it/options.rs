@@ -1,6 +1,7 @@
 //! Layers Panel Options with a custom thumbnail size: the saved section keeps it, a saved size outside the range reads
 //! back clamped, and the panel's rows take it as their height.
 
+use egui::{Rect, Vec2};
 use waraq_layers::testing;
 use waraq_layers::ui::mock::FakeLayers;
 use waraq_layers::ui::options::LayersSettings;
@@ -9,7 +10,6 @@ use waraq_layers::ui::tree::{LayerInfo, LayerKind, LayerPart};
 use waraq_ui::contract::Tracked;
 use waraq_ui::list::{ThumbPoints, ThumbSize};
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Rect, Vec2};
 
 /// The panel's room: wide enough for a row's parts and inside the 800 by 600 screen of a fixture.
 const PANEL: Vec2 = Vec2::new(420.0, 560.0);

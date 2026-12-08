@@ -1,12 +1,12 @@
 //! An input method's delete-surrounding edits reach a framework text field: the reported range around the caret is
 //! deleted, in characters or in bytes of UTF-8 text rounded to whole characters.
 
-use waraq_ui::contract::{Bind, Show as _};
-use waraq_ui::testing::{Fixture, trial};
-use waraq_ui::text::TextField;
 use egui::{Event, ImeEvent, Key, Modifiers};
 use std::cell::RefCell;
 use std::rc::Rc;
+use waraq_ui::contract::{Bind, Show as _};
+use waraq_ui::testing::{Fixture, trial};
+use waraq_ui::text::TextField;
 
 /// A focused field holding `start`, its caret `left` characters before the end.
 fn field(start: &str, left: usize) -> (Fixture, Rc<RefCell<String>>) {

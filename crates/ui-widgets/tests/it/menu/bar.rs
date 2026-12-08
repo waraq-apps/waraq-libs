@@ -1,5 +1,6 @@
 //! The menu bar: what the help search finds, and the width its titles take.
 
+use egui::{Key, Modifiers};
 use waraq_host::target::Os;
 use waraq_i18n::Direction;
 use waraq_ui::contract::Show as _;
@@ -8,7 +9,6 @@ use waraq_ui::menu::bar::{MenuBar, MenuHelp, MenuTitle};
 use waraq_ui::menu::search::HelpEntry;
 use waraq_ui::runtime::commands::EditCommands;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Key, Modifiers};
 
 /// A menu bar with File, Edit and Help.
 struct Rig {
@@ -156,12 +156,12 @@ fn the_output_reports_the_width_every_title_takes_in_any_room() {
 /// nothing, and then the menu asks for none.
 #[trial]
 fn a_pointer_move_over_menu_rows_lights_the_row_under_it_in_that_frame() {
-    use waraq_behavior::MotionMode;
-    use waraq_ui::runtime::env::Scale;
-    use waraq_ui::testing::pointer;
     use std::cell::RefCell;
     use std::collections::HashMap;
     use std::rc::Rc;
+    use waraq_behavior::MotionMode;
+    use waraq_ui::runtime::env::Scale;
+    use waraq_ui::testing::pointer;
     const ROWS: usize = 8;
     let names: Vec<String> = (1..=ROWS).map(|at| format!("Item {at:02}")).collect();
     for scale in [1.0, 1.5] {
@@ -416,12 +416,12 @@ fn status(_: &mut Status, ui: &mut egui::Ui) {
 
 #[trial]
 fn switching_sibling_submenus_paints_only_the_new_submenu() {
+    use egui::Shape;
     use waraq_behavior::MotionMode;
     use waraq_ui::contract::MemoView;
     use waraq_ui::menu::Menu;
     use waraq_ui::runtime::env::Scale;
     use waraq_ui::testing::{MemoRun, last_frame_memo_runs, pointer};
-    use egui::Shape;
 
     for motion in [MotionMode::Full, MotionMode::Off] {
         let mut fixture = Fixture::new(move |ui| {
@@ -522,13 +522,13 @@ pub enum HandCommand {
 /// the keyboard back to the stop the bar took it from. Enter and Down still open the focused title's menu.
 #[trial]
 fn space_on_the_focused_bar_opens_no_menu_and_reaches_the_window() {
+    use std::cell::Cell;
+    use std::rc::Rc;
     use waraq_ui::buttons::Button;
     use waraq_ui::contract::ShowContainer as _;
     use waraq_ui::layout_components::Stack;
     use waraq_ui::runtime::commands::Commands as _;
     use waraq_ui::runtime::focus::{FocusTarget, request};
-    use std::cell::Cell;
-    use std::rc::Rc;
     let (hands, clicks, button) = (Rc::new(Cell::new(0)), Rc::new(Cell::new(0)), Rc::new(Cell::new(None)));
     let (seen_hands, seen_clicks, seen_button) = (Rc::clone(&hands), Rc::clone(&clicks), Rc::clone(&button));
     let mut fixture = Fixture::new(move |ui| {
@@ -585,12 +585,12 @@ fn space_on_the_focused_bar_opens_no_menu_and_reaches_the_window() {
 /// gives the keyboard back to the canvas, so Space, the canvas's Hand, matches there and leaves the bar in one press.
 #[trial]
 fn space_on_a_bar_focused_from_nothing_goes_to_the_document_canvas() {
+    use std::cell::Cell;
+    use std::rc::Rc;
     use waraq_ui::contract::ShowContainer as _;
     use waraq_ui::layout_components::Stack;
     use waraq_ui::runtime::commands::Commands as _;
     use waraq_ui::runtime::focus::{KeyUse, host_canvas};
-    use std::cell::Cell;
-    use std::rc::Rc;
     let canvas = egui::Id::unique("document canvas");
     let hands = Rc::new(Cell::new(0));
     let seen_hands = Rc::clone(&hands);
@@ -634,9 +634,9 @@ fn space_on_a_bar_focused_from_nothing_goes_to_the_document_canvas() {
 /// edit menu, so Copy was disabled there.
 #[trial]
 fn a_fields_selection_holds_while_the_menu_bar_has_the_keyboard() {
+    use std::cell::RefCell;
     use waraq_ui::contract::{Bind, Props as _};
     use waraq_ui::text::TextField;
-    use std::cell::RefCell;
     let text = RefCell::new("hello".to_owned());
     let mut fixture = Fixture::new(move |ui| {
         let titles = vec![MenuTitle::new("&Edit", |ui| {

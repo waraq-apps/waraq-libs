@@ -1,8 +1,8 @@
 //! `HoverMask`: an object's coverage, reduced for the hover tint.
 
 use crate::primitives::Serials;
-use waraq_behavior::kurbo::Rect;
 use std::sync::Arc;
+use waraq_behavior::kurbo::Rect;
 
 /// An object's coverage reduced for the hover tint: at most [`HoverMask::MAX_TEXELS`] texels on its long side,
 /// sampled once when the mask is made. Cheap to clone (the texels are shared) and `Send + Sync`, so a lookup job can

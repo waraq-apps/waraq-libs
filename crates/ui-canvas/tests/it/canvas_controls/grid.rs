@@ -1,6 +1,8 @@
 //! The canvas grid and the pixel grid (20.6): line counts, the per-axis cap, subdivisions, and the pixel grid's maths and
 //! region cache.
 
+use egui::{Color32, Pos2, Rect, Shape, TextureId, Vec2};
+use std::collections::BTreeMap;
 use waraq_behavior::CanvasView;
 use waraq_behavior::kurbo::Point;
 use waraq_ui::canvas::{Canvas, CanvasSpace, PixelRect, RasterDisplay};
@@ -8,8 +10,6 @@ use waraq_ui::canvas_controls::{CanvasGrid, GridCrowding, GridSegment, PixelGrid
 use waraq_ui::contract::{Show as _, ShowContainer as _};
 use waraq_ui::testing::canvas_story::StoryPicture;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Color32, Pos2, Rect, Shape, TextureId, Vec2};
-use std::collections::BTreeMap;
 
 /// The colour of the pixel at (`x`, `y`) of a document the tests draw: some see-through, the rest in four greys.
 fn pixel(x: i32, y: i32, shift: i32) -> [f32; 4] {

@@ -5,10 +5,10 @@ use super::param::{Param, ParamKind, edited_rows};
 use super::preview::PagerStep;
 use super::rows::ParamRowsOutput;
 use crate::runtime::requests::{ColorRequest, EyedropperRequest, HostAnswer, ListingRequest, PathRequest};
-use waraq_theme::Srgba;
 use egui::Pos2;
 use serde_json::Value;
 use std::path::PathBuf;
+use waraq_theme::Srgba;
 
 /// A request to render a preview of `options`, numbered so the host's answer can be matched to the settings it was
 /// rendered for: an answer with an older `revision` than the dialog's latest request is stale.

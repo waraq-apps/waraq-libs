@@ -38,8 +38,8 @@ pub use program::{ProgrammeDecoder, ProgrammeFrame};
 pub mod encoder;
 mod tables;
 
-use waraq_media::bitstream::BitReader;
 use std::sync::OnceLock;
+use waraq_media::bitstream::BitReader;
 
 /// Errors from header parsing and decoding.
 #[non_exhaustive]

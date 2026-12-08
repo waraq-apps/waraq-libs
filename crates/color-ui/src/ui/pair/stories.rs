@@ -2,6 +2,7 @@
 
 use super::{PairWell, SwatchPair, Well};
 use crate::ui::{GradientPreview, Paint};
+use egui::{Key, Modifiers, Ui};
 use waraq_behavior::Mixed;
 use waraq_theme::Srgba;
 use waraq_ui::contract::{Bind, Role, Show as _, ShowContainer as _, Tracked, Validity};
@@ -9,7 +10,6 @@ use waraq_ui::layout_components::Row;
 use waraq_ui::rails::{LastUsed, ToolRail, ToolSlot};
 use waraq_ui::runtime::env::Message;
 use waraq_ui::testing::{Drive, Fixture, StoryData, StoryOutput, story};
-use egui::{Key, Modifiers, Ui};
 
 /// Tab arrives at the active well; the arrow moves to the other well and makes it active.
 fn next_well(fixture: &mut Fixture) {

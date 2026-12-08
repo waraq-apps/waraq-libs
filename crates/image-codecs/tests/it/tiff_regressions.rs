@@ -156,9 +156,9 @@ fn ccitt_group4_tiff_decodes() {
 /// means uncompressed strips with no predictor, classic offsets and unassociated alpha.
 #[test]
 fn default_tiff_is_baseline() {
-    use waraq_image_codecs::{ChannelLayout, EncodeOptions, Format, SampleType, encode};
     use std::io::Cursor;
     use tiff::tags::Tag;
+    use waraq_image_codecs::{ChannelLayout, EncodeOptions, Format, SampleType, encode};
 
     for layout in [ChannelLayout::Rgb, ChannelLayout::Rgba] {
         let img = common::synth(33, 21, layout, SampleType::U8, 7, 0.4);

@@ -1,5 +1,8 @@
 //! A scoped zoom scheme limits its own canvas without narrowing a sibling's range.
 
+use egui::{Pos2, Rect, Ui};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::canvas::zoom;
 use waraq_behavior::kurbo::{Point, Size};
 use waraq_behavior::{CanvasView, ZoomScheme};
@@ -7,9 +10,6 @@ use waraq_ui::canvas::{Canvas, NavigationOptions, ViewCommands, ViewRequest};
 use waraq_ui::contract::ShowContainer as _;
 use waraq_ui::runtime::env::{in_room, with_env};
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Pos2, Rect, Ui};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 /// Disables easing so the app's returned view is also the view drawn in this pass.
 fn canvas(ui: &mut Ui, label: &'static str, mut view: CanvasView, commands: &[ViewRequest]) -> CanvasView {

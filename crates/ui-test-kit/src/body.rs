@@ -2,10 +2,10 @@
 //! the size given.
 
 use crate::contract::PlainStyle;
+use egui::{Response, Ui, Vec2};
 use waraq_ui::contract::{BodyCx, Common, Component, Container, ContainerProps, Cx, Role};
 use waraq_ui::style::StyleCx;
 use waraq_ui::testing::layout::allocate;
-use egui::{Response, Ui, Vec2};
 
 /// A container whose header and footer are blocks of a fixed size around its body.
 #[derive(waraq_ui::contract::Component)]

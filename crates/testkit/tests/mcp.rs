@@ -5,8 +5,8 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-use waraq_testkit::mcp::{McpChild, McpError, McpLimits, PROTOCOL_VERSION};
 use serde_json::{Value, json};
+use waraq_testkit::mcp::{McpChild, McpError, McpLimits, PROTOCOL_VERSION};
 
 /// An in-process MCP server: answers each line it reads with `reply(method, message)`; `None`
 /// sends nothing. A reply from the client has the method `""`. Returns the client side.

@@ -20,11 +20,11 @@ use crate::runtime::memory::StageAccess;
 use crate::runtime::overlay::CloseReason;
 use crate::runtime::words::CommonWords;
 use crate::sections::{DialogRole, FooterButton};
-use waraq_behavior::{EditEvent, Mixed};
-use waraq_theme::variant::Tone;
 use egui::{Ui, Vec2, vec2};
 use std::cell::RefCell;
 use std::sync::Arc;
+use waraq_behavior::{EditEvent, Mixed};
+use waraq_theme::variant::Tone;
 
 /// The size the window opens at until the user resizes it, with the page list ([`PreferencesLayout::Paged`]).
 pub const DEFAULT_SIZE: Vec2 = vec2(1040.0, 800.0);

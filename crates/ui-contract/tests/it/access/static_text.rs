@@ -1,11 +1,11 @@
 //! Static text reads its words by value, as AccessKit expects of a `Label`.
 
+use egui::{Pos2, Rect, Response};
 use waraq_ui::contract::{Common, Component, Cx, PaintUi, Props as _, Role, Show as _};
 use waraq_ui::primitives::TextRun;
 use waraq_ui::style::StyleCx;
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui_test_kit::contract::PlainStyle;
-use egui::{Pos2, Rect, Response};
 
 const AT: Rect = Rect { min: Pos2::new(10.0, 10.0), max: Pos2::new(310.0, 40.0) };
 

@@ -2,11 +2,11 @@
 //! image alike, at every zoom, for every guide and the turn grid (photowaraq#17670).
 
 use super::{CropBox, CropGuide, GUIDE_MIN, GuideShow, Point, Pos2, RECT, Rig, Setup, Vec2, trial};
+use egui::Color32;
+use egui::epaint::ColorMode;
 use waraq_behavior::CanvasView;
 use waraq_theme::Mode;
 use waraq_ui::runtime::env::RootEnv;
-use egui::Color32;
-use egui::epaint::ColorMode;
 
 /// A guide path one frame paints: its points, its width in points and its colour.
 struct Stroke {

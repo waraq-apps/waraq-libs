@@ -4,10 +4,10 @@
 use super::xml::child;
 use super::{Keyframe, Param, Value, error, referred, spend, value, warning};
 use crate::Result;
-use waraq_timeline::report::Report;
-use waraq_timeline::time::Tick;
 use roxmltree::Node;
 use std::collections::BTreeMap;
+use waraq_timeline::report::Report;
+use waraq_timeline::time::Tick;
 
 /// A stored normalised level; outside 0..=1 is an error.
 fn level(raw: &str) -> Result<Value> {

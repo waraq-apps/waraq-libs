@@ -1,12 +1,12 @@
 //! Deep nesting: a component's run keeps only what it reads after its children on the stack.
 
+use egui::{Ui, Vec2};
+use std::cell::Cell;
 use waraq_ui::contract::{Props as _, Show as _, ShowContainer as _};
 use waraq_ui::layout::BodyLayout;
 use waraq_ui::testing::layout::Block;
 use waraq_ui::testing::{Frames, trial};
 use waraq_ui_test_kit::contract::Panel;
-use egui::{Ui, Vec2};
-use std::cell::Cell;
 
 /// Containers sixteen deep, rows inside stacks, show on a thread with a 512 KiB stack: their measuring runs and their
 /// real runs both stay within it.

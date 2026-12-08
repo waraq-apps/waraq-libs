@@ -2,12 +2,12 @@
 
 use super::{HeaderFooterZones, Zone, ZoneAt, ZoneBands};
 use crate::ui::fixtures::{INK, PAPER, demo_placed};
+use egui::Ui;
 use waraq_behavior::CanvasView;
 use waraq_behavior::kurbo::Point;
 use waraq_ui::canvas::Canvas;
 use waraq_ui::contract::{Show as _, ShowContainer as _};
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
 
 /// The header and footer band heights and the sides' inset of the demo page, points.
 const BANDS: ZoneBands = ZoneBands::new(72.0, 72.0, [50.0, 50.0]);

@@ -1,9 +1,9 @@
 //! A paragraph whose `w:pStyle` names a style `styles.xml` doesn't define is formatted as Normal,
 //! as in Word, not with the document defaults alone (#5077). Pandoc writes footers as
 //! `<w:pStyle w:val="Footer"/>` without defining Footer.
+use std::io::{Read, Write};
 use waraq_wordmodel::props::LineSpacing;
 use waraq_wordmodel::{Block, Document, PartKind};
-use std::io::{Read, Write};
 
 const W: &str = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
 const R: &str = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";

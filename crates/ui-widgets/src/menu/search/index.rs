@@ -6,10 +6,10 @@
 use super::{HelpEntry, Synonyms};
 use crate::runtime::env::{EnvView, Label};
 use crate::runtime::words::common::CommonWords;
-use waraq_host::Host;
-use waraq_i18n::Folder;
 use std::cmp::Reverse;
 use std::collections::HashMap;
+use waraq_host::Host;
+use waraq_i18n::Folder;
 
 /// The most characters of a query the index reads. The substring rule and the exact tiers read the whole query.
 const INDEX_CHARS: usize = 200;

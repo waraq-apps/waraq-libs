@@ -16,12 +16,12 @@
 
 use std::sync::Arc;
 
+use rayon::prelude::*;
+use serde::{Deserialize, Serialize};
 use waraq_color::{
     ColorInfo, Matrix, Range, Transfer, linear_to_srgb_u8, normalize_c, normalize_y, srgb_u8_to_linear_table, to_linear, ycbcr_to_rgb,
 };
 use waraq_time::Tick;
-use rayon::prelude::*;
-use serde::{Deserialize, Serialize};
 
 /// Default per-buffer allocation ceiling (1 GiB), permitting an 8K RGBA-f32 frame.
 /// Callers with a smaller budget should use the `*_with_limit` conversions.

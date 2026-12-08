@@ -1,6 +1,9 @@
 //! `Menu::tab_exits`: Tab in an anchored menu leaves it for the next stop after its opener and closes it without
 //! running a row; without it, Tab stays in the menu.
 
+use egui::{Id, Key, Modifiers};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{Bind, Overlay, Role, Show as _, ShowContainer as _, Trigger};
 use waraq_ui::menu::{Menu, MenuItem};
@@ -8,9 +11,6 @@ use waraq_ui::popover::Popover;
 use waraq_ui::runtime::focus::{self, FocusTarget, TabReach};
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui::text::TextField;
-use egui::{Id, Key, Modifiers};
-use std::cell::Cell;
-use std::rc::Rc;
 
 /// "Before", a "Preset" button opening a menu of two presets, and "After"; the menu opened from the keyboard.
 struct Rig {

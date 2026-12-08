@@ -1,8 +1,8 @@
 //! [`BezierOverlay::hit_test`]: the part of a path under a screen point, without a pass.
 
-use waraq_behavior::CanvasView;
 use egui::Pos2;
 use kurbo::{Affine, CubicBez, ParamCurveNearest as _, Point};
+use waraq_behavior::CanvasView;
 
 use super::model::SelectedAnchors;
 use super::{BezierHit, BezierOverlay, EditPath, HandleSide, HandlesShown, KnotRef, MAX_ANCHORS, PathSelection};

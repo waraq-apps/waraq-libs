@@ -1,10 +1,10 @@
 //! Stories of the column bar.
 
 use super::ColumnBar;
+use egui::Ui;
 use waraq_ui::contract::{Show as _, Validity};
 use waraq_ui::runtime::env::Message;
 use waraq_ui::testing::{Drive, Fixture, StoryData, StoryOutput, story};
-use egui::Ui;
 
 fn drag_first_divider(fixture: &mut Fixture) {
     let Some(divider) = fixture.by_label("Column 1 width") else { return };

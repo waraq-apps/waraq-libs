@@ -1,6 +1,9 @@
 //! `PaintChip`'s menu mark, the arrow after the well that is part of the chip, its swatch size, its ring and the
 //! mark of a mixed paint.
 
+use egui::{Rect, Shape};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::{EditEvent, Mixed};
 use waraq_color_ui::ui::{GradientPreview, Paint, PaintChip, PaintChipSize};
 use waraq_theme::Srgba;
@@ -8,9 +11,6 @@ use waraq_ui::buttons::PopupMark;
 use waraq_ui::contract::{Bind, Role, Show as _};
 use waraq_ui::primitives::MixedMark;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Rect, Shape};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 /// Every shape of the frame, groups opened.
 fn flat(shapes: Vec<Shape>) -> Vec<Shape> {

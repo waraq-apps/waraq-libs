@@ -7,9 +7,9 @@ use crate::layout_components::Row;
 use crate::notices::{Notice, NoticeLayout};
 use crate::runtime::env::{Env, Label};
 use crate::runtime::pending::Pending;
-use waraq_theme::variant::Tone;
 use egui::{Response, Ui};
 use std::fmt::Display;
+use waraq_theme::variant::Tone;
 
 /// What a preview's job is doing, as the status line shows it.
 #[derive(Clone, Debug, PartialEq)]

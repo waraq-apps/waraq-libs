@@ -1,13 +1,13 @@
 //! The path field and the picker ticket it keeps, against a file service that records its requests.
 
-use waraq_dialogs::ui::PathField;
-use waraq_host::{AppInfo, FileError, Files, Host, PickAnswer, PickId, PickRequest, Picked, WriteIntent};
-use waraq_ui::contract::Bind;
-use waraq_ui::testing::{Fixture, trial};
 use std::cell::{Cell, RefCell};
 use std::path::{Path, PathBuf};
 use std::rc::Rc;
 use std::sync::{Arc, Mutex};
+use waraq_dialogs::ui::PathField;
+use waraq_host::{AppInfo, FileError, Files, Host, PickAnswer, PickId, PickRequest, Picked, WriteIntent};
+use waraq_ui::contract::Bind;
+use waraq_ui::testing::{Fixture, trial};
 
 /// Records every request; answers are put in by the test.
 #[derive(Default)]

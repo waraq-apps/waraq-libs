@@ -10,10 +10,10 @@ use crate::runtime::env::{AppValues, Env, EnvView, Label};
 use crate::runtime::memory::MemoryStage;
 use crate::runtime::overlay::CloseReason;
 use crate::style::{SurfaceKind, UiTokens};
-use waraq_behavior::{Axis, Flow, HitShape, PartKey, PartRef, ScrollPos, ScrollSpan, Sense};
 use egui::{Id, Rect, Ui, Vec2};
 use std::any::Any;
 use std::sync::Arc;
+use waraq_behavior::{Axis, Flow, HitShape, PartKey, PartRef, ScrollPos, ScrollSpan, Sense};
 
 /// What the body step calls on a container: its props, its bindings and the regions it fills. Every `Container` is
 /// one.

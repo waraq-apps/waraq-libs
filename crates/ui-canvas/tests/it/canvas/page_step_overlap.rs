@@ -1,13 +1,13 @@
 //! photowaraq#16772: page keys and scrollbar tracks keep a 16-pixel strip of the old view.
 
+use egui::{Key, Modifiers, Pos2, Rect, Vec2, pos2};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_behavior::kurbo::{Point, Rect as DocRect, Size};
 use waraq_behavior::{Axis, CanvasView, Granularity, MoveMods, NavMove};
 use waraq_ui::canvas::{Canvas, CanvasScrollbars, PageKey};
 use waraq_ui::contract::{Bind, Show as _, ShowContainer as _};
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Key, Modifiers, Pos2, Rect, Vec2, pos2};
-use std::cell::Cell;
-use std::rc::Rc;
 
 const ROOM: Rect = Rect::from_min_max(Pos2::ZERO, Pos2::new(1456.0, 800.0));
 const DOCUMENT: Size = Size::new(12000.0, 10000.0);

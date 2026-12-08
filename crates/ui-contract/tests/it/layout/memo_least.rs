@@ -1,3 +1,5 @@
+use egui::{Rect, Response, Ui, Vec2};
+use std::cell::{Cell, RefCell};
 use waraq_behavior::{Proposal, Sense};
 use waraq_ui::contract::{
     Common, Component, ContainerProps, Cx, MeasureCx, MemoProps, MemoView, Props as _, Role, Show as _, ShowContainer as _, Sizing,
@@ -8,8 +10,6 @@ use waraq_ui::testing::layout::Block;
 use waraq_ui::testing::{Frames, trial};
 use waraq_ui_test_kit::body::Slab;
 use waraq_ui_test_kit::contract::PlainStyle;
-use egui::{Rect, Response, Ui, Vec2};
-use std::cell::{Cell, RefCell};
 
 /// A filling leaf whose `Proposal::Min` answer is `least` plus `share` of the column around it.
 #[derive(Component)]

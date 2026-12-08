@@ -8,8 +8,8 @@ use crate::primitives::{DocRun, DocText, FlagMark};
 use crate::runtime::env::{Env, with_env};
 use crate::style::{Corners, DataColor, SurfaceKind};
 use crate::testing::{Drive, StoryData, StoryOutput, story};
-use waraq_behavior::kurbo::Vec2;
 use egui::Ui;
+use waraq_behavior::kurbo::Vec2;
 
 /// The marks follow the rows and advances of the framework's document text layout.
 fn words(ui: &mut Ui, wrapped: bool, angle: f64, zoom: f64) -> StoryOutput {

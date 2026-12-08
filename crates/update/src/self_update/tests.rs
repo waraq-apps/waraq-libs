@@ -20,7 +20,7 @@ fn the_update_helper_reads_back_its_arguments() {
     let exe = Path::new(r"C:\Users\O'Brien\AppData\Local\Programs\Waraq Hub\waraq-launcher.exe");
     let msi = Finish::Msi(PathBuf::from(r"C:\Users\O'Brien\AppData\Local\Waraq Hub\cache\waraq-launcher-0.7.0-windows-x64.msi"));
     let portable =
-        Finish::Portable { zip: PathBuf::from(r"D:\Tools\x 1.zip"), tmp: PathBuf::from(r"D:\Tools\WaraqLauncherData\cache\launcher-update") };
+        Finish::Portable { zip: PathBuf::from(r"D:\Tools\x 1.zip"), tmp: PathBuf::from(r"D:\Tools\WaraqHubData\cache\launcher-update") };
     let quiet = Finish::QuietMsi(PathBuf::from(r"C:\Updates\a b.msi"));
     for finish in [msi, quiet, portable] {
         let args = helper_args(4242, exe, &finish);
@@ -119,10 +119,10 @@ fn a_portable_update_requires_a_signed_launcher_even_without_an_mz_header() {
     for launcher in [None, Some(b"not a Windows program".as_slice()), Some(b"".as_slice())] {
         let dir = tempfile::tempdir().unwrap();
         let folder = dir.path().join("Waraq Hub");
-        std::fs::create_dir_all(folder.join("WaraqLauncherData")).unwrap();
+        std::fs::create_dir_all(folder.join("WaraqHubData")).unwrap();
         let exe = folder.join("waraq-launcher.exe");
         std::fs::write(&exe, "old launcher").unwrap();
-        let settings = folder.join("WaraqLauncherData/settings.json");
+        let settings = folder.join("WaraqHubData/settings.json");
         std::fs::write(&settings, "settings").unwrap();
         let zip = dir.path().join("update.zip");
         let mut writer = zip::ZipWriter::new(std::fs::File::create(&zip).unwrap());
@@ -1079,7 +1079,7 @@ fn a_standalone_copy_that_becomes_portable_finds_the_outcome_beside_it() {
     let start = |_: &Path| Ok(());
     assert_eq!(finish_step(&crate::suite::LAUNCHER, &system_program("cmd.exe"), &paths, 4242, exe.clone(), &step, false, &exited, &start), Ok(()));
     let after = Paths::for_exe(&crate::suite::LAUNCHER, &exe).unwrap();
-    assert_eq!(after.data, folder.join("WaraqLauncherData").join("data"));
+    assert_eq!(after.data, folder.join("WaraqHubData").join("data"));
     assert!(just_updated_to(&after, &release), "the new app does not offer the same update again");
     assert_eq!(take_outcome(&after, "0.2.0"), Some(Outcome::Installed(Version::new(0, 2, 0))));
     assert_eq!(take_outcome(&paths, "0.2.0"), None, "nothing is left where the new app no longer looks");

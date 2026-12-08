@@ -2,6 +2,9 @@
 //! own width under right-to-left fails it, and so does content that does not follow the component's rect when that
 //! rect moves.
 
+use egui::{Layout, Rect, Response, Ui, UiBuilder, pos2, vec2};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_ui::contract::{Bind, Common, Component, Cx, PartsCx, Props as _, Role, Show as _};
 use waraq_ui::runtime::env::{Direction, Env};
 use waraq_ui::style::StyleCx;
@@ -10,9 +13,6 @@ use waraq_ui::testing::suite::rtl_case;
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui::text::TextField;
 use waraq_ui_test_kit::contract::PlainStyle;
-use egui::{Layout, Rect, Response, Ui, UiBuilder, pos2, vec2};
-use std::cell::Cell;
-use std::rc::Rc;
 
 const FIELD_WIDTH: f32 = 200.0;
 const SHIFT: f32 = 40.0;

@@ -1,8 +1,8 @@
 //! An index-map section that points at an external map (`url`) adds no sources here, but its
 //! sources are unknown rather than absent: the inventory says how many such sections it saw.
 
-use waraq_sourcemap::{InventoryLimits, Limits, SourceMap, parse, parse_sources};
 use serde_json::{Value, json};
+use waraq_sourcemap::{InventoryLimits, Limits, SourceMap, parse, parse_sources};
 
 fn decode(value: Value) -> SourceMap {
     parse(&serde_json::to_vec(&value).unwrap(), Limits::default()).unwrap()

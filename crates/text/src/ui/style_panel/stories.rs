@@ -1,10 +1,10 @@
 //! Stories of `TextStylesPanel` and of the style picker built on `PresetPicker`.
 
 use super::{NamedStyleRow, StylePreview, TextStyleKind, TextStyleRow, TextStylesPanel, style_source};
+use egui::Ui;
 use waraq_behavior::{IconId, Mixed, Selection};
 use waraq_ui::patterns::presets::{PresetKey, PresetPicker, PresetState};
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
 
 fn paragraph_rows() -> Vec<TextStyleRow> {
     vec![TextStyleRow::new(0, "Basic Paragraph"), TextStyleRow::new(1, "Heading"), TextStyleRow::new(2, "Body")]

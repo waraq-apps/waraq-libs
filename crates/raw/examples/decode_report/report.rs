@@ -3,9 +3,9 @@ use std::fs::{self, File};
 use std::io::{self, Read, Write};
 use std::path::Path;
 
+use sha2::{Digest, Sha256};
 use waraq_raw::{Limits, RawData, RawError, RawFormat, RawImage, Rect};
 use waraq_tiff::TiffError;
-use sha2::{Digest, Sha256};
 
 pub(super) const MAX_INPUT_BYTES: u64 = 512 * 1024 * 1024;
 const HEADER: &str = "schema\tinput\tstatus\tformat\tsample_type\tsample_count\tsensor_sha256\twidth\theight\tcpp\tbits\tcfa\tactive_area\tcrop\torientation\tbaseline_exposure_bits";

@@ -2,6 +2,8 @@
 //! size between its minimum and the screen (`placement::capped`), and the window taking it when its body files the
 //! request (`DocumentWindow::wrap_in`).
 
+use egui::{Pos2, Rect, Vec2, ViewportCommand, ViewportId, ViewportInfo, pos2, vec2};
+use std::sync::Arc;
 use waraq_behavior::canvas::CanvasView;
 use waraq_behavior::canvas::zoom::wrapped_canvas;
 use waraq_behavior::kurbo::{Point, Size};
@@ -15,8 +17,6 @@ use waraq_ui::shell::{DocumentWindow, Wrapped};
 use waraq_ui::testing::trial;
 use waraq_ui::testing::windows::FakeSystem;
 use waraq_ui_test_kit::windows::Windows;
-use egui::{Pos2, Rect, Vec2, ViewportCommand, ViewportId, ViewportInfo, pos2, vec2};
-use std::sync::Arc;
 
 /// The window's own minimum, as an app sets it through the fallback layer.
 const MIN: Vec2 = Vec2::new(240.0, 160.0);
@@ -213,9 +213,9 @@ fn a_document_window_at_the_palette_level_stands_above_the_main_window() {
 /// there shows it there: its access node, which tests and assistive tools read its bounds from, moves with the drag.
 #[trial]
 fn a_fallback_document_window_dragged_by_its_title_reports_where_it_went() {
-    use waraq_ui::testing::Fixture;
     use std::cell::Cell;
     use std::rc::Rc;
+    use waraq_ui::testing::Fixture;
 
     let place = Rc::new(Cell::new(Rect::from_min_size(pos2(100.0, 80.0), vec2(400.0, 300.0))));
     let kept = place.clone();
@@ -240,10 +240,10 @@ fn a_fallback_document_window_dragged_by_its_title_reports_where_it_went() {
 /// press on its layer does. Guards against a raise that only asked an OS window for focus, so the layer stayed behind.
 #[trial]
 fn a_raised_fallback_document_window_comes_to_the_front() {
-    use waraq_ui::runtime::overlay;
-    use waraq_ui::testing::Fixture;
     use std::cell::Cell;
     use std::rc::Rc;
+    use waraq_ui::runtime::overlay;
+    use waraq_ui::testing::Fixture;
 
     let (raise, first, top) = (Rc::new(Cell::new(false)), Rc::new(Cell::new(None)), Rc::new(Cell::new(None)));
     let (asked, seen, front) = (raise.clone(), first.clone(), top.clone());
@@ -272,9 +272,9 @@ fn a_raised_fallback_document_window_comes_to_the_front() {
 /// among them, so a raise asked in that pass alone left the window behind the one opened after it.
 #[trial]
 fn a_window_raised_as_the_windows_show_again_comes_to_the_front() {
-    use waraq_ui::testing::Fixture;
     use std::cell::Cell;
     use std::rc::Rc;
+    use waraq_ui::testing::Fixture;
 
     let overlap = pos2(200.0, 200.0);
     let (showing, raise, first, top) = (Rc::new(Cell::new(true)), Rc::new(Cell::new(false)), Rc::new(Cell::new(None)), Rc::new(Cell::new(None)));
@@ -313,10 +313,10 @@ fn a_window_raised_as_the_windows_show_again_comes_to_the_front() {
 /// left the window raised first in front.
 #[trial]
 fn a_window_raised_after_a_carried_raise_comes_in_front_of_it() {
-    use waraq_ui::testing::Fixture;
     use std::cell::{Cell, RefCell};
     use std::collections::HashMap;
     use std::rc::Rc;
+    use waraq_ui::testing::Fixture;
 
     // First and Second overlap at `first_second`, First and Third (which shows later) at `first_third`.
     let (first_second, first_third) = (pos2(300.0, 150.0), pos2(100.0, 220.0));

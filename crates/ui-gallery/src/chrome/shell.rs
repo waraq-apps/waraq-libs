@@ -8,6 +8,9 @@ use super::panels::ThemePanels;
 use super::persist::Persisted;
 use super::variants::{VariantsEvent, VariantsIn};
 use crate::viewer::{Catalog, GalleryCommands, GallerySettings, PanelId, Viewer, Workspace, theme_of};
+use egui::Ui;
+use std::collections::HashSet;
+use std::sync::Arc;
 use waraq_behavior::dock::{PanelState, Workspace as Dock};
 use waraq_theme::AppSizes;
 use waraq_theme_editor::{ThemeSubject, parse_sizes};
@@ -23,9 +26,6 @@ use waraq_ui::runtime::toast::{self, Toast};
 use waraq_ui::shell::AppShell;
 use waraq_ui::shell::app::ShellApp;
 use waraq_ui::shell::embed::CloseDecision;
-use egui::Ui;
-use std::collections::HashSet;
-use std::sync::Arc;
 use web_time::Instant;
 
 /// The viewer as the root window's app.

@@ -85,8 +85,8 @@ fn a_save_goes_to_the_embedding_page_with_save_as_and_records_its_file() -> Resu
     use std::rc::Rc;
     use std::sync::{Arc, Mutex};
 
-    use waraq_host::{Files, PickRequest};
     use js_sys::{Object, Reflect};
+    use waraq_host::{Files, PickRequest};
     use wasm_bindgen::closure::Closure;
 
     use crate::browser_files::BrowserFiles;

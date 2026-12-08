@@ -1,5 +1,7 @@
 //! [`PathField`]: a labelled path with a Browse button that opens a picker through `host.files()`.
 
+use egui::{Response, Ui};
+use std::path::Path;
 use waraq_behavior::{EditEvent, Mixed};
 use waraq_host::target::Caps;
 use waraq_host::{PickId, PickRequest};
@@ -7,8 +9,6 @@ use waraq_ui::contract::{Bind, Held, NoValue, Outcome, ShowContainer as _, Valid
 use waraq_ui::form::Field;
 use waraq_ui::patterns::form_dialogs::PathRow;
 use waraq_ui::runtime::env::{Env, Label, Message};
-use egui::{Response, Ui};
-use std::path::Path;
 
 waraq_ui::words! {
     /// The words of the path field.

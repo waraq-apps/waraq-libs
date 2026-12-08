@@ -1,13 +1,13 @@
 //! The Brush Settings panel frame ([`BrushSettingsPanel`]).
 
+use egui::{Response, Ui};
+use std::hash::Hash;
 use waraq_behavior::{ColumnWidth, IconId, Mixed, Value};
 use waraq_ui::buttons::IconButton;
 use waraq_ui::contract::{Bind, BodyCx, Outcome, Props as _, Scroll, Show as _, ShowContainer as _, clicked};
 use waraq_ui::display::Divider;
 use waraq_ui::layout_components::{Grid, Row, Stack};
 use waraq_ui::runtime::env::{Env, Label};
-use egui::{Response, Ui};
-use std::hash::Hash;
 
 use super::preview::BrushStrokeStrip;
 use super::sections::{BrushSection, BrushSectionEvent, BrushSectionKind, BrushSectionList};

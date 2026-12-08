@@ -1,8 +1,8 @@
 //! The data a histogram draws: channels, bins and how tall they are drawn.
 
+use egui::Color32;
 use waraq_theme::Rgba;
 use waraq_ui::style::{StyleColor, StyleCx};
-use egui::Color32;
 
 /// The colour of a channel in curves and histograms: a data token.
 ///

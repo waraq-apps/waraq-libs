@@ -6,9 +6,9 @@ use crate::list::{ListRow, ToggleCell};
 use crate::testing::pointer::{moved, secondary};
 use crate::testing::{Drive, Fixture, StoryData, StoryOutput, story};
 use crate::text::TextField;
+use egui::Ui;
 use waraq_behavior::{ColumnKey, ColumnWidth, DisplayOrder, ItemSource, Selection};
 use waraq_i18n::{AgeStyle, FileSize, SizeUnit};
-use egui::Ui;
 
 const NAME: ColumnKey = ColumnKey::new("name");
 const PAGES: ColumnKey = ColumnKey::new("pages");

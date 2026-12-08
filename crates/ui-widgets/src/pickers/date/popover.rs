@@ -14,10 +14,10 @@ use crate::popover::PopoverOutput;
 use crate::runtime::env::Label;
 use crate::runtime::overlay::CloseReason;
 use crate::style::{ComponentStyle, StyleCx, SurfaceKind};
-use waraq_behavior::{EditEvent, Metrics, Mixed, Sense};
-use waraq_i18n::{DateFormat, Weekday};
 use egui::{Response, Ui};
 use std::sync::Arc;
+use waraq_behavior::{EditEvent, Metrics, Mixed, Sense};
+use waraq_i18n::{DateFormat, Weekday};
 
 /// The style of a calendar popover: the surface comes from the container.
 #[derive(Clone, Debug, Default, PartialEq, ComponentStyle)]

@@ -1,12 +1,12 @@
 //! What the connector tool and the connector handles paint over the document: the route, the end and
 //! bend handles and the attach points of a target. Painting functions over `Draw`, `pub(crate)`.
 
+use egui::Pos2;
+use kurbo::{BezPath, Point};
 use waraq_behavior::CanvasView;
 use waraq_ui::canvas_controls::path_runs;
 use waraq_ui::primitives::{Draw, PaintShape, StrokeWidth};
 use waraq_ui::style::{StyleColor, StyleCx};
-use egui::Pos2;
-use kurbo::{BezPath, Point};
 
 use super::ConnectionTarget;
 use super::place::visible_bends;

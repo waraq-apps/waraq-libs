@@ -1,7 +1,7 @@
 //! Tests of artboard rectangles.
 
-use waraq_ui::testing::trial;
 use kurbo::{Rect, Vec2};
+use waraq_ui::testing::trial;
 
 use super::artboard::resized_rect;
 

@@ -13,11 +13,11 @@ use crate::runtime::commands::{CommandRef, FireSource, ResolvedCommand};
 use crate::runtime::env::Label;
 use crate::runtime::frame;
 use crate::style::{ComponentStyle, Flags, IconLook, StyleCx, SurfaceLook, TextLook, TypeRole};
+use egui::{Context, Id, Rect, Response, Vec2, pos2};
+use std::borrow::Cow;
 use waraq_behavior::{ColumnKey, Flow, IconId, Insets, Metrics, NavMove, PartKey, Proposal, Sense};
 use waraq_keymap::mnemonic;
 use waraq_theme::{Contrast, MenuTint, Rgba, States};
-use egui::{Context, Id, Rect, Response, Vec2, pos2};
-use std::borrow::Cow;
 
 use super::level::{MenuLevel, ValueMark};
 

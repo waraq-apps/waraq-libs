@@ -43,9 +43,9 @@ use crate::layout_components::Stack;
 use crate::notices::{Notice, NoticeAction};
 use crate::runtime::env::Env;
 use crate::runtime::windows::WindowHost;
+use egui::Ui;
 use waraq_i18n::FileSize;
 use waraq_theme::variant::Tone;
-use egui::Ui;
 
 waraq_ui::words! {
     /// The words of Language packs. `{size}` is a pack's size ("1.9 MB"), `{error}` a failure as [`shown_error`]

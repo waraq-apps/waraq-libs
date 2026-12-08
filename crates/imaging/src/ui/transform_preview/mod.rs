@@ -27,6 +27,8 @@ pub(crate) mod stories;
 mod styled;
 mod textures;
 
+use egui::epaint::Vertex;
+use egui::{Color32, Mesh, Response, Shape, TextureId};
 use waraq_behavior::kurbo::Point;
 use waraq_behavior::{CanvasView, Input, Metrics};
 use waraq_ui::canvas::canvas_space;
@@ -34,8 +36,6 @@ use waraq_ui::contract::{Access, Common, Component, Cx, MeasureCx, PaintUi, Prop
 use waraq_ui::primitives::{ContentPainterCx, PaintSlot};
 use waraq_ui::runtime::env::Label;
 use waraq_ui::style::{ComponentStyle, StyleCx};
-use egui::epaint::Vertex;
-use egui::{Color32, Mesh, Response, Shape, TextureId};
 
 use maps::clip_to_canvas;
 pub use maps::{PreviewMap, PreviewMesh};

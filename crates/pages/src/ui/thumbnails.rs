@@ -24,6 +24,7 @@
 pub(crate) mod stories;
 
 use super::view::PageSource;
+use egui::{Id, Pos2, Response, Ui};
 use waraq_behavior::{CopyKeys, EditEvent, IconId, MiddleButton, Selection, SelectionChange, SelectionModel as _, keyed};
 use waraq_ui::contract::{
     Bind, CollectionEvent, ContextMenuRequest, DropAt, DropKind, DropPlace, IdSource, NoValue, OsFiles, Outcome, PendingDrop, Props as _,
@@ -38,7 +39,6 @@ use waraq_ui::style::DataColor;
 use waraq_ui::tile_grid::{
     CaptionPlace, GridEvent, GridZoom, TailRow, ThumbnailSlider, Tile, TileActionPlace, TileGrid, TileGroup, TileMark, TilePartEvent, TileZoom,
 };
-use egui::{Id, Pos2, Response, Ui};
 
 /// The thumbnail zoom: 0.5 to 1.5 of the card thumbnail in steps of 0.25, 1 by default (PdfWaraq's
 /// `THUMBNAIL_ZOOM_RANGE` and its minus and plus step). The size row's [`ThumbnailSlider`] and the grid's zoom keys

@@ -4,6 +4,7 @@
 use std::path::PathBuf;
 use std::sync::{Arc, Mutex};
 
+use egui::{Id, Response, Ui};
 use waraq_behavior::{Metrics, PressPhase, Sense};
 use waraq_host::{ManualJobs, Wake};
 use waraq_ui::contract::{
@@ -14,7 +15,6 @@ use waraq_ui::layout_components::Stack;
 use waraq_ui::runtime::env::Label;
 use waraq_ui::style::{ComponentStyle, StyleCx};
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::{Id, Response, Ui};
 
 use super::{PlacesEvent, PlacesTree};
 use crate::places::{FakeDirectories, FolderCache, PlaceGroupKind, Places, PlacesInput, PlacesSettings, StandardFolder, Volume};

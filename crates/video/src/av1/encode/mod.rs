@@ -26,13 +26,13 @@ mod large;
 pub use large::{BufferedPacket, LargeEncoder};
 
 use bitw::obu;
-use waraq_media::bitstream::BitWriter;
-use waraq_media::isobmff::Av1Config;
-use waraq_media::{CodecId, CodecParams};
 use decide::{Decider, FrameGeom, RefFrame};
 use loopfilter::{LfInfo, loop_filter};
 use pred::Plane;
 use tables::AC_QLOOKUP;
+use waraq_media::bitstream::BitWriter;
+use waraq_media::isobmff::Av1Config;
+use waraq_media::{CodecId, CodecParams};
 use writer::TileWriter;
 
 /// Rate control.

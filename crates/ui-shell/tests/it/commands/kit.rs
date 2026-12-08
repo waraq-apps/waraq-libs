@@ -1,10 +1,10 @@
 //! Components and command sets for the command trials.
 
+use egui::{Response, Vec2};
 use waraq_behavior::{Metrics, Sense};
 use waraq_ui::contract::{CommandSet, Common, Component, Container, ContainerProps, Cx, Role};
 use waraq_ui::runtime::commands::CommandScope;
 use waraq_ui::style::{ComponentStyle, StyleCx};
-use egui::{Response, Vec2};
 
 /// A style with a fixed size.
 #[derive(Clone, Debug, Default, PartialEq, ComponentStyle)]

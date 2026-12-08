@@ -1,6 +1,9 @@
 //! `BodyLayout` under direction: the physical layouts, measured `Row` placement and the `Grid` cursor; a content-sized
 //! column's held children, a spread row's room and the end region's line.
 
+use egui::{Rect, Response, Ui, Vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::{ColumnWidth, Insets, Metrics, Proposal, Sense};
 use waraq_ui::contract::{
     BodyCx, Common, Component, Container, ContainerProps, Cx, EndRegion, MeasureCx, MemoProps, MemoView, Props as _, Role, Show as _,
@@ -12,9 +15,6 @@ use waraq_ui::style::{ComponentStyle, StyleCx};
 use waraq_ui::testing::layout::{Block, body};
 use waraq_ui::testing::{Fixture, Frames, audit_replays, is_measuring, trial};
 use waraq_ui_test_kit::contract::{Panel, PlainStyle, Probe, Seen};
-use egui::{Rect, Response, Ui, Vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 /// Half a pixel at the scales the box runs.
 const SLACK: f32 = 0.5;

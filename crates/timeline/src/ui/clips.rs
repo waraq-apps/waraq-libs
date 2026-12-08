@@ -6,6 +6,7 @@
 
 use std::rc::Rc;
 
+use egui::{CornerRadius, Pos2, Rect, pos2};
 use waraq_behavior::{CursorIcon, HitLevel, HitPriority, Intent, MarqueeSelect, PartKey, PartRef, PointerButton, PressPhase, SelectionChange, Sense};
 use waraq_theme::Opacity;
 use waraq_ui::contract::{
@@ -13,7 +14,6 @@ use waraq_ui::contract::{
 };
 use waraq_ui::primitives::{ContentPainterCx, PaintShape, StrokeWidth, TextRun};
 use waraq_ui::style::{DataColor, Stateful, States, StyleColor, StyleCx, TypeRole};
-use egui::{CornerRadius, Pos2, Rect, pos2};
 
 use super::{TimeAxis, label_palette};
 use crate::clips::{ClipEdge, ClipEdit, EdgeZones, SnapTargets, TrimKind, edge_at, edge_zone, selection_trim, snap_time};

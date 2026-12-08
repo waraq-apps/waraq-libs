@@ -3,12 +3,12 @@
 use std::borrow::Cow;
 use std::sync::Arc;
 
+use egui::{Color32, Vec2};
 use waraq_behavior::Sense;
 use waraq_ui::contract::{Common, Component, Cx, DisabledLook, MeasureCx, PaintUi, Props as _, Role};
 use waraq_ui::fonts::FontRef;
 use waraq_ui::runtime::env::Label;
 use waraq_ui::style::{ComponentStyle, DataColor, Metrics, StyleColor, StyleCx};
-use egui::{Color32, Vec2};
 
 use crate::Catalog;
 use crate::FaceInfo;

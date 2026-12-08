@@ -1,14 +1,14 @@
 //! The preview's zoom row and the picture point a click reports.
 
+use egui::load::SizedTexture;
+use egui::{Key, Modifiers, Pos2, TextureId, Vec2, pos2, vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::CanvasTransform;
 use waraq_ui::contract::Show as _;
 use waraq_ui::patterns::form_dialogs::{PreviewPane, PreviewView, PreviewZoom};
 use waraq_ui::runtime::env::{ZoomPrecision, with_env};
 use waraq_ui::testing::{Fixture, trial};
-use egui::load::SizedTexture;
-use egui::{Key, Modifiers, Pos2, TextureId, Vec2, pos2, vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 /// Zooms closer than this are the same zoom.
 const SAME: f32 = 1e-4;

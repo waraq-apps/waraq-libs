@@ -1,7 +1,7 @@
 //! Hostile inputs must produce `Err` (or a best-effort `Ok`), never a panic.
 
-use waraq_audio::{AudioBuffer, AudioError, BitDepth, CodecId, Container, EncodeFormat, EncodeOptions, decode, detect_container, encode, probe};
 use proptest::prelude::*;
+use waraq_audio::{AudioBuffer, AudioError, BitDepth, CodecId, Container, EncodeFormat, EncodeOptions, decode, detect_container, encode, probe};
 
 fn small(format: EncodeFormat, depth: BitDepth, channels: usize) -> Vec<u8> {
     let mut b = AudioBuffer::new(44_100, channels as u16, 300);

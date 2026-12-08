@@ -20,11 +20,11 @@ use crate::runtime::windows::{self, WindowAction, WindowHost};
 use crate::shell::app_shell::RegionBody;
 use crate::shell::{Caption, CaptionButton, CaptionIcons, Frame, ShellWords, SlotSize};
 use crate::style::{StyleCx, SurfaceKind};
+use egui::{Rect, Response, Ui};
+use std::sync::Arc;
 use waraq_behavior::{PartKey, Sense};
 use waraq_host::target::{DoubleClick, WindowState};
 use waraq_window::desktop::Desktop;
-use egui::{Rect, Response, Ui};
-use std::sync::Arc;
 
 /// What a title bar reports: the caption clicked and whether the window was asked to close.
 #[derive(Debug)]

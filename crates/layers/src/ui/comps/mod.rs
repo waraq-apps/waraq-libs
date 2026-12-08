@@ -12,11 +12,11 @@ pub use words::LayerCompsWords;
 
 use std::cell::RefCell;
 
+use egui::Ui;
 use waraq_ui::contract::{Bind, Show as _, ShowContainer as _, SweepApply};
 use waraq_ui::display::{Shade, Text};
 use waraq_ui::layout_components::Stack;
 use waraq_ui::runtime::env::{Env, Label};
-use egui::Ui;
 
 /// What a layer comp records of a layer: the options a comp row toggles.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]

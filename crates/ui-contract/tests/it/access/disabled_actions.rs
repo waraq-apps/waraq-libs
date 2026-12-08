@@ -1,15 +1,15 @@
 //! A disabled node offers no action that would act on it: no Expand or Collapse, no context menu, no value step and no
 //! custom action, on a component's own node and on its sub-nodes, while it still reports its state.
 
+use egui::{Id, Vec2};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_behavior::PartKey;
 use waraq_ui::contract::{Access, Common, Component, Cx, MeasureCx, Name, Numeric, Overlays as _, Props as _, Role, Show as _, Trigger};
 use waraq_ui::style::StyleCx;
 use waraq_ui::testing::access::Declared;
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui_test_kit::contract::PlainStyle;
-use egui::{Id, Vec2};
-use std::cell::Cell;
-use std::rc::Rc;
 
 const SECTION: PartKey = PartKey::new("section");
 const KNOB: PartKey = PartKey::new("knob");

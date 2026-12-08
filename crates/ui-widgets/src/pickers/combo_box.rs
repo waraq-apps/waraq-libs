@@ -21,9 +21,9 @@ use crate::primitives::{TextKey, TextOptions, TextRun};
 use crate::runtime::env::Label;
 use crate::runtime::overlay::CloseReason;
 use crate::text::{Adornment, place, reserve};
+use egui::{Rect, Response, Vec2};
 use waraq_behavior::{HitLevel, HitPriority, NavMove, PartKey, PlainText, Preview, Proposal, Selection, Sense};
 use waraq_i18n::matcher::Matcher;
-use egui::{Rect, Response, Vec2};
 
 /// The text part.
 const TEXT: PartKey = PartKey::new("text");

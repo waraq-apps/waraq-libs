@@ -1,6 +1,9 @@
 //! Memoized views and the framework inputs they read outside their props (`runtime::inputs`): a change of one runs
 //! only the views that read it. Count trials, as relations: how views took part in a pass (`last_pass_memo_runs`).
 
+use egui::{Context, Key, Modifiers, Pos2, Rect, Ui, Vec2, ViewportInfo};
+use std::cell::Cell;
+use std::sync::Arc;
 use waraq_keymap::Overrides;
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{ContainerProps, MemoProps, MemoView, Props as _, Scroll, Show as _, ShowContainer as _, Sizing};
@@ -13,9 +16,6 @@ use waraq_ui::testing::layout::{in_region, scroll_anchor, scroll_area};
 use waraq_ui::testing::{Frames, MemoRun, last_pass_memo_runs, trial};
 use waraq_ui_test_kit::body::Slab;
 use waraq_ui_test_kit::windows::Windows;
-use egui::{Context, Key, Modifiers, Pos2, Rect, Ui, Vec2, ViewportInfo};
-use std::cell::Cell;
-use std::sync::Arc;
 
 /// Idle frames that settle every view after a change, hover fades included.
 const SETTLE: usize = 30;

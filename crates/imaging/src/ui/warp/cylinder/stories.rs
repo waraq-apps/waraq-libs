@@ -1,9 +1,9 @@
 //! Stories of the cylinder editor over a cylinder mesh built from its values.
 
+use egui::{Ui, vec2};
 use waraq_behavior::kurbo::Point;
 use waraq_ui::contract::{Bind, Show as _};
 use waraq_ui::testing::{Drive, Grip, StoryData, StoryOutput, story};
-use egui::{Ui, vec2};
 
 use crate::ui::transform_preview::PreviewMap;
 use crate::ui::transform_preview::stories::{Document, Zoom, draw};

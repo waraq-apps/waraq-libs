@@ -8,12 +8,12 @@ use std::rc::Rc;
 use std::sync::Arc;
 use std::time::Duration;
 
+use raw_window_handle::{DisplayHandle, HandleError, HasDisplayHandle, HasWindowHandle, WindowHandle};
+use serde_json::Value;
 use waraq_browse::places::{FakeDirectories, FolderCache, StandardFolder};
 use waraq_host::{Files as _, ManualJobs, PickRequest, Picked, Wake};
 use waraq_ui::dialog::{DialogHost, DialogResult};
 use waraq_ui::testing::{Fixture, trial};
-use raw_window_handle::{DisplayHandle, HandleError, HasDisplayHandle, HasWindowHandle, WindowHandle};
-use serde_json::Value;
 
 use super::{ChooserWords, FileChooser};
 use crate::Answer;

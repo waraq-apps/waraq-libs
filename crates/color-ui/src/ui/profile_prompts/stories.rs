@@ -1,10 +1,10 @@
 //! Stories of the profile prompts.
 
 use super::{ProfileMismatchDialog, ProfileMode, ProfileQuestion};
+use egui::Ui;
 use waraq_ui::dialog::stories::hosted;
 use waraq_ui::dialog::{DialogStack, StackDialog as _};
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
 
 fn shown(ui: &mut Ui, mut dialog: ProfileMismatchDialog) -> StoryOutput {
     let mut stack = DialogStack::default();

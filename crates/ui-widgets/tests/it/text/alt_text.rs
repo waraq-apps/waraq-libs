@@ -1,13 +1,13 @@
 //! `AltTextField`: the box and the check are named, typing commits the description, and the check marks every
 //! target decorative, which disables the box without clearing its text.
 
+use egui::{Key, Modifiers};
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_behavior::Mixed;
 use waraq_ui::contract::{Bind, Role, Show as _};
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui::text::{AltText, AltTextField};
-use egui::{Key, Modifiers};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 const PROMPT: &str = "Describe this object";
 

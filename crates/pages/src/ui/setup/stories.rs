@@ -3,12 +3,12 @@
 use super::{PageLayoutMenus, PageSetupDialog};
 use crate::setup::PageSetup;
 use crate::setup::{DocumentGrid, GridKind};
+use egui::Ui;
 use waraq_ui::buttons::{Button, IconButton};
 use waraq_ui::contract::{Bind, Props as _, Show as _, clicked};
 use waraq_ui::dialog::HeldAnswer;
 use waraq_ui::runtime::env::{Label, UnitKind};
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
 
 #[story(PageSetupDialog<'static>, covers = [], drive = Drive::Never)]
 fn page_setup(ui: &mut Ui, data: &mut StoryData) -> StoryOutput {

@@ -11,9 +11,9 @@
 use super::{DIRECTIONAL, IconSet, find, svg};
 use crate::primitives::svg_tree;
 use crate::testing::trial;
+use std::collections::BTreeMap;
 use waraq_svg::tree::usvg::tiny_skia_path::{self, PathSegment, Transform};
 use waraq_svg::tree::usvg::{Group, Node, Path};
-use std::collections::BTreeMap;
 
 /// How far an edge may drift from an axis, in the coordinates the drawing renders in, for the trial to count it as
 /// along that axis.

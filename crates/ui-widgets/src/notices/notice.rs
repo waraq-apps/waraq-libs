@@ -12,10 +12,10 @@ use crate::primitives::{HAlign, IconSpec, TextRun, Wrap};
 use crate::runtime::commands::CommandRef;
 use crate::runtime::env::{EnvView, Label};
 use crate::style::{ComponentStyle, FocusLook, IconLook, Insets, StyleColor, StyleCx, SurfaceKind, SurfaceLook, TextLook, TypeRole, UiTokens};
+use egui::{Align, Pos2, Rect, Response, Vec2};
 use waraq_behavior::{Flow, IconId, Metrics, NavShape, PartKey, Proposal, Roving, Sense};
 use waraq_i18n::Format;
 use waraq_theme::{Rgba, Stateful, States, Variant, variant::Tone};
-use egui::{Align, Pos2, Rect, Response, Vec2};
 
 /// Where a notice sits and how much room it takes.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]

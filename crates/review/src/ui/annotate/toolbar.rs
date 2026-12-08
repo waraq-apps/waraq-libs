@@ -1,5 +1,6 @@
 //! The annotation toolbar: [`AnnotationToolbar`] and its style controls.
 
+use egui::{Response, Ui};
 use waraq_behavior::Mixed;
 use waraq_ui::bars::{Bar, BarKind};
 use waraq_ui::choice::{RadioGroup, Swatch};
@@ -10,7 +11,6 @@ use waraq_ui::popover::Popover;
 use waraq_ui::rails::{FlyoutButton, LastUsed, RailTool, SlotId, ToolSlot, remembered, shown_tool};
 use waraq_ui::runtime::env::Env;
 use waraq_ui::text::NumberField;
-use egui::{Response, Ui};
 
 use super::tool::srgba;
 use super::{AnnotateCommand, AnnotateTool, AnnotateWords, PALETTE};

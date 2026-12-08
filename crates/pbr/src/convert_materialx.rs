@@ -1,9 +1,9 @@
 //! The conversion from a `waraq_materialx::StrictMaterial`: an OpenPBR Surface, Standard Surface
 //! or glTF PBR shader with its resolved inputs.
 
+use std::collections::HashSet;
 use waraq_materialx::{Resolved, Shader, StrictMaterial};
 use waraq_texture::srgb_to_linear;
-use std::collections::HashSet;
 
 use crate::surface::{
     AlphaMode, Clearcoat, Conversion, ConversionReport, ConvertError, FINITE, NON_NEGATIVE, ReportItem, Sheen, Surface, TextureBinding,

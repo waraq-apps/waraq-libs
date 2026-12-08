@@ -1,6 +1,13 @@
 //! The hosted form dialogs on a `DialogHost`: each opens there, its Cancel reaches the app, and it opens again after
 //! closing; OK answers with the dialog's own result type.
 
+use egui::{Key, Modifiers, Vec2};
+use serde_json::{Value, json};
+use std::cell::RefCell;
+use std::fmt::Debug;
+use std::path::PathBuf;
+use std::rc::Rc;
+use std::sync::{Arc, Mutex};
 use waraq_behavior::PixelSize;
 use waraq_ui::contract::{Bind, Role};
 use waraq_ui::dialog::{Alert, DialogHost, DialogResult, HeldOk, HostedAlert, StackDialog};
@@ -13,13 +20,6 @@ use waraq_ui::patterns::form_dialogs::{
 use waraq_ui::runtime::env::UnitKind;
 use waraq_ui::runtime::measure;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Key, Modifiers, Vec2};
-use serde_json::{Value, json};
-use std::cell::RefCell;
-use std::fmt::Debug;
-use std::path::PathBuf;
-use std::rc::Rc;
-use std::sync::{Arc, Mutex};
 
 const PICTURE: PixelSize = PixelSize::new(1600, 900);
 

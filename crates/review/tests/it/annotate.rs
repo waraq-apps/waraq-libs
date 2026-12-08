@@ -1,5 +1,8 @@
 //! The annotation tool on a canvas: the Eraser, drawing, placing, the slips and the selection rules.
 
+use egui::epaint::ColorMode;
+use egui::{Color32, Event, Key, Modifiers, PointerButton, Pos2, Rect as ScreenRect, Shape, vec2};
+use kurbo::{Point, Rect, Vec2};
 use waraq_behavior::{CancelReason, CanvasView, EditEvent};
 use waraq_keymap::Mods;
 use waraq_review::annotate::{Annotation, AnnotationEdit, AnnotationId, AnnotationKind, AnnotationTool, HandleRule, SLIP_MOVE, ShiftLock};
@@ -8,9 +11,6 @@ use waraq_review::ui::annotate::{
 };
 use waraq_review::ui::{AnnotateTool, AnnotateWords};
 use waraq_ui::testing::{ToolFixture, pointer, trial};
-use egui::epaint::ColorMode;
-use egui::{Color32, Event, Key, Modifiers, PointerButton, Pos2, Rect as ScreenRect, Shape, vec2};
-use kurbo::{Point, Rect, Vec2};
 
 /// Frames past the double-click time (0.3 s at 1/60 s a frame), so the next press is a click of its own.
 const PAST_DOUBLE_CLICK: usize = 20;

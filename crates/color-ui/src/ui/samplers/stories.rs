@@ -1,6 +1,7 @@
 //! Stories of `ColorSamplerMarks` and `SamplerOptions`.
 
 use super::{ColorSamplerMarks, ColorSamplers, SamplerCache, SamplerCarry, SamplerOptions, SamplerReadouts};
+use egui::{Color32, Ui};
 use waraq_behavior::CanvasView;
 use waraq_behavior::kurbo::Point;
 use waraq_theme::{Hsb, Srgba};
@@ -10,7 +11,6 @@ use waraq_ui::contract::{Show as _, ShowContainer as _};
 use waraq_ui::runtime::env::Env;
 use waraq_ui::testing::canvas_story::{StoryPicture, show_document};
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, stage_fitting, story};
-use egui::{Color32, Ui};
 
 waraq_ui::words! {
     /// The readout of the sampler story.

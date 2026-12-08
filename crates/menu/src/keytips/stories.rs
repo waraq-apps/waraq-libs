@@ -3,6 +3,7 @@
 
 use std::sync::Arc;
 
+use egui::{Id, Key, Modifiers, Ui};
 use waraq_theme::ControlSize;
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{CommandSet, Props as _, Show as _, ShowContainer as _};
@@ -11,7 +12,6 @@ use waraq_ui::runtime::commands::CommandRef;
 use waraq_ui::runtime::env::Label;
 use waraq_ui::runtime::inspect::{self, Recorded};
 use waraq_ui::testing::{Drive, Fixture, StoryData, StoryOutput, story};
-use egui::{Id, Key, Modifiers, Ui};
 
 use super::{KeytipControl, Keytips};
 

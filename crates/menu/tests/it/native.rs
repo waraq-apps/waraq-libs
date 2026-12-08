@@ -7,6 +7,7 @@ use std::rc::Rc;
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
+use egui::{Key, Modifiers};
 use waraq_behavior::{EditCommand, Input, Intent};
 use waraq_keymap::Mods;
 use waraq_menu::{
@@ -27,7 +28,6 @@ use waraq_ui::testing::{Frames, trial};
 use waraq_ui::text::SelectableText;
 use waraq_ui_test_kit::contract::PlainStyle;
 use waraq_ui_test_kit::windows::Windows;
-use egui::{Key, Modifiers};
 
 use crate::sample::{chord, cmd, held, sample, typing};
 

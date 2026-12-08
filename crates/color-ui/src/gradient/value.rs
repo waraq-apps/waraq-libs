@@ -2,8 +2,8 @@
 
 use std::borrow::Cow;
 
-use waraq_theme::Srgba;
 use serde::{Deserialize, Serialize};
+use waraq_theme::Srgba;
 
 /// How a gradient's opacity is stored, which decides the rows of its stop bar.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]

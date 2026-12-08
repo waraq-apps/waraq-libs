@@ -10,10 +10,10 @@ use crate::menu::PanelRow;
 use crate::patterns::presets::{PresetPanelMenu, PresetView};
 use crate::tabs::PanelTabLook;
 use crate::testing::{Drive, StoryData, StoryOutput, story};
-use waraq_behavior::dock::{Column, DockEdge, Floating, Group, Layout, Node, Permissions, SplitSize, Workspace};
-use waraq_behavior::{Axis, IconId, Proposal};
 use egui::{Pos2, Rect, Ui};
 use std::sync::{Arc, LazyLock};
+use waraq_behavior::dock::{Column, DockEdge, Floating, Group, Layout, Node, Permissions, SplitSize, Workspace};
+use waraq_behavior::{Axis, IconId, Proposal};
 
 const LAYERS: usize = 0;
 const CHANNELS: usize = 1;

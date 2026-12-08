@@ -7,8 +7,8 @@
 
 use crate::common;
 use common::tiffgen::*;
-use waraq_image_codecs::*;
 use std::time::Instant;
+use waraq_image_codecs::*;
 
 const W: u32 = 6336;
 const H: u32 = 4752;

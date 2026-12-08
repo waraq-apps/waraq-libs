@@ -37,8 +37,8 @@
 //! `MapPointsV` / `MapPointsH` is below 256 (their product is at most `MAX_TABLES`, 4096), so swapped
 //! it is at least 2^24 and the size checks reject it. We write in the file's byte order.
 
-use waraq_tiff::ByteOrder;
 use serde::{Deserialize, Serialize};
+use waraq_tiff::ByteOrder;
 
 /// Upper bound on `MapPointsV × MapPointsH` (Apple uses 6 × 8).
 const MAX_TABLES: usize = 1 << 12;

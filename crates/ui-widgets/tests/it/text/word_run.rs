@@ -1,13 +1,13 @@
 //! The word run's keys and picks.
 
+use egui::{Key, Modifiers, Vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_ui::contract::{Bind, Show as _};
 use waraq_ui::testing::focus::key_release;
 use waraq_ui::testing::input::key_press;
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui::text::{RunWord, WordRun, WordState};
-use egui::{Key, Modifiers, Vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 const WORDS: [&str; 9] = ["The", "quick", "brown", "fox", "jumps", "over", "the", "lazy", "dog"];
 

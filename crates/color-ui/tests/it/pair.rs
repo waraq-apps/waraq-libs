@@ -5,6 +5,7 @@
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
+use egui::{Key, Modifiers, Rect, Ui, Vec2, vec2};
 use waraq_behavior::Mixed;
 use waraq_color_ui::ui::{PairWell, SwatchPair, SwatchPairOutput, Well};
 use waraq_theme::{Srgba, ThemeId};
@@ -13,7 +14,6 @@ use waraq_ui::contract::{Bind, Role, Show as _, ShowContainer as _};
 use waraq_ui::primitives::MixedMark;
 use waraq_ui::testing::pointer::moved;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Key, Modifiers, Rect, Ui, Vec2, vec2};
 
 /// Where a click lands on the primary well in theme `theme`: at the well's middle and just inside the corner of its
 /// square. Each is the well the click reached, if any.

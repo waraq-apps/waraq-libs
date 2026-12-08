@@ -29,13 +29,13 @@ pub(crate) mod panel;
 #[cfg(feature = "ui")]
 pub mod picker;
 
-pub use waraq_font_catalog;
-pub use waraq_font_catalog::{Catalog, FaceInfo, FontEnv, Source};
 #[cfg(feature = "ui")]
 pub use panel::{
     CATALOGS, FontSources, FontSourcesOutput, FontsBrowseWords, FontsCommand, FontsPanel, FontsPanelOutput, FontsPanelSettings, FontsPanelView,
     FontsPanelWords, Options, Preset, Tab, install_interface_fonts,
 };
+pub use waraq_font_catalog;
+pub use waraq_font_catalog::{Catalog, FaceInfo, FontEnv, Source};
 
 /// The registered stories and trials of this crate.
 #[cfg(feature = "screen-testing")]

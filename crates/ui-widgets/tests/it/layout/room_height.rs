@@ -3,6 +3,9 @@
 //! taller takes the room, in the measuring run and in the real run. A filling panel whose content outgrows the room
 //! takes the room and shares it between its list and the bar under it.
 
+use egui::{Rect, Ui, Vec2};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_behavior::{DisplayOrder, ItemSource};
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{Bind, Props as _, Scroll, Show as _, ShowCollection as _, ShowContainer as _};
@@ -10,9 +13,6 @@ use waraq_ui::layout_components::Stack;
 use waraq_ui::list::{List, ListRow};
 use waraq_ui::testing::{Fixture, forget_measurements, last_pass_measuring_runs, measured_contributions, trial};
 use waraq_ui::value_drag::Slider;
-use egui::{Rect, Ui, Vec2};
-use std::cell::Cell;
-use std::rc::Rc;
 
 const TOLERANCE: f32 = 0.5;
 

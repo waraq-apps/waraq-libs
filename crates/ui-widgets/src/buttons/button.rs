@@ -11,6 +11,9 @@ use crate::primitives::{HAlign, IconSpec, PaintShape, Wrap};
 use crate::runtime::commands::{CommandRef, ResolvedCommand};
 use crate::runtime::env::Label;
 use crate::style::{ComponentStyle, DataColor, FocusLook, IconLook, Ink, StyleColor, StyleCx, SurfaceLook, TextLook, TypeRole};
+use egui::{Color32, Rect, Response, Vec2};
+use std::ops::Deref;
+use std::sync::Arc;
 use waraq_behavior::{Insets, Metrics, PartKey, PointerButton, PressPhase, Proposal, Sense};
 use waraq_host::target::Os;
 use waraq_keymap::{Mods, Trigger};
@@ -18,9 +21,6 @@ use waraq_theme::{
     Rgba, Stateful, Variant,
     variant::{Emphasis, Tone},
 };
-use egui::{Color32, Rect, Response, Vec2};
-use std::ops::Deref;
-use std::sync::Arc;
 
 /// The part a loading button shows its spinner in.
 const SPINNER: PartKey = PartKey::new("spinner");

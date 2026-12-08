@@ -1,4 +1,7 @@
 use super::kit::{Count, Dismissed, ROW_H, RowOut};
+use egui::{Id, Rect, Ui, Vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::{Axis, ItemSource, Selection, SpanLayout};
 use waraq_ui::contract::{
     Bind, BindMut, Collection, CollectionProps, CollectionResponse, Common, Component, ContainerProps, Cx, MeasureCx, Props as _, Role, SelectMode,
@@ -8,9 +11,6 @@ use waraq_ui::runtime::access::{Access, Numeric};
 use waraq_ui::style::StyleCx;
 use waraq_ui::testing::{Frames, pointer, trial};
 use waraq_ui_test_kit::contract::PlainStyle;
-use egui::{Id, Rect, Ui, Vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 const MEMBER_W: f32 = 120.0;
 type NestedSizes = Rc<Cell<Option<[Vec2; 3]>>>;

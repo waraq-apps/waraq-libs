@@ -1,5 +1,8 @@
 //! [`HostedAdjustDialog`]: an Image › Adjustments dialog on the dialog host, around any adjustment editor.
 
+use egui::{Context, Ui};
+use serde::Serialize;
+use serde::de::DeserializeOwned;
 use waraq_behavior::{GestureId, Value};
 use waraq_ui::contract::{Bind, Sampler as _};
 use waraq_ui::dialog::{
@@ -8,9 +11,6 @@ use waraq_ui::dialog::{
 use waraq_ui::patterns::form_dialogs::FormDialog;
 use waraq_ui::runtime::env::Label;
 use waraq_ui::runtime::memory::SaveKey;
-use egui::{Context, Ui};
-use serde::Serialize;
-use serde::de::DeserializeOwned;
 
 use super::{AdjustContext, LevelsClip, TonePicker};
 

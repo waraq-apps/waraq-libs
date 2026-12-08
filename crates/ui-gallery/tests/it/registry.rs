@@ -1,7 +1,7 @@
 //! The gallery registry must follow its manifest's suite dependencies.
 
-use waraq_ui::testing::trial;
 use std::collections::BTreeSet;
+use waraq_ui::testing::trial;
 
 fn suite_dependencies(table: &toml::Table, found: &mut BTreeSet<String>) {
     for (name, value) in table {

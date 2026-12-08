@@ -6,10 +6,10 @@
 
 use super::mpegts_mux;
 
-use waraq_media::mpegts;
-use waraq_media::mpegts::mux::{Av1Config, Codec, Config, Error, Frame, MAX_PCR_DELAY, MAX_PCR_INTERVAL, Muxer, OpusMapping, OpusTrim, Stream};
 use mpegts_mux::*;
 use proptest::prelude::*;
+use waraq_media::mpegts;
+use waraq_media::mpegts::mux::{Av1Config, Codec, Config, Error, Frame, MAX_PCR_DELAY, MAX_PCR_INTERVAL, Muxer, OpusMapping, OpusTrim, Stream};
 
 /// One step of a plan: (stream, size, DTS step, PTS offset, key, idle time before it, cut before
 /// it: 0 none, 1 a new segment, 2 a continuing swap).

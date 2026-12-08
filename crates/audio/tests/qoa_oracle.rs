@@ -3,8 +3,8 @@
 //! the samples our decoder returns for them, over several sizes (partial slices, partial frames,
 //! several frames), channel counts and rates.
 
-use waraq_audio::qoa::{decode, encode};
 use std::process::Command;
+use waraq_audio::qoa::{decode, encode};
 
 fn signal(channels: usize, frames: usize) -> Vec<Vec<i16>> {
     let mut seed = 0x2545_F491u32;

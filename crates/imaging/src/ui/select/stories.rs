@@ -6,6 +6,7 @@
 //! Each story's Play sends the gesture of the old gallery's story: a marquee drawn, dragged or clicked, and outlines
 //! round the house.
 
+use egui::Ui;
 use waraq_behavior::geometry::{Constraint, SelectionOperation};
 use waraq_behavior::kurbo::{Point, Rect, Vec2};
 use waraq_behavior::{CanvasView, EditEvent, PointerButton};
@@ -13,7 +14,6 @@ use waraq_keymap::Mods;
 use waraq_ui::canvas::RasterSource as _;
 use waraq_ui::runtime::env::Env;
 use waraq_ui::testing::{Drive, StoryData, StoryHost, StoryOutput, ToolScript, ToolStory, story, tool_story};
-use egui::Ui;
 
 use super::{
     EdgeSearch, EdgeTracer, LassoTool, MagneticLassoTool, MarqueeKind, MarqueeTool, PolygonLassoTool, SelectEvent, SelectPhase, SelectToolPass,

@@ -2,8 +2,8 @@
 //! data and not theme tokens. The picker dots' greys (0, 128, 255), the two-colour slider tracks and the
 //! hue spectrum.
 
-use waraq_ui::style::DataColor;
 use egui::Color32;
+use waraq_ui::style::DataColor;
 
 /// An opaque data colour from 8-bit sRGB channels.
 pub(crate) const fn rgb8(r: u8, g: u8, b: u8) -> DataColor {

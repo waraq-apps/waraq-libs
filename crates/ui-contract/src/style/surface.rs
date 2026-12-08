@@ -2,9 +2,9 @@
 
 use super::look::SurfaceKind;
 use super::tokens::UiTokens;
+use egui::{Color32, CornerRadius, Shadow, Stroke};
 use waraq_theme::variant::Tone;
 use waraq_theme::{Edge, Elevation, Rgba, Stroke as StrokeStep};
-use egui::{Color32, CornerRadius, Shadow, Stroke};
 
 /// What the band behind a header paints.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

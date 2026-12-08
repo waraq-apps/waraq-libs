@@ -3,6 +3,7 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
+use egui::vec2;
 use waraq_behavior::EditEvent;
 use waraq_color_ui::ui::gradient::{ColorStop, GradientStops};
 use waraq_draw::ui::gradient::{
@@ -12,7 +13,6 @@ use waraq_theme::Srgba;
 use waraq_ui::contract::{Bind, Role};
 use waraq_ui::patterns::presets::PresetState;
 use waraq_ui::testing::{Fixture, trial};
-use egui::vec2;
 
 fn pair(from: f32, to: f32) -> GradientStops {
     GradientStops::new(vec![ColorStop::new(0.0, Srgba::rgb(from, from, from)), ColorStop::new(1.0, Srgba::rgb(to, to, to))])

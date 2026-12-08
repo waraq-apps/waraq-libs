@@ -6,6 +6,7 @@ use super::panels::view_id;
 use crate::viewer::{Browser, Catalog, PanelId};
 use waraq_theme::variant::Tone;
 
+use egui::{Id, Ui};
 use waraq_ui::choice::Checkbox;
 use waraq_ui::contract::{MemoProps, MemoView, Props as _, Scroll, Show as _, ShowContainer as _, Tracked, bind_tracked};
 use waraq_ui::display::{InspectLayers, Shade, Text};
@@ -14,7 +15,6 @@ use waraq_ui::runtime::env::Env;
 use waraq_ui::runtime::inspect::{self, Element, Recorded};
 use waraq_ui::sections::Section;
 use waraq_ui::style::TypeRole;
-use egui::{Id, Ui};
 
 /// Where the inspector is on in a pass, as the dock layout says.
 #[derive(Clone, Debug, Default, PartialEq, MemoProps)]

@@ -1,14 +1,14 @@
 //! Puppet Warp: the session on a recording solver, the pins on a canvas and the options bar.
 
+use egui::{Modifiers, Pos2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::kurbo::{Point, Size};
 use waraq_behavior::{CanvasView, Cursor, CursorIcon, EditEvent};
 use waraq_imaging::ui::warp::pin::{Pin, PinEdit, PinMeshView, PinSolver, PinWarp, PinWarpOptions, PinWarpSession, PinWarpSettings};
 use waraq_ui::canvas::Canvas;
 use waraq_ui::contract::{Bind, Show as _, ShowContainer as _};
 use waraq_ui::testing::{Fixture, pointer, trial};
-use egui::{Modifiers, Pos2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 #[derive(Debug, PartialEq)]
 enum Call {

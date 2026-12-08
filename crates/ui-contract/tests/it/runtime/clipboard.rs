@@ -1,11 +1,11 @@
 //! The clipboard handle: a write is one offer of every flavour, and a late paste reads only in the frame it arrived in.
 
+use std::sync::Arc;
+use std::sync::atomic::{AtomicU64, Ordering};
 use waraq_platform::clipboard::{Clipboard, EventClipboard, Flavor, HTML, MemoryClipboard, RTF, TEXT};
 use waraq_ui::runtime::commands::{ClipItem, ClipboardHandle};
 use waraq_ui::runtime::frame;
 use waraq_ui::testing::{Frames, install_spec, trial};
-use std::sync::Arc;
-use std::sync::atomic::{AtomicU64, Ordering};
 
 /// The text of the clipboard's `mime` flavour.
 fn text_of(handle: &ClipboardHandle, mime: &str) -> Option<String> {

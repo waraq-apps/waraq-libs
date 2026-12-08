@@ -3,6 +3,7 @@
 #[cfg(feature = "suite")]
 pub(crate) mod stories;
 
+use egui::{Response, Ui};
 use waraq_behavior::{EditEvent, EditEvents, Mixed};
 use waraq_theme::{ColorModel as _, RgbModel, Rgba};
 use waraq_ui::contract::{Bind, GlyphLabel, LabelKind, Outcome, Pattern, Props as _, Show as _, ShowContainer as _, SideLabel, Sizing};
@@ -10,7 +11,6 @@ use waraq_ui::form::Field;
 use waraq_ui::layout_components::{Row, Stack};
 use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::text::{HexField, NumberField, TextField};
-use egui::{Response, Ui};
 
 /// The channels the fields edit, in field order.
 const CHANNELS: [ReadoutChannel; 3] = [ReadoutChannel::Red, ReadoutChannel::Green, ReadoutChannel::Blue];

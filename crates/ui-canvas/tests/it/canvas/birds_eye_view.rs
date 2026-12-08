@@ -1,13 +1,13 @@
 //! H held before the mouse enters the temporary overview without editing the document.
+use egui::{Event, Modifiers};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::CanvasView;
 use waraq_behavior::kurbo::{Point, Size};
 use waraq_ui::canvas::{Canvas, HandTool, NavigationOptions, ToolHost, ViewCommands, ViewRequest, tool_pass};
 use waraq_ui::contract::ShowContainer as _;
 use waraq_ui::runtime::commands::{self, FireSource};
 use waraq_ui::testing::{Fixture, pointer, trial};
-use egui::{Event, Modifiers};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 fn key(key: egui::Key, pressed: bool) -> Event {
     Event::Key { key, physical_key: None, pressed, repeat: false, modifiers: Modifiers::NONE }

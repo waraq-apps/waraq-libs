@@ -1,6 +1,8 @@
 //! `SwatchPalette`: a wrapping grid of colour cells that chooses one colour. Its table of cells is
 //! `waraq_ui::choice::SwatchTable`.
 
+use egui::{PointerButton, Response, Ui};
+use std::sync::Arc;
 use waraq_behavior::{EditEvent, IconId, Mixed, Selection};
 use waraq_theme::Srgba;
 use waraq_ui::choice::{SwatchSpacing, SwatchTable, SwatchTableOutput};
@@ -11,8 +13,6 @@ use waraq_ui::runtime::env::Label;
 use waraq_ui::runtime::memory::StageAccess;
 use waraq_ui::runtime::requests::ColorRequest;
 use waraq_ui::style::TypeRole;
-use egui::{PointerButton, Response, Ui};
-use std::sync::Arc;
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

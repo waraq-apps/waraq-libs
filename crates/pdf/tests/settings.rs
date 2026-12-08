@@ -2,11 +2,11 @@
 //! the warnings, the built-in presets and the permission bits.
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 
+use serde_json::json;
 use waraq_pdf::settings::{
     Changes, ColorConversion, Compatibility, PdfPreset, PdfSettings, Printing, ProfileCatalog, ProfileInclusion, ProfileKind, SecuritySettings,
     Standard, builtin_preset, builtin_presets, default_preset_name,
 };
-use serde_json::json;
 
 const APP: &str = "VectorWaraq";
 const CMYK: &str = "Coated CMYK";

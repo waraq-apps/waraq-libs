@@ -9,10 +9,10 @@ use crate::contract::{Bind, NoValue, Outcome};
 use crate::runtime::env::{Env, Label};
 use crate::runtime::overlay::CloseReason;
 use crate::sections::DialogRole;
-use waraq_i18n::AgeStyle;
 use egui::{Context, Response, Ui};
 use serde_json::{Value, json};
 use std::time::Duration;
+use waraq_i18n::AgeStyle;
 
 /// One autosaved document, as the app's recovery folder lists it.
 #[derive(Clone, Debug, PartialEq)]

@@ -2,6 +2,9 @@
 //! closes; Escape closes and keeps the value; inside a popover, the picker's own popover nests in the parent, which
 //! stays open through the pick.
 
+use egui::{Key, Modifiers, Vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_ui::bars::{Bar, BarKind};
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{Bind, Role, Show as _, ShowContainer as _};
@@ -10,9 +13,6 @@ use waraq_ui::patterns::presets::{PickerField, PresetFns, PresetPicker, PresetRo
 use waraq_ui::popover::Popover;
 use waraq_ui::primitives::FacePaint;
 use waraq_ui::testing::{Fixture, MemoRun, last_frame_memo_runs, last_pass_runs, trial};
-use egui::{Key, Modifiers, Vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 const CORAL: u32 = 12;
 const TEAL: u32 = 21;

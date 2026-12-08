@@ -9,10 +9,10 @@ use crate::menu::{EditMenu, GroupItem, HelpEntry, Menu, MenuItem, PanelMenu, Pan
 use crate::runtime::commands::EditCommands;
 use crate::runtime::env::with_env;
 use crate::testing::{Drive, Fixture, StoryData, StoryOutput, story};
-use waraq_behavior::IconId;
-use waraq_theme::ControlSize;
 use egui::Ui;
 use std::sync::LazyLock;
+use waraq_behavior::IconId;
+use waraq_theme::ControlSize;
 
 fn file(ui: &mut Ui) {
     MenuItem::new("&New\u{2026}").shortcut("Ctrl+N").show(ui);

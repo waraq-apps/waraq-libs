@@ -1,12 +1,12 @@
 //! One popover at a time: opening a second closes the first.
 
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{Bind, Show as _, ShowContainer as _, clicked};
 use waraq_ui::layout_components::Row;
 use waraq_ui::popover::Popover;
 use waraq_ui::testing::{Fixture, trial};
-use std::cell::Cell;
-use std::rc::Rc;
 
 #[trial]
 fn opening_a_second_popover_closes_the_first() {

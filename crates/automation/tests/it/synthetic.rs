@@ -5,6 +5,8 @@
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
+use egui::{Event, ImeEvent, Key, Pos2, Rect, ViewportId, pos2};
+use serde_json::{Value, json};
 use waraq_automation::access::{NO_CONTROL, NO_TREE};
 use waraq_automation::synthetic::{At, Click, Focus, MAX_CLICKS, MAX_DRAG_STEPS, MAX_SCREEN_POINT, NO_DOCUMENT, NOT_FINITE, input_method};
 use waraq_ui::contract::{Bind, Show as _};
@@ -12,8 +14,6 @@ use waraq_ui::runtime::egui::injected::hook_without_pass;
 use waraq_ui::runtime::windows::WindowHost;
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui::text::TextField;
-use egui::{Event, ImeEvent, Key, Pos2, Rect, ViewportId, pos2};
-use serde_json::{Value, json};
 
 /// What one pass saw of the input.
 #[derive(Clone, Debug, Default)]

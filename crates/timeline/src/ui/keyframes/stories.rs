@@ -1,10 +1,10 @@
 //! Stories of the keyframe lane, the keyframe navigator and the animation toggle.
 
+use egui::Ui;
 use waraq_behavior::Selection;
 use waraq_ui::contract::{Bind, Show as _, ShowContainer as _};
 use waraq_ui::layout_components::{Row, Stack};
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, stage_width, story};
-use egui::Ui;
 
 use super::{AnimationToggle, KeyframeId, KeyframeInterpolation, KeyframeLane, KeyframeMark, KeyframeNavigator};
 use crate::rates::FrameRate;

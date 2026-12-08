@@ -1,10 +1,10 @@
 //! A closed menu runs nothing: its opener runs, and the menu's run starts when it opens.
 
+use egui::{Key, Modifiers};
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{Show as _, ShowContainer as _, Trigger};
 use waraq_ui::menu::{Menu, MenuItem};
 use waraq_ui::testing::{Fixture, last_pass_runs, trial};
-use egui::{Key, Modifiers};
 
 fn menu_runs(fixture: &Fixture) -> u32 {
     last_pass_runs(fixture.ctx()).iter().filter(|(ty, _)| ty.ends_with("::Menu<'_>") || ty.ends_with("::Menu")).map(|(_, runs)| runs).sum()

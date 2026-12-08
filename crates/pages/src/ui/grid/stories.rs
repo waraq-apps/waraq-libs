@@ -2,13 +2,13 @@
 
 use super::{PageGrid, PageGridColors, PageGrids};
 use crate::ui::view::PlacedPage;
+use egui::{Rect, Ui, Vec2, pos2};
 use waraq_behavior::CanvasView;
 use waraq_behavior::kurbo::{Point, Rect as PageRect};
 use waraq_ui::canvas::Canvas;
 use waraq_ui::contract::{Show as _, ShowContainer as _};
 use waraq_ui::primitives::textures::TextureState;
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::{Rect, Ui, Vec2, pos2};
 
 /// How much of a Letter page the story's room shows.
 const SCALE: f64 = 0.3;

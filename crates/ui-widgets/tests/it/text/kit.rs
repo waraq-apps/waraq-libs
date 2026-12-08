@@ -1,12 +1,12 @@
 //! A text field driven frame by frame.
 
+use egui::{Event, Id, Rect};
 use waraq_behavior::PartKey;
 use waraq_ui::contract::{Bind, Props as _, Show as _};
 use waraq_ui::testing::Frames;
 use waraq_ui::testing::pointer::click;
 use waraq_ui::testing::text::widget_id;
 use waraq_ui::text::TextField;
-use egui::{Event, Id, Rect};
 
 pub const TEXT: PartKey = PartKey::new("text");
 

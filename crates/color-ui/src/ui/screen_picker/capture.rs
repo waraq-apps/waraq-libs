@@ -1,6 +1,7 @@
 //! The capture windows of a screen pick: one over each captured monitor, showing its capture with a crosshair, a
 //! loupe and the hint, and reporting the pixel a click picks.
 
+use egui::{ColorImage, Context, CornerRadius, Pos2, Rect, Response, Vec2, pos2, vec2};
 use waraq_behavior::{Cursor, CursorIcon, CursorPriority, Metrics, PointerButton, PressPhase, Sense};
 use waraq_host::target::{WindowChrome, WindowKind};
 use waraq_theme::TypeRole;
@@ -14,7 +15,6 @@ use waraq_ui::runtime::overlay::CloseReason;
 use waraq_ui::runtime::windows::{WindowLevel, WindowSpec};
 use waraq_ui::style::{ComponentStyle, DataColor, StyleColor, StyleCx, SurfaceKind};
 use waraq_window::capture::MonitorArea;
-use egui::{ColorImage, Context, CornerRadius, Pos2, Rect, Response, Vec2, pos2, vec2};
 
 use super::{LOUPE_PIXELS, Snapshot};
 

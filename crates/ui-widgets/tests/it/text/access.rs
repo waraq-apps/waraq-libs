@@ -1,10 +1,10 @@
 //! Text AccessKit and the field's visible states: value, `SetValue`, selection, INVALID, selectable text.
 
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_ui::contract::{Bind, Props as _, Show as _};
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui::text::TextField;
-use std::cell::Cell;
-use std::rc::Rc;
 
 /// A masked field's node carries no value, where the same field unmasked carries its text.
 #[trial]

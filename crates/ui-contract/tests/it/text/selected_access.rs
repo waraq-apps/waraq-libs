@@ -2,6 +2,10 @@
 //! focused editor as typed text in its place among the frame's keys and text. A replacement through AccessKit ends a
 //! field's composition. A `SetTextSelection` request selects in a field that did not have the focus.
 
+use egui::accesskit::{self, ActionRequest, NodeId, TreeId};
+use egui::{Event, Id, Rect, Response, Vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::{AccessAction, AccessData, Codec, EditorInput, MoveMods, NavMove, NotAValue, PartKey, PlainText, Sense, TextPos};
 use waraq_ui::contract::{
     Bind, BindMut, Common, Component, Cx, Edit as _, EditResponse, Focus as _, Input, MeasureCx, PaintUi, PartsCx, Props as _, Role, Show as _,
@@ -13,10 +17,6 @@ use waraq_ui::style::StyleCx;
 use waraq_ui::testing::input::key_press;
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui_test_kit::contract::PlainStyle;
-use egui::accesskit::{self, ActionRequest, NodeId, TreeId};
-use egui::{Event, Id, Rect, Response, Vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 const TEXT: PartKey = PartKey::new("text");
 const EDITOR: PartKey = PartKey::new("editor");

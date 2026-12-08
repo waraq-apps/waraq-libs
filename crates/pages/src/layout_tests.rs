@@ -1,7 +1,7 @@
 //! Page placement, fits and spreads.
 
-use waraq_ui::testing::trial;
 use std::ops::Range;
+use waraq_ui::testing::trial;
 
 use kurbo::{Point, Size};
 

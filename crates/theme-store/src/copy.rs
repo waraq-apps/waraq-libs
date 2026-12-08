@@ -1,8 +1,8 @@
 //! "Import as copy": a free id for a theme whose id is taken, and the file with only its id
 //! changed.
 
-use waraq_theme::{IdError, ThemeId};
 use serde_json::Value;
+use waraq_theme::{IdError, ThemeId};
 
 /// The id an "import as copy" gives a theme whose id is taken: `<id>-<n>`, shortening `<id>` so
 /// the result keeps the id length limit. The result is checked against the id rules again.

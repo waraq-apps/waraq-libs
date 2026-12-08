@@ -1,8 +1,8 @@
 //! `GuideReading`: the guide a drag is moving or creating, read from the running gesture.
 
 use crate::canvas::Guide;
-use waraq_behavior::Axis;
 use egui::{Context, Id};
+use waraq_behavior::Axis;
 
 /// The position and orientation of the guide a drag is moving or creating.
 #[derive(Clone, Copy, Debug, PartialEq)]

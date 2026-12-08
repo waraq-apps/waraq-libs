@@ -5,6 +5,7 @@ use std::rc::Rc;
 use std::sync::Arc;
 
 use base64::{Engine as _, engine::general_purpose::STANDARD};
+use egui::{Key, Modifiers, Pos2, Rect, Ui, vec2};
 use waraq_host::{AppInfo, Host, InlineJobs, Jobs, ManualJobs, MemorySections, Picked, ScriptedFiles, Section};
 use waraq_review::signature::{MAX_IMAGE_BYTES, SavedSignature, SignatureDraft, SignatureImage, SignatureTab};
 use waraq_review::ui::{ScanEvent, SignaturePadDialog, SignatureSettings};
@@ -13,7 +14,6 @@ use waraq_ui::dialog::{DialogStack, StackDialog as _};
 use waraq_ui::popover::DropVeil;
 use waraq_ui::testing::pointer::{moved, press, release};
 use waraq_ui::testing::{Fixture, Frames, trial};
-use egui::{Key, Modifiers, Pos2, Rect, Ui, vec2};
 
 /// Five pixels of a photographed signature, straight RGBA: white paper, off-white paper, ink, a grey edge and
 /// half-transparent ink.

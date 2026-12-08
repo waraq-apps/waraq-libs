@@ -2,6 +2,11 @@
 //! is compared with the replay. A stale view fails the frame with its name; honest views pass, and the audit changes
 //! no count.
 
+use egui::{Color32, Pos2, Rect, Ui, Vec2};
+use std::cell::Cell;
+use std::panic::{AssertUnwindSafe, catch_unwind};
+use std::rc::Rc;
+use std::sync::Arc;
 use waraq_ui::buttons::Button;
 use waraq_ui::choice::{Radio, RadioGroup};
 use waraq_ui::contract::{
@@ -18,11 +23,6 @@ use waraq_ui::testing::{
     Fixture, Frames, MemoRun, audit_replays, in_audit_run, last_frame_memo_runs, last_pass_memo_runs, last_pass_runs, last_pass_text_layouts, trial,
 };
 use waraq_ui_test_kit::body::Slab;
-use egui::{Color32, Pos2, Rect, Ui, Vec2};
-use std::cell::Cell;
-use std::panic::{AssertUnwindSafe, catch_unwind};
-use std::rc::Rc;
-use std::sync::Arc;
 
 thread_local! {
     /// App state the stale views read outside their props.

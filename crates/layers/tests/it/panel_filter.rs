@@ -1,6 +1,9 @@
 //! `LayersPanel` filters: Artboard and Group keep each group open or closed, the app answers what only it knows, and
 //! Find Layers puts the caret in the Name field.
 
+use egui::Vec2;
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::SelectionChange;
 use waraq_layers::ui::filter::{EffectKind, FilterBy, FilterKind, FilterObject, FilterState, LayerAttribute, LayerFilter, SmartKind, SmartSource};
 use waraq_layers::ui::mock::FakeLayers;
@@ -8,9 +11,6 @@ use waraq_layers::ui::panel::{LayersEvent, LayersPanel};
 use waraq_layers::ui::tree::{LayerInfo, LayerKind, LayerLocks, LayerPart, LayerSelection};
 use waraq_ui::contract::{Bind, Tracked};
 use waraq_ui::testing::{Fixture, trial};
-use egui::Vec2;
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 /// One panel's room: tall enough for the artboard tree and the footer, and inside the 800 by 600 screen of a fixture.
 const ONE_PANEL: Vec2 = Vec2::new(400.0, 560.0);
@@ -513,8 +513,8 @@ fn take_message_announcements(fixture: &Fixture) -> Vec<String> {
 /// idle passes and another no-match query stay quiet, and a positive result resets it.
 #[trial]
 fn a_focused_empty_filter_announces_politely_once_and_resets_after_matches() {
-    use waraq_ui::runtime::access::Role;
     use egui::accesskit::Live;
+    use waraq_ui::runtime::access::Role;
 
     let (mut rig, _, _) = message_rig(Some(NO_MATCHES), ONE_PANEL);
     let search = rig.fixture.by_label("Search layers").expect("the existing Name search");

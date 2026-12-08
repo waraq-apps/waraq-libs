@@ -14,14 +14,14 @@ use crate::runtime::measure::Resolve;
 use crate::runtime::pass_state;
 use crate::runtime::reads::{self, BindKey};
 use crate::runtime::{focus, frame, keys, lazy, measure, overlay, replay, sampler};
+use egui::{Context, Id, ViewportId};
+use std::collections::{HashMap, HashSet};
+use std::sync::Arc;
 use waraq_behavior::{EditCommand, KeyOwner, OwnerClass, pick_instance, resolve_flags};
 use waraq_keymap::{
     Active, Chord, CommandDef, CommandKind, CommandRef, Dispatch, Hit, KeyInput, Keymap, Layout, Matcher, ModalRule, Overrides, Platform, Press,
     PressKind, Problem, Scopes, Trigger, TypingRule,
 };
-use egui::{Context, Id, ViewportId};
-use std::collections::{HashMap, HashSet};
-use std::sync::Arc;
 
 type StateKey = (u32, Option<Id>);
 /// The key of an app-scope state: the command number and, for a ref with params, its `CommandRef::key`.

@@ -1,9 +1,9 @@
 //! Stories of `TimelineOverview`: eight tracks of runs, the visible window and the playhead.
 
+use egui::{Color32, Pos2, Ui, Vec2};
 use waraq_ui::contract::{Bind, Show as _, Validity};
 use waraq_ui::runtime::env::Message;
 use waraq_ui::testing::{Drive, Fixture, StoryData, StoryOutput, story};
-use egui::{Color32, Pos2, Ui, Vec2};
 
 use super::{TimelineOverview, overview_runs};
 use crate::time::{Tick, TimeRange, TimeView};

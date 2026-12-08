@@ -2,8 +2,8 @@
 
 use std::fmt;
 
-use waraq_theme::{ContrastChoice, ModeChoice, MotionChoice, Selection, Size, SuiteChoice, TextSize, ThemeDef, ThemeId, ThemePair, Variants};
 use serde_json::{Map, Value};
+use waraq_theme::{ContrastChoice, ModeChoice, MotionChoice, Selection, Size, SuiteChoice, TextSize, ThemeDef, ThemeId, ThemePair, Variants};
 
 /// The `selection.json` format this crate writes. Version 1 (one theme for both modes) is read
 /// too and upgraded by the next write.
@@ -385,8 +385,8 @@ impl std::error::Error for SelectionError {}
 
 #[cfg(test)]
 pub(crate) mod tests {
-    use waraq_ui::testing::trial;
     use serde_json::json;
+    use waraq_ui::testing::trial;
 
     use super::*;
 

@@ -4,6 +4,7 @@
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
+use egui::{Key, Modifiers, Rect};
 use waraq_behavior::Selection;
 use waraq_review::AnnotationKind;
 use waraq_review::comments::{
@@ -13,7 +14,6 @@ use waraq_review::ui::{CommentEdit, CommentsHeader, CommentsPanel, CommentsPanel
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{Entry, Role, SelectMode, Show as _};
 use waraq_ui::testing::{Fixture, Room, trial};
-use egui::{Key, Modifiers, Rect};
 
 fn message(author: &str, text: &str) -> CommentMessage {
     CommentMessage { author: author.into(), created: 0, modified: None, text: text.into(), reactions: Vec::new(), read: true, deletable: true }

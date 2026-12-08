@@ -6,21 +6,21 @@
 
 use std::sync::{Arc, OnceLock};
 
+use egui::{Key, Modifiers, Ui};
 use waraq_behavior::Mixed;
 use waraq_ui::contract::{Bind, Show as _, Validity};
 use waraq_ui::fonts::{EmbeddedFace, FontRef};
 use waraq_ui::runtime::env::{Label, Message};
 use waraq_ui::testing::focus::AccessActionKind;
 use waraq_ui::testing::{Drive, Fixture, StoryData, StoryOutput, story};
-use egui::{Key, Modifiers, Ui};
 
 use super::{
     FamilySet, FilterLayout, FontFilters, FontPicker, FontPickerKind, FontPickerSettings, FontScript, HostFontGroup, HostFontRow, MissingAdvice,
     NameClick,
 };
 use crate::Catalog;
-use crate::waraq_font_catalog::{Limits, Source};
 use crate::panel::fixtures::story_catalog;
+use crate::waraq_font_catalog::{Limits, Source};
 
 /// The catalog every story shares, so its families are read once.
 fn catalog() -> Arc<Catalog> {

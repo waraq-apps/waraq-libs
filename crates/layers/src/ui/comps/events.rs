@@ -1,8 +1,8 @@
 //! What the Layer Comps panel reports and the commands of its row menu.
 
+use egui::Response;
 use waraq_behavior::EditEvent;
 use waraq_ui::contract::{CommandSet, NoValue, Outcome};
-use egui::Response;
 
 use super::CompOption;
 

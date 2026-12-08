@@ -1,0 +1,47 @@
+[package]
+name = "waraq-timeline"
+description = "Timelines for Waraq apps: exact media time, frame rates, timecode, the playback clock, frame cache and frame server; the ruler, tracks, clips, keyframes, graph editor, transport and render queue."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+autotests = false
+
+[lib]
+# The lib's test target is the crate's one test executable: its trials and, with `screen-testing`, the
+# integration tests in tests/it (the interchange round trips also need `xml` and `otio`).
+harness = false
+
+[lints]
+workspace = true
+
+[features]
+suite = ["screen-testing", "waraq-ui/suite"]
+default = []
+# The timeline widgets (`waraq_timeline::ui`).
+ui = ["dep:waraq-behavior", "dep:waraq-keymap", "dep:waraq-theme", "dep:waraq-ui", "dep:egui"]
+# The stories and the integration tests (`tests/it`).
+screen-testing = ["ui", "waraq-ui/testing"]
+# Final Cut Pro 7 XML and FCPXML (`interchange` formats), read with waraq-xml's bounded parser.
+xml = ["dep:waraq-xml"]
+# OpenTimelineIO JSON, with serde_json.
+otio = ["dep:serde_json"]
+
+[dependencies]
+waraq-behavior = { workspace = true, optional = true }
+waraq-keymap = { workspace = true, optional = true }
+waraq-time = { workspace = true }
+waraq-theme = { workspace = true, optional = true }
+waraq-ui = { workspace = true, optional = true }
+waraq-xml = { workspace = true, optional = true }
+egui = { workspace = true, optional = true }
+serde = { workspace = true }
+serde_json = { workspace = true, optional = true }
+web-time = "1.1"
+
+[dev-dependencies]
+waraq-ui = { workspace = true, features = ["suite"] }
+egui = { workspace = true }
+proptest = { workspace = true }
+serde_json = { workspace = true }

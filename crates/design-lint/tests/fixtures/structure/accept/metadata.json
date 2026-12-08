@@ -1,0 +1,153 @@
+{
+ "packages": [
+  {
+   "name": "waraq-theme",
+   "features": {},
+   "dependencies": [],
+   "targets": [
+    {
+     "kind": [
+      "lib"
+     ],
+     "src_path": "crates/theme/src/lib.rs"
+    }
+   ]
+  },
+  {
+   "name": "waraq-host",
+   "features": {},
+   "dependencies": [
+    {
+     "name": "waraq-theme",
+     "kind": null,
+     "optional": false
+    }
+   ],
+   "targets": [
+    {
+     "kind": [
+      "lib"
+     ],
+     "src_path": "crates/host/src/lib.rs"
+    }
+   ]
+  },
+  {
+   "name": "waraq-behavior",
+   "features": {},
+   "dependencies": [
+    {
+     "name": "waraq-theme",
+     "kind": null,
+     "optional": false
+    },
+    {
+     "name": "emath",
+     "kind": null,
+     "optional": false
+    },
+    {
+     "name": "accesskit",
+     "kind": null,
+     "optional": false
+    }
+   ],
+   "targets": [
+    {
+     "kind": [
+      "lib"
+     ],
+     "src_path": "crates/behavior/src/lib.rs"
+    }
+   ]
+  },
+  {
+   "name": "waraq-window",
+   "features": {},
+   "dependencies": [
+    {
+     "name": "waraq-host",
+     "kind": null,
+     "optional": false
+    },
+    {
+     "name": "egui",
+     "kind": null,
+     "optional": false
+    }
+   ],
+   "targets": [
+    {
+     "kind": [
+      "lib"
+     ],
+     "src_path": "crates/window/src/lib.rs"
+    }
+   ]
+  },
+  {
+   "name": "waraq-ui",
+   "features": {
+    "testing": [
+     "dep:egui_kittest"
+    ],
+    "egui_kittest": [
+     "dep:egui_kittest"
+    ]
+   },
+   "dependencies": [
+    {
+     "name": "waraq-behavior",
+     "kind": null,
+     "optional": false
+    },
+    {
+     "name": "waraq-theme",
+     "kind": null,
+     "optional": false
+    },
+    {
+     "name": "egui",
+     "kind": null,
+     "optional": false
+    },
+    {
+     "name": "egui_kittest",
+     "kind": null,
+     "optional": true
+    }
+   ],
+   "targets": [
+    {
+     "kind": [
+      "lib"
+     ],
+     "src_path": "crates/ui/src/lib.rs"
+    }
+   ]
+  },
+  {
+   "name": "waraq-domain",
+   "features": {
+    "testing": [
+     "waraq-ui/testing"
+    ]
+   },
+   "dependencies": [
+    {
+     "name": "waraq-ui",
+     "kind": null,
+     "optional": false
+    }
+   ],
+   "targets": [
+    {
+     "kind": [
+      "lib"
+     ],
+     "src_path": "crates/domain/src/lib.rs"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+[package]
+name = "waraq-markdown"
+description = "Markdown read and written: a CommonMark subset with GitHub tables and strikethrough, to and from the waraq-flow model and a waraq-wordmodel Document."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+waraq-flow = { workspace = true }
+waraq-html = { workspace = true }
+waraq-wordmodel = { workspace = true }

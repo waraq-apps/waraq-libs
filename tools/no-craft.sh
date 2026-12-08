@@ -49,5 +49,13 @@ if [ -n "$body" ]; then
   printf '%s\n' "$body" | head -n 200 | cut -c1-300
   bad=1
 fi
+# UTF-16 text inside binary assets (ICC profiles, fonts, ...), which the text search above cannot see.
+# "c\0r\0a\0f\0t" occurs in both byte orders.
+wide="(?<!a\x00i\x00r\x00)$(printf '%s' "$word" | sed 's/./&\\x00/g; s/\\x00$//')"
+# Refuse to pass silently with a grep that cannot do this search.
+printf 'c\0r\0a\0f\0t' | grep -q -a -i -P "$wide" || { echo "this grep cannot search UTF-16 text"; exit 2; }
+packed=$(git ls-files -z -- . ':(exclude,glob)**/LICENSE*' ':(exclude,glob)**/NOTICE*' ":(exclude)tools/$self.sh" \
+  | { xargs -0 -r grep -a -l -i -P "$wide" -- || true; })
+if [ -n "$packed" ]; then echo "Files with '$word' as UTF-16 text:"; echo "$packed"; bad=1; fi
 [ $bad = 0 ] && echo "OK: nothing outside the licence files."
 exit $bad

@@ -45,7 +45,7 @@ jobs:
         shell: bash
         run: |
           args=""
-          for c in i18n ui update automation control dialogs nightly fonts-build svg print; do
+          for c in i18n ui update automation control dialogs nightly fonts-build svg print cms; do
             [ -d "crates/$c" ] && args="$args -p waraq-$c"
           done
           cargo test --locked --no-fail-fast $args

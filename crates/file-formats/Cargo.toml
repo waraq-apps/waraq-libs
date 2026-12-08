@@ -1,0 +1,48 @@
+[package]
+name = "waraq-file-formats"
+description = "Shared bounded file signature and extension resolution for Waraq applications"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+waraq-eps = { workspace = true }
+waraq-image-codecs = { workspace = true, optional = true }
+waraq-raw = { workspace = true, optional = true }
+waraq-ora = { workspace = true, optional = true }
+waraq-kra = { workspace = true, optional = true }
+waraq-pwaraq-bundle = { workspace = true, optional = true }
+waraq-idml = { workspace = true }
+waraq-svg = { workspace = true }
+waraq-zip = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[features]
+default = []
+# These flags report which shared parser/codec families a client builds. The application still
+# selects the corresponding shared crates in its dependency graph.
+raster-codecs = ["dep:waraq-image-codecs"]
+heif = ["raster-codecs", "waraq-image-codecs/heif"]
+avif = ["raster-codecs", "waraq-image-codecs/avif"]
+jp2 = ["raster-codecs", "waraq-image-codecs/jp2"]
+pdf = []
+svg = []
+ora = ["dep:waraq-ora"]
+kra = ["dep:waraq-kra"]
+xcf = []
+pdn = []
+raw = ["dep:waraq-raw"]
+psd = []
+affinity = []
+pwaraq = ["dep:waraq-pwaraq-bundle"]
+ase = []
+office = []
+designwaraq = []
+stencilwaraq = []
+plotter = []
+
+[lints]
+workspace = true

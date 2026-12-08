@@ -1,0 +1,20 @@
+# Domain crates the compile check builds: one line per crate, `<package> <features>`,
+# features comma-separated (may be empty), lines sorted. Each crate's branch adds its own line.
+waraq-automation ui
+waraq-browse ui
+waraq-color-ui ui
+waraq-dialogs ui
+waraq-draw ui
+waraq-font-manager ui
+waraq-imaging ui,screen-testing
+waraq-layers
+waraq-menu
+waraq-pages ui
+waraq-print ui
+waraq-review ui
+waraq-table ui
+waraq-text find,font-picker,ui
+waraq-theme-store ui
+waraq-timeline ui,screen-testing
+waraq-ui color_fonts,system_fonts
+waraq-update ui

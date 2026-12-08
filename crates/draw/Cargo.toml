@@ -1,0 +1,43 @@
+[package]
+name = "waraq-draw"
+description = "Vector and shape tools for Waraq apps: gradient editing, pen, stroke, shapes, crop, free transform, measure, symmetry and brush presets."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+autotests = false
+
+[lib]
+# The lib's test target is the crate's one test executable: its trials and, with `screen-testing`, the
+# screen tests in tests/it.
+harness = false
+
+[lints]
+workspace = true
+
+[features]
+suite = ["screen-testing", "waraq-ui/suite", "waraq-color-ui/suite"]
+default = []
+# The tool widgets (`waraq_draw::ui`).
+ui = ["dep:waraq-behavior", "dep:waraq-keymap", "dep:waraq-ui", "dep:egui", "dep:waraq-color-ui", "waraq-color-ui/ui", "dep:waraq-settings", "dep:serde_json"]
+# The widgets' stories and trials (`tests/it`).
+screen-testing = ["ui", "waraq-ui/testing", "waraq-color-ui/screen-testing"]
+
+[dependencies]
+waraq-behavior = { workspace = true, optional = true }
+waraq-color-ui = { workspace = true, optional = true }
+waraq-host = { workspace = true }
+waraq-i18n = { workspace = true }
+waraq-keymap = { workspace = true, optional = true }
+waraq-settings = { workspace = true, optional = true }
+waraq-theme = { workspace = true }
+waraq-ui = { workspace = true, optional = true }
+egui = { workspace = true, optional = true }
+kurbo = { workspace = true, features = ["serde"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { workspace = true, optional = true }
+
+[dev-dependencies]
+waraq-ui = { workspace = true, features = ["suite"] }
+egui = { workspace = true }

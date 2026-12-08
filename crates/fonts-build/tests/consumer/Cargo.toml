@@ -1,0 +1,25 @@
+[package]
+name = "waraq-fonts-build-consumer"
+description = "Test crate: a build.rs that embeds the waraq-fonts-build fixture the way an app does."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+waraq-fonts-build = { path = "../.." }
+
+[build-dependencies]
+waraq-fonts-build = { path = "../.." }
+
+[lints]
+workspace = true
+
+# Files of other crates that this crate's build or tests read. CI selects this crate's tests
+# when one of them changes (waraq-common-actions' select-platforms).
+[package.metadata.waraq]
+reads = [
+    "crates/fonts-build/tests/fixture/waraq-fonts",
+]

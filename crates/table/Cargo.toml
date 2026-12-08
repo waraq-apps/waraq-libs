@@ -1,0 +1,40 @@
+[package]
+name = "waraq-table"
+description = "Spreadsheet widgets for Waraq apps: the cell grid, outline bands, field lists, conditions, charts, slicers, reference picking, selection statistics, error tags and filter buttons."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[lib]
+# Every test lives in the `it` integration binary, so `cargo test` builds the library once.
+test = false
+
+[lints]
+workspace = true
+
+[features]
+suite = ["screen-testing", "waraq-ui/suite"]
+default = []
+# The table widgets (`waraq_table::ui`).
+ui = ["dep:waraq-ui", "dep:waraq-behavior", "dep:waraq-keymap", "dep:waraq-theme", "dep:egui"]
+# The widgets' stories and trials (`tests/it`).
+screen-testing = ["ui", "waraq-ui/testing"]
+
+[dependencies]
+waraq-behavior = { workspace = true, optional = true }
+waraq-keymap = { workspace = true, optional = true }
+waraq-theme = { workspace = true, optional = true }
+waraq-ui = { workspace = true, optional = true }
+egui = { workspace = true, optional = true }
+
+[dev-dependencies]
+waraq-table = { path = ".", features = ["suite"] }
+egui = { workspace = true }
+
+[[test]]
+name = "it"
+path = "tests/it/main.rs"
+harness = false
+required-features = ["suite"]

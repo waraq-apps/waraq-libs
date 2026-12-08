@@ -1,0 +1,236 @@
+# API map of the "Browse" family: old path to new path and setter renames.
+# Filled in by the family track; the codemods and the app scan read it.
+# The media bin, compare tile and places tree are mapped in `browse-bin.toml`, `browse-places.toml`.
+
+family = "Browse"
+new_module = "waraq_browse::ui::relink"
+
+[[type]]
+name = "LinkList"
+old = "waraq_browse::ui::relink::list::LinkList"
+new = "waraq_browse::ui::relink::LinkList"
+status = "replaced"
+note = "A `Pattern` over `Bind<LinkListState>` shown with `show(ui)`; the actions are a footer `FooterBar`, the menu button and the context menu one row set, the status glyph the row's trailing icon."
+
+[[type]]
+name = "StatusBadge"
+old = "waraq_browse::ui::relink::StatusBadge"
+new = "waraq_browse::ui::relink::StatusBadge"
+status = "replaced"
+note = "Two functions: `StatusBadge::icon(status) -> Option<IconSpec>` and `StatusBadge::words(status, &LinkListWords) -> Label`; there is no painter."
+
+[[type]]
+name = "RelinkDialog"
+old = "waraq_browse::ui::relink::RelinkDialog"
+new = "waraq_browse::ui::relink::RelinkDialog"
+status = "same"
+note = "A `StackDialog` whose `show` takes `&mut Ui` and the `DialogStack`; content sizing, no width."
+
+[[type]]
+name = "RelinkOptions"
+old = "waraq_browse::ui::relink::RelinkOptions"
+new = "waraq_browse::ui::relink::RelinkOptions"
+status = "same"
+note = "The `layout` field is gone."
+
+[[type]]
+name = "RelinkOutcome"
+old = "waraq_browse::ui::relink::RelinkOutcome"
+new = "waraq_browse::ui::relink::RelinkOutcome"
+status = "same"
+
+[[type]]
+name = "RelinkRow"
+old = "waraq_browse::ui::relink::RelinkRow"
+new = "waraq_browse::ui::relink::RelinkRow"
+status = "same"
+
+[[type]]
+name = "RelinkCriterion"
+old = "waraq_browse::ui::relink::RelinkCriterion"
+new = "waraq_browse::ui::relink::RelinkCriterion"
+status = "same"
+
+[[type]]
+name = "CandidateChecker"
+old = "waraq_browse::ui::relink::CandidateChecker"
+new = "waraq_browse::ui::relink::CandidateChecker"
+status = "same"
+
+[[type]]
+name = "RelinkLayout"
+old = "waraq_browse::ui::relink::RelinkLayout"
+new = ""
+status = "removed"
+note = "The table's column order, widths and sort are its header row's memory under the table id."
+
+[[type]]
+name = "RelinkColumn"
+old = "waraq_browse::ui::relink::RelinkColumn"
+new = ""
+status = "removed"
+note = "The columns are `ColumnKey`s of the table's `ColumnSpec`s."
+
+[[type]]
+name = "LinkListState"
+old = "waraq_browse::ui::relink::LinkListState"
+new = "waraq_browse::ui::relink::LinkListState"
+status = "same"
+note = "`selection` is `waraq_behavior::Selection`."
+
+[[type]]
+name = "LinkListSettings"
+old = "waraq_browse::ui::relink::LinkListSettings"
+new = "waraq_browse::ui::relink::LinkListSettings"
+status = "same"
+
+[[type]]
+name = "LinkListEvent"
+old = "waraq_browse::ui::relink::LinkListEvent"
+new = "waraq_browse::ui::relink::LinkListEvent"
+status = "same"
+note = "`Selection` carries `waraq_behavior::SelectionChange`."
+
+[[type]]
+name = "LinkListOutput"
+old = "waraq_browse::ui::relink::LinkListOutput"
+new = "waraq_browse::ui::relink::LinkListOutput"
+status = "same"
+
+[[type]]
+name = "LinkFilter"
+old = "waraq_browse::ui::relink::LinkFilter"
+new = "waraq_browse::ui::relink::LinkFilter"
+status = "same"
+
+[[type]]
+name = "LinkSort"
+old = "waraq_browse::ui::relink::LinkSort"
+new = "waraq_browse::ui::relink::LinkSort"
+status = "same"
+note = "Name order is the interface language's collator with digits by value."
+
+[[type]]
+name = "LinkListLabels"
+old = "waraq_browse::ui::relink::LinkListLabels"
+new = ""
+status = "removed"
+note = "Renamed `LinkListWords`."
+
+[[type]]
+name = "LinkListWords"
+old = ""
+new = "waraq_browse::ui::relink::LinkListWords"
+status = "replaced"
+note = "Replaces `LinkListLabels`. A `waraq_ui::words!` struct, ids `linkList.*`."
+
+[[type]]
+name = "RelinkLabels"
+old = "waraq_browse::ui::relink::RelinkLabels"
+new = ""
+status = "removed"
+note = "Renamed `RelinkWords`."
+
+[[type]]
+name = "RelinkWords"
+old = ""
+new = "waraq_browse::ui::relink::RelinkWords"
+status = "replaced"
+note = "Replaces `RelinkLabels`. A `waraq_ui::words!` struct, ids `relinkDialog.*`; the searching count is the `searching` count word."
+
+[[type]]
+name = "RelinkStyle"
+old = "waraq_browse::ui::relink::RelinkStyle"
+new = ""
+status = "removed"
+note = "The sizes are the components' own; there is no per-widget style."
+
+[[type]]
+name = "SEARCHING"
+old = "waraq_browse::ui::relink::SEARCHING"
+new = ""
+status = "removed"
+note = "The `searching` count row of `RelinkWords`."
+
+[[type]]
+name = "FileThumbSource"
+old = "waraq_browse::thumbs::FileThumbSource"
+new = "waraq_browse::thumbs::FileThumbSource"
+status = "same"
+note = "A `ThumbSource` over `waraq_ui::primitives::textures`."
+
+[[type]]
+name = "FileThumbOptions"
+old = "waraq_browse::thumbs::FileThumbOptions"
+new = "waraq_browse::thumbs::FileThumbOptions"
+status = "same"
+
+[[type]]
+name = "KeyedFileThumbs"
+old = "waraq_browse::thumbs::KeyedFileThumbs"
+new = "waraq_browse::thumbs::KeyedFileThumbs"
+status = "same"
+
+[[type]]
+name = "TileGrid"
+old = "waraq_browse::ui::grid::TileGrid"
+new = ""
+status = "removed"
+note = "Import `waraq_ui::tile_grid::TileGrid`."
+
+[[type]]
+name = "TileLabels"
+old = "waraq_browse::ui::grid::TileLabels"
+new = ""
+status = "removed"
+note = "Import `waraq_ui::tile_grid` and its words."
+
+[[type]]
+name = "TileStyle"
+old = "waraq_browse::ui::grid::TileStyle"
+new = ""
+status = "removed"
+note = "Import `waraq_ui::tile_grid`."
+
+[[setter]]
+type = "LinkList"
+old = "new(id_salt, links, statuses, &mut state)"
+new = "new(label, links, statuses, Bind::bound(state))"
+
+[[setter]]
+type = "LinkList"
+old = "labels(LinkListLabels)"
+new = ""
+note = "The words come from the environment: `Env::words::<LinkListWords>()`."
+
+[[setter]]
+type = "LinkList"
+old = "thumbnails(&Thumbnails, &dyn ThumbSource)"
+new = "thumbnails(&Thumbnails, &dyn ThumbSource)"
+
+[[setter]]
+type = "LinkList"
+old = "actions(bool)"
+new = "actions(bool)"
+
+[[setter]]
+type = "LinkList"
+old = "info(FnOnce(&mut Ui))"
+new = "info(FnOnce(&mut Ui))"
+
+[[setter]]
+type = "RelinkDialog"
+old = "new(rows, files, options)"
+new = "new(rows, files, options)"
+
+[[setter]]
+type = "RelinkDialog"
+old = "checker(Arc<dyn CandidateChecker>)"
+new = "checker(Arc<dyn CandidateChecker>)"
+
+[[setter]]
+type = "RelinkDialog"
+old = "preview(FileThumbSource)"
+new = "preview(FileThumbSource)"
+note = "The preview is a `PreviewPane` over the thumbnail cache."
+

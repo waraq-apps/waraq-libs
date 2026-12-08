@@ -1,0 +1,1130 @@
+[package]
+autotests = false
+name = "waraq"
+description = "The waraq libraries in one dependency: one feature per crate, `ui` for their egui side"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+waraq-behavior = { workspace = true }
+waraq-host = { workspace = true }
+waraq-i18n = { workspace = true }
+waraq-theme = { workspace = true }
+egui = { workspace = true, optional = true }
+toml = { version = "1.1", default-features = false, features = ["std", "parse", "serde"] }
+waraq-ai-core = { workspace = true, optional = true }
+waraq-atomic = { workspace = true, optional = true }
+waraq-audio = { workspace = true, optional = true }
+waraq-automation = { workspace = true, optional = true }
+waraq-browse = { workspace = true, optional = true }
+waraq-cms = { workspace = true, optional = true }
+waraq-color = { workspace = true, optional = true }
+waraq-color-ui = { workspace = true, optional = true }
+waraq-crw = { workspace = true, optional = true }
+waraq-dialogs = { workspace = true, optional = true }
+waraq-doc = { workspace = true, optional = true }
+waraq-docpath = { workspace = true, optional = true }
+waraq-draw = { workspace = true, optional = true }
+waraq-ecproj-format = { workspace = true, optional = true }
+waraq-font-catalog = { workspace = true, optional = true }
+waraq-font-manager = { workspace = true, optional = true }
+waraq-font-os-windows = { workspace = true, optional = true }
+waraq-font-store = { workspace = true, optional = true }
+waraq-font-subset = { workspace = true, optional = true }
+waraq-imaging = { workspace = true, optional = true }
+waraq-jpeg = { workspace = true, optional = true }
+waraq-keymap = { workspace = true, optional = true }
+waraq-layers = { workspace = true, optional = true }
+waraq-media = { workspace = true, optional = true }
+waraq-menu = { workspace = true, optional = true }
+waraq-pwaraq-format = { workspace = true, optional = true }
+waraq-pdf = { workspace = true, optional = true }
+waraq-platform = { workspace = true, optional = true }
+waraq-prepress = { workspace = true, optional = true }
+waraq-pages = { workspace = true, optional = true }
+waraq-print = { workspace = true, optional = true }
+waraq-proof = { workspace = true, optional = true }
+waraq-quit = { workspace = true, optional = true }
+waraq-settings = { workspace = true, optional = true }
+waraq-review = { workspace = true, optional = true }
+waraq-table = { workspace = true, optional = true }
+waraq-text = { workspace = true, optional = true }
+waraq-timeline = { workspace = true, optional = true }
+waraq-theme-editor = { workspace = true, optional = true }
+waraq-theme-store = { workspace = true, optional = true }
+waraq-update = { workspace = true, optional = true }
+waraq-vectorwaraq-format = { workspace = true, optional = true }
+waraq-web-api = { workspace = true, optional = true }
+waraq-web-host = { workspace = true, optional = true }
+waraq-window = { workspace = true, optional = true }
+waraq-ui = { workspace = true, optional = true }
+waraq-aaf = { workspace = true, optional = true }
+waraq-aep = { workspace = true, optional = true }
+waraq-affinity = { workspace = true, optional = true }
+waraq-android-res = { workspace = true, optional = true }
+waraq-assuan = { workspace = true, optional = true }
+waraq-captions = { workspace = true, optional = true }
+waraq-cdr = { workspace = true, optional = true }
+waraq-cfb = { workspace = true, optional = true }
+waraq-codepage = { workspace = true, optional = true }
+waraq-crs = { workspace = true, optional = true }
+waraq-csv = { workspace = true, optional = true }
+waraq-dav = { workspace = true, optional = true }
+waraq-designwaraq-format = { workspace = true, optional = true }
+waraq-doc-binary = { workspace = true, optional = true }
+waraq-document-bundle = { workspace = true, optional = true }
+waraq-docx = { workspace = true, optional = true }
+waraq-dpx = { workspace = true, optional = true }
+waraq-drawingml = { workspace = true, optional = true }
+waraq-dwg = { workspace = true, optional = true }
+waraq-dxf = { workspace = true, optional = true }
+waraq-eps = { workspace = true, optional = true }
+waraq-epub = { workspace = true, optional = true }
+waraq-ews = { workspace = true, optional = true }
+waraq-exr = { workspace = true, optional = true }
+waraq-fig = { workspace = true, optional = true }
+waraq-figwaraq-format = { workspace = true, optional = true }
+waraq-figma-rest = { workspace = true, optional = true }
+waraq-file-formats = { workspace = true, optional = true }
+waraq-flags = { workspace = true, optional = true }
+waraq-flow = { workspace = true, optional = true }
+waraq-gainmap = { workspace = true, optional = true }
+waraq-gcode = { workspace = true, optional = true }
+waraq-gif = { workspace = true, optional = true }
+waraq-hdr = { workspace = true, optional = true }
+waraq-heif = { workspace = true, optional = true }
+waraq-html = { workspace = true, optional = true }
+waraq-ical = { workspace = true, optional = true }
+waraq-idml = { workspace = true, optional = true }
+waraq-indd = { workspace = true, optional = true }
+waraq-jmap = { workspace = true, optional = true }
+waraq-kiwi = { workspace = true, optional = true }
+waraq-kra = { workspace = true, optional = true }
+waraq-latex = { workspace = true, optional = true }
+waraq-lottie = { workspace = true, optional = true }
+waraq-markdown = { workspace = true, optional = true }
+waraq-material-graph = { workspace = true, optional = true }
+waraq-materialx = { workspace = true, optional = true }
+waraq-math = { workspace = true, optional = true }
+waraq-mesh = { workspace = true, optional = true }
+waraq-mesh-ops = { workspace = true, optional = true }
+waraq-metadata = { workspace = true, optional = true }
+waraq-metafile = { workspace = true, optional = true }
+waraq-midi = { workspace = true, optional = true }
+waraq-mime = { workspace = true, optional = true }
+waraq-nightly = { workspace = true, optional = true }
+waraq-odf = { workspace = true, optional = true }
+waraq-ods = { workspace = true, optional = true }
+waraq-offcrypto = { workspace = true, optional = true }
+waraq-opc = { workspace = true, optional = true }
+waraq-openpgp = { workspace = true, optional = true }
+waraq-ora = { workspace = true, optional = true }
+waraq-pwaraq-bundle = { workspace = true, optional = true }
+waraq-pdn = { workspace = true, optional = true }
+waraq-penpot = { workspace = true, optional = true }
+waraq-pkcs7 = { workspace = true, optional = true }
+waraq-plotter = { workspace = true, optional = true }
+waraq-png = { workspace = true, optional = true }
+waraq-pptx = { workspace = true, optional = true }
+waraq-prc = { workspace = true, optional = true }
+waraq-psd = { workspace = true, optional = true }
+waraq-pst = { workspace = true, optional = true }
+waraq-raster-codecs = { workspace = true, optional = true }
+waraq-raw = { workspace = true, optional = true }
+waraq-rtf = { workspace = true, optional = true }
+waraq-swaraq-format = { workspace = true, optional = true }
+waraq-scopes = { workspace = true, optional = true }
+waraq-sf2 = { workspace = true, optional = true }
+waraq-sheet = { workspace = true, optional = true }
+waraq-silhouette-studio = { workspace = true, optional = true }
+waraq-sketch = { workspace = true, optional = true }
+waraq-stencilwaraq-document = { workspace = true, optional = true }
+waraq-stencilwaraq-format = { workspace = true, optional = true }
+waraq-stream-codecs = { workspace = true, optional = true }
+waraq-svg = { workspace = true, optional = true }
+waraq-tga = { workspace = true, optional = true }
+waraq-tiff = { workspace = true, optional = true }
+waraq-tracked = { workspace = true, optional = true }
+waraq-time = { workspace = true, optional = true }
+waraq-vcard = { workspace = true, optional = true }
+waraq-vectordrawable = { workspace = true, optional = true }
+waraq-video = { workspace = true, optional = true }
+waraq-webp = { workspace = true, optional = true }
+waraq-wordmodel = { workspace = true, optional = true }
+waraq-xcf = { workspace = true, optional = true }
+waraq-xls = { workspace = true, optional = true }
+waraq-xlsx = { workspace = true, optional = true }
+waraq-xml = { workspace = true, optional = true }
+waraq-y4m = { workspace = true, optional = true }
+waraq-zip = { workspace = true, optional = true }
+waraq-aniwaraq-format = { workspace = true, optional = true }
+waraq-ber = { workspace = true, optional = true }
+waraq-control-protocol = { workspace = true, optional = true }
+waraq-deckwaraq-format = { workspace = true, optional = true }
+waraq-fcproj-format = { workspace = true, optional = true }
+waraq-gridwaraq-format = { workspace = true, optional = true }
+waraq-gzip = { workspace = true, optional = true }
+waraq-http-url = { workspace = true, optional = true }
+waraq-image-codecs = { workspace = true, optional = true }
+waraq-jsonrpc = { workspace = true, optional = true }
+waraq-jxl = { workspace = true, optional = true }
+waraq-mcmat = { workspace = true, optional = true }
+waraq-mcp = { workspace = true, optional = true }
+waraq-plist = { workspace = true, optional = true }
+waraq-proto = { workspace = true, optional = true }
+waraq-ps = { workspace = true, optional = true }
+waraq-shx = { workspace = true, optional = true }
+waraq-smime = { workspace = true, optional = true }
+waraq-twaraq = { workspace = true, optional = true }
+waraq-texture = { workspace = true, optional = true }
+waraq-usd = { workspace = true, optional = true }
+waraq-xfl = { workspace = true, optional = true }
+waraq-elf = { workspace = true, optional = true }
+waraq-format = { workspace = true, optional = true }
+waraq-macho = { workspace = true, optional = true }
+waraq-mcp-server = { workspace = true, optional = true }
+waraq-pe = { workspace = true, optional = true }
+waraq-sniff = { workspace = true, optional = true }
+waraq-tar = { workspace = true, optional = true }
+waraq-ai = { workspace = true, optional = true }
+waraq-control = { workspace = true, optional = true }
+waraq-dds = { workspace = true, optional = true }
+waraq-frame = { workspace = true, optional = true }
+waraq-ipc = { workspace = true, optional = true }
+waraq-media-source = { workspace = true, optional = true }
+waraq-palette = { workspace = true, optional = true }
+waraq-press-print = { workspace = true, optional = true }
+waraq-score = { workspace = true, optional = true }
+waraq-ssip = { workspace = true, optional = true }
+waraq-cloud = { workspace = true, optional = true }
+waraq-cloud-local = { workspace = true, optional = true }
+waraq-cloud-ui = { workspace = true, optional = true }
+waraq-har = { workspace = true, optional = true }
+waraq-java-class = { workspace = true, optional = true }
+waraq-jsonc = { workspace = true, optional = true }
+waraq-pcap = { workspace = true, optional = true }
+waraq-sourcemap = { workspace = true, optional = true }
+waraq-wasm = { workspace = true, optional = true }
+waraq-wayland = { workspace = true, optional = true }
+waraq-xfdf = { workspace = true, optional = true }
+waraq-color-transform = { workspace = true, optional = true }
+waraq-develop = { workspace = true, optional = true }
+waraq-develop-model = { workspace = true, optional = true }
+waraq-dex = { workspace = true, optional = true }
+waraq-esign = { workspace = true, optional = true }
+waraq-evm = { workspace = true, optional = true }
+waraq-geom = { workspace = true, optional = true }
+waraq-suite-account = { workspace = true, optional = true }
+waraq-xfa = { workspace = true, optional = true }
+waraq-gpu = { workspace = true, optional = true }
+waraq-gpu-device = { workspace = true, optional = true }
+waraq-gpu-null = { workspace = true, optional = true }
+waraq-gpu-providers = { workspace = true, optional = true }
+waraq-gpu-wgpu = { workspace = true, optional = true }
+waraq-gpu-yuv = { workspace = true, optional = true }
+waraq-ipp = { workspace = true, optional = true }
+waraq-ppt-binary = { workspace = true, optional = true }
+waraq-sqlite = { workspace = true, optional = true }
+waraq-snappy = { workspace = true, optional = true }
+waraq-audio-dsp = { workspace = true, optional = true }
+waraq-sbs = { workspace = true, optional = true }
+waraq-shared-vec = { workspace = true, optional = true }
+waraq-ease = { workspace = true, optional = true }
+waraq-i18n-build = { workspace = true, optional = true }
+waraq-pbr = { workspace = true, optional = true }
+waraq-raster3d = { workspace = true, optional = true }
+waraq-media-catalog = { workspace = true, optional = true }
+waraq-tablet = { workspace = true, optional = true }
+waraq-crop-geom = { workspace = true, optional = true }
+waraq-pathops = { workspace = true, optional = true }
+waraq-trace = { workspace = true, optional = true }
+waraq-asr = { workspace = true, optional = true }
+
+[features]
+ui = [
+    "dep:waraq-ui",
+    "dep:egui",
+    "waraq-automation?/ui",
+    "waraq-browse?/ui",
+    "waraq-color-ui?/ui",
+    "waraq-dialogs?/ui",
+    "waraq-draw?/ui",
+    "waraq-font-manager?/ui",
+    "waraq-host/ui",
+    "waraq-imaging?/ui",
+    "waraq-pages?/ui",
+    "waraq-print?/ui",
+    "waraq-quit?/ui",
+    "waraq-review?/ui",
+    "waraq-table?/ui",
+    "waraq-text?/ui",
+    "waraq-theme-store?/ui",
+    "waraq-timeline?/ui",
+    "waraq-update?/ui",
+    "waraq-window?/ui",
+]
+screen-testing = [
+    "ui",
+    "waraq-ui/testing",
+    "waraq-automation?/screen-testing",
+    "waraq-browse?/screen-testing",
+    "waraq-color-ui?/screen-testing",
+    "waraq-dialogs?/screen-testing",
+    "waraq-draw?/screen-testing",
+    "waraq-font-manager?/screen-testing",
+    "waraq-imaging?/screen-testing",
+    "waraq-layers?/screen-testing",
+    "waraq-menu?/screen-testing",
+    "waraq-pages?/screen-testing",
+    "waraq-print?/screen-testing",
+    "waraq-review?/screen-testing",
+    "waraq-table?/screen-testing",
+    "waraq-text?/screen-testing",
+    "waraq-theme-editor?/screen-testing",
+    "waraq-theme-store?/screen-testing",
+    "waraq-timeline?/screen-testing",
+    "waraq-update?/screen-testing",
+]
+suite = [
+    "screen-testing",
+    "waraq-ui/suite",
+    "waraq-automation?/suite",
+    "waraq-browse?/suite",
+    "waraq-color-ui?/suite",
+    "waraq-dialogs?/suite",
+    "waraq-draw?/suite",
+    "waraq-font-manager?/suite",
+    "waraq-imaging?/suite",
+    "waraq-layers?/suite",
+    "waraq-menu?/suite",
+    "waraq-pages?/suite",
+    "waraq-print?/suite",
+    "waraq-review?/suite",
+    "waraq-table?/suite",
+    "waraq-text?/suite",
+    "waraq-theme-editor?/suite",
+    "waraq-theme-store?/suite",
+    "waraq-timeline?/suite",
+    "waraq-update?/suite",
+]
+aaf = ["dep:waraq-aaf"]
+
+aep = ["dep:waraq-aep"]
+
+affinity = ["dep:waraq-affinity"]
+affinity-synth = ["affinity", "waraq-affinity/synth"]
+
+ai = ["dep:waraq-ai"]
+ai-local = ["ai", "waraq-ai/local"]
+
+ai-core = ["dep:waraq-ai-core"]
+
+android-res = ["dep:waraq-android-res"]
+
+aniwaraq-format = ["dep:waraq-aniwaraq-format"]
+
+asr = ["dep:waraq-asr"]
+asr-candle = ["asr", "waraq-asr/candle"]
+asr-download = ["asr", "waraq-asr/download"]
+
+assuan = ["dep:waraq-assuan"]
+
+atomic = ["dep:waraq-atomic"]
+
+audio = ["dep:waraq-audio"]
+audio-aac-decode = ["audio", "waraq-audio/aac-decode"]
+audio-aac-encode = ["audio", "waraq-audio/aac-encode"]
+audio-ac3-decode = ["audio", "waraq-audio/ac3-decode"]
+audio-ac3-encode = ["audio", "waraq-audio/ac3-encode"]
+audio-adpcm = ["audio", "waraq-audio/adpcm"]
+audio-alac-decode = ["audio", "waraq-audio/alac-decode"]
+audio-alac-encode = ["audio", "waraq-audio/alac-encode"]
+audio-decode = ["audio", "waraq-audio/decode"]
+audio-decode-native = ["audio", "waraq-audio/decode-native"]
+audio-dsd = ["audio", "waraq-audio/dsd"]
+audio-eac3-encode = ["audio", "waraq-audio/eac3-encode"]
+audio-encode = ["audio", "waraq-audio/encode"]
+audio-flac-decode = ["audio", "waraq-audio/flac-decode"]
+audio-flac-encode = ["audio", "waraq-audio/flac-encode"]
+audio-g722 = ["audio", "waraq-audio/g722"]
+audio-g726 = ["audio", "waraq-audio/g726"]
+audio-gsm = ["audio", "waraq-audio/gsm"]
+audio-gsm-decode = ["audio", "waraq-audio/gsm-decode"]
+audio-gsm-encode = ["audio", "waraq-audio/gsm-encode"]
+audio-lossless-encode = ["audio", "waraq-audio/lossless-encode"]
+audio-mp3-decode = ["audio", "waraq-audio/mp3-decode"]
+audio-mp3-encode = ["audio", "waraq-audio/mp3-encode"]
+audio-mpa-decode = ["audio", "waraq-audio/mpa-decode"]
+audio-mpa-encode = ["audio", "waraq-audio/mpa-encode"]
+audio-opus-decode = ["audio", "waraq-audio/opus-decode"]
+audio-opus-encode = ["audio", "waraq-audio/opus-encode"]
+audio-pcm-encode = ["audio", "waraq-audio/pcm-encode"]
+audio-peaks = ["audio", "waraq-audio/peaks"]
+audio-qoa = ["audio", "waraq-audio/qoa"]
+audio-qoa-decode = ["audio", "waraq-audio/qoa-decode"]
+audio-qoa-encode = ["audio", "waraq-audio/qoa-encode"]
+audio-rayon = ["audio", "waraq-audio/rayon"]
+audio-s302m = ["audio", "waraq-audio/s302m"]
+audio-sbc = ["audio", "waraq-audio/sbc"]
+audio-serde = ["audio", "waraq-audio/serde"]
+audio-symphonia = ["audio", "waraq-audio/symphonia"]
+audio-vmd-decode = ["audio", "waraq-audio/vmd-decode"]
+audio-vorbis-decode = ["audio", "waraq-audio/vorbis-decode"]
+audio-vorbis-encode = ["audio", "waraq-audio/vorbis-encode"]
+
+audio-dsp = ["dep:waraq-audio-dsp"]
+
+automation = ["dep:waraq-automation", "keymap"]
+automation-agents = ["automation", "waraq-automation/agents"]
+
+ber = ["dep:waraq-ber"]
+
+browse = ["dep:waraq-browse"]
+
+captions = ["dep:waraq-captions"]
+captions-mov-text = ["captions", "waraq-captions/mov-text"]
+
+cdr = ["dep:waraq-cdr"]
+cdr-synth = ["cdr", "waraq-cdr/synth"]
+
+cfb = ["dep:waraq-cfb"]
+
+cloud = ["dep:waraq-cloud"]
+
+cloud-local = ["dep:waraq-cloud-local"]
+
+cloud-ui = ["dep:waraq-cloud-ui"]
+cloud-ui-cloud = ["cloud-ui", "waraq-cloud-ui/cloud"]
+cloud-ui-esign = ["cloud-ui", "waraq-cloud-ui/esign"]
+cloud-ui-share = ["cloud-ui", "waraq-cloud-ui/share"]
+
+cms = ["dep:waraq-cms"]
+cms-serde = ["cms", "waraq-cms/serde"]
+
+codepage = ["dep:waraq-codepage"]
+
+color = ["dep:waraq-color"]
+
+color-transform = ["dep:waraq-color-transform"]
+
+color-ui = ["dep:waraq-color-ui", "keymap", "settings", "window", "platform"]
+color-ui-drawingml = ["color-ui", "waraq-color-ui/drawingml"]
+
+control = ["dep:waraq-control"]
+control-agents = ["control", "waraq-control/agents"]
+
+control-protocol = ["dep:waraq-control-protocol"]
+
+crop-geom = ["dep:waraq-crop-geom"]
+
+crs = ["dep:waraq-crs"]
+
+crw = ["dep:waraq-crw"]
+
+csv = ["dep:waraq-csv"]
+
+dav = ["dep:waraq-dav"]
+
+dds = ["dep:waraq-dds"]
+dds-parallel = ["dds", "waraq-dds/parallel"]
+
+deckwaraq-format = ["dep:waraq-deckwaraq-format"]
+
+designwaraq-format = ["dep:waraq-designwaraq-format"]
+
+develop = ["dep:waraq-develop"]
+
+develop-model = ["dep:waraq-develop-model"]
+
+dex = ["dep:waraq-dex"]
+
+dialogs = ["dep:waraq-dialogs", "browse"] # native only: rfd's folder picker and file paths
+
+doc = ["dep:waraq-doc"]
+doc-pwaraq-pixels = ["doc", "waraq-doc/pwaraq-pixels"]
+
+doc-binary = ["dep:waraq-doc-binary"]
+
+docpath = ["dep:waraq-docpath"]
+
+document-bundle = ["dep:waraq-document-bundle"]
+
+docx = ["dep:waraq-docx"]
+
+dpx = ["dep:waraq-dpx"]
+
+draw = ["dep:waraq-draw", "keymap", "color-ui", "settings"]
+
+drawingml = ["dep:waraq-drawingml"]
+
+dwg = ["dep:waraq-dwg"]
+
+dxf = ["dep:waraq-dxf"]
+
+ease = ["dep:waraq-ease"]
+ease-serde = ["ease", "waraq-ease/serde"]
+
+ecproj-format = ["dep:waraq-ecproj-format"]
+
+elf = ["dep:waraq-elf"]
+elf-serde = ["elf", "waraq-elf/serde"]
+
+eps = ["dep:waraq-eps"]
+
+epub = ["dep:waraq-epub"]
+
+esign = ["dep:waraq-esign"]
+
+evm = ["dep:waraq-evm"]
+
+ews = ["dep:waraq-ews"]
+
+exr = ["dep:waraq-exr"]
+exr-decode = ["exr", "waraq-exr/decode"]
+exr-zlib-inflate = ["exr", "waraq-exr/zlib-inflate"]
+
+fcproj-format = ["dep:waraq-fcproj-format"]
+
+fig = ["dep:waraq-fig"]
+
+figwaraq-format = ["dep:waraq-figwaraq-format"]
+
+figma-rest = ["dep:waraq-figma-rest"]
+
+file-formats = ["dep:waraq-file-formats"]
+file-formats-affinity = ["file-formats", "waraq-file-formats/affinity"]
+file-formats-ase = ["file-formats", "waraq-file-formats/ase"]
+file-formats-avif = ["file-formats", "waraq-file-formats/avif"]
+file-formats-designwaraq = ["file-formats", "waraq-file-formats/designwaraq"]
+file-formats-heif = ["file-formats", "waraq-file-formats/heif"]
+file-formats-jp2 = ["file-formats", "waraq-file-formats/jp2"]
+file-formats-kra = ["file-formats", "waraq-file-formats/kra"]
+file-formats-office = ["file-formats", "waraq-file-formats/office"]
+file-formats-ora = ["file-formats", "waraq-file-formats/ora"]
+file-formats-pwaraq = ["file-formats", "waraq-file-formats/pwaraq"]
+file-formats-pdf = ["file-formats", "waraq-file-formats/pdf"]
+file-formats-pdn = ["file-formats", "waraq-file-formats/pdn"]
+file-formats-plotter = ["file-formats", "waraq-file-formats/plotter"]
+file-formats-psd = ["file-formats", "waraq-file-formats/psd"]
+file-formats-raster-codecs = ["file-formats", "waraq-file-formats/raster-codecs"]
+file-formats-raw = ["file-formats", "waraq-file-formats/raw"]
+file-formats-stencilwaraq = ["file-formats", "waraq-file-formats/stencilwaraq"]
+file-formats-svg = ["file-formats", "waraq-file-formats/svg"]
+file-formats-xcf = ["file-formats", "waraq-file-formats/xcf"]
+
+
+flags = ["dep:waraq-flags"]
+
+flow = ["dep:waraq-flow"]
+
+font-catalog = ["dep:waraq-font-catalog"]
+font-catalog-system = ["font-catalog", "waraq-font-catalog/system"]
+
+font-manager = ["dep:waraq-font-manager"]
+
+font-os-windows = ["dep:waraq-font-os-windows"]
+font-os-windows-test-support = ["font-os-windows", "waraq-font-os-windows/test-support"]
+
+font-store = ["dep:waraq-font-store"]
+font-store-bundled-index = ["font-store", "waraq-font-store/bundled-index"]
+
+font-subset = ["dep:waraq-font-subset"] # native only: HarfBuzz's C++ builds with the target's C++ compiler
+
+format = ["dep:waraq-format"]
+
+frame = ["dep:waraq-frame"]
+
+gainmap = ["dep:waraq-gainmap"]
+
+gcode = ["dep:waraq-gcode"]
+
+geom = ["dep:waraq-geom"]
+
+gif = ["dep:waraq-gif"]
+gif-frames = ["gif", "waraq-gif/frames"]
+
+gpu = ["dep:waraq-gpu"]
+gpu-startup = ["gpu", "waraq-gpu/startup"]
+
+gpu-device = ["dep:waraq-gpu-device"]
+gpu-device-native-dx12 = ["gpu-device", "waraq-gpu-device/native-dx12"]
+gpu-device-native-gles = ["gpu-device", "waraq-gpu-device/native-gles"]
+gpu-device-native-metal = ["gpu-device", "waraq-gpu-device/native-metal"]
+gpu-device-native-vulkan = ["gpu-device", "waraq-gpu-device/native-vulkan"]
+gpu-device-serde = ["gpu-device", "waraq-gpu-device/serde"]
+
+gpu-null = ["dep:waraq-gpu-null"]
+
+gpu-providers = ["dep:waraq-gpu-providers"]
+
+gpu-wgpu = ["dep:waraq-gpu-wgpu"]
+gpu-wgpu-adapter-probe = ["gpu-wgpu", "waraq-gpu-wgpu/adapter-probe"]
+gpu-wgpu-native-dx12 = ["gpu-wgpu", "waraq-gpu-wgpu/native-dx12"]
+gpu-wgpu-native-gles = ["gpu-wgpu", "waraq-gpu-wgpu/native-gles"]
+gpu-wgpu-native-metal = ["gpu-wgpu", "waraq-gpu-wgpu/native-metal"]
+gpu-wgpu-native-vulkan = ["gpu-wgpu", "waraq-gpu-wgpu/native-vulkan"]
+
+gpu-yuv = ["dep:waraq-gpu-yuv"]
+
+gridwaraq-format = ["dep:waraq-gridwaraq-format"]
+
+gzip = ["dep:waraq-gzip"]
+
+har = ["dep:waraq-har"]
+
+hdr = ["dep:waraq-hdr"]
+
+heif = ["dep:waraq-heif"]
+heif-decode = ["heif", "waraq-heif/decode"]
+heif-metadata = ["heif", "waraq-heif/metadata"]
+heif-test-support = ["heif", "waraq-heif/test-support"]
+heif-testdata = ["heif", "waraq-heif/testdata"]
+
+html = ["dep:waraq-html"]
+html-flow = ["html", "waraq-html/flow"]
+html-standalone = ["html", "waraq-html/standalone"]
+
+http-url = ["dep:waraq-http-url"]
+
+i18n-collate = ["waraq-i18n/collate"]
+
+i18n-build = ["dep:waraq-i18n-build"]
+
+ical = ["dep:waraq-ical"]
+
+idml = ["dep:waraq-idml"]
+
+image-codecs = ["dep:waraq-image-codecs"]
+image-codecs-avif = ["image-codecs", "waraq-image-codecs/avif"]
+image-codecs-avif-decode = ["image-codecs", "waraq-image-codecs/avif-decode"]
+image-codecs-cms = ["image-codecs", "waraq-image-codecs/cms"]
+image-codecs-corpus = ["image-codecs", "waraq-image-codecs/corpus"]
+image-codecs-dds = ["image-codecs", "waraq-image-codecs/dds"]
+image-codecs-dicom = ["image-codecs", "waraq-image-codecs/dicom"]
+image-codecs-dpx = ["image-codecs", "waraq-image-codecs/dpx"]
+image-codecs-exr = ["image-codecs", "waraq-image-codecs/exr"]
+image-codecs-fits = ["image-codecs", "waraq-image-codecs/fits"]
+image-codecs-heif = ["image-codecs", "waraq-image-codecs/heif"]
+image-codecs-iff = ["image-codecs", "waraq-image-codecs/iff"]
+image-codecs-jp2 = ["image-codecs", "waraq-image-codecs/jp2"]
+image-codecs-jpegls = ["image-codecs", "waraq-image-codecs/jpegls"]
+image-codecs-jxl = ["image-codecs", "waraq-image-codecs/jxl"]
+image-codecs-jxl-encode = ["image-codecs", "waraq-image-codecs/jxl-encode"]
+image-codecs-pnm = ["image-codecs", "waraq-image-codecs/pnm"]
+image-codecs-sgi = ["image-codecs", "waraq-image-codecs/sgi"]
+image-codecs-sunraster = ["image-codecs", "waraq-image-codecs/sunraster"]
+image-codecs-tga = ["image-codecs", "waraq-image-codecs/tga"]
+image-codecs-threads = ["image-codecs", "waraq-image-codecs/threads"]
+image-codecs-tiff = ["image-codecs", "waraq-image-codecs/tiff"]
+image-codecs-webp = ["image-codecs", "waraq-image-codecs/webp"]
+image-codecs-xpm = ["image-codecs", "waraq-image-codecs/xpm"]
+
+imaging = ["dep:waraq-imaging", "color-ui", "keymap"]
+
+indd = ["dep:waraq-indd"]
+
+ipc = ["dep:waraq-ipc"]
+
+ipp = ["dep:waraq-ipp"]
+
+java-class = ["dep:waraq-java-class"]
+
+jmap = ["dep:waraq-jmap"]
+
+jpeg = ["dep:waraq-jpeg"]
+jpeg-parallel = ["jpeg", "waraq-jpeg/parallel"]
+
+jsonc = ["dep:waraq-jsonc"]
+
+jsonrpc = ["dep:waraq-jsonrpc"]
+jsonrpc-async-lines = ["jsonrpc", "waraq-jsonrpc/async-lines"]
+
+jxl = ["dep:waraq-jxl"]
+jxl-decode = ["jxl", "waraq-jxl/decode"]
+jxl-encode = ["jxl", "waraq-jxl/encode"]
+
+keymap = ["dep:waraq-keymap"]
+keymap-egui = ["keymap", "waraq-keymap/egui"]
+keymap-global = ["keymap", "waraq-keymap/global"]
+
+kiwi = ["dep:waraq-kiwi"]
+
+kra = ["dep:waraq-kra"]
+
+latex = ["dep:waraq-latex"]
+
+layers = ["dep:waraq-layers"]
+
+lottie = ["dep:waraq-lottie"]
+
+macho = ["dep:waraq-macho"]
+macho-serde = ["macho", "waraq-macho/serde"]
+
+markdown = ["dep:waraq-markdown"]
+
+material-graph = ["dep:waraq-material-graph"]
+
+materialx = ["dep:waraq-materialx"]
+
+math = ["dep:waraq-math"]
+
+mcmat = ["dep:waraq-mcmat"]
+
+mcp = ["dep:waraq-mcp"]
+
+mcp-server = ["dep:waraq-mcp-server"]
+
+media = ["dep:waraq-media"]
+media-avi = ["media", "waraq-media/avi"]
+media-bink = ["media", "waraq-media/bink"]
+media-bitstream = ["media", "waraq-media/bitstream"]
+media-isobmff = ["media", "waraq-media/isobmff"]
+media-matroska = ["media", "waraq-media/matroska"]
+media-mpegts = ["media", "waraq-media/mpegts"]
+media-mxf = ["media", "waraq-media/mxf"]
+media-ogg = ["media", "waraq-media/ogg"]
+media-serde = ["media", "waraq-media/serde"]
+media-vmd = ["media", "waraq-media/vmd"]
+
+media-catalog = ["dep:waraq-media-catalog"]
+
+media-source = ["dep:waraq-media-source"]
+media-source-y4m = ["media-source", "waraq-media-source/y4m"]
+
+menu = ["dep:waraq-menu"]
+
+mesh = ["dep:waraq-mesh"]
+mesh-abc = ["mesh", "waraq-mesh/abc"]
+mesh-dae = ["mesh", "waraq-mesh/dae"]
+mesh-fbx = ["mesh", "waraq-mesh/fbx"]
+mesh-gltf = ["mesh", "waraq-mesh/gltf"]
+mesh-obj = ["mesh", "waraq-mesh/obj"]
+mesh-ply = ["mesh", "waraq-mesh/ply"]
+mesh-stl = ["mesh", "waraq-mesh/stl"]
+mesh-threemf = ["mesh", "waraq-mesh/threemf"]
+
+mesh-ops = ["dep:waraq-mesh-ops"]
+
+metadata = ["dep:waraq-metadata"]
+
+metafile = ["dep:waraq-metafile"]
+metafile-write = ["metafile", "waraq-metafile/write"]
+
+midi = ["dep:waraq-midi"]
+midi-serde = ["midi", "waraq-midi/serde"]
+
+mime = ["dep:waraq-mime"]
+mime-detect = ["mime", "waraq-mime/detect"]
+
+nightly = ["dep:waraq-nightly"]
+
+odf = ["dep:waraq-odf"]
+odf-text = ["odf", "waraq-odf/text"]
+
+ods = ["dep:waraq-ods"]
+ods-test-support = ["ods", "waraq-ods/test-support"]
+
+offcrypto = ["dep:waraq-offcrypto"]
+
+opc = ["dep:waraq-opc"]
+opc-test-support = ["opc", "waraq-opc/test-support"]
+
+openpgp = ["dep:waraq-openpgp"]
+
+ora = ["dep:waraq-ora"]
+
+pages = ["dep:waraq-pages", "keymap", "text"]
+
+palette = ["dep:waraq-palette"]
+
+pathops = ["dep:waraq-pathops"]
+
+pbr = ["dep:waraq-pbr"]
+pbr-materialx = ["pbr", "waraq-pbr/materialx"]
+pbr-mesh = ["pbr", "waraq-pbr/mesh"]
+pbr-parallel = ["pbr", "waraq-pbr/parallel"]
+
+pcap = ["dep:waraq-pcap"]
+
+pwaraq-bundle = ["dep:waraq-pwaraq-bundle"]
+
+pwaraq-format = ["dep:waraq-pwaraq-format"]
+
+pdf = ["dep:waraq-pdf"]
+pdf-content = ["pdf", "waraq-pdf/content"]
+pdf-cos = ["pdf", "waraq-pdf/cos"]
+pdf-crypt = ["pdf", "waraq-pdf/crypt"]
+pdf-filters = ["pdf", "waraq-pdf/filters"]
+pdf-fonts = ["pdf", "waraq-pdf/fonts"]
+pdf-interpret = ["pdf", "waraq-pdf/interpret"]
+pdf-paths = ["pdf", "waraq-pdf/paths"]
+pdf-raster = ["pdf", "waraq-pdf/raster"]
+pdf-read = ["pdf", "waraq-pdf/read"]
+pdf-test-support = ["pdf", "waraq-pdf/test-support"]
+pdf-write = ["pdf", "waraq-pdf/write"]
+pdf-write-pdf = ["pdf", "waraq-pdf/write-pdf"]
+pdf-write-raster = ["pdf", "waraq-pdf/write-raster"]
+pdf-write-simple-text = ["pdf", "waraq-pdf/write-simple-text"]
+pdf-write-svg = ["pdf", "waraq-pdf/write-svg"]
+
+pdn = ["dep:waraq-pdn"]
+
+pe = ["dep:waraq-pe"]
+pe-serde = ["pe", "waraq-pe/serde"]
+
+penpot = ["dep:waraq-penpot"]
+
+pkcs7 = ["dep:waraq-pkcs7"]
+
+platform = ["dep:waraq-platform"]
+platform-appearance = ["platform", "waraq-platform/appearance"]
+platform-apple-events = ["platform", "waraq-platform/apple-events"]
+platform-browser = ["platform", "waraq-platform/browser"]
+platform-clipboard = ["platform", "waraq-platform/clipboard"]
+platform-clipboard-system = ["platform", "waraq-platform/clipboard-system"]
+platform-pointer = ["platform", "waraq-platform/pointer"]
+platform-screen = ["platform", "waraq-platform/screen"]
+platform-testing = ["platform", "waraq-platform/testing"]
+platform-usage = ["platform", "waraq-platform/usage"]
+platform-watch-events = ["platform", "waraq-platform/watch-events"]
+
+plist = ["dep:waraq-plist"]
+
+plotter = ["dep:waraq-plotter"]
+plotter-serde = ["plotter", "waraq-plotter/serde"]
+
+png = ["dep:waraq-png"]
+
+ppt-binary = ["dep:waraq-ppt-binary"]
+
+pptx = ["dep:waraq-pptx"]
+
+prc = ["dep:waraq-prc"]
+
+prepress = ["dep:waraq-prepress"]
+prepress-flatten = ["prepress", "waraq-prepress/flatten"]
+
+press-print = ["dep:waraq-press-print"]
+
+print = ["dep:waraq-print"]
+
+proof = ["dep:waraq-proof"]
+
+proto = ["dep:waraq-proto"]
+
+ps = ["dep:waraq-ps"]
+ps-read = ["ps", "waraq-ps/read"]
+ps-write = ["ps", "waraq-ps/write"]
+
+psd = ["dep:waraq-psd"]
+psd-corpus = ["psd", "waraq-psd/corpus"]
+psd-serde = ["psd", "waraq-psd/serde"]
+psd-test-support = ["psd", "waraq-psd/test-support"]
+psd-testgen = ["psd", "waraq-psd/testgen"]
+
+pst = ["dep:waraq-pst"]
+pst-test-support = ["pst", "waraq-pst/test-support"]
+pst-test-writer = ["pst", "waraq-pst/test-writer"]
+
+quit = ["dep:waraq-quit"]
+
+raster-codecs = ["dep:waraq-raster-codecs"]
+
+raster3d = ["dep:waraq-raster3d"]
+raster3d-parallel = ["raster3d", "waraq-raster3d/parallel"]
+
+raw = ["dep:waraq-raw"]
+raw-arw = ["raw", "waraq-raw/arw"]
+raw-cr2 = ["raw", "waraq-raw/cr2"]
+raw-cr3 = ["raw", "waraq-raw/cr3"]
+raw-crw = ["raw", "waraq-raw/crw"]
+raw-dng = ["raw", "waraq-raw/dng"]
+raw-erf = ["raw", "waraq-raw/erf"]
+raw-hasselblad = ["raw", "waraq-raw/hasselblad"]
+raw-jxl = ["raw", "waraq-raw/jxl"]
+raw-kodak = ["raw", "waraq-raw/kodak"]
+raw-line-dng = ["raw", "waraq-raw/line-dng"]
+raw-line-dng-threads = ["raw", "waraq-raw/line-dng-threads"]
+raw-mef = ["raw", "waraq-raw/mef"]
+raw-mrw = ["raw", "waraq-raw/mrw"]
+raw-nef = ["raw", "waraq-raw/nef"]
+raw-orf = ["raw", "waraq-raw/orf"]
+raw-pef = ["raw", "waraq-raw/pef"]
+raw-raf = ["raw", "waraq-raw/raf"]
+raw-rw2 = ["raw", "waraq-raw/rw2"]
+raw-srw = ["raw", "waraq-raw/srw"]
+
+review = ["dep:waraq-review", "keymap", "pages"]
+
+rtf = ["dep:waraq-rtf"]
+rtf-doc = ["rtf", "waraq-rtf/doc"]
+rtf-outlook = ["rtf", "waraq-rtf/outlook"]
+
+sbs = ["dep:waraq-sbs"]
+
+scopes = ["dep:waraq-scopes"]
+
+score = ["dep:waraq-score"]
+
+swaraq-format = ["dep:waraq-swaraq-format"]
+
+settings = ["dep:waraq-settings"]
+settings-testing = ["settings", "waraq-settings/testing"]
+
+sf2 = ["dep:waraq-sf2"]
+sf2-test-support = ["sf2", "waraq-sf2/test-support"]
+
+shared-vec = ["dep:waraq-shared-vec"]
+shared-vec-serde = ["shared-vec", "waraq-shared-vec/serde"]
+
+sheet = ["dep:waraq-sheet"]
+
+shx = ["dep:waraq-shx"]
+
+silhouette-studio = ["dep:waraq-silhouette-studio"]
+
+sketch = ["dep:waraq-sketch"]
+
+smime = ["dep:waraq-smime"]
+
+snappy = ["dep:waraq-snappy"]
+
+sniff = ["dep:waraq-sniff"]
+
+sourcemap = ["dep:waraq-sourcemap"]
+
+sqlite = ["dep:waraq-sqlite"]
+
+ssip = ["dep:waraq-ssip"]
+
+stencilwaraq-document = ["dep:waraq-stencilwaraq-document"]
+
+stencilwaraq-format = ["dep:waraq-stencilwaraq-format"]
+
+stream-codecs = ["dep:waraq-stream-codecs"]
+
+suite-account = ["dep:waraq-suite-account"]
+
+svg = ["dep:waraq-svg"]
+svg-draw = ["svg", "waraq-svg/draw"]
+svg-paths = ["svg", "waraq-svg/paths"]
+svg-tree = ["svg", "waraq-svg/tree"]
+svg-tree-core = ["svg", "waraq-svg/tree-core"]
+svg-tree-render = ["svg", "waraq-svg/tree-render"]
+svg-tree-render-system-fonts = ["svg", "waraq-svg/tree-render-system-fonts"]
+svg-tree-system-fonts = ["svg", "waraq-svg/tree-system-fonts"]
+svg-tree-text = ["svg", "waraq-svg/tree-text"]
+
+table = ["dep:waraq-table", "keymap"]
+
+tablet = ["dep:waraq-tablet"]
+tablet-wayland = ["tablet", "waraq-tablet/wayland"]
+
+tar = ["dep:waraq-tar"]
+tar-serde = ["tar", "waraq-tar/serde"]
+
+twaraq = ["dep:waraq-twaraq"]
+
+text = ["dep:waraq-text", "keymap"]
+text-afrikaans = ["text", "waraq-text/afrikaans"]
+text-albanian = ["text", "waraq-text/albanian"]
+text-all-languages = ["text", "waraq-text/all-languages"]
+text-assamese = ["text", "waraq-text/assamese"]
+text-belarusian = ["text", "waraq-text/belarusian"]
+text-bengali = ["text", "waraq-text/bengali"]
+text-bidi = ["text", "waraq-text/bidi"]
+text-bulgarian = ["text", "waraq-text/bulgarian"]
+text-burmese = ["text", "waraq-text/burmese"]
+text-catalan = ["text", "waraq-text/catalan"]
+text-croatian = ["text", "waraq-text/croatian"]
+text-czech = ["text", "waraq-text/czech"]
+text-danish = ["text", "waraq-text/danish"]
+text-dutch = ["text", "waraq-text/dutch"]
+text-estonian = ["text", "waraq-text/estonian"]
+text-find = ["text", "waraq-text/find"]
+text-finnish = ["text", "waraq-text/finnish"]
+text-font-picker = ["text", "waraq-text/font-picker"]
+text-french = ["text", "waraq-text/french"]
+text-galician = ["text", "waraq-text/galician"]
+text-generator = ["text", "waraq-text/generator"]
+text-georgian = ["text", "waraq-text/georgian"]
+text-german = ["text", "waraq-text/german"]
+text-greek = ["text", "waraq-text/greek"]
+text-gujarati = ["text", "waraq-text/gujarati"]
+text-hindi = ["text", "waraq-text/hindi"]
+text-hungarian = ["text", "waraq-text/hungarian"]
+text-hyphen = ["text", "waraq-text/hyphen"]
+text-icelandic = ["text", "waraq-text/icelandic"]
+text-italian = ["text", "waraq-text/italian"]
+text-kannada = ["text", "waraq-text/kannada"]
+text-khmer = ["text", "waraq-text/khmer"]
+text-kurmanji = ["text", "waraq-text/kurmanji"]
+text-lao = ["text", "waraq-text/lao"]
+text-latin = ["text", "waraq-text/latin"]
+text-lithuanian = ["text", "waraq-text/lithuanian"]
+text-lstm = ["text", "waraq-text/lstm"]
+text-malayalam = ["text", "waraq-text/malayalam"]
+text-marathi = ["text", "waraq-text/marathi"]
+text-mongolian = ["text", "waraq-text/mongolian"]
+text-norwegian = ["text", "waraq-text/norwegian"]
+text-oriya = ["text", "waraq-text/oriya"]
+text-panjabi = ["text", "waraq-text/panjabi"]
+text-polish = ["text", "waraq-text/polish"]
+text-portuguese = ["text", "waraq-text/portuguese"]
+text-positioned = ["text", "waraq-text/positioned"]
+text-russian = ["text", "waraq-text/russian"]
+text-sanskrit = ["text", "waraq-text/sanskrit"]
+text-segment = ["text", "waraq-text/segment"]
+text-serbian = ["text", "waraq-text/serbian"]
+text-slovak-gpl = ["text", "waraq-text/slovak-gpl"]
+text-slovenian = ["text", "waraq-text/slovenian"]
+text-spanish = ["text", "waraq-text/spanish"]
+text-spell = ["text", "waraq-text/spell"]
+text-swedish = ["text", "waraq-text/swedish"]
+text-tamil = ["text", "waraq-text/tamil"]
+text-telugu = ["text", "waraq-text/telugu"]
+text-thai = ["text", "waraq-text/thai"]
+text-turkish = ["text", "waraq-text/turkish"]
+text-turkmen = ["text", "waraq-text/turkmen"]
+text-ukrainian = ["text", "waraq-text/ukrainian"]
+
+texture = ["dep:waraq-texture"]
+texture-dds = ["texture", "waraq-texture/dds"]
+texture-decode = ["texture", "waraq-texture/decode"]
+texture-exr = ["texture", "waraq-texture/exr"]
+texture-hdr = ["texture", "waraq-texture/hdr"]
+texture-parallel = ["texture", "waraq-texture/parallel"]
+texture-png = ["texture", "waraq-texture/png"]
+texture-tiff = ["texture", "waraq-texture/tiff"]
+
+tga = ["dep:waraq-tga"]
+
+theme-editor = ["dep:waraq-theme-editor"]
+
+theme-store = ["dep:waraq-theme-store"]
+
+tiff = ["dep:waraq-tiff"]
+tiff-plain-rgba16 = ["tiff", "waraq-tiff/plain-rgba16"]
+
+time = ["dep:waraq-time"]
+
+timeline = ["dep:waraq-timeline", "keymap"]
+timeline-otio = ["timeline", "waraq-timeline/otio"]
+timeline-xml = ["timeline", "waraq-timeline/xml"]
+
+trace = ["dep:waraq-trace"]
+
+tracked = ["dep:waraq-tracked"]
+tracked-serde = ["tracked", "waraq-tracked/serde"]
+
+ui-app = ["ui", "waraq-ui/app"]
+ui-cloud = ["ui", "waraq-ui/cloud"]
+ui-color_fonts = ["ui", "waraq-ui/color_fonts"]
+ui-esign = ["ui", "waraq-ui/esign"]
+ui-share = ["ui", "waraq-ui/share"]
+ui-snapshot = ["ui", "waraq-ui/snapshot"]
+ui-system_fonts = ["ui", "waraq-ui/system_fonts"]
+ui-testing = ["ui", "waraq-ui/testing"]
+
+update = ["dep:waraq-update"] # native only: downloads and installs through getrandom without wasm support
+update-local-mirror = ["update", "waraq-update/local-mirror"]
+update-oci_migration = ["update", "waraq-update/oci_migration"]
+
+usd = ["dep:waraq-usd"]
+
+vcard = ["dep:waraq-vcard"]
+
+vectorwaraq-format = ["dep:waraq-vectorwaraq-format"]
+
+vectordrawable = ["dep:waraq-vectordrawable"]
+
+video = ["dep:waraq-video"]
+video-apv = ["video", "waraq-video/apv"]
+video-apv-decode = ["video", "waraq-video/apv-decode"]
+video-apv-encode = ["video", "waraq-video/apv-encode"]
+video-av1 = ["video", "waraq-video/av1"]
+video-av1-decode = ["video", "waraq-video/av1-decode"]
+video-av1-encode = ["video", "waraq-video/av1-encode"]
+video-av1-large-encode = ["video", "waraq-video/av1-large-encode"]
+video-bink = ["video", "waraq-video/bink"]
+video-bink-decode = ["video", "waraq-video/bink-decode"]
+video-dnx = ["video", "waraq-video/dnx"]
+video-ffv1 = ["video", "waraq-video/ffv1"]
+video-h264 = ["video", "waraq-video/h264"]
+video-h264-decode = ["video", "waraq-video/h264-decode"]
+video-h264-encode = ["video", "waraq-video/h264-encode"]
+video-hap = ["video", "waraq-video/hap"]
+video-hevc = ["video", "waraq-video/hevc"]
+video-hevc-decode = ["video", "waraq-video/hevc-decode"]
+video-hevc-encode = ["video", "waraq-video/hevc-encode"]
+video-mjpeg = ["video", "waraq-video/mjpeg"]
+video-mpeg2 = ["video", "waraq-video/mpeg2"]
+video-mpeg2-decode = ["video", "waraq-video/mpeg2-decode"]
+video-mpeg2-encode = ["video", "waraq-video/mpeg2-encode"]
+video-mpeg4 = ["video", "waraq-video/mpeg4"]
+video-mpeg4-encode = ["video", "waraq-video/mpeg4-encode"]
+video-prores = ["video", "waraq-video/prores"]
+video-rawvideo = ["video", "waraq-video/rawvideo"]
+video-screen-video = ["video", "waraq-video/screen-video"]
+video-theora = ["video", "waraq-video/theora"]
+video-theora-decode = ["video", "waraq-video/theora-decode"]
+video-theora-encode = ["video", "waraq-video/theora-encode"]
+video-threads = ["video", "waraq-video/threads"]
+video-vmd = ["video", "waraq-video/vmd"]
+video-vmd-decode = ["video", "waraq-video/vmd-decode"]
+video-vp8 = ["video", "waraq-video/vp8"]
+video-vp8-decode = ["video", "waraq-video/vp8-decode"]
+video-vp8-encode = ["video", "waraq-video/vp8-encode"]
+video-vp9 = ["video", "waraq-video/vp9"]
+video-vp9-decode = ["video", "waraq-video/vp9-decode"]
+video-vp9-encode = ["video", "waraq-video/vp9-encode"]
+
+wasm = ["dep:waraq-wasm"]
+
+wayland = ["dep:waraq-wayland"]
+
+web-api = ["dep:waraq-web-api"]
+
+web-host = ["dep:waraq-web-host"]
+
+webp = ["dep:waraq-webp"]
+webp-frames = ["webp", "waraq-webp/frames"]
+webp-vp8 = ["webp", "waraq-webp/vp8"]
+
+window = ["dep:waraq-window"]
+window-appkit = ["window", "waraq-window/appkit"]
+
+wordmodel = ["dep:waraq-wordmodel"]
+wordmodel-test-support = ["wordmodel", "waraq-wordmodel/test-support"]
+
+xcf = ["dep:waraq-xcf"]
+
+xfa = ["dep:waraq-xfa"]
+
+xfdf = ["dep:waraq-xfdf"]
+
+xfl = ["dep:waraq-xfl"]
+
+xls = ["dep:waraq-xls"]
+xls-test-support = ["xls", "waraq-xls/test-support"]
+
+xlsx = ["dep:waraq-xlsx"]
+xlsx-test-support = ["xlsx", "waraq-xlsx/test-support"]
+
+xml = ["dep:waraq-xml"]
+
+y4m = ["dep:waraq-y4m"]
+
+zip = ["dep:waraq-zip"]
+zip-lenient = ["zip", "waraq-zip/lenient"]
+zip-lenient-bzip2 = ["zip", "waraq-zip/lenient-bzip2"]
+zip-lenient-lzma = ["zip", "waraq-zip/lenient-lzma"]
+zip-lenient-zstd = ["zip", "waraq-zip/lenient-zstd"]
+zip-serde = ["zip", "waraq-zip/serde"]
+zip-test-support = ["zip", "waraq-zip/test-support"]

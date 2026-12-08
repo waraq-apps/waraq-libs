@@ -1,0 +1,22 @@
+name: normalize
+on:
+  push:
+    branches: ["**"]
+jobs:
+  normalize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt
+      - run: cargo metadata --format-version 1 > /dev/null
+      - run: cargo fmt --all
+      - run: |
+          git diff --binary > "$RUNNER_TEMP/normalize.patch"
+          git diff --stat | tail -n 3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: normalize
+          path: ${{ runner.temp }}/normalize.patch
+          retention-days: 1

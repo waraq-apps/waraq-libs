@@ -2,6 +2,11 @@
 //! it drew, named by what it acts on, and none for what it did not draw.
 
 use super::Numbered;
+use egui::{Pos2, Rect, Ui, Vec2};
+use std::cell::RefCell;
+use std::collections::{BTreeSet, HashSet};
+use std::rc::Rc;
+use std::sync::Arc;
 use waraq_behavior::Axis;
 use waraq_behavior::dock::{Column, DockEdge, Floating, Group, Layout, Node, SplitSize, StackEntry, Workspace};
 use waraq_ui::contract::{Bind, BodyCx, Role, Tracked};
@@ -10,11 +15,6 @@ use waraq_ui::patterns::dock::DockArea;
 use waraq_ui::runtime::env::{BodyMode, ShellCx, ShellEntry, WindowKey};
 use waraq_ui::testing::access::NodeKey;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Pos2, Rect, Ui, Vec2};
-use std::cell::RefCell;
-use std::collections::{BTreeSet, HashSet};
-use std::rc::Rc;
-use std::sync::Arc;
 
 /// The start dock's column: a group of two tabs over a group of one.
 const UPPER: usize = 1;

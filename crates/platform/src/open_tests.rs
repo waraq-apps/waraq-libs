@@ -7,10 +7,10 @@
 #[test]
 fn an_intake_delivers_each_batch_once_in_order_and_wakes() {
     use crate::open::{FileIntake, Intake};
-    use waraq_host::Wake;
     use std::path::PathBuf;
     use std::sync::Arc;
     use std::sync::atomic::{AtomicUsize, Ordering};
+    use waraq_host::Wake;
 
     let wakes = Arc::new(AtomicUsize::new(0));
     let counter = Arc::clone(&wakes);
@@ -55,12 +55,12 @@ fn an_intake_delivers_each_batch_once_in_order_and_wakes() {
 #[test]
 fn a_request_pushed_while_its_source_is_borrowed_is_taken_on_the_next_take() {
     use crate::open::{FileIntake, Intake};
-    use waraq_host::Wake;
     use std::cell::RefCell;
     use std::path::PathBuf;
     use std::rc::Rc;
     use std::sync::Arc;
     use std::sync::atomic::{AtomicUsize, Ordering};
+    use waraq_host::Wake;
 
     let woken = Arc::new(AtomicUsize::new(0));
     let counter = Arc::clone(&woken);

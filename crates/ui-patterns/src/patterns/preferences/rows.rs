@@ -14,10 +14,10 @@ use crate::runtime::env::{Label, LengthUnits, UnitKind, Units};
 use crate::runtime::requests::ColorRequest;
 use crate::style::TypeRole;
 use crate::text::{HexField, NumberField, TextField};
-use waraq_behavior::NumberCodec;
-use waraq_theme::{Rgba, Srgba};
 use egui::Ui;
 use std::ops::RangeInclusive;
+use waraq_behavior::NumberCodec;
+use waraq_theme::{Rgba, Srgba};
 
 /// A row's strings and value, copied from the host's borrowed model so that the host can be borrowed again to draw
 /// a custom row.

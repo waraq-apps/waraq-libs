@@ -1,5 +1,7 @@
 //! [`SwatchPair`]: two overlapping colour wells, foreground over background or fill over stroke.
 
+use egui::emath::GuiRounding as _;
+use egui::{Color32, CornerRadius, Painter, Pos2, Rect, Response, Shape, Stroke, StrokeKind, Vec2, pos2, vec2};
 use waraq_behavior::{EditEvents, Flow, HitLevel, HitPriority, HitShape, Metrics, Mixed, NavShape, PartKey, PressPhase, Roving, Sense};
 use waraq_theme::{Srgba, WellShape};
 use waraq_ui::buttons::IconButton;
@@ -12,8 +14,6 @@ use waraq_ui::primitives::{Glyph, IconSpec, PaintShape, StrokeWidth, WellFill};
 use waraq_ui::runtime::commands::FireSource;
 use waraq_ui::runtime::env::Label;
 use waraq_ui::style::{ComponentStyle, Flags, FocusLook, GlyphRole, StyleColor, StyleCx, SurfaceEdge, SurfaceStyle, UiTokens};
-use egui::emath::GuiRounding as _;
-use egui::{Color32, CornerRadius, Painter, Pos2, Rect, Response, Shape, Stroke, StrokeKind, Vec2, pos2, vec2};
 
 use super::paint_chip::{WellLook, paint_well};
 use super::popover::compact_picker;

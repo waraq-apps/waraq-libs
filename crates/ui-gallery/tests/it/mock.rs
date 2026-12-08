@@ -1,11 +1,11 @@
 //! The mock editor's dock: the toolbar is a stepped column and the Navigator a collapsed one.
 
-use waraq_ui::runtime::access::Role;
-use waraq_ui::testing::{Fixture, trial};
-use waraq_ui_gallery::mock::{EditorMock, MockState};
 use egui::Vec2;
 use std::cell::RefCell;
 use std::rc::Rc;
+use waraq_ui::runtime::access::Role;
+use waraq_ui::testing::{Fixture, trial};
+use waraq_ui_gallery::mock::{EditorMock, MockState};
 
 fn editor() -> Fixture {
     let state = Rc::new(RefCell::new(MockState::default()));

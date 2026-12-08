@@ -4,8 +4,8 @@
 //! host takes them.
 
 use crate::runtime::env::Label;
-use waraq_theme::Srgba;
 use std::path::PathBuf;
+use waraq_theme::Srgba;
 
 /// The image file extensions a file dialog offers for pictures, without the dot, in lower case.
 pub const IMAGE_EXTENSIONS: [&str; 6] = ["png", "jpg", "jpeg", "webp", "tif", "tiff"];

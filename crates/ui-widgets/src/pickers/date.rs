@@ -24,11 +24,11 @@ use crate::contract::{
 use crate::primitives::{IconSpec, TextKey, TextOptions, TextRun};
 use crate::runtime::env::Label;
 use crate::text::{Adornment, FieldStyle, place, reserve};
-use waraq_behavior::{CancelReason, GesturePhase, HitLevel, HitPriority, IconId, Mixed, PartKey, Sense};
-use waraq_i18n::{CalendarDate, DateFormat, Weekday};
 use egui::{Rect, Vec2};
 use popover::{CalendarAt, calendar_body};
 use std::sync::Arc;
+use waraq_behavior::{CancelReason, GesturePhase, HitLevel, HitPriority, IconId, Mixed, PartKey, Sense};
+use waraq_i18n::{CalendarDate, DateFormat, Weekday};
 
 /// The text part.
 const TEXT: PartKey = PartKey::new("text");

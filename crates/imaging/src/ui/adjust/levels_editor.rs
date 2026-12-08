@@ -6,6 +6,7 @@ pub(crate) mod stories;
 
 use std::ops::RangeInclusive;
 
+use egui::{Color32, Rect, Response, Vec2, pos2};
 use waraq_behavior::{Metrics, Mixed, Proposal, Sense, decimals_for_step};
 use waraq_ui::contract::{
     Access, Bind, BindMut, Common, Component, Cx, Edit as _, EditResponse, MeasureCx, Outcome, PaintUi, Props as _, Role, Sizing, WordSetCx as _,
@@ -15,7 +16,6 @@ use waraq_ui::runtime::env::Label;
 use waraq_ui::style::{ComponentStyle, DataColor, StyleCx, TypeRole};
 use waraq_ui::text::NumberField;
 use waraq_ui::value_drag::{Follow, Order, RowOp, RowRules, Thumb, ThumbOp, ThumbRow, TrackFace};
-use egui::{Color32, Rect, Response, Vec2, pos2};
 
 use super::style::tones;
 use crate::ui::curve::ToneRamp;

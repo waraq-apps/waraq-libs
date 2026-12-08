@@ -1,15 +1,15 @@
 //! The hosted Save PDF dialog on a `DialogHost`: the fields automation lists and sets, Alt-Reset, and the Summary text.
 
+use egui::{Context, Modifiers, Vec2};
+use serde_json::{Value, json};
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_pdf::settings::{Compatibility, PdfPreset, PdfSettings, Standard};
 use waraq_ui::dialog::{DialogHost, DialogId};
 use waraq_ui::patterns::form_dialogs::{HostedPdfExport, PdfExportMode, PdfExportWords, summary_text};
 use waraq_ui::patterns::presets::PresetError;
 use waraq_ui::runtime::env::Env;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Context, Modifiers, Vec2};
-use serde_json::{Value, json};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 /// A saved preset that differs from the defaults in its version and its trim marks.
 fn mine() -> PdfPreset {

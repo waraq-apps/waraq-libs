@@ -6,6 +6,7 @@
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
+use egui::{Response, Vec2};
 use waraq_behavior::{EditEvent, EditEvents, Metrics, Mixed, Proposal, Sense};
 use waraq_cms::lutfile::{LutError, LutFile};
 use waraq_host::{PickId, PickRequest, Picked};
@@ -17,7 +18,6 @@ use waraq_ui::pickers::Select;
 use waraq_ui::runtime::env::Label;
 use waraq_ui::runtime::frame;
 use waraq_ui::style::{ComponentStyle, StyleCx};
-use egui::{Response, Vec2};
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

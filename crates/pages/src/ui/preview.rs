@@ -6,6 +6,8 @@
 pub(crate) mod stories;
 
 use super::view::PageSource;
+use egui::{CornerRadius, Rect, Response, Ui, Vec2};
+use std::cell::Cell;
 use waraq_behavior::{Input, Metrics, PartKey, Proposal, Sense};
 use waraq_ui::contract::{
     Bind, CommandSet, Common, Component, Cx, DisabledLook, MeasureCx, NoValue, Outcome, PaintUi, PartsCx, Props as _, Role, RowAlign, Show as _,
@@ -22,8 +24,6 @@ use waraq_ui::runtime::commands::Commands as _;
 use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::runtime::focus::KeyUse;
 use waraq_ui::style::{ComponentStyle, DataColor, StyleColor, StyleCx, TypeRole};
-use egui::{CornerRadius, Rect, Response, Ui, Vec2};
-use std::cell::Cell;
 
 waraq_ui::words! {
     /// The preview's words (PdfWaraq's strings).

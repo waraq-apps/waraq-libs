@@ -1,9 +1,9 @@
 //! The registry of command definitions: the sets `#[derive(CommandSet)]` registers, loaded at install.
 
-use waraq_behavior::EditCommand;
-use waraq_keymap::{Binding, BindingError, CommandDef, CommandScope, Platform};
 use std::collections::{HashMap, HashSet};
 use std::sync::{Arc, OnceLock};
+use waraq_behavior::EditCommand;
+use waraq_keymap::{Binding, BindingError, CommandDef, CommandScope, Platform};
 
 /// A command's default binding on one platform: the command id, the platform and the binding.
 type PlatformDefault = (&'static str, Platform, Binding);

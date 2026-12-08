@@ -7,6 +7,7 @@
 #[cfg(feature = "suite")]
 pub(crate) mod stories;
 
+use egui::{CornerRadius, Pos2, Response, Vec2};
 use waraq_behavior::kurbo::{Point, Rect};
 use waraq_behavior::{CanvasView, Input, Metrics, Sense};
 use waraq_theme::variant::Tone;
@@ -15,7 +16,6 @@ use waraq_ui::fonts::FontRef;
 use waraq_ui::primitives::{DocRun, DocText, PaintShape, StrokeWidth};
 use waraq_ui::runtime::env::Label;
 use waraq_ui::style::{ComponentStyle, DataColor, StyleColor, StyleCx};
-use egui::{CornerRadius, Pos2, Response, Vec2};
 
 /// A hidden-character mark's size as a share of the line's ascent (DesignWaraq).
 pub const MARK_SHARE: f32 = 0.75;

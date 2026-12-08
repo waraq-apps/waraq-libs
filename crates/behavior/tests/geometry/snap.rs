@@ -1,8 +1,8 @@
 //! Snapping to targets within a tolerance.
 
+use kurbo::{Point, Rect, Vec2};
 use waraq_behavior::Axis;
 use waraq_behavior::geometry::{SnapKind, SnapKinds, SnapTarget, SnapTargets};
-use kurbo::{Point, Rect, Vec2};
 
 fn guide(along: Axis, position: f64) -> SnapTarget {
     SnapTarget::new(along, position, SnapKind::Guide)

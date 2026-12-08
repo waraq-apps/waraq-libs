@@ -22,6 +22,7 @@ use crate::runtime::env::Label;
 use crate::runtime::focus::KeyUse;
 use crate::runtime::keys;
 use crate::style::{ComponentStyle, Flags, FocusLook, RuleLook, RuleWidth, StyleColor, StyleCx};
+use egui::{Color32, Pos2, Rect, Response, Vec2};
 use waraq_behavior::geometry::{coordinate_across, motion_across};
 use waraq_behavior::kurbo::{Point, Rect as DocRect};
 use waraq_behavior::{
@@ -30,7 +31,6 @@ use waraq_behavior::{
 };
 use waraq_keymap::{Chord, Key, Mods};
 use waraq_theme::Rgba;
-use egui::{Color32, Pos2, Rect, Response, Vec2};
 
 /// The part of one guide: `GUIDE.at(key)` with the guide's `GuideKey::get`.
 pub(super) const GUIDE: PartKey = PartKey::new("guide");

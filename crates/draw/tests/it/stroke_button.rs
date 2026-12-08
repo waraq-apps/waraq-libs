@@ -1,11 +1,11 @@
 //! The stroke button's popover: it closes when the value changes from outside, and stays open for its own edits and a
 //! change of width.
 
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_draw::ui::stroke::{LineStyle, StrokeButton, StrokeStyle};
 use waraq_ui::contract::{Bind, Show as _};
 use waraq_ui::testing::{Fixture, trial};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 struct Host {
     style: StrokeStyle,

@@ -19,13 +19,13 @@ use crate::runtime::drag;
 use crate::runtime::egui::areas;
 use crate::runtime::env::Label;
 use crate::runtime::toggle_sweep::{self, Segment, Travel};
+use egui::{Pos2, Rect, Vec2};
+use std::any::Any;
+use std::borrow::Cow;
 use waraq_behavior::{
     Axis, CancelReason, ColumnKey, CopyKeys, DropOperation, EditEvent, Flow, GestureId, ItemLayout, Mixed, NavShape, Outline, PointerButton,
     PressCancel, PressPhase, ScrollPos,
 };
-use egui::{Pos2, Rect, Vec2};
-use std::any::Any;
-use std::borrow::Cow;
 
 /// Maps a point to layout coordinates once for every collection type.
 fn logical_point(layout: &dyn ItemLayout, rect: Rect, rtl: bool, at: Pos2) -> Pos2 {

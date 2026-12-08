@@ -1,7 +1,7 @@
+use egui::{Rect, vec2};
 use waraq_text::ui::character::{CharacterControls, CharacterRows, CharacterValues, Kerning, Leading};
 use waraq_theme::TextSize;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Rect, vec2};
 
 #[trial]
 fn character_fields_are_readable_when_the_panel_is_narrowed() {

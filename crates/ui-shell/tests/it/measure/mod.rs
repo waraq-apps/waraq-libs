@@ -2,13 +2,13 @@
 
 pub(crate) mod record;
 
+use std::panic::{AssertUnwindSafe, catch_unwind};
 use waraq_ui::contract::{Bind, Politeness, Show as _};
 use waraq_ui::runtime::commands::{FireSource, fire};
 use waraq_ui::runtime::env::WindowKey;
 use waraq_ui::runtime::toast::{self, Toast};
 use waraq_ui::testing::{Frames, is_measuring, measuring_run, take_effects, trial};
 use waraq_ui::text::TextField;
-use std::panic::{AssertUnwindSafe, catch_unwind};
 
 #[trial]
 fn a_measuring_run_fires_and_announces_nothing() {

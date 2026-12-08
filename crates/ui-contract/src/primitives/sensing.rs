@@ -15,16 +15,16 @@ use crate::runtime::frame::PerViewport;
 use crate::runtime::memory::{MemoryStage, sub};
 use crate::runtime::pointer;
 use crate::runtime::pointer::PassPointer;
+use egui::{Context, Id, IdMap, Pos2, Rect, Response, Ui, ViewportId};
+use smallvec::SmallVec;
+use std::collections::HashMap;
+use std::sync::Arc;
 use waraq_behavior::{
     Cursor, HitLevel, HitPriority, HitShape, PartKey, PartRef, PassInput, PointerButton, PointerSample, PressMachine, PressPhase, PressPick,
     PressStart, PressState, Sense, Shape, Winner,
 };
 use waraq_keymap::Mods;
 use waraq_theme::Flags;
-use egui::{Context, Id, IdMap, Pos2, Rect, Response, Ui, ViewportId};
-use smallvec::SmallVec;
-use std::collections::HashMap;
-use std::sync::Arc;
 
 /// A part's results this pass.
 #[derive(Clone, Debug, PartialEq)]

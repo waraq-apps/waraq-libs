@@ -2,9 +2,9 @@
 
 use std::sync::Arc;
 
+use egui::{Color32, ColorImage, Context, ViewportId};
 use waraq_ui::runtime::egui::screenshot::ScreenshotSlot;
 use waraq_ui::testing::trial;
-use egui::{Color32, ColorImage, Context, ViewportId};
 
 fn image(size: [usize; 2]) -> Arc<ColorImage> {
     Arc::new(ColorImage::filled(size, Color32::default()))

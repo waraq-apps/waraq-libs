@@ -1,10 +1,10 @@
 //! Reading synthetic `.cmx` files built from the layouts in `PROVENANCE.md` (R53 to R63), and
 //! hostile ones.
 
+use proptest::prelude::*;
 use waraq_cdr::model::{Cap, Color, Geometry, Join, Object, Page, Shape};
 use waraq_cdr::synth_cmx::*;
 use waraq_cdr::{Drawing, Error, Limits, Warning, is_cdr, is_cmx, read_cmx};
-use proptest::prelude::*;
 
 /// Read `bytes`, and check that the reader never reads less than it does when it resumes after
 /// stray bytes only at the first chunk id found (R53): when that read succeeds, this one does too,

@@ -264,8 +264,8 @@ impl RawRelease {
 #[cfg(test)]
 pub(crate) mod tests {
     use super::*;
-    use waraq_ui::testing::trial;
     use ed25519_dalek::{Signer as _, SigningKey};
+    use waraq_ui::testing::trial;
 
     const NOW: i64 = 1_795_728_600; // 2026-11-26T21:30:00Z
     const HASH: &str = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";

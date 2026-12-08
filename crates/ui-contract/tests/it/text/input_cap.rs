@@ -1,6 +1,8 @@
 //! The input cap: a text, paste or IME event longer than `INPUT_TEXT_LIMIT` characters is cut before any component
 //! sees it, so no component lays out or stores an unbounded paste.
 
+use egui::{Event, Id, ImeEvent, Key, Modifiers, Pos2, Rect, Response};
+use std::cell::RefCell;
 use waraq_behavior::{EditorInput, PartKey, Sense, TextPos};
 use waraq_ui::contract::{Common, Component, Cx, Input, PaintUi, PartsCx, Props as _, Role, Show as _};
 use waraq_ui::primitives::{EditorLine, EditorPurpose, EditorRun, EditorState};
@@ -13,8 +15,6 @@ use waraq_ui::testing::input::key_press;
 use waraq_ui::testing::pointer::click;
 use waraq_ui::testing::{Frames, trial};
 use waraq_ui_test_kit::contract::PlainStyle;
-use egui::{Event, Id, ImeEvent, Key, Modifiers, Pos2, Rect, Response};
-use std::cell::RefCell;
 
 const AT: Rect = Rect { min: Pos2::new(10.0, 10.0), max: Pos2::new(210.0, 90.0) };
 const SHOWN: &str = "abc";

@@ -2,12 +2,12 @@
 
 use std::sync::Arc;
 
+use egui::Pos2;
+use kurbo::{Point, Rect};
 use waraq_behavior::geometry::turn_to_45;
 use waraq_behavior::{CancelReason, CanvasView, Cursor, CursorIcon, EditEvent, GestureId, Mixed};
 use waraq_ui::canvas::{CanvasTool, ToolAccess, ToolAction, ToolContext, ToolPath, ToolPointer};
 use waraq_ui::primitives::Draw;
-use egui::Pos2;
-use kurbo::{Point, Rect};
 
 use super::overlay::{ConnectorLook, paint_route, paint_sites};
 use super::place::{Placed, anchor, end_at, glued};

@@ -7,12 +7,12 @@ use std::sync::Arc;
 
 use super::{FontAxis, NamedInstance, matching_instance};
 
+use egui::{Response, Ui};
 use waraq_behavior::{EditEvent, EditEvents, Mixed};
 use waraq_ui::contract::{Bind, Entry, NoValue, Outcome, Pattern, Props, Show as _, ShowContainer as _};
 use waraq_ui::form::{Field, FieldGroup, SliderField};
 use waraq_ui::pickers::Select;
 use waraq_ui::runtime::env::{Env, Label};
-use egui::{Response, Ui};
 
 use crate::picker::{read_bind, write_event};
 use skrifa::raw::types::Tag;

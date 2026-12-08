@@ -2,12 +2,12 @@
 //! row read no label column while the window measures them, then start in the control column: their help lines wrap
 //! there, under a check box with its label after it and under a control beside a label narrower than the widest.
 
+use egui::{Rect, Ui, vec2};
 use waraq_ui::contract::Bind;
 use waraq_ui::patterns::preferences::{
     GroupSpec, PageSpec, PrefValue, PreferencesDraft, PreferencesModel, PreferencesState, PreferencesWindow, RowKind, RowSpec,
 };
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Rect, Ui, vec2};
 
 /// Half a pixel at the scales the box runs.
 const ROUNDING: f32 = 0.5;

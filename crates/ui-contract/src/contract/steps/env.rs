@@ -4,9 +4,9 @@ use crate::contract::{Common, Component, Resolved};
 use crate::runtime::commands::{self, ResolvedCommand};
 use crate::runtime::env::{Env, Label};
 use crate::style::{ComponentStyle, GlyphRole, accepted_variant};
-use waraq_theme::{ControlSize, Variant};
 use egui::{Context, Id};
 use std::sync::Arc;
+use waraq_theme::{ControlSize, Variant};
 
 /// What step 1 resolves.
 pub(crate) struct EnvStep {

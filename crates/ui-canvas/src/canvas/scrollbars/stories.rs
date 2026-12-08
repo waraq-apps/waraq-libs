@@ -7,9 +7,9 @@ use crate::contract::{Show as _, Validity};
 use crate::runtime::env::{Label, Message};
 use crate::testing::stage;
 use crate::testing::{Drive, Fixture, StoryData, StoryOutput, Target, story};
+use egui::{Rect, Ui, Vec2, vec2};
 use waraq_behavior::kurbo::{Point, Rect as DocRect};
 use waraq_behavior::{CanvasView, Mixed};
-use egui::{Rect, Ui, Vec2, vec2};
 
 /// How far the thumb is dragged, in drag thresholds.
 const DRAG_THRESHOLDS: f32 = 3.0;

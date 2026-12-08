@@ -1,9 +1,9 @@
 //! Deleting one process row uses its own key, from the context menu, keyboard and trash button.
 
-use waraq_ui::testing::{Fixture, pointer, trial};
 use egui::{Event, Key, Modifiers, PointerButton, Vec2};
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
+use waraq_ui::testing::{Fixture, pointer, trial};
 
 use crate::ui::channels::{ChannelKind, ChannelRow, ChannelsCommands, ChannelsEvent, ChannelsFooterButton, ChannelsPanel};
 

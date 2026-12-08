@@ -14,11 +14,11 @@ use crate::primitives::HAlign;
 use crate::runtime::env::{Env, Label};
 use crate::style::{ComponentStyle, StyleCx};
 use crate::tile_grid::GroupHeads;
-use waraq_behavior::{ColumnKey, DisplayOrder, ItemSource, Metrics, Selection, SizeHint, SpanLayout};
-use waraq_i18n::matcher::{Matcher, Rank};
 use egui::{Rect, Ui};
 use std::borrow::Cow;
 use std::hash::{DefaultHasher, Hash, Hasher};
+use waraq_behavior::{ColumnKey, DisplayOrder, ItemSource, Metrics, Selection, SizeHint, SpanLayout};
+use waraq_i18n::matcher::{Matcher, Rank};
 
 /// How the rows of a list show their labels as document text: the document's font, size and alignment.
 #[non_exhaustive]

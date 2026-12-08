@@ -3,6 +3,9 @@
 //! Help search, undoes the typing in the text field that held focus. Any other activation that closes a menu returns
 //! focus the same way; Escape is no activation and leaves focus on the bar title.
 
+use egui::Id;
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_host::target::Os;
 use waraq_ui::contract::{Bind, Show as _};
 use waraq_ui::menu::MenuItem;
@@ -11,9 +14,6 @@ use waraq_ui::menu::search::HelpEntry;
 use waraq_ui::runtime::commands::EditCommands;
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui::text::TextField;
-use egui::Id;
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 /// The fixture with the counter and the focused id the scoped trial reads back.
 type ScopedRig = (Fixture, Rc<Cell<u32>>, Rc<Cell<Option<Id>>>);

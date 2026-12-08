@@ -27,12 +27,12 @@ fn segments_clip_to_the_page_and_vanish_when_the_centre_line_misses_it() {
 /// reaches the handles, and a press away from them is spent by the session's tool, so it never paints.
 #[trial]
 fn the_open_transform_symmetry_takes_escape_and_every_press_on_the_canvas() {
+    use std::cell::RefCell;
+    use std::rc::Rc;
     use waraq_draw::ui::symmetry::{SymmetryHandles, SymmetryTool, SymmetryTransform};
     use waraq_ui::canvas::{Canvas, ToolHost, tool_pass};
     use waraq_ui::contract::{Bind, Show as _, ShowContainer as _};
     use waraq_ui::testing::Fixture;
-    use std::cell::RefCell;
-    use std::rc::Rc;
 
     #[derive(Default)]
     struct Seen {
@@ -73,12 +73,12 @@ fn the_open_transform_symmetry_takes_escape_and_every_press_on_the_canvas() {
 /// `TURN_STEP_DEGREES` counted from 0, not from the angle the drag started at.
 #[trial]
 fn the_handles_move_the_centre_and_turn_in_steps_with_shift() {
+    use std::cell::RefCell;
+    use std::rc::Rc;
     use waraq_draw::ui::symmetry::{SymmetryHandles, SymmetryTransform, TURN_STEP_DEGREES};
     use waraq_ui::canvas::Canvas;
     use waraq_ui::contract::{Bind, Role, Show as _, ShowContainer as _};
     use waraq_ui::testing::Fixture;
-    use std::cell::RefCell;
-    use std::rc::Rc;
 
     let page = Size::new(400.0, 300.0);
     // A start rotation that is no multiple of the step, so a snap relative to the start differs from an absolute one.

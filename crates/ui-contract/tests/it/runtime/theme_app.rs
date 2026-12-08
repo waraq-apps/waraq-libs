@@ -1,11 +1,11 @@
 //! SG-6: a theme's `apps` table pins tokens for one app; the root env resolves them for the app the frame's host
 //! names, and for no other.
 
+use std::sync::Arc;
 use waraq_host::{AppInfo, Host};
 use waraq_theme::{AppId, Appearance, ColorToken, Contrast, Mode, ModeChoice, Size, TextSize, ThemeDef, format, resolve};
 use waraq_ui::runtime::env::{Env, RootEnv};
 use waraq_ui::testing::{Frames, trial};
-use std::sync::Arc;
 
 /// A library theme whose `apps` table pins the canvas of the app `pinned` in both modes. The pin is a colour the
 /// theme's own derivation never gives, so a canvas of that colour can only come from the pin.

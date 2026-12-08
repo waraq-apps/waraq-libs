@@ -10,6 +10,8 @@ pub(crate) mod stories;
 
 mod text;
 
+use egui::epaint::text::CharIndex;
+use egui::{Pos2, Rect, Response, Shape, Vec2};
 use waraq_behavior::{EditCommand, EditorInput, Granularity, Insets, Metrics, NavMove, PointerButton, PressPhase, Sense, TextPos};
 use waraq_ui::contract::{
     Animate as _, Commands as _, Common, Component, Cx, Focus as _, MeasureCx, NoValue, Outcome, PaintUi, PartsCx, Pointer as _, Props as _,
@@ -22,8 +24,6 @@ use waraq_ui::runtime::env::Label;
 use waraq_ui::runtime::focus::KeyUse;
 use waraq_ui::runtime::pending::Pending;
 use waraq_ui::style::{ComponentStyle, DataColor, StyleColor, StyleCx, SurfaceLook, TypeRole};
-use egui::epaint::text::CharIndex;
-use egui::{Pos2, Rect, Response, Shape, Vec2};
 
 use super::editor::word_boundary;
 use crate::lists::line_starts;

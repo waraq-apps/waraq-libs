@@ -5,10 +5,10 @@
 //! - ffmpeg's FFV1 files (version 3, range coder, several pixel formats and slice counts) decode
 //!   with our decoder to ffmpeg's pixels.
 
-use waraq_media::avi::{AviWriter, MuxOptions, StreamSpec, VideoSpec};
-use waraq_video::ffv1::{Colorspace, Decoder, Encoder, EncoderConfig, Error, Frame};
 use std::path::Path;
 use std::process::Command;
+use waraq_media::avi::{AviWriter, MuxOptions, StreamSpec, VideoSpec};
+use waraq_video::ffv1::{Colorspace, Decoder, Encoder, EncoderConfig, Error, Frame};
 
 fn noise(seed: &mut u32, mask: u32) -> u16 {
     *seed ^= *seed << 13;

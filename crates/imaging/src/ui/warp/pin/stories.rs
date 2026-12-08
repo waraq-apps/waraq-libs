@@ -1,10 +1,10 @@
 //! Stories of Puppet Warp: the pins over the transform preview stage, the layer's picture drawn through a fake solver ([`IdwSolver`], an inverse-distance
 //! deformation of a grid), and the options bar.
 
+use egui::{Ui, vec2};
 use waraq_behavior::kurbo::{Point, Rect as DocRect, Vec2};
 use waraq_ui::contract::Show as _;
 use waraq_ui::testing::{Drive, Grip, StoryData, StoryOutput, ValueAt, story};
-use egui::{Ui, vec2};
 
 use super::{Pin, PinDensity, PinEdit, PinMeshView, PinSolver, PinWarp, PinWarpBar, PinWarpOptions, PinWarpSession, PinWarpSettings};
 use crate::ui::transform_preview::PreviewMap;

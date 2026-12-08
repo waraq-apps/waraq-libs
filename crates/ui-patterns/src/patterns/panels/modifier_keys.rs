@@ -4,10 +4,10 @@ use crate::buttons::ToggleButton;
 use crate::contract::{Bind, Pattern, Props as _, Show as _, ShowContainer as _};
 use crate::layout_components::Row;
 use crate::runtime::env::{Env, Label};
-use waraq_behavior::{EditEvent, Mixed};
-use waraq_keymap::{Mods, Platform};
 use egui::{Response, Ui};
 use std::sync::Arc;
+use waraq_behavior::{EditEvent, Mixed};
+use waraq_keymap::{Mods, Platform};
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

@@ -8,10 +8,10 @@ use crate::testing::pictures::StoryPictures;
 use crate::testing::{Drive, Fixture, StoryData, StoryOutput, pointer, story};
 use crate::tile_grid::stories::{ACTIONS, TileStoryCommand};
 use crate::tile_grid::{BadgeKind, BadgeSlot, Tile, TileActionPlace, TileBadge, TileFlag, TilePartEvent, TileZoom};
+use egui::{Key, Modifiers, Ui, Vec2};
 use waraq_behavior::{DisplayOrder, IconId, ItemSource, SizeHint};
 use waraq_theme::Srgba;
 use waraq_theme::variant::Tone;
-use egui::{Key, Modifiers, Ui, Vec2};
 
 /// The keys of the group header rows, apart from the tiles' own.
 const GROUP_KEYS: [usize; 3] = [1000, 1001, 1002];

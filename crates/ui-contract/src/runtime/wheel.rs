@@ -7,12 +7,12 @@ use crate::runtime::focus;
 use crate::runtime::frame::PerViewport;
 use crate::runtime::pointer;
 use crate::runtime::sampler;
+use egui::{Context, Id, IdMap, Pos2, Vec2};
 use waraq_behavior::wheel::split;
 use waraq_behavior::{
     GESTURE_GAP, PointerButton, PointerEvent, Wheel, WheelEase, WheelFocus, WheelGesture, WheelPhase, WheelSource, WheelTaker, WheelUnit,
 };
 use waraq_keymap::Mods;
-use egui::{Context, Id, IdMap, Pos2, Vec2};
 
 pub(crate) struct State {
     this: Vec<WheelTaker<Id>>,

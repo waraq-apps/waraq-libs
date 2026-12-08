@@ -4,6 +4,7 @@ use std::cell::RefCell;
 use std::rc::Rc;
 use std::sync::Arc;
 
+use egui::{Color32, ColorImage, Event, Key, Modifiers, Pos2, Vec2};
 use waraq_behavior::{CancelReason, PixelSize};
 use waraq_imaging::ui::liquify::{
     LiquifyBrush, LiquifyEvent, LiquifyMesh, LiquifyOpen, LiquifyPanel, LiquifySettings, LiquifySource, LiquifyTool, LiquifyWorkspace, MeshSize,
@@ -17,7 +18,6 @@ use waraq_ui::runtime::access::Role;
 use waraq_ui::runtime::memory::{SaveKey, saved_value};
 use waraq_ui::testing::input::key_press;
 use waraq_ui::testing::{Fixture, pointer, trial};
-use egui::{Color32, ColorImage, Event, Key, Modifiers, Pos2, Vec2};
 
 /// The document's size in pixels.
 const DOCUMENT: [u32; 2] = [800, 600];

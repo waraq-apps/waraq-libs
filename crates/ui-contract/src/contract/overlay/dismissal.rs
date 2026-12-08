@@ -8,9 +8,9 @@ use crate::runtime::egui::pass;
 use crate::runtime::focus::{self, FocusPolicy, Initial};
 use crate::runtime::overlay::{self, CloseReason, Rank};
 use crate::runtime::{frame, keys, pointer, sampler};
+use egui::{Context, Rect};
 use waraq_behavior::CancelRule;
 use waraq_keymap::Mods;
-use egui::{Context, Rect};
 
 /// The dismissal rules of 15.4, decided after the body ran so a field inside still commits in the press pass.
 pub(super) fn dismissal(

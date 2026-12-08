@@ -7,6 +7,7 @@ pub(crate) mod stories;
 
 use std::hash::{DefaultHasher, Hash as _, Hasher as _};
 
+use egui::{Rect, Response, Ui};
 use waraq_behavior::{EditEvents, Mixed};
 use waraq_ui::choice::Checkbox;
 use waraq_ui::contract::{Bind, EditResponse, NoValue, Outcome, Pattern, Props as _, Show as _, ShowContainer as _};
@@ -15,7 +16,6 @@ use waraq_ui::list::ThumbAspect;
 use waraq_ui::patterns::presets::{PickerField, PresetEvent, PresetFns, PresetFooterEvent, PresetPicker, PresetRow, PresetSource, PresetState};
 use waraq_ui::primitives::{ContentPainterCx, FacePaint};
 use waraq_ui::runtime::env::{Env, Label};
-use egui::{Rect, Response, Ui};
 
 pub use editor::ContourEditorDialog;
 

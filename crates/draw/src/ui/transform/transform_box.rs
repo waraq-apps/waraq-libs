@@ -5,6 +5,7 @@
 #[cfg(feature = "suite")]
 pub(crate) mod stories;
 
+use egui::{CornerRadius, Pos2, Rect, Response, Vec2};
 use waraq_behavior::geometry::quad::{self, BoxAllow, BoxDrag, BoxPart, BoxRules, BoxState, ScaleRule, TransformMode};
 use waraq_behavior::geometry::{SNAP_PX, SnapKind, SnapKinds, SnapLine, SnapSuspend};
 use waraq_behavior::kurbo::{Point, Rect as DocRect, Vec2 as DocVec};
@@ -22,7 +23,6 @@ use waraq_ui::primitives::{Draw, Handle, PaintShape, StrokeColor, StrokeWidth};
 use waraq_ui::runtime::env::{Label, UnitKind};
 use waraq_ui::runtime::focus::{FocusShape, KeyUse};
 use waraq_ui::style::{ComponentStyle, DataColor, HandleLook, StyleColor, StyleCx};
-use egui::{CornerRadius, Pos2, Rect, Response, Vec2};
 
 use crate::ui::corner::{CornerStyle, paint_widget};
 

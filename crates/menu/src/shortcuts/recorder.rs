@@ -5,6 +5,7 @@
 //! recording). Recording, its key use is `KeyUse::RECORDER` (every key is a chord; bare Tab stays a chord because
 //! the field keeps Tab). A recording field can take key focus when its caller allows it.
 
+use egui::{Rect, Response, Ui, Vec2};
 use waraq_behavior::{Metrics, Proposal, Sense};
 use waraq_keymap::{Chord, Key};
 use waraq_theme::Stateful;
@@ -15,7 +16,6 @@ use waraq_ui::primitives::{TextRun, Wrap};
 use waraq_ui::runtime::env::Label;
 use waraq_ui::runtime::focus::{self, FocusTarget, KeepKeys, KeyUse};
 use waraq_ui::style::{ComponentStyle, FocusLook, Ink, StyleCx, SurfaceKind, SurfaceLook, TextLook, TypeRole};
-use egui::{Rect, Response, Ui, Vec2};
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

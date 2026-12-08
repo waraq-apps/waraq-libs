@@ -2,11 +2,11 @@
 
 use super::plot::PLOT;
 use super::{ChannelColor, Histogram, HistogramData, HistogramScale, LevelRange, StaleMark};
+use egui::Ui;
 use waraq_behavior::Mixed;
 use waraq_ui::contract::{Bind, Show as _, Validity};
 use waraq_ui::runtime::env::Message;
 use waraq_ui::testing::{Drive, Grip, StoryData, StoryOutput, story};
-use egui::Ui;
 
 /// The bin count of an 8-bit channel.
 const LEVELS: usize = 256;

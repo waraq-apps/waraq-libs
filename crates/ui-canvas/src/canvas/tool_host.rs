@@ -107,6 +107,8 @@ use crate::runtime::sampler::{self, CanvasGesture};
 use crate::runtime::windows::{InjectedPointer, WindowHost};
 use crate::runtime::{cursor, drag, frame, keys, lock_keys};
 use crate::style::{DataColor, StyleCx, resolve_style};
+use egui::{Context, Id, Pos2, Rect, Ui, Vec2, ViewportId};
+use std::cell::RefCell;
 use waraq_behavior::geometry::SnapLine;
 use waraq_behavior::kurbo;
 use waraq_behavior::{
@@ -115,8 +117,6 @@ use waraq_behavior::{
 };
 use waraq_keymap::{Chord, Key, Mods};
 use waraq_theme::Variant;
-use egui::{Context, Id, Pos2, Rect, Ui, Vec2, ViewportId};
-use std::cell::RefCell;
 
 /// A pointer event or held key from automation, handed to the window host's injected input with
 /// [`ToolHost::inject`] and delivered one step per pass in the order injected, as the pointer and the keyboard would

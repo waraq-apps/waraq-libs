@@ -1,7 +1,7 @@
 //! Tests of the Curvature Pen's handles.
 
-use waraq_ui::testing::trial;
 use kurbo::Point;
+use waraq_ui::testing::trial;
 
 use super::curvature::{carried_handles, curvature_handles};
 

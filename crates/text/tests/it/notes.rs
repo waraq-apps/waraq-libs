@@ -25,11 +25,11 @@ fn typed_replaces_the_span_between_the_common_prefix_and_suffix() {
 /// the marker instead of under it.
 #[trial]
 fn the_first_line_starts_after_a_marker_wider_than_its_hanging_indent() {
+    use egui::{Key, Modifiers};
     use waraq_text::lists::ListMarker;
     use waraq_text::ui::notes::NotesEditor;
     use waraq_ui::contract::Show as _;
     use waraq_ui::testing::Fixture;
-    use egui::{Key, Modifiers};
 
     let bulleted = paragraph(vec![run("Open", false)]).list(0, Some(ListMarker::Bullet("•".into())));
     let mut notes = NotesText::new(vec![bulleted]);

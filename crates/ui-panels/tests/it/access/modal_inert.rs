@@ -1,12 +1,12 @@
 //! What sits behind a modal is inert in the access tree: assistive technology and the test kit's lookups cannot find it.
 
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{Bind, Show as _, ShowContainer as _};
 use waraq_ui::dialog::Dialog;
 use waraq_ui::sections::{DialogRole, FooterButton};
 use waraq_ui::testing::{Fixture, trial};
-use std::cell::Cell;
-use std::rc::Rc;
 
 fn named(fixture: &Fixture, label: &str) -> usize {
     let tree = fixture.tree();

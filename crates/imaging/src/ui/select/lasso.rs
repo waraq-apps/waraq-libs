@@ -1,12 +1,12 @@
 //! [`LassoTool`]: the freehand Lasso with Alt-latched straight segments, and the pieces the Polygonal Lasso shares.
 
+use egui::Pos2;
+use kurbo::Rect;
 use waraq_behavior::geometry::{ConstrainStyle, DraftEvent, DraftKind, DraftPoint, DraftReach, OutlineDraft, SelectionOperation};
 use waraq_behavior::{CancelReason, Cursor, CursorIcon, PaintedCursor, PointerButton, PointerGlyph};
 use waraq_keymap::{Key, Mods};
 use waraq_ui::canvas::{CanvasTool, ToolAccess, ToolAction, ToolClaims, ToolContext, ToolKey, ToolPath, ToolPointer};
 use waraq_ui::primitives::{Draw, PaintShape, StrokeWidth, ToolIcon};
-use egui::Pos2;
-use kurbo::Rect;
 
 use super::drag::{InsideDrag, PressRule, cursor_over, drag_kind, moved_selection_snap};
 use super::{DragKind, Place, Report, SelectEvent, SelectPhase, SelectToolPass, SelectWords, SelectionProbe, SelectionShape};

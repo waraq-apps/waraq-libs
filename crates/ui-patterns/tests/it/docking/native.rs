@@ -2,6 +2,12 @@
 //! docking the whole window by dragging its title row. A context menu opened in a palette places its popup window as
 //! it places the menu in the main window; the palette's own menus keep their place and take the arrow keys in theirs.
 
+use egui::{
+    Event, HoveredFile, Key, Modifiers, Pos2, Rect, Shape, Ui, Vec2, ViewportBuilder, ViewportCommand, ViewportEvent, ViewportId, ViewportInfo,
+};
+use std::cell::Cell;
+use std::rc::Rc;
+use std::sync::Arc;
 use waraq_behavior::Intent;
 use waraq_behavior::dock::{Action, Column, DockEdge, Floating, Group, Layout, Node, Permissions, Workspace};
 use waraq_behavior::placement::Placement;
@@ -27,12 +33,6 @@ use waraq_ui::testing::trial;
 use waraq_ui::testing::windows::{FakeSystem, HeldButtons};
 use waraq_ui::text::{NumberField, TextField};
 use waraq_ui_test_kit::windows::{AppKitWindow, FilesOver, Out, Windows};
-use egui::{
-    Event, HoveredFile, Key, Modifiers, Pos2, Rect, Shape, Ui, Vec2, ViewportBuilder, ViewportCommand, ViewportEvent, ViewportId, ViewportInfo,
-};
-use std::cell::Cell;
-use std::rc::Rc;
-use std::sync::Arc;
 
 /// The root window and the palette overlap; the palette is the larger.
 const ROOT_AT: Rect = Rect { min: Pos2::new(100.0, 100.0), max: Pos2::new(300.0, 300.0) };

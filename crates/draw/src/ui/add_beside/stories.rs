@@ -2,13 +2,13 @@
 //! neighbour's rect, and the connected-shape form.
 
 use super::{AddBesideHandles, AddBesideWords, AddSide};
+use egui::{Rect, Ui};
 use waraq_behavior::CanvasView;
 use waraq_behavior::kurbo::{Point, Rect as DocRect, Vec2};
 use waraq_ui::canvas::{Canvas, PageFrame, Pasteboard};
 use waraq_ui::contract::{Show as _, ShowContainer as _};
 use waraq_ui::runtime::env::Env;
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::{Rect, Ui};
 
 waraq_ui::words! {
     /// The status line of the "+" button stories.

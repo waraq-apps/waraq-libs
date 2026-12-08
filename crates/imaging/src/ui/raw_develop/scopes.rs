@@ -2,6 +2,7 @@
 
 use std::sync::Arc;
 
+use egui::Ui;
 use waraq_behavior::{EditEvent, EditEvents, Mixed};
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{Bind, BodyCx, EditResponse, Pattern, Props, SaveKey, Show as _, ShowContainer as _, clicked};
@@ -9,7 +10,6 @@ use waraq_ui::dialog::Dialog;
 use waraq_ui::layout_components::Stack;
 use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::sections::HeaderAction;
-use egui::Ui;
 
 use super::controls::{LIGHT, Slider, section};
 use super::words::RawDevelopWords;

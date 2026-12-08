@@ -3,11 +3,11 @@
 use crate::runtime::layout_memory;
 use crate::runtime::memory::sub;
 use crate::runtime::pass_state;
-use waraq_behavior::ColumnKey;
 use egui::{Context, Id, Ui, Vec2};
 use std::collections::HashMap;
 use std::fmt::Debug;
 use std::hash::Hash;
+use waraq_behavior::ColumnKey;
 
 /// The column the label step puts side labels in.
 pub(crate) const LABELS: ColumnKey = ColumnKey::new("labels");

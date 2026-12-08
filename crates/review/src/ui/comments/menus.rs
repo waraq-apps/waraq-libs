@@ -1,5 +1,6 @@
 //! The Sort by, Filter, Pages, More and card menus.
 
+use egui::{Response, Ui};
 use waraq_behavior::{IconId, Value};
 use waraq_ui::buttons::{Button, IconButton};
 use waraq_ui::contract::{Entry, Props as _, Show as _, ShowContainer as _, Trigger};
@@ -7,7 +8,6 @@ use waraq_ui::display::Divider;
 use waraq_ui::menu::{Menu, MenuItem, entry_rows};
 use waraq_ui::primitives::IconSpec;
 use waraq_ui::runtime::env::{Env, Label};
-use egui::{Response, Ui};
 
 use super::{CardMenu, CommentsPanelState, CommentsWords, FilterRow, color_name, kind_name, status_label, toggle};
 use crate::annotate::AnnotationKind;

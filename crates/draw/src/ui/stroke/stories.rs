@@ -5,12 +5,12 @@ use super::{
     ChoicePainter, DashAlign, LineCap, LineJoin, StrokeAlign, StrokeButton, StrokeChoice, StrokeChoiceRow, StrokeEditor, StrokeMixed, StrokeSections,
     StrokeStyle,
 };
+use egui::{Pos2, Rect, Shape, Stroke, Ui};
 use waraq_behavior::Mixed;
 use waraq_ui::contract::{Bind, Role, Show as _, Validity};
 use waraq_ui::primitives::ContentPainterCx;
 use waraq_ui::runtime::env::Message;
 use waraq_ui::testing::{Drive, Fixture, StoryData, StoryOutput, story};
-use egui::{Pos2, Rect, Shape, Stroke, Ui};
 
 /// The arrowhead's size as a share of the preview's height.
 const HEAD_SHARE: f32 = 0.35;

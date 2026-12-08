@@ -1,6 +1,7 @@
 //! `ThemeChip`: a miniature of a theme, a member of a row's radio group.
 
 use super::page::AppearanceWords;
+use egui::{Color32, CornerRadius, Pos2, Rect, Response, Vec2};
 use waraq_behavior::{Flow, IconId, Insets, Metrics, PartKey, Sense};
 use waraq_theme::{Appearance, Contrast, Mode, Size, Stateful, States, TextSize, ThemeDef, ThemeId};
 use waraq_ui::choice::RadioKind;
@@ -10,7 +11,6 @@ use waraq_ui::contract::{
 };
 use waraq_ui::primitives::{IconSpec, PaintShape, StrokeWidth};
 use waraq_ui::style::{ComponentStyle, DataColor, Flags, FocusLook, StyleColor, StyleCx, SurfaceKind};
-use egui::{Color32, CornerRadius, Pos2, Rect, Response, Vec2};
 
 /// The favourite star on the chip's corner.
 const STAR: PartKey = PartKey::new("favorite");

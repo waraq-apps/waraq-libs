@@ -1,6 +1,8 @@
 //! Rules of the pipeline's steps: the order the hooks run in, sizing passes, `measure_in`, activation, ids, focus
 //! on a part that goes away, the body size and the ink and app values a body hands down.
 
+use egui::{Rect, Response, UiBuilder, Vec2};
+use std::cell::RefCell;
 use waraq_behavior::Sense;
 use waraq_ui::contract::{
     Common, Component, Container, ContainerProps, Cx, MeasureCx, OverlayUi, PaintUi, PartsCx, Props as _, Role, Show as _, ShowContainer as _, Sizing,
@@ -12,8 +14,6 @@ use waraq_ui::testing::focus::named_id;
 use waraq_ui::testing::memory::scoped;
 use waraq_ui::testing::{Frames, is_measuring, trial};
 use waraq_ui_test_kit::contract::{PlainStyle, Probe, Seen};
-use egui::{Rect, Response, UiBuilder, Vec2};
-use std::cell::RefCell;
 
 type Log = RefCell<Vec<&'static str>>;
 

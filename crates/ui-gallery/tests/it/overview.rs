@@ -1,12 +1,12 @@
 //! The Overview: the cards of a level, live.
 
+use egui::Vec2;
 use waraq_settings::{Location, OpenOptions, SettingsStore};
 use waraq_ui::runtime::access::Role;
 use waraq_ui::shell::app::ShellApp;
 use waraq_ui::testing::{Fixture, MemoRun, last_frame_memo_runs, last_pass_measuring_runs, last_pass_runs, pointer, trial};
 use waraq_ui_gallery::chrome::{Gallery, Persisted, region_key};
 use waraq_ui_gallery::viewer::{Catalog, GallerySettings, PanelId, by_level};
-use egui::Vec2;
 
 fn gallery_at(level: &str) -> Gallery {
     gallery_filtered(level, "")

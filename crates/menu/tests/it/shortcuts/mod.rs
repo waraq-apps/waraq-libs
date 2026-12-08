@@ -14,12 +14,12 @@ pub(crate) mod undo_toggle;
 use std::cell::Cell;
 use std::rc::Rc;
 
+use egui::{Key, Modifiers};
+use serde_json::json;
 use waraq_keymap::{Binding, CommandDef, CommandRef, Keymap, Platform, Policy, Scope, Scopes, Trigger};
 use waraq_menu::shortcuts::HoldSetting;
 use waraq_ui::contract::Role;
 use waraq_ui::testing::trial;
-use egui::{Key, Modifiers};
-use serde_json::json;
 
 use fixture::Rig;
 

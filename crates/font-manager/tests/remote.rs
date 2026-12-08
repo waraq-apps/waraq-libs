@@ -13,8 +13,8 @@ use std::sync::mpsc::{Receiver, channel};
 use std::sync::{Arc, Condvar, Mutex};
 use std::time::Duration;
 
-use waraq_font_manager::waraq_font_catalog::Os;
 use waraq_font_manager::store::{FakeStore, Installer, SuiteStore};
+use waraq_font_manager::waraq_font_catalog::Os;
 use waraq_font_manager::{Catalog, FontEnv};
 use waraq_font_store::preview::{
     Codepoints, DiskCache, Instance, MAX_CODEPOINTS, Preview, PreviewError, PreviewKey, PreviewStore, Previews, SampleHash, Subset,

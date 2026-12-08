@@ -19,13 +19,13 @@ use crate::runtime::overlay::CloseReason;
 use crate::runtime::reads::{self, BindKey, Sample};
 use crate::runtime::{commands, focus, inspect, keys, memory};
 use crate::style::{Ink, StateSet, StyleCx, StyleView, UiTokens};
-use waraq_behavior::{Flow, Input, KeyRole, NavMove, PartRef, PressState, Proposal, Roving, Sense};
-use waraq_theme::Variant;
 use egui::{Context, Id, Pos2, Rect, Response, Ui, Vec2};
 use std::any::TypeId;
 use std::cell::RefCell;
 use std::collections::HashMap;
 use std::sync::Arc;
+use waraq_behavior::{Flow, Input, KeyRole, NavMove, PartRef, PressState, Proposal, Roving, Sense};
+use waraq_theme::Variant;
 
 mod typed;
 

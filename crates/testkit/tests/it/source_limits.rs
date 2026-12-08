@@ -1,8 +1,8 @@
 #![cfg(not(target_arch = "wasm32"))]
 
-use waraq_testkit::{SourceLimits, rust_sources_with_limits};
 use std::io::ErrorKind;
 use std::path::{Path, PathBuf};
+use waraq_testkit::{SourceLimits, rust_sources_with_limits};
 
 /// A scratch folder that this test made and removes on drop, also when the test panics.
 struct ScratchDir(PathBuf);

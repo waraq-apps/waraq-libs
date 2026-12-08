@@ -3,6 +3,7 @@
 use super::model::RulerPart;
 use super::overlay::POINT;
 use super::{RulerBar, RulerLine, RulerOverlay, RulerTool};
+use egui::{Color32, Ui};
 use waraq_behavior::CanvasView;
 use waraq_behavior::kurbo::{Point, Rect, Size};
 use waraq_ui::bars::{Bar, BarKind};
@@ -10,7 +11,6 @@ use waraq_ui::canvas::RasterSource as _;
 use waraq_ui::contract::{Bind, Show as _, ShowContainer as _};
 use waraq_ui::testing::canvas_story::{OUTLINE, StoryDocument, StoryPicture, StoryShape, accent, on_picture, paint_shapes};
 use waraq_ui::testing::{Drive, Grip, StoryData, StoryHost, StoryOutput, ToolStory, story, tool_story};
-use egui::{Color32, Ui};
 
 fn line() -> RulerLine {
     RulerLine::new(Point::new(220.0, 140.0), Point::new(420.0, 200.0))

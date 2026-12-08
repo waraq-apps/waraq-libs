@@ -6,13 +6,13 @@
 //! child that fills such a body takes what the other children leave now, and a content-sized body shown at a rect is
 //! offered the width its content takes now.
 
+use egui::{Pos2, Rect, Vec2};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{Props as _, RowAlign, Scroll, Show as _, ShowContainer as _, Sizing};
 use waraq_ui::layout_components::{Row, Stack};
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Pos2, Rect, Vec2};
-use std::cell::Cell;
-use std::rc::Rc;
 
 const SNAP: f32 = 1.0;
 

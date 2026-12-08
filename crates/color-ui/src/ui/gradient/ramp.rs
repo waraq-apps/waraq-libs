@@ -1,11 +1,11 @@
 //! [`GradientRamp`]: a gradient drawn across a rect over the checkerboard.
 
+use egui::{Color32, CornerRadius, Rect};
 use waraq_behavior::Axis;
 use waraq_theme::Srgba;
 use waraq_ui::choice::SwatchMetrics;
 use waraq_ui::primitives::{Checker, ContentPainterCx, PaintShape, StrokeWidth};
 use waraq_ui::style::{DataColor, StyleColor, StyleCx};
-use egui::{Color32, CornerRadius, Rect};
 
 use crate::gradient::{GradientStops, Sampler, StopRow};
 

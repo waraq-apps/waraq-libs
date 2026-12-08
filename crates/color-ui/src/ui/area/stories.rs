@@ -3,12 +3,12 @@
 use super::{AreaShape, ColorArea};
 use crate::AreaMode;
 use crate::ui::Gamut;
+use egui::Ui;
 use waraq_theme::{ColorModel, HsbModel, Srgba};
 use waraq_ui::contract::{Props as _, Show as _, Validity};
 use waraq_ui::runtime::env::Message;
 use waraq_ui::testing::{Drive, Grip, StoryData, StoryOutput, story};
 use waraq_ui::value_drag::PointPicker;
-use egui::Ui;
 
 /// The compact pickers' field at plot proportions. The value changes through the drag of the point picker the area
 /// shows inside itself.

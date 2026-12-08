@@ -6,9 +6,9 @@ use crate::contract::{
     SizeLimits, Sizing,
 };
 use crate::style::{ComponentStyle, Corners, StyleCx, SurfaceKind};
+use egui::{Pos2, Rect, Response, Ui, Vec2};
 use waraq_behavior::overlay::Side;
 use waraq_behavior::{Metrics, Sense};
-use egui::{Pos2, Rect, Response, Ui, Vec2};
 
 /// Where a group view puts the group it is given: measured at a width, or shown in a rect.
 #[derive(Clone, Copy, Debug, PartialEq)]

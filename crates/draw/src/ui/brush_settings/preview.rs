@@ -3,12 +3,12 @@
 
 use std::sync::Arc;
 
+use egui::{ColorImage, Id, Rect, Response, Vec2, pos2};
 use waraq_behavior::{Axis, Metrics, Sense};
 use waraq_ui::contract::{Common, Component, Cx, DisabledLook, MeasureCx, PaintUi, Props as _, Role};
 use waraq_ui::primitives::{Revision, TextureStore, TextureStoreOptions};
 use waraq_ui::runtime::env::Label;
 use waraq_ui::style::{ComponentStyle, StyleCx, SurfaceLook};
-use egui::{ColorImage, Id, Rect, Response, Vec2, pos2};
 
 /// One point of the test stroke, in pixels of the strip image.
 #[derive(Clone, Copy, Debug, PartialEq)]

@@ -5,6 +5,7 @@
 #[cfg(feature = "suite")]
 pub(crate) mod stories;
 
+use egui::{Response, Ui};
 use waraq_behavior::{Codec, NotAValue, NumberCodec};
 use waraq_ui::buttons::IconButton;
 use waraq_ui::choice::{Radio, RadioGroup};
@@ -20,7 +21,6 @@ use waraq_ui::patterns::form_dialogs::{DialogFields, FieldValue, Param};
 use waraq_ui::pickers::Select;
 use waraq_ui::runtime::env::{Env, Label, Message, Units};
 use waraq_ui::text::{NumberField, TextField};
-use egui::{Response, Ui};
 
 use crate::range::{PageRange, PageRangeError, PageScope, Subset, format_pages, parse_pages};
 

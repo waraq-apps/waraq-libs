@@ -1,14 +1,14 @@
 //! `PresetBrowser::drop_zone`: a preset dragged from the browser and released over the zone reports `DropAt`.
 
+use egui::{Event, Id, Key, Modifiers, PointerButton, Pos2, Rect, Sense, UiBuilder, pos2, vec2};
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_behavior::{Selection, SelectionChange, SelectionModel};
 use waraq_ui::contract::{Bind, DropAt, DropPlace, DropZone, ListDrag, SelectMode};
 use waraq_ui::patterns::presets::{PresetBrowser, PresetDrop, PresetEvent, PresetFns, PresetRow, PresetSource, PresetState, PresetView};
 use waraq_ui::runtime::drag;
 use waraq_ui::testing::focus::AccessActionKind;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Event, Id, Key, Modifiers, PointerButton, Pos2, Rect, Sense, UiBuilder, pos2, vec2};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 const GROUP: u32 = 100;
 const ALPHA: u32 = 1;

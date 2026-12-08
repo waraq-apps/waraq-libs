@@ -5,8 +5,8 @@ pub use crate::contract::reorder::Gap;
 use crate::list::ListRow;
 pub use crate::list::row::RowPlacement;
 use crate::sections::DialogRole;
-use waraq_behavior::Axis;
 use egui::{Pos2, Rect};
+use waraq_behavior::Axis;
 
 /// Where the parts of `row` lie in a rect of `width`, under fixed sizes.
 pub fn place_row(row: &ListRow<'_>, width: f32, rtl: bool) -> RowPlacement {

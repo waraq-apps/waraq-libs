@@ -3,6 +3,9 @@
 //! tooltip, the room a button keeps for its widest text, the chord a command button shows (also for a command whose keys
 //! the app runs itself), and a picture in the leading icon's place.
 
+use egui::{Event, Id, Key, Modifiers, Pos2, Rect, Response, Ui, pos2, vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::{IconId, PartKey};
 use waraq_host::target::Os;
 use waraq_theme::ControlSize;
@@ -26,9 +29,6 @@ use waraq_ui::testing::layout::in_region;
 use waraq_ui::testing::pictures::sample_picture;
 use waraq_ui::testing::pointer::{moved, press, release, window_blurred};
 use waraq_ui::testing::{Fixture, Frames, trial};
-use egui::{Event, Id, Key, Modifiers, Pos2, Rect, Response, Ui, pos2, vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 pub(crate) mod detail_wrapping {
     use super::{Button, Cell, Fixture, Frames, IconId, Key, Modifiers, Rc, Rect, vec2};

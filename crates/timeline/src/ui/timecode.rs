@@ -4,6 +4,9 @@ pub(crate) mod readout;
 #[cfg(feature = "suite")]
 pub(crate) mod stories;
 
+use egui::{Rect, Response, Ui, Vec2};
+use std::borrow::Cow;
+use std::ops::Deref;
 use waraq_behavior::nav::LARGE_STEPS;
 use waraq_behavior::{Caret, Codec, IconId, NavMove, NotAValue, PartKey, Sense, ValueDrag};
 use waraq_theme::ControlSize;
@@ -21,9 +24,6 @@ use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::runtime::focus::KeyUse;
 use waraq_ui::style::{Ink, StyleCx, TypeRole};
 use waraq_ui::text::FieldStyle;
-use egui::{Rect, Response, Ui, Vec2};
-use std::borrow::Cow;
-use std::ops::Deref;
 
 use crate::time::Tick;
 use crate::timecode::{TimeDisplay, TimeFormat, TimecodeError, format_time, parse_time};

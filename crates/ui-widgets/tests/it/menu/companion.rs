@@ -1,14 +1,14 @@
 //! A menu's companion bar: a layer above the menu in its press family.
 
+use egui::{Key, Modifiers, Pos2, Ui, Vec2};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{InBar, Role, Show as _, ShowContainer as _, Trigger};
 use waraq_ui::display::Divider;
 use waraq_ui::menu::{Menu, MenuItem};
 use waraq_ui::runtime::env::Env;
 use waraq_ui::testing::{Fixture, pointer, trial};
-use egui::{Key, Modifiers, Pos2, Ui, Vec2};
-use std::cell::Cell;
-use std::rc::Rc;
 
 /// A page with a target to right-click, a context menu with a companion bar holding a Size button that opens a list,
 /// and a page button far from both. `page` counts the page button's clicks.

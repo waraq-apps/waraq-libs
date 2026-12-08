@@ -4,6 +4,7 @@ use std::hash::{DefaultHasher, Hash as _, Hasher as _};
 use std::sync::Arc;
 
 use super::{PatternColors, PatternFillOptions, PatternSwatch, PatternWords};
+use egui::{Rect, Response, Ui};
 use waraq_behavior::{EditEvent, EditEvents, Mixed, NumberCodec, Selection};
 use waraq_color_ui::ui::{ColorPopover, PickedColor};
 use waraq_ui::buttons::Button;
@@ -19,7 +20,6 @@ use waraq_ui::primitives::{ContentPainterCx, FacePaint};
 use waraq_ui::runtime::env::{Env, Label, UnitKind};
 use waraq_ui::text::NumberField;
 use waraq_ui::value_drag::AngleDial;
-use egui::{Rect, Response, Ui};
 
 /// The angle of the dial runs over half a turn each way.
 pub(super) const ANGLE_RANGE: std::ops::RangeInclusive<f64> = -180.0..=180.0;

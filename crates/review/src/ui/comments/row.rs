@@ -2,6 +2,7 @@
 
 use std::sync::Arc;
 
+use egui::{Color32, CornerRadius, Pos2, Rect, Vec2, vec2};
 use waraq_behavior::{IconId, Metrics, PartKey, Proposal, Sense};
 use waraq_theme::variant::{Emphasis, Tone as BadgeTone, Variant};
 use waraq_ui::buttons::{Button, IconButton};
@@ -13,7 +14,6 @@ use waraq_ui::runtime::env::Label;
 use waraq_ui::runtime::focus::{self, FocusTarget};
 use waraq_ui::style::{ComponentStyle, DataColor, Ink, StyleColor, StyleCx, TypeRole};
 use waraq_ui::text::TextField;
-use egui::{Color32, CornerRadius, Pos2, Rect, Vec2, vec2};
 
 use super::list::{CardEvent, RowOut};
 use super::{CommentsWords, EDIT_LINES, Line, REPLY_LINES, age_text, status_label};

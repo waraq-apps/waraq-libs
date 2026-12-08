@@ -20,8 +20,8 @@
 mod tests;
 pub mod tiles;
 
-use waraq_xml::El;
 use tiles::Space;
+use waraq_xml::El;
 
 /// Why a Krita document was not read.
 #[derive(Clone, Debug, PartialEq, Eq, thiserror::Error)]

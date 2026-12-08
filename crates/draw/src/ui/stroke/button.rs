@@ -1,5 +1,6 @@
 //! [`StrokeButton`]: the field that shows the stroke's style and opens the editor in a popover.
 
+use egui::Vec2;
 use waraq_behavior::{EditEvent, HitLevel, HitPriority, Mixed, PartKey, Sense};
 use waraq_ui::contract::{
     Access, Bind, BindMut, Common, Component, Cx, Edit as _, EditResponse, MeasureCx, Overlay, OverlayUi, Overlays as _, PaintUi, PartsCx,
@@ -11,7 +12,6 @@ use waraq_ui::pickers::{SelectFace, toggle_on_key};
 use waraq_ui::runtime::env::Label;
 use waraq_ui::runtime::memory::Remember as _;
 use waraq_ui::style::{ComponentStyle, FocusLook, StyleCx, SurfaceLook, TypeRole};
-use egui::Vec2;
 
 use super::{LineStyle, StrokeEditor, StrokePreview, StrokeSections, StrokeStyle, StrokeWords};
 

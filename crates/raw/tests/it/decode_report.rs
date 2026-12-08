@@ -1,10 +1,10 @@
 use super::dng::{base_ifd, dng, synthetic, u16_bytes};
-use waraq_raw::opcodes::{self, Area, Opcode};
-use waraq_raw::{BlackLevel, Cfa, DngCompression, DngWriteOptions, Limits, Orientation, RawData, RawImage, write_dng};
-use waraq_tiff::{ByteOrder, ImageData, Value, tags};
 use std::ffi::OsString;
 use std::io::{self, Write};
 use std::path::{Path, PathBuf};
+use waraq_raw::opcodes::{self, Area, Opcode};
+use waraq_raw::{BlackLevel, Cfa, DngCompression, DngWriteOptions, Limits, Orientation, RawData, RawImage, write_dng};
+use waraq_tiff::{ByteOrder, ImageData, Value, tags};
 
 #[path = "../../examples/decode_report/report.rs"]
 mod report;

@@ -1,5 +1,6 @@
 //! The Select and Mask canvas tool: the gesture state, the edits it builds and the `CanvasTool` impl.
 
+use egui::Pos2;
 use waraq_behavior::geometry::draft::{DraftEvent, DraftKind, DraftPoint, DraftReach, OutlineDraft};
 use waraq_behavior::geometry::turn_to_45;
 use waraq_behavior::kurbo::Point;
@@ -11,7 +12,6 @@ use waraq_ui::canvas_controls::brush::{
     BrushCursor, BrushCursorOptions, BrushDimensions, BrushLevel, BrushResize, BrushResizeOptions, BrushTip, PaintingCursor,
 };
 use waraq_ui::primitives::{Draw, PaintShape};
-use egui::Pos2;
 
 use super::{BrushSizes, EditPhase, SelectMaskTool, SelectMaskToolOptions};
 use crate::ui::select_mask::SelectMaskEvent;

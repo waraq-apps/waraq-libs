@@ -7,6 +7,9 @@ use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::sync::{Arc, mpsc};
 use std::time::Duration;
 
+use egui::Context;
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_automation::agents::AgentLinkStatus;
 use waraq_automation::agents::{
     AgentLink, AgentSettings, AgentSwitch, CONNECTION_FILE, Connection, LinkProblem, PROBE_TIMEOUT, TOKEN_FILE, agents_allowed, probe,
@@ -20,9 +23,6 @@ use waraq_ui::patterns::preferences::SettingsDraft;
 use waraq_ui::runtime::windows::WindowHost;
 use waraq_ui::testing::Fixture;
 use waraq_ui::testing::trial;
-use egui::Context;
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 fn temp_dir(tag: &str) -> tempfile::TempDir {
     tempfile::Builder::new().prefix(&format!("waraq-agents-{tag}-")).tempdir().expect("a temp dir")

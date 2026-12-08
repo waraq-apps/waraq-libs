@@ -15,9 +15,9 @@
 
 use std::collections::{HashMap, VecDeque};
 
+use egui::{Context, Event, Id, Modifiers, Pos2, Vec2, ViewportId};
 use waraq_behavior::{PointerButton, PointerSample};
 use waraq_keymap::{Key, Mods, Platform};
-use egui::{Context, Event, Id, Modifiers, Pos2, Vec2, ViewportId};
 
 use super::access::{Declared, NodeKey};
 use super::memory::Service;

@@ -40,8 +40,8 @@ use crate::text::NumberField;
 
 use waraq_behavior::PixelSize;
 
-use waraq_theme::variant::Tone;
 use egui::{Response, Ui};
+use waraq_theme::variant::Tone;
 
 use std::cell::RefCell;
 use std::path::PathBuf;

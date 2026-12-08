@@ -3,6 +3,8 @@
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
+use egui::{Key, Modifiers};
+use serde_json::json;
 use waraq_text::find::FindOptions;
 use waraq_text::ui::find::{FindCheck, FindReplaceDialog, FindRequest, FindTab, ReplaceButtons};
 use waraq_ui::buttons::Button;
@@ -12,8 +14,6 @@ use waraq_ui::runtime::env::RootEnv;
 use waraq_ui::runtime::focus::{FocusTarget, request};
 use waraq_ui::testing::access::{focused_key, name};
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Key, Modifiers};
-use serde_json::json;
 
 /// Presses the button named `name`.
 fn press(fixture: &mut Fixture, name: &str) {

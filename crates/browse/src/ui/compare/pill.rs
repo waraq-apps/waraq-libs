@@ -1,5 +1,6 @@
 //! `RenderPill`: a compare tile's render state over its picture.
 
+use egui::{Rect, Response, Vec2, pos2};
 use waraq_behavior::{Insets, Metrics, Sense};
 use waraq_ui::contract::{Common, Component, Cx, MeasureCx, PaintUi, Props as _, Role, Styled as _};
 use waraq_ui::display::Spinner;
@@ -7,7 +8,6 @@ use waraq_ui::primitives::TextRun;
 use waraq_ui::runtime::access::Access;
 use waraq_ui::runtime::env::Label;
 use waraq_ui::style::{ComponentStyle, Stateful, StyleCx, SurfaceLook, TextLook, TypeRole, UiTokens};
-use egui::{Rect, Response, Vec2, pos2};
 
 /// The pill: a pending render on the scrim with a spinner in `text.on_strong`, a failed one on `status.bad.solid` in
 /// `text.on_status`.

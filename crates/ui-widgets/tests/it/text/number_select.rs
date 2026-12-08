@@ -1,12 +1,12 @@
 //! A number field's `select_on_focus`: a click on the value selects its whole text, so typing replaces it.
 
+use egui::{Key, Modifiers};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_ui::contract::{Bind, Show as _};
 use waraq_ui::form::SliderField;
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui::text::NumberField;
-use egui::{Key, Modifiers};
-use std::cell::Cell;
-use std::rc::Rc;
 
 /// A field that writes every decimal ("0.00"): a click on it and "0.5" typed give 0.5, not "0.000.5".
 #[trial]

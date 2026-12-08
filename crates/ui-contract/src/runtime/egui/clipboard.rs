@@ -1,10 +1,10 @@
 //! The installed clipboard, its egui backend, and the once-per-frame late paste flag.
 
 use crate::runtime::pass_state;
-use waraq_platform::clipboard::{Clipboard, ClipboardBackend, ClipboardError, ClipboardImage, Flavor, RGBA8, TEXT};
 use egui::{ColorImage, Context};
 use std::path::PathBuf;
 use std::sync::{Arc, Mutex, PoisonError};
+use waraq_platform::clipboard::{Clipboard, ClipboardBackend, ClipboardError, ClipboardImage, Flavor, RGBA8, TEXT};
 
 /// The backend the runtime installs when the host gives no clipboard: egui's own copy and paste commands. egui
 /// carries one value of text or of an image, and the last copy command of a frame wins, so a write acts on the first

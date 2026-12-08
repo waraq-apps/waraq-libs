@@ -1,14 +1,14 @@
 //! A part shaped as the area outside a turned box: a press just outside a corner, inside the box's bounding
 //! rectangle, is the part's; a press inside the box is not, so it reaches whatever lies beneath.
 
+use egui::{Pos2, Rect, Response, Vec2};
+use std::cell::Cell;
 use waraq_behavior::{HitShape, PartKey, PressPhase, Sense};
 use waraq_ui::contract::{Common, Component, Cx, PartsCx, Pointer as _, Role, Show as _};
 use waraq_ui::style::StyleCx;
 use waraq_ui::testing::pointer::{moved, press};
 use waraq_ui::testing::{Frames, trial};
 use waraq_ui_test_kit::contract::PlainStyle;
-use egui::{Pos2, Rect, Response, Vec2};
-use std::cell::Cell;
 
 const AROUND: PartKey = PartKey::new("around");
 

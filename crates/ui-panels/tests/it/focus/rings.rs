@@ -1,6 +1,7 @@
 //! The focus ring of the panel family's focusable parts: Tab to each one and the paint step rings it, as it rings a
 //! button.
 
+use egui::{Key, Modifiers, Pos2, Rect, Shape, Vec2};
 use waraq_behavior::dock::{Column, DockEdge, Group};
 use waraq_behavior::{Axis, PartKey};
 use waraq_ui::contract::{Bind, Props as _, Show as _, ShowContainer as _};
@@ -12,7 +13,6 @@ use waraq_ui::menu::PanelRow;
 use waraq_ui::sections::{HeaderAction, Panel, TitleRow};
 use waraq_ui::testing::memory::global;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Key, Modifiers, Pos2, Rect, Shape, Vec2};
 
 /// Presses Tab until a stop that `wanted` accepts holds the focus, and returns the rect of the focused part, or of
 /// the focused component when the stop is a whole component. Panics when Tab never reaches one.

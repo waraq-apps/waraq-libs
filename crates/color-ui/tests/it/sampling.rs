@@ -4,6 +4,7 @@ use std::cell::RefCell;
 use std::rc::Rc;
 use std::sync::Arc;
 
+use egui::{Context, Modifiers, Pos2, Rect, vec2};
 use waraq_behavior::CanvasView;
 use waraq_behavior::kurbo::Point;
 use waraq_cms::convert::CmykConverter;
@@ -15,7 +16,6 @@ use waraq_color_ui::ui::{
 use waraq_theme::Srgba;
 use waraq_ui::contract::Bind;
 use waraq_ui::testing::{Fixture, ToolFixture, trial};
-use egui::{Context, Modifiers, Pos2, Rect, vec2};
 
 const SIZE: [u32; 2] = [300, 200];
 

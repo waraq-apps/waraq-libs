@@ -1,5 +1,8 @@
 //! The view tools: what a gesture asks the app's view to become, and the checks every tool owes the canvas.
 
+use egui::{Event, Modifiers, Pos2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::CanvasView;
 use waraq_behavior::canvas::zoom;
 use waraq_behavior::kurbo::Vec2 as DocVec;
@@ -13,9 +16,6 @@ use waraq_ui::contract::{Bind, ShowContainer as _};
 use waraq_ui::runtime::access::Role;
 use waraq_ui::runtime::commands::{self, FirePhase, FireSource};
 use waraq_ui::testing::{Fixture, ToolFixture, pointer, trial};
-use egui::{Event, Modifiers, Pos2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 /// The document the rigs show.
 const DOCUMENT: Size = Size::new(1200.0, 900.0);

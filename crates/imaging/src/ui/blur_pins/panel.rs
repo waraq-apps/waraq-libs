@@ -1,5 +1,6 @@
 //! [`BlurPinsPanel`]: the selected pin's rows in the Blur Gallery dialog.
 
+use egui::{Response, Ui};
 use waraq_behavior::EditEvents;
 use waraq_ui::contract::{Bind, CanvasGesture, Outcome as _, Props as _, Sampler as _, Show as _, ShowContainer as _};
 use waraq_ui::display::{Shade, Text};
@@ -7,7 +8,6 @@ use waraq_ui::form::SliderField;
 use waraq_ui::layout_components::Stack;
 use waraq_ui::runtime::env::{Env, Label, UnitKind};
 use waraq_ui::style::TypeRole;
-use egui::{Response, Ui};
 
 use super::model::{BlurKind, BlurPins};
 use super::words::BlurPinsWords;

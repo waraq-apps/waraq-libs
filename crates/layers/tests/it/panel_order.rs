@@ -1,5 +1,8 @@
 //! `LayersPanel`: the order of the rows, a filter over them and where a Smart Filter drop lands.
 
+use egui::{Pos2, Vec2};
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_behavior::EditEvent;
 use waraq_layers::ui::filter::LayerFilter;
 use waraq_layers::ui::mock::FakeLayers;
@@ -7,9 +10,6 @@ use waraq_layers::ui::panel::{LayerDrop, LayerPosition, LayersEvent, LayersPanel
 use waraq_layers::ui::tree::{LayerRowKey, LayerTree, SubRowGroup};
 use waraq_ui::contract::{Bind, PlainData, Tracked};
 use waraq_ui::testing::{Fixture, Target, pointer, trial};
-use egui::{Pos2, Vec2};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 /// A size of `width` by `height` points.
 const fn by(width: f32, height: f32) -> Vec2 {

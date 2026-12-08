@@ -33,7 +33,6 @@ mod parser;
 mod table;
 mod units;
 
-pub use waraq_math::latex_text::{latex_to_linear, linear_to_latex};
 #[cfg(test)]
 use export::Writer;
 pub use export::{escape_text, export};
@@ -45,6 +44,7 @@ pub use limits::MAX_SOURCE;
 pub use parser::{import, parse};
 #[cfg(test)]
 use units::{length_pt, spec_widths};
+pub use waraq_math::latex_text::{latex_to_linear, linear_to_latex};
 
 #[cfg(test)]
 mod tests;

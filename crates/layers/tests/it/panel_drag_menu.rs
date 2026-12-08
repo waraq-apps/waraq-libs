@@ -2,6 +2,9 @@
 //! carries for the app's own drop targets, the row menu's Label Color submenu, the menu of the empty space and the
 //! load-selection cursor over a thumbnail.
 
+use egui::{Modifiers, Pos2, Rect, Vec2};
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_behavior::EditEvent;
 use waraq_behavior::{Cursor, CursorBadge, CursorIcon, PaintedCursor, SelectionChange};
 use waraq_layers::testing;
@@ -12,9 +15,6 @@ use waraq_theme::LabelColor;
 use waraq_ui::contract::{Entry, ListDrag, Tracked};
 use waraq_ui::testing::layout::in_region;
 use waraq_ui::testing::{Fixture, Target, pointer, trial};
-use egui::{Modifiers, Pos2, Rect, Vec2};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 type Seen = Rc<RefCell<Vec<LayersEvent<u32>>>>;
 /// The rows the host's row menu was asked for, `None` for the empty space.

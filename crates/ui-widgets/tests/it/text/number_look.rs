@@ -2,13 +2,13 @@
 //! unit are one run of the text part, so editing reaches the unit's text as it reaches the number's; and the measured
 //! precision (`NumberPrecision::Measured`).
 
+use egui::{Id, Key, Modifiers, Rect};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_ui::contract::{Bind, Props as _, Show as _};
 use waraq_ui::runtime::env::{LengthUnits, UnitKind};
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui::text::{NumberField, NumberLook, NumberPrecision};
-use egui::{Id, Key, Modifiers, Rect};
-use std::cell::Cell;
-use std::rc::Rc;
 
 /// A length field in points under the inline look: the fixture, the bound value, and the field's id and rect.
 struct Inline {

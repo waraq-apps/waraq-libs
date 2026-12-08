@@ -1,10 +1,10 @@
 //! `BarItems`: a strip too short for its items moves whole groups into "More"; the every-item menu lists them all.
 
+use egui::Vec2;
 use waraq_ui::bars::{BarItem, BarItems, MoreMenu};
 use waraq_ui::contract::{Role, Show as _};
 use waraq_ui::runtime::commands::EditCommands;
 use waraq_ui::testing::{Fixture, trial};
-use egui::Vec2;
 
 fn strip(width: f32, more: MoreMenu) -> Fixture {
     let mut fixture = Fixture::new(move |ui| {

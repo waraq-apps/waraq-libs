@@ -8,12 +8,12 @@ use crate::model::{ClipId, ClipInfo, TimelineModel, TrackId, TrackInfo, TrackKin
 use crate::rates::FrameRate;
 use crate::time::{Tick, TimeRange, TimeView};
 use crate::timecode::TimeFormat;
+use egui::Ui;
+use std::sync::{Arc, Mutex};
 use waraq_behavior::{ColumnWidth, Proposal, Selection, SelectionModel as _};
 use waraq_ui::contract::{Show as _, ShowContainer as _};
 use waraq_ui::display::Text;
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
-use std::sync::{Arc, Mutex};
 
 const RATE: FrameRate = FrameRate::FPS_29_97;
 const SEQUENCE_SECONDS: f64 = 30.0;

@@ -2,13 +2,13 @@
 
 use std::collections::BTreeMap;
 
+use serde_json::json;
 use waraq_keymap::chord::foreign::{Flavor, ForeignError};
 use waraq_keymap::import::{FailedChange, MAX_IMPORT_ENTRIES, UnmatchedReason, kys};
 use waraq_keymap::{
     Binding, CommandDef, CommandKind, CommandRef, ContextRule, ForeignEntry, ForeignKey, ForeignSet, ImportOptions, ImportReport, Keymap,
     MAX_COMMANDS, NotRead, Overrides, Platform, Scope, Scopes, plan, reserved,
 };
-use serde_json::json;
 
 fn b(text: &str) -> Binding {
     Binding::parse(text).unwrap_or_else(|e| panic!("{text}: {e}"))

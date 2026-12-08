@@ -2,6 +2,8 @@
 //! its keys reach it with nothing focused and give way to a held key's scope. Focus shows the screen bar and a
 //! drop-down slot, and the F key cycles within the shell's mode set.
 
+use egui::{Event, Key, Modifiers, Pos2, Rect, ViewportCommand, ViewportId, ViewportInfo};
+use std::sync::Arc;
 use waraq_host::target::{Os, ShellInfo};
 use waraq_ui::contract::{Bind, CommandSet, Show as _};
 use waraq_ui::display::Text;
@@ -13,8 +15,6 @@ use waraq_ui::testing::pointer::{moved, press, release};
 use waraq_ui::testing::windows::FakeSystem;
 use waraq_ui::testing::{Frames, trial};
 use waraq_ui_test_kit::windows::{Out, Windows};
-use egui::{Event, Key, Modifiers, Pos2, Rect, ViewportCommand, ViewportId, ViewportInfo};
-use std::sync::Arc;
 
 const WINDOW: Rect = Rect { min: Pos2::ZERO, max: Pos2::new(800.0, 600.0) };
 const SETTLED_FRAMES: usize = 3;

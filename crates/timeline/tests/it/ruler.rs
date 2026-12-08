@@ -4,11 +4,11 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
+use egui::{Pos2, vec2};
 use waraq_timeline::ui::{SplitMarks, TimelineRuler, TimelineView};
 use waraq_timeline::{FrameRate, Tick, TimeFormat, TimeView};
 use waraq_ui::contract::{Bind, Show as _, ShowContainer as _};
 use waraq_ui::testing::{Fixture, pointer, trial};
-use egui::{Pos2, vec2};
 
 const POINTS_PER_SECOND: f64 = 40.0;
 

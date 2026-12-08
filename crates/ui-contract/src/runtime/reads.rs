@@ -5,11 +5,11 @@
 use crate::runtime::egui::pass;
 use crate::runtime::frame::{PerViewport, Stamped};
 use crate::runtime::layout_memory::{self, Contribution};
-use waraq_behavior::Proposal;
 use egui::{Context, Id, Vec2};
 use smallvec::SmallVec;
 use std::any::TypeId;
 use std::sync::Arc;
+use waraq_behavior::Proposal;
 
 /// The identity of a binding's value across the components of one pass: the bound place, or where a kept value
 /// lives. A given value has none.

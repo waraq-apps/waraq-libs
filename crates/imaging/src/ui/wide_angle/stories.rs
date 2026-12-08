@@ -6,6 +6,7 @@
 use std::sync::Arc;
 use std::time::Duration;
 
+use egui::Ui;
 use waraq_behavior::PixelSize;
 use waraq_behavior::kurbo::Point;
 use waraq_ui::canvas::RasterSource;
@@ -14,7 +15,6 @@ use waraq_ui::dialog::stories::hosted;
 use waraq_ui::dialog::{FullWindowCanvas, FullWindowView, HostedWorkspace};
 use waraq_ui::runtime::pending::Job;
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
 
 use crate::ui::mock_image::MockImage;
 

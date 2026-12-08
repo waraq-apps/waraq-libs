@@ -11,13 +11,13 @@ use crate::primitives::{ContentPainterCx, Marker, PaintShape};
 use crate::runtime::access::Name;
 use crate::runtime::focus::{ActivateKeys, KeepKeys, KeyUse};
 use crate::style::{ComponentStyle, FocusLook, MarkerLook, StyleCx};
+use egui::{Pos2, Rect, Vec2, pos2};
+use std::ops::RangeInclusive;
 use waraq_behavior::nav::{LARGE_STEPS, STEP_SHARE, StepResult, ValueAxes, ValueSteps, snap_to_step, step_until_changed, step_value};
 use waraq_behavior::{
     AccessAction, Axis, CursorIcon, HitLevel, HitPriority, Metrics, Mixed, MoveMods, NavMove, PartKey, Sense, ValueDrag, Wheel, decimals_for_step,
     wheel_step,
 };
-use egui::{Pos2, Rect, Vec2, pos2};
-use std::ops::RangeInclusive;
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

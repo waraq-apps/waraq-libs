@@ -24,8 +24,8 @@
 
 use std::fmt::{self, Display, Write as _};
 
-pub use waraq_xml::Tag;
 use kurbo::{BezPath, PathEl, Point};
+pub use waraq_xml::Tag;
 
 /// The SVG namespace.
 pub const SVG_NS: &str = "http://www.w3.org/2000/svg";

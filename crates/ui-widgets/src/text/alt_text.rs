@@ -11,9 +11,9 @@ use crate::contract::{
 use crate::primitives::{TextOptions, TextRun};
 use crate::runtime::env::Label;
 use crate::style::{ComponentStyle, Flags, FocusLook, StyleCx, SurfaceLook};
-use waraq_behavior::{Codec, Metrics, Mixed, NotAValue, PartKey, Proposal, Sense};
 use egui::{Rect, Vec2, pos2, vec2};
 use std::borrow::Cow;
+use waraq_behavior::{Codec, Metrics, Mixed, NotAValue, PartKey, Proposal, Sense};
 
 /// The description box shows this many lines.
 const LINES: usize = 4;

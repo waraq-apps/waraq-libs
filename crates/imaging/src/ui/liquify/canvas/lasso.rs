@@ -1,12 +1,12 @@
 //! The Freeze Lasso line, a canvas control over document points.
 
+use egui::Response;
 use waraq_behavior::kurbo::Point;
 use waraq_behavior::{Input, Metrics};
 use waraq_ui::canvas::canvas_space;
 use waraq_ui::contract::{Access, Common, Component, Cx, PaintUi, Role};
 use waraq_ui::primitives::{PaintShape, StrokeWidth};
 use waraq_ui::style::{ComponentStyle, StyleColor, StyleCx};
-use egui::Response;
 
 /// Whether the Freeze Lasso freezes or thaws.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]

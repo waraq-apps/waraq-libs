@@ -4,13 +4,13 @@ use std::marker::PhantomData;
 use std::sync::Arc;
 
 use crate::ui::{ColorPicker, ScreenPickGesture};
+use egui::{Response, Ui};
 use waraq_behavior::{EditEvent, EditEvents, Mixed};
 use waraq_theme::Srgba;
 use waraq_ui::contract::{Bind, EditResponse, Outcome, Pattern, Props as _, Remember as _, Show as _, ShowContainer as _};
 use waraq_ui::layout_components::Stack;
 use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::runtime::requests::ColorRequest;
-use egui::{Response, Ui};
 
 use super::{StopColor, StopRef};
 use crate::gradient::{GradientStops, Sampler, StopRules};

@@ -1,5 +1,9 @@
 //! `CropOverlay`: the frame's gestures, keys and look through real input.
 
+use egui::{Event, Modifiers, Pos2, Vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
+use std::sync::Arc;
 use waraq_behavior::geometry::{
     AspectHold, BoxPart, CropBox, CropGuide, GuideShow, SNAP_PX, SnapKind, SnapLine, SnapOptions, SnapTarget, SnapTargets, crop_view,
 };
@@ -12,10 +16,6 @@ use waraq_ui::contract::{Bind, Show as _, ShowContainer as _};
 use waraq_ui::primitives::Draw;
 use waraq_ui::runtime::access::Role;
 use waraq_ui::testing::{Fixture, Frames, focus, input, layout, pointer, trial};
-use egui::{Event, Modifiers, Pos2, Vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
-use std::sync::Arc;
 
 // Real input through the canvas: a frame per event batch, the view and the shown options held by the rig.
 

@@ -5,6 +5,7 @@ use std::ops::RangeInclusive;
 use std::sync::Arc;
 
 use crate::ui::{ColorPicker, ColorPopover, PickedColor, ScreenPickGesture};
+use egui::{Id, Rect, Ui};
 use waraq_behavior::{EditEvent, GestureId, IconId, Mixed};
 use waraq_theme::Srgba;
 use waraq_ui::buttons::IconButton;
@@ -13,7 +14,6 @@ use waraq_ui::contract::{Bind, BodyCx, Props as _, Remember as _, Show as _, Sho
 use waraq_ui::form::{Field, FieldGroup};
 use waraq_ui::runtime::env::{Label, UnitKind};
 use waraq_ui::text::NumberField;
-use egui::{Id, Rect, Ui};
 
 use crate::gradient::stops::{self, StopRules, locations, midpoint};
 use crate::gradient::{GradientStops, StopRow, StopRows};

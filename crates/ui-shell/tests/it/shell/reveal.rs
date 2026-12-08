@@ -1,6 +1,7 @@
 //! Tab in a window shell: it hides and shows the chrome, and a screen-mode change clears what it did. A command reveal
 //! pins an edge until the pointer moves, and `chrome_state` reads what the shell left.
 
+use egui::{Event, Key, Modifiers, Pos2, Sense, ViewportId, pos2};
 use waraq_ui::contract::{Bind, Show as _};
 use waraq_ui::display::Text;
 use waraq_ui::runtime::env::{RevealEdge, RootEnv, WindowKey};
@@ -9,7 +10,6 @@ use waraq_ui::runtime::frame::{ChromeToggle, request_chrome_toggle};
 use waraq_ui::shell::{AppShell, ChromeState, ScreenMode, Slot, chrome_state};
 use waraq_ui::testing::pointer::{moved, press, release};
 use waraq_ui::testing::{Frames, trial};
-use egui::{Event, Key, Modifiers, Pos2, Sense, ViewportId, pos2};
 
 /// Where the pointer rests, well away from every strip and from the rail a reveal shows.
 const HERE: Pos2 = pos2(300.0, 200.0);

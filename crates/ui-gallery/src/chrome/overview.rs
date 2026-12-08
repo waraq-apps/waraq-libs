@@ -7,6 +7,7 @@ use super::inspect::Inspected;
 use super::panels::{StoryOf, selected_of, target_story, view_id};
 use super::variants::{self, VariantsEvent, VariantsIn};
 use crate::viewer::{Catalog, Cells, ComponentInfo, PanelId, TreeKey, by_level, entry_of};
+use egui::Ui;
 use waraq_behavior::{ColumnWidth, Selection};
 use waraq_theme::variant::Tone;
 use waraq_theme::{Tokens, TypeRole};
@@ -21,7 +22,6 @@ use waraq_ui::runtime::env::{Env, WindowKey};
 use waraq_ui::shell::AppShell;
 use waraq_ui::style::SurfaceKind;
 use waraq_ui::testing::{StoryRegistration, least_stage_width};
-use egui::Ui;
 
 /// A card's story row before it ran, in standard control heights (120 at a 24 control).
 const STORY_ROW_IN_CONTROLS: f32 = 5.0;

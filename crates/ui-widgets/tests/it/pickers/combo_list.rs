@@ -1,12 +1,12 @@
 //! The keys in a ComboBox's open list put the active option's text in the field at once, and the list's Escape puts
 //! back what was typed. The option under the pointer is previewed without changing the field.
 
+use egui::{Key, Modifiers, Pos2, Ui};
 use waraq_behavior::Preview;
 use waraq_ui::contract::{Entry, Role, Show as _};
 use waraq_ui::pickers::ComboBox;
 use waraq_ui::testing::pointer::moved;
 use waraq_ui::testing::{Fixture, Story, StoryData, StoryOutput, trial};
-use egui::{Key, Modifiers, Pos2, Ui};
 
 const FAMILIES: [&str; 3] = ["Garamond", "Georgia", "Arial"];
 

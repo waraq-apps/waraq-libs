@@ -1,8 +1,8 @@
 //! The app's command states (`CommandStates`): lookups by command, with and without parameters.
 
+use serde_json::json;
 use waraq_ui::runtime::commands::{CommandRef, CommandState, CommandStates, command_state_comparisons};
 use waraq_ui::testing::trial;
-use serde_json::json;
 
 /// The held commands `n` lookups compare, one for each of `n` commands set before.
 fn comparisons_for(n: usize) -> u64 {

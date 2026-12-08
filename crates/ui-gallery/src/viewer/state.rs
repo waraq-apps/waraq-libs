@@ -10,6 +10,8 @@ use super::settings::GallerySettings;
 use super::tree::{self, TreeKey};
 use crate::chrome::GallerySpecs;
 use crate::mock::MockState;
+use std::collections::HashMap;
+use std::sync::Arc;
 use waraq_behavior::Selection;
 use waraq_behavior::dock::Workspace as Dock;
 use waraq_theme_editor::ThemeWorkspace;
@@ -17,8 +19,6 @@ use waraq_ui::contract::{Level, Tracked};
 use waraq_ui::display::InspectLayers;
 use waraq_ui::list::OpenSet;
 use waraq_ui::runtime::env::RootEnv;
-use std::collections::HashMap;
-use std::sync::Arc;
 
 /// What the panels browse: the catalog, the tree's state and the shown cells. The values a panel reads or edits are
 /// `Tracked`, so a panel's memoized view keys on their revisions.

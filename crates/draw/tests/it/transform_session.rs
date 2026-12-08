@@ -1,11 +1,11 @@
 //! `TransformSession`: results, gestures, undo, presets, the warp phase, the mode menu and the settings.
 
+use std::sync::Arc;
 use waraq_behavior::geometry::quad::BoxState;
 use waraq_behavior::kurbo::{Point, Rect, Vec2};
 use waraq_behavior::{EditEvent, GestureId, Mixed};
 use waraq_draw::ui::transform::{TransformEdit, TransformSession, TransformWarp};
 use waraq_ui::testing::trial;
-use std::sync::Arc;
 
 fn begin<T>(id: GestureId) -> EditEvent<T> {
     EditEvent::begin(id, Mixed::Mixed, Arc::from(""), None)

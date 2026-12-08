@@ -6,9 +6,6 @@ use crate::runtime::env::Env;
 use crate::runtime::frame::{self, PassStep, PerViewport, Stamped, Stored};
 use crate::runtime::pass_state;
 use crate::runtime::pending::{self, Job, Pending};
-use waraq_behavior::eviction::owner_due;
-use waraq_host::Host;
-use waraq_settings::Remembered;
 use egui::{Context, Id, IdSet, ViewportId};
 use serde::Serialize;
 use serde::de::DeserializeOwned;
@@ -20,6 +17,9 @@ use std::hash::{Hash, Hasher};
 use std::marker::PhantomData;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicU64, AtomicUsize, Ordering};
+use waraq_behavior::eviction::owner_due;
+use waraq_host::Host;
+use waraq_settings::Remembered;
 
 /// A value kept in memory. `Clone` is required because egui's temp store clones on insert; large caches hold `Arc`s.
 pub trait Slot: Clone + Default + Send + Sync + 'static {}

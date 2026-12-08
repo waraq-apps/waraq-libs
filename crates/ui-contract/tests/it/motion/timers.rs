@@ -1,13 +1,13 @@
 //! `wake_at`: a timer fires once at its time, across discarded passes, and asks for nothing before or after.
 
+use egui::Response;
+use std::cell::Cell;
+use std::time::Duration;
 use waraq_behavior::Sense;
 use waraq_ui::contract::{Animate as _, Common, Component, Cx, Remember as _, Role, Show as _};
 use waraq_ui::style::StyleCx;
 use waraq_ui::testing::{Frames, trial};
 use waraq_ui_test_kit::contract::PlainStyle;
-use egui::Response;
-use std::cell::Cell;
-use std::time::Duration;
 
 /// Where a half-second timer stands.
 #[derive(Clone, Copy, Default)]

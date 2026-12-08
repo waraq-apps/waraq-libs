@@ -6,9 +6,9 @@ use crate::contract::{Show as _, ShowContainer as _};
 use crate::form::Field;
 use crate::testing::{Drive, StoryData, StoryOutput, story};
 use crate::text::TextField;
+use egui::Ui;
 use waraq_behavior::PlainText;
 use waraq_theme::Rgba;
-use egui::Ui;
 
 const BLUE: Rgba = Rgba([0x33, 0x66, 0x99, 0xff]);
 

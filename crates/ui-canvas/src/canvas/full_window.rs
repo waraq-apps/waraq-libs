@@ -15,8 +15,8 @@ use crate::runtime::overlay::CloseReason;
 use crate::runtime::windows::{WindowHost, WindowSpec};
 use crate::sections::FooterButton;
 use crate::style::{ComponentStyle, StyleCx, SurfaceKind};
-use waraq_behavior::{Metrics, Sense};
 use egui::{Ui, UiBuilder, Vec2, vec2};
+use waraq_behavior::{Metrics, Sense};
 
 pub use hosted::{FullWindowWorkspace, HostedWorkspace, WorkspaceCx, WorkspacePass};
 

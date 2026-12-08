@@ -11,10 +11,10 @@ use crate::primitives::{DocRun, DocText, FacePaint};
 use crate::runtime::commands::EditCommands;
 use crate::style::DataColor;
 use crate::testing::{Drive, StoryData, StoryOutput, story};
+use egui::{Color32, CornerRadius, Ui, pos2};
 use waraq_behavior::{Axis, IconId};
 use waraq_keymap::Mods;
 use waraq_theme::ControlSize;
-use egui::{Color32, CornerRadius, Ui, pos2};
 
 /// A sample that paints a colour ramp from `from` to `to` across its cell, as a style or colour preset row previews
 /// its look.

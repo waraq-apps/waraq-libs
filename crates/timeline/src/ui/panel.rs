@@ -17,6 +17,7 @@ use crate::markers::MarkerColor;
 use crate::model::{ClipId, ClipInfo, TimelineModel, TrackId, TrackInfo, TrackKind};
 use crate::time::{Tick, TimeRange};
 use crate::timecode::TimeFormat;
+use egui::{Pos2, Rect, Response, Ui};
 use waraq_behavior::{
     Axis, ColumnKey, ColumnWidth, CursorIcon, CursorPriority, EditEvent, EditEvents, GestureId, IconId, MarqueeSelect, Metrics, Mixed, Proposal,
     SelectionChange,
@@ -36,7 +37,6 @@ use waraq_ui::menu::{Menu, MenuItem};
 use waraq_ui::primitives::IconSpec;
 use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::style::{ComponentStyle, StyleCx};
-use egui::{Pos2, Rect, Response, Ui};
 
 /// A track header switch.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]

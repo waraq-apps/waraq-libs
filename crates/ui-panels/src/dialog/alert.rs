@@ -8,9 +8,9 @@ use crate::runtime::env::{Env, Label};
 use crate::runtime::overlay::CloseReason;
 use crate::runtime::words::CommonWords;
 use crate::sections::DialogRole;
-use waraq_theme::variant::Tone;
 use egui::{Context, Response, Ui};
 use serde_json::{Value, json};
+use waraq_theme::variant::Tone;
 
 /// What an alert reports: its response and how it closed in this pass.
 #[derive(Debug)]

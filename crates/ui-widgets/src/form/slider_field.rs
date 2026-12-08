@@ -12,9 +12,9 @@ use crate::runtime::keys::{ScalarKeyPolicy, ScalarRow, register_scalar};
 use crate::style::{ComponentStyle, StyleCx};
 use crate::text::{NumberField, RangeAlert};
 use crate::value_drag::{Slider, SliderScale, SliderThumb, TrackFace, TrackPress};
-use waraq_behavior::{Flow, Metrics, Mixed, NumberCodec, Proposal, Sense, decimals_for_step};
 use egui::{Rect, Response, Vec2, pos2};
 use std::ops::{Deref, RangeInclusive};
+use waraq_behavior::{Flow, Metrics, Mixed, NumberCodec, Proposal, Sense, decimals_for_step};
 
 /// The step of the number field when the field sets none: hundredths on a short range, whole numbers on a long one.
 const SHORT_RANGE: f64 = 10.0;

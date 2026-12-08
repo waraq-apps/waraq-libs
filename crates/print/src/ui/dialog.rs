@@ -4,6 +4,8 @@
 use std::sync::Arc;
 use std::sync::mpsc::Receiver;
 
+use egui::load::SizedTexture;
+use egui::{Color32, Mesh, Pos2, Rect, Response, Shape, TextureId, Ui, Vec2, pos2, vec2};
 use waraq_behavior::{CursorIcon, EditEvent, EditEvents, IconId, Metrics, Mixed, PartKey, PointerButton, PressPhase, Sense, Value, keyed};
 use waraq_theme::variant::Tone;
 use waraq_ui::buttons::{Button, IconButton};
@@ -34,8 +36,6 @@ use waraq_ui::runtime::requests::HostAnswer;
 use waraq_ui::sections::{DialogRole, FooterButton, HeaderStrength, Section};
 use waraq_ui::style::{ComponentStyle, Corners, RuleKind, StyleColor, StyleCx, SurfaceKind, TypeRole};
 use waraq_ui::text::TextField;
-use egui::load::SizedTexture;
-use egui::{Color32, Mesh, Pos2, Rect, Response, Shape, TextureId, Ui, Vec2, pos2, vec2};
 
 use super::panel::{Destinations, DriverControls, MOST_COPIES, PrintPanel, PrintPanelLayout, PrintWords};
 use super::{Destination, Duplex, Printer, Settings, State};

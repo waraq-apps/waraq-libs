@@ -20,6 +20,7 @@
 //! }
 //! ```
 
+use egui::{Pos2, Response, Ui, Vec2};
 use waraq_behavior::kurbo::Point;
 use waraq_behavior::{CancelReason, Cursor, IconId, PaintedCursor};
 use waraq_theme::Srgba;
@@ -29,7 +30,6 @@ use waraq_ui::contract::{Bind, EditResponse, Outcome, Pattern, Props as _, Show 
 use waraq_ui::primitives::Draw;
 use waraq_ui::runtime::env::Label;
 use waraq_ui::runtime::requests::EyedropperRequest;
-use egui::{Pos2, Response, Ui, Vec2};
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

@@ -12,8 +12,8 @@
 
 use std::collections::BTreeMap;
 
-use waraq_ecproj_format::{Head, ReadError};
 use serde::Deserialize;
+use waraq_ecproj_format::{Head, ReadError};
 
 use crate::{Budget, Error, Kind, Layer, Outline, Page, Rendition, Timing, check_depth, counted_map, counted_option, malformed, parse, too_new};
 

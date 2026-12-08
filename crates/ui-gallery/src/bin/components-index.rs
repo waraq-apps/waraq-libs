@@ -5,12 +5,12 @@
 //! when the file differs from what the registrations give. The `components_index` trial of waraq-ui makes the same
 //! comparison.
 
-use waraq_ui::testing::index::components_index;
-use waraq_ui::testing::library_registrations;
 use std::fs;
 use std::io::Write as _;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
+use waraq_ui::testing::index::components_index;
+use waraq_ui::testing::library_registrations;
 
 const OUTPUT: &str = "docs/components-index.md";
 

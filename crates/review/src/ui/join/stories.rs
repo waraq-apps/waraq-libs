@@ -2,8 +2,8 @@
 
 use super::JoinField;
 use crate::collab::{CollabTransport, JoinState, Participant, ParticipantId, VoteSession};
-use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
 use egui::Ui;
+use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
 
 /// A session that is only joining: the field reads nothing else from it.
 struct Joining(JoinState);

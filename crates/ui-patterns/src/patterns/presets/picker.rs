@@ -31,13 +31,13 @@ use crate::runtime::memory::StageAccess;
 use crate::runtime::overlay::CloseReason;
 use crate::style::{ComponentStyle, FocusLook, StyleCx, SurfaceLook, UiTokens};
 use crate::tile_grid::TileZoom;
+use egui::{Pos2, Response, Ui, Vec2};
+use std::hash::Hash;
+use std::ops::RangeInclusive;
 use waraq_behavior::{
     EditEvent, EditEvents, HitLevel, HitPriority, Intent, Metrics, Mixed, NumberCodec, PartKey, PressPhase, Selection, Sense, Value,
 };
 use waraq_keymap::Mods;
-use egui::{Pos2, Response, Ui, Vec2};
-use std::hash::Hash;
-use std::ops::RangeInclusive;
 
 /// The face under the whole field.
 const FACE: PartKey = PartKey::new("face");

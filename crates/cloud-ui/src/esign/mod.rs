@@ -8,9 +8,9 @@ use std::collections::HashMap;
 use std::sync::mpsc::{Receiver, Sender};
 use std::time::Duration;
 
+use egui::{Context, RichText, Ui};
 use waraq_cloud::{Contact, Identity};
 use waraq_esign::{Envelope, EnvelopeDraft, EnvelopeStatus, EsignCapability, FieldPlacement, Recipient, RecipientStatus};
-use egui::{Context, RichText, Ui};
 
 mod backend;
 #[cfg(test)]

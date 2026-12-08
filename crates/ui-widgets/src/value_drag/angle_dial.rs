@@ -10,12 +10,12 @@ use crate::primitives::{PaintShape, StrokeWidth};
 use crate::runtime::env::UnitKind;
 use crate::runtime::focus::{ActivateKeys, KeepKeys, KeyUse};
 use crate::style::{ComponentStyle, FocusLook, StyleColor, StyleCx, SurfaceLook};
+use egui::{CornerRadius, Pos2, Rect, Vec2};
+use std::ops::RangeInclusive;
 use waraq_behavior::geometry::crop::snap_angle;
 use waraq_behavior::nav::{LARGE_STEPS, StepResult, ValueAxes, ValueSteps, snap_to_step, step_value};
 use waraq_behavior::{HitShape, Metrics, MoveMods, NavMove, PartKey, PressPhase, Sense, Wheel, decimals_for_step, wheel_step, wrap_value};
 use waraq_theme::{Stateful, States};
-use egui::{CornerRadius, Pos2, Rect, Vec2};
-use std::ops::RangeInclusive;
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

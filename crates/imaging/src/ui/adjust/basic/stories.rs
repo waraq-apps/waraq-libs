@@ -7,11 +7,11 @@ use super::{
 use crate::ui::adjust::HostedAdjustDialog;
 use crate::ui::curve::stories::story_bins;
 use crate::ui::histogram::{ChannelColor, HistogramData};
+use egui::Ui;
 use waraq_theme::Srgba;
 use waraq_ui::contract::Bind;
 use waraq_ui::dialog::stories::hosted;
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
 
 #[story(BrightnessContrastEditor<'static>, covers = [Default], drive = Drive::Never)]
 fn brightness_contrast(ui: &mut Ui, data: &mut StoryData) -> StoryOutput {

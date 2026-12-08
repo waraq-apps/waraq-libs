@@ -2,6 +2,7 @@
 
 use std::borrow::Cow;
 
+use egui::{Response, Ui};
 use waraq_behavior::{ColumnKey, ColumnWidth, DisplayOrder, EditEvent, IconId, ItemSource, Selection};
 use waraq_ui::contract::{
     CollectionEvent, ColumnSpec, NoValue, Outcome, Remember as _, ReorderMove, ReorderRule, SelectMode, ShowCollection as _, ShowContainer as _,
@@ -11,7 +12,6 @@ use waraq_ui::layout_components::Stack;
 use waraq_ui::list::{List, ListRow, RowInk, ToggleCell};
 use waraq_ui::runtime::env::Env;
 use waraq_ui::sections::{FooterAction, FooterBar};
-use egui::{Response, Ui};
 
 use super::catalog::FilterIndex;
 use super::session::{EffectChange, EffectLayer};

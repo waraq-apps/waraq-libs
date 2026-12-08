@@ -3,12 +3,12 @@
 use super::Fixture;
 use crate::contract::{CollectionEvent, Inner, Outcome, TooltipSpec};
 use crate::runtime::commands::{CommandRef, CommandStates};
-use waraq_behavior::{EditEvent, EditEvents, Mixed, PartKey, PartRef, Value};
-use waraq_tracked::{Revision, Tracked};
 use egui::{Id, Response, Ui, Vec2};
 use std::any::{Any, TypeId};
 use std::collections::HashMap;
 use std::ops::{Range, RangeInclusive};
+use waraq_behavior::{EditEvent, EditEvents, Mixed, PartKey, PartRef, Value};
+use waraq_tracked::{Revision, Tracked};
 
 /// A state a registered type must show in some story.
 #[non_exhaustive]

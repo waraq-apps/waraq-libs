@@ -1,6 +1,8 @@
 //! Hosting menus on the overlay contract: one popup per part, toggling on press (on the click with `on_click`).
 
 use super::kit::PlainStyle;
+use egui::{Pos2, Rect, Response, Ui, Vec2};
+use std::cell::Cell;
 use waraq_behavior::{HitLevel, HitPriority, PartKey, Sense};
 use waraq_ui::contract::overlay::{Dismiss, Outside};
 use waraq_ui::contract::{Common, Component, Cx, MeasureCx, Overlay, OverlayUi, Overlays as _, PartsCx, Props as _, Role, Show as _};
@@ -8,8 +10,6 @@ use waraq_ui::menu::MenuItem;
 use waraq_ui::style::StyleCx;
 use waraq_ui::testing::pointer::{moved, press, release};
 use waraq_ui::testing::{Frames, trial};
-use egui::{Pos2, Rect, Response, Ui, Vec2};
-use std::cell::Cell;
 
 const TITLES: Rect = Rect { min: Pos2::new(100.0, 100.0), max: Pos2::new(230.0, 120.0) };
 const FIRST: PartKey = PartKey::new("first");

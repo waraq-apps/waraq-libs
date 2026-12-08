@@ -1,7 +1,7 @@
 //! Tests of the egui APIs, behaviours and fork patches the runtime relies on; run on every egui or fork bump.
 
-use waraq_ui::testing::trial;
 use std::path::Path;
+use waraq_ui::testing::trial;
 
 fn sources(dir: &Path, out: &mut Vec<std::path::PathBuf>) {
     for entry in std::fs::read_dir(dir).into_iter().flatten().flatten() {

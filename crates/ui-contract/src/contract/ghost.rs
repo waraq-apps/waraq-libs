@@ -12,9 +12,9 @@ use crate::runtime::egui::areas;
 use crate::runtime::env::{Env, EnvView, Label};
 use crate::runtime::{cursor, pointer};
 use crate::style::{Corners, Ink, RuleWidth, SurfaceKind, UiTokens, rule_look};
-use waraq_behavior::Flow;
 use egui::{Context, CornerRadius, Pos2, Rect, Vec2, vec2};
 use std::cell::RefCell;
+use waraq_behavior::Flow;
 
 /// The end hook's painter of the ghost layer: pass it to `InstallSpec::frame_layers`. The drag preview paints in the
 /// env of the region the drag started in and the drop mark in the tokens of the target's region; the pointer, which

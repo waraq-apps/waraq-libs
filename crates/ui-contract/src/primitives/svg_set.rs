@@ -1,8 +1,8 @@
 //! The SVG icon catalog the build embeds, the app icon sets registered beside it, and their rasteriser.
 
-use waraq_svg::tree::draw::{self as svg_draw, tiny_skia};
 use egui::{Color32, ColorImage};
 use std::sync::{PoisonError, RwLock};
+use waraq_svg::tree::draw::{self as svg_draw, tiny_skia};
 
 use super::svg_tree;
 

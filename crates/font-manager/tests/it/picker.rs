@@ -5,13 +5,14 @@ use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 use std::sync::Arc;
 
+use egui::{Color32, Event, Key, Modifiers, Shape};
 use waraq_behavior::{GESTURE_GAP, PartKey, Preview};
-use waraq_font_manager::waraq_font_catalog::{Limits, Os, Source};
 use waraq_font_manager::missing::MissingFontsWords;
 use waraq_font_manager::picker::{
     FamilyInfos, FamilySet, FilterLayout, FontClass, FontFilters, FontPicker, FontPickerKind, FontPickerSettings, FontPickerWords, FontPreviewSize,
     FontScript, HostFontGroup, HostFontRow, MissingAdvice, SIMILAR_COUNT, SampleText, family_rows,
 };
+use waraq_font_manager::waraq_font_catalog::{Limits, Os, Source};
 use waraq_font_manager::{Catalog, FontEnv};
 use waraq_theme::{Contrast, Mode};
 use waraq_ui::buttons::ControlPlace;
@@ -22,7 +23,6 @@ use waraq_ui::runtime::frame::take_output;
 use waraq_ui::testing::focus::AccessActionKind;
 use waraq_ui::testing::pointer::{moved, wheel_lines};
 use waraq_ui::testing::{Fixture, Room, last_frame_derived_builds, trial};
-use egui::{Color32, Event, Key, Modifiers, Shape};
 
 const INTER_REGULAR: &[u8] = include_bytes!("../../../ui-contract/fonts/inter/Inter-Regular.ttf");
 const INTER_SEMIBOLD: &[u8] = include_bytes!("../../../ui-contract/fonts/inter/Inter-SemiBold.ttf");
@@ -914,10 +914,10 @@ fn missing_warning_colors(
     contrast: waraq_theme::Contrast,
     enabled: bool,
 ) -> (Vec<egui::Color32>, egui::Color32, egui::Color32, egui::Color32) {
-    use waraq_ui::contract::Props as _;
-    use waraq_ui::runtime::env::Env;
     use egui::Color32;
     use std::cell::Cell;
+    use waraq_ui::contract::Props as _;
+    use waraq_ui::runtime::env::Env;
 
     let catalog = catalog_of(&[INTER_REGULAR]);
     let seen = Rc::new(Cell::new((None, Color32::TRANSPARENT, Color32::TRANSPARENT, Color32::TRANSPARENT)));

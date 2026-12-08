@@ -7,6 +7,10 @@ use std::sync::Arc;
 use std::sync::mpsc::{Receiver, channel};
 use std::time::{Duration, Instant};
 
+use egui::{
+    Color32, ColorImage, Context, FullOutput, Pos2, RawInput, Rect, ScreenshotCallback, Vec2, ViewportBuilder, ViewportCommand, ViewportId,
+    ViewportIdMap, ViewportInfo,
+};
 use waraq_automation::control::ControlResponse;
 use waraq_automation::screenshot::{
     CaptureGeometry, Captures, DEADLINE, DocumentId, Finished, MAX_IMAGE_BYTES, MAX_PENDING, MAX_RETRIES, MAX_TOTAL_BYTES, SETTLE_PASSES,
@@ -15,10 +19,6 @@ use waraq_automation::screenshot::{
 use waraq_ui::runtime::motion;
 use waraq_ui::runtime::windows::WindowHost;
 use waraq_ui::testing::trial;
-use egui::{
-    Color32, ColorImage, Context, FullOutput, Pos2, RawInput, Rect, ScreenshotCallback, Vec2, ViewportBuilder, ViewportCommand, ViewportId,
-    ViewportIdMap, ViewportInfo,
-};
 
 const DOC: Option<DocumentId> = Some(DocumentId::new(1, 1));
 
@@ -252,9 +252,9 @@ fn a_request_past_its_deadline_times_out() {
 /// also passes to `issue` and `drain`, not from the wall clock.
 #[trial]
 fn a_screenshot_settled_at_a_time_counts_from_that_time() {
+    use serde_json::json;
     use waraq_automation::control::{ControlChannel, ControlRequest, Reply};
     use waraq_automation::screenshot::ScreenshotParams;
-    use serde_json::json;
 
     let ctx = Context::default();
     // An app clock ahead of the wall clock.
@@ -438,9 +438,9 @@ fn first_pixel(png: &[u8]) -> [u8; 4] {
 /// the window, so a fitted image is cropped at its fit, and both reply shapes carry the window's point scale.
 #[trial]
 fn a_region_is_cropped_at_the_image_scale_and_one_outside_the_window_is_refused() {
+    use serde_json::json;
     use waraq_automation::control::ControlChannel;
     use waraq_automation::screenshot::ScreenshotParams;
-    use serde_json::json;
 
     let params = |value| ScreenshotParams::from_params(&value);
     let region = Rect::from_min_max(Pos2::new(10.0, 5.0), Pos2::new(60.0, 30.0));

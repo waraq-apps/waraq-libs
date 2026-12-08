@@ -7,6 +7,10 @@ use super::ruler::{SHIFT_STEP_FRAMES, STEP_FRAMES};
 use crate::clock::{Follow, FollowMode};
 use crate::time::{Tick, TimeRange, TimeView, VIEW_EXTENT_PAST_END};
 use crate::timecode::TimeFormat;
+use egui::{CornerRadius, Pos2, Rect, Response};
+use std::cell::Cell;
+use std::ops::Deref;
+use std::sync::Arc;
 use waraq_behavior::scroll::ScrollSpan;
 use waraq_behavior::{Axis, EditEvent, Granularity, Intent, Metrics, Mixed, NavMove, PartKey, Sense, Wheel};
 use waraq_ui::contract::{
@@ -20,10 +24,6 @@ use waraq_ui::runtime::env::{AppValues, EnvValue, EnvView, Label};
 use waraq_ui::runtime::focus::KeyUse;
 use waraq_ui::runtime::motion::{Animate as _, spec};
 use waraq_ui::style::{ComponentStyle, ScrollBarLook, StyleColor, StyleCx};
-use egui::{CornerRadius, Pos2, Rect, Response};
-use std::cell::Cell;
-use std::ops::Deref;
-use std::sync::Arc;
 
 waraq_ui::words! {
     /// The panel's names and tooltips, English by default (FilmWaraq's).

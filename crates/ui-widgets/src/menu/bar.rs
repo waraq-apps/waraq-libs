@@ -39,13 +39,13 @@ use crate::runtime::memory::{Facts, Remember as _};
 use crate::runtime::words::common::CommonWords;
 use crate::style::{ComponentStyle, FocusLook, IconLook, StyleCx, SurfaceLook, TextLook, TypeRole, UiTokens};
 use crate::text::TextField;
+use egui::{Context, Pos2, Rect, Response, Ui, Vec2};
+use std::sync::Arc;
 use waraq_behavior::fit::{FitItem, FitKeep, fit_items};
 use waraq_behavior::{Arrows, Flow, Intent, Metrics, NavMove, NavShape, PartKey, PartRef, Proposal, Roving, Sense};
 use waraq_host::target::MenuPlacement;
 use waraq_keymap::mnemonic;
 use waraq_theme::Flags;
-use egui::{Context, Pos2, Rect, Response, Ui, Vec2};
-use std::sync::Arc;
 
 const TITLE: PartKey = PartKey::new("title");
 const MORE: PartKey = PartKey::new("more");

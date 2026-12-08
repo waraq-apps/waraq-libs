@@ -1,14 +1,14 @@
 //! `AddBesideHandles`: which buttons show, the keyboard path and an Alt click, on a canvas.
 
+use egui::{Key, Modifiers, Rect, Vec2, vec2};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_behavior::CanvasView;
 use waraq_behavior::kurbo::{Point, Rect as DocRect};
 use waraq_draw::ui::{AddBesideHandles, AddSide};
 use waraq_ui::canvas::Canvas;
 use waraq_ui::contract::{Show as _, ShowContainer as _};
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Key, Modifiers, Rect, Vec2, vec2};
-use std::cell::Cell;
-use std::rc::Rc;
 
 const ROOM: Vec2 = vec2(400.0, 300.0);
 

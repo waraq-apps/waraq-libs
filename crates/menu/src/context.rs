@@ -5,6 +5,7 @@
 //! [`waraq_ui::runtime::commands::FireSource::Menu`]. [`Builtin::Quit`] and [`Builtin::Minimize`] are local rows
 //! that act on the root window through the runtime.
 
+use egui::{Ui, ViewportId};
 use waraq_keymap::{CommandRef, Platform, mnemonic};
 use waraq_ui::contract::{Props as _, Show as _};
 use waraq_ui::display::Divider;
@@ -13,7 +14,6 @@ use waraq_ui::runtime::commands;
 use waraq_ui::runtime::env::Env;
 use waraq_ui::runtime::pointer;
 use waraq_ui::runtime::windows::{WindowAction, WindowHost};
-use egui::{Ui, ViewportId};
 
 use crate::bar::keymap_platform;
 use crate::layout::Target;

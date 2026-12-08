@@ -1,8 +1,8 @@
 //! Stories of `CheckSpellingDialog`.
 
 use super::{CheckSpellingDialog, SpellingItem};
-use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
 use egui::Ui;
+use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
 
 fn items() -> Vec<SpellingItem> {
     vec![

@@ -1,5 +1,6 @@
 //! Cursor chat: your box at the pointer, and everyone's bubbles.
 
+use egui::{Color32, CornerRadius, Pos2, Rect, Response, Ui, Vec2};
 use waraq_theme::Opacity;
 use waraq_theme::variant::Variant;
 use waraq_ui::contract::{Bind, NoValue, Outcome, PaintUi, Pattern, Props, Remember as _, Show as _, ShowContainer as _};
@@ -10,7 +11,6 @@ use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::runtime::overlay::CloseReason;
 use waraq_ui::style::{DataColor, StyleCx, TypeRole};
 use waraq_ui::text::TextField;
-use egui::{Color32, CornerRadius, Pos2, Rect, Response, Ui, Vec2};
 
 use crate::collab::CollabRequest;
 

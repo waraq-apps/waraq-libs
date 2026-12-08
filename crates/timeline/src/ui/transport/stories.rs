@@ -1,8 +1,8 @@
 //! Stories of the transport bar and the media controls.
 
 use super::{MediaControls, TransportBar, TransportBarSettings, TransportButton};
-use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
 use egui::Ui;
+use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
 
 #[story(TransportBar<'static>, covers = [Default], drive = Drive::Never)]
 fn transport_bar(ui: &mut Ui, data: &mut StoryData) -> StoryOutput {

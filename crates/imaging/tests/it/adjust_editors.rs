@@ -5,12 +5,12 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
+use egui::vec2;
 use waraq_behavior::Mixed;
 use waraq_imaging::ui::adjust::{AdjustSession, HueRangeValue, HueSaturation, HueSaturationEditor};
 use waraq_theme::Srgba;
 use waraq_ui::contract::{Bind, Role};
 use waraq_ui::testing::{Fixture, trial};
-use egui::vec2;
 
 // ---------------------------------------------------------------------------------------------
 // Hue/Saturation

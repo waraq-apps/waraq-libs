@@ -15,9 +15,9 @@ use crate::runtime::env::{Message, with_env};
 use crate::style::{DataColor, SurfaceKind};
 use crate::testing::pictures::sample_picture;
 use crate::testing::{Drive, Fixture, StoryData, StoryOutput, story};
+use egui::{Color32, Key, Modifiers, Ui};
 use waraq_behavior::{ColumnWidth, IconId, Mixed, Proposal};
 use waraq_theme::{ControlSize, Variant};
-use egui::{Color32, Key, Modifiers, Ui};
 
 const SIZES: [(&str, ControlSize); 2] = [("Sm", ControlSize::Sm), ("Md", ControlSize::Md)];
 

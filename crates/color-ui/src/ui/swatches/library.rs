@@ -2,6 +2,8 @@
 
 use std::collections::HashSet;
 
+use egui::Rect;
+use std::collections::BTreeMap;
 use waraq_behavior::Selection;
 use waraq_cms::convert::CmykConverter;
 use waraq_theme::Srgba;
@@ -10,8 +12,6 @@ use waraq_ui::contract::{MemoKey, MemoProps, ReorderMove};
 use waraq_ui::patterns::presets::{PresetFns, PresetRow, PresetSource, PresetState, ThumbFn, ThumbInfo};
 use waraq_ui::primitives::{ContentPainterCx, IconSpec};
 use waraq_ui::runtime::env::Env;
-use egui::Rect;
-use std::collections::BTreeMap;
 
 use super::{MAX_GROUPS, MAX_SWATCHES, SWATCH_ZOOM, SwatchesWords};
 use crate::palette::{SwatchColor, SwatchEntry, SwatchGroup, SwatchPaint, SwatchReport};

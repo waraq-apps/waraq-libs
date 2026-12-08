@@ -21,12 +21,12 @@ use crate::runtime::commands::{self, CommandSet as _, Commands as _};
 use crate::runtime::env::{Env, Label};
 use crate::sections::Section;
 use crate::tile_grid::{Tile, TilePartEvent};
-use waraq_behavior::{IconId, keyed};
-use waraq_theme::variant::Tone;
 use egui::Ui;
 use std::borrow::Cow;
 use std::cell::RefCell;
 use std::path::PathBuf;
+use waraq_behavior::{IconId, keyed};
+use waraq_theme::variant::Tone;
 
 /// The recent files as rows, with the commands of a recent file and its context menu. The files arrive in the order
 /// the app wants them shown; the list does not sort.

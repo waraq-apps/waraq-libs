@@ -2,13 +2,13 @@
 //! their leasts in a room unbounded along x; a body there that scrolls vertically keeps that axis unbounded for what
 //! it holds, so a centred row inside it and the stack in that row never take a width from an infinite rect.
 
+use egui::{Rect, Vec2};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{RowAlign, Scroll, Show as _, ShowContainer as _};
 use waraq_ui::layout_components::{Row, Stack};
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Rect, Vec2};
-use std::cell::Cell;
-use std::rc::Rc;
 
 #[trial]
 fn a_row_given_no_width_lays_out_its_stack_child_with_finite_rects() {

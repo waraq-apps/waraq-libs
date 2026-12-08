@@ -2,11 +2,11 @@
 
 use super::{PageThumbnails, ThumbnailArrangement, ThumbnailMarks, ThumbnailSection};
 use crate::ui::fixtures::{DemoPages, PAPER};
+use egui::Ui;
 use waraq_behavior::{IconId, Selection};
 use waraq_ui::runtime::commands::CommandRef;
 use waraq_ui::runtime::env::Label;
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
 
 /// Pages in the strip.
 const PAGES: usize = 8;

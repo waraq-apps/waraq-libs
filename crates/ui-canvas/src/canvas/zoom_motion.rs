@@ -9,10 +9,10 @@ use super::frame_step;
 use super::navigate::{TouchpadGlide, WheelNavigation};
 use crate::runtime::frame;
 use crate::runtime::memory::{global, with_session};
+use egui::{Context, Id, Pos2, Rect, Vec2};
 use waraq_behavior::canvas::zoom;
 use waraq_behavior::kurbo::{Point, Size};
 use waraq_behavior::{CanvasView, ZoomScheme};
-use egui::{Context, Id, Pos2, Rect, Vec2};
 
 /// How far the app's view may differ from the zoom anchor, in document units, before the anchor is dropped.
 const ANCHOR_TOLERANCE: f64 = 0.01;

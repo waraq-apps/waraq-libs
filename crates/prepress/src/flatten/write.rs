@@ -14,6 +14,7 @@ use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::hash::{Hash, Hasher};
 use std::sync::Arc;
 
+use kurbo::{Affine, BezPath, PathEl};
 use waraq_pdf::interpret::color::CmykConversion;
 use waraq_pdf::write::backend::blend::{self as kblend, GroupOptions};
 use waraq_pdf::write::backend::color::device_n::{self, Colorant, DeviceNSpace};
@@ -30,7 +31,6 @@ use waraq_pdf::write::backend::tagging::{ContentTag, SpanTag};
 use waraq_pdf::write::backend::text::{Font, GlyphId, KrillaGlyph};
 use waraq_pdf::write::backend::{Data, SerializeSettings};
 use waraq_pdf::write::{self as pdf_write, Metadata, Writer};
-use kurbo::{Affine, BezPath, PathEl};
 
 use super::{
     BlendMode, ComplexRegion, DisplayList, FillItem, FillRule, Flattened, FontBytes, GradientGeometry, GroupItem, ImageItem, ImageSpace, Item, Mask,

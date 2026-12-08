@@ -1,13 +1,13 @@
 //! What the path overlay draws besides outlines: the selected segment's look ([`SegmentMark`]), whether anchors show
 //! ([`AnchorsShown`]), and the hover look of the part a press would take ([`HitMark`]).
 
+use egui::{CornerRadius, Pos2, Rect, Vec2};
+use kurbo::{BezPath, ParamCurve as _};
 use waraq_behavior::CanvasView;
 use waraq_theme::Srgba;
 use waraq_ui::canvas_controls::path_runs;
 use waraq_ui::primitives::{Draw, PaintShape, StrokeWidth};
 use waraq_ui::style::{DataColor, HandleLook, StyleColor};
-use egui::{CornerRadius, Pos2, Rect, Vec2};
-use kurbo::{BezPath, ParamCurve as _};
 
 use super::{BezierHit, BezierStyle, EditPath};
 

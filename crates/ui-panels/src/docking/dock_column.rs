@@ -17,12 +17,12 @@ use crate::runtime::env::Label;
 use crate::runtime::focus::KeyUse;
 use crate::style::{ComponentStyle, Corners, FocusLook, StyleCx, SurfaceEdge, SurfaceKind, SurfaceStyle, UiTokens};
 use crate::tabs::PanelTabLook;
-use waraq_behavior::divider::{self as push, Segment};
-use waraq_behavior::dock::{Column, DockEdge, Group};
-use waraq_behavior::{Axis, DockSide, Flow, Metrics, PartKey, Sense, Value};
 use egui::{Context, Id, Pos2, Rect, Response, Ui};
 use std::fmt::Debug;
 use std::hash::Hash;
+use waraq_behavior::divider::{self as push, Segment};
+use waraq_behavior::dock::{Column, DockEdge, Group};
+use waraq_behavior::{Axis, DockSide, Flow, Metrics, PartKey, Sense, Value};
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

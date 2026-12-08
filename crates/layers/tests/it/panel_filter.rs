@@ -1,6 +1,9 @@
 //! `LayersPanel` filters: Artboard and Group keep each group open or closed, the app answers what only it knows, and
 //! Find Layers puts the caret in the Name field.
 
+use egui::Vec2;
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::SelectionChange;
 use waraq_layers::ui::filter::{EffectKind, FilterBy, FilterKind, FilterObject, FilterState, LayerAttribute, LayerFilter, SmartKind, SmartSource};
 use waraq_layers::ui::mock::FakeLayers;
@@ -8,9 +11,6 @@ use waraq_layers::ui::panel::{LayersEvent, LayersPanel};
 use waraq_layers::ui::tree::{LayerInfo, LayerKind, LayerLocks, LayerPart, LayerSelection};
 use waraq_ui::contract::{Bind, Tracked};
 use waraq_ui::testing::{Fixture, trial};
-use egui::Vec2;
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 /// One panel's room: tall enough for the artboard tree and the footer, and inside the 800 by 600 screen of a fixture.
 const ONE_PANEL: Vec2 = Vec2::new(400.0, 560.0);

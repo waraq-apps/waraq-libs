@@ -14,9 +14,9 @@ use crate::runtime::layout_memory;
 use crate::runtime::memory::{MemoryStage, sub};
 use crate::style::{Flags, SurfaceKind};
 use crate::style::{StyleCx, UiTokens};
+use egui::{Id, Pos2, Rect, Ui, Vec2};
 use waraq_behavior::layout_memory::measure_tolerance;
 use waraq_behavior::{ItemLayout as _, Proposal, ScrollPos, SelectionModel as _};
-use egui::{Id, Pos2, Rect, Ui, Vec2};
 
 impl<'s, 'r, C: Collection> ItemsHooks<'s, 'r, C> {
     /// Whether the collection takes its width from its widest row: `Sizing::Content`. A row's width holds its

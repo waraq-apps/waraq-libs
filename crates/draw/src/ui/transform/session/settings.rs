@@ -1,8 +1,8 @@
 //! Transform presets, interpolation, the saved transform settings and the box menu's choices and words.
 
+use serde::{Deserialize, Deserializer};
 use waraq_behavior::geometry::quad::{ScaleRule, TransformMode};
 use waraq_ui::runtime::env::UnitKind;
-use serde::{Deserialize, Deserializer};
 
 /// Edit › Transform's presets while a box is open (PhotoWaraq `box_preset`).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]

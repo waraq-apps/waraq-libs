@@ -10,13 +10,13 @@ use crate::runtime::egui::fixture::{self, AccessActionKind};
 use crate::runtime::egui::injected;
 use crate::runtime::egui::sizing::HELD_UPDATE_RERUN;
 use crate::runtime::env::{Direction, Overrides, RootEnv, Scale, with_env};
-use waraq_behavior::{MotionMode, PartRef};
-use waraq_host::target::Os;
-use waraq_theme::{Contrast, Mode, Size, TextSize, ThemeId};
 use egui::{Event, Id, Key, Modifiers, Pos2, Rect, Ui, Vec2};
 use std::cell::{Cell, RefCell};
 use std::collections::HashSet;
 use std::rc::Rc;
+use waraq_behavior::{MotionMode, PartRef};
+use waraq_host::target::Os;
+use waraq_theme::{Contrast, Mode, Size, TextSize, ThemeId};
 
 /// The most frames [`Fixture::settle`] runs.
 const SETTLE_FRAMES: usize = 4;

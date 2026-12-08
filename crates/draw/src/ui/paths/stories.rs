@@ -1,7 +1,7 @@
 //! Stories of `PathsPanel`: saved, work and shape paths; a work path being renamed.
 
-use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
 use egui::Ui;
+use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
 
 use super::{PathKind, PathRow, PathsOutput, PathsPanel};
 

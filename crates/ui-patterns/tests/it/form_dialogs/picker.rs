@@ -1,6 +1,8 @@
 //! A picker form dialog: a category list, a grid of tiles a few rows high and a large preview with its name and a
 //! sentence about it, side by side (WordWaraq's Insert SmartArt). Opening it settles in a frame or two.
 
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::{Selection, keyed};
 use waraq_ui::contract::{Bind, BodyCx, PaneEdge, SelectMode, Show as _, ShowCollection as _, ShowContainer as _};
 use waraq_ui::display::{Picture, PictureSize, Text};
@@ -10,8 +12,6 @@ use waraq_ui::patterns::dock::{PaneArea, PaneContent, PaneSpec, PaneState};
 use waraq_ui::patterns::form_dialogs::FormDialog;
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui::tile_grid::{Tile, TileGrid};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 const CATEGORIES: [&str; 8] = ["All", "List", "Process", "Cycle", "Hierarchy", "Relationship", "Matrix", "Pyramid"];
 const LAYOUTS: [&str; 8] = ["Basic List", "Basic Process", "Basic Cycle", "Hierarchy", "Basic Pyramid", "Basic Radial", "Basic Matrix", "Basic Venn"];

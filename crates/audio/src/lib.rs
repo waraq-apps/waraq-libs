@@ -167,10 +167,6 @@ pub mod flac {
 mod flac_decode;
 
 pub use buffer::AudioBuffer;
-/// The waraq-media this crate is built with, for its containers: using it rather than a separate
-/// dependency keeps the types the two crates share identical.
-pub use waraq_media;
-pub use waraq_media::{ByteSource, CodecId, CodecParams, Container, PcmFormat, ReadSeekSource};
 pub use layout::{ChannelLayout, Speaker};
 #[cfg(any(
     feature = "aac-encode",
@@ -199,6 +195,10 @@ pub use read::{RawPcm, aiff_pcm, wav_pcm};
     feature = "flac-decode"
 ))]
 pub use track::{LOOKAHEAD_PACKETS, TrackDecoder};
+/// The waraq-media this crate is built with, for its containers: using it rather than a separate
+/// dependency keeps the types the two crates share identical.
+pub use waraq_media;
+pub use waraq_media::{ByteSource, CodecId, CodecParams, Container, PcmFormat, ReadSeekSource};
 #[cfg(any(
     feature = "pcm-encode",
     feature = "flac-encode",

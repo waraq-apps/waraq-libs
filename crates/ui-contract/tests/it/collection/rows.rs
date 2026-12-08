@@ -2,6 +2,8 @@
 //! leaves the source.
 
 use super::kit::{Count, Dismissed, List, ROW_H, RowOut, Words};
+use egui::{Id, Key, Modifiers, Pos2, Rect, Ui, Vec2};
+use std::cell::{Cell, RefCell};
 use waraq_behavior::{
     CancelReason, CellAt, CellRange, CellSelection, ColumnKey, EditEvent, EditEvents, GestureId, ItemSource, Mixed, PartKey, ScrollPos, Selection,
     SelectionModel as _, Sense, SheetLayout, SpanLayout, keyed,
@@ -16,8 +18,6 @@ use waraq_ui::style::StyleCx;
 use waraq_ui::testing::layout::in_region;
 use waraq_ui::testing::{Frames, input, pointer, trial};
 use waraq_ui_test_kit::contract::PlainStyle;
-use egui::{Id, Key, Modifiers, Pos2, Rect, Ui, Vec2};
-use std::cell::{Cell, RefCell};
 
 /// Places that differ by less are the same place: the rounding of the layout.
 const SAME: f32 = 0.5;

@@ -3,6 +3,7 @@
 use std::borrow::Cow;
 use std::sync::Arc;
 
+use egui::{Rect, Response, Ui, load::SizedTexture, pos2};
 use waraq_behavior::{DisplayOrder, EditEvent, IconId, ItemSource, Mixed, Selection};
 use waraq_ui::contract::Pattern;
 use waraq_ui::contract::{ActivateOn, Bind, CollectionEvent, Props as _, SelectMode, ShowCollection as _, ShowContainer as _, Sizing};
@@ -10,7 +11,6 @@ use waraq_ui::layout_components::Stack;
 use waraq_ui::list::{ThumbAspect, ThumbSize};
 use waraq_ui::runtime::env::Env;
 use waraq_ui::tile_grid::{Tile, TileGrid, TileMark};
-use egui::{Rect, Response, Ui, load::SizedTexture, pos2};
 
 use super::words::RawDevelopWords;
 

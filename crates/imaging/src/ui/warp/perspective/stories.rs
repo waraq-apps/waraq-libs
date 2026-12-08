@@ -1,11 +1,11 @@
 //! Stories of Perspective Warp: the planes over the transform preview stage, the layer's picture drawn through them by
 //! the real `TransformPreview`, and the options bar.
 
+use egui::{Ui, vec2};
 use waraq_behavior::geometry::quad::Homography;
 use waraq_behavior::kurbo::Point;
 use waraq_ui::contract::Show as _;
 use waraq_ui::testing::{Drive, Grip, StoryData, StoryOutput, ValueAt, story};
-use egui::{Ui, vec2};
 
 use super::overlay::CORNER;
 use super::{PerspectiveBar, PerspectiveEdit, PerspectiveSession, PerspectiveWarp, Plane, PlaneMode};

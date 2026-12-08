@@ -2,6 +2,7 @@
 //! the story's document, and Reset puts the document back while the tool stays. Play sends the story's scripted
 //! gesture to the tool as a hand would, over the script's time.
 
+use egui::{Pos2, Vec2};
 use waraq_behavior::kurbo::Point;
 use waraq_behavior::{CancelReason, CanvasView, PointerButton};
 use waraq_ui::canvas::{CanvasTool, ToolAction, ToolContext, ToolPath, ToolPointer};
@@ -9,7 +10,6 @@ use waraq_ui::primitives::Draw;
 use waraq_ui::runtime::access::Role;
 use waraq_ui::testing::canvas_story::StoryDocument;
 use waraq_ui::testing::{Fixture, Story, StoryData, StoryHost, StoryOutput, ToolScript, ToolStory, pointer, tool_story, trial};
-use egui::{Pos2, Vec2};
 
 /// A tool that draws a line from the press to the release and reports each line it drew.
 #[derive(Default)]

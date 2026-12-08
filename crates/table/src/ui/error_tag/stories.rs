@@ -1,10 +1,10 @@
 //! Stories of the error tag.
 
 use super::ErrorTag;
+use egui::Ui;
 use waraq_ui::contract::Show as _;
 use waraq_ui::runtime::env::Label;
 use waraq_ui::testing::{Drive, Fixture, StoryData, StoryOutput, story};
-use egui::Ui;
 
 const FIXES: [Label; 3] = [Label::Static("Convert to Number"), Label::Static("Help on this Error"), Label::Static("Ignore Error")];
 

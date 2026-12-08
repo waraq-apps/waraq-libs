@@ -10,12 +10,12 @@ use crate::primitives::{IconSpec, PaintShape, RuleKind};
 use crate::runtime::commands::CommandRef;
 use crate::runtime::env::Label;
 use crate::style::{ComponentStyle, Corners, FocusLook, IconLook, RuleLook, RuleWidth, Stateful, StyleColor, StyleCx, SurfaceLook, TextLook};
+use egui::{CornerRadius, Pos2, Rect, Response, Ui, Vec2};
 use waraq_behavior::{Flow, HitLevel, HitPriority, Metrics, NavMove, PartKey, Sense, Value};
 use waraq_theme::{
     States, Variant,
     variant::{Emphasis, Tone},
 };
-use egui::{CornerRadius, Pos2, Rect, Response, Ui, Vec2};
 
 const ARROW: PartKey = PartKey::new("arrow");
 

@@ -4,9 +4,9 @@ use super::{StatusItem, StatusReadout, StatusValues};
 use crate::bars::{Bar, BarKind};
 use crate::contract::ShowContainer as _;
 use crate::testing::{Drive, StoryData, StoryOutput, story};
-use waraq_behavior::kurbo::Size;
 use egui::Ui;
 use std::time::Duration;
+use waraq_behavior::kurbo::Size;
 
 /// The document the readout zooms, in document units.
 const DOCUMENT: Size = Size::new(2000.0, 1500.0);

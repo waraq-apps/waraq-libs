@@ -10,11 +10,11 @@ use crate::contract::{
 use crate::primitives::IconSpec;
 use crate::runtime::env::{Label, WordSet as _};
 use crate::style::{ComponentStyle, StyleCx, SurfaceKind};
+use serde::{Deserialize, Serialize};
+use std::borrow::Cow;
 use waraq_behavior::{DisplayOrder, IconId, ItemSource, Metrics, Selection, SpanLayout};
 use waraq_i18n::Format;
 use waraq_theme::variant::Tone;
-use serde::{Deserialize, Serialize};
-use std::borrow::Cow;
 
 /// How bad an event is; ordered, so a filter keeps the levels at or above its own.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize)]

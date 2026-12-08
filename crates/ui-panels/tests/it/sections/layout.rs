@@ -1,9 +1,9 @@
 //! `SectionLayout`: reading a saved arrangement leniently, reconciling it with the registered sections, and the
 //! rules for hiding, pinning and moving sections.
 
+use serde::{Deserialize, Serialize};
 use waraq_ui::sections::{SectionKey, SectionLayout};
 use waraq_ui::testing::trial;
-use serde::{Deserialize, Serialize};
 
 const IDS: [&str; 5] = ["albums", "local", "byDate", "folders", "keywords"];
 

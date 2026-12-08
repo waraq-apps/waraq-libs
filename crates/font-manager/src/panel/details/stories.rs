@@ -1,9 +1,9 @@
 //! Stories of the details sheet and its style rows.
 
+use egui::Ui;
 use waraq_ui::contract::ShowCollection as _;
 use waraq_ui::runtime::env::Env;
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, show_as_only_item, story};
-use egui::Ui;
 
 use super::rows::{Action, Lines, StyleLine, StyleList, StyleRow};
 use super::{DetailsSheet, DetailsWords};

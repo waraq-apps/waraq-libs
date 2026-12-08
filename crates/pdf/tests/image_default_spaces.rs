@@ -6,11 +6,11 @@
 
 #[cfg(feature = "interpret")]
 mod draws {
+    use kurbo::{Affine, BezPath, Rect};
     use waraq_pdf::interpret::{
         BlendMode, ClipPath, Context, Device, GlyphDrawMode, Image, InterpreterCache, InterpreterSettings, Paint, PathDrawMode, SoftMask,
         TransformExt, font::Glyph,
     };
-    use kurbo::{Affine, BezPath, Rect};
 
     const CGATS: &[u8] = include_bytes!("../../../vendor/hayro-interpret/assets/CGATS001Compat-v2-micro.icc");
 

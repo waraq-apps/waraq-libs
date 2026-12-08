@@ -1,12 +1,12 @@
 //! The tile grid's own keys and gestures: Bridge's rating and zoom keys, and the slow click that renames.
 
+use egui::{Key, Modifiers, Vec2};
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_behavior::{EditEvent, Selection, keyed};
 use waraq_ui::contract::{Bind, CollectionEvent, ShowCollection as _};
 use waraq_ui::testing::{Fixture, pointer, trial};
 use waraq_ui::tile_grid::{GridEvent, GridZoom, RatingKeys, Tile, TileGrid, TileGroup, TileZoom};
-use egui::{Key, Modifiers, Vec2};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 const NAMES: [&str; 4] = ["Tile 1", "Tile 2", "Tile 3", "Tile 4"];
 

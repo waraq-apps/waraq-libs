@@ -5,6 +5,7 @@ use std::path::PathBuf;
 use std::rc::Rc;
 use std::sync::Arc;
 
+use egui::{Key, Modifiers};
 use waraq_behavior::keyed;
 use waraq_browse::places::{FakeDirectories, FolderCache, Place, PlaceGroup, PlaceGroupKind, PlaceKind, Places, StandardFolder};
 use waraq_browse::ui::places::{PlacesEvent, PlacesTree};
@@ -13,7 +14,6 @@ use waraq_ui::contract::{ListDrag, Role, ShowCollection as _};
 use waraq_ui::list::{List, ListRow};
 use waraq_ui::testing::access::name;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Key, Modifiers};
 
 fn path(s: &str) -> PathBuf {
     PathBuf::from(s)

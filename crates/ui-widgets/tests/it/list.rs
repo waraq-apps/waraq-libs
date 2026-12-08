@@ -1,12 +1,12 @@
 //! List rows: the rename draft, the row menu and the trailing parts a row reveals.
 
+use egui::{Id, Vec2};
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_behavior::{EditEvent, Mixed, keyed};
 use waraq_ui::contract::{CollectionEvent, Props as _, RowHeight, ShowCollection as _, request_rename};
 use waraq_ui::list::{List, ListRow, RowEvent};
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Id, Vec2};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 /// The events a list rig records.
 type Events = Rc<RefCell<Vec<CollectionEvent<usize, RowEvent>>>>;
@@ -75,12 +75,12 @@ fn access_click_activates_a_single_click_list_row() {
 
 #[trial]
 fn accessibility_click_respects_current_toggle_availability() {
+    use std::cell::Cell;
     use waraq_behavior::{ColumnKey, ColumnWidth, DisplayOrder, ItemSource};
     use waraq_ui::contract::{ColumnSpec, ToggleColumn};
     use waraq_ui::list::{ToggleCell, ToggleState};
     use waraq_ui::testing::access::Declared;
     use waraq_ui::testing::focus::AccessActionKind;
-    use std::cell::Cell;
 
     const CHECK: ColumnKey = ColumnKey::new("include");
     const NAME: ColumnKey = ColumnKey::new("name");
@@ -142,11 +142,11 @@ fn accessibility_click_respects_current_toggle_availability() {
 
 #[trial]
 fn accessibility_actions_respect_a_section_headings_availability() {
+    use std::borrow::Cow;
+    use std::cell::Cell;
     use waraq_behavior::{DisplayOrder, ItemSource};
     use waraq_ui::testing::access::Declared;
     use waraq_ui::testing::focus::AccessActionKind;
-    use std::borrow::Cow;
-    use std::cell::Cell;
 
     const ROWS: [&str; 2] = ["Inks", "Cyan"];
     struct Source {
@@ -339,9 +339,9 @@ fn the_row_menu_button_shows_on_the_hovered_and_selected_rows_and_asks_for_the_r
 /// Cmd/Ctrl click on a row's label or on its thumbnail is a command on the row and leaves the selection alone.
 #[trial]
 fn pointer_commands_name_the_thumbnail_and_leave_the_selection() {
+    use egui::{Modifiers, Rect};
     use waraq_ui::list::{ThumbSize, ThumbTarget};
     use waraq_ui::testing::pointer;
-    use egui::{Modifiers, Rect};
     let seen = Rc::new(RefCell::new(Vec::new()));
     let thumbs = Rc::new(RefCell::new([Rect::NOTHING; 3]));
     let (held, painted) = (seen.clone(), thumbs.clone());
@@ -379,9 +379,9 @@ fn pointer_commands_name_the_thumbnail_and_leave_the_selection() {
 /// the label is still its accessible name.
 #[trial]
 fn a_thumbnails_only_row_is_as_wide_as_its_thumbnails_and_named_by_its_label() {
-    use waraq_ui::list::ThumbSize;
     use egui::Rect;
     use std::cell::Cell;
+    use waraq_ui::list::ThumbSize;
     let (only, plain) = (Rc::new(Cell::new(Rect::NOTHING)), Rc::new(Cell::new(Rect::NOTHING)));
     let (only_in, plain_in) = (only.clone(), plain.clone());
     let mut fixture = Fixture::new(move |ui| {
@@ -442,10 +442,10 @@ fn a_press_past_a_thumbnails_only_row_picks_nothing() {
 /// start no session and report no `PartDrag`.
 #[trial]
 fn a_part_drag_starts_only_with_the_primary_button() {
-    use waraq_ui::list::{RowDragSpot, ThumbSize, ThumbTarget};
-    use waraq_ui::testing::pointer;
     use egui::{Event, Pos2, Rect};
     use std::cell::Cell;
+    use waraq_ui::list::{RowDragSpot, ThumbSize, ThumbTarget};
+    use waraq_ui::testing::pointer;
     let seen: Events = Rc::new(RefCell::new(Vec::new()));
     let picture = Rc::new(Cell::new(Rect::NOTHING));
     let (held, painted) = (seen.clone(), picture.clone());
@@ -740,8 +740,8 @@ fn a_button_painted_by_a_hosted_component_without_a_node_sits_under_its_row() {
 /// is shorter or longer than its least width.
 #[trial]
 fn a_content_sized_list_makes_room_for_its_rows_optional_items() {
-    use waraq_ui::contract::Sizing;
     use std::cell::Cell;
+    use waraq_ui::contract::Sizing;
     const ROWS: [(&str, &str); 2] = [("Levels", "Image > Adjustments"), ("Gaussian Blur and Sharpen More", "Filter > Blur")];
     let shown = Rc::new(Cell::new(egui::Rect::NOTHING));
     let held = shown.clone();
@@ -768,8 +768,8 @@ fn a_content_sized_list_makes_room_for_its_rows_optional_items() {
 /// one reaches its output.
 #[trial]
 fn components_below_the_label_stand_in_a_line_inside_a_taller_row_and_report_their_clicks() {
-    use waraq_ui::buttons::Button;
     use std::sync::atomic::{AtomicUsize, Ordering};
+    use waraq_ui::buttons::Button;
     static DELETES: AtomicUsize = AtomicUsize::new(0);
     let row = |key: usize| {
         let row = ListRow::new(NAMES[key]);
@@ -915,11 +915,11 @@ fn the_row_menu_reads_its_row_from_the_list_while_open_and_renames_it() {
 /// with the label still the row's name; a click on it takes the focus and its edit reaches the output.
 #[trial]
 fn a_cell_field_stands_in_its_cell_takes_the_click_and_reports_its_edit() {
+    use egui::{Key, Modifiers, Rect};
     use waraq_behavior::{ColumnKey, ColumnWidth};
     use waraq_ui::contract::{Bind, ColumnSpec};
     use waraq_ui::table::Table;
     use waraq_ui::text::{NumberField, TextField};
-    use egui::{Key, Modifiers, Rect};
     const NAME: ColumnKey = ColumnKey::new("name");
     const SIZE: ColumnKey = ColumnKey::new("size");
     let typed = Rc::new(RefCell::new(None::<f64>));
@@ -989,12 +989,12 @@ fn an_access_click_activates_an_item_where_a_click_does() {
 /// press past it acts on the row (selects it, and would start its drag), as production's rows named by a link did.
 #[trial]
 fn a_link_in_a_cell_is_as_wide_as_its_text_and_a_press_past_it_acts_on_the_row() {
+    use egui::Rect;
+    use std::cell::Cell;
     use waraq_behavior::{ColumnKey, ColumnWidth};
     use waraq_ui::buttons::Link;
     use waraq_ui::contract::ColumnSpec;
     use waraq_ui::table::Table;
-    use egui::Rect;
-    use std::cell::Cell;
     const NAME: ColumnKey = ColumnKey::new("name");
     let followed = Rc::new(Cell::new(0));
     let selections = Rc::new(Cell::new(0));
@@ -1035,10 +1035,10 @@ fn a_link_in_a_cell_is_as_wide_as_its_text_and_a_press_past_it_acts_on_the_row()
 /// starts it past them too.
 #[trial]
 fn a_rows_label_takes_the_empty_toggle_columns_next_to_it() {
+    use std::cell::Cell;
     use waraq_behavior::{ColumnKey, ColumnWidth};
     use waraq_ui::contract::{ColumnSpec, ToggleColumn};
     use waraq_ui::list::{ToggleCell, ToggleState};
-    use std::cell::Cell;
     const INCLUDE: ColumnKey = ColumnKey::new("include");
     const DIALOG: ColumnKey = ColumnKey::new("dialog");
     const NAME: ColumnKey = ColumnKey::new("name");
@@ -1086,10 +1086,10 @@ fn a_rows_label_takes_the_empty_toggle_columns_next_to_it() {
 /// it, and starts past its toggle.
 #[trial]
 fn a_label_in_a_list_of_toggle_columns_only_shows_whole_past_them() {
+    use std::cell::Cell;
     use waraq_behavior::ColumnKey;
     use waraq_ui::contract::{ColumnSpec, ToggleColumn};
     use waraq_ui::list::{ToggleCell, ToggleState};
-    use std::cell::Cell;
     const CHECK: ColumnKey = ColumnKey::new("check");
     const LABEL: &str = "Order date and shipping region";
     let end = Rc::new(Cell::new(0.0_f32));
@@ -1121,10 +1121,10 @@ fn a_label_in_a_list_of_toggle_columns_only_shows_whole_past_them() {
 /// than two toggles.
 #[trial]
 fn a_toggle_column_holds_one_toggle_with_room_on_each_side() {
+    use std::cell::Cell;
     use waraq_behavior::{ColumnKey, ColumnWidth};
     use waraq_ui::contract::{ColumnSpec, ToggleColumn};
     use waraq_ui::list::ToggleCell;
-    use std::cell::Cell;
     const EYE: ColumnKey = ColumnKey::new("eye");
     const NAME: ColumnKey = ColumnKey::new("name");
     let eye = Rc::new(Cell::new(egui::Rect::NOTHING));
@@ -1258,13 +1258,13 @@ fn each_toggle_cell_of_a_row_has_one_node_with_its_state_and_click() {
 /// A toggle cell's glyph rests in `text.muted` and reads in `text.normal` under the pointer.
 #[trial]
 fn a_toggle_glyph_rests_muted_and_reads_normal_under_the_pointer() {
+    use egui::Color32;
+    use std::cell::Cell;
     use waraq_behavior::{ColumnKey, ColumnWidth};
     use waraq_ui::contract::{ColumnSpec, ToggleColumn};
     use waraq_ui::list::ToggleCell;
     use waraq_ui::runtime::env::Env;
     use waraq_ui::testing::pointer;
-    use egui::Color32;
-    use std::cell::Cell;
     const EYE: ColumnKey = ColumnKey::new("eye");
     const NAME: ColumnKey = ColumnKey::new("name");
     let seen = Rc::new(Cell::new((egui::Rect::NOTHING, Color32::TRANSPARENT, Color32::TRANSPARENT)));
@@ -1337,13 +1337,13 @@ impl waraq_behavior::ItemSource<usize> for LockedFirst {
 /// `text.muted`, their off glyph under the pointer and enabled nodes.
 #[trial]
 fn a_toggle_cell_that_does_not_flip_paints_disabled_and_ignores_the_pointer() {
+    use egui::Color32;
+    use std::cell::Cell;
     use waraq_behavior::{ColumnKey, ColumnWidth};
     use waraq_ui::contract::{ColumnSpec, Role, ToggleColumn};
     use waraq_ui::list::ToggleCell;
     use waraq_ui::runtime::env::Env;
     use waraq_ui::testing::pointer;
-    use egui::Color32;
-    use std::cell::Cell;
     const LOCK: ColumnKey = ColumnKey::new("lock");
     const NAME: ColumnKey = ColumnKey::new("name");
     // The eye and lock cells of each row.
@@ -1421,10 +1421,10 @@ fn fills(shapes: &[egui::Shape], out: &mut Vec<(egui::Rect, egui::Color32)>) {
 /// A list whose props name a surface paints it under its rows, over the list's rect.
 #[trial]
 fn a_list_paints_the_surface_its_props_name() {
-    use waraq_ui::runtime::env::Env;
-    use waraq_ui::style::SurfaceKind;
     use egui::{Color32, Rect};
     use std::cell::Cell;
+    use waraq_ui::runtime::env::Env;
+    use waraq_ui::style::SurfaceKind;
     let shown = Rc::new(Cell::new((Rect::NOTHING, Color32::TRANSPARENT)));
     let held = shown.clone();
     let mut fixture = Fixture::new(move |ui| {
@@ -1449,11 +1449,11 @@ fn a_list_paints_the_surface_its_props_name() {
 /// What a table of the three names shows with `pad`: its rect, its header cell's, its first row's and its empty
 /// text's (the text of an empty table of the same props), and the pad in points.
 fn padded(pad: waraq_ui::contract::Pad) -> (egui::Rect, egui::Rect, egui::Rect, egui::Rect, f32) {
+    use std::cell::Cell;
     use waraq_behavior::{ColumnKey, ColumnWidth};
     use waraq_ui::contract::{ColumnSpec, pad_of};
     use waraq_ui::runtime::env::Env;
     use waraq_ui::table::Table;
-    use std::cell::Cell;
     const EMPTY: &str = "No artboards";
     let shown = Rc::new(Cell::new((egui::Rect::NOTHING, 0.0)));
     let rig = |keys: &'static [usize], shown: Rc<Cell<(egui::Rect, f32)>>| {
@@ -1576,8 +1576,8 @@ fn edge_rig(edge: bool) -> (Fixture, Events) {
 /// picked) where the test takes the rows, and the rows keep it on a line the test refuses.
 #[trial]
 fn an_edge_press_takes_the_alt_click_on_the_line_it_accepts() {
-    use waraq_behavior::{Cursor, CursorIcon};
     use egui::{Modifiers, Pos2};
+    use waraq_behavior::{Cursor, CursorIcon};
     let (mut fixture, seen) = edge_rig(true);
     let line = |fixture: &Fixture, row: &str| {
         let rect = fixture.by_label(row).expect("the row").rect;
@@ -1620,8 +1620,8 @@ fn a_list_without_an_edge_press_gives_the_line_to_the_rows() {
 /// frame once, and measures no row twice.
 #[trial]
 fn a_revealed_row_past_unbuilt_rows_taller_than_the_estimate_shows_wholly_in_one_pass() {
-    use waraq_ui::list::ThumbSize;
     use std::cell::Cell;
+    use waraq_ui::list::ThumbSize;
     const ROWS: usize = 40;
     let names: Vec<String> = (0..ROWS).map(|at| format!("Photo {at:02}")).collect();
     let reveal = Rc::new(Cell::new(None::<usize>));
@@ -1696,8 +1696,8 @@ fn a_sections_disclosure_and_a_rows_trailing_disclosure_paint_the_same_triangle(
 /// fills, so nothing of the picture shows past the frame, and the row holds the frame.
 #[trial]
 fn a_thumbnails_frame_is_square_and_lies_outside_its_picture() {
-    use waraq_ui::list::ThumbSize;
     use std::cell::Cell;
+    use waraq_ui::list::ThumbSize;
     let picture = Rc::new(Cell::new(egui::Rect::NOTHING));
     let painted = picture.clone();
     let mut fixture = Fixture::new(move |ui| {
@@ -1831,11 +1831,11 @@ fn a_group_header_is_regular_and_a_section_heading_strong() {
 /// asked for.
 #[trial]
 fn a_row_dragged_to_the_edge_scrolls_the_list_and_rests_without_frames() {
-    use waraq_ui::contract::{ReorderRule, Sizing};
-    use waraq_ui::testing::pointer::moved;
     use egui::Pos2;
     use std::borrow::Cow;
     use std::cell::Cell;
+    use waraq_ui::contract::{ReorderRule, Sizing};
+    use waraq_ui::testing::pointer::moved;
 
     const ROWS: usize = 40;
     let name = |at: usize| format!("Layer {at}");
@@ -1938,11 +1938,11 @@ fn a_secondary_click_on_a_trailing_part_opens_the_row_menu() {
 /// the row's parts, and Enter reports the action with the cell's column.
 #[trial]
 fn a_status_cell_action_is_reached_by_keys_and_reports_its_column() {
+    use egui::{Key, Modifiers};
     use waraq_behavior::{ColumnKey, ColumnWidth, Selection};
     use waraq_theme::variant::Tone;
     use waraq_ui::contract::{Bind, ColumnSpec};
     use waraq_ui::list::CellStatus;
-    use egui::{Key, Modifiers};
     const NAME: ColumnKey = ColumnKey::new("name");
     const WARNINGS: ColumnKey = ColumnKey::new("warnings");
     const TIP: &str = "Its form fields are flattened.\nTwo bookmarks point to pages that are not kept.";
@@ -1983,10 +1983,10 @@ fn a_status_cell_action_is_reached_by_keys_and_reports_its_column() {
 /// none while a drag is held over a row.
 #[trial]
 fn a_collection_reports_the_row_under_the_pointer() {
-    use waraq_ui::contract::ReorderRule;
-    use waraq_ui::testing::pointer;
     use egui::Pos2;
     use std::cell::Cell;
+    use waraq_ui::contract::ReorderRule;
+    use waraq_ui::testing::pointer;
     let hovered = Rc::new(Cell::new(None::<usize>));
     let held = hovered.clone();
     let mut fixture = Fixture::new(move |ui| {
@@ -2103,9 +2103,9 @@ impl waraq_behavior::ItemSource<usize> for Branches {}
 /// `İSTANBUL`, and `KIŞ` finds `Kış`.
 #[trial]
 fn a_filter_matches_any_of_a_rows_texts_and_keeps_the_ancestors_of_a_match() {
+    use std::cell::Cell;
     use waraq_behavior::DisplayOrder as _;
     use waraq_ui::runtime::env::Label;
-    use std::cell::Cell;
     const NOTES: [&str; 3] = ["Cover", "Back page", "Inside"];
     let query = Rc::new(Cell::new(""));
     let asked = query.clone();
@@ -2174,8 +2174,8 @@ fn a_triangle_is_named_after_the_rows_accessible_name() {
 /// the rename ends.
 #[trial]
 fn a_row_in_rename_stays_listed_while_the_filter_excludes_it() {
-    use waraq_ui::runtime::env::Label;
     use egui::{Key, Modifiers};
+    use waraq_ui::runtime::env::Label;
     let shown = Rc::new(RefCell::new(Vec::<usize>::new()));
     let seen = Rc::new(RefCell::new(Vec::new()));
     let (rows, held) = (shown.clone(), seen.clone());
@@ -2208,9 +2208,9 @@ fn a_row_in_rename_stays_listed_while_the_filter_excludes_it() {
 /// name; a later frame keeps the caret the user put; Escape ends the rename with no edit.
 #[trial]
 fn a_rename_editor_selects_the_name_once_keeps_the_caret_and_escape_cancels() {
+    use egui::{Key, Modifiers};
     use waraq_ui::testing::focus::egui_focused;
     use waraq_ui::testing::text::caret;
-    use egui::{Key, Modifiers};
     const SHEETS: [&str; 2] = ["Çalışma sayfası", "Größe"];
     let seen = Rc::new(RefCell::new(Vec::new()));
     let held = seen.clone();
@@ -2337,10 +2337,10 @@ fn auto_rows_are_measured_once_per_pass_and_a_restated_row_takes_its_new_size_in
 /// list's rows: the list is the scroll owner of its rows, and the move comes to it.
 #[trial]
 fn page_down_on_a_control_in_a_row_pages_the_capped_list() {
+    use egui::{Key, Modifiers};
     use waraq_ui::choice::Segmented;
     use waraq_ui::contract::{Bind, Entry, Sizing};
     use waraq_ui::testing::focus::AccessActionKind;
-    use egui::{Key, Modifiers};
     const ROWS: usize = 40;
     let list_id = Id::NULL.with("paged-rows");
     let mut fixture = Fixture::new(move |ui| {
@@ -2395,10 +2395,10 @@ fn tight_thumbnail_rows_stand_lower_and_indent_less() {
 /// its own row is disabled.
 #[trial]
 fn a_disabled_section_heading_offers_no_expand_or_collapse() {
-    use waraq_behavior::{DisplayOrder, ItemSource};
-    use waraq_ui::testing::access::Declared;
     use std::borrow::Cow;
     use std::cell::Cell;
+    use waraq_behavior::{DisplayOrder, ItemSource};
+    use waraq_ui::testing::access::Declared;
 
     const ROWS: [&str; 2] = ["Inks", "Cyan"];
     struct Source {

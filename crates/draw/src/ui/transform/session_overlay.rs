@@ -4,6 +4,7 @@
 #[cfg(feature = "suite")]
 pub(crate) mod stories;
 
+use egui::{AsIdSalt, Id, IdSalt, Rect, Ui};
 use waraq_behavior::CancelReason;
 use waraq_behavior::geometry::SnapLine;
 use waraq_behavior::geometry::quad::{BoxPart, BoxRules};
@@ -14,7 +15,6 @@ use waraq_ui::contract::{Bind, Entry, IdSource, Props as _};
 use waraq_ui::menu::Menu;
 use waraq_ui::primitives::Draw;
 use waraq_ui::runtime::env::{Env, Label};
-use egui::{AsIdSalt, Id, IdSalt, Rect, Ui};
 
 use super::{
     ApplyBy, RotateZone, TransformBox, TransformChoice, TransformEdit, TransformMenuWords, TransformPhase, TransformReach, TransformSession,

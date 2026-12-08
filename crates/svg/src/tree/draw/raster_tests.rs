@@ -1,7 +1,7 @@
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::indexing_slicing)]
 use super::*;
-use waraq_image_codecs::{ChannelLayout, Format, Image};
 use std::sync::Arc;
+use waraq_image_codecs::{ChannelLayout, Format, Image};
 
 fn kind(format: Format, bytes: Vec<u8>) -> usvg::ImageKind {
     let bytes = Arc::new(bytes);

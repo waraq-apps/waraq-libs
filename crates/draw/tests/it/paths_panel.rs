@@ -1,12 +1,12 @@
 //! The Paths panel's two rules a click or a key reaches: a ⌘-click on the thumbnail only loads the path, and a work
 //! path's rename saves it under the proposed name even when the text is unchanged.
 
-use waraq_behavior::geometry::selection_op::SelectionOperation;
-use waraq_draw::ui::paths::{PathKind, PathRow, PathsEvent, PathsPanel};
-use waraq_ui::testing::{Fixture, trial};
 use egui::{Key, Modifiers};
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
+use waraq_behavior::geometry::selection_op::SelectionOperation;
+use waraq_draw::ui::paths::{PathKind, PathRow, PathsEvent, PathsPanel};
+use waraq_ui::testing::{Fixture, trial};
 
 fn outline() -> kurbo::BezPath {
     let mut path = kurbo::BezPath::new();

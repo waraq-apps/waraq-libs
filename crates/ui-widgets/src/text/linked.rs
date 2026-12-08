@@ -13,11 +13,11 @@ use crate::contract::{
 use crate::primitives::TextRun;
 use crate::runtime::env::{Label, LengthUnits};
 use crate::style::{ComponentStyle, StyleCx};
-use waraq_behavior::{EditEvents, Flow, IconId, Metrics, Mixed, Proposal, Sense};
-use waraq_i18n::Format;
 use egui::{Rect, Response, Vec2, pos2};
 use std::ops::{Deref, RangeInclusive};
 use std::sync::Arc;
+use waraq_behavior::{EditEvents, Flow, IconId, Metrics, Mixed, Proposal, Sense};
+use waraq_i18n::Format;
 
 waraq_ui::words! {
     /// The words of the link toggle.

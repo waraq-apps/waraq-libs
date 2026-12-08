@@ -3,13 +3,13 @@
 use super::{Levels, LevelsEditor};
 use crate::ui::curve::stories::story_bins;
 use crate::ui::histogram::{ChannelColor, HistogramData};
+use egui::Ui;
 use waraq_behavior::Mixed;
 use waraq_ui::contract::{Show as _, Validity};
 use waraq_ui::display::{Shade, Text};
 use waraq_ui::runtime::env::Message;
 use waraq_ui::testing::{Drive, Grip, StoryData, StoryOutput, story};
 use waraq_ui::value_drag::Thumb;
-use egui::Ui;
 
 fn identity() -> Levels {
     Levels::identity(0.0..=255.0)

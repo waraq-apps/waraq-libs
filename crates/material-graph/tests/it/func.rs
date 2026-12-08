@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
+use std::collections::BTreeMap;
 use waraq_material_graph::func::*;
 use waraq_material_graph::graph::{Graph, Pin};
-use std::collections::BTreeMap;
 
 fn fg(body: &str) -> Graph {
     Graph::parse_unchecked(&format!("meta kind \"function\"\n{body}")).unwrap()

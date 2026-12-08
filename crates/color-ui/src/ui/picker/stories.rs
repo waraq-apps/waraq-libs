@@ -1,6 +1,7 @@
 //! Stories of `ColorPicker` and `ColorPickerDialog`: Compact, Compact with opacity, Compact with Only Web Colors, Full
 //! with Photoshop's models and both warnings, Full with an InDesign-like model set, and the dialog behind its button.
 
+use egui::Ui;
 use waraq_behavior::Mixed;
 use waraq_theme::{Channel, ColorModel, DefaultOn, HsbModel, LabModel, MAX_CHANNELS, ModelValues, OklchModel, RgbModel, Srgba};
 use waraq_ui::contract::{Bind, EditResponse, Props as _, Show as _, ShowContainer as _};
@@ -8,7 +9,6 @@ use waraq_ui::dialog::stories::hosted;
 use waraq_ui::layout_components::Stack;
 use waraq_ui::runtime::env::Label;
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
 
 use super::channel::{ChannelRow, ChannelRule, ChannelUnit, TrackRamp};
 use super::screen_pick::ScreenPickButton;

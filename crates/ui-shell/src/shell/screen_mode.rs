@@ -5,10 +5,10 @@ use crate::runtime::commands::Commands as _;
 use crate::runtime::egui::pass;
 use crate::runtime::windows::{WindowAction, WindowHost, os_of};
 use crate::style::SurfaceKind;
-use waraq_behavior::{EditEvent, Mixed};
-use waraq_host::target::{Os, WindowState};
 use egui::Context;
 use std::sync::Arc;
+use waraq_behavior::{EditEvent, Mixed};
+use waraq_host::target::{Os, WindowState};
 
 /// The screen modes. The shell keeps the current one in its `screen_mode` binding and maps it to the body mode,
 /// the document tabs and the scroll bars; its [`ScreenModeSet`] says which of them the F key cycles through. Saved as

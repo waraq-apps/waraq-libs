@@ -275,9 +275,9 @@ fn a_top_level_shape_still_finds_its_shapetype() {
 fn a_preset_takes_its_gradient_from_the_shapetype() {
     // #1500: the shape states nothing but its shapetype; the shapetype's `v:fill` (a gradient to
     // `color2`, its opacity in 65536ths) is the shape's fill, and it survives saving.
+    use std::sync::Arc;
     use waraq_wordmodel::fill::{Fill, Gradient, GradientFlip, GradientKind};
     use waraq_wordmodel::wordart::GradStop;
-    use std::sync::Arc;
     let d = read_body(&pict(concat!(
         r##"<v:shapetype id="_x0000_t4" o:spt="4" fillcolor="#ff0000"><v:fill type="gradient" color2="#0000ff" opacity="32768f"/></v:shapetype>"##,
         r##"<v:shape style="width:40pt;height:40pt" type="#_x0000_t4"/>"##,

@@ -3,6 +3,7 @@
 //! insert and delete rows and columns, the table's direction, alternating row fills, header and footer rows. Every
 //! change goes out as one [`TableChange`]; the table stays the app's.
 
+use egui::{Response, Ui};
 use waraq_behavior::{Mixed, Value};
 use waraq_ui::buttons::Button;
 use waraq_ui::choice::Checkbox;
@@ -12,7 +13,6 @@ use waraq_ui::pickers::Select;
 use waraq_ui::runtime::env::{Env, Label, UnitKind};
 use waraq_ui::sections::GroupBox;
 use waraq_ui::text::NumberField;
-use egui::{Response, Ui};
 
 /// Points in an inch: the unit lengths are kept in.
 const POINTS_PER_INCH: f64 = 72.0;

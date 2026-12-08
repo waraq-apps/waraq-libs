@@ -2,6 +2,8 @@
 
 use std::sync::mpsc::{Receiver, channel};
 
+use egui::{Context, Ui};
+use serde_json::{Value, json};
 use waraq_automation::control::{ControlChannel, ControlRequest, ControlResponse};
 use waraq_automation::dialogs::{MAX_DIALOG_FIELDS, dialog_method, dialog_reply, inspect};
 use waraq_ui::contract::{Bind, SaveKey};
@@ -9,8 +11,6 @@ use waraq_ui::dialog::{DialogHost, DialogId, DialogResult, DialogStack, PromptCh
 use waraq_ui::patterns::form_dialogs::{DialogFields, HostedParamDialog, Param, ParamDialog, ParamKind};
 use waraq_ui::runtime::env::{Label, Word};
 use waraq_ui::testing::trial;
-use egui::{Context, Ui};
-use serde_json::{Value, json};
 
 fn call(host: &mut DialogHost, ctx: &Context, method: &str, params: Value) -> Result<Value, String> {
     dialog_method(host, ctx, method, &params).expect("a ui.dialog method")

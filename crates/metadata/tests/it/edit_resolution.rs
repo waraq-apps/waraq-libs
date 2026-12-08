@@ -3,8 +3,8 @@
 
 use std::borrow::Cow;
 
-use waraq_metadata::edit::*;
 use proptest::prelude::{any, proptest};
+use waraq_metadata::edit::*;
 
 const X: u16 = 282;
 

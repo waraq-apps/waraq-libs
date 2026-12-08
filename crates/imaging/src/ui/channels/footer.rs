@@ -3,10 +3,10 @@
 use std::fmt::Debug;
 use std::hash::Hash;
 
+use egui::{Id, Ui};
 use waraq_behavior::IconId;
 use waraq_ui::primitives::IconSpec;
 use waraq_ui::sections::{FooterAction, FooterBar};
-use egui::{Id, Ui};
 
 use super::labels::ChannelsWords;
 use super::model::{ChannelKind, ChannelRow, ChannelsEvent, targeted_for_delete, targeted_row};

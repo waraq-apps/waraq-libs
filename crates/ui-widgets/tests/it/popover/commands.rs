@@ -1,5 +1,8 @@
 //! A key command closes the open popovers, except the one whose content declares the command's scope.
 
+use egui::{Id, Key, Modifiers};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{Bind, CommandSet, Show as _, ShowContainer as _};
 use waraq_ui::layout_components::Stack;
@@ -7,9 +10,6 @@ use waraq_ui::popover::Popover;
 use waraq_ui::runtime::commands::Commands as _;
 use waraq_ui::runtime::focus::{FocusTarget, request};
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Id, Key, Modifiers};
-use std::cell::Cell;
-use std::rc::Rc;
 
 /// The commands of the popover's content.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, CommandSet)]

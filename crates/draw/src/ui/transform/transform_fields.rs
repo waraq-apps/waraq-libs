@@ -10,6 +10,8 @@ pub use self::units::SizeUnit;
 pub(crate) use self::units::size_unit_of;
 use super::session::Interpolation;
 use super::session_bar::TransformBarWords;
+use egui::{Response, Ui};
+use std::sync::Arc;
 use waraq_behavior::geometry::quad::BoxState;
 use waraq_behavior::kurbo::Rect;
 use waraq_behavior::{ColumnWidth, EditEvent, EditEvents, GestureId, IconId, Mixed};
@@ -27,8 +29,6 @@ use waraq_ui::pickers::{Anchor9, ReferencePoint, ReferencePointLook, Select};
 use waraq_ui::runtime::env::{Env, Label, UnitKind, Units};
 use waraq_ui::runtime::memory::Remember as _;
 use waraq_ui::text::{NumberField, link_toggle};
-use egui::{Response, Ui};
-use std::sync::Arc;
 
 waraq_ui::words! {
     /// The words of the transform fields: each field's glyph and accessible name.

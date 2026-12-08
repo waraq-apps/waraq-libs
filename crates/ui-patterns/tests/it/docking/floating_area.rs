@@ -1,6 +1,10 @@
 //! Floating windows of a `DockArea`: a drop over a window lands on it.
 
 use super::Numbered;
+use egui::{Modifiers, Pos2, Rect, Ui, Vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
+use std::sync::Arc;
 use waraq_behavior::Axis;
 use waraq_behavior::dock::{Action, Column, DockEdge, Floating, Group, Layout, Node, Permissions, SplitSize, Workspace};
 use waraq_ui::contract::{Bind, BodyCx, Role, Show as _, ShowContainer as _, Tracked};
@@ -12,10 +16,6 @@ use waraq_ui::runtime::drag::{self, DropMark};
 use waraq_ui::testing::pointer::{moved, press, release, secondary};
 use waraq_ui::testing::snapshot::layer_rects;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Modifiers, Pos2, Rect, Ui, Vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
-use std::sync::Arc;
 
 const DOCKED: usize = 1;
 const WINDOW: usize = 2;

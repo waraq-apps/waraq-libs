@@ -6,9 +6,9 @@
 //! what is exercised. Floor 0, residue 0 and multi-submap mappings are the parts no encoder here
 //! writes.
 
+use std::process::Command;
 use waraq_audio::vorbis::decoder::{Decoder, decode_ogg};
 use waraq_media::ogg::{PageWriter, vorbis_comment};
-use std::process::Command;
 
 fn xorshift(seed: &mut u32) -> u32 {
     *seed ^= *seed << 13;

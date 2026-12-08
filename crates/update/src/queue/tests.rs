@@ -1,9 +1,9 @@
 //! Tests for the install queue.
 
-use waraq_ui::testing::trial;
 use std::sync::atomic::AtomicBool;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::mpsc;
+use waraq_ui::testing::trial;
 
 use super::*;
 

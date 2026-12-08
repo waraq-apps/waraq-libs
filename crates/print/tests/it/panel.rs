@@ -3,10 +3,10 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
+use egui::Vec2;
 use waraq_print::ui::{Destination, PrintPanel, Printer, Settings};
 use waraq_ui::contract::{Bind, Role};
 use waraq_ui::testing::{Fixture, trial};
-use egui::Vec2;
 
 /// The note of the printer whose own dialog decides the job.
 const NOTE: &str = "The browser's print dialog sets copies, collate, two-sided and colour.";

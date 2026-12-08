@@ -6,6 +6,7 @@ use super::options::{CropFill, CropRatio, CropSettings, CropUserPreset, RATIO_DE
 use super::preset_list::CropPresetList;
 use super::session::CropDocument;
 use super::size_cells::{self, SizeLimits};
+use egui::{Response, Ui};
 use waraq_behavior::{EditEvent, EditEvents, IconId, NumberCodec};
 use waraq_ui::buttons::{Button, IconButton, ToggleButton};
 use waraq_ui::choice::Checkbox;
@@ -19,7 +20,6 @@ use waraq_ui::pickers::Select;
 use waraq_ui::runtime::env::{Env, Label, Units};
 use waraq_ui::runtime::requests::ColorRequest;
 use waraq_ui::text::NumberField;
-use egui::{Response, Ui};
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

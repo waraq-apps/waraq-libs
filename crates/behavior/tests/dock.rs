@@ -1,10 +1,10 @@
 //! The dock model: validation, restore to the old place, permissions and the persisted shapes.
 
+use emath::{Pos2, Rect, Vec2};
+use serde_json::json;
 use waraq_behavior::Axis;
 use waraq_behavior::dock::{Action, Column, DockEdge, DockError, Floating, Group, Layout, Location, Node, SplitSize};
 use waraq_behavior::placement::Placement;
-use emath::{Pos2, Rect, Vec2};
-use serde_json::json;
 
 const WINDOW: Rect = Rect::from_min_max(Pos2::new(100.0, 100.0), Pos2::new(400.0, 500.0));
 

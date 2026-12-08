@@ -1,10 +1,10 @@
 //! `Surfaces`: one swatch per surface kind, each with the ink that reads on it, in the theme the story is drawn in.
 
+use egui::Ui;
 use waraq_ui::contract::{Gap, Pad, Pattern, Props, Show as _, ShowContainer as _};
 use waraq_ui::display::Text;
 use waraq_ui::layout_components::Stack;
 use waraq_ui::style::{SurfaceKind, TypeRole};
-use egui::Ui;
 
 /// The surface kinds as one swatch each, named by the kind, with text in the kind's own ink.
 #[derive(Pattern, Props)]

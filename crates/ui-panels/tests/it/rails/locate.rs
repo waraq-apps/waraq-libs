@@ -2,12 +2,12 @@
 //! neither chooses it.
 
 use super::{CUT, REDO, UNDO, tools};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_ui::contract::{Role, Tracked};
 use waraq_ui::display::TargetMark;
 use waraq_ui::rails::{LastUsed, SlotId, ToolRail, ToolSlot};
 use waraq_ui::testing::{Fixture, trial};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 struct Rig {
     fixture: Fixture,

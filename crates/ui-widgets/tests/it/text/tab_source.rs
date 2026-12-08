@@ -2,15 +2,15 @@
 //! the second field means the Tab left the second field, so the first, which lost the focus to the request, does not
 //! report a Tab departure.
 
+use egui::{Id, Key, Modifiers};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_ui::contract::{Bind, Show as _};
 use waraq_ui::runtime::focus::{FocusTarget, request};
 use waraq_ui::testing::focus::key_release;
 use waraq_ui::testing::input::key_press;
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui::text::TextField;
-use egui::{Id, Key, Modifiers};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 #[trial]
 fn a_pending_focus_request_moves_the_stop_a_tab_leaves() {

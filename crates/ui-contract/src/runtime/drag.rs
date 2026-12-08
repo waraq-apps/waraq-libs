@@ -11,14 +11,14 @@ use crate::runtime::pass_state;
 use crate::runtime::windows::{self, WindowHost};
 use crate::runtime::{cursor, frame, pointer};
 use crate::style::UiTokens;
-use waraq_behavior::keys::drop_operation;
-use waraq_behavior::{Buttons, CancelReason, CopyKeys, Cursor, CursorIcon, CursorPriority, DropOperation, PointerButton, PressCancel};
-use waraq_keymap::Mods;
 use egui::{Context, Id, Pos2, Rect, Vec2, ViewportId};
 use std::any::{Any, TypeId};
 use std::marker::PhantomData;
 use std::path::PathBuf;
 use std::sync::Arc;
+use waraq_behavior::keys::drop_operation;
+use waraq_behavior::{Buttons, CancelReason, CopyKeys, Cursor, CursorIcon, CursorPriority, DropOperation, PointerButton, PressCancel};
+use waraq_keymap::Mods;
 
 /// What the ghost layer paints beside the pointer during a drag.
 #[derive(Clone, Debug, Default, PartialEq)]

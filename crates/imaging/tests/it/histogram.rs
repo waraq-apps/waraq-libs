@@ -1,10 +1,10 @@
 //! The histogram: how tall the bins are drawn, how overlapping channels combine, the selection band and what the
 //! plot reports for the pointer, the keys and the stale mark.
 
+use egui::{Color32, Mesh, Pos2, Rect, Vec2, pos2};
 use waraq_imaging::ui::histogram::paint::{rgb_heights, rgb_mesh, tone_heights};
 use waraq_imaging::ui::histogram::{Blend, HistogramScale};
 use waraq_ui::testing::trial;
-use egui::{Color32, Mesh, Pos2, Rect, Vec2, pos2};
 
 const PLOT: Vec2 = Vec2::new(256.0, 100.0);
 const TOLERANCE: f32 = 1e-5;

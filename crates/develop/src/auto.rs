@@ -1,10 +1,10 @@
 //! Auto tone (a Lightroom-like recipe, see [`auto_tone`]) and auto white balance (grey-world
 //! statistics on a proxy).
 
+use serde::Serialize;
 use waraq_color_transform::cct::xy_to_temp_tint;
 use waraq_color_transform::{REC2020, Xy, bradford};
 use waraq_develop_model::DevelopSettings;
-use serde::Serialize;
 
 use crate::colorops::luminance_2020;
 use crate::local::{WbSource, effective_wb};

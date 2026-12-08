@@ -1,14 +1,14 @@
 //! The page thumbnails: the New Slide row is a row of the grid and asks for a new page; the current page follows a
 //! move; an Organize check toggles its page.
 
+use egui::vec2;
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_behavior::{Selection, SelectionChange};
 use waraq_pages::ui::fixtures::{DemoPages, PAPER};
 use waraq_pages::ui::{PageThumbnails, ThumbnailArrangement, ThumbnailEvent, moved_page};
 use waraq_ui::contract::{ReorderMove, Role, Show as _};
 use waraq_ui::testing::{Fixture, trial};
-use egui::vec2;
-use std::cell::RefCell;
-use std::rc::Rc;
 
 struct RecordedPages {
     pages: DemoPages,

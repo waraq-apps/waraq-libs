@@ -2,6 +2,7 @@
 
 use std::ops::RangeInclusive;
 
+use egui::{Color32, Response, Ui};
 use waraq_behavior::EditEvents;
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{Bind, EditResponse, Entry, NoValue, Outcome, Pattern, Props, SaveKey, Show as _, ShowContainer as _, clicked};
@@ -12,7 +13,6 @@ use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::sections::Section;
 use waraq_ui::style::DataColor;
 use waraq_ui::value_drag::TrackFace;
-use egui::{Color32, Response, Ui};
 
 use super::Demosaic;
 use super::mixer;

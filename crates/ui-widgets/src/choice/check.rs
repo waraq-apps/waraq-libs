@@ -4,9 +4,9 @@
 use crate::contract::{Bind, BindMut, Common, Component, Cx, Edit as _, EditResponse, MeasureCx, PaintUi, Pointer as _, Role, Styled as _};
 use crate::primitives::{StrokeWidth, glyph};
 use crate::style::{ComponentStyle, FocusLook, StyleColor, StyleCx, SurfaceKind, SurfaceLook};
+use egui::{Rect, Vec2};
 use waraq_behavior::{Metrics, Sense};
 use waraq_theme::Stateful;
-use egui::{Rect, Vec2};
 
 /// The style of a check box.
 #[derive(Clone, Debug, PartialEq, ComponentStyle)]

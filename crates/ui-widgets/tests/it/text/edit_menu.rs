@@ -2,13 +2,13 @@
 //! the open menu takes Escape and gives the field back its typing run; a picked row and an Edit command fired from
 //! elsewhere (a menu bar, the palette) both reach the focused field through the same command route.
 
+use egui::{Id, Key, Modifiers};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_ui::contract::{Bind, Show as _};
 use waraq_ui::runtime::commands::{EditCommands, FireSource, fire};
 use waraq_ui::testing::{Fixture, pointer, trial};
 use waraq_ui::text::TextField;
-use egui::{Id, Key, Modifiers};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 /// A text field holding "hello" with the focus and a typing run.
 struct Rig {

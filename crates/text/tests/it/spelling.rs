@@ -3,11 +3,11 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
+use serde_json::json;
 use waraq_text::ui::spelling::{CheckSpellingDialog, SpellingAction, SpellingItem};
 use waraq_ui::contract::Role;
 use waraq_ui::dialog::StackDialog as _;
 use waraq_ui::testing::{Fixture, trial};
-use serde_json::json;
 
 fn items() -> Vec<SpellingItem> {
     vec![

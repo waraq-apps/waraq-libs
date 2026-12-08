@@ -1,5 +1,9 @@
 //! The Shape tools and the Create Shape dialog. The view maps one document unit to one screen point.
 
+use egui::{Event, Key, Modifiers, PointerButton, Pos2};
+use serde_json::{Value, json};
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_behavior::kurbo::{ParamCurve as _, Point, Rect, Vec2};
 use waraq_behavior::{CanvasView, EditEvent};
 use waraq_draw::geometry::shape::ShapeGeometry;
@@ -10,10 +14,6 @@ use waraq_draw::ui::shape_drag::{
 use waraq_ui::contract::Role;
 use waraq_ui::dialog::{DialogHost, DialogId, DialogResult};
 use waraq_ui::testing::{Fixture, ToolFixture, trial};
-use egui::{Event, Key, Modifiers, PointerButton, Pos2};
-use serde_json::{Value, json};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 /// The view of a canvas filling `room`, with its middle at the document's middle.
 fn room_view(room: egui::Rect) -> CanvasView {

@@ -1,14 +1,14 @@
 //! Where commands were shown (`commands::holds`, `commands::shown`).
 
+use egui::{Pos2, Rect, Ui, Vec2};
+use std::cell::RefCell;
+use std::sync::Arc;
 use waraq_ui::contract::{CommandSet, MemoProps, MemoView, Props as _, Show as _};
 use waraq_ui::runtime::commands::{self, CommandRef};
 use waraq_ui::runtime::env::Label;
 use waraq_ui::testing::layout::in_region;
 use waraq_ui::testing::{Fixture, Frames, MemoRun, last_frame_memo_runs, trial};
 use waraq_ui_test_kit::contract::{Probe, Seen};
-use egui::{Pos2, Rect, Ui, Vec2};
-use std::cell::RefCell;
-use std::sync::Arc;
 
 /// A container that holds a hundred commands, as a menu title holds its menu's, registers once per pass: a replay of
 /// the menu bar then makes one registration per title, not one per command (photowaraq#15493). Each command is still

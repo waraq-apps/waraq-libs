@@ -2,8 +2,8 @@
 
 use super::Bind;
 use crate::runtime::memory::StageAccess;
-use waraq_behavior::{EditEvent, Mixed, Value};
 use std::sync::Arc;
+use waraq_behavior::{EditEvent, Mixed, Value};
 
 /// The caller's binding of a value a pattern edits: the body reads the value at the start of its pass and returns
 /// the edited one in its result, and the caller writes it as a single set edit from `Inner::settle`, once per pass

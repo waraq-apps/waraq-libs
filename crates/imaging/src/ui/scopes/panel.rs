@@ -15,6 +15,7 @@ use super::words::ScopeWords;
 use super::zones::{ToneZone, ToneZones, ZoneScale, ZoneValues};
 use crate::scopes::{HistogramStatistics, histogram_statistics};
 use crate::ui::histogram::{ChannelColor, Histogram, HistogramData, LevelRange, PlotHeight, StaleMark};
+use egui::{Rect, Response, Ui, pos2};
 use waraq_behavior::{ColumnWidth, EditEvents, IconId, Proposal};
 use waraq_theme::Mode;
 use waraq_ui::buttons::IconButton;
@@ -30,7 +31,6 @@ use waraq_ui::pickers::Select;
 use waraq_ui::runtime::commands::FirePhase;
 use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::style::TypeRole;
-use egui::{Rect, Response, Ui, pos2};
 
 /// The columns of the statistics grid: label and value, twice.
 const STATISTICS_COLUMNS: [ColumnWidth; 4] = [ColumnWidth::Content; 4];

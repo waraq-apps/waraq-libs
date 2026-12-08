@@ -5,8 +5,8 @@ use crate::buttons::Button;
 use crate::contract::{Bind, Show as _, ShowContainer as _};
 use crate::popover::Popover;
 use crate::testing::{Drive, StoryData, StoryOutput, story};
-use waraq_behavior::IconId;
 use egui::Ui;
+use waraq_behavior::IconId;
 
 fn groups() -> Vec<IconPickerGroup<u8>> {
     vec![

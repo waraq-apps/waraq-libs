@@ -3,12 +3,12 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
+use egui::{Pos2, Rect, Vec2, pos2, vec2};
 use waraq_pages::ui::PlacedPage;
 use waraq_review::comments::{CommentAnchor, CommentMessage, CommentThread, ThreadId};
 use waraq_review::ui::{BalloonItem, BalloonPlace, CommentBalloons, CommentEdit, CommentsPanelState, CommentsWords};
 use waraq_ui::runtime::env::Direction;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Pos2, Rect, Vec2, pos2, vec2};
 
 fn thread(id: u64, text: &str) -> CommentThread {
     CommentThread {

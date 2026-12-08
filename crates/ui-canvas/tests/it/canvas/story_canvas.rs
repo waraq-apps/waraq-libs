@@ -1,12 +1,12 @@
 //! The story canvas: the story document's ground is document pixels under the story's picture, so its squares scale
 //! with the view.
 
+use egui::{Color32, ColorImage, Rect, Vec2};
 use waraq_behavior::PixelSize;
 use waraq_ui::canvas::{PixelRect, RasterSource};
 use waraq_ui::primitives::Revision;
 use waraq_ui::testing::canvas_story::{StoryDocument, on_canvas_view, on_ground};
 use waraq_ui::testing::{Fixture, StoryOutput, trial};
-use egui::{Color32, ColorImage, Rect, Vec2};
 
 /// The picture's colour where it is not transparent.
 const INK: Color32 = Color32::from_rgb(200, 30, 30);

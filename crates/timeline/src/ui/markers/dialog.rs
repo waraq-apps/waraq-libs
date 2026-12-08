@@ -1,5 +1,6 @@
 //! The Marker dialog: the draft it edits, its result and the dialog itself.
 
+use egui::{Color32, Ui};
 use waraq_ui::choice::{RadioGroup, Swatch};
 use waraq_ui::contract::{Bind, Show as _, ShowContainer as _};
 use waraq_ui::dialog::{ButtonPlace, DialogId, DialogResult, DialogStack, StackDialog, dialog_id};
@@ -9,7 +10,6 @@ use waraq_ui::patterns::form_dialogs::FormDialog;
 use waraq_ui::runtime::env::Env;
 use waraq_ui::sections::{DialogRole, FooterButton};
 use waraq_ui::text::TextField;
-use egui::{Color32, Ui};
 
 use super::MarkerWords;
 use crate::markers::{Marker, MarkerColor, MarkerId};

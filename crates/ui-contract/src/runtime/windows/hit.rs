@@ -7,11 +7,11 @@ use crate::runtime::egui::input::RawInput;
 use crate::runtime::egui::{pass, scale, widgets};
 use crate::runtime::frame::{PassStep, PerViewport, Stamped, Stored};
 use crate::runtime::pointer;
+use egui::{Context, Id, Pos2, Rect, ViewportId};
+use std::sync::{Arc, Mutex};
 use waraq_behavior::PartRef;
 use waraq_window::Button;
 use waraq_window::native::{CaptionEvent, Edge, Hits, Zone};
-use egui::{Context, Id, Pos2, Rect, ViewportId};
-use std::sync::{Arc, Mutex};
 
 /// An edge or corner a window resize starts from.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

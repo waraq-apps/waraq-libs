@@ -19,14 +19,14 @@ pub(crate) mod slider_field_scrub;
 
 pub(crate) mod thumb_row;
 
+use egui::{Key, Modifiers, Pos2, Rect, Ui, Vec2};
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_behavior::{EditEvent, MotionMode};
 use waraq_ui::contract::{Bind, Props as _, Show as _};
 use waraq_ui::testing::pointer;
 use waraq_ui::testing::{Fixture, Frames, trial};
 use waraq_ui::value_drag::{Slider, SliderScale};
-use egui::{Key, Modifiers, Pos2, Rect, Ui, Vec2};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 const START: f64 = 50.0;
 
@@ -267,6 +267,7 @@ fn a_leaf_at_a_degenerate_rect_neither_panics_nor_changes_its_value() {
 /// free one inside it. A trackpad steps the control only while it has focus, in a free scope too.
 #[trial]
 fn the_wheel_steps_a_value_control_when_focused_or_freed_and_otherwise_scrolls_the_panel() {
+    use std::cell::Cell;
     use waraq_ui::contract::{ContainerProps, Entry, Scroll, ShowContainer as _};
     use waraq_ui::pickers::Select;
     use waraq_ui::runtime::env::{WheelScope, with_env};
@@ -274,7 +275,6 @@ fn the_wheel_steps_a_value_control_when_focused_or_freed_and_otherwise_scrolls_t
     use waraq_ui::testing::layout::{Block, in_region};
     use waraq_ui::text::NumberField;
     use waraq_ui_test_kit::body::Slab;
-    use std::cell::Cell;
 
     #[derive(Clone, Copy, Debug)]
     enum Control {
@@ -356,12 +356,12 @@ fn the_wheel_steps_a_value_control_when_focused_or_freed_and_otherwise_scrolls_t
 /// leaves, the gesture is no longer the control's, and coming back over it in the same gesture does not step it again.
 #[trial]
 fn a_wheel_gesture_that_leaves_a_free_control_does_not_step_it_on_coming_back() {
+    use std::cell::Cell;
     use waraq_ui::contract::{ContainerProps, Entry, Scroll, ShowContainer as _};
     use waraq_ui::pickers::Select;
     use waraq_ui::runtime::env::{WheelScope, with_env};
     use waraq_ui::testing::layout::{Block, in_region};
     use waraq_ui_test_kit::body::Slab;
-    use std::cell::Cell;
 
     let entries: Vec<Entry<u8>> = (40..=60).map(|n| Entry::new(n, format!("{n} pt"))).collect();
     let pick = RefCell::new(50_u8);
@@ -402,11 +402,11 @@ fn a_wheel_gesture_that_leaves_a_free_control_does_not_step_it_on_coming_back() 
 /// and a tab strip.
 #[trial]
 fn a_wheel_notch_down_steps_a_free_select_to_the_next_entry() {
+    use std::cell::Cell;
     use waraq_ui::contract::Entry;
     use waraq_ui::pickers::Select;
     use waraq_ui::runtime::env::{WheelScope, with_env};
     use waraq_ui::testing::layout::in_region;
-    use std::cell::Cell;
 
     let entries: Vec<Entry<u8>> = (40..=60).map(|n| Entry::new(n, format!("{n} pt"))).collect();
     let pick = RefCell::new(50_u8);
@@ -435,12 +435,12 @@ fn a_wheel_notch_down_steps_a_free_select_to_the_next_entry() {
 
 #[trial]
 fn a_wheel_gesture_keeps_scrolling_the_panel_over_a_free_slider() {
+    use std::cell::Cell;
     use waraq_behavior::GESTURE_GAP;
     use waraq_ui::contract::{ContainerProps, Scroll, ShowContainer as _};
     use waraq_ui::runtime::env::{WheelScope, with_env};
     use waraq_ui::testing::layout::{Block, in_region};
     use waraq_ui_test_kit::body::Slab;
-    use std::cell::Cell;
 
     // The pointer stays over the panel above the slider; the panel's scroll carries the slider up under it. The panel
     // is as wide as its widest member, so the point lies within the blocks' and the slider's span.

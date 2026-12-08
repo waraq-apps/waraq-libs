@@ -8,9 +8,9 @@ use crate::contract::{
 use crate::runtime::env::{Label, UnitKind, Units};
 use crate::style::{ComponentStyle, StyleCx};
 use crate::text::{NumberField, RangeAlert};
-use waraq_behavior::{EditEvents, Flow, Metrics, Mixed, NumberCodec, Proposal, Sense};
 use egui::{Rect, Response, Vec2, pos2};
 use std::ops::{Deref, RangeInclusive};
+use waraq_behavior::{EditEvents, Flow, Metrics, Mixed, NumberCodec, Proposal, Sense};
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

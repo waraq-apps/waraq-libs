@@ -1,9 +1,9 @@
 //! The selection outlines (20.6): a press away from every canvas control reaches the tool, a marquee maps its shape
 //! through the view, the hover mask finds its edges, and the range bands tile.
 
+use egui::Pos2;
 use waraq_ui::canvas_controls::range_bands;
 use waraq_ui::testing::trial;
-use egui::Pos2;
 
 const BAND_WIDTH: f32 = 4.0;
 

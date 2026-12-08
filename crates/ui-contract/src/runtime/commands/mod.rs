@@ -6,8 +6,6 @@ mod library;
 mod registry;
 
 pub use clipboard::{ClipContent, ClipError, ClipItem, ClipboardHandle};
-pub use waraq_behavior::EditCommand;
-pub use waraq_keymap::{Binding, CommandDef, CommandKind, CommandRef, CommandScope, Dispatch, ModalRule, Platform, Scope, Trigger, TypingRule};
 pub use library::ChromeCommand;
 pub use library::{EditCommands, NavCommand, QuitCommand, WindowCommand};
 pub(crate) use library::{WindowShortcut, yields_default};
@@ -16,6 +14,8 @@ pub use registry::CommandDefError;
 pub use registry::{SetEntry, sets};
 #[cfg(feature = "suite")]
 pub(crate) use registry::{StorySelection, configure_story_sets, with_story_sets};
+pub use waraq_behavior::EditCommand;
+pub use waraq_keymap::{Binding, CommandDef, CommandKind, CommandRef, CommandScope, Dispatch, ModalRule, Platform, Scope, Trigger, TypingRule};
 
 #[cfg(feature = "testing")]
 #[doc(hidden)]
@@ -51,14 +51,14 @@ use crate::runtime::env::Label;
 use crate::runtime::memory::Facts;
 use crate::runtime::overlay;
 use crate::runtime::{RecordShift, Shift};
-use waraq_behavior::CommandFlags;
-use waraq_behavior::edit_history::Step;
-use waraq_keymap::{Chord, Overrides};
 use egui::{Context, Id, ViewportId};
 use std::borrow::Cow;
 use std::collections::HashMap;
 use std::fmt;
 use std::sync::Arc;
+use waraq_behavior::CommandFlags;
+use waraq_behavior::edit_history::Step;
+use waraq_keymap::{Chord, Overrides};
 
 /// Commands an app defines at run time (plug-ins, its tool list), all in the app scope ([`Scope::app`]). They join
 /// the linked command sets: their chords fire them into `FrameOutput.fired`, and surfaces resolve their label, icon,

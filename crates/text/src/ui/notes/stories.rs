@@ -1,8 +1,8 @@
 //! Stories of the notes editor.
 
+use egui::Ui;
 use waraq_ui::contract::{Props as _, Show as _};
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
 
 use super::{NotesEditor, NotesParagraph, NotesRun, NotesText};
 use crate::lists::ListMarker;

@@ -1,6 +1,9 @@
 //! The tab strip's keys, drags and drops, and a tab's close button, which the tab declares as a part while it is a
 //! member of the strip's run.
 
+use egui::{Key, Modifiers, Pos2, Rect, Ui};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::{SelectionChange, keyed};
 use waraq_ui::contract::{CollectionEvent, Role, ShowCollection as _};
 use waraq_ui::runtime::egui::access::AccessTree;
@@ -8,9 +11,6 @@ use waraq_ui::tabs::{DocumentTabLook, Tab, TabKind, TabRole, TabStrip};
 use waraq_ui::testing::focus::AccessActionKind;
 use waraq_ui::testing::pointer::{moved, press, release, secondary};
 use waraq_ui::testing::{Fixture, Frames, trial};
-use egui::{Key, Modifiers, Pos2, Rect, Ui};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 const TITLES: [&str; 3] = ["One", "Two", "Three"];
 

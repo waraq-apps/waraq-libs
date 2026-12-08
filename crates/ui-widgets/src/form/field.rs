@@ -7,9 +7,9 @@ use crate::display::{Shade, Text};
 use crate::runtime::access::Access;
 use crate::runtime::env::Label;
 use crate::style::{ComponentStyle, StyleCx, TypeRole};
+use egui::{Response, Ui};
 use waraq_behavior::{Metrics, Sense};
 use waraq_theme::variant::Tone;
-use egui::{Response, Ui};
 
 /// The text under a field's control.
 #[derive(Clone, Debug, PartialEq)]

@@ -2,10 +2,10 @@
 
 use std::sync::LazyLock;
 
+use egui::Ui;
 use waraq_theme::Srgba;
 use waraq_ui::contract::Show as _;
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
 
 use super::{ColorWarning, ColorWarningArrangement, ColorWarningChip};
 

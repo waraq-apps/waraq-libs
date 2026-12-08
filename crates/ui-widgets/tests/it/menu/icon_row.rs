@@ -1,6 +1,9 @@
 //! `MenuIconRow`: a row of icons inside a vertical menu is one stop for Up and Down, Left and Right move between its
 //! icons, a disabled icon takes neither focus nor a press, and a pick closes the menu.
 
+use egui::{Id, Key, Modifiers};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::{IconId, PartRef};
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{Show as _, ShowContainer as _, Trigger};
@@ -8,9 +11,6 @@ use waraq_ui::menu::{Menu, MenuIcon, MenuIconRow, MenuItem};
 use waraq_ui::runtime::focus::{FocusTarget, request};
 use waraq_ui::testing::focus::AccessActionKind;
 use waraq_ui::testing::{Fixture, pointer, trial};
-use egui::{Id, Key, Modifiers};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 /// The ids the menu's rows had in the latest pass that showed them.
 #[derive(Clone, Copy, Default)]

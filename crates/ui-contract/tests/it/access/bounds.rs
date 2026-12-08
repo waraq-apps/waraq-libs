@@ -1,12 +1,12 @@
 //! `runtime::access::bounds`: the rect automation clicks hides what the access tree hides.
 
+use egui::{Rect, Response, Ui, Vec2};
+use std::cell::Cell;
 use waraq_ui::contract::{Common, Component, Container, ContainerProps, Cx, Mount, Overlay, Props as _, Role, Show as _, ShowContainer as _};
 use waraq_ui::runtime::access::bounds;
 use waraq_ui::style::StyleCx;
 use waraq_ui::testing::{Frames, trial};
 use waraq_ui_test_kit::contract::PlainStyle;
-use egui::{Rect, Response, Ui, Vec2};
-use std::cell::Cell;
 
 /// A button-like leaf with a fixed size.
 #[derive(waraq_ui::contract::Component)]

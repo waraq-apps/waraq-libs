@@ -3,9 +3,9 @@
 use super::{
     Condition, ConditionBuilder, ConditionFields, ConditionGroup, ConditionItem, ConditionKind, ConditionLayout, ConditionValue, Join, Match,
 };
+use egui::Ui;
 use waraq_ui::pickers::PickedDate;
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
 
 /// Three fields: a name, a rating and a capture date.
 struct Photos;

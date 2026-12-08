@@ -304,8 +304,8 @@ impl DragWarp {
 mod tests {
     use super::*;
     use crate::press::{PointerButton, PressStart};
-    use waraq_keymap::Mods;
     use emath::{Vec2, pos2};
+    use waraq_keymap::Mods;
 
     #[test]
     fn pointer_modifier_policy_preserves_defaults_and_raw_modifiers() {

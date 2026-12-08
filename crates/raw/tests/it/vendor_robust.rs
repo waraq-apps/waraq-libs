@@ -1,9 +1,9 @@
 //! Malformed maker raw files must decode to an error, never panic: every truncation and random mutations of one
 //! small synthetic file per maker layout.
 
+use proptest::prelude::*;
 use waraq_tiff::tags as t;
 use waraq_tiff::{ByteOrder, IfdBuilder, ImageData, TiffWriter, Value};
-use proptest::prelude::*;
 
 const W: u32 = 32;
 const H: u32 = 8;

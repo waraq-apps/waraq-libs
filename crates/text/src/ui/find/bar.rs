@@ -1,5 +1,6 @@
 //! The find bar: Acrobat's Cmd+F bar over a document.
 
+use egui::{Response, Ui};
 use waraq_behavior::IconId;
 use waraq_ui::buttons::{Button, IconButton};
 use waraq_ui::contract::{Bind, BodyCx, Commands as _, Entry, Outcome as _, Props as _, Show as _, ShowContainer as _, Trigger, clicked};
@@ -10,7 +11,6 @@ use waraq_ui::runtime::access::PopupKind;
 use waraq_ui::runtime::env::{Env, Units};
 use waraq_ui::runtime::focus::{self, FocusTarget};
 use waraq_ui::text::TextField;
-use egui::{Response, Ui};
 
 use super::{FindLabels, FindRequest};
 use crate::find::{FindMatches, FindOptions};

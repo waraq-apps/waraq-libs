@@ -2,10 +2,10 @@
 
 use std::path::PathBuf;
 
+use serde_json::{Value, json};
 use waraq_automation::files::pick_method;
 use waraq_host::{Files, NoPickFiles, PickRequest, Picked, ScriptedFiles};
 use waraq_ui::testing::trial;
-use serde_json::{Value, json};
 
 fn call(files: &dyn Files, params: Value) -> Result<Value, String> {
     pick_method(files, "ui.pick", &params).expect("ui.pick is the pick method")

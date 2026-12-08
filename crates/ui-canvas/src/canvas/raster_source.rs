@@ -2,8 +2,8 @@
 //! reads by.
 
 use crate::primitives::Revision;
-use waraq_behavior::PixelSize;
 use egui::ColorImage;
+use waraq_behavior::PixelSize;
 
 /// A rectangle of whole document pixels, `x0..x1` by `y0..y1` (exclusive ends).
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]

@@ -3,6 +3,7 @@
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
+use egui::{Pos2, Rect, Shape, Vec2, pos2, vec2};
 use waraq_behavior::kurbo::{Point, Rect as DocRect, Size};
 use waraq_behavior::{Axis, CanvasView};
 use waraq_ui::canvas::{Canvas, CanvasScrollbars, NavigationOptions, RotateView, Rulers, canvas_space};
@@ -11,7 +12,6 @@ use waraq_ui::runtime::access::Role;
 use waraq_ui::runtime::env::Label;
 use waraq_ui::testing::input::slop;
 use waraq_ui::testing::{Fixture, pointer, trial};
-use egui::{Pos2, Rect, Shape, Vec2, pos2, vec2};
 
 /// The view's rect in the fixture, in points.
 const VIEW: Rect = Rect::from_min_max(Pos2::new(0.0, 0.0), Pos2::new(400.0, 300.0));

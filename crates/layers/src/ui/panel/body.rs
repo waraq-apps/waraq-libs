@@ -9,6 +9,7 @@ pub(in crate::ui::panel) use map::start_rename;
 pub(in crate::ui::panel) use rows::{LayerRows, ToggleSweeps, reveal_plan, thumb_click_replaces_select};
 use rows::{RevealPlan, list_selection};
 
+use egui::Ui;
 use waraq_behavior::{ColumnWidth, CopyKeys, IconId};
 use waraq_keymap::Mods;
 use waraq_ui::contract::{
@@ -16,7 +17,6 @@ use waraq_ui::contract::{
 };
 use waraq_ui::list::List;
 use waraq_ui::runtime::env::Label;
-use egui::Ui;
 
 use super::Session;
 use super::context::PanelContext;

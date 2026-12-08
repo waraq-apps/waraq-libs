@@ -1,10 +1,10 @@
 //! The search of a TreePicker's popup lists the items whose path holds every typed word, across closed folders.
 
+use egui::{Key, Modifiers, Ui};
 use waraq_ui::contract::{Role, Show as _};
 use waraq_ui::pickers::{TreeEntry, TreePicker};
 use waraq_ui::testing::access::name;
 use waraq_ui::testing::{Fixture, Story, StoryData, StoryOutput, trial};
-use egui::{Key, Modifiers, Ui};
 
 /// A picker over two folders in Archive, with nothing picked.
 fn picker(ui: &mut Ui, data: &mut StoryData) -> StoryOutput {

@@ -7,9 +7,9 @@ use crate::primitives::Wrap;
 use crate::runtime::commands::CommandRef;
 use crate::runtime::env::{Env, Label};
 use crate::style::TypeRole;
+use egui::{Response, Ui};
 use waraq_behavior::IconId;
 use waraq_theme::variant::Tone;
-use egui::{Response, Ui};
 
 /// A message for the status bar and its tone. A component with something to say in the status bar reports this in
 /// its output; the host keeps the newest one and shows it as the last member of its status bar's body.

@@ -5,12 +5,12 @@ use super::{ArtboardEvent, ArtboardItem, ArtboardRules, ArtboardToolWords, Board
 use crate::geometry::artboard::drawn_rect;
 use crate::ui::add_beside::AddSide;
 use crate::ui::slice::Run;
+use egui::Pos2;
 use waraq_behavior::kurbo::{Point, Rect};
 use waraq_behavior::{CancelReason, Cursor, CursorIcon, GestureId};
 use waraq_keymap::Mods;
 use waraq_ui::canvas::{CanvasTool, ToolAccess, ToolAction, ToolClaims, ToolContext, ToolKey, ToolPath, ToolPointer};
 use waraq_ui::primitives::{Draw, PaintShape, StrokeWidth};
-use egui::Pos2;
 
 /// The Artboard tool. The app owns the value, sets the snapshot (boards, selection, rules) each pass, hands it to
 /// `ToolHost::run` and drains [`take_events`](Self::take_events). The tool never changes the document.

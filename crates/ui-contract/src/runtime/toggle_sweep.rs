@@ -7,8 +7,8 @@
 
 use std::sync::Arc;
 
-use waraq_behavior::{PointerButton, PointerEvent, PressPhase, PressStart};
 use egui::{Context, Id, IdSet, Pos2, Rect};
+use waraq_behavior::{PointerButton, PointerEvent, PressPhase, PressStart};
 
 use crate::runtime::egui::{areas, pass, sizing};
 use crate::runtime::frame::{PerViewport, Stored};

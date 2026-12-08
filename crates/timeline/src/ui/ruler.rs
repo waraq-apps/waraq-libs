@@ -4,6 +4,8 @@
 #[cfg(feature = "suite")]
 pub(crate) mod stories;
 
+use egui::{CornerRadius, Pos2, Rect, Response, Vec2};
+use std::ops::Deref;
 use waraq_behavior::{Axis, CursorIcon, HitLevel, HitPriority, Metrics, NavMove, PartKey, PointerButton, PressPhase, RulerUnits, Sense, Ticks};
 use waraq_ui::canvas::{Rulers, StepLadder, TickRule};
 use waraq_ui::contract::Remember as _;
@@ -15,8 +17,6 @@ use waraq_ui::primitives::{PaintShape, RulerFace, StrokeWidth, TextRun, Tick as 
 use waraq_ui::runtime::env::Label;
 use waraq_ui::runtime::focus::{ActivateKeys, KeyUse};
 use waraq_ui::style::{ComponentStyle, FocusLook, Stateful, StyleColor, StyleCx, TextLook, TypeRole, UiTokens};
-use egui::{CornerRadius, Pos2, Rect, Response, Vec2};
-use std::ops::Deref;
 
 use super::DragEvent;
 use super::view::{TimeAxis, time_axis};

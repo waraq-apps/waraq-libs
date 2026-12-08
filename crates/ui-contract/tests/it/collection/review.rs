@@ -2,12 +2,12 @@
 //! a press that shares its frame with a wheel scroll.
 
 use super::kit::{Count, Dismissed, List, ROW_H, Row};
+use egui::{Pos2, Rect, Ui, Vec2};
+use std::cell::RefCell;
 use waraq_behavior::Selection;
 use waraq_ui::contract::{Bind, CollectionEvent, CollectionResponse, Props as _, SelectMode, ShowCollection as _};
 use waraq_ui::testing::layout::in_region;
 use waraq_ui::testing::{Frames, pointer, trial};
-use egui::{Pos2, Rect, Ui, Vec2};
-use std::cell::RefCell;
 
 const VIEW: Vec2 = Vec2::new(300.0, 200.0);
 const ORIGIN: Pos2 = Pos2::new(10.0, 10.0);

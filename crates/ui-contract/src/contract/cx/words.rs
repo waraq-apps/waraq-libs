@@ -7,8 +7,8 @@ use super::measure::MeasureCx;
 use crate::contract::Component;
 use crate::primitives::ContentPainterCx;
 use crate::runtime::env::Label;
-use waraq_i18n::{Format, WordSet};
 use std::sync::Arc;
+use waraq_i18n::{Format, WordSet};
 
 /// The label a component shows and the built-in text it reads (chapter 19).
 pub trait WordSetCx {

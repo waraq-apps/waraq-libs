@@ -6,11 +6,11 @@
 //! remember. The offer is made only when the user has no shortcut overrides of their own and the set changes at
 //! least one shortcut; every outcome is remembered so a later launch never asks again.
 
+use serde::{Deserialize, Serialize};
 use waraq_keymap::{ForeignSet, ImportOptions, ImportPlan, Keymap, plan};
 use waraq_ui::dialog::{DialogId, DialogResult, DialogStack, Prompt, StackDialog, dialog_id};
 use waraq_ui::runtime::env::Env;
 use waraq_ui::sections::{DialogRole, FooterButton};
-use serde::{Deserialize, Serialize};
 
 /// What the app's preferences remember about the offer, under its own key.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]

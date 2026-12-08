@@ -6,6 +6,7 @@ use crate::geometry::artboard::drawn_rect;
 use crate::geometry::slice::HANDLES;
 use crate::ui::add_beside::AddSide;
 use crate::ui::slice::{Run, cancel_reason, handle_point, snapped_move, whole};
+use egui::{CornerRadius, Pos2, Rect, Response, Vec2};
 use waraq_behavior::kurbo::{Point, Rect as DocRect, Vec2 as DocVec};
 use waraq_behavior::{
     Axis, CursorIcon, GestureId, HitLevel, HitPriority, HitShape, Intent, Metrics, NavShape, PartKey, PointerButton, PressPhase, Roving, Sense,
@@ -21,7 +22,6 @@ use waraq_ui::primitives::{PaintShape, StrokeWidth};
 use waraq_ui::runtime::env::Label;
 use waraq_ui::runtime::focus::KeyUse;
 use waraq_ui::style::{ComponentStyle, Flags, HandleLook, StyleCx};
-use egui::{CornerRadius, Pos2, Rect, Response, Vec2};
 
 /// Insert on a focused board adds one beside it, on the right.
 const INSERT: Chord = Chord::plain(Key::Insert);

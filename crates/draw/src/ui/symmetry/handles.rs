@@ -3,6 +3,7 @@
 use super::HANDLE_SHARE;
 use super::menu::SymmetryWords;
 use super::model::{Symmetry, TURN_STEP_DEGREES};
+use egui::{Pos2, Rect, Response, Vec2};
 use waraq_behavior::kurbo::{Point, Size};
 use waraq_behavior::{
     Axis, Cursor, CursorIcon, CursorPriority, HitLevel, HitPriority, HitShape, Intent, Metrics, NavShape, PartKey, PointerButton, PressPhase, Roving,
@@ -16,7 +17,6 @@ use waraq_ui::contract::{
 use waraq_ui::runtime::env::Label;
 use waraq_ui::runtime::focus::{FocusShape, KeyUse};
 use waraq_ui::style::{ComponentStyle, StyleCx};
-use egui::{Pos2, Rect, Response, Vec2};
 
 /// The parts: `SYMMETRY.at(CENTRE)` and `SYMMETRY.at(HANDLE)`.
 pub(super) const SYMMETRY: PartKey = PartKey::new("symmetry");

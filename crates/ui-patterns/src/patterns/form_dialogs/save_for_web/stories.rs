@@ -7,10 +7,10 @@ use super::{
 use crate::primitives::TextureCache;
 use crate::runtime::env::Label;
 use crate::testing::{Drive, StoryData, StoryOutput, story};
-use waraq_behavior::PixelSize;
 use egui::load::SizedTexture;
 use egui::{Color32, ColorImage, Rect, Ui, Vec2, pos2};
 use std::sync::OnceLock;
+use waraq_behavior::PixelSize;
 
 /// The picture's size in pixels.
 const PICTURE: [usize; 2] = [360, 240];

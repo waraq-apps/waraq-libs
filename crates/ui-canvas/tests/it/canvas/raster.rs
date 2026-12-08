@@ -1,5 +1,9 @@
 //! `RasterDisplay` and `Thumbnails`: what is read again, the detail plan, the fit maths and the request rules.
 
+use egui::{Color32, ColorImage, Mesh, PaintCallback, Pos2, Rect, Shape, TextureId, Vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
+use std::sync::Arc;
 use waraq_behavior::geometry::quad::Homography;
 use waraq_behavior::kurbo::{Point, Rect as Rect64};
 use waraq_behavior::{CanvasView, PixelSize};
@@ -9,10 +13,6 @@ use waraq_ui::contract::{Show as _, ShowContainer as _};
 use waraq_ui::primitives::{Checker, Revision};
 use waraq_ui::style::DataColor;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Color32, ColorImage, Mesh, PaintCallback, Pos2, Rect, Shape, TextureId, Vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
-use std::sync::Arc;
 
 /// The canvas the display is shown in, in points.
 const CANVAS: Vec2 = Vec2::new(800.0, 600.0);

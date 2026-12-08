@@ -1,15 +1,15 @@
 //! `SplitViews`: the panes of the arrangements in reading order, the divider lists that do not fit, the dividers'
 //! bounds and spans as the pointer drags them, and the document tabs dropped on the views.
 
+use egui::{Pos2, Rect, Vec2};
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_behavior::PartKey;
 use waraq_ui::canvas::{PanePress, SplitAt, SplitLayout, SplitViews, TabDrop, TabDropTarget};
 use waraq_ui::contract::{Bind, Show as _, ShowContainer as _};
 use waraq_ui::runtime::env::Direction;
 use waraq_ui::tabs::{DocumentTab, DocumentTabs, DocumentTabsEvent};
 use waraq_ui::testing::{Fixture, Story, StoryData, StoryOutput, trial};
-use egui::{Pos2, Rect, Vec2};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 /// The area the geometry rows lay out in, in points.
 const FULL: Rect = Rect::from_min_max(Pos2::new(0.0, 0.0), Pos2::new(600.0, 400.0));

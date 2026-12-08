@@ -29,11 +29,11 @@
 //! # }
 //! ```
 
+use std::sync::Arc;
 use waraq_behavior::geometry::Constraint;
 use waraq_behavior::kurbo::{Point, Rect, Vec2};
 use waraq_behavior::{Axis, CancelReason, EditEvent, GestureId, Mixed};
 use waraq_keymap::Mods;
-use std::sync::Arc;
 
 pub(crate) mod bar;
 pub(crate) mod dialogs;

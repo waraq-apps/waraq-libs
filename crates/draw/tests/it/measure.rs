@@ -1,5 +1,7 @@
 //! The Ruler: its line model, the options bar, the handles and the tool, and the distances between boxes.
 
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_behavior::kurbo::{self, Point, Rect};
 use waraq_behavior::{Axis, CancelReason, CanvasView, EditEvent};
 use waraq_draw::ui::measure::{MIN_LINE, RulerLine, RulerOverlay, RulerTool, box_distances};
@@ -7,8 +9,6 @@ use waraq_ui::canvas::{CanvasTool, ToolAction, ToolContext, ToolKey, ToolPath, T
 use waraq_ui::contract::{Bind, Show as _};
 use waraq_ui::primitives::Draw;
 use waraq_ui::testing::{ToolFixture, trial};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 /// Boxes apart on one axis give one gap, overlapping boxes the distances between like edges, diagonal boxes a line
 /// through the first box's centre with dashed extensions of the second box's edges, a box inside another four

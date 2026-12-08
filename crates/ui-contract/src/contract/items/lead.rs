@@ -5,11 +5,11 @@ use crate::contract::collection::{CollectionEvent, HoverLead, LeadOnOpen, LeadSo
 use crate::contract::{Collection, Cx};
 use crate::runtime::memory::sub;
 use crate::runtime::{drag, pointer};
-use waraq_behavior::{Flow, ItemLayout, PointerEvent, SelectionChange, SelectionModel, Sense};
-use waraq_keymap::Mods;
 use egui::{Context, Id, Pos2, Rect, Vec2};
 use std::any::TypeId;
 use std::collections::HashSet;
+use waraq_behavior::{Flow, ItemLayout, PointerEvent, SelectionChange, SelectionModel, Sense};
+use waraq_keymap::Mods;
 
 /// With more rows than this in a Shift+Cmd range, the selected keys are looked up in a set; with fewer, each row
 /// searches the selected keys.

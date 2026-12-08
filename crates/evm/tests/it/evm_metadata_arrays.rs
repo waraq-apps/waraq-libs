@@ -1,5 +1,5 @@
-use waraq_evm as evm;
 use serde_json::json;
+use waraq_evm as evm;
 
 /// Unrelated three-integer arrays stay arrays while compiler versions stay readable.
 #[test]

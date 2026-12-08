@@ -2,8 +2,8 @@
 //! pointer warp, monitors). egui-free. `SystemWindows` is the running platform's, `FakeSystem` the scripted
 //! implementation for tests.
 
-use waraq_behavior::Monitor;
 use std::sync::Mutex;
+use waraq_behavior::Monitor;
 
 /// The mouse buttons the OS reports down, with no egui types.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]

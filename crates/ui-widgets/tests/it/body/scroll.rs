@@ -1,6 +1,10 @@
 //! A scrolling body: the wheel and the thumb move it in the frame that carries them, and its content size and
 //! scroll offset follow the content.
 
+use egui::{Id, Pos2, Rect, Ui, Vec2};
+use std::cell::{Cell, RefCell};
+use std::collections::BTreeMap;
+use std::rc::Rc;
 use waraq_behavior::{ColumnWidth, PartKey};
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{Bind, ContainerProps, MemoProps, MemoView, Props as _, Scroll, Show as _, ShowContainer as _, Sizing, Trigger};
@@ -12,10 +16,6 @@ use waraq_ui::testing::text::widget_id;
 use waraq_ui::testing::{Fixture, Frames, MemoRun, last_frame_memo_runs, pointer, trial};
 use waraq_ui::text::TextField;
 use waraq_ui_test_kit::body::Slab;
-use egui::{Id, Pos2, Rect, Ui, Vec2};
-use std::cell::{Cell, RefCell};
-use std::collections::BTreeMap;
-use std::rc::Rc;
 
 const LINE: Vec2 = Vec2::new(100.0, 20.0);
 /// Positions that should coincide, and a looser bound for positions that follow a drag.

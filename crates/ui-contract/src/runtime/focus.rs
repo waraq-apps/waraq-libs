@@ -19,16 +19,16 @@ use crate::runtime::egui::memory::FastMap;
 use crate::runtime::frame::PerViewport;
 use crate::runtime::inspect;
 use crate::style::log_once;
-use waraq_behavior::{DocKey, OwnerClass, PartRef};
 use egui::{Context, Id, IdSet, ViewportId};
 use smallvec::SmallVec;
 use std::fmt;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicU64, Ordering};
+use waraq_behavior::{DocKey, OwnerClass, PartRef};
 
 pub use crate::runtime::keys::Intents;
-pub use waraq_behavior::{Letters, Roving};
 pub use policy::{ActivateKeys, EditSet, EndKey, EnterRule, FocusPolicy, FocusRequest, FocusTarget, Initial, KeepKeys, KeyUse, NudgeMods, TabReach};
+pub use waraq_behavior::{Letters, Roving};
 
 /// The shape the focus ring takes around a part.
 #[derive(Clone, Debug, PartialEq)]

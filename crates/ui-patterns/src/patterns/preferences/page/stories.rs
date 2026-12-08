@@ -3,8 +3,8 @@
 use super::PreferencesLayout;
 use crate::patterns::preferences::{PageSpec, PrefValue, PreferencesModel, PreferencesPage, PreferencesState, RowKind, RowSpec};
 use crate::testing::{Drive, StoryData, StoryOutput, story};
-use waraq_theme::Rgba;
 use egui::Ui;
+use waraq_theme::Rgba;
 
 /// Settings that change as soon as a row does: a model with no draft, as an options page keeps.
 #[derive(Clone, Debug, PartialEq)]

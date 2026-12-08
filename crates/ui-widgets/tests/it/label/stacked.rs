@@ -1,12 +1,12 @@
 //! A group whose label column is too wide for its room puts every row's control under its label: the rows measured
 //! before the widest label take the stacked height too.
 
+use egui::{Rect, Vec2};
 use waraq_theme::Size;
 use waraq_ui::contract::{Bind, Show as _, ShowContainer as _};
 use waraq_ui::form::{Field, FieldGroup};
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui::text::NumberField;
-use egui::{Rect, Vec2};
 
 /// How far two edges may differ and still line up, in points.
 const SLACK: f32 = 0.5;

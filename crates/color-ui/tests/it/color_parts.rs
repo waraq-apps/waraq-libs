@@ -3,6 +3,7 @@
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
+use egui::{Event, Id, Key, Modifiers, Pos2, Rect, Ui, pos2, vec2};
 use waraq_behavior::kurbo::{Point, Size};
 use waraq_behavior::{CancelReason, CanvasView, EditEvent, PointerButton};
 use waraq_color_ui::AreaMode;
@@ -18,7 +19,6 @@ use waraq_ui::primitives::Draw;
 use waraq_ui::runtime::overlay::CloseReason;
 use waraq_ui::testing::focus::AccessActionKind;
 use waraq_ui::testing::{Fixture, Story, StoryData, StoryOutput, trial};
-use egui::{Event, Id, Key, Modifiers, Pos2, Rect, Ui, pos2, vec2};
 
 fn within(a: f32, b: f32) -> bool {
     (a - b).abs() < 1e-3

@@ -1,5 +1,10 @@
 //! Save for Web on a `DialogHost`: slice selection, palette edits and the animation clock.
 
+use egui::load::SizedTexture;
+use egui::{Key, Modifiers, Pos2, Rect, Vec2, pos2, vec2};
+use std::cell::RefCell;
+use std::path::PathBuf;
+use std::rc::Rc;
 use waraq_behavior::PixelSize;
 use waraq_theme::Srgba;
 use waraq_ui::contract::Bind;
@@ -9,11 +14,6 @@ use waraq_ui::patterns::form_dialogs::{
     WebPictures, WebPreset, WebSlice, WebSlices, WebVariant,
 };
 use waraq_ui::testing::{Fixture, trial};
-use egui::load::SizedTexture;
-use egui::{Key, Modifiers, Pos2, Rect, Vec2, pos2, vec2};
-use std::cell::RefCell;
-use std::path::PathBuf;
-use std::rc::Rc;
 
 /// The seconds one Fixture frame adds to the clock.
 const FRAME: f64 = 1.0 / 60.0;

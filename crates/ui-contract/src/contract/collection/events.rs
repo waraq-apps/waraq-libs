@@ -2,8 +2,8 @@
 
 use super::drops::{DropAt, DropPayload};
 use super::props::LeadSource;
-use waraq_behavior::{ColumnKey, DropOperation, EditEvent, PartRef, SelectionChange};
 use egui::{Id, Pos2, Vec2};
+use waraq_behavior::{ColumnKey, DropOperation, EditEvent, PartRef, SelectionChange};
 
 /// A committed rename.
 #[derive(Clone, Debug, PartialEq, Eq)]

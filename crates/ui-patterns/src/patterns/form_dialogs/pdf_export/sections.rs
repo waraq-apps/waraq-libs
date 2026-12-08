@@ -14,13 +14,13 @@ use crate::runtime::env::{Label, LengthUnits, UnitKind, Units};
 use crate::sections::{HeaderStrength, Section};
 use crate::style::TypeRole;
 use crate::text::{LinkMode, LinkedFields, NumberField, TextField};
+use egui::Ui;
+use std::ops::RangeInclusive;
 use waraq_behavior::Mixed;
 use waraq_pdf::settings::{
     Choice, ColorConversion, Compatibility, DOCUMENT_CMYK, Downsample, Encryption, ImageCodec, ImageCompression, PdfSettings, Standard,
 };
 use waraq_theme::variant::Tone;
-use egui::Ui;
-use std::ops::RangeInclusive;
 
 /// Trim mark weights the Trim mark weight list offers, in points.
 const WEIGHTS: [f64; 3] = [0.125, 0.25, 0.5];

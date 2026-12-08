@@ -1,7 +1,7 @@
 //! The stop bar's marker vocabulary: [`StopRef`] and [`StopColor`].
 
-use waraq_ui::runtime::requests::ColorRequest;
 use egui::Rect;
+use waraq_ui::runtime::requests::ColorRequest;
 
 use crate::gradient::StopRow;
 

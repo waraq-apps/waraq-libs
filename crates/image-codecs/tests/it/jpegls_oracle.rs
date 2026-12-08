@@ -6,9 +6,9 @@
 //!   cannot decode 16-bit RGB JPEG-LS, so that case is only round-tripped through our own decoder);
 //! - ffmpeg writes RGB line-interleaved, which is reported as unsupported.
 
-use waraq_image_codecs::{ChannelLayout, CodecError, EncodeOptions, Format, Image, SampleType, decode, encode};
 use std::path::Path;
 use std::process::Command;
+use waraq_image_codecs::{ChannelLayout, CodecError, EncodeOptions, Format, Image, SampleType, decode, encode};
 
 const W: u32 = 66;
 const H: u32 = 40;

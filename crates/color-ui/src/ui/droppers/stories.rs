@@ -1,8 +1,8 @@
 //! Stories of `DropperButton`.
 
 use super::{DropperButton, DropperKind};
-use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
 use egui::Ui;
+use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
 
 fn button(ui: &mut Ui, data: &mut StoryData, kind: DropperKind, armed: bool) -> StoryOutput {
     let (armed, armed_at) = data.value_at("armed", armed);

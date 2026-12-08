@@ -4,6 +4,7 @@
 
 use std::cell::Cell;
 
+use egui::{Pos2, Rect, Response, Vec2};
 use waraq_behavior::{DisplayOrder, Flow, Insets, ItemSource, Proposal, Selection, SpanLayout};
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{
@@ -14,7 +15,6 @@ use waraq_ui::display::Progress;
 use waraq_ui::primitives::TextRun;
 use waraq_ui::runtime::env::Label;
 use waraq_ui::style::{ComponentStyle, Metrics, Stateful, StyleCx, TextLook, TypeRole, Variant};
-use egui::{Pos2, Rect, Response, Vec2};
 
 use super::DetailsWords;
 use crate::FaceInfo;

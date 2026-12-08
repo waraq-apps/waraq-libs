@@ -2,10 +2,10 @@
 #![forbid(unsafe_code)]
 //! The clean-room MCMAT v3 source archive. Applications interpret the SBS entry graph.
 
-use waraq_zip::{Archive, Compression, Writer};
 use serde::Deserializer;
 use serde::de::{IgnoredAny, MapAccess, Visitor};
 use std::collections::{BTreeMap, BTreeSet};
+use waraq_zip::{Archive, Compression, Writer};
 
 pub const VERSION: u32 = 3;
 pub const MANIFEST_ENTRY: &str = "material.json";

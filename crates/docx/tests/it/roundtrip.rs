@@ -1,7 +1,7 @@
 //! Round-trip tests: build documents programmatically → write → read → compare.
 
-use waraq_wordmodel::fill::Fill;
 use std::sync::Arc;
+use waraq_wordmodel::fill::Fill;
 
 use waraq_wordmodel::numbering::ListKind;
 use waraq_wordmodel::para::{Anchor, Float, FloatAlign, NoteKind, ShapeKind, Wrap};

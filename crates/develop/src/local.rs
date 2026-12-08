@@ -1,10 +1,10 @@
 //! Scene-linear preparation: white balance + exposure, and the spatial planes the per-pixel stage
 //! needs (edge-aware base layer for highlights/shadows, clarity/texture bands, dehaze veil).
 
+use std::sync::Arc;
 use waraq_color_transform::cct::{temp_tint_to_xy, wb_matrix as wb_matrix_checked, xy_to_temp_tint};
 use waraq_color_transform::{BRADFORD, Mat3, REC2020, RgbSpace, Xy};
 use waraq_develop_model::{DevelopSettings, LocalAdjustments, Mask, Process, WbMode, WbScale};
-use std::sync::Arc;
 
 use crate::colorops::luminance_2020;
 use crate::raster::blur::{gauss_taps, gaussian};

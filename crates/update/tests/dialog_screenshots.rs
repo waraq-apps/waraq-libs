@@ -5,12 +5,12 @@
 
 use std::path::PathBuf;
 
+use egui::Theme;
+use egui_kittest::Harness;
 use waraq_update::dialog::{CheckResultDialog, StartupPrompt};
 use waraq_update::release::Release;
 use waraq_update::suite::PHOTOWARAQ;
 use waraq_update::updater::Status;
-use egui::Theme;
-use egui_kittest::Harness;
 
 fn fonts(ctx: &egui::Context) {
     let mut defs = egui::FontDefinitions::default();

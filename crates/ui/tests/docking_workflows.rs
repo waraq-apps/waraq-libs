@@ -3,12 +3,12 @@
 
 use std::{collections::BTreeMap, path::PathBuf};
 
+use egui::{Color32, Context, Event, FullOutput, Id, Modifiers, PointerButton, Pos2, RawInput, Rect, Stroke, pos2, vec2};
+use egui_kittest::{TestRenderer, wgpu::WgpuTestRenderer};
 use waraq_ui::{
     docking::{Action, DockArea, DockStyle, Floating, Layout, Node, Permissions},
     layout::{SplitAxis, SplitSize},
 };
-use egui::{Color32, Context, Event, FullOutput, Id, Modifiers, PointerButton, Pos2, RawInput, Rect, Stroke, pos2, vec2};
-use egui_kittest::{TestRenderer, wgpu::WgpuTestRenderer};
 
 const CANVAS: u32 = 0;
 const LAYERS: u32 = 1;
@@ -263,9 +263,9 @@ fn floating_brushes_merge_detach_and_redock_through_real_pointer_input() {
 /// command, then writes and reads back unchanged.
 #[cfg(all(feature = "serde", feature = "testing"))]
 mod v1_fixtures {
-    use waraq_ui::docking::{DockCommand, DockContent, Hit, Layout, Node, Permissions, ResizeEdge, Side, testing::DockDriver};
     use egui::{Pos2, Rect, pos2};
     use serde_json::{Value, json};
+    use waraq_ui::docking::{DockCommand, DockContent, Hit, Layout, Node, Permissions, ResizeEdge, Side, testing::DockDriver};
 
     struct Content;
 

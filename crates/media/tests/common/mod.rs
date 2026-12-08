@@ -2,10 +2,10 @@
 //! fixtures and ffprobe queries the container tests share.
 #![allow(dead_code)]
 
-pub use waraq_media_testkit::*;
 use serde_json::Value;
 use std::path::{Path, PathBuf};
 use std::process::Command;
+pub use waraq_media_testkit::*;
 
 /// Fixtures of the `isobmff` tests.
 pub fn fixture_dir() -> PathBuf {

@@ -23,6 +23,7 @@ use std::ops::Range;
 use std::rc::Rc;
 use std::sync::{Arc, OnceLock};
 
+use kurbo::Rect;
 use waraq_pdf::interpret::TransformExt as _;
 use waraq_pdf::syntax::Pdf;
 use waraq_pdf::syntax::object::dict::keys::{ART_BOX, BLEED_BOX, OUTPUT_INTENTS, TRIM_BOX};
@@ -37,7 +38,6 @@ use waraq_pdf::write::backend::pdf::PdfDocument;
 use waraq_pdf::write::print::{self as print_settings, PrintColor};
 use waraq_pdf::write::{self as pdf_write, Metadata, Writer};
 use waraq_pdf::{OpenError, open_slice};
-use kurbo::Rect;
 
 use super::pdf::{ReadColor, ReadError, ReadOptions, read_color, read_page_in};
 use super::raster::{FlattenPageReport, Rasterizer};

@@ -34,8 +34,8 @@ mod model;
 pub mod testing;
 
 pub use content::read_content;
-pub use waraq_sheet::{CellError, CellRef, MAX_COLS, MAX_ROWS, Range, Value};
 pub use model::{Cell, Sheet, ValueType, Workbook, date_serial, duration_days};
+pub use waraq_sheet::{CellError, CellRef, MAX_COLS, MAX_ROWS, Range, Value};
 
 /// Why a spreadsheet could not be read.
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]

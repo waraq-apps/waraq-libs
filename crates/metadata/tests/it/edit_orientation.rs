@@ -1,7 +1,7 @@
 //! Orientation in Exif and XMP blocks: read, and rewritten to 1 in place.
 
-use waraq_metadata::edit::*;
 use proptest::prelude::{any, prop_assert, prop_assert_eq, proptest};
+use waraq_metadata::edit::*;
 
 /// A minimal EXIF (TIFF-structured) block: a filler tag, then Orientation.
 fn exif(o: u32, big: bool, long: bool) -> Vec<u8> {

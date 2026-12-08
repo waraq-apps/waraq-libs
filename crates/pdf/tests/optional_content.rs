@@ -16,8 +16,8 @@ use backend::page::PageSettings;
 use backend::paint::Fill;
 use backend::surface::Surface;
 use backend::tagging::ContentTag;
-use waraq_pdf::write::{self, Metadata, WriteError, Writer, backend};
 use hayro_syntax::object::{Array, Dict, Name, Stream, String as PdfString};
+use waraq_pdf::write::{self, Metadata, WriteError, Writer, backend};
 
 const NOTES: &str = "注記";
 

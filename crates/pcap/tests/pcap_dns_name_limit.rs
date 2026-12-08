@@ -1,8 +1,8 @@
 #[path = "support/mod.rs"]
 mod support;
 
-use waraq_pcap::{Dns, decode};
 use support::{ipv4_pkt, udp};
+use waraq_pcap::{Dns, decode};
 
 fn query(last: usize, compressed: bool) -> Dns {
     let mut msg = vec![0, 1, 1, 0, 0, if compressed { 2 } else { 1 }, 0, 0, 0, 0, 0, 0];

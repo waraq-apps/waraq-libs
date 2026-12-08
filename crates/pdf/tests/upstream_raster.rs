@@ -1,12 +1,12 @@
 //! Portable regressions adapted from PdfWaraq 7437bde378f43856eada40af25b983812e615e8a and
 //! a2ec27b4775f53c40cad3456936d9406611e3a8d (MIT OR Apache-2.0).
 #![cfg(feature = "raster")]
+use std::sync::Arc;
 use waraq_pdf::interpret::InterpreterSettings;
 use waraq_pdf::{
     open_slice,
     raster::{self, Options, RenderCache},
 };
-use std::sync::Arc;
 
 struct Pixels {
     width: u32,
@@ -1059,11 +1059,11 @@ mod default_color_spaces {
 /// which draws red as blue; they have the same length.
 mod icc_profile_cache {
     use super::default_color_spaces::{BLUE, RED, assert_near, colors, page_pdf, profile_stream, rgb_profile};
+    use kurbo::{Affine, BezPath, Rect};
     use waraq_pdf::interpret::{
         BlendMode, ClipPath, Context, Device, GlyphDrawMode, Image, InterpreterCache, InterpreterSettings, Paint, PathDrawMode, SoftMask,
         TransformExt, font::Glyph,
     };
-    use kurbo::{Affine, BezPath, Rect};
 
     /// An `/ICCBased` space whose profile stream is written directly in the space's array, not
     /// as an object of its own: the profile as ASCIIHex digits, each a token of its own, in

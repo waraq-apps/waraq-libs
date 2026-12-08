@@ -3,10 +3,10 @@
 //! Hap encoder here, so the oracle is one-way: it decodes the frames our encoder writes, in an AVI
 //! file, to the pictures our decoder returns.
 
-use waraq_media::avi::{AviWriter, MuxOptions, StreamSpec, VideoSpec};
-use waraq_video::hap::{Decoder, Encoder, Error, Image, TextureFormat, Variant};
 use std::path::Path;
 use std::process::Command;
+use waraq_media::avi::{AviWriter, MuxOptions, StreamSpec, VideoSpec};
+use waraq_video::hap::{Decoder, Encoder, Error, Image, TextureFormat, Variant};
 
 fn xorshift(seed: &mut u32) -> u32 {
     *seed ^= *seed << 13;

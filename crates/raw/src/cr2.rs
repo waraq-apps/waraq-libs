@@ -38,9 +38,9 @@ use crate::shared::{active_rows, black_from_columns_sourced, white_from_data_sou
 use crate::{
     BlackLevel, Camera, Cfa, ColorData, Limits, Mode, OpcodeLists, Orientation, RawData, RawError, RawFormat, RawImage, Rect, Result, ljpeg,
 };
+use std::ops::Range;
 use waraq_tiff::image::chunk_bytes;
 use waraq_tiff::{ByteOrder, Ifd, Tiff, Value, makernote, tags as t};
-use std::ops::Range;
 
 const CR2_SLICE: u16 = 0xc640;
 const SRAW_TYPE: u16 = 0xc6c5;

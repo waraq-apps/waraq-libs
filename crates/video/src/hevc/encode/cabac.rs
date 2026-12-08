@@ -3,8 +3,8 @@
 //! estimator with the same context-state evolution, used for rate-distortion decisions.
 
 use crate::hevc::encode::tables::{CABAC_INIT, NEXT_STATE, NUM_CTX, RANGE_TAB_LPS};
-use waraq_media::bitstream::BitWriter;
 use std::sync::OnceLock;
+use waraq_media::bitstream::BitWriter;
 
 /// Context states, each `pStateIdx << 1 | valMps`.
 pub type Contexts = [u8; NUM_CTX];

@@ -1,10 +1,10 @@
 //! Synthetic only: no personal PSDs, paths, or copied descriptor payloads.
 
+use proptest::prelude::*;
 use waraq_psd::animation::{AnimationRecord, AnimationResource, frame_info, frame_sets, layer_frame_states, parse_descriptor};
 use waraq_psd::descriptor::{Descriptor, Value, VersionedDescriptor};
 use waraq_psd::metadata::{MetadataItem, parse_shmd, write_shmd};
 use waraq_psd::{ImageResource, PsdBuilder, PsdFile, ResourceData, TaggedBlock, Version};
-use proptest::prelude::*;
 
 fn descriptor() -> VersionedDescriptor {
     VersionedDescriptor::new(

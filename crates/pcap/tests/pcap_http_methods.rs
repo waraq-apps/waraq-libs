@@ -1,8 +1,8 @@
 #[path = "support/mod.rs"]
 mod support;
 
-use waraq_pcap::decode;
 use support::{ipv4_pkt, tcp};
+use waraq_pcap::decode;
 
 /// WebDAV and extension methods retain the same HTTP evidence as core methods.
 #[test]

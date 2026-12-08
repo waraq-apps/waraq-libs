@@ -1,9 +1,9 @@
 #![cfg(feature = "sbc")]
 
+use std::process::Command;
 use waraq_audio::sbc::{
     AllocationMethod, BlockCount, ChannelMode, Decoder, Encoder, Header, SYNCWORD_MSBC, SYNCWORD_SBC, SamplingFrequency, Subbands, decode, encode,
 };
-use std::process::Command;
 
 fn pearson_correlation(x: &[i16], y: &[i16], lag: usize) -> f64 {
     let n = x.len().min(y.len().saturating_sub(lag));

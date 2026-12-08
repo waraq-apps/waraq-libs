@@ -2,8 +2,8 @@
 //! secret key material never kept, written back as 3.0, capped, and never a panic.
 
 use crate::{Contact, ContactKey, KeyKind};
-use waraq_mime::base64::STANDARD;
 use proptest::prelude::*;
+use waraq_mime::base64::STANDARD;
 
 use crate::{parse, write};
 

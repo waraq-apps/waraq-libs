@@ -13,10 +13,10 @@
 //! reference decoder's `unprocessed_raw -T`), the check the derivation used. Those references
 //! are not distributable and live outside the repository.
 
-use waraq_crw::{Error, Limits, decode, probe};
 use serde::Deserialize;
 use sha2::{Digest, Sha256};
 use std::path::{Path, PathBuf};
+use waraq_crw::{Error, Limits, decode, probe};
 
 #[derive(Deserialize)]
 struct Sample {

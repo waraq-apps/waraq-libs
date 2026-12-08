@@ -13,7 +13,7 @@ dependencies = [
  "byteorder",
  "encoding_rs",
  "flate2",
- "foldhash 0.2.0",
+ "foldhash",
  "indexmap",
  "itoa",
  "memmap2",
@@ -1526,2262 +1526,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "waraq-aaf"
-version = "0.1.0"
-dependencies = [
- "waraq-audio",
- "waraq-cfb",
- "waraq-timeline",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-aep"
-version = "0.1.0"
-
-[[package]]
-name = "waraq-affinity"
-version = "0.1.0"
-dependencies = [
- "crc32fast",
- "flate2",
- "image",
- "proptest",
- "ruzstd",
- "sha2 0.10.9",
-]
-
-[[package]]
-name = "waraq-ai"
-version = "0.1.0"
-dependencies = [
- "candle-core",
- "candle-nn",
- "candle-transformers",
- "dirs",
- "serde",
- "serde_json",
- "sha2 0.11.1",
- "sysinfo",
- "tempfile",
- "tokenizers",
- "ureq",
-]
-
-[[package]]
-name = "waraq-ai-agents"
-version = "0.1.0"
-dependencies = [
- "dirs",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "waraq-ai-core"
-version = "0.1.0"
-dependencies = [
- "chrono",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "waraq-android-res"
-version = "0.1.0"
-dependencies = [
- "serde",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-aniwaraq-format"
-version = "0.1.0"
-dependencies = [
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "waraq-assuan"
-version = "0.1.0"
-dependencies = [
- "proptest",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-atomic"
-version = "0.1.0"
-dependencies = [
- "rustix 1.1.5",
-]
-
-[[package]]
-name = "waraq-audio"
-version = "0.1.0"
-dependencies = [
- "waraq-media",
- "waraq-media-testkit",
- "waraq-xml",
- "log",
- "proptest",
- "rayon",
- "serde",
- "serde_json",
- "symphonia",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-audio-dsp"
-version = "0.1.0"
-
-[[package]]
-name = "waraq-ber"
-version = "0.1.0"
-
-[[package]]
-name = "waraq-captions"
-version = "0.1.0"
-dependencies = [
- "waraq-media",
- "waraq-media-testkit",
- "waraq-timeline",
- "waraq-xml",
- "proptest",
- "roxmltree 0.21.2",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-cdr"
-version = "0.1.0"
-dependencies = [
- "waraq-cdr",
- "crc32fast",
- "flate2",
- "proptest",
-]
-
-[[package]]
-name = "waraq-cfb"
-version = "0.1.0"
-dependencies = [
- "waraq-media-testkit",
-]
-
-[[package]]
-name = "waraq-cloud"
-version = "0.1.0"
-dependencies = [
- "serde",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-cloud-local"
-version = "0.1.0"
-dependencies = [
- "cap-std",
- "waraq-cloud",
- "waraq-ui",
- "egui",
- "tempfile",
-]
-
-[[package]]
-name = "waraq-cms"
-version = "0.1.0"
-dependencies = [
- "md-5 0.10.6",
- "moxcms",
- "rayon",
-]
-
-[[package]]
-name = "waraq-codepage"
-version = "0.1.0"
-dependencies = [
- "encoding_rs",
-]
-
-[[package]]
-name = "waraq-color"
-version = "0.1.0"
-dependencies = [
- "proptest",
- "serde",
-]
-
-[[package]]
-name = "waraq-color-transform"
-version = "0.1.0"
-dependencies = [
- "waraq-cms",
- "waraq-color",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "waraq-control"
-version = "0.1.0"
-dependencies = [
- "waraq-ai-agents",
- "waraq-atomic",
- "waraq-flags",
- "dirs",
- "getrandom 0.3.4",
- "log",
- "proptest",
- "serde",
- "serde_json",
- "tempfile",
-]
-
-[[package]]
-name = "waraq-control-protocol"
-version = "0.1.0"
-dependencies = [
- "serde_json",
- "subtle",
-]
-
-[[package]]
-name = "waraq-crs"
-version = "0.1.0"
-dependencies = [
- "waraq-metadata",
- "waraq-xml",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-crw"
-version = "0.1.0"
-dependencies = [
- "proptest",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-csv"
-version = "0.1.0"
-dependencies = [
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-dav"
-version = "0.1.0"
-dependencies = [
- "waraq-xml",
- "proptest",
-]
-
-[[package]]
-name = "waraq-dds"
-version = "0.1.0"
-dependencies = [
- "rayon",
-]
-
-[[package]]
-name = "waraq-deckwaraq-format"
-version = "0.1.0"
-dependencies = [
- "waraq-zip",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
- "zip 9.1.3",
-]
-
-[[package]]
-name = "waraq-designwaraq-format"
-version = "0.1.0"
-dependencies = [
- "waraq-document-bundle",
- "waraq-eps",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-develop"
-version = "0.1.0"
-dependencies = [
- "waraq-color",
- "waraq-color-transform",
- "waraq-develop-model",
- "waraq-geom",
- "waraq-raw",
- "waraq-render-parity",
- "proptest",
- "rayon",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "waraq-develop-model"
-version = "0.1.0"
-dependencies = [
- "waraq-geom",
- "waraq-metadata",
- "miniz_oxide 0.9.1",
- "proptest",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "waraq-dex"
-version = "0.1.0"
-dependencies = [
- "waraq-testkit",
- "serde",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-dialogs"
-version = "0.1.0"
-dependencies = [
- "block2 0.6.2",
- "objc2 0.6.5",
- "objc2-app-kit 0.3.2",
- "objc2-foundation 0.3.2",
- "raw-window-handle",
- "rfd",
-]
-
-[[package]]
-name = "waraq-doc"
-version = "0.1.0"
-dependencies = [
- "blake3",
- "waraq-ecproj-format",
- "waraq-pwaraq-format",
- "waraq-vectorwaraq-format",
- "flate2",
- "proptest",
- "ruzstd",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-doc-binary"
-version = "0.1.0"
-dependencies = [
- "cfb",
- "chrono",
- "waraq-cfb",
- "waraq-codepage",
- "waraq-wordmodel",
- "image",
- "log",
- "md4",
- "miniz_oxide 0.9.1",
- "proptest",
- "serde_json",
- "sha1 0.11.0",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-docpath"
-version = "0.1.0"
-
-[[package]]
-name = "waraq-document-bundle"
-version = "0.1.0"
-dependencies = [
- "waraq-zip",
- "serde_json",
- "thiserror 2.0.21",
- "zip 9.1.3",
-]
-
-[[package]]
-name = "waraq-docx"
-version = "0.1.0"
-dependencies = [
- "base64 0.23.1",
- "chrono",
- "waraq-cfb",
- "waraq-drawingml",
- "waraq-math",
- "waraq-offcrypto",
- "waraq-opc",
- "waraq-wordmodel",
- "waraq-xml",
- "image",
- "log",
- "proptest",
- "quick-xml 0.41.0",
- "serde_json",
- "thiserror 2.0.21",
- "unicode-bidi",
- "zeroize",
- "zip 9.1.3",
-]
-
-[[package]]
-name = "waraq-dpx"
-version = "0.1.0"
-dependencies = [
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-drawingml"
-version = "0.1.0"
-dependencies = [
- "chrono",
- "waraq-xml",
- "kurbo 0.13.1",
- "log",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "waraq-dwg"
-version = "0.1.0"
-dependencies = [
- "acadrust",
- "log",
-]
-
-[[package]]
-name = "waraq-dxf"
-version = "0.1.0"
-dependencies = [
- "waraq-codepage",
- "encoding_rs",
- "kurbo 0.13.1",
- "log",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-ecproj-format"
-version = "0.1.0"
-dependencies = [
- "serde",
- "serde_json",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-elf"
-version = "0.1.0"
-dependencies = [
- "serde",
- "serde_json",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-eps"
-version = "0.1.0"
-dependencies = [
- "kurbo 0.13.1",
- "thiserror 2.0.21",
- "vectorwaraq-doc",
- "vectorwaraq-eps",
-]
-
-[[package]]
-name = "waraq-epub"
-version = "0.1.0"
-dependencies = [
- "waraq-xml",
- "waraq-zip",
- "thiserror 2.0.21",
- "zip 9.1.3",
-]
-
-[[package]]
-name = "waraq-esign"
-version = "0.1.0"
-dependencies = [
- "waraq-cloud",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-evm"
-version = "0.1.0"
-dependencies = [
- "waraq-testkit",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-ews"
-version = "0.1.0"
-dependencies = [
- "waraq-xml",
- "proptest",
-]
-
-[[package]]
-name = "waraq-exr"
-version = "0.1.0"
-dependencies = [
- "exr",
- "flate2",
- "half",
- "serde_json",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-fcproj-format"
-version = "0.1.0"
-dependencies = [
- "serde",
- "serde_json",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-fig"
-version = "0.1.0"
-dependencies = [
- "waraq-figma-rest",
- "waraq-kiwi",
- "waraq-zip",
- "flate2",
- "kurbo 0.13.1",
- "ruzstd",
- "serde_json",
- "thiserror 2.0.21",
- "zip 9.1.3",
-]
-
-[[package]]
-name = "waraq-figwaraq-format"
-version = "0.1.0"
-dependencies = [
- "waraq-zip",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
- "zip 9.1.3",
-]
-
-[[package]]
-name = "waraq-figma-rest"
-version = "0.1.0"
-dependencies = [
- "serde",
- "serde_json",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-file-formats"
-version = "0.1.0"
-dependencies = [
- "waraq-eps",
- "waraq-idml",
- "waraq-image-codecs",
- "waraq-kra",
- "waraq-ora",
- "waraq-pwaraq-bundle",
- "waraq-raw",
- "waraq-svg",
- "waraq-zip",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "waraq-file-import"
-version = "0.1.0"
-dependencies = [
- "waraq-dxf",
- "waraq-eps",
- "waraq-file-formats",
- "waraq-image-codecs",
- "waraq-pdf 0.1.0",
- "waraq-raster-codecs",
- "waraq-svg",
- "kurbo 0.13.1",
- "thiserror 2.0.21",
- "waraq-vector-geom",
-]
-
-[[package]]
-name = "waraq-flags"
-version = "0.1.0"
-dependencies = [
- "waraq-atomic",
- "dirs",
- "tempfile",
- "toml_edit",
-]
-
-[[package]]
-name = "waraq-flow"
-version = "0.1.0"
-dependencies = [
- "waraq-wordmodel",
- "image",
- "log",
-]
-
-[[package]]
-name = "waraq-font-catalog"
-version = "0.1.0"
-dependencies = [
- "fontique",
- "harfrust 0.13.3",
- "kurbo 0.13.1",
- "skrifa 0.47.0",
- "thiserror 2.0.21",
- "unicode-bidi",
- "unicode-segmentation",
- "windows-registry",
- "write-fonts 0.54.1",
-]
-
-[[package]]
-name = "waraq-font-manager"
-version = "0.1.0"
-dependencies = [
- "waraq-font-catalog",
- "waraq-font-store",
- "waraq-i18n",
- "waraq-ui",
- "egui",
- "egui_kittest",
- "egui_system_font_provider",
- "epaint_default_fonts",
- "image",
- "log",
- "serde",
-]
-
-[[package]]
-name = "waraq-font-store"
-version = "0.1.0"
-dependencies = [
- "cap-primitives",
- "waraq-atomic",
- "waraq-font-catalog",
- "flate2",
- "log",
- "ruzstd",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "skrifa 0.47.0",
- "tar",
- "thiserror 2.0.21",
- "toml",
- "ureq",
- "write-fonts 0.54.1",
-]
-
-[[package]]
-name = "waraq-fonts-build"
-version = "0.1.0"
-dependencies = [
- "waraq-fonts-build-consumer",
- "skera",
- "skrifa 0.48.0",
-]
-
-[[package]]
-name = "waraq-fonts-build-consumer"
-version = "0.1.0"
-dependencies = [
- "waraq-fonts-build",
-]
-
-[[package]]
-name = "waraq-format"
-version = "0.1.0"
-dependencies = [
- "waraq-zip",
- "proptest",
- "serde_json",
- "sha2 0.10.9",
-]
-
-[[package]]
-name = "waraq-frame"
-version = "0.1.0"
-dependencies = [
- "waraq-color",
- "waraq-time",
- "rayon",
- "serde",
-]
-
-[[package]]
-name = "waraq-gainmap"
-version = "0.1.0"
-dependencies = [
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-gcode"
-version = "0.1.0"
-dependencies = [
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-geom"
-version = "0.1.0"
-dependencies = [
- "proptest",
- "serde",
-]
-
-[[package]]
-name = "waraq-gif"
-version = "0.1.0"
-dependencies = [
- "gif",
- "image",
-]
-
-[[package]]
-name = "waraq-gpu"
-version = "0.1.0"
-dependencies = [
- "serde",
- "serde_json",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-gpu-null"
-version = "0.1.0"
-dependencies = [
- "waraq-gpu",
-]
-
-[[package]]
-name = "waraq-gpu-providers"
-version = "0.1.0"
-dependencies = [
- "waraq-gpu",
- "waraq-gpu-null",
-]
-
-[[package]]
-name = "waraq-gpu-wgpu"
-version = "0.1.0"
-dependencies = [
- "waraq-gpu",
- "waraq-gpu-providers",
- "pollster 0.4.0",
- "wgpu",
-]
-
-[[package]]
-name = "waraq-gridwaraq-format"
-version = "0.1.0"
-dependencies = [
- "serde",
- "serde_json",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-gzip"
-version = "0.1.0"
-dependencies = [
- "flate2",
-]
-
-[[package]]
-name = "waraq-har"
-version = "0.1.0"
-dependencies = [
- "serde_json",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-hdr"
-version = "0.1.0"
-dependencies = [
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-heif"
-version = "0.1.0"
-dependencies = [
- "heic-rs",
- "proptest",
- "rayon",
-]
-
-[[package]]
-name = "waraq-html"
-version = "0.1.0"
-dependencies = [
- "waraq-codepage",
- "waraq-flow",
- "waraq-math",
- "waraq-mime",
- "waraq-wordmodel",
- "encoding_rs",
- "proptest",
-]
-
-[[package]]
-name = "waraq-http-url"
-version = "0.1.0"
-
-[[package]]
-name = "waraq-i18n"
-version = "0.1.0"
-dependencies = [
- "fixed_decimal",
- "icu_collator",
- "icu_decimal",
- "icu_locale_core",
- "icu_locale_fallback",
- "icu_normalizer",
- "icu_plurals",
- "icu_properties",
- "icu_provider",
- "icu_provider_adapters",
- "icu_provider_blob",
- "log",
- "objc2-foundation 0.3.2",
- "sys-locale",
- "unicode-bidi",
- "windows-registry",
- "writeable",
-]
-
-[[package]]
-name = "waraq-ical"
-version = "0.1.0"
-dependencies = [
- "chrono",
- "proptest",
-]
-
-[[package]]
-name = "waraq-idml"
-version = "0.1.0"
-dependencies = [
- "waraq-xml",
- "waraq-zip",
- "thiserror 2.0.21",
- "zip 9.1.3",
-]
-
-[[package]]
-name = "waraq-image-codecs"
-version = "0.1.0"
-dependencies = [
- "avif-serialize",
- "waraq-dds",
- "waraq-heif",
- "waraq-jpeg",
- "waraq-jxl",
- "waraq-media-testkit",
- "waraq-metadata",
- "waraq-tiff",
- "waraq-video",
- "crc32fast",
- "exr",
- "flate2",
- "half",
- "hayro-jpeg2000",
- "image",
- "image-webp",
- "jpeg-encoder 0.6.1",
- "jxl-oxide",
- "png 0.18.1",
- "proptest",
- "rav1e",
- "ravif",
- "rayon",
- "serde_json",
- "sha2 0.10.9",
- "thiserror 2.0.21",
- "tiff",
- "zune-core",
- "zune-jpeg",
- "zune-jpegxl",
-]
-
-[[package]]
-name = "waraq-indd"
-version = "0.1.0"
-dependencies = [
- "indd",
-]
-
-[[package]]
-name = "waraq-ipc"
-version = "0.1.0"
-dependencies = [
- "chrono",
- "getrandom 0.2.17",
- "interprocess",
- "jsonschema",
- "libc",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "widestring",
-]
-
-[[package]]
-name = "waraq-ipp"
-version = "0.1.0"
-
-[[package]]
-name = "waraq-java-class"
-version = "0.1.0"
-dependencies = [
- "waraq-testkit",
- "serde",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-jmap"
-version = "0.1.0"
-dependencies = [
- "proptest",
- "serde_json",
-]
-
-[[package]]
-name = "waraq-jpeg"
-version = "0.1.0"
-dependencies = [
- "jpeg-decoder",
- "jpeg-encoder 0.6.1",
- "rayon",
- "thiserror 2.0.21",
- "zune-jpeg",
-]
-
-[[package]]
-name = "waraq-jsonc"
-version = "0.1.0"
-dependencies = [
- "serde_json",
-]
-
-[[package]]
-name = "waraq-jsonrpc"
-version = "0.1.0"
-dependencies = [
- "serde_json",
- "tokio",
-]
-
-[[package]]
-name = "waraq-jxl"
-version = "0.1.0"
-dependencies = [
- "brotli-decompressor 5.0.3",
- "waraq-cms",
- "jixel",
- "jxl-oxide",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-keymap"
-version = "0.1.0"
-dependencies = [
- "waraq-i18n",
- "waraq-settings",
- "waraq-ui",
- "egui",
- "egui_kittest",
- "image",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "tempfile",
-]
-
-[[package]]
-name = "waraq-kiwi"
-version = "0.1.0"
-
-[[package]]
-name = "waraq-kra"
-version = "0.1.0"
-dependencies = [
- "waraq-xml",
- "waraq-zip",
- "thiserror 2.0.21",
- "zip 9.1.3",
-]
-
-[[package]]
-name = "waraq-latex"
-version = "0.1.0"
-dependencies = [
- "waraq-flow",
- "waraq-markdown",
- "waraq-math",
- "waraq-mime",
- "waraq-wordmodel",
- "proptest",
-]
-
-[[package]]
-name = "waraq-lottie"
-version = "0.1.0"
-dependencies = [
- "waraq-zip",
- "serde_json",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-macho"
-version = "0.1.0"
-dependencies = [
- "serde",
- "serde_json",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-markdown"
-version = "0.1.0"
-dependencies = [
- "waraq-flow",
- "waraq-html",
- "waraq-wordmodel",
-]
-
-[[package]]
-name = "waraq-materialx"
-version = "0.1.0"
-dependencies = [
- "waraq-xml",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-math"
-version = "0.1.0"
-dependencies = [
- "waraq-xml",
- "proptest",
- "roxmltree 0.21.2",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "waraq-mcmat"
-version = "0.1.0"
-dependencies = [
- "waraq-zip",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-mcp"
-version = "0.1.0"
-dependencies = [
- "waraq-jsonrpc",
- "serde_json",
-]
-
-[[package]]
-name = "waraq-mcp-server"
-version = "0.1.0"
-dependencies = [
- "proptest",
- "serde_json",
-]
-
-[[package]]
-name = "waraq-media"
-version = "0.1.0"
-dependencies = [
- "chrono",
- "waraq-media-testkit",
- "proptest",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-media-source"
-version = "0.1.0"
-dependencies = [
- "waraq-audio",
- "waraq-color",
- "waraq-frame",
- "waraq-media",
- "waraq-time",
- "waraq-y4m",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-media-testkit"
-version = "0.1.0"
-dependencies = [
- "waraq-testkit",
-]
-
-[[package]]
-name = "waraq-menu"
-version = "0.1.0"
-dependencies = [
- "waraq-keymap",
- "waraq-quit",
- "egui",
- "muda",
- "objc2 0.6.5",
- "objc2-app-kit 0.3.2",
-]
-
-[[package]]
-name = "waraq-mesh"
-version = "0.1.0"
-dependencies = [
- "waraq-opc",
- "waraq-xml",
- "waraq-zip",
- "miniz_oxide 0.9.1",
- "serde_json",
-]
-
-[[package]]
-name = "waraq-metadata"
-version = "0.1.0"
-dependencies = [
- "brotli 9.1.1",
- "brotli-decompressor 6.3.1",
- "chrono",
- "waraq-tiff",
- "proptest",
- "quick-xml 0.41.0",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "waraq-metafile"
-version = "0.1.0"
-dependencies = [
- "encoding_rs",
- "image",
- "kurbo 0.13.1",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-midi"
-version = "0.1.0"
-dependencies = [
- "proptest",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-mime"
-version = "0.1.0"
-dependencies = [
- "chardetng",
- "chrono",
- "waraq-codepage",
- "encoding_rs",
- "proptest",
-]
-
-[[package]]
-name = "waraq-odf"
-version = "0.1.0"
-dependencies = [
- "aes 0.9.4",
- "base64 0.23.1",
- "chrono",
- "waraq-flow",
- "waraq-math",
- "waraq-metafile",
- "waraq-wordmodel",
- "waraq-xml",
- "waraq-zip",
- "flate2",
- "getrandom 0.3.4",
- "hmac 0.13.0",
- "image",
- "js-sys",
- "log",
- "sha1 0.11.0",
- "sha2 0.11.1",
- "thiserror 2.0.21",
- "zeroize",
- "zip 9.1.3",
-]
-
-[[package]]
-name = "waraq-ods"
-version = "0.1.0"
-dependencies = [
- "waraq-odf",
- "waraq-sheet",
- "waraq-xml",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-offcrypto"
-version = "0.1.0"
-dependencies = [
- "aes 0.9.4",
- "base64 0.23.1",
- "waraq-cfb",
- "waraq-xml",
- "getrandom 0.3.4",
- "hmac 0.13.0",
- "sha1 0.11.0",
- "sha2 0.11.1",
- "thiserror 2.0.21",
- "zeroize",
-]
-
-[[package]]
-name = "waraq-opc"
-version = "0.1.0"
-dependencies = [
- "waraq-xml",
- "waraq-zip",
- "log",
- "thiserror 2.0.21",
- "zip 9.1.3",
-]
-
-[[package]]
-name = "waraq-openpgp"
-version = "0.1.0"
-dependencies = [
- "ed25519-dalek 2.2.0",
- "pgp",
- "proptest",
- "rand 0.8.8",
- "rsa 0.9.10",
- "sha1 0.10.7",
- "sha2 0.10.9",
- "sha3 0.10.9",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-ora"
-version = "0.1.0"
-dependencies = [
- "waraq-xml",
- "waraq-zip",
- "thiserror 2.0.21",
- "zip 9.1.3",
-]
-
-[[package]]
-name = "waraq-palette"
-version = "0.1.0"
-
-[[package]]
-name = "waraq-pcap"
-version = "0.1.0"
-dependencies = [
- "chrono",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-pwaraq-bundle"
-version = "0.1.0"
-dependencies = [
- "blake3",
- "waraq-atomic",
- "waraq-pwaraq-format",
- "waraq-zip",
- "ruzstd",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-pwaraq-format"
-version = "0.1.0"
-dependencies = [
- "flate2",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-pdf"
-version = "0.1.0"
-dependencies = [
- "aes 0.9.4",
- "bytemuck",
- "chrono",
- "waraq-stream-codecs",
- "waraq-svg",
- "flate2",
- "hayro",
- "hayro-cmap",
- "hayro-interpret",
- "hayro-syntax",
- "js-sys",
- "krilla",
- "krilla-svg",
- "kurbo 0.13.1",
- "md-5 0.11.0",
- "proptest",
- "roxmltree 0.21.2",
- "serde_json",
- "sha2 0.11.1",
- "stringprep",
- "thiserror 2.0.21",
- "ttf-parser",
- "usvg 0.47.0",
- "wasm-bindgen",
- "wasm-bindgen-test",
- "zeroize",
-]
-
-[[package]]
-name = "waraq-pdf"
-version = "0.1.0"
-source = "git+https://github.com/waraq-apps/waraq-libs?rev=92d392cff132eaf53e13afff77f38b5c11b73aa0#92d392cff132eaf53e13afff77f38b5c11b73aa0"
-dependencies = [
- "hayro-interpret",
- "hayro-syntax",
- "krilla",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-pdn"
-version = "0.1.0"
-dependencies = [
- "flate2",
- "proptest",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-pe"
-version = "0.1.0"
-dependencies = [
- "serde",
- "serde_json",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-penpot"
-version = "0.1.0"
-dependencies = [
- "waraq-zip",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
- "zip 9.1.3",
-]
-
-[[package]]
-name = "waraq-pkcs7"
-version = "0.1.0"
-dependencies = [
- "aes 0.9.4",
- "aws-lc-rs",
- "base64 0.23.1",
- "bp256",
- "bp384",
- "cbc",
- "chrono",
- "crypto-bigint 0.7.11",
- "des 0.9.0",
- "ecdsa 0.17.0",
- "ed25519-dalek 3.0.0",
- "getrandom 0.4.3",
- "hmac 0.13.0",
- "p256 0.14.0",
- "p384 0.14.0",
- "p521 0.14.0",
- "pbkdf2",
- "rc2",
- "ripemd 0.2.0",
- "rsa 0.10.0-rc.18",
- "sha1 0.11.0",
- "sha2 0.11.1",
- "sha3 0.12.0",
- "thiserror 2.0.21",
- "zeroize",
-]
-
-[[package]]
-name = "waraq-plate-test"
-version = "0.1.0"
-dependencies = [
- "waraq-cms",
- "waraq-pdf 0.1.0",
- "hayro-syntax",
- "serde",
- "serde_json",
- "tempfile",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-platform"
-version = "0.1.0"
-dependencies = [
- "async-channel",
- "async-io",
- "async-process",
- "egui",
- "futures-lite",
- "js-sys",
- "wasm-bindgen",
- "wasm-bindgen-futures",
- "wasm-bindgen-test",
- "web-sys",
- "zbus",
-]
-
-[[package]]
-name = "waraq-plist"
-version = "0.1.0"
-dependencies = [
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-plotter"
-version = "0.1.0"
-dependencies = [
- "kurbo 0.13.1",
- "serde",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-png"
-version = "0.1.0"
-dependencies = [
- "png 0.18.1",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-ppt-binary"
-version = "0.1.0"
-dependencies = [
- "waraq-cfb",
- "waraq-codepage",
- "waraq-drawingml",
- "waraq-pptx",
- "image",
- "log",
- "miniz_oxide 0.8.9",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-pptx"
-version = "0.1.0"
-dependencies = [
- "waraq-drawingml",
- "waraq-opc",
- "waraq-xml",
- "kurbo 0.13.1",
- "log",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-prc"
-version = "0.1.0"
-dependencies = [
- "flate2",
- "proptest",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-prepress"
-version = "0.1.0"
-dependencies = [
- "waraq-cms",
- "waraq-pdf 0.1.0",
- "waraq-plate-test",
- "kurbo 0.13.1",
- "linesweeper",
- "thiserror 2.0.21",
- "ttf-parser",
-]
-
-[[package]]
-name = "waraq-press-print"
-version = "0.1.0"
-dependencies = [
- "waraq-cms",
- "waraq-prepress",
- "waraq-print",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-print"
-version = "0.1.0"
-dependencies = [
- "waraq-winprint-gdi",
- "log",
- "miniz_oxide 0.9.1",
- "roxmltree 0.21.2",
- "tempfile",
- "winprint",
- "winsafe",
-]
-
-[[package]]
-name = "waraq-proof"
-version = "0.1.0"
-dependencies = [
- "log",
- "miniz_oxide 0.9.1",
- "proptest",
- "toml",
- "unicode-normalization",
-]
-
-[[package]]
-name = "waraq-proto"
-version = "0.1.0"
-dependencies = [
- "base64 0.23.1",
- "log",
- "proptest",
- "zeroize",
-]
-
-[[package]]
-name = "waraq-ps"
-version = "0.1.0"
-dependencies = [
- "waraq-eps",
- "flate2",
- "kurbo 0.13.1",
- "miniz_oxide 0.8.9",
- "pdf-writer",
- "skrifa 0.47.0",
- "weezl 0.1.12",
-]
-
-[[package]]
-name = "waraq-psd"
-version = "0.1.0"
-dependencies = [
- "waraq-psd",
- "encoding_rs",
- "flate2",
- "proptest",
- "rayon",
- "serde",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-pst"
-version = "0.1.0"
-dependencies = [
- "waraq-pst",
- "proptest",
-]
-
-[[package]]
-name = "waraq-quit"
-version = "0.1.0"
-dependencies = [
- "dispatch2",
- "egui",
- "muda",
- "objc2 0.6.5",
- "objc2-app-kit 0.3.2",
-]
-
-[[package]]
-name = "waraq-raster-codecs"
-version = "0.1.0"
-dependencies = [
- "base64 0.23.1",
- "waraq-dds",
- "waraq-image-codecs",
- "image",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-raw"
-version = "0.1.0"
-dependencies = [
- "chrono",
- "waraq-crw",
- "waraq-metadata",
- "waraq-tiff",
- "jpeg-encoder 0.7.1",
- "jxl-oxide",
- "miniz_oxide 0.9.1",
- "proptest",
- "rayon",
- "serde",
- "sha2 0.10.9",
- "thiserror 2.0.21",
- "zune-core",
- "zune-jpeg",
- "zune-jpegxl",
-]
-
-[[package]]
-name = "waraq-render-parity"
-version = "0.1.0"
-dependencies = [
- "waraq-cms",
-]
-
-[[package]]
-name = "waraq-rtf"
-version = "0.1.0"
-dependencies = [
- "waraq-codepage",
- "waraq-flow",
- "waraq-metafile",
- "waraq-mime",
- "waraq-wordmodel",
- "encoding_rs",
- "image",
- "proptest",
-]
-
-[[package]]
-name = "waraq-sbs"
-version = "0.1.0"
-dependencies = [
- "base64 0.23.1",
- "waraq-mime",
- "waraq-xml",
- "flate2",
- "roxmltree 0.21.2",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-score"
-version = "0.1.0"
-dependencies = [
- "waraq-xml",
-]
-
-[[package]]
-name = "waraq-swaraq-format"
-version = "0.1.0"
-dependencies = [
- "waraq-audio",
- "waraq-midi",
- "waraq-time",
- "waraq-zip",
- "proptest",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-settings"
-version = "0.1.0"
-dependencies = [
- "waraq-atomic",
- "dirs",
- "serde",
- "tempfile",
- "toml_edit",
-]
-
-[[package]]
-name = "waraq-sf2"
-version = "0.1.0"
-dependencies = [
- "waraq-sf2",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-sheet"
-version = "0.1.0"
-
-[[package]]
-name = "waraq-shx"
-version = "0.1.0"
-
-[[package]]
-name = "waraq-silhouette-studio"
-version = "0.1.0"
-dependencies = [
- "kurbo 0.13.1",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-sketch"
-version = "0.1.0"
-dependencies = [
- "waraq-figma-rest",
- "waraq-zip",
- "kurbo 0.13.1",
- "serde_json",
- "thiserror 2.0.21",
- "zip 9.1.3",
-]
-
-[[package]]
-name = "waraq-smime"
-version = "0.1.0"
-dependencies = [
- "aes 0.9.4",
- "base64 0.23.1",
- "cbc",
- "cms 0.3.0-rc.2",
- "const-oid 0.10.3",
- "waraq-ber",
- "der 0.8.3",
- "des 0.9.0",
- "hmac 0.13.0",
- "p256 0.14.0",
- "p384 0.14.0",
- "pbkdf2",
- "pkcs1 0.8.0",
- "pkcs12",
- "proptest",
- "rcgen",
- "ring",
- "rsa 0.10.0-rc.18",
- "serde",
- "sha1 0.11.0",
- "sha2 0.11.1",
- "spki 0.8.1",
- "thiserror 2.0.21",
- "x509-cert 0.3.0",
- "zeroize",
-]
-
-[[package]]
-name = "waraq-sniff"
-version = "0.1.0"
-
-[[package]]
-name = "waraq-sourcemap"
-version = "0.1.0"
-dependencies = [
- "serde",
- "serde_json",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-sqlite"
-version = "0.1.0"
-
-[[package]]
-name = "waraq-ssip"
-version = "0.1.0"
-
-[[package]]
-name = "waraq-stencilwaraq-document"
-version = "0.1.0"
-dependencies = [
- "waraq-atomic",
- "waraq-stencilwaraq-format",
- "waraq-svg",
- "kurbo 0.13.1",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-stencilwaraq-format"
-version = "0.1.0"
-dependencies = [
- "serde",
- "serde_json",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-stream-codecs"
-version = "0.1.0"
-dependencies = [
- "fax",
- "hayro-ccitt",
- "hayro-jbig2",
- "proptest",
- "thiserror 2.0.21",
- "weezl 0.2.1",
-]
-
-[[package]]
-name = "waraq-suite-account"
-version = "0.1.0"
-dependencies = [
- "dirs",
- "keyring",
- "keyring-core",
- "log",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "tempfile",
- "zeroize",
-]
-
-[[package]]
-name = "waraq-svg"
-version = "0.1.0"
-dependencies = [
- "waraq-image-codecs",
- "waraq-xml",
- "data-url",
- "flate2",
- "gif",
- "image-webp",
- "kurbo 0.13.1",
- "quick-xml 0.41.0",
- "resvg 0.48.1",
- "roxmltree 0.21.2",
- "thiserror 2.0.21",
- "toml",
- "usvg 0.48.1",
- "waraq-vector-geom",
- "waraq-vector-pathops",
-]
-
-[[package]]
-name = "waraq-svg-paths"
-version = "0.1.0"
-dependencies = [
- "waraq-svg",
- "kurbo 0.13.1",
-]
-
-[[package]]
-name = "waraq-tar"
-version = "0.1.0"
-dependencies = [
- "waraq-testkit",
- "serde",
-]
-
-[[package]]
-name = "waraq-twaraq"
-version = "0.1.0"
-dependencies = [
- "waraq-zip",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-testkit"
-version = "0.1.0"
-
-[[package]]
-name = "waraq-text"
-version = "0.1.0"
-dependencies = [
- "hypher",
- "icu_segmenter",
- "kurbo 0.13.1",
- "miniz_oxide 0.8.9",
- "unicode-bidi",
- "unicode-bidi-mirroring",
- "unicode-general-category",
- "unicode-linebreak",
- "unicode-segmentation",
-]
-
-[[package]]
-name = "waraq-texture"
-version = "0.1.0"
-dependencies = [
- "bytemuck",
- "dds",
- "half",
- "rayon",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-tga"
-version = "0.1.0"
-dependencies = [
- "image",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-tiff"
-version = "0.1.0"
-dependencies = [
- "image",
- "proptest",
- "serde",
- "thiserror 2.0.21",
- "tiff",
-]
-
-[[package]]
-name = "waraq-time"
-version = "0.1.0"
-dependencies = [
- "proptest",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-timeline"
-version = "0.1.0"
-dependencies = [
- "waraq-time",
- "waraq-xml",
- "proptest",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "waraq-ui"
-version = "0.1.0"
-dependencies = [
- "waraq-cloud",
- "waraq-esign",
- "waraq-fonts-build",
- "waraq-i18n",
- "eframe",
- "egui",
- "egui_extras",
- "egui_kittest",
- "epaint",
- "fontique",
- "image",
- "js-sys",
- "log",
- "objc2 0.6.5",
- "objc2-app-kit 0.3.2",
- "objc2-foundation 0.3.2",
- "serde",
- "serde_json",
- "skrifa 0.44.0",
- "unicode-script",
- "wasm-bindgen",
- "wasm-bindgen-futures",
- "wasm-bindgen-test",
- "web-sys",
-]
-
-[[package]]
-name = "waraq-update"
-version = "0.1.0"
-dependencies = [
- "chrono",
- "dunce",
- "egui",
- "egui_kittest",
- "epaint_default_fonts",
- "flate2",
- "getrandom 0.3.4",
- "image",
- "log",
- "plist",
- "rustix 1.1.5",
- "semver",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "tar",
- "tempfile",
- "ureq",
- "verifysign",
- "winreg",
- "winsafe",
- "zip 9.1.3",
-]
-
-[[package]]
-name = "waraq-usd"
-version = "0.1.0"
-dependencies = [
- "half",
- "lz4_flex",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-vcard"
-version = "0.1.0"
-dependencies = [
- "chrono",
- "waraq-mime",
- "proptest",
-]
-
-[[package]]
-name = "waraq-vectorwaraq-format"
-version = "0.1.0"
-dependencies = [
- "flate2",
- "proptest",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-vectordrawable"
-version = "0.1.0"
-dependencies = [
- "waraq-xml",
- "kurbo 0.13.1",
-]
-
-[[package]]
-name = "waraq-video"
-version = "0.1.0"
-dependencies = [
- "waraq-jpeg",
- "waraq-media",
- "waraq-media-testkit",
- "miniz_oxide 0.8.9",
- "rav1e",
- "rayon",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-wasm"
-version = "0.1.0"
-dependencies = [
- "waraq-testkit",
- "serde",
- "thiserror 2.0.21",
- "wasmparser 0.261.0",
- "wasmprinter",
-]
-
-[[package]]
-name = "waraq-web-api"
-version = "0.1.0"
-dependencies = [
- "js-sys",
- "serde_json",
- "wasm-bindgen",
- "wasm-bindgen-futures",
- "wasm-bindgen-test",
-]
-
-[[package]]
-name = "waraq-web-host"
-version = "0.1.0"
-dependencies = [
- "wasm-bindgen",
- "wasm-bindgen-test",
- "web-sys",
-]
-
-[[package]]
-name = "waraq-webp"
-version = "0.1.0"
-dependencies = [
- "waraq-video",
- "image",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-window"
-version = "0.1.0"
-dependencies = [
- "waraq-atomic",
- "waraq-settings",
- "egui",
- "objc2 0.6.5",
- "objc2-app-kit 0.3.2",
- "serde",
- "serde_json",
- "tempfile",
- "wayland-client",
-]
-
-[[package]]
-name = "waraq-winprint-gdi"
-version = "0.1.0"
-dependencies = [
- "windows-sys 0.61.2",
-]
-
-[[package]]
-name = "waraq-wordmodel"
-version = "0.1.0"
-dependencies = [
- "base64 0.23.1",
- "waraq-math",
- "log",
- "proptest",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
- "unicode-segmentation",
-]
-
-[[package]]
-name = "waraq-xcf"
-version = "0.1.0"
-dependencies = [
- "flate2",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-xfa"
-version = "0.1.0"
-dependencies = [
- "waraq-xml",
-]
-
-[[package]]
-name = "waraq-xfdf"
-version = "0.1.0"
-dependencies = [
- "waraq-xml",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-xfl"
-version = "0.1.0"
-dependencies = [
- "waraq-xml",
- "miniz_oxide 0.8.9",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-xls"
-version = "0.1.0"
-dependencies = [
- "waraq-cfb",
- "waraq-sheet",
- "waraq-xls",
- "md-5 0.10.6",
- "miniz_oxide 0.9.1",
- "sha1 0.10.7",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-xlsx"
-version = "0.1.0"
-dependencies = [
- "waraq-drawingml",
- "waraq-opc",
- "waraq-sheet",
- "waraq-xlsx",
- "waraq-xml",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-xml"
-version = "0.1.0"
-dependencies = [
- "quick-xml 0.41.0",
- "serde",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-xtask"
-version = "0.1.0"
-dependencies = [
- "waraq-atomic",
- "serde_json",
- "tempfile",
-]
-
-[[package]]
-name = "waraq-y4m"
-version = "0.1.0"
-dependencies = [
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "waraq-zip"
-version = "0.1.0"
-dependencies = [
- "bzip2-rs",
- "waraq-zip",
- "flate2",
- "lzma-rs",
- "miniz_oxide 0.8.9",
- "ruzstd",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
- "zip 9.1.3",
-]
-
-[[package]]
 name = "crc"
 version = "3.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -5120,12 +2864,6 @@ checksum = "3f9eec918d3f24069decb9af1554cad7c880e2da24a9afd88aca000531ab82c1"
 
 [[package]]
 name = "foldhash"
-version = "0.1.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d9c4f5dac5e15c24eb999c26181a6ca40b39fe946cbe4c263c7209467bc83af2"
-
-[[package]]
-name = "foldhash"
 version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "77ce24cb58228fbb8aa041425bb1050850ac19177686ea6e0f41a70416f56fdb"
@@ -5583,7 +3321,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d99fc21d493812643aae86d53b7bbd02f376434a90317e8a790bc209fdd6605e"
 dependencies = [
  "bytemuck",
- "foldhash 0.2.0",
+ "foldhash",
  "hashbrown 0.17.1",
  "log",
  "peniko",
@@ -5600,7 +3338,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "282a26c1e23de04bdab3e34a21b6f877a479b96737792516b9b8b8f69b6661be"
 dependencies = [
  "bytemuck",
- "foldhash 0.2.0",
+ "foldhash",
  "hashbrown 0.17.1",
  "log",
  "peniko",
@@ -5793,22 +3531,13 @@ dependencies = [
 
 [[package]]
 name = "hashbrown"
-version = "0.15.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9229cfe53dfd69f0609a49f65461bd93001ea1ef889cd5529dd176593f5338a1"
-dependencies = [
- "foldhash 0.1.5",
-]
-
-[[package]]
-name = "hashbrown"
 version = "0.16.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "841d1cc9bed7f9236f321df977030373f4a4163ae1a7dbfe1a51a2c1a51d9100"
 dependencies = [
  "allocator-api2",
  "equivalent",
- "foldhash 0.2.0",
+ "foldhash",
  "serde",
  "serde_core",
 ]
@@ -5821,7 +3550,7 @@ checksum = "ed5909b6e89a2db4456e54cd5f673791d7eca6732202bbf2a9cc504fe2f9b84a"
 dependencies = [
  "allocator-api2",
  "equivalent",
- "foldhash 0.2.0",
+ "foldhash",
 ]
 
 [[package]]
@@ -8161,15 +5890,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "ordered-channel"
-version = "1.2.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "95be4d57809897b5a7539fc15a7dfe0e84141bc3dfaa2e9b1b27caa90acf61ab"
-dependencies = [
- "crossbeam-channel",
-]
-
-[[package]]
 name = "ordered-float"
 version = "5.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -9372,7 +7092,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4edc8db0d972de88e53a085b1f01fb3fbdae7bb0cb7a0ce2b2f8285a412fe3ef"
 dependencies = [
  "bytemuck",
- "foldhash 0.2.0",
+ "foldhash",
  "font-types 0.12.7",
  "once_cell",
  "yoke",
@@ -10714,16 +8434,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "string-interner"
-version = "0.19.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "23de088478b31c349c9ba67816fa55d9355232d63c3afea8bf513e31f0f1d2c0"
-dependencies = [
- "hashbrown 0.15.5",
- "serde",
-]
-
-[[package]]
 name = "stringprep"
 version = "0.1.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -11204,15 +8914,6 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn 3.0.6",
-]
-
-[[package]]
-name = "thread_local"
-version = "1.1.10"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1ad99c4c6d32803332c548b1af0540b357b3f5fc0be8f6c6bfe8b2e6ae784070"
-dependencies = [
- "cfg-if",
 ]
 
 [[package]]
@@ -11921,208 +9622,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "vectorwaraq-brush"
-version = "0.18.0"
-dependencies = [
- "kurbo 0.13.1",
- "serde",
- "serde_json",
- "vectorwaraq-color",
- "vectorwaraq-doc",
- "waraq-vector-geom",
-]
-
-[[package]]
-name = "vectorwaraq-color"
-version = "0.18.0"
-dependencies = [
- "kurbo 0.13.1",
- "moxcms",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "vectorwaraq-doc"
-version = "0.18.0"
-dependencies = [
- "chrono",
- "hayro-ccitt",
- "image",
- "kurbo 0.13.1",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
- "tiff",
- "vectorwaraq-color",
- "waraq-vector-geom",
- "zune-jpeg",
-]
-
-[[package]]
-name = "vectorwaraq-effects"
-version = "0.18.0"
-dependencies = [
- "image",
- "kurbo 0.13.1",
- "serde_json",
- "vectorwaraq-doc",
- "waraq-vector-geom",
- "waraq-vector-pathops",
- "vectorwaraq-plugins",
- "vectorwaraq-text",
- "vectorwaraq-three-d",
-]
-
-[[package]]
-name = "vectorwaraq-eps"
-version = "0.18.0"
-dependencies = [
- "flate2",
- "hayro-ccitt",
- "image",
- "kurbo 0.13.1",
- "memchr",
- "ruzstd",
- "serde_json",
- "vectorwaraq-brush",
- "vectorwaraq-color",
- "vectorwaraq-doc",
- "vectorwaraq-effects",
- "waraq-vector-geom",
- "vectorwaraq-metafile",
- "vectorwaraq-pdf",
- "vectorwaraq-render",
- "vectorwaraq-text",
-]
-
-[[package]]
-name = "waraq-vector-geom"
-version = "0.18.0"
-dependencies = [
- "kurbo 0.13.1",
- "serde",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "vectorwaraq-metafile"
-version = "0.18.0"
-dependencies = [
- "image",
- "kurbo 0.13.1",
- "vectorwaraq-brush",
- "vectorwaraq-color",
- "vectorwaraq-doc",
- "vectorwaraq-effects",
- "waraq-vector-geom",
- "vectorwaraq-text",
-]
-
-[[package]]
-name = "waraq-vector-pathops"
-version = "0.18.0"
-dependencies = [
- "kurbo 0.13.1",
- "linesweeper",
- "thiserror 2.0.21",
- "waraq-vector-geom",
-]
-
-[[package]]
-name = "vectorwaraq-pdf"
-version = "0.18.0"
-dependencies = [
- "aes 0.8.4",
- "chrono",
- "waraq-pdf 0.1.0 (git+https://github.com/waraq-apps/waraq-libs?rev=92d392cff132eaf53e13afff77f38b5c11b73aa0)",
- "flate2",
- "getrandom 0.4.3",
- "image",
- "jpeg-encoder 0.6.1",
- "kurbo 0.13.1",
- "log",
- "md-5 0.10.6",
- "roxmltree 0.21.2",
- "serde",
- "sha2 0.10.9",
- "skrifa 0.47.0",
- "smallvec",
- "thiserror 2.0.21",
- "vectorwaraq-brush",
- "vectorwaraq-color",
- "vectorwaraq-doc",
- "vectorwaraq-effects",
- "waraq-vector-geom",
- "vectorwaraq-text",
- "weezl 0.2.1",
-]
-
-[[package]]
-name = "vectorwaraq-plugins"
-version = "0.18.0"
-dependencies = [
- "serde",
- "serde_json",
- "thiserror 2.0.21",
- "vectorwaraq-color",
- "vectorwaraq-doc",
- "waraq-vector-geom",
- "wasmi",
-]
-
-[[package]]
-name = "vectorwaraq-render"
-version = "0.18.0"
-dependencies = [
- "flate2",
- "gif",
- "image",
- "jpeg-encoder 0.6.1",
- "log",
- "png 0.18.1",
- "vectorwaraq-brush",
- "vectorwaraq-color",
- "vectorwaraq-doc",
- "vectorwaraq-effects",
- "waraq-vector-geom",
- "vectorwaraq-text",
- "vello_common 0.2.0",
- "vello_cpu 0.2.0",
- "weezl 0.2.1",
- "winsafe",
-]
-
-[[package]]
-name = "vectorwaraq-text"
-version = "0.18.0"
-dependencies = [
- "harfrust 0.13.3",
- "icu_segmenter",
- "kurbo 0.13.1",
- "log",
- "skrifa 0.47.0",
- "subsetter",
- "unicode-bidi",
- "unicode-general-category",
- "unicode-script",
- "unicode-segmentation",
- "vectorwaraq-doc",
- "waraq-vector-geom",
- "vello_cpu 0.2.0",
- "windows-registry",
-]
-
-[[package]]
-name = "vectorwaraq-three-d"
-version = "0.18.0"
-dependencies = [
- "waraq-vector-geom",
- "waraq-vector-pathops",
-]
-
-[[package]]
 name = "vello_common"
 version = "0.0.8"
 dependencies = [
@@ -12188,13 +9687,9 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ace506ca414548966fcf3c283be94eb1cad8254de488791ee698bf438b0890a9"
 dependencies = [
  "bytemuck",
- "crossbeam-channel",
  "glifo 0.3.0",
  "hashbrown 0.17.1",
- "ordered-channel",
  "png 0.18.1",
- "rayon",
- "thread_local",
  "vello_common 0.2.0",
 ]
 
@@ -12246,6 +9741,2248 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ec4cdd0dd910afe868b7ef477227d8d538b46b3075031afee8a9f2acb0a2ed0b"
 dependencies = [
  "try-lock",
+]
+
+[[package]]
+name = "waraq-aaf"
+version = "0.1.0"
+dependencies = [
+ "thiserror 2.0.21",
+ "waraq-audio",
+ "waraq-cfb",
+ "waraq-timeline",
+]
+
+[[package]]
+name = "waraq-aep"
+version = "0.1.0"
+
+[[package]]
+name = "waraq-affinity"
+version = "0.1.0"
+dependencies = [
+ "crc32fast",
+ "flate2",
+ "image",
+ "proptest",
+ "ruzstd",
+ "sha2 0.10.9",
+]
+
+[[package]]
+name = "waraq-ai"
+version = "0.1.0"
+dependencies = [
+ "candle-core",
+ "candle-nn",
+ "candle-transformers",
+ "dirs",
+ "serde",
+ "serde_json",
+ "sha2 0.11.1",
+ "sysinfo",
+ "tempfile",
+ "tokenizers",
+ "ureq",
+]
+
+[[package]]
+name = "waraq-ai-agents"
+version = "0.1.0"
+dependencies = [
+ "dirs",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "waraq-ai-core"
+version = "0.1.0"
+dependencies = [
+ "chrono",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "waraq-android-res"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "waraq-aniwaraq-format"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "waraq-assuan"
+version = "0.1.0"
+dependencies = [
+ "proptest",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "waraq-atomic"
+version = "0.1.0"
+dependencies = [
+ "rustix 1.1.5",
+]
+
+[[package]]
+name = "waraq-audio"
+version = "0.1.0"
+dependencies = [
+ "log",
+ "proptest",
+ "rayon",
+ "serde",
+ "serde_json",
+ "symphonia",
+ "thiserror 2.0.21",
+ "waraq-media",
+ "waraq-media-testkit",
+ "waraq-xml",
+]
+
+[[package]]
+name = "waraq-audio-dsp"
+version = "0.1.0"
+
+[[package]]
+name = "waraq-ber"
+version = "0.1.0"
+
+[[package]]
+name = "waraq-captions"
+version = "0.1.0"
+dependencies = [
+ "proptest",
+ "roxmltree 0.21.2",
+ "thiserror 2.0.21",
+ "waraq-media",
+ "waraq-media-testkit",
+ "waraq-timeline",
+ "waraq-xml",
+]
+
+[[package]]
+name = "waraq-cdr"
+version = "0.1.0"
+dependencies = [
+ "crc32fast",
+ "flate2",
+ "proptest",
+ "waraq-cdr",
+]
+
+[[package]]
+name = "waraq-cfb"
+version = "0.1.0"
+dependencies = [
+ "waraq-media-testkit",
+]
+
+[[package]]
+name = "waraq-cloud"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "waraq-cloud-local"
+version = "0.1.0"
+dependencies = [
+ "cap-std",
+ "egui",
+ "tempfile",
+ "waraq-cloud",
+ "waraq-ui",
+]
+
+[[package]]
+name = "waraq-cms"
+version = "0.1.0"
+dependencies = [
+ "md-5 0.10.6",
+ "moxcms",
+ "rayon",
+]
+
+[[package]]
+name = "waraq-codepage"
+version = "0.1.0"
+dependencies = [
+ "encoding_rs",
+]
+
+[[package]]
+name = "waraq-color"
+version = "0.1.0"
+dependencies = [
+ "proptest",
+ "serde",
+]
+
+[[package]]
+name = "waraq-color-transform"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "waraq-cms",
+ "waraq-color",
+]
+
+[[package]]
+name = "waraq-control"
+version = "0.1.0"
+dependencies = [
+ "dirs",
+ "getrandom 0.3.4",
+ "log",
+ "proptest",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "waraq-ai-agents",
+ "waraq-atomic",
+ "waraq-flags",
+]
+
+[[package]]
+name = "waraq-control-protocol"
+version = "0.1.0"
+dependencies = [
+ "serde_json",
+ "subtle",
+]
+
+[[package]]
+name = "waraq-crs"
+version = "0.1.0"
+dependencies = [
+ "thiserror 2.0.21",
+ "waraq-metadata",
+ "waraq-xml",
+]
+
+[[package]]
+name = "waraq-crw"
+version = "0.1.0"
+dependencies = [
+ "proptest",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "waraq-csv"
+version = "0.1.0"
+dependencies = [
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "waraq-dav"
+version = "0.1.0"
+dependencies = [
+ "proptest",
+ "waraq-xml",
+]
+
+[[package]]
+name = "waraq-dds"
+version = "0.1.0"
+dependencies = [
+ "rayon",
+]
+
+[[package]]
+name = "waraq-deckwaraq-format"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+ "waraq-zip",
+ "zip 9.1.3",
+]
+
+[[package]]
+name = "waraq-designwaraq-format"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+ "waraq-document-bundle",
+ "waraq-eps",
+]
+
+[[package]]
+name = "waraq-develop"
+version = "0.1.0"
+dependencies = [
+ "proptest",
+ "rayon",
+ "serde",
+ "serde_json",
+ "waraq-color",
+ "waraq-color-transform",
+ "waraq-develop-model",
+ "waraq-geom",
+ "waraq-raw",
+ "waraq-render-parity",
+]
+
+[[package]]
+name = "waraq-develop-model"
+version = "0.1.0"
+dependencies = [
+ "miniz_oxide 0.9.1",
+ "proptest",
+ "serde",
+ "serde_json",
+ "waraq-geom",
+ "waraq-metadata",
+]
+
+[[package]]
+name = "waraq-dex"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "thiserror 2.0.21",
+ "waraq-testkit",
+]
+
+[[package]]
+name = "waraq-dialogs"
+version = "0.1.0"
+dependencies = [
+ "block2 0.6.2",
+ "objc2 0.6.5",
+ "objc2-app-kit 0.3.2",
+ "objc2-foundation 0.3.2",
+ "raw-window-handle",
+ "rfd",
+]
+
+[[package]]
+name = "waraq-doc"
+version = "0.1.0"
+dependencies = [
+ "blake3",
+ "flate2",
+ "proptest",
+ "ruzstd",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+ "waraq-ecproj-format",
+ "waraq-pwaraq-format",
+ "waraq-vectorwaraq-format",
+]
+
+[[package]]
+name = "waraq-doc-binary"
+version = "0.1.0"
+dependencies = [
+ "cfb",
+ "chrono",
+ "image",
+ "log",
+ "md4",
+ "miniz_oxide 0.9.1",
+ "proptest",
+ "serde_json",
+ "sha1 0.11.0",
+ "thiserror 2.0.21",
+ "waraq-cfb",
+ "waraq-codepage",
+ "waraq-wordmodel",
+]
+
+[[package]]
+name = "waraq-docpath"
+version = "0.1.0"
+
+[[package]]
+name = "waraq-document-bundle"
+version = "0.1.0"
+dependencies = [
+ "serde_json",
+ "thiserror 2.0.21",
+ "waraq-zip",
+ "zip 9.1.3",
+]
+
+[[package]]
+name = "waraq-docx"
+version = "0.1.0"
+dependencies = [
+ "base64 0.23.1",
+ "chrono",
+ "image",
+ "log",
+ "proptest",
+ "quick-xml 0.41.0",
+ "serde_json",
+ "thiserror 2.0.21",
+ "unicode-bidi",
+ "waraq-cfb",
+ "waraq-drawingml",
+ "waraq-math",
+ "waraq-offcrypto",
+ "waraq-opc",
+ "waraq-wordmodel",
+ "waraq-xml",
+ "zeroize",
+ "zip 9.1.3",
+]
+
+[[package]]
+name = "waraq-dpx"
+version = "0.1.0"
+dependencies = [
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "waraq-drawingml"
+version = "0.1.0"
+dependencies = [
+ "chrono",
+ "kurbo 0.13.1",
+ "log",
+ "serde",
+ "serde_json",
+ "waraq-xml",
+]
+
+[[package]]
+name = "waraq-dwg"
+version = "0.1.0"
+dependencies = [
+ "acadrust",
+ "log",
+]
+
+[[package]]
+name = "waraq-dxf"
+version = "0.1.0"
+dependencies = [
+ "encoding_rs",
+ "kurbo 0.13.1",
+ "log",
+ "thiserror 2.0.21",
+ "waraq-codepage",
+]
+
+[[package]]
+name = "waraq-ecproj-format"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "waraq-elf"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "waraq-eps"
+version = "0.1.0"
+
+[[package]]
+name = "waraq-epub"
+version = "0.1.0"
+dependencies = [
+ "thiserror 2.0.21",
+ "waraq-xml",
+ "waraq-zip",
+ "zip 9.1.3",
+]
+
+[[package]]
+name = "waraq-esign"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+ "waraq-cloud",
+]
+
+[[package]]
+name = "waraq-evm"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+ "waraq-testkit",
+]
+
+[[package]]
+name = "waraq-ews"
+version = "0.1.0"
+dependencies = [
+ "proptest",
+ "waraq-xml",
+]
+
+[[package]]
+name = "waraq-exr"
+version = "0.1.0"
+dependencies = [
+ "exr",
+ "flate2",
+ "half",
+ "serde_json",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "waraq-fcproj-format"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "waraq-fig"
+version = "0.1.0"
+dependencies = [
+ "flate2",
+ "kurbo 0.13.1",
+ "ruzstd",
+ "serde_json",
+ "thiserror 2.0.21",
+ "waraq-figma-rest",
+ "waraq-kiwi",
+ "waraq-zip",
+ "zip 9.1.3",
+]
+
+[[package]]
+name = "waraq-figma-rest"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "waraq-figwaraq-format"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+ "waraq-zip",
+ "zip 9.1.3",
+]
+
+[[package]]
+name = "waraq-file-formats"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "waraq-eps",
+ "waraq-idml",
+ "waraq-image-codecs",
+ "waraq-kra",
+ "waraq-ora",
+ "waraq-pwaraq-bundle",
+ "waraq-raw",
+ "waraq-svg",
+ "waraq-zip",
+]
+
+[[package]]
+name = "waraq-flags"
+version = "0.1.0"
+dependencies = [
+ "dirs",
+ "tempfile",
+ "toml_edit",
+ "waraq-atomic",
+]
+
+[[package]]
+name = "waraq-flow"
+version = "0.1.0"
+dependencies = [
+ "image",
+ "log",
+ "waraq-wordmodel",
+]
+
+[[package]]
+name = "waraq-font-catalog"
+version = "0.1.0"
+dependencies = [
+ "fontique",
+ "harfrust 0.13.3",
+ "kurbo 0.13.1",
+ "skrifa 0.47.0",
+ "thiserror 2.0.21",
+ "unicode-bidi",
+ "unicode-segmentation",
+ "windows-registry",
+ "write-fonts 0.54.1",
+]
+
+[[package]]
+name = "waraq-font-manager"
+version = "0.1.0"
+dependencies = [
+ "egui",
+ "egui_kittest",
+ "egui_system_font_provider",
+ "epaint_default_fonts",
+ "image",
+ "log",
+ "serde",
+ "waraq-font-catalog",
+ "waraq-font-store",
+ "waraq-i18n",
+ "waraq-ui",
+]
+
+[[package]]
+name = "waraq-font-store"
+version = "0.1.0"
+dependencies = [
+ "cap-primitives",
+ "flate2",
+ "log",
+ "ruzstd",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "skrifa 0.47.0",
+ "tar",
+ "thiserror 2.0.21",
+ "toml",
+ "ureq",
+ "waraq-atomic",
+ "waraq-font-catalog",
+ "write-fonts 0.54.1",
+]
+
+[[package]]
+name = "waraq-fonts-build"
+version = "0.1.0"
+dependencies = [
+ "skera",
+ "skrifa 0.48.0",
+ "waraq-fonts-build-consumer",
+]
+
+[[package]]
+name = "waraq-fonts-build-consumer"
+version = "0.1.0"
+dependencies = [
+ "waraq-fonts-build",
+]
+
+[[package]]
+name = "waraq-format"
+version = "0.1.0"
+dependencies = [
+ "proptest",
+ "serde_json",
+ "sha2 0.10.9",
+ "waraq-zip",
+]
+
+[[package]]
+name = "waraq-frame"
+version = "0.1.0"
+dependencies = [
+ "rayon",
+ "serde",
+ "waraq-color",
+ "waraq-time",
+]
+
+[[package]]
+name = "waraq-gainmap"
+version = "0.1.0"
+dependencies = [
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "waraq-gcode"
+version = "0.1.0"
+dependencies = [
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "waraq-geom"
+version = "0.1.0"
+dependencies = [
+ "proptest",
+ "serde",
+]
+
+[[package]]
+name = "waraq-gif"
+version = "0.1.0"
+dependencies = [
+ "gif",
+ "image",
+]
+
+[[package]]
+name = "waraq-gpu"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "waraq-gpu-null"
+version = "0.1.0"
+dependencies = [
+ "waraq-gpu",
+]
+
+[[package]]
+name = "waraq-gpu-providers"
+version = "0.1.0"
+dependencies = [
+ "waraq-gpu",
+ "waraq-gpu-null",
+]
+
+[[package]]
+name = "waraq-gpu-wgpu"
+version = "0.1.0"
+dependencies = [
+ "pollster 0.4.0",
+ "waraq-gpu",
+ "waraq-gpu-providers",
+ "wgpu",
+]
+
+[[package]]
+name = "waraq-gridwaraq-format"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "waraq-gzip"
+version = "0.1.0"
+dependencies = [
+ "flate2",
+]
+
+[[package]]
+name = "waraq-har"
+version = "0.1.0"
+dependencies = [
+ "serde_json",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "waraq-hdr"
+version = "0.1.0"
+dependencies = [
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "waraq-heif"
+version = "0.1.0"
+dependencies = [
+ "heic-rs",
+ "proptest",
+ "rayon",
+]
+
+[[package]]
+name = "waraq-html"
+version = "0.1.0"
+dependencies = [
+ "encoding_rs",
+ "proptest",
+ "waraq-codepage",
+ "waraq-flow",
+ "waraq-math",
+ "waraq-mime",
+ "waraq-wordmodel",
+]
+
+[[package]]
+name = "waraq-http-url"
+version = "0.1.0"
+
+[[package]]
+name = "waraq-i18n"
+version = "0.1.0"
+dependencies = [
+ "fixed_decimal",
+ "icu_collator",
+ "icu_decimal",
+ "icu_locale_core",
+ "icu_locale_fallback",
+ "icu_normalizer",
+ "icu_plurals",
+ "icu_properties",
+ "icu_provider",
+ "icu_provider_adapters",
+ "icu_provider_blob",
+ "log",
+ "objc2-foundation 0.3.2",
+ "sys-locale",
+ "unicode-bidi",
+ "windows-registry",
+ "writeable",
+]
+
+[[package]]
+name = "waraq-ical"
+version = "0.1.0"
+dependencies = [
+ "chrono",
+ "proptest",
+]
+
+[[package]]
+name = "waraq-idml"
+version = "0.1.0"
+dependencies = [
+ "thiserror 2.0.21",
+ "waraq-xml",
+ "waraq-zip",
+ "zip 9.1.3",
+]
+
+[[package]]
+name = "waraq-image-codecs"
+version = "0.1.0"
+dependencies = [
+ "avif-serialize",
+ "crc32fast",
+ "exr",
+ "flate2",
+ "half",
+ "hayro-jpeg2000",
+ "image",
+ "image-webp",
+ "jpeg-encoder 0.6.1",
+ "jxl-oxide",
+ "png 0.18.1",
+ "proptest",
+ "rav1e",
+ "ravif",
+ "rayon",
+ "serde_json",
+ "sha2 0.10.9",
+ "thiserror 2.0.21",
+ "tiff",
+ "waraq-dds",
+ "waraq-heif",
+ "waraq-jpeg",
+ "waraq-jxl",
+ "waraq-media-testkit",
+ "waraq-metadata",
+ "waraq-tiff",
+ "waraq-video",
+ "zune-core",
+ "zune-jpeg",
+ "zune-jpegxl",
+]
+
+[[package]]
+name = "waraq-indd"
+version = "0.1.0"
+dependencies = [
+ "indd",
+]
+
+[[package]]
+name = "waraq-ipc"
+version = "0.1.0"
+dependencies = [
+ "chrono",
+ "getrandom 0.2.17",
+ "interprocess",
+ "jsonschema",
+ "libc",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "widestring",
+]
+
+[[package]]
+name = "waraq-ipp"
+version = "0.1.0"
+
+[[package]]
+name = "waraq-java-class"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "thiserror 2.0.21",
+ "waraq-testkit",
+]
+
+[[package]]
+name = "waraq-jmap"
+version = "0.1.0"
+dependencies = [
+ "proptest",
+ "serde_json",
+]
+
+[[package]]
+name = "waraq-jpeg"
+version = "0.1.0"
+dependencies = [
+ "jpeg-decoder",
+ "jpeg-encoder 0.6.1",
+ "rayon",
+ "thiserror 2.0.21",
+ "zune-jpeg",
+]
+
+[[package]]
+name = "waraq-jsonc"
+version = "0.1.0"
+dependencies = [
+ "serde_json",
+]
+
+[[package]]
+name = "waraq-jsonrpc"
+version = "0.1.0"
+dependencies = [
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "waraq-jxl"
+version = "0.1.0"
+dependencies = [
+ "brotli-decompressor 5.0.3",
+ "jixel",
+ "jxl-oxide",
+ "thiserror 2.0.21",
+ "waraq-cms",
+]
+
+[[package]]
+name = "waraq-keymap"
+version = "0.1.0"
+dependencies = [
+ "egui",
+ "egui_kittest",
+ "image",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "tempfile",
+ "waraq-i18n",
+ "waraq-settings",
+ "waraq-ui",
+]
+
+[[package]]
+name = "waraq-kiwi"
+version = "0.1.0"
+
+[[package]]
+name = "waraq-kra"
+version = "0.1.0"
+dependencies = [
+ "thiserror 2.0.21",
+ "waraq-xml",
+ "waraq-zip",
+ "zip 9.1.3",
+]
+
+[[package]]
+name = "waraq-latex"
+version = "0.1.0"
+dependencies = [
+ "proptest",
+ "waraq-flow",
+ "waraq-markdown",
+ "waraq-math",
+ "waraq-mime",
+ "waraq-wordmodel",
+]
+
+[[package]]
+name = "waraq-lottie"
+version = "0.1.0"
+dependencies = [
+ "serde_json",
+ "thiserror 2.0.21",
+ "waraq-zip",
+]
+
+[[package]]
+name = "waraq-macho"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "waraq-markdown"
+version = "0.1.0"
+dependencies = [
+ "waraq-flow",
+ "waraq-html",
+ "waraq-wordmodel",
+]
+
+[[package]]
+name = "waraq-materialx"
+version = "0.1.0"
+dependencies = [
+ "thiserror 2.0.21",
+ "waraq-xml",
+]
+
+[[package]]
+name = "waraq-math"
+version = "0.1.0"
+dependencies = [
+ "proptest",
+ "roxmltree 0.21.2",
+ "serde",
+ "serde_json",
+ "waraq-xml",
+]
+
+[[package]]
+name = "waraq-mcmat"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+ "waraq-zip",
+]
+
+[[package]]
+name = "waraq-mcp"
+version = "0.1.0"
+dependencies = [
+ "serde_json",
+ "waraq-jsonrpc",
+]
+
+[[package]]
+name = "waraq-mcp-server"
+version = "0.1.0"
+dependencies = [
+ "proptest",
+ "serde_json",
+]
+
+[[package]]
+name = "waraq-media"
+version = "0.1.0"
+dependencies = [
+ "chrono",
+ "proptest",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+ "waraq-media-testkit",
+]
+
+[[package]]
+name = "waraq-media-source"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+ "waraq-audio",
+ "waraq-color",
+ "waraq-frame",
+ "waraq-media",
+ "waraq-time",
+ "waraq-y4m",
+]
+
+[[package]]
+name = "waraq-media-testkit"
+version = "0.1.0"
+dependencies = [
+ "waraq-testkit",
+]
+
+[[package]]
+name = "waraq-menu"
+version = "0.1.0"
+dependencies = [
+ "egui",
+ "muda",
+ "objc2 0.6.5",
+ "objc2-app-kit 0.3.2",
+ "waraq-keymap",
+ "waraq-quit",
+]
+
+[[package]]
+name = "waraq-mesh"
+version = "0.1.0"
+dependencies = [
+ "miniz_oxide 0.9.1",
+ "serde_json",
+ "waraq-opc",
+ "waraq-xml",
+ "waraq-zip",
+]
+
+[[package]]
+name = "waraq-metadata"
+version = "0.1.0"
+dependencies = [
+ "brotli 9.1.1",
+ "brotli-decompressor 6.3.1",
+ "chrono",
+ "proptest",
+ "quick-xml 0.41.0",
+ "serde",
+ "serde_json",
+ "waraq-tiff",
+]
+
+[[package]]
+name = "waraq-metafile"
+version = "0.1.0"
+dependencies = [
+ "encoding_rs",
+ "image",
+ "kurbo 0.13.1",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "waraq-midi"
+version = "0.1.0"
+dependencies = [
+ "proptest",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "waraq-mime"
+version = "0.1.0"
+dependencies = [
+ "chardetng",
+ "chrono",
+ "encoding_rs",
+ "proptest",
+ "waraq-codepage",
+]
+
+[[package]]
+name = "waraq-odf"
+version = "0.1.0"
+dependencies = [
+ "aes 0.9.4",
+ "base64 0.23.1",
+ "chrono",
+ "flate2",
+ "getrandom 0.3.4",
+ "hmac 0.13.0",
+ "image",
+ "js-sys",
+ "log",
+ "sha1 0.11.0",
+ "sha2 0.11.1",
+ "thiserror 2.0.21",
+ "waraq-flow",
+ "waraq-math",
+ "waraq-metafile",
+ "waraq-wordmodel",
+ "waraq-xml",
+ "waraq-zip",
+ "zeroize",
+ "zip 9.1.3",
+]
+
+[[package]]
+name = "waraq-ods"
+version = "0.1.0"
+dependencies = [
+ "thiserror 2.0.21",
+ "waraq-odf",
+ "waraq-sheet",
+ "waraq-xml",
+]
+
+[[package]]
+name = "waraq-offcrypto"
+version = "0.1.0"
+dependencies = [
+ "aes 0.9.4",
+ "base64 0.23.1",
+ "getrandom 0.3.4",
+ "hmac 0.13.0",
+ "sha1 0.11.0",
+ "sha2 0.11.1",
+ "thiserror 2.0.21",
+ "waraq-cfb",
+ "waraq-xml",
+ "zeroize",
+]
+
+[[package]]
+name = "waraq-opc"
+version = "0.1.0"
+dependencies = [
+ "log",
+ "thiserror 2.0.21",
+ "waraq-xml",
+ "waraq-zip",
+ "zip 9.1.3",
+]
+
+[[package]]
+name = "waraq-openpgp"
+version = "0.1.0"
+dependencies = [
+ "ed25519-dalek 2.2.0",
+ "pgp",
+ "proptest",
+ "rand 0.8.8",
+ "rsa 0.9.10",
+ "sha1 0.10.7",
+ "sha2 0.10.9",
+ "sha3 0.10.9",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "waraq-ora"
+version = "0.1.0"
+dependencies = [
+ "thiserror 2.0.21",
+ "waraq-xml",
+ "waraq-zip",
+ "zip 9.1.3",
+]
+
+[[package]]
+name = "waraq-palette"
+version = "0.1.0"
+
+[[package]]
+name = "waraq-pcap"
+version = "0.1.0"
+dependencies = [
+ "chrono",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "waraq-pdf"
+version = "0.1.0"
+dependencies = [
+ "aes 0.9.4",
+ "bytemuck",
+ "chrono",
+ "flate2",
+ "hayro",
+ "hayro-cmap",
+ "hayro-interpret",
+ "hayro-syntax",
+ "js-sys",
+ "krilla",
+ "krilla-svg",
+ "kurbo 0.13.1",
+ "md-5 0.11.0",
+ "proptest",
+ "roxmltree 0.21.2",
+ "serde_json",
+ "sha2 0.11.1",
+ "stringprep",
+ "thiserror 2.0.21",
+ "ttf-parser",
+ "usvg 0.47.0",
+ "waraq-stream-codecs",
+ "waraq-svg",
+ "wasm-bindgen",
+ "wasm-bindgen-test",
+ "zeroize",
+]
+
+[[package]]
+name = "waraq-pdn"
+version = "0.1.0"
+dependencies = [
+ "flate2",
+ "proptest",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "waraq-pe"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "waraq-penpot"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+ "waraq-zip",
+ "zip 9.1.3",
+]
+
+[[package]]
+name = "waraq-pkcs7"
+version = "0.1.0"
+dependencies = [
+ "aes 0.9.4",
+ "aws-lc-rs",
+ "base64 0.23.1",
+ "bp256",
+ "bp384",
+ "cbc",
+ "chrono",
+ "crypto-bigint 0.7.11",
+ "des 0.9.0",
+ "ecdsa 0.17.0",
+ "ed25519-dalek 3.0.0",
+ "getrandom 0.4.3",
+ "hmac 0.13.0",
+ "p256 0.14.0",
+ "p384 0.14.0",
+ "p521 0.14.0",
+ "pbkdf2",
+ "rc2",
+ "ripemd 0.2.0",
+ "rsa 0.10.0-rc.18",
+ "sha1 0.11.0",
+ "sha2 0.11.1",
+ "sha3 0.12.0",
+ "thiserror 2.0.21",
+ "zeroize",
+]
+
+[[package]]
+name = "waraq-plate-test"
+version = "0.1.0"
+dependencies = [
+ "hayro-syntax",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "thiserror 2.0.21",
+ "waraq-cms",
+ "waraq-pdf",
+]
+
+[[package]]
+name = "waraq-platform"
+version = "0.1.0"
+dependencies = [
+ "async-channel",
+ "async-io",
+ "async-process",
+ "egui",
+ "futures-lite",
+ "js-sys",
+ "wasm-bindgen",
+ "wasm-bindgen-futures",
+ "wasm-bindgen-test",
+ "web-sys",
+ "zbus",
+]
+
+[[package]]
+name = "waraq-plist"
+version = "0.1.0"
+dependencies = [
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "waraq-plotter"
+version = "0.1.0"
+dependencies = [
+ "kurbo 0.13.1",
+ "serde",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "waraq-png"
+version = "0.1.0"
+dependencies = [
+ "png 0.18.1",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "waraq-ppt-binary"
+version = "0.1.0"
+dependencies = [
+ "image",
+ "log",
+ "miniz_oxide 0.8.9",
+ "thiserror 2.0.21",
+ "waraq-cfb",
+ "waraq-codepage",
+ "waraq-drawingml",
+ "waraq-pptx",
+]
+
+[[package]]
+name = "waraq-pptx"
+version = "0.1.0"
+dependencies = [
+ "kurbo 0.13.1",
+ "log",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+ "waraq-drawingml",
+ "waraq-opc",
+ "waraq-xml",
+]
+
+[[package]]
+name = "waraq-prc"
+version = "0.1.0"
+dependencies = [
+ "flate2",
+ "proptest",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "waraq-prepress"
+version = "0.1.0"
+dependencies = [
+ "kurbo 0.13.1",
+ "linesweeper",
+ "thiserror 2.0.21",
+ "ttf-parser",
+ "waraq-cms",
+ "waraq-pdf",
+ "waraq-plate-test",
+]
+
+[[package]]
+name = "waraq-press-print"
+version = "0.1.0"
+dependencies = [
+ "thiserror 2.0.21",
+ "waraq-cms",
+ "waraq-prepress",
+ "waraq-print",
+]
+
+[[package]]
+name = "waraq-print"
+version = "0.1.0"
+dependencies = [
+ "log",
+ "miniz_oxide 0.9.1",
+ "roxmltree 0.21.2",
+ "tempfile",
+ "waraq-winprint-gdi",
+ "winprint",
+ "winsafe",
+]
+
+[[package]]
+name = "waraq-proof"
+version = "0.1.0"
+dependencies = [
+ "log",
+ "miniz_oxide 0.9.1",
+ "proptest",
+ "toml",
+ "unicode-normalization",
+]
+
+[[package]]
+name = "waraq-proto"
+version = "0.1.0"
+dependencies = [
+ "base64 0.23.1",
+ "log",
+ "proptest",
+ "zeroize",
+]
+
+[[package]]
+name = "waraq-ps"
+version = "0.1.0"
+dependencies = [
+ "flate2",
+ "kurbo 0.13.1",
+ "miniz_oxide 0.8.9",
+ "pdf-writer",
+ "skrifa 0.47.0",
+ "waraq-eps",
+ "weezl 0.1.12",
+]
+
+[[package]]
+name = "waraq-psd"
+version = "0.1.0"
+dependencies = [
+ "encoding_rs",
+ "flate2",
+ "proptest",
+ "rayon",
+ "serde",
+ "thiserror 2.0.21",
+ "waraq-psd",
+]
+
+[[package]]
+name = "waraq-pst"
+version = "0.1.0"
+dependencies = [
+ "proptest",
+ "waraq-pst",
+]
+
+[[package]]
+name = "waraq-pwaraq-bundle"
+version = "0.1.0"
+dependencies = [
+ "blake3",
+ "ruzstd",
+ "thiserror 2.0.21",
+ "waraq-atomic",
+ "waraq-pwaraq-format",
+ "waraq-zip",
+]
+
+[[package]]
+name = "waraq-pwaraq-format"
+version = "0.1.0"
+dependencies = [
+ "flate2",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "waraq-quit"
+version = "0.1.0"
+dependencies = [
+ "dispatch2",
+ "egui",
+ "muda",
+ "objc2 0.6.5",
+ "objc2-app-kit 0.3.2",
+]
+
+[[package]]
+name = "waraq-raster-codecs"
+version = "0.1.0"
+dependencies = [
+ "base64 0.23.1",
+ "image",
+ "thiserror 2.0.21",
+ "waraq-dds",
+ "waraq-image-codecs",
+]
+
+[[package]]
+name = "waraq-raw"
+version = "0.1.0"
+dependencies = [
+ "chrono",
+ "jpeg-encoder 0.7.1",
+ "jxl-oxide",
+ "miniz_oxide 0.9.1",
+ "proptest",
+ "rayon",
+ "serde",
+ "sha2 0.10.9",
+ "thiserror 2.0.21",
+ "waraq-crw",
+ "waraq-metadata",
+ "waraq-tiff",
+ "zune-core",
+ "zune-jpeg",
+ "zune-jpegxl",
+]
+
+[[package]]
+name = "waraq-render-parity"
+version = "0.1.0"
+dependencies = [
+ "waraq-cms",
+]
+
+[[package]]
+name = "waraq-rtf"
+version = "0.1.0"
+dependencies = [
+ "encoding_rs",
+ "image",
+ "proptest",
+ "waraq-codepage",
+ "waraq-flow",
+ "waraq-metafile",
+ "waraq-mime",
+ "waraq-wordmodel",
+]
+
+[[package]]
+name = "waraq-sbs"
+version = "0.1.0"
+dependencies = [
+ "base64 0.23.1",
+ "flate2",
+ "roxmltree 0.21.2",
+ "thiserror 2.0.21",
+ "waraq-mime",
+ "waraq-xml",
+]
+
+[[package]]
+name = "waraq-score"
+version = "0.1.0"
+dependencies = [
+ "waraq-xml",
+]
+
+[[package]]
+name = "waraq-settings"
+version = "0.1.0"
+dependencies = [
+ "dirs",
+ "serde",
+ "tempfile",
+ "toml_edit",
+ "waraq-atomic",
+]
+
+[[package]]
+name = "waraq-sf2"
+version = "0.1.0"
+dependencies = [
+ "thiserror 2.0.21",
+ "waraq-sf2",
+]
+
+[[package]]
+name = "waraq-sheet"
+version = "0.1.0"
+
+[[package]]
+name = "waraq-shx"
+version = "0.1.0"
+
+[[package]]
+name = "waraq-silhouette-studio"
+version = "0.1.0"
+dependencies = [
+ "kurbo 0.13.1",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "waraq-sketch"
+version = "0.1.0"
+dependencies = [
+ "kurbo 0.13.1",
+ "serde_json",
+ "thiserror 2.0.21",
+ "waraq-figma-rest",
+ "waraq-zip",
+ "zip 9.1.3",
+]
+
+[[package]]
+name = "waraq-smime"
+version = "0.1.0"
+dependencies = [
+ "aes 0.9.4",
+ "base64 0.23.1",
+ "cbc",
+ "cms 0.3.0-rc.2",
+ "const-oid 0.10.3",
+ "der 0.8.3",
+ "des 0.9.0",
+ "hmac 0.13.0",
+ "p256 0.14.0",
+ "p384 0.14.0",
+ "pbkdf2",
+ "pkcs1 0.8.0",
+ "pkcs12",
+ "proptest",
+ "rcgen",
+ "ring",
+ "rsa 0.10.0-rc.18",
+ "serde",
+ "sha1 0.11.0",
+ "sha2 0.11.1",
+ "spki 0.8.1",
+ "thiserror 2.0.21",
+ "waraq-ber",
+ "x509-cert 0.3.0",
+ "zeroize",
+]
+
+[[package]]
+name = "waraq-sniff"
+version = "0.1.0"
+
+[[package]]
+name = "waraq-sourcemap"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "waraq-sqlite"
+version = "0.1.0"
+
+[[package]]
+name = "waraq-ssip"
+version = "0.1.0"
+
+[[package]]
+name = "waraq-stencilwaraq-document"
+version = "0.1.0"
+dependencies = [
+ "kurbo 0.13.1",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+ "waraq-atomic",
+ "waraq-stencilwaraq-format",
+ "waraq-svg",
+]
+
+[[package]]
+name = "waraq-stencilwaraq-format"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "waraq-stream-codecs"
+version = "0.1.0"
+dependencies = [
+ "fax",
+ "hayro-ccitt",
+ "hayro-jbig2",
+ "proptest",
+ "thiserror 2.0.21",
+ "weezl 0.2.1",
+]
+
+[[package]]
+name = "waraq-suite-account"
+version = "0.1.0"
+dependencies = [
+ "dirs",
+ "keyring",
+ "keyring-core",
+ "log",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "tempfile",
+ "zeroize",
+]
+
+[[package]]
+name = "waraq-svg"
+version = "0.1.0"
+dependencies = [
+ "data-url",
+ "flate2",
+ "gif",
+ "image-webp",
+ "kurbo 0.13.1",
+ "quick-xml 0.41.0",
+ "resvg 0.48.1",
+ "roxmltree 0.21.2",
+ "thiserror 2.0.21",
+ "toml",
+ "usvg 0.48.1",
+ "waraq-image-codecs",
+ "waraq-vector-geom",
+ "waraq-vector-pathops",
+ "waraq-xml",
+]
+
+[[package]]
+name = "waraq-svg-paths"
+version = "0.1.0"
+dependencies = [
+ "kurbo 0.13.1",
+ "waraq-svg",
+]
+
+[[package]]
+name = "waraq-swaraq-format"
+version = "0.1.0"
+dependencies = [
+ "proptest",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+ "waraq-audio",
+ "waraq-midi",
+ "waraq-time",
+ "waraq-zip",
+]
+
+[[package]]
+name = "waraq-tar"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "waraq-testkit",
+]
+
+[[package]]
+name = "waraq-testkit"
+version = "0.1.0"
+
+[[package]]
+name = "waraq-text"
+version = "0.1.0"
+dependencies = [
+ "hypher",
+ "icu_segmenter",
+ "kurbo 0.13.1",
+ "miniz_oxide 0.8.9",
+ "unicode-bidi",
+ "unicode-bidi-mirroring",
+ "unicode-general-category",
+ "unicode-linebreak",
+ "unicode-segmentation",
+]
+
+[[package]]
+name = "waraq-texture"
+version = "0.1.0"
+dependencies = [
+ "bytemuck",
+ "dds",
+ "half",
+ "rayon",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "waraq-tga"
+version = "0.1.0"
+dependencies = [
+ "image",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "waraq-tiff"
+version = "0.1.0"
+dependencies = [
+ "image",
+ "proptest",
+ "serde",
+ "thiserror 2.0.21",
+ "tiff",
+]
+
+[[package]]
+name = "waraq-time"
+version = "0.1.0"
+dependencies = [
+ "proptest",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "waraq-timeline"
+version = "0.1.0"
+dependencies = [
+ "proptest",
+ "serde",
+ "serde_json",
+ "waraq-time",
+ "waraq-xml",
+]
+
+[[package]]
+name = "waraq-twaraq"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+ "waraq-zip",
+]
+
+[[package]]
+name = "waraq-ui"
+version = "0.1.0"
+dependencies = [
+ "eframe",
+ "egui",
+ "egui_extras",
+ "egui_kittest",
+ "epaint",
+ "fontique",
+ "image",
+ "js-sys",
+ "log",
+ "objc2 0.6.5",
+ "objc2-app-kit 0.3.2",
+ "objc2-foundation 0.3.2",
+ "serde",
+ "serde_json",
+ "skrifa 0.44.0",
+ "unicode-script",
+ "waraq-cloud",
+ "waraq-esign",
+ "waraq-fonts-build",
+ "waraq-i18n",
+ "wasm-bindgen",
+ "wasm-bindgen-futures",
+ "wasm-bindgen-test",
+ "web-sys",
+]
+
+[[package]]
+name = "waraq-update"
+version = "0.1.0"
+dependencies = [
+ "chrono",
+ "dunce",
+ "egui",
+ "egui_kittest",
+ "epaint_default_fonts",
+ "flate2",
+ "getrandom 0.3.4",
+ "image",
+ "log",
+ "plist",
+ "rustix 1.1.5",
+ "semver",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "tar",
+ "tempfile",
+ "ureq",
+ "verifysign",
+ "winreg",
+ "winsafe",
+ "zip 9.1.3",
+]
+
+[[package]]
+name = "waraq-usd"
+version = "0.1.0"
+dependencies = [
+ "half",
+ "lz4_flex",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "waraq-vcard"
+version = "0.1.0"
+dependencies = [
+ "chrono",
+ "proptest",
+ "waraq-mime",
+]
+
+[[package]]
+name = "waraq-vector-geom"
+version = "0.18.0"
+dependencies = [
+ "kurbo 0.13.1",
+ "serde",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "waraq-vector-pathops"
+version = "0.18.0"
+dependencies = [
+ "kurbo 0.13.1",
+ "linesweeper",
+ "thiserror 2.0.21",
+ "waraq-vector-geom",
+]
+
+[[package]]
+name = "waraq-vectordrawable"
+version = "0.1.0"
+dependencies = [
+ "kurbo 0.13.1",
+ "waraq-xml",
+]
+
+[[package]]
+name = "waraq-vectorwaraq-format"
+version = "0.1.0"
+dependencies = [
+ "flate2",
+ "proptest",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "waraq-video"
+version = "0.1.0"
+dependencies = [
+ "miniz_oxide 0.8.9",
+ "rav1e",
+ "rayon",
+ "thiserror 2.0.21",
+ "waraq-jpeg",
+ "waraq-media",
+ "waraq-media-testkit",
+]
+
+[[package]]
+name = "waraq-wasm"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "thiserror 2.0.21",
+ "waraq-testkit",
+ "wasmparser",
+ "wasmprinter",
+]
+
+[[package]]
+name = "waraq-web-api"
+version = "0.1.0"
+dependencies = [
+ "js-sys",
+ "serde_json",
+ "wasm-bindgen",
+ "wasm-bindgen-futures",
+ "wasm-bindgen-test",
+]
+
+[[package]]
+name = "waraq-web-host"
+version = "0.1.0"
+dependencies = [
+ "wasm-bindgen",
+ "wasm-bindgen-test",
+ "web-sys",
+]
+
+[[package]]
+name = "waraq-webp"
+version = "0.1.0"
+dependencies = [
+ "image",
+ "thiserror 2.0.21",
+ "waraq-video",
+]
+
+[[package]]
+name = "waraq-window"
+version = "0.1.0"
+dependencies = [
+ "egui",
+ "objc2 0.6.5",
+ "objc2-app-kit 0.3.2",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "waraq-atomic",
+ "waraq-settings",
+ "wayland-client",
+]
+
+[[package]]
+name = "waraq-winprint-gdi"
+version = "0.1.0"
+dependencies = [
+ "windows-sys 0.61.2",
+]
+
+[[package]]
+name = "waraq-wordmodel"
+version = "0.1.0"
+dependencies = [
+ "base64 0.23.1",
+ "log",
+ "proptest",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+ "unicode-segmentation",
+ "waraq-math",
+]
+
+[[package]]
+name = "waraq-xcf"
+version = "0.1.0"
+dependencies = [
+ "flate2",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "waraq-xfa"
+version = "0.1.0"
+dependencies = [
+ "waraq-xml",
+]
+
+[[package]]
+name = "waraq-xfdf"
+version = "0.1.0"
+dependencies = [
+ "thiserror 2.0.21",
+ "waraq-xml",
+]
+
+[[package]]
+name = "waraq-xfl"
+version = "0.1.0"
+dependencies = [
+ "miniz_oxide 0.8.9",
+ "thiserror 2.0.21",
+ "waraq-xml",
+]
+
+[[package]]
+name = "waraq-xls"
+version = "0.1.0"
+dependencies = [
+ "md-5 0.10.6",
+ "miniz_oxide 0.9.1",
+ "sha1 0.10.7",
+ "thiserror 2.0.21",
+ "waraq-cfb",
+ "waraq-sheet",
+ "waraq-xls",
+]
+
+[[package]]
+name = "waraq-xlsx"
+version = "0.1.0"
+dependencies = [
+ "thiserror 2.0.21",
+ "waraq-drawingml",
+ "waraq-opc",
+ "waraq-sheet",
+ "waraq-xlsx",
+ "waraq-xml",
+]
+
+[[package]]
+name = "waraq-xml"
+version = "0.1.0"
+dependencies = [
+ "quick-xml 0.41.0",
+ "serde",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "waraq-xtask"
+version = "0.1.0"
+dependencies = [
+ "serde_json",
+ "tempfile",
+ "waraq-atomic",
+]
+
+[[package]]
+name = "waraq-y4m"
+version = "0.1.0"
+dependencies = [
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "waraq-zip"
+version = "0.1.0"
+dependencies = [
+ "bzip2-rs",
+ "flate2",
+ "lzma-rs",
+ "miniz_oxide 0.8.9",
+ "ruzstd",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+ "waraq-zip",
+ "zip 9.1.3",
 ]
 
 [[package]]
@@ -12359,56 +12096,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4f692aa943ccd88363733b77063f32cfed5bc6cbea8e6e8b251b302f881606fe"
 
 [[package]]
-name = "wasmi"
-version = "2.0.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "78693fcdd618e0fc34af59c6b8efa9ac5d58c68df940beff4bedddb6acfe7c27"
-dependencies = [
- "spin",
- "wasmi_collections",
- "wasmi_core",
- "wasmi_ir",
- "wasmparser 0.228.0",
-]
-
-[[package]]
-name = "wasmi_collections"
-version = "2.0.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8a8be2aa467cf2d29e96ff759472c36eeb44a3c81c67fc9cb76c9a24c519c557"
-dependencies = [
- "string-interner",
-]
-
-[[package]]
-name = "wasmi_core"
-version = "2.0.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "69372d5fda3ea3d1e0aa6603c7888110e0187e88ea17cd8fc2e2df0a0e1f37fa"
-dependencies = [
- "libm",
-]
-
-[[package]]
-name = "wasmi_ir"
-version = "2.0.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8f17b774caa13c618c7244f1ee51fe23c5e7b8538a471fa46d9949779758aed6"
-dependencies = [
- "wasmi_core",
-]
-
-[[package]]
-name = "wasmparser"
-version = "0.228.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4abf1132c1fdf747d56bbc1bb52152400c70f336870f968b85e89ea422198ae3"
-dependencies = [
- "bitflags 2.13.2",
- "indexmap",
-]
-
-[[package]]
 name = "wasmparser"
 version = "0.261.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -12427,7 +12114,7 @@ checksum = "86a21c9e3325655ba02de3e645bc8357a8b3651a2e3ada25b6dbc37560deb9b7"
 dependencies = [
  "anyhow",
  "termcolor",
- "wasmparser 0.261.0",
+ "wasmparser",
 ]
 
 [[package]]

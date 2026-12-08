@@ -4,16 +4,16 @@
 use std::collections::HashMap;
 use std::sync::Arc;
 
-use crate::waraq_font_catalog::{FontEnv, Limits, Os};
 use crate::filter::{Query, Search};
 use crate::index::{Category, Family, Index, categories, source_label};
 use crate::installed::{InstalledFamily, group};
 use crate::store::{Installer, RemoveRequest, StoreError};
+use crate::waraq_font_catalog::{FontEnv, Limits, Os};
 use crate::{Catalog, FaceInfo, Source};
+use egui::{CentralPanel, Context, Frame, Margin, Panel, Ui};
 use waraq_i18n::Folder;
 use waraq_ui::direction;
-use waraq_ui::fonts::{WaraqFace, I18nScripts, UiFonts};
-use egui::{CentralPanel, Context, Frame, Margin, Panel, Ui};
+use waraq_ui::fonts::{I18nScripts, UiFonts, WaraqFace};
 
 use crate::panel::faces::FaceFonts;
 use crate::panel::i18n::{self, I18N, LANGUAGES, fmt, tl};

@@ -1,5 +1,5 @@
-use waraq_jsonrpc::{Limits, ParseError, RpcError, parse_error_response, parse_json, process};
 use serde_json::{Value, json};
+use waraq_jsonrpc::{Limits, ParseError, RpcError, parse_error_response, parse_json, process};
 
 #[test]
 fn batches_preserve_ids_order_and_suppress_notification_replies() {

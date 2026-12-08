@@ -1,8 +1,8 @@
 #[path = "support/mod.rs"]
 mod support;
 
-use waraq_pcap::summarize;
 use support::{block, pcapng, sample_frames};
+use waraq_pcap::summarize;
 
 #[test]
 fn mismatched_block_footers_stop_the_capture_with_a_warning() {

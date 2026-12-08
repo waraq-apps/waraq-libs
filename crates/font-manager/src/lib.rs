@@ -17,7 +17,7 @@ pub mod store;
 #[cfg(feature = "egui")]
 mod panel;
 
-pub use waraq_font_catalog;
-pub use waraq_font_catalog::{Catalog, FaceInfo, FontEnv, Source};
 #[cfg(feature = "egui")]
 pub use panel::{FontsPanel, Look, Options, Palette, Preset, Runner, Settings, Tab, install_interface_fonts};
+pub use waraq_font_catalog;
+pub use waraq_font_catalog::{Catalog, FaceInfo, FontEnv, Source};

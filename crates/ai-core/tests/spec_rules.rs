@@ -3,9 +3,9 @@
 
 mod spec_support;
 
-use waraq_ai_core::spec::{MAX_SPEC_BYTES, Spec};
 use serde_json::{Value, json};
 use spec_support::{direct, parse, queue, refused, set};
+use waraq_ai_core::spec::{MAX_SPEC_BYTES, Spec};
 
 #[test]
 fn both_documented_shapes_are_accepted_and_round_trip() {

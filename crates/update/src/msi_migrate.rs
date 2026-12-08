@@ -219,10 +219,7 @@ mod tests {
     fn a_copy_for_everyone_and_the_launcher_update_in_place() {
         let machine = Some((MsiScope::PerMachine, CODE.to_string()));
         assert_eq!(plan(machine, &p(r"C:\Program Files\GridWaraq"), "GridWaraq", &profile(), pf()), Step::Update(&["ALLUSERS=1"]));
-        assert_eq!(
-            plan(None, &p(r"C:\Users\Ann\AppData\Local\Programs\Waraq\Launcher"), "Waraq Hub", &profile(), pf()),
-            Step::Update(&[])
-        );
+        assert_eq!(plan(None, &p(r"C:\Users\Ann\AppData\Local\Programs\Waraq\Launcher"), "Waraq Hub", &profile(), pf()), Step::Update(&[]));
     }
 
     #[test]

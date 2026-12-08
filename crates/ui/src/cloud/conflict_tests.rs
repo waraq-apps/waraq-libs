@@ -7,9 +7,9 @@
 
 use std::sync::{Arc, Mutex};
 
-use waraq_cloud::{Capability, Entry, EntryKind};
 use egui_kittest::Harness;
 use egui_kittest::kittest::Queryable;
+use waraq_cloud::{Capability, Entry, EntryKind};
 
 use super::*;
 

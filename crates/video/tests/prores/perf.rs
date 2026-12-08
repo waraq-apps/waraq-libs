@@ -2,8 +2,8 @@
 //! `cargo test --release -p waraq-video --features prores --test prores perf:: -- --ignored --nocapture`.
 
 use crate::common;
-use waraq_video::prores::*;
 use std::time::Instant;
+use waraq_video::prores::*;
 
 /// A 1080p frame whose HQ encoding uses the full nominal rate (detailed, noisy content).
 fn busy_1080p(chroma: ChromaFormat) -> Frame {

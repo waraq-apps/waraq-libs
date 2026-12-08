@@ -3,11 +3,11 @@
 
 #[cfg(feature = "interpret")]
 mod device {
+    use kurbo::{Affine, BezPath, Rect};
     use waraq_pdf::interpret::{
         BlendMode, ClipPath, Context, Device, GlyphDrawMode, Image, InterpreterCache, InterpreterSettings, Paint, PathDrawMode, SoftMask,
         TransformExt, font::Glyph,
     };
-    use kurbo::{Affine, BezPath, Rect};
 
     #[derive(Default)]
     struct PathDevice {
@@ -237,11 +237,11 @@ mod rendered {
 /// file) used to be drawn as that box.
 #[cfg(feature = "interpret")]
 mod rectangles {
+    use kurbo::{Affine, BezPath, Rect};
     use waraq_pdf::interpret::{
         BlendMode, ClipPath, Context, Device, GlyphDrawMode, Image, InterpreterCache, InterpreterSettings, Paint, PathDrawMode, SoftMask,
         TransformExt, font::Glyph,
     };
-    use kurbo::{Affine, BezPath, Rect};
 
     #[derive(Default)]
     struct Shapes {
@@ -345,12 +345,12 @@ mod rectangles {
 
 #[cfg(feature = "interpret")]
 mod image_limits {
+    use kurbo::{Affine, BezPath, Rect};
     use waraq_pdf::interpret::{
         BlendMode, ClipPath, Context, Device, GlyphDrawMode, Image, ImageData, InterpreterCache, InterpreterSettings, Paint, PathDrawMode, SoftMask,
         TransformExt, font::Glyph,
     };
     use waraq_pdf::syntax::DecodeLimits;
-    use kurbo::{Affine, BezPath, Rect};
 
     /// The RGB samples and alpha of a raster image.
     type Pixels = (Vec<u8>, Option<Vec<u8>>);

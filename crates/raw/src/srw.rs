@@ -36,9 +36,9 @@
 use crate::shared::{black_from_columns_sourced, white_from_data_sourced};
 use crate::unpack::{read_u16s, unpack_lsb, unpack_msb};
 use crate::{BlackLevel, Camera, Cfa, ColorData, Limits, Mode, OpcodeLists, Orientation, RawData, RawError, RawFormat, RawImage, Rect, Result};
+use rayon::prelude::*;
 use waraq_tiff::image::chunk_bytes;
 use waraq_tiff::{ByteOrder, Ifd, Tiff, tags as t};
-use rayon::prelude::*;
 
 const SENSOR_AREAS: u16 = 0xa010;
 const ENCRYPTION_KEY: u16 = 0xa020;

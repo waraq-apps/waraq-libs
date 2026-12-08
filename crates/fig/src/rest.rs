@@ -18,9 +18,9 @@
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::rc::Rc;
 
-use waraq_figma_rest::ext::VectorNetwork;
 use kurbo::{Affine, Point, Rect};
 use serde_json::{Map, Value, json};
+use waraq_figma_rest::ext::VectorNetwork;
 
 use crate::kiwi::Kv;
 use crate::network;

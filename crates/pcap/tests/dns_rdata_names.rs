@@ -1,8 +1,8 @@
 #[path = "support/mod.rs"]
 mod support;
 
-use waraq_pcap::{decode, summarize};
 use support::{dns_query, eth, ipv4_pkt, pcap, udp};
+use waraq_pcap::{decode, summarize};
 
 fn response(record_type: u16, rdata: &[u8], declared_length: usize) -> Vec<u8> {
     let mut message = dns_query();

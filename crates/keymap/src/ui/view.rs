@@ -8,10 +8,6 @@
 use std::ops::Range;
 use std::sync::Arc;
 
-use waraq_ui::ComboBox;
-use waraq_ui::buttons::{IconButton, IconButtonStyle};
-use waraq_ui::layout::{ResizeHandle, SplitAxis, SplitSize, split_rect};
-use waraq_ui::tabs::{self, Tab};
 use egui::Galley;
 use egui::accesskit::Live;
 use egui::text::{LayoutJob, TextFormat, TextWrapping};
@@ -19,6 +15,10 @@ use egui::{
     Align, Button, Color32, EventFilter, Id, Key as EguiKey, Label, Layout, Modifiers, Painter, Rect, Response, RichText, Role, ScrollArea, Sense,
     Stroke, StrokeKind, TextEdit, TextStyle, Ui, UiBuilder, Vec2, WidgetInfo, WidgetText, pos2, vec2,
 };
+use waraq_ui::ComboBox;
+use waraq_ui::buttons::{IconButton, IconButtonStyle};
+use waraq_ui::layout::{ResizeHandle, SplitAxis, SplitSize, split_rect};
+use waraq_ui::tabs::{self, Tab};
 
 use crate::chord::Trigger;
 use crate::command::CommandRef;

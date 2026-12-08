@@ -1,10 +1,10 @@
 //! Reading synthetic `.cmx` files built from the layouts in `PROVENANCE.md` (R53 to R63), and
 //! hostile ones.
 
+use proptest::prelude::*;
 use waraq_cdr::model::{Cap, Color, Geometry, Join, Object, Shape};
 use waraq_cdr::synth_cmx::*;
 use waraq_cdr::{Error, Limits, Warning, is_cdr, is_cmx, read_cmx};
-use proptest::prelude::*;
 
 fn shape(o: &Object) -> &Shape {
     match o {

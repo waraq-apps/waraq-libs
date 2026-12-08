@@ -1,7 +1,7 @@
+use proptest::prelude::*;
 use waraq_tiff::image::{Layout, chunk_bytes};
 use waraq_tiff::writer::{rational, srational};
 use waraq_tiff::{ByteOrder, FieldType, IfdBuilder, ImageData, ParseOptions, Tiff, TiffError, TiffWriter, Value, parse_ifd_at, tags};
-use proptest::prelude::*;
 
 const ORDERS: [ByteOrder; 2] = [ByteOrder::Little, ByteOrder::Big];
 

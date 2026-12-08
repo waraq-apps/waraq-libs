@@ -2,6 +2,7 @@
 
 use std::collections::BTreeMap;
 
+use serde_json::json;
 use waraq_keymap::chord::foreign::ReadNote;
 use waraq_keymap::chord::foreign::{Flavor, ForeignError};
 use waraq_keymap::import::{
@@ -12,7 +13,6 @@ use waraq_keymap::{
     Bindable, Binding, CommandRef, ContextRule, ForeignEntry, ForeignKey, ForeignSet, ImportOptions, ImportReport, Keymap, Kind, MAX_COMMANDS,
     NoneDefined, Overrides, Platform, Scope, Scopes, Start, plan, reserved,
 };
-use serde_json::json;
 
 fn b(text: &str) -> Binding {
     Binding::parse(text).unwrap_or_else(|e| panic!("{text}: {e}"))

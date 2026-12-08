@@ -1,8 +1,8 @@
 #[path = "support/mod.rs"]
 mod support;
 
-use waraq_pcap::{Decoded, decode};
 use support::{client_hello, ipv4_pkt, tcp};
+use waraq_pcap::{Decoded, decode};
 
 fn decoded(record: &[u8]) -> Decoded {
     decode(101, &ipv4_pkt(6, [192, 0, 2, 1], [192, 0, 2, 2], &tcp(51000, 443, 0x18, record)))

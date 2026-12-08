@@ -18,13 +18,13 @@ use std::{
     time::{Duration, Instant},
 };
 
+use egui::{Context, Id, Rect, pos2, vec2};
+use serde_json::{Value, json};
 use waraq_ui::{
     docking::{DockArea, DockError, DockStyle, Floating, Layout, Node, Permissions},
     layout::{SplitAxis, SplitSize, fit_toolbar, split_rect},
     tabs,
 };
-use egui::{Context, Id, Rect, pos2, vec2};
-use serde_json::{Value, json};
 
 const WARMUPS: usize = 50;
 const MIN_WARMUP: Duration = Duration::from_secs(3);

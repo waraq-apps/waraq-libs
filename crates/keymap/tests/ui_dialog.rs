@@ -4,16 +4,16 @@
 
 use std::borrow::Cow;
 
-use waraq_keymap::ui::{ConflictMode, DialogState, English, FixedRow, Options, Outcome, ShortcutsDialog, Text};
-use waraq_keymap::{
-    Active, Bindable, Binding, Chord, CommandRef, ConflictKind, ContextRule, Flavor, ForeignEntry, ForeignKey, ForeignSet, ImportOptions, Keymap,
-    Kind, Lookup, Overrides, Platform, Profiles, Scope, Scopes, Trigger,
-};
 use egui::accesskit::Role;
 use egui::{Event, Key as EguiKey, Modifiers, Vec2, vec2};
 use egui_kittest::Harness;
 use egui_kittest::kittest::{NodeT, Queryable};
 use ui_fixture::{Pseudo, fixture, with_long_label};
+use waraq_keymap::ui::{ConflictMode, DialogState, English, FixedRow, Options, Outcome, ShortcutsDialog, Text};
+use waraq_keymap::{
+    Active, Bindable, Binding, Chord, CommandRef, ConflictKind, ContextRule, Flavor, ForeignEntry, ForeignKey, ForeignSet, ImportOptions, Keymap,
+    Kind, Lookup, Overrides, Platform, Profiles, Scope, Scopes, Trigger,
+};
 
 #[path = "support/fonts.rs"]
 mod test_fonts;

@@ -2,8 +2,8 @@
 
 use crate::common;
 
-use waraq_video::vp9::decode::Decoder;
 use std::time::{Duration, Instant};
+use waraq_video::vp9::decode::Decoder;
 
 fn xorshift(seed: &mut u64) -> u64 {
     *seed ^= *seed << 13;

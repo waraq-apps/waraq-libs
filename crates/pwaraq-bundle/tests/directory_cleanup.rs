@@ -1,11 +1,11 @@
 //! Publication succeeds independently of best-effort cleanup of the previous entry set.
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 
-use waraq_pwaraq_bundle::{DirectoryBundle, DirectoryBundleWriter, Limits, ObjectKind, ZipBundleWriter};
-use waraq_pwaraq_format::{COMPOSITE, FULL_COMPOSITE, MANIFEST, THUMB};
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU64, Ordering};
+use waraq_pwaraq_bundle::{DirectoryBundle, DirectoryBundleWriter, Limits, ObjectKind, ZipBundleWriter};
+use waraq_pwaraq_format::{COMPOSITE, FULL_COMPOSITE, MANIFEST, THUMB};
 
 const OLD: &[u8] = br#"{"revision":1}"#;
 const NEW: &[u8] = br#"{"revision":2}"#;

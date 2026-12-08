@@ -4,8 +4,8 @@
 //! It does not construct a consumer's animation model. More detailed payloads remain available
 //! through [`Document::root`] for the application adapter.
 use crate::shape::XflElement;
-use waraq_xml::{Doctype, El, Error as XmlError, Limits, Local, Options, Pat, UnknownEntity};
 use std::borrow::Cow;
+use waraq_xml::{Doctype, El, Error as XmlError, Limits, Local, Options, Pat, UnknownEntity};
 
 /// Maximum bytes of XML in one XFL document or library item.
 pub const MAX_XML_BYTES: usize = 256 * 1024 * 1024;

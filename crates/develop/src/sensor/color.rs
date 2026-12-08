@@ -12,9 +12,9 @@
 //! "camera RGB ≈ linear sRGB" model and are flagged with `matrix_is_fallback`.
 
 use super::{ColorData, Mat3, RawImage};
+use serde::{Deserialize, Serialize};
 use waraq_color_transform::{D50, D65, REC2020, SRGB, Xy, bradford, cct};
 use waraq_raw::Matrix3;
-use serde::{Deserialize, Serialize};
 
 /// Correlated colour temperature (K) of an Exif `LightSource` / DNG `CalibrationIlluminant` code.
 pub fn illuminant_temperature(code: u16) -> Option<f64> {

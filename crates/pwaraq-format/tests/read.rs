@@ -1,8 +1,8 @@
+use serde::Deserialize;
+use serde_json::{Value, json};
 use waraq_pwaraq_format::{
     COMPOSITE, Error, FORMAT_VERSION, FULL_COMPOSITE, Limits, Manifest, Step, THUMB, TileRef, read_manifest, read_manifest_with,
 };
-use serde::Deserialize;
-use serde_json::{Value, json};
 
 #[derive(Debug, Clone, PartialEq, Deserialize)]
 struct Doc {

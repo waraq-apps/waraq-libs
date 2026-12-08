@@ -1,10 +1,10 @@
 //! Independent, font-free reference painting for the shared controls' public visual contracts.
 //! Reference paths never call waraq-ui or derive their expected rectangles from its responses.
 
+use egui::{Align, Color32, CornerRadius, Id, Layout, Painter, Rect, Response, Stroke, StrokeKind, Ui, UiBuilder, Vec2, pos2, vec2};
 use waraq_ui::buttons::{ButtonVisuals, IconButton, IconButtonStyle};
 use waraq_ui::layout::{ResizeHandle, ResizeHandleStyle, SplitAxis, SplitSize, split_rect};
 use waraq_ui::tabs::Tab;
-use egui::{Align, Color32, CornerRadius, Id, Layout, Painter, Rect, Response, Stroke, StrokeKind, Ui, UiBuilder, Vec2, pos2, vec2};
 
 pub const CANVAS: Vec2 = vec2(128.0, 72.0);
 pub const GAP: f32 = 8.0;

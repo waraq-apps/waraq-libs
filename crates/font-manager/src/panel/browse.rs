@@ -2,8 +2,8 @@
 
 use std::sync::Arc;
 
-use waraq_ui::direction;
 use egui::{CornerRadius, FontFamily, FontId, Id, Rect, Role, Sense, StrokeKind, Ui, UiBuilder, WidgetInfo, pos2, vec2};
+use waraq_ui::direction;
 
 use crate::index::{Category, Index, script_name, source_label};
 use crate::panel::app::{Detail, FontsPanel, Origin, Pending, Preset, Show, Tab, category_label, family_key, regular, source_name, style_count};

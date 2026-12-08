@@ -11,7 +11,7 @@
 //! |---|---|
 //! | macOS `.app` | copy the new bundle from the DMG over this one (fine while running), reopen it |
 //! | Windows MSI (any folder, for one account or everyone) | after exit, run the new MSI in the copy's own context (everyone asks for permission), then start the exe it registers |
-//! | Windows portable zip | after exit, unzip over this folder (settings in `WaraqLauncherData` stay) |
+//! | Windows portable zip | after exit, unzip over this folder (settings in `WaraqHubData` stay) |
 //! | Linux AppImage | rename the new AppImage over this one (fine while running), start it |
 //! | Linux `.deb` / `.rpm` | the system package manager, with the password prompt; then restart |
 //! | Linux Flatpak | reinstall the bundle on the same installation (per-user, or system-wide through `pkexec`); then restart |
@@ -1858,11 +1858,8 @@ mod tests {
         ] {
             assert!(windows_package_manager_owns(Path::new(owned)), "{owned}");
         }
-        for loose in [
-            r"C:\Tools\Waraq Hub\waraq-launcher.exe",
-            r"D:\myscoopy\apps\waraq-launcher.exe",
-            r"C:\Users\Ada\Downloads\waraq-launcher.exe",
-        ] {
+        for loose in [r"C:\Tools\Waraq Hub\waraq-launcher.exe", r"D:\myscoopy\apps\waraq-launcher.exe", r"C:\Users\Ada\Downloads\waraq-launcher.exe"]
+        {
             assert!(!windows_package_manager_owns(Path::new(loose)), "{loose}");
         }
     }
@@ -2616,7 +2613,7 @@ mod tests {
         let exe = Path::new(r"C:\Users\O'Brien\AppData\Local\Programs\Waraq Hub\waraq-launcher.exe");
         let msi = Finish::Msi(PathBuf::from(r"C:\Users\O'Brien\AppData\Local\Waraq Hub\cache\waraq-launcher-0.7.0-windows-x64.msi"));
         let portable =
-            Finish::Portable { zip: PathBuf::from(r"D:\Tools\x 1.zip"), tmp: PathBuf::from(r"D:\Tools\WaraqLauncherData\cache\launcher-update") };
+            Finish::Portable { zip: PathBuf::from(r"D:\Tools\x 1.zip"), tmp: PathBuf::from(r"D:\Tools\WaraqHubData\cache\launcher-update") };
         let quiet = Finish::QuietMsi(PathBuf::from(r"C:\Updates\a b.msi"));
         for finish in [msi, quiet, portable] {
             let args = helper_args(4242, exe, &finish);
@@ -2656,10 +2653,10 @@ mod tests {
         use std::io::Write;
         let dir = tempfile::tempdir().unwrap();
         let folder = dir.path().join("Waraq Hub");
-        std::fs::create_dir_all(folder.join("WaraqLauncherData")).unwrap();
+        std::fs::create_dir_all(folder.join("WaraqHubData")).unwrap();
         std::fs::write(folder.join("waraq-launcher.exe"), "0.1.0").unwrap();
         std::fs::write(folder.join("portable.txt"), "").unwrap();
-        std::fs::write(folder.join("WaraqLauncherData").join("settings.json"), "{}").unwrap();
+        std::fs::write(folder.join("WaraqHubData").join("settings.json"), "{}").unwrap();
         let zip = dir.path().join("waraq-launcher-0.2.0-windows-x64-portable.zip");
         let mut writer = zip::ZipWriter::new(std::fs::File::create(&zip).unwrap());
         let signed_exe = std::fs::read(system_program("cmd.exe")).unwrap();
@@ -2692,7 +2689,7 @@ mod tests {
             stepped.result.unwrap();
         });
         assert_eq!(std::fs::read(&exe).unwrap(), signed_exe);
-        assert_eq!(std::fs::read_to_string(folder.join("WaraqLauncherData").join("settings.json")).unwrap(), "{}");
+        assert_eq!(std::fs::read_to_string(folder.join("WaraqHubData").join("settings.json")).unwrap(), "{}");
         assert!(!folder.join("waraq-launcher-0.2.0-windows-x64-portable").exists(), "the zip's folder must not be nested in the launcher's");
         assert!(!zip.exists() && !tmp.exists(), "the download and the staging folder are removed");
     }
@@ -2797,10 +2794,10 @@ mod tests {
         use std::io::Write;
         let dir = tempfile::tempdir().unwrap();
         let folder = dir.path().join("Waraq Hub");
-        std::fs::create_dir_all(folder.join("WaraqLauncherData")).unwrap();
+        std::fs::create_dir_all(folder.join("WaraqHubData")).unwrap();
         let exe = folder.join("waraq-launcher.exe");
         std::fs::write(&exe, "0.1.0").unwrap();
-        std::fs::write(folder.join("WaraqLauncherData").join("settings.json"), "{}").unwrap();
+        std::fs::write(folder.join("WaraqHubData").join("settings.json"), "{}").unwrap();
         let zip = dir.path().join("waraq-launcher-0.2.0-windows-x64-portable.zip");
         let mut writer = zip::ZipWriter::new(std::fs::File::create(&zip).unwrap());
         let signed_exe = std::fs::read(system_program("cmd.exe")).unwrap();
@@ -2834,11 +2831,11 @@ mod tests {
             stepped.result.unwrap();
         });
         assert_eq!(std::fs::read(&exe).unwrap(), signed_exe);
-        assert_eq!(std::fs::read_to_string(folder.join("WaraqLauncherData").join("settings.json")).unwrap(), "{}");
+        assert_eq!(std::fs::read_to_string(folder.join("WaraqHubData").join("settings.json")).unwrap(), "{}");
         // The update's zip carries `portable.txt`, so the replaced copy is detected as portable
         // and keeps its data in the folder beside the executable.
         assert_eq!(detect(&crate::suite::LAUNCHER, &exe), Some(Install::Portable(exe.clone())));
-        assert_eq!(Paths::for_exe(&crate::suite::LAUNCHER, &exe).unwrap().data, folder.join("WaraqLauncherData").join("data"));
+        assert_eq!(Paths::for_exe(&crate::suite::LAUNCHER, &exe).unwrap().data, folder.join("WaraqHubData").join("data"));
         assert!(!folder.join("waraq-launcher-0.2.0-windows-x64-portable").exists(), "the zip's folder must not be nested in the launcher's");
         assert!(!zip.exists() && !tmp.exists(), "the download and the staging folder are removed");
     }
@@ -2905,8 +2902,8 @@ mod tests {
         let exe = dir.path().join("waraq-launcher.exe");
         std::fs::write(dir.path().join("portable.txt"), "").unwrap();
         let paths = Paths::for_exe(&crate::suite::LAUNCHER, &exe).unwrap();
-        assert_eq!(paths.cache, dir.path().join("WaraqLauncherData").join("cache"));
-        assert_eq!(paths.data, dir.path().join("WaraqLauncherData").join("data"));
+        assert_eq!(paths.cache, dir.path().join("WaraqHubData").join("cache"));
+        assert_eq!(paths.data, dir.path().join("WaraqHubData").join("data"));
     }
 
     /// The launcher quits for an update only when the helper finds the cache the update was
@@ -2920,7 +2917,7 @@ mod tests {
         std::fs::create_dir_all(&folder).unwrap();
         let exe = folder.join("waraq-launcher.exe");
         std::fs::write(&exe, "0.1.0").unwrap();
-        let own = Paths::under(&folder.join("WaraqLauncherData"));
+        let own = Paths::under(&folder.join("WaraqHubData"));
         let temporary = Paths::under(&dir.path().join("Temp").join("waraq-launcher"));
         for paths in [&own, &temporary] {
             std::fs::create_dir_all(paths.downloads()).unwrap();
@@ -3270,10 +3267,10 @@ mod tests {
         for launcher in [None, Some(b"not a Windows program".as_slice()), Some(b"".as_slice())] {
             let dir = tempfile::tempdir().unwrap();
             let folder = dir.path().join("Waraq Hub");
-            std::fs::create_dir_all(folder.join("WaraqLauncherData")).unwrap();
+            std::fs::create_dir_all(folder.join("WaraqHubData")).unwrap();
             let exe = folder.join("waraq-launcher.exe");
             std::fs::write(&exe, "old launcher").unwrap();
-            let settings = folder.join("WaraqLauncherData/settings.json");
+            let settings = folder.join("WaraqHubData/settings.json");
             std::fs::write(&settings, "settings").unwrap();
             let zip = dir.path().join("update.zip");
             let mut writer = zip::ZipWriter::new(std::fs::File::create(&zip).unwrap());
@@ -4291,7 +4288,7 @@ mod tests {
             Ok(())
         );
         let after = Paths::for_exe(&crate::suite::LAUNCHER, &exe).unwrap();
-        assert_eq!(after.data, folder.join("WaraqLauncherData").join("data"));
+        assert_eq!(after.data, folder.join("WaraqHubData").join("data"));
         assert!(just_updated_to(&after, &release), "the new app does not offer the same update again");
         assert_eq!(take_outcome(&after, "0.2.0"), Some(Outcome::Installed(Version::new(0, 2, 0))));
         assert_eq!(take_outcome(&paths, "0.2.0"), None, "nothing is left where the new app no longer looks");
@@ -4302,9 +4299,7 @@ mod tests {
         let (exe, step) = portable_update(dir.path());
         if let Finish::Portable { zip, .. } = &step {
             let mut writer = zip::ZipWriter::new(std::fs::File::create(zip).unwrap());
-            writer
-                .start_file("waraq-launcher-0.2.0-windows-x64-portable/waraq-launcher.exe", zip::write::SimpleFileOptions::default())
-                .unwrap();
+            writer.start_file("waraq-launcher-0.2.0-windows-x64-portable/waraq-launcher.exe", zip::write::SimpleFileOptions::default()).unwrap();
             writer.write_all(&std::fs::read(system_program("cmd.exe")).unwrap()).unwrap();
             writer.start_file("waraq-launcher-0.2.0-windows-x64-portable/portable.txt", zip::write::SimpleFileOptions::default()).unwrap();
             writer.finish().unwrap();

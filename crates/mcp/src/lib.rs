@@ -5,8 +5,8 @@
 //! that accepted calls before initialization and initialize in a batch; strict mode enforces the
 //! initialization ordering and batch prohibition. Create one session per connection.
 
-use waraq_jsonrpc::{Request, RpcError};
 use serde_json::{Value, json};
+use waraq_jsonrpc::{Request, RpcError};
 
 pub const PROTOCOL_VERSION: &str = "2025-03-26";
 

@@ -2,8 +2,8 @@
 //! added (never curated, and flagged when their file changed since it was added), adding one,
 //! and downloading them all again.
 
-use waraq_ui::direction;
 use egui::{RichText, Ui, vec2};
+use waraq_ui::direction;
 
 use crate::panel::app::FontsPanel;
 use crate::panel::i18n::{fmt, tl, tn};

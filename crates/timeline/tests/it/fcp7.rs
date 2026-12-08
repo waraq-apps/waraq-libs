@@ -3,14 +3,14 @@
 
 use crate::support;
 
+use proptest::prelude::*;
+use support::*;
 use waraq_timeline::model::{
     BinEntry, ClipId, Generator, ItemId, ItemKind, Keyframe, Label, Marker, MarkerId, MarkerKind, MediaRef, Param, ParamValue, Project, Sequence,
     TrackKind, TransitionAlign,
 };
 use waraq_timeline::time::{FrameRate, Tick};
 use waraq_timeline::{ExportOptions, Format, Imported, Report, detect_text};
-use proptest::prelude::*;
-use support::*;
 
 const RATE: &str = "<rate><timebase>24</timebase><ntsc>TRUE</ntsc></rate>";
 

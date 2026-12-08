@@ -1,11 +1,11 @@
 //! Drop resolution: a spot under the pointer becomes the model action that moves the dragged panel or group.
 
+use egui::{Context, Id, Pos2, Rect, Vec2};
 use waraq_behavior::dock::{Action, Column, DockEdge, DockPlacement, Floating, Group, Layout, Node, Permissions, SplitSize};
 use waraq_behavior::{Axis, DockSide};
 use waraq_ui::docking::{DockDrag, DockSpot, DockTargets, DragUnit, resolve_drop};
 use waraq_ui::testing::memory::global;
 use waraq_ui::testing::{Frames, trial};
-use egui::{Context, Id, Pos2, Rect, Vec2};
 
 const TOP_GROUP: u32 = 1;
 const TOP_SECOND_TAB: u32 = 2;

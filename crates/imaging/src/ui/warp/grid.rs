@@ -2,6 +2,7 @@
 //! boundaries, anchors and their handles. Every anchor and handle end is a part in the canvas's
 //! arena, so a press on one stays with the grid and a press elsewhere reaches the tool.
 
+use egui::{CornerRadius, Pos2, Rect, Response, Vec2};
 use waraq_behavior::kurbo::Point;
 use waraq_behavior::kurbo::Rect as DocRect;
 use waraq_behavior::{
@@ -18,7 +19,6 @@ use waraq_ui::primitives::{PaintShape, StrokeWidth};
 use waraq_ui::runtime::env::Label;
 use waraq_ui::runtime::focus::KeyUse;
 use waraq_ui::style::{ComponentStyle, HandleLook, StyleColor, StyleCx};
-use egui::{CornerRadius, Pos2, Rect, Response, Vec2};
 
 use super::model::{SplitAt, WarpEdit, WarpMesh, WarpSide, WarpSplit};
 

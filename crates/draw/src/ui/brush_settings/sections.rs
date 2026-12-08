@@ -1,5 +1,8 @@
 //! The Brush Settings section list ([`BrushSectionList`]).
 
+use egui::{Response, Ui};
+use std::borrow::Cow;
+use std::hash::Hash;
 use waraq_behavior::{ColumnKey, ColumnWidth, DisplayOrder, IconId, ItemSource, Mixed, Selection, SelectionChange, SizeHint, Value};
 use waraq_keymap::{Chord, Key, Mods};
 use waraq_ui::contract::{
@@ -11,9 +14,6 @@ use waraq_ui::list::{ListRow, ToggleCell, ToggleState};
 use waraq_ui::primitives::IconSpec;
 use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::table::Table;
-use egui::{Response, Ui};
-use std::borrow::Cow;
-use std::hash::Hash;
 
 use super::words::BrushSettingsWords;
 

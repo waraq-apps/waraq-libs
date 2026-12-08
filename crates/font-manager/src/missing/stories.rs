@@ -2,9 +2,9 @@
 
 use std::sync::{Arc, Mutex, PoisonError};
 
+use egui::Ui;
 use waraq_ui::dialog::{DialogStack, StackDialog as _};
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
 
 use super::{DocumentFont, MissingFontsDialog, document_fonts};
 use crate::panel::fixtures::story_catalog;

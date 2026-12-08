@@ -4,6 +4,7 @@ use std::cell::{Cell, RefCell};
 use std::collections::{BTreeMap, BTreeSet};
 use std::rc::Rc;
 
+use egui::{Key, Modifiers, Rect, Vec2};
 use waraq_behavior::{CellSelection, EditEvent, Mixed, PartKey, PartRef, ScrollPos};
 use waraq_table::ui::{
     CellAt, CellEdit, CellGrid, CellProblem, CellRange, ColumnEdges, ColumnFilter, GridEdit, GridModel, GridState, LineIndex, SHEET_COLUMNS,
@@ -14,7 +15,6 @@ use waraq_ui::primitives::TextRun;
 use waraq_ui::runtime::env::Label;
 use waraq_ui::testing::focus::AccessActionKind;
 use waraq_ui::testing::{Fixture, pointer, trial};
-use egui::{Key, Modifiers, Rect, Vec2};
 
 /// The default line sizes of the test sheet, points at 100 %.
 const ROW: f32 = 20.0;
@@ -392,11 +392,11 @@ fn a_sheet_with_the_natural_height_shows_every_row() {
 /// under it stands inside the row, as in a chart's data dialog.
 #[trial]
 fn a_natural_height_sheet_in_a_custom_row_keeps_its_rows_and_what_follows() {
+    use std::sync::{Arc, Mutex};
     use waraq_ui::buttons::Button;
     use waraq_ui::contract::{Bind, Show as _, ShowContainer as _};
     use waraq_ui::layout_components::Stack;
     use waraq_ui::patterns::form_dialogs::{DialogFields, Param, ParamDialog};
-    use std::sync::{Arc, Mutex};
 
     const ROWS: u32 = 5;
     let state = Arc::new(Mutex::new(GridState::new(a1(), 1.0)));

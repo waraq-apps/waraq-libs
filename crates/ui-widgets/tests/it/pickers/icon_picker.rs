@@ -82,8 +82,8 @@ fn large_previews_make_the_cells_larger() {
 /// becoming a tall square. The default keeps the compact cells used by symbol pickers.
 #[trial]
 fn wide_glyph_cells_fit_the_text_without_growing_into_squares() {
-    use waraq_ui::tile_grid::GlyphLayout;
     use egui::Vec2;
+    use waraq_ui::tile_grid::GlyphLayout;
 
     const GLYPH: &str = "1. 2. 3.";
     let shown = |layout| {
@@ -156,14 +156,14 @@ fn a_content_sized_picker_asks_for_its_columns() {
 /// popover stays; a field that keeps its query hands the same Escape on, and the popover closes.
 #[trial]
 fn a_picker_that_keeps_its_query_closes_its_popover_on_one_escape() {
+    use egui::{Key, Modifiers};
+    use std::cell::Cell;
+    use std::rc::Rc;
     use waraq_ui::buttons::Button;
     use waraq_ui::contract::Show as _;
     use waraq_ui::pickers::IconPickerSearch;
     use waraq_ui::popover::Popover;
     use waraq_ui::testing::contract::clicked;
-    use egui::{Key, Modifiers};
-    use std::cell::Cell;
-    use std::rc::Rc;
     let open_after_escape = |search: IconPickerSearch| {
         let open = Rc::new(Cell::new(false));
         let shown = open.clone();

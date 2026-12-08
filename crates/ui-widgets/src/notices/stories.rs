@@ -11,9 +11,9 @@ use crate::primitives::IconSpec;
 use crate::runtime::env::{Label, WindowKey};
 use crate::runtime::toast;
 use crate::testing::{Drive, StoryData, StoryOutput, stage, story};
+use egui::Ui;
 use waraq_behavior::IconId;
 use waraq_theme::variant::Tone;
-use egui::Ui;
 
 #[story(Notice<'static>, covers = [Default])]
 fn notice(ui: &mut Ui, _: &mut StoryData) -> StoryOutput {

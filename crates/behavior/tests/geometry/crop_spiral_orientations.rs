@@ -1,8 +1,8 @@
 //! The Golden Spiral's eight orientations (photowaraq#17672): Shift+O steps through them in the reference
 //! application's order, each starting in its own corner, first reaching its own edge and winding in to its own eye.
 
-use waraq_behavior::geometry::CropGuide;
 use kurbo::Point;
+use waraq_behavior::geometry::CropGuide;
 
 /// A point in the frame's unit square.
 type Xy = (f64, f64);

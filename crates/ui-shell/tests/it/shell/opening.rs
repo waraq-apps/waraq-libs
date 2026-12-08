@@ -1,9 +1,9 @@
 //! `OpeningCard`: the layout of its rows and its Cancel.
 
-use waraq_ui::shell::OpeningCard;
-use waraq_ui::testing::{Fixture, Target, trial};
 use std::cell::Cell;
 use std::rc::Rc;
+use waraq_ui::shell::OpeningCard;
+use waraq_ui::testing::{Fixture, Target, trial};
 
 const LONG: &str = "a7rv-test_2024_02_17_shot_30_3705_with_an_even_longer_suffix_that_never_ends.psb";
 

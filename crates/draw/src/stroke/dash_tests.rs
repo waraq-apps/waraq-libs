@@ -1,7 +1,7 @@
 //! Tests of dash alignment.
 
-use waraq_ui::testing::trial;
 use kurbo::{BezPath, PathEl, Point};
+use waraq_ui::testing::trial;
 
 use super::{DashAlign, DashUnit, StrokeStyle};
 

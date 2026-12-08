@@ -3,13 +3,13 @@
 //! first frame and measures its content while the row measures, and a centred row in a unit of a row that scrolls
 //! centres across its own column, not in the view.
 
+use egui::{Id, Rect, Vec2};
+use std::cell::RefCell;
 use waraq_ui::contract::{ContainerProps, HeaderRegion, Props as _, Scroll, Show as _, ShowContainer as _, Sizing};
 use waraq_ui::layout::{BodyLayout, RowAlign, levelled_unit};
 use waraq_ui::testing::{Frames, trial};
 use waraq_ui_test_kit::body::Slab;
 use waraq_ui_test_kit::contract::{Panel, Probe, Seen};
-use egui::{Id, Rect, Vec2};
-use std::cell::RefCell;
 
 const SNAP: f32 = 1.0;
 

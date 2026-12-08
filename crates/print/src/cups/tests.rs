@@ -4,7 +4,6 @@
 use super::*;
 use crate as spool;
 use crate::cups::{self as ipp, Server};
-use waraq_ui::testing::trial;
 use std::cell::{Cell, RefCell};
 use std::collections::VecDeque;
 use std::io::{Read, Write};
@@ -13,6 +12,7 @@ use std::sync::mpsc::{self, Receiver};
 use std::sync::{Arc, Mutex};
 use std::thread::JoinHandle;
 use std::time::{Duration, Instant};
+use waraq_ui::testing::trial;
 
 const TIMEOUT: Duration = Duration::from_secs(2);
 

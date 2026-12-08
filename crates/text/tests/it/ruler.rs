@@ -1,6 +1,9 @@
 //! The text ruler's keys: the ruler is one Tab stop, Page Down moves between its markers and stops, and the arrows
 //! move the focused one. Alt in a column border drag shows the column widths.
 
+use egui::{Key, Modifiers, Vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::GesturePhase;
 use waraq_text::ui::DocUnit;
 use waraq_text::ui::ruler::{
@@ -16,9 +19,6 @@ use waraq_ui::primitives::RulerFace;
 use waraq_ui::runtime::env::UnitKind;
 use waraq_ui::runtime::env::with_env;
 use waraq_ui::testing::{Fixture, pointer, trial};
-use egui::{Key, Modifiers, Vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 /// Which of `labels` holds the focus.
 fn focused<'a>(fixture: &Fixture, labels: &[&'a str]) -> Option<&'a str> {

@@ -11,8 +11,8 @@ use crate::runtime::focus;
 use crate::runtime::frame;
 use crate::runtime::memory::sub;
 use crate::runtime::motion::Animate as _;
-use waraq_behavior::{Flow, ItemLayout, MiddleButton, PointerButton, PressPhase, SelectionChange, Sense};
 use egui::{Context, Id, Pos2, Rect, Ui, Vec2};
+use waraq_behavior::{Flow, ItemLayout, MiddleButton, PointerButton, PressPhase, SelectionChange, Sense};
 
 impl<C: Collection> ItemsHooks<'_, '_, C> {
     /// What a press on an enabled row does besides selecting it: it activates the row at once, or on release, or opens

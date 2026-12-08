@@ -5,8 +5,8 @@ use crate::contract::{Show as _, Validity};
 use crate::runtime::env::Message;
 use crate::testing::pointer::{moved, secondary};
 use crate::testing::{Drive, Fixture, StoryData, StoryOutput, story};
-use waraq_behavior::Mixed;
 use egui::{Key, Modifiers, Ui};
+use waraq_behavior::Mixed;
 
 const PROMPT: &str = "How would you describe this object and its context to someone who is blind or has low vision?";
 const LONG: &str = "A red kite with a long white tail flying over a grey beach on a windy afternoon, with two children holding its string and a dog running behind them";

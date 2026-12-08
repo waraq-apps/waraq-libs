@@ -1,6 +1,9 @@
 //! A footer row: a row of view modes, a thumbnail slider and a footer bar narrows its slider to leave the bar its
 //! actions; a footer bar with a start group shows it at the start edge and the rest from the end edge.
 
+use egui::{Event, Modifiers, PointerButton, Pos2, Rect, Ui, Vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::IconId;
 use waraq_ui::buttons::IconButton;
 use waraq_ui::choice::Segmented;
@@ -11,9 +14,6 @@ use waraq_ui::sections::{
 };
 use waraq_ui::testing::{Fixture, pointer, trial};
 use waraq_ui::tile_grid::{ThumbnailSlider, TileZoom};
-use egui::{Event, Modifiers, PointerButton, Pos2, Rect, Ui, Vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 /// The view modes' rect, the slider's rect and the rects of the footer bar's actions, in a footer row `width` wide.
 fn footer(width: f32) -> (Rect, Rect, Vec<Rect>) {

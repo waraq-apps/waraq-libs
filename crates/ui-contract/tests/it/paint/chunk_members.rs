@@ -1,13 +1,13 @@
 //! The test fixtures read a paint chunk's members where egui draws them: each member moves by its own transform after
 //! the chunk's and shows only inside its own clip rect within the chunk's.
 
-use waraq_ui::testing::{Fixture, Frames, trial};
 use egui::emath::TSTransform;
 use egui::epaint::{ClippedShape, PaintCallback};
 use egui::{Color32, FontId, Rect, Shape, Ui, Vec2, pos2, vec2};
 use std::cell::Cell;
 use std::rc::Rc;
 use std::sync::Arc;
+use waraq_ui::testing::{Fixture, Frames, trial};
 
 const FILL: Color32 = Color32::from_rgb(200, 40, 40);
 const BOX: Rect = Rect { min: pos2(10.0, 10.0), max: pos2(30.0, 20.0) };

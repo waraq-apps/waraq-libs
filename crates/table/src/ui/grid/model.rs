@@ -1,10 +1,10 @@
 //! The model and edit vocabulary: [`GridModel`], [`GridState`], edits, filters and cell problems.
 
 use super::column_letters;
+use egui::{Pos2, Rect};
 use waraq_behavior::{CellAt, CellDirection, CellRange, CellSelection, EditEvent, LineIndex, ScrollPos};
 use waraq_ui::contract::PaintUi;
 use waraq_ui::runtime::env::Label;
-use egui::{Pos2, Rect};
 
 /// The workbook sheet the grid shows; the app implements it on its sheet. Read only: the grid reports what the user
 /// asks for as [`GridEdit`]s and moves the selection in [`GridState`].

@@ -1,6 +1,10 @@
 //! `DockConfig::rail_active_look` marks the open panel's icon on a docked column's rail only: a floating window's icons
 //! keep the look around the dock, as the other dock-only rail settings do.
 
+use egui::{Color32, Pos2, Rect, Ui, Vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
+use std::sync::Arc;
 use waraq_behavior::Axis;
 use waraq_behavior::dock::{Column, DockEdge, Floating, Group, Layout, Node, Permissions, SplitSize, Workspace};
 use waraq_ui::buttons::ActiveLook;
@@ -10,10 +14,6 @@ use waraq_ui::docking::{DockConfig, DockPanels, IconicMode, PanelSpec, PanelSpec
 use waraq_ui::patterns::dock::DockArea;
 use waraq_ui::runtime::env::Env;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Color32, Pos2, Rect, Ui, Vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
-use std::sync::Arc;
 
 #[derive(PlainData)]
 struct Sides;

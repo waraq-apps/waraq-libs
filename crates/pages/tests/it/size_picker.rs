@@ -1,12 +1,12 @@
 //! The table size picker's keys.
 
+use egui::{Key, Modifiers};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_pages::ui::table::TableSizePicker;
 use waraq_pages::ui::table::size_picker::COLUMNS;
 use waraq_ui::contract::Show as _;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Key, Modifiers};
-use std::cell::Cell;
-use std::rc::Rc;
 
 /// Right on the last square of a row moves on to the first square of the next row.
 #[trial]

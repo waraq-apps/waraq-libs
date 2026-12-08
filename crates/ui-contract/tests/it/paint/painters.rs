@@ -1,17 +1,17 @@
 //! The pure painters: focus rings, scroll bars, handles and the face id.
 
-use waraq_ui::testing::trial;
 use egui::{pos2, vec2};
+use waraq_ui::testing::trial;
 
 const EPS: f32 = 1e-3;
 
 #[trial]
 fn content_draw_preserves_clipping_and_dims_disabled_data() {
+    use egui::{Color32, CornerRadius, Rect, Shape};
     use waraq_ui::primitives::{ContentPainterCx, PaintShape};
     use waraq_ui::runtime::env::{Env, with_env};
     use waraq_ui::style::DataColor;
     use waraq_ui::testing::Frames;
-    use egui::{Color32, CornerRadius, Rect, Shape};
 
     let clip = Rect::from_min_size(pos2(20.0, 30.0), vec2(80.0, 40.0));
     let data = Color32::from_rgb(30, 170, 210);
@@ -54,12 +54,12 @@ fn content_draw_preserves_clipping_and_dims_disabled_data() {
 
 #[trial]
 fn selected_handles_keep_their_geometry_and_disabled_handles_keep_the_disabled_look() {
+    use egui::Shape;
     use waraq_theme::{Contrast, ControlSize, Mode, Variant};
     use waraq_ui::primitives::HandleShape;
     use waraq_ui::runtime::env::Direction;
     use waraq_ui::style::{Flags, Ink, State, StateMix, StateSet};
     use waraq_ui::testing::{Frames, style};
-    use egui::Shape;
 
     let tokens = style::tokens(Mode::Light, Contrast::Standard);
     let mut frames = Frames::new();
@@ -103,11 +103,11 @@ fn selected_handles_keep_their_geometry_and_disabled_handles_keep_the_disabled_l
 
 #[trial]
 fn delegated_handles_keep_content_clips_and_dim_disabled_data() {
+    use egui::{Rect, Shape};
     use waraq_ui::primitives::{ContentPainterCx, HandleShape};
     use waraq_ui::runtime::env::{Env, with_env};
     use waraq_ui::style::StateSet;
     use waraq_ui::testing::Frames;
-    use egui::{Rect, Shape};
 
     let clip = Rect::from_min_size(pos2(40.0, 50.0), vec2(30.0, 20.0));
     for shape in [HandleShape::Square, HandleShape::Circle, HandleShape::Diamond] {
@@ -160,13 +160,13 @@ fn delegated_handles_keep_content_clips_and_dim_disabled_data() {
 // again only for a new key or a new display scale: an equal key reuses the mesh without calling the build.
 #[trial]
 fn a_kept_mesh_paints_its_shapes_and_is_tessellated_again_only_for_a_new_key_or_scale() {
+    use egui::epaint::{ClippedShape, Primitive};
+    use egui::{Color32, CornerRadius, Id, Rect, Shape};
     use waraq_theme::{Contrast, Mode};
     use waraq_ui::primitives::{PaintShape, StrokeWidth, take_kept_mesh_builds};
     use waraq_ui::runtime::env::Direction;
     use waraq_ui::style::{DataColor, Ink};
     use waraq_ui::testing::{Frames, style};
-    use egui::epaint::{ClippedShape, Primitive};
-    use egui::{Color32, CornerRadius, Id, Rect, Shape};
 
     let tokens = style::tokens(Mode::Light, Contrast::Standard);
     let square = |x: f32| PaintShape::Rect(Rect::from_center_size(pos2(x, 40.0), vec2(6.0, 6.0)), CornerRadius::ZERO);
@@ -242,13 +242,13 @@ fn a_kept_mesh_paints_its_shapes_and_is_tessellated_again_only_for_a_new_key_or_
 // between stays its own shape.
 #[trial]
 fn a_kept_mesh_tessellates_a_fill_and_the_stroke_of_the_same_circle_or_rectangle_as_one_shape() {
+    use egui::epaint::Vertex;
+    use egui::{Color32, CornerRadius, Id, Rect, Shape};
     use waraq_theme::{Contrast, Mode};
     use waraq_ui::primitives::{PaintShape, StrokeWidth};
     use waraq_ui::runtime::env::Direction;
     use waraq_ui::style::{DataColor, Ink};
     use waraq_ui::testing::{Frames, style};
-    use egui::epaint::Vertex;
-    use egui::{Color32, CornerRadius, Id, Rect, Shape};
 
     let tokens = style::tokens(Mode::Light, Contrast::Standard);
     let (fill, stroke) = (DataColor::new(Color32::from_rgb(200, 90, 20)), DataColor::new(Color32::from_rgb(20, 60, 200)));
@@ -319,12 +319,12 @@ fn a_kept_mesh_tessellates_a_fill_and_the_stroke_of_the_same_circle_or_rectangle
 // corners are rounder than the stroke is wide by less than the tessellator makes them under the stroke.
 #[trial]
 fn a_kept_mesh_keeps_a_fill_apart_from_a_stroke_that_would_change_its_edge() {
+    use egui::{Color32, CornerRadius, Id, Rect, Shape};
     use waraq_theme::{Contrast, Mode};
     use waraq_ui::primitives::{PaintShape, StrokeWidth};
     use waraq_ui::runtime::env::Direction;
     use waraq_ui::style::{DataColor, Ink};
     use waraq_ui::testing::{Frames, style};
-    use egui::{Color32, CornerRadius, Id, Rect, Shape};
 
     let tokens = style::tokens(Mode::Light, Contrast::Standard);
     let (fill, stroke) = (DataColor::new(Color32::from_rgb(200, 90, 20)), DataColor::new(Color32::from_rgb(20, 60, 200)));
@@ -378,12 +378,12 @@ fn a_kept_mesh_keeps_a_fill_apart_from_a_stroke_that_would_change_its_edge() {
 // and a mesh joined at full opacity is tessellated again rather than reused inside the fade.
 #[trial]
 fn a_faded_kept_mesh_keeps_the_fill_under_an_opaque_stroke() {
+    use egui::{Color32, CornerRadius, Id, Rect, Shape};
     use waraq_theme::{Contrast, Mode};
     use waraq_ui::primitives::{PaintShape, StrokeWidth, take_kept_mesh_builds};
     use waraq_ui::runtime::env::Direction;
     use waraq_ui::style::{DataColor, Ink};
     use waraq_ui::testing::{Frames, style};
-    use egui::{Color32, CornerRadius, Id, Rect, Shape};
 
     let tokens = style::tokens(Mode::Light, Contrast::Standard);
     let (red, blue) = (DataColor::new(Color32::from_rgb(220, 20, 20)), DataColor::new(Color32::from_rgb(20, 20, 220)));
@@ -425,14 +425,14 @@ fn a_faded_kept_mesh_keeps_the_fill_under_an_opaque_stroke() {
 // shapes do, rather than an edge scaled with the layer.
 #[trial]
 fn a_kept_mesh_on_a_scaled_layer_keeps_a_one_pixel_soft_edge() {
+    use egui::emath::TSTransform;
+    use egui::{Color32, Id, Pos2, Shape};
+    use std::cell::RefCell;
     use waraq_theme::{Contrast, Mode};
     use waraq_ui::primitives::{Draw, DrawEnv, FlagMark, PaintRecord, PaintShape, take_kept_mesh_builds};
     use waraq_ui::runtime::env::Direction;
     use waraq_ui::style::{DataColor, Ink};
     use waraq_ui::testing::{Frames, style};
-    use egui::emath::TSTransform;
-    use egui::{Color32, Id, Pos2, Shape};
-    use std::cell::RefCell;
 
     const SCALE: f32 = 4.0;
     let tokens = style::tokens(Mode::Light, Contrast::Standard);
@@ -504,13 +504,13 @@ impl waraq_ui::contract::Component for KeptSquare {
 // once its id is painted no more: shown again, each is tessellated afresh.
 #[trial]
 fn a_kept_mesh_goes_when_its_painter_is_no_longer_shown() {
+    use egui::{Color32, Id};
     use waraq_theme::{Contrast, Mode};
     use waraq_ui::contract::{Props as _, Show as _};
     use waraq_ui::primitives::{PaintShape, take_kept_mesh_builds};
     use waraq_ui::runtime::env::Direction;
     use waraq_ui::style::{DataColor, Ink};
     use waraq_ui::testing::{Frames, style};
-    use egui::{Color32, Id};
 
     let mut frames = Frames::new();
     let show = |frames: &mut Frames| {
@@ -587,13 +587,13 @@ fn kept_square_color() -> waraq_ui::style::DataColor {
 // frame stays after the component is no longer shown.
 #[trial]
 fn a_kept_mesh_follows_its_latest_painter() {
+    use egui::Id;
     use waraq_theme::{Contrast, Mode};
     use waraq_ui::contract::{Props as _, Show as _};
     use waraq_ui::primitives::take_kept_mesh_builds;
     use waraq_ui::runtime::env::Direction;
     use waraq_ui::style::Ink;
     use waraq_ui::testing::{Frames, style};
-    use egui::Id;
 
     let mut frames = Frames::new();
     let kept = Id::unique("shared kept square");
@@ -659,9 +659,9 @@ impl waraq_ui::contract::Component for InactiveMarks {
 // follows that fill when the theme changes.
 #[trial]
 fn an_inactive_parts_kept_mesh_follows_the_themes_disabled_fill() {
+    use egui::Shape;
     use waraq_theme::{Contrast, Mode};
     use waraq_ui::contract::Show as _;
-    use egui::Shape;
 
     let mut fixture = waraq_ui::testing::Fixture::new(|ui| {
         InactiveMarks { common: waraq_ui::contract::Common::new() }.show_at(ui, egui::Rect::from_min_size(pos2(10.0, 10.0), vec2(80.0, 24.0)));
@@ -743,9 +743,9 @@ fn a_concave_polygon_fills_its_area_once_in_either_winding() {
 
 #[trial]
 fn a_rounded_ramp_keeps_inside_its_corners_and_a_square_one_fills_its_rect() {
+    use egui::{Color32, CornerRadius, Rect, Shape};
     use waraq_behavior::Axis;
     use waraq_ui::style::DataColor;
-    use egui::{Color32, CornerRadius, Rect, Shape};
 
     let rect = Rect::from_min_size(pos2(10.0, 20.0), vec2(60.0, 20.0));
     let stops = [(0.0, DataColor::new(Color32::RED)), (0.5, DataColor::new(Color32::GREEN)), (1.0, DataColor::new(Color32::BLUE))];
@@ -780,9 +780,9 @@ fn a_rounded_ramp_keeps_inside_its_corners_and_a_square_one_fills_its_rect() {
 
 #[trial]
 fn an_edge_rule_lies_on_the_pixels_just_inside_its_side_at_any_scale() {
+    use egui::{Color32, Rect, Shape};
     use waraq_ui::primitives::{RectSide, Rule};
     use waraq_ui::style::{RuleLook, RuleWidth};
-    use egui::{Color32, Rect, Shape};
 
     for ppp in [1.0, 1.5, 2.0] {
         // Edges on physical pixel boundaries, as laid-out rows and cells have them.
@@ -814,8 +814,8 @@ fn an_edge_rule_lies_on_the_pixels_just_inside_its_side_at_any_scale() {
 /// A swath is painted in the theme's text-selection fill, line and dots alike.
 #[trial]
 fn a_swath_takes_the_text_selection_fill() {
-    use waraq_theme::{Contrast, Mode};
     use egui::Shape;
+    use waraq_theme::{Contrast, Mode};
 
     let tokens = waraq_ui::testing::style::tokens(Mode::Dark, Contrast::Standard);
     let want = waraq_ui::style::rgba_color(tokens.color.state.text_selection);
@@ -832,9 +832,9 @@ fn a_swath_takes_the_text_selection_fill() {
 
 #[trial]
 fn a_dotted_rule_is_whole_pixel_dots_at_one_pitch_between_its_ends() {
+    use egui::{Color32, Rect, Shape};
     use waraq_ui::primitives::Rule;
     use waraq_ui::style::{RuleLook, RuleWidth};
-    use egui::{Color32, Rect, Shape};
 
     let whole = |v: f32| (v - v.round()).abs() < EPS;
     for ppp in [1.0, 1.5, 2.0] {
@@ -871,9 +871,9 @@ fn a_dotted_rule_is_whole_pixel_dots_at_one_pitch_between_its_ends() {
 
 #[trial]
 fn ticks_stand_across_a_level_rule_and_lie_across_an_upright_one() {
+    use egui::{Color32, Rect, Shape};
     use waraq_ui::primitives::Rule;
     use waraq_ui::style::{RuleLook, RuleWidth};
-    use egui::{Color32, Rect, Shape};
 
     let whole = |v: f32| (v - v.round()).abs() < EPS;
     for ppp in [1.0, 1.25, 1.5, 2.0] {
@@ -900,9 +900,9 @@ fn ticks_stand_across_a_level_rule_and_lie_across_an_upright_one() {
 
 #[trial]
 fn a_dotted_rule_is_the_ticks_as_long_as_the_line_is_wide() {
+    use egui::Color32;
     use waraq_ui::primitives::Rule;
     use waraq_ui::style::{RuleLook, RuleWidth};
-    use egui::Color32;
 
     for ppp in [1.0, 1.5, 2.0] {
         let look = RuleLook { color: Color32::WHITE, width: RuleWidth::Points(1.0) };
@@ -914,9 +914,9 @@ fn a_dotted_rule_is_the_ticks_as_long_as_the_line_is_wide() {
 
 #[trial]
 fn ant_edges_are_whole_device_pixels_at_a_fractional_scale() {
-    use waraq_theme::{Contrast, Mode};
     use egui::{Rect, Shape};
     use std::collections::BTreeSet;
+    use waraq_theme::{Contrast, Mode};
 
     let tokens = waraq_ui::testing::style::tokens(Mode::Dark, Contrast::Standard);
     let ppp = 1.5;
@@ -971,11 +971,11 @@ fn ant_edges_are_whole_device_pixels_at_a_fractional_scale() {
 /// `surface.chrome` track.
 #[trial]
 fn a_docked_scroll_bar_keeps_its_width_at_rest_and_under_the_pointer() {
+    use egui::{Rect, Shape};
     use waraq_behavior::{Axis, ScrollSpan};
     use waraq_theme::{Contrast, ControlSize, Mode, Variant};
     use waraq_ui::primitives::ScrollBar;
     use waraq_ui::style::{Flags, ScrollBarKind, State, StateMix, StateSet};
-    use egui::{Rect, Shape};
 
     let tokens = waraq_ui::testing::style::tokens(Mode::Dark, Contrast::Standard);
     let look = waraq_ui::testing::style::with_cx(&egui::Context::default(), &tokens, Variant::SECONDARY, ControlSize::Md, |cx| {
@@ -1015,11 +1015,11 @@ fn a_docked_scroll_bar_keeps_its_width_at_rest_and_under_the_pointer() {
 /// the pointer, at the same place along the bar.
 #[trial]
 fn a_resting_scroll_bar_is_a_thin_line_at_its_outer_edge_that_widens_under_the_pointer() {
+    use egui::{Rect, Shape};
     use waraq_behavior::{Axis, ScrollSpan};
     use waraq_theme::{Contrast, ControlSize, Mode, Variant};
     use waraq_ui::primitives::ScrollBar;
     use waraq_ui::style::{Flags, State, StateMix, StateSet};
-    use egui::{Rect, Shape};
 
     let tokens = waraq_ui::testing::style::tokens(Mode::Dark, Contrast::Standard);
     let look = waraq_ui::testing::style::with_cx(&egui::Context::default(), &tokens, Variant::SECONDARY, ControlSize::Md, |cx| cx.scroll_bar());

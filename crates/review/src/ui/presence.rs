@@ -1,5 +1,6 @@
 //! Avatars of the people in a shared document and their cursors on the canvas.
 
+use egui::{Color32, CornerRadius, Pos2, Rect, Response, Ui, Vec2};
 use waraq_behavior::kurbo::Point;
 use waraq_behavior::{Input, Metrics, MotionKind, Playback};
 use waraq_theme::Srgba;
@@ -16,7 +17,6 @@ use waraq_ui::menu::Menu;
 use waraq_ui::primitives::{Draw, PaintShape, StrokeWidth};
 use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::style::{ComponentStyle, DataColor, StyleColor, StyleCx};
-use egui::{Color32, CornerRadius, Pos2, Rect, Response, Ui, Vec2};
 
 use super::avatar::Avatar;
 use super::chat::{BubbleLook, paint_chat_bubble};

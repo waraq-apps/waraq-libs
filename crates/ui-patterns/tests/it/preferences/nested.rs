@@ -1,5 +1,8 @@
 //! A dialog the host opens from the Preferences window takes input while the window's page waits for it.
 
+use egui::Ui;
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_ui::contract::{Bind, ShowContainer as _};
 use waraq_ui::dialog::Dialog;
 use waraq_ui::patterns::preferences::{
@@ -7,9 +10,6 @@ use waraq_ui::patterns::preferences::{
 };
 use waraq_ui::sections::{DialogRole, FooterButton};
 use waraq_ui::testing::{Fixture, trial};
-use egui::Ui;
-use std::cell::RefCell;
-use std::rc::Rc;
 
 #[derive(Default)]
 struct Model {

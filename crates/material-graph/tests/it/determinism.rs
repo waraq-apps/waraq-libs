@@ -2,11 +2,11 @@
 //! afresh. The graphs are the engine's own demo graphs (one per node kind, written for this repository), so nothing
 //! here depends on outside data.
 
+use std::collections::BTreeMap;
+use std::sync::Arc;
 use waraq_material_graph::context::EvalContext;
 use waraq_material_graph::graph::{self, Graph, NodeCache};
 use waraq_material_graph::tex::Tex;
-use std::collections::BTreeMap;
-use std::sync::Arc;
 
 /// Rendered at a size that is not the demo graphs' own (64), so sizes scale, and large enough that the parallel loops
 /// split every image into several pieces.

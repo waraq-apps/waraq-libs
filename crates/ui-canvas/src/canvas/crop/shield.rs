@@ -3,9 +3,9 @@
 use crate::canvas::CanvasSpace;
 use crate::primitives::Draw;
 use crate::style::DataColor;
+use egui::{Color32, Pos2};
 use waraq_behavior::geometry::outside_pieces;
 use waraq_behavior::kurbo::Point;
-use egui::{Color32, Pos2};
 
 /// Default shield opacity, in percent.
 const SHIELD_OPACITY: f32 = 75.0;

@@ -1,10 +1,10 @@
 //! The overlay's parts in the canvas's arena: the line, the two ends, a disc per colour stop and a diamond per midpoint.
 
+use egui::Pos2;
 use waraq_behavior::{CursorIcon, HitLevel, HitPriority, HitShape, NavShape, PartKey, PartRef, Roving, Sense};
 use waraq_ui::canvas::canvas_space;
 use waraq_ui::contract::PartsCx;
 use waraq_ui::primitives::{Marker, MarkerSize};
-use egui::Pos2;
 
 use super::{GradientOverlay, screen_line};
 use crate::ui::gradient::gradient_line::{at_screen, midpoint_location};

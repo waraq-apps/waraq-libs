@@ -1,10 +1,10 @@
 //! Test fixture generation (ffmpeg/libx264 as an external oracle) and comparison helpers.
 #![allow(dead_code)]
 
-use waraq_video::h264::decode::{Decoder, Picture};
 use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::sync::{Mutex, PoisonError};
+use waraq_video::h264::decode::{Decoder, Picture};
 
 // Tests share fixture names within each binary. Serialize the existence check,
 // generation and publication so a late producer cannot replace a file in use.

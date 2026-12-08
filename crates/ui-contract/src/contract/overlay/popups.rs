@@ -9,9 +9,9 @@ use crate::runtime::frame;
 use crate::runtime::memory::{MemoryStage, sub};
 use crate::runtime::overlay::{self, CloseReason};
 use crate::runtime::pass_state;
+use egui::{Context, Id, IdMap};
 use waraq_behavior::Intent;
 use waraq_behavior::{EditEvent, Mixed};
-use egui::{Context, Id, IdMap};
 
 /// An id and a name; `Copy`, never a snapshot of the open state.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

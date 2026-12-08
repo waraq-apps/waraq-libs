@@ -1,6 +1,8 @@
 //! While the app's own egui code shows a modal (`FrameInput::app_modal`), a panel floated into a window of its own takes
 //! no press and no key, as under a framework app-modal layer.
 
+use egui::{Event, Key, Modifiers, Pos2, Rect, Ui, ViewportId, ViewportInfo};
+use std::sync::Arc;
 use waraq_behavior::dock::{Floating, Layout, Workspace};
 use waraq_ui::contract::{Bind, BodyCx, PlainData, Tracked};
 use waraq_ui::docking::{DockConfig, DockPanels, PanelSpec, PanelSpecs};
@@ -9,8 +11,6 @@ use waraq_ui::testing::input::key_press;
 use waraq_ui::testing::pointer::{moved, press, release};
 use waraq_ui::testing::trial;
 use waraq_ui_test_kit::windows::Windows;
-use egui::{Event, Key, Modifiers, Pos2, Rect, Ui, ViewportId, ViewportInfo};
-use std::sync::Arc;
 
 const MAIN_AT: Rect = Rect { min: Pos2::new(100.0, 100.0), max: Pos2::new(900.0, 700.0) };
 const FLOAT_AT: Rect = Rect { min: Pos2::new(1000.0, 150.0), max: Pos2::new(1300.0, 350.0) };

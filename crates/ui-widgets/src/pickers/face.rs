@@ -6,9 +6,9 @@ use crate::primitives::{ContentPainterCx, IconSpec, Span, TextRun};
 use crate::runtime::env::Label;
 use crate::style::{ComponentStyle, IconLook, Ink, StyleCx, TextLook, TypeRole};
 use crate::text::{Adornment, FieldStyle, place, reserve};
+use egui::{Pos2, Rect, Response, Vec2};
 use waraq_behavior::{Flow, Metrics, Proposal, Sense};
 use waraq_theme::{Stateful, States};
-use egui::{Pos2, Rect, Response, Vec2};
 
 /// The style of a select face: the field's metrics, the text, the faint placeholder, the thumbnail's height and its
 /// caption, and the chevron. The host owns the

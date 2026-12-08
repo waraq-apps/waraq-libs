@@ -1,9 +1,9 @@
 //! Stories of the find bar and the Find and Replace dialog.
 
+use egui::Ui;
 use waraq_ui::dialog::stories::hosted;
 use waraq_ui::dialog::{DialogStack, StackDialog as _};
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
 
 use super::{FindBar, FindCheck, FindReplaceDialog, FindTab, GoToKind, ReplaceButtons};
 use crate::find::{FindMatches, FindOptions, FindPattern, MAX_COUNT};

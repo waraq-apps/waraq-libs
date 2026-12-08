@@ -10,9 +10,9 @@ use crate::patterns::presets::{GroupPath, PresetLibrary};
 use crate::primitives::TextureCache;
 use crate::runtime::env::Label;
 use crate::testing::{Drive, StoryData, StoryOutput, story};
-use waraq_behavior::PixelSize;
 use egui::load::SizedTexture;
 use egui::{Color32, ColorImage, Ui, Vec2};
+use waraq_behavior::PixelSize;
 
 /// The document's size in pixels.
 const DOCUMENT: PixelSize = PixelSize::new(4000, 3000);

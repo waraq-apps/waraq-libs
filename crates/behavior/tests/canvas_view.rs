@@ -1,9 +1,9 @@
 //! The canvas view's mapping between document and screen.
 
-use waraq_behavior::CanvasView;
-use waraq_behavior::canvas::{ZoomScheme, zoom};
 use emath::{Rect as ScreenRect, pos2, vec2};
 use kurbo::{Point, Rect, Size};
+use waraq_behavior::CanvasView;
+use waraq_behavior::canvas::{ZoomScheme, zoom};
 
 fn view() -> CanvasView {
     CanvasView::new(ScreenRect::from_min_max(pos2(40.0, 30.0), pos2(840.0, 630.0)), Point::new(500.0, 400.0), 0.75)

@@ -2,9 +2,9 @@
 //! resolve from.
 
 use crate::runtime::egui::memory::Service;
+use egui::{Context, Event};
 use waraq_platform::appearance::{SystemReader, Theme};
 use waraq_theme::SystemAppearance;
-use egui::{Context, Event};
 
 /// The context's reader, from install on; a context without the runtime reads no answers.
 pub(crate) struct Source(SystemReader);

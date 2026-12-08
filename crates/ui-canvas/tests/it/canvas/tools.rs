@@ -1,5 +1,8 @@
 //! The view tools: what a gesture asks the app's view to become, and the checks every tool owes the canvas.
 
+use egui::{Event, Modifiers, Pos2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::canvas::zoom;
 use waraq_behavior::kurbo::Vec2 as DocVec;
 use waraq_behavior::kurbo::{Point, Rect, Size};
@@ -14,9 +17,6 @@ use waraq_ui::runtime::access::Role;
 use waraq_ui::runtime::commands::{self, FirePhase, FireSource};
 use waraq_ui::runtime::env::with_env;
 use waraq_ui::testing::{Fixture, ToolFixture, pointer, trial};
-use egui::{Event, Modifiers, Pos2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 #[path = "../../../src/canvas/zoom_motion_scrub_shift_snap_tests.rs"]
 pub(crate) mod zoom_motion_scrub_shift_snap_tests;

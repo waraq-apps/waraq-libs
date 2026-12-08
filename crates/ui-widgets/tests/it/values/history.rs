@@ -1,12 +1,12 @@
 //! The undo adapter: one undo step per gesture, named by the component's label.
 
 use super::kit::{AT, DRAGGED, INITIAL, Scrub, near};
+use egui::{Pos2, Ui, Vec2};
 use waraq_behavior::DocKey;
 use waraq_ui::contract::{Bind, Props as _, Show as _};
 use waraq_ui::edit::{GestureHost, StepName, UndoMarks};
 use waraq_ui::testing::pointer::{moved, press, release};
 use waraq_ui::testing::{Frames, trial};
-use egui::{Pos2, Ui, Vec2};
 
 /// A document with the history of an app: every applied edit records a step, and the history can fold or take back steps.
 #[derive(Default)]

@@ -8,12 +8,12 @@ use crate::time::{Tick, TimeRange, TimeView};
 use crate::timecode::TimeFormat;
 use crate::ui::markers::MarkerStrip;
 use crate::ui::view::TimelineView;
+use egui::Ui;
 use waraq_behavior::Mixed;
 use waraq_ui::contract::{Bind, Show as _, ShowContainer as _, Validity};
 use waraq_ui::layout_components::Stack;
 use waraq_ui::runtime::env::Message;
 use waraq_ui::testing::{StoryData, StoryOutput, story};
-use egui::Ui;
 
 const RATE: FrameRate = FrameRate::FPS_29_97;
 

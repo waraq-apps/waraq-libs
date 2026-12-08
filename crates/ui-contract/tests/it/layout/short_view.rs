@@ -1,11 +1,11 @@
 //! A scroll body whose rect is shorter than its padding: its view has no room, so its scroll bar paints nothing.
 
+use egui::{Pos2, Rect, Shape, Ui, Vec2};
+use std::cell::RefCell;
 use waraq_ui::contract::{ContainerProps, Pad, Props as _, Scroll, Show as _, ShowContainer as _, Sizing};
 use waraq_ui::testing::{Frames, pointer, trial};
 use waraq_ui_test_kit::body::Slab;
 use waraq_ui_test_kit::contract::{Probe, Seen};
-use egui::{Pos2, Rect, Shape, Ui, Vec2};
-use std::cell::RefCell;
 
 /// The container's rect: shorter than the padding above and below its view.
 const AT: Rect = Rect { min: Pos2::new(20.0, 20.0), max: Pos2::new(180.0, 26.0) };

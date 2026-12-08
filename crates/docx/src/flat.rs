@@ -12,10 +12,10 @@
 use std::collections::{BTreeMap, HashSet};
 
 use base64::Engine as _;
-use waraq_wordmodel::Document;
 use quick_xml::events::{BytesStart, Event};
 use quick_xml::name::ResolveResult;
 use quick_xml::reader::NsReader;
+use waraq_wordmodel::Document;
 
 use crate::package::{ContentTypes, MAX_ENTRIES, MAX_PART, MAX_TOTAL, Package};
 use crate::xml::{self, W, esc};

@@ -2,6 +2,9 @@
 //! the list; a name box the caller binds; and its in-place rename: a commit is a choice, Escape and an entry of another
 //! kind are not.
 
+use egui::{Key, Modifiers, Vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_ui::contract::{Bind, Show as _};
 use waraq_ui::dialog::{DialogHost, DialogResult};
 use waraq_ui::display::Text;
@@ -10,9 +13,6 @@ use waraq_ui::patterns::form_dialogs::{
 };
 use waraq_ui::runtime::env::Env;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Key, Modifiers, Vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 /// A name is valid while it is not empty and holds no digit.
 fn plain_name(name: &str) -> bool {

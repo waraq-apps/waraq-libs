@@ -1,5 +1,9 @@
 //! The shape presets: catalog semantics, the glyph's paint and the menu's pick.
 
+use egui::{Color32, Rect, Vec2, pos2};
+use std::cell::Cell;
+use std::rc::Rc;
+use std::sync::Arc;
 use waraq_draw::geometry::presets::{PRESETS, ShapePreset};
 use waraq_draw::ui::shape_presets::ShapeMenu;
 use waraq_host::{AppInfo, Host};
@@ -9,10 +13,6 @@ use waraq_ui::contract::Role;
 use waraq_ui::primitives::Glyph;
 use waraq_ui::testing::style::tokens;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Color32, Rect, Vec2, pos2};
-use std::cell::Cell;
-use std::rc::Rc;
-use std::sync::Arc;
 
 fn square() -> Rect {
     Rect::from_min_size(pos2(10.0, 10.0), Vec2::splat(20.0))

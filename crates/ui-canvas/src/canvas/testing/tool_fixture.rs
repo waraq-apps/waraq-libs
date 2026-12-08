@@ -5,11 +5,11 @@ use crate::canvas::{Canvas, CanvasTool, Rulers, Snap, ToolHost, ToolPath, tool_p
 use crate::contract::{Bind, BodyCx, Props as _, ShowContainer as _};
 use crate::runtime::access::Role;
 use crate::testing::{Fixture, Target, pointer};
-use waraq_behavior::kurbo::{Point, Size};
-use waraq_behavior::{CanvasView, GesturePhase};
 use egui::{Event, Id, Key, Modifiers, Pos2, Rect, Ui, Vec2};
 use std::cell::{Cell, Ref, RefCell, RefMut};
 use std::rc::Rc;
+use waraq_behavior::kurbo::{Point, Size};
+use waraq_behavior::{CanvasView, GesturePhase};
 
 /// The size of the document the fixture's canvas shows, in document units: what the zoom tools read from the canvas's
 /// space.

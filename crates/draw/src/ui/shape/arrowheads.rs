@@ -4,6 +4,7 @@ use std::sync::Arc;
 
 use super::panel::NumberCell;
 use super::{Arrowheads, ShapeWords};
+use egui::{Response, Ui};
 use waraq_behavior::{EditEvent, EditEvents, IconId, Mixed};
 use waraq_ui::buttons::IconButton;
 use waraq_ui::choice::Checkbox;
@@ -13,7 +14,6 @@ use waraq_ui::layout_components::Row;
 use waraq_ui::popover::Popover;
 use waraq_ui::runtime::env::{Env, Units};
 use waraq_ui::text::RangeAlert;
-use egui::{Response, Ui};
 
 /// The arrowhead popover: which ends carry a head and the head's width, length and concavity. Its `open` flag is read
 /// and written through the binding, so give it `Bind::bound`.

@@ -1,13 +1,13 @@
 //! `LayersPanel` eye boxes: a hidden layer's box stays empty, also under the pointer (photowaraq#16321).
 
+use egui::{Rect, Vec2};
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_layers::ui::mock::FakeLayers;
 use waraq_layers::ui::panel::LayersPanel;
 use waraq_layers::ui::tree::{LayerInfo, LayerKind};
 use waraq_ui::contract::Tracked;
 use waraq_ui::testing::{Fixture, pointer, trial};
-use egui::{Rect, Vec2};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 /// A visible layer over a hidden one.
 fn rig() -> Fixture {

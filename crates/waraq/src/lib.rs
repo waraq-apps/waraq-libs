@@ -6,6 +6,8 @@ pub mod egui_fork;
 
 #[cfg(all(feature = "ui-system_fonts", target_arch = "wasm32"))]
 compile_error!("`ui-system_fonts` is desktop-only: the system font index needs fontique, which has no web build");
+#[cfg(feature = "ui")]
+pub use egui;
 #[cfg(feature = "aaf")]
 pub use waraq_aaf as aaf;
 #[cfg(feature = "aep")]
@@ -129,10 +131,10 @@ pub use waraq_exr as exr;
 pub use waraq_fcproj_format as fcproj_format;
 #[cfg(feature = "fig")]
 pub use waraq_fig as fig;
-#[cfg(feature = "figwaraq-format")]
-pub use waraq_figwaraq_format as figwaraq_format;
 #[cfg(feature = "figma-rest")]
 pub use waraq_figma_rest as figma_rest;
+#[cfg(feature = "figwaraq-format")]
+pub use waraq_figwaraq_format as figwaraq_format;
 #[cfg(feature = "file-formats")]
 pub use waraq_file_formats as file_formats;
 #[cfg(feature = "flags")]
@@ -289,10 +291,6 @@ pub use waraq_pathops as pathops;
 pub use waraq_pbr as pbr;
 #[cfg(feature = "pcap")]
 pub use waraq_pcap as pcap;
-#[cfg(feature = "pwaraq-bundle")]
-pub use waraq_pwaraq_bundle as pwaraq_bundle;
-#[cfg(feature = "pwaraq-format")]
-pub use waraq_pwaraq_format as pwaraq_format;
 #[cfg(feature = "pdf")]
 pub use waraq_pdf as pdf;
 #[cfg(feature = "pdn")]
@@ -333,6 +331,10 @@ pub use waraq_ps as ps;
 pub use waraq_psd as psd;
 #[cfg(feature = "pst")]
 pub use waraq_pst as pst;
+#[cfg(feature = "pwaraq-bundle")]
+pub use waraq_pwaraq_bundle as pwaraq_bundle;
+#[cfg(feature = "pwaraq-format")]
+pub use waraq_pwaraq_format as pwaraq_format;
 #[cfg(feature = "quit")]
 pub use waraq_quit as quit;
 #[cfg(feature = "raster-codecs")]
@@ -351,8 +353,6 @@ pub use waraq_sbs as sbs;
 pub use waraq_scopes as scopes;
 #[cfg(feature = "score")]
 pub use waraq_score as score;
-#[cfg(feature = "swaraq-format")]
-pub use waraq_swaraq_format as swaraq_format;
 #[cfg(feature = "settings")]
 pub use waraq_settings as settings;
 #[cfg(feature = "sf2")]
@@ -389,14 +389,14 @@ pub use waraq_stream_codecs as stream_codecs;
 pub use waraq_suite_account as suite_account;
 #[cfg(feature = "svg")]
 pub use waraq_svg as svg;
+#[cfg(feature = "swaraq-format")]
+pub use waraq_swaraq_format as swaraq_format;
 #[cfg(feature = "table")]
 pub use waraq_table as table;
 #[cfg(feature = "tablet")]
 pub use waraq_tablet as tablet;
 #[cfg(feature = "tar")]
 pub use waraq_tar as tar;
-#[cfg(feature = "twaraq")]
-pub use waraq_twaraq as twaraq;
 #[cfg(feature = "text")]
 pub use waraq_text as text;
 #[cfg(feature = "texture")]
@@ -418,6 +418,8 @@ pub use waraq_timeline as timeline;
 pub use waraq_trace as trace;
 #[cfg(feature = "tracked")]
 pub use waraq_tracked as tracked;
+#[cfg(feature = "twaraq")]
+pub use waraq_twaraq as twaraq;
 #[cfg(feature = "ui")]
 pub use waraq_ui as ui;
 #[cfg(feature = "update")]
@@ -426,10 +428,10 @@ pub use waraq_update as update;
 pub use waraq_usd as usd;
 #[cfg(feature = "vcard")]
 pub use waraq_vcard as vcard;
-#[cfg(feature = "vectorwaraq-format")]
-pub use waraq_vectorwaraq_format as vectorwaraq_format;
 #[cfg(feature = "vectordrawable")]
 pub use waraq_vectordrawable as vectordrawable;
+#[cfg(feature = "vectorwaraq-format")]
+pub use waraq_vectorwaraq_format as vectorwaraq_format;
 #[cfg(feature = "video")]
 pub use waraq_video as video;
 #[cfg(feature = "wasm")]
@@ -464,8 +466,6 @@ pub use waraq_xml as xml;
 pub use waraq_y4m as y4m;
 #[cfg(feature = "zip")]
 pub use waraq_zip as zip;
-#[cfg(feature = "ui")]
-pub use egui;
 
 /// The types an app imports first: the host handle, a dialog stack, the dialog outcome and the theme
 /// tokens.

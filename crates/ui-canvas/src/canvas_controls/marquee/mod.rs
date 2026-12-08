@@ -13,9 +13,9 @@ use crate::primitives::{ContentPainterCx, Dashes, StrokeWidth, ellipse};
 use crate::runtime::env::{Env, Label};
 use crate::runtime::motion::loop_phase;
 use crate::style::{ComponentStyle, DataColor, StyleColor, StyleCx};
+use egui::{Color32, Pos2, Response, Shape, Stroke};
 use waraq_behavior::kurbo::{Point, Rect, Vec2};
 use waraq_behavior::{CanvasView, Input, Metrics};
-use egui::{Color32, Pos2, Response, Shape, Stroke};
 
 /// Opacity of the halo under an outline being drawn.
 const HALO_ALPHA: f32 = 0.55;

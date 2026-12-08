@@ -1,4 +1,7 @@
 //! Physical layer-host policy controls. The unchanged context_capture test remains the canonical public Menu oracle.
+use egui::{Event, Id, Key, Modifiers, Rect, Response, Vec2};
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_behavior::{CancelRule, MotionMode, Sense};
 use waraq_ui::choice::Checkbox;
 use waraq_ui::contract::{
@@ -11,9 +14,6 @@ use waraq_ui::style::StyleCx;
 use waraq_ui::testing::input::key_press;
 use waraq_ui::testing::{Fixture, pointer, trial};
 use waraq_ui_test_kit::contract::PlainStyle;
-use egui::{Event, Id, Key, Modifiers, Rect, Response, Vec2};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 // A test-only public container supplies policy variants the Menu builder intentionally keeps private. The shared
 // host, real native opener and genuine Checkbox lifecycle are unmodified; no press or popup state is injected.

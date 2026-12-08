@@ -3,10 +3,10 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
+use egui::{Key, Modifiers};
 use waraq_behavior::EditEvent;
 use waraq_text::ui::character::{CharacterValues, StyleAttribute, StyleOptionValues, StyleOptionsChange, TextStyleOptions};
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Key, Modifiers};
 
 /// The changes the edits carry, in order.
 fn changes(edits: &RefCell<Vec<EditEvent<StyleOptionsChange>>>) -> Vec<StyleOptionsChange> {

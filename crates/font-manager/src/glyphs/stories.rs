@@ -3,12 +3,12 @@
 
 use std::collections::HashSet;
 
-use waraq_ui::contract::Bind;
-use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
 use egui::{Color32, ColorImage, Ui};
 use skrifa::instance::{LocationRef, Size};
 use skrifa::outline::{DrawSettings, OutlinePen};
 use skrifa::{FontRef, GlyphId, MetadataProvider as _};
+use waraq_ui::contract::Bind;
+use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
 
 use super::{CATEGORIES, CellInfo, GlyphCell, GlyphSource, GlyphsPanel, GlyphsPanelSettings};
 

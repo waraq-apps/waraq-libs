@@ -1,10 +1,10 @@
 //! The profile prompt's automation fields follow its question.
 
+use egui::Context;
+use serde_json::{Value, json};
 use waraq_color_ui::ui::{ProfileAction, ProfileAnswer, ProfileMismatchDialog, ProfileMode, ProfileQuestion};
 use waraq_ui::dialog::{DialogHost, DialogId, DialogResult};
 use waraq_ui::testing::trial;
-use egui::Context;
-use serde_json::{Value, json};
 
 /// The fields of the open dialog `id`, as `ui.inspect` lists them.
 fn fields(host: &DialogHost, id: DialogId) -> Value {

@@ -4,12 +4,12 @@
 
 use std::sync::Arc;
 
+use egui::{Key, Modifiers};
 use waraq_host::target::Os;
 use waraq_host::{AppInfo, Host};
 use waraq_menu::{CommandRef, Item, LayoutOptions, Menu, MenuBar, MenuBarUi, Node, Row, Target, from_items};
 use waraq_ui::contract::Tracked;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Key, Modifiers};
 
 #[trial]
 fn a_cjk_title_shows_its_english_letter_and_alt_with_the_letter_opens_it() {

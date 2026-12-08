@@ -21,11 +21,11 @@ use crate::runtime::egui::memory::Service;
 use crate::runtime::egui::pass;
 use crate::runtime::frame::{PerViewport, Stored};
 use crate::runtime::{overlay, pointer};
+use egui::{Context, Event, Id, Pos2, Rect, ViewportId};
+use smallvec::SmallVec;
 use waraq_behavior::PointerButton;
 use waraq_host::target::Os;
 use waraq_keymap::{KeyInput, Mods};
-use egui::{Context, Event, Id, Pos2, Rect, ViewportId};
-use smallvec::SmallVec;
 
 /// A gesture on the canvas that a dialog takes under its modal layer: a press of `button` with at least `mods` held,
 /// and the drag that follows it. Other modifiers may be held too: an eyedropper's Shift and Alt add and subtract.

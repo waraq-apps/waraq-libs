@@ -4,9 +4,9 @@ use super::{TreeEntry, TreePicker};
 use crate::contract::{Props as _, Show as _, Validity};
 use crate::runtime::env::Message;
 use crate::testing::{Drive, Fixture, StoryData, StoryOutput, story};
+use egui::{Key, Modifiers, Ui};
 use waraq_behavior::Mixed;
 use waraq_theme::ControlSize;
-use egui::{Key, Modifiers, Ui};
 
 const ARCHIVE: u32 = 1;
 const SUMMER: u32 = 2;

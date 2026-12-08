@@ -2,11 +2,11 @@
 //! `PointPicker` sets the point under a press in the press pass, moves one axis per arrow key, pages y and takes x to
 //! its edges.
 
+use egui::{Key, Modifiers, Ui, Vec2};
 use waraq_behavior::Mixed;
 use waraq_ui::contract::{Props as _, Show as _};
 use waraq_ui::testing::{EditKind, Fixture, Story, StoryData, StoryOutput, trial};
 use waraq_ui::value_drag::{AngleDial, PointPicker};
-use egui::{Key, Modifiers, Ui, Vec2};
 
 fn at_turn_end(ui: &mut Ui, data: &mut StoryData) -> StoryOutput {
     AngleDial::new(data.bind("angle", 180.0)).label("Angle").show(ui).into()

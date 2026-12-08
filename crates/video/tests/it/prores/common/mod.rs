@@ -2,9 +2,9 @@
 //! reference decoder (never linked).
 #![allow(dead_code)]
 
-use waraq_video::prores::{ChromaFormat, Frame};
 use std::path::{Path, PathBuf};
 use std::process::Command;
+use waraq_video::prores::{ChromaFormat, Frame};
 
 /// ffmpeg, or `None` after printing `SKIPPED` (see `waraq_media_testkit`).
 pub fn ffmpeg() -> Option<PathBuf> {

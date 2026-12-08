@@ -1,5 +1,8 @@
 //! Animated values: state easing at step 12, the motion table, and the one repaint request.
 
+use egui::{Pos2, Response};
+use std::cell::Cell;
+use std::time::Duration;
 use waraq_behavior::{MotionMode, Sense};
 use waraq_ui::contract::{Animate as _, Common, Component, Cx, PaintUi, Role, Show as _, Styled as _, spec};
 use waraq_ui::runtime::env::RootEnv;
@@ -7,9 +10,6 @@ use waraq_ui::style::StyleCx;
 use waraq_ui::testing::pointer::moved;
 use waraq_ui::testing::{Frames, trial};
 use waraq_ui_test_kit::contract::PlainStyle;
-use egui::{Pos2, Response};
-use std::cell::Cell;
-use std::time::Duration;
 
 /// A component that reports the hover value its paint saw.
 #[derive(Component)]

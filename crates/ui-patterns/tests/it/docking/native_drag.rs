@@ -2,6 +2,8 @@
 //! that opens its floats in OS windows.
 
 use super::Numbered;
+use egui::{Event, Key, Modifiers, Pos2, Rect, Sense, Ui, Vec2, ViewportId, ViewportInfo};
+use std::sync::Arc;
 use waraq_behavior::dock::{Floating, Layout, Node, Workspace};
 use waraq_ui::contract::{Bind, BodyCx, Role, Tracked};
 use waraq_ui::docking::{DockConfig, DockPanels, GroupDrag};
@@ -11,8 +13,6 @@ use waraq_ui::testing::input::key_press;
 use waraq_ui::testing::pointer::{moved, press, release};
 use waraq_ui::testing::trial;
 use waraq_ui_test_kit::windows::{Out, Windows};
-use egui::{Event, Key, Modifiers, Pos2, Rect, Sense, Ui, Vec2, ViewportId, ViewportInfo};
-use std::sync::Arc;
 
 const DOCKED: usize = 1;
 const FLOATED: usize = 2;

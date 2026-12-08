@@ -6,11 +6,11 @@ use crate::primitives::ChordText;
 use crate::runtime::commands::{CommandRef, ResolvedCommand};
 use crate::runtime::env::Label;
 use crate::style::{ComponentStyle, StyleColor, StyleCx, SurfaceKind, SurfaceLook, TextLook, TypeRole};
+use egui::{Rect, Response, Vec2, pos2};
 use waraq_behavior::{Insets, Metrics, Sense};
 use waraq_host::target::Os;
 use waraq_keymap::{Chord, Layout, ReturnGlyph, Trigger};
 use waraq_theme::Stateful;
-use egui::{Rect, Response, Vec2, pos2};
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

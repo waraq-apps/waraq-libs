@@ -7,8 +7,8 @@ use crate::layout_components::Stack;
 use crate::popover::Popover;
 use crate::testing::{Drive, StoryData, StoryOutput, story};
 use crate::tile_grid::{GlyphLayout, PictureEdge};
-use waraq_behavior::IconId;
 use egui::Ui;
+use waraq_behavior::IconId;
 
 fn groups() -> Vec<IconPickerGroup<u8>> {
     vec![

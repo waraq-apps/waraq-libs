@@ -6,16 +6,16 @@
 //! run as an app runs them, the overlay's report reaching the host in the same pass.
 
 use super::{ArtboardEvent, ArtboardItem, ArtboardOverlay, ArtboardTool};
+use egui::{Modifiers, Pos2};
+use std::cell::RefCell;
+use std::rc::Rc;
+use std::sync::Arc;
 use waraq_behavior::geometry::{SnapKind, SnapLine, SnapOptions, SnapTargets};
 use waraq_behavior::kurbo::{Point, Rect, Size};
 use waraq_behavior::{Axis, CanvasView, EditEvent};
 use waraq_ui::canvas::{Canvas, NavigationOptions, Snap, ToolHost, tool_pass};
 use waraq_ui::contract::{Show as _, ShowContainer as _};
 use waraq_ui::testing::{Fixture, pointer, trial};
-use egui::{Modifiers, Pos2};
-use std::cell::RefCell;
-use std::rc::Rc;
-use std::sync::Arc;
 
 const SIZE: Size = Size::new(1000.0, 800.0);
 const BOARD_1: Rect = Rect::new(100.0, 100.0, 400.0, 400.0);

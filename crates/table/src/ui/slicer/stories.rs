@@ -1,10 +1,10 @@
 //! Stories of `Slicer`.
 
 use super::{Slicer, SlicerCard, SlicerTile, SlicerTiles, Values};
+use egui::Ui;
 use waraq_behavior::Proposal;
 use waraq_ui::contract::{CollectionResponse, Props as _, ShowCollection as _, ShowContainer as _};
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, show_as_only_item, stage_fitting, stage_width, story};
-use egui::Ui;
 
 fn colours() -> Vec<(String, bool)> {
     ["Red", "Green", "Blue", "Cyan", "Magenta"].iter().map(|name| ((*name).to_owned(), *name == "Green")).collect()

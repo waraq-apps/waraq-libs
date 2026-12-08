@@ -1,5 +1,9 @@
 //! The Rotate View options field's typed degrees, localized input and display of a continuous view angle.
 
+use egui::{Key, Modifiers, Rect};
+use std::cell::Cell;
+use std::rc::Rc;
+use std::sync::Arc;
 use waraq_behavior::CanvasView;
 use waraq_behavior::kurbo::Point;
 use waraq_host::{AppInfo, Host};
@@ -7,10 +11,6 @@ use waraq_ui::canvas::NavigateBar;
 use waraq_ui::contract::Bind;
 use waraq_ui::runtime::access::Role;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Key, Modifiers, Rect};
-use std::cell::Cell;
-use std::rc::Rc;
-use std::sync::Arc;
 
 fn angle_field(start: f64) -> (Fixture, Rc<Cell<CanvasView>>) {
     let view = Rc::new(Cell::new(CanvasView::new(Rect::ZERO, Point::ZERO, 1.0).rotation(start)));

@@ -67,8 +67,8 @@ fn pixel_processor_and_save_roundtrip() {
     assert_eq!(g.evaluate(None).unwrap()["a"].px, g2.evaluate(None).unwrap()["a"].px);
 }
 
-use waraq_material_graph::graph::Graph as G2;
 use std::collections::BTreeSet;
+use waraq_material_graph::graph::Graph as G2;
 
 #[test]
 fn png_roundtrip_decode() {
@@ -548,8 +548,8 @@ fn normal_to_height_inverts_normal_from_height() {
 
 #[test]
 fn node_cache_reuses_unchanged_nodes_and_matches_a_fresh_run() {
-    use waraq_material_graph::graph::NodeCache;
     use std::sync::Arc;
+    use waraq_material_graph::graph::NodeCache;
     let mut g = Graph::parse(EXAMPLE).unwrap();
     g.size = 128;
     let keep: Vec<u32> = g.output_nodes().iter().map(|o| o.2).collect();

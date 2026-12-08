@@ -1,14 +1,14 @@
 //! The classic preferences window: OK, Cancel, Prev and Next in a column beside the page, Prev and Next stepping
 //! through the listed pages, OK and Cancel as before.
 
+use egui::Ui;
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_ui::contract::Bind;
 use waraq_ui::patterns::preferences::{
     GroupSpec, PageSpec, PrefValue, PreferencesDraft, PreferencesLayout, PreferencesModel, PreferencesState, PreferencesWindow, RowKind, RowSpec,
 };
 use waraq_ui::testing::{Fixture, trial};
-use egui::Ui;
-use std::cell::RefCell;
-use std::rc::Rc;
 
 #[derive(Default)]
 struct Model {
@@ -117,8 +117,8 @@ fn ok_applies_and_cancel_drops_the_draft() {
 
 #[trial]
 fn escape_from_search_cancels_the_window_and_discards_the_draft() {
-    use waraq_ui::patterns::preferences::Closed;
     use egui::{Key, Modifiers};
+    use waraq_ui::patterns::preferences::Closed;
 
     for query in ["", "Snap", "zzqx"] {
         let model = Rc::new(RefCell::new(Model::default()));

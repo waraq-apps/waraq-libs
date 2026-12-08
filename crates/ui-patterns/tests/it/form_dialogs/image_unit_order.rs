@@ -1,5 +1,8 @@
 //! Image Size makes Percent easy to find in both dimension menus.
 
+use egui::{Key, Modifiers, vec2};
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_behavior::PixelSize;
 use waraq_ui::contract::Role;
 use waraq_ui::dialog::{DialogHost, DialogResult};
@@ -7,9 +10,6 @@ use waraq_ui::patterns::form_dialogs::{CanvasSize, CanvasSizeValues, HostedCanva
 use waraq_ui::runtime::env::{ColumnSize, UnitKind};
 use waraq_ui::testing::focus::AccessActionKind;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Key, Modifiers, vec2};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 const SIZE: PixelSize = PixelSize::new(1200, 900);
 const COLUMNS: ColumnSize = ColumnSize::new(180.0, 12.0);

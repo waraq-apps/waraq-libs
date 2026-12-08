@@ -1,14 +1,14 @@
 //! The scope panel and its parts: rows per view, the plot's levels and range, the three refresh paths, the clipping
 //! buttons, the tone zones and the commands.
 
+use egui::vec2;
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_behavior::EditEvent;
 use waraq_imaging::ui::{ToneZone, ToneZones, ZoneScale, ZoneValues};
 use waraq_ui::contract::{Bind, Show as _};
 use waraq_ui::runtime::env::Label;
 use waraq_ui::testing::{Fixture, trial};
-use egui::vec2;
-use std::cell::RefCell;
-use std::rc::Rc;
 
 /// The zone values the rig starts from: each zone at its index, in -100 to 100.
 fn start_values() -> ZoneValues {

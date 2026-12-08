@@ -5,6 +5,7 @@ use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 use std::sync::Arc;
 
+use egui::{Event, Key, Modifiers, PointerButton, Pos2, Vec2};
 use waraq_behavior::CanvasView;
 use waraq_behavior::geometry::{Constraint, SnapOptions, SnapTargets};
 use waraq_behavior::kurbo::{Point, Rect as DocRect, Size};
@@ -15,7 +16,6 @@ use waraq_ui::canvas::{Canvas, Snap, ToolHost, tool_pass};
 use waraq_ui::contract::{Bind, Show as _, ShowContainer as _};
 use waraq_ui::runtime::access::Role;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Event, Key, Modifiers, PointerButton, Pos2, Vec2};
 
 const SIZE: Size = Size::new(400.0, 300.0);
 const SHIFT: Modifiers = Modifiers { shift: true, ..Modifiers::NONE };

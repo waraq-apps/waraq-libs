@@ -1,5 +1,9 @@
 //! `Remember::pending`: one submission per key, a result that lands on the next pass, one repaint.
 
+use egui::Response;
+use std::cell::RefCell;
+use std::sync::Arc;
+use std::sync::atomic::{AtomicUsize, Ordering};
 use waraq_behavior::Sense;
 use waraq_host::{AppInfo, Host, Jobs, ManualJobs};
 use waraq_ui::contract::{Common, Component, Cx, Job, Pending, Remember as _, Role, Show as _};
@@ -7,10 +11,6 @@ use waraq_ui::style::StyleCx;
 use waraq_ui::testing::memory::{Stage, global};
 use waraq_ui::testing::{Frames, measuring_run, trial};
 use waraq_ui_test_kit::contract::PlainStyle;
-use egui::Response;
-use std::cell::RefCell;
-use std::sync::Arc;
-use std::sync::atomic::{AtomicUsize, Ordering};
 
 /// Shows the pending result of a job that reports half done, then returns 7.
 #[derive(Component)]

@@ -1,12 +1,12 @@
 //! Stories of `CheckSpellingDialog`.
 
 use super::{CheckSpellingDialog, SpellingItem, SpellingScope};
+use egui::Ui;
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{Show as _, clicked};
 use waraq_ui::dialog::stories::hosted;
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
 use waraq_ui::text::TextField;
-use egui::Ui;
 
 fn items() -> Vec<SpellingItem> {
     vec![

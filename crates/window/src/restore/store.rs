@@ -15,13 +15,13 @@ use std::collections::BTreeMap;
 use std::io;
 use std::path::{Path, PathBuf};
 
+use serde_json::{Map, Value, json};
 #[cfg(not(target_arch = "wasm32"))]
 use waraq_atomic::{NewFilePermissions, WriteOptions};
 #[cfg(not(target_arch = "wasm32"))]
 use waraq_settings::paths::{self, Location, Portable, Probe};
 #[cfg(not(target_arch = "wasm32"))]
 use waraq_settings::recovery;
-use serde_json::{Map, Value, json};
 
 use waraq_behavior::placement::Placement;
 

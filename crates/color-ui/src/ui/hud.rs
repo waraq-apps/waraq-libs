@@ -3,6 +3,7 @@
 use super::strip;
 use super::{ColorArea, ColorStrip};
 use crate::AreaMode;
+use egui::{Pos2, Rect, Response, Ui, Vec2, pos2, vec2};
 use waraq_behavior::{EditEvent, EditEvents, Metrics, PartKey, Sense};
 use waraq_theme::Srgba;
 use waraq_ui::contract::{
@@ -15,7 +16,6 @@ use waraq_ui::runtime::focus::Initial;
 use waraq_ui::runtime::overlay::CloseReason;
 use waraq_ui::runtime::pointer;
 use waraq_ui::style::{ComponentStyle, StyleCx, UiTokens};
-use egui::{Pos2, Rect, Response, Ui, Vec2, pos2, vec2};
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

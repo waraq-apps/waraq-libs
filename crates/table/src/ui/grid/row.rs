@@ -1,10 +1,10 @@
 //! One row of the grid: its cells as parts, the gridlines, the selection tint and the app's cell paint.
 
+use egui::{CornerRadius, Rect, Response, Vec2};
 use waraq_behavior::{ColumnKey, Metrics, PartKey, Sense};
 use waraq_ui::contract::{Access, Component, Cx, MeasureCx, Name, PaintUi, PartsCx, Role};
 use waraq_ui::primitives::{PaintShape, RectSide, RuleKind};
 use waraq_ui::style::{ComponentStyle, Flags, StateSet, Stateful, StyleColor, StyleCx};
-use egui::{CornerRadius, Rect, Response, Vec2};
 
 use super::{CellAt, GridModel, edges};
 

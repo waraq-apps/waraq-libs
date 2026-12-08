@@ -23,12 +23,12 @@ use crate::runtime::layout_memory;
 use crate::runtime::memory::{MemoryStage, sub};
 use crate::runtime::words::HeaderWords;
 use crate::style::{ComponentStyle, ResizeLineLook, StateSet, StyleColor, StyleCx, TypeRole, resize_line_look, scroll_bar_look};
+use egui::{Align, Context, Id, Pos2, Rect, Response, Ui, UiBuilder, Vec2};
 use waraq_behavior::grid::resolve_columns;
 use waraq_behavior::{
     Axis, ColumnKey, ColumnWidth, CursorIcon, DropOperation, Flow, HitLevel, HitPriority, IconId, Insets, Intent, Metrics, NavMove, NavShape,
     PartKey, PartRef, PointerButton, PressPhase, Proposal, Roving, Sense,
 };
-use egui::{Align, Context, Id, Pos2, Rect, Response, Ui, UiBuilder, Vec2};
 
 /// The type role of a header label.
 const HEADER_ROLE: TypeRole = TypeRole::Label;

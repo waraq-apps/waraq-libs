@@ -13,10 +13,10 @@ use crate::layout_components::{Row, Stack};
 use crate::runtime::env::{Message, with_env};
 use crate::testing::{Drive, StoryData, StoryOutput, story};
 use crate::text::{HexField, NumberField, TextField};
+use egui::Ui;
 use waraq_behavior::IconId;
 use waraq_theme::Srgba;
 use waraq_theme::variant::Tone;
-use egui::Ui;
 
 const SIZE: f64 = 12.0;
 

@@ -7,12 +7,12 @@ use crate::contract::{BodyCx, Gap, Props as _, Show as _, ShowContainer as _, cl
 use crate::layout_components::{Row, Stack};
 use crate::runtime::{frame, pointer};
 use crate::testing::{StoryData, StoryOutput, stage};
-use waraq_behavior::kurbo::{Point, Size};
-use waraq_behavior::{CanvasView, PointerButton, Value};
-use waraq_keymap::Mods;
 use egui::{Rect, Ui};
 use std::cell::RefCell;
 use std::rc::Rc;
+use waraq_behavior::kurbo::{Point, Size};
+use waraq_behavior::{CanvasView, PointerButton, Value};
+use waraq_keymap::Mods;
 
 /// The canvas a tool story shows: its name, the picture under the document, and the view of it.
 pub struct ToolStory<'a> {

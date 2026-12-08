@@ -5,14 +5,14 @@ pub(crate) mod history;
 pub(crate) mod palette;
 pub(crate) mod tour;
 
+use egui::{Id, Key, Modifiers};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_ui::choice::Checkbox;
 use waraq_ui::contract::{Bind, Props as _, Show as _};
 use waraq_ui::patterns::panels::Inspector;
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui::text::NumberField;
-use egui::{Id, Key, Modifiers};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 /// The values the targets hold and the edits their number fields reported.
 struct Values {

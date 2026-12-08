@@ -27,6 +27,7 @@ use std::cell::RefCell;
 use std::sync::Arc;
 use std::time::Duration;
 
+use egui::{Context, Id, Ui};
 use waraq_behavior::edit_history::Step;
 use waraq_behavior::kurbo::Rect as DocRect;
 use waraq_behavior::{CancelReason, EditEvent, EditHistory, Mixed, PixelSize};
@@ -49,7 +50,6 @@ use waraq_ui::runtime::pending::Pending;
 use waraq_ui::runtime::windows::WindowSpec;
 use waraq_ui::runtime::words::CommonWords;
 use waraq_ui::sections::{DialogRole, FooterButton};
-use egui::{Context, Id, Ui};
 
 pub use commands::RawDevelopCommands;
 pub use controls::{RawDevelopPanel, RawDevelopPanelOutput};

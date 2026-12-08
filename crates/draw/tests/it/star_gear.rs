@@ -1,11 +1,11 @@
 //! Star's gear stays independent of box constraints and accepts only its two size fields.
 
-use waraq_draw::ui::shape::{StarGearOptions, StarGearPopover};
-use waraq_ui::contract::Bind;
-use waraq_ui::testing::{Fixture, trial};
 use egui::{Key, Modifiers};
 use std::cell::RefCell;
 use std::rc::Rc;
+use waraq_draw::ui::shape::{StarGearOptions, StarGearPopover};
+use waraq_ui::contract::Bind;
+use waraq_ui::testing::{Fixture, trial};
 
 #[trial]
 fn star_fixed_fields_start_empty_enable_and_keep_their_choices_when_disabled_again() {

@@ -1,8 +1,8 @@
 //! Stories of Black & White, Channel Mixer and Selective Color: each editor's cases in one card.
 
 use super::{BlackWhite, BlackWhiteEditor, ChannelMixer, ChannelMixerEditor, SelectiveColor, SelectiveColorEditor, SelectiveMethod};
-use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
 use egui::Ui;
+use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
 
 fn black_white(ui: &mut Ui, data: &mut StoryData, start: BlackWhite) -> StoryOutput {
     let (value, value_at) = data.value_at("value", start);

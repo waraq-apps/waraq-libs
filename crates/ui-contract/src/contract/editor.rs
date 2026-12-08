@@ -11,8 +11,8 @@ use crate::runtime::commands::{self, CommandSet, Commands as _, Fired};
 use crate::runtime::egui::{editor as egui_editor, focus as egui_focus};
 use crate::runtime::focus::KeyUse;
 use crate::runtime::ime;
-use waraq_behavior::{EditCommand, EditorInput, PartKey, TextPos};
 use egui::{Rect, Ui};
+use waraq_behavior::{EditCommand, EditorInput, PartKey, TextPos};
 
 /// What `PartsCx::editor` leaves for step 8b.
 pub(crate) struct EditorDecl {

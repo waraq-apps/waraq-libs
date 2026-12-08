@@ -1,7 +1,7 @@
 //! Offset Path and Outline Stroke.
 
-use waraq_geom::{FillRule, PathData, SubPath};
 use kurbo::{BezPath, PathEl, Stroke, StrokeOpts};
+use waraq_geom::{FillRule, PathData, SubPath};
 
 pub use kurbo::{Cap, Join};
 
@@ -754,8 +754,8 @@ mod tests {
     }
 
     fn outline_max_deviation(a: &BezPath, b: &BezPath) -> f64 {
-        use waraq_geom::Point;
         use kurbo::ParamCurve;
+        use waraq_geom::Point;
         let pa = PathData::from_bezpath(a);
         let pb = PathData::from_bezpath(b);
         let mut worst: f64 = 0.0;

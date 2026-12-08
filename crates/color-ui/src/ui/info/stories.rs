@@ -3,9 +3,9 @@
 
 use super::{InfoColor, InfoMeasure, InfoPanel, InfoReadings};
 use crate::ui::SamplerReadout;
+use egui::Ui;
 use waraq_ui::runtime::env::Label;
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
 
 fn pair(x: &'static str, y: &'static str) -> [Label; 2] {
     [Label::from(x), Label::from(y)]

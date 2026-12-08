@@ -1,15 +1,15 @@
 //! A text part with nothing going on is drawn without running egui's text widget, where the widget drew it; the
 //! widget runs again in the frame the pointer comes over the part, and while the part has the focus.
 
+use egui::{CursorIcon, Pos2, Rect, Vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::{PartKey, PlainText, Sense};
 use waraq_ui::contract::{Bind, BindMut, Common, Component, Edit as _, EditResponse, Input, MeasureCx, PartsCx, Props as _, Role, Show as _};
 use waraq_ui::primitives::{TextKey, TextOptions};
 use waraq_ui::style::StyleCx;
 use waraq_ui::testing::{Fixture, last_pass_text_edit_runs, pointer, trial};
 use waraq_ui_test_kit::contract::PlainStyle;
-use egui::{CursorIcon, Pos2, Rect, Vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 const TEXT: PartKey = PartKey::new("text");
 const VALUE: &str = "1.25 in";

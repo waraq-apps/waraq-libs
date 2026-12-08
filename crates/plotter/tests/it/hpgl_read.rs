@@ -3,9 +3,9 @@
 //! line types, scaling and rotation, encoded polylines, escapes, warnings, detection and hostile
 //! files; and the pen and RO each shape keeps.
 
+use kurbo::{BezPath, PathEl, Point, Shape as _};
 use waraq_plotter::hpgl::plot::{FillRule, LineCap, LineJoin};
 use waraq_plotter::hpgl::{Drawing, ReadError, is_hpgl, read::read};
-use kurbo::{BezPath, PathEl, Point, Shape as _};
 
 const MM: f64 = 40.0;
 

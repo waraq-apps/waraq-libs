@@ -1,8 +1,8 @@
 //! The Golden Spiral's arcs read as smooth curves (photowaraq#17674): no chord of the drawn path strays half a screen
 //! pixel from the curve, at any frame size, while the arcs keep their end points and the eye.
 
-use waraq_behavior::geometry::CropGuide;
 use kurbo::Point;
+use waraq_behavior::geometry::CropGuide;
 
 /// The spiral of `orientation` on a `w` x `h` frame, in screen points.
 fn spiral(orientation: u8, w: f64, h: f64) -> Vec<Point> {

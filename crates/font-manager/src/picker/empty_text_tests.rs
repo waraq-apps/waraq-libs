@@ -1,9 +1,9 @@
 use std::sync::Arc;
 
+use egui::{Key, Modifiers, Shape};
 use waraq_font_catalog::{Limits, Os, Source};
 use waraq_ui::contract::{Bind, Show as _};
 use waraq_ui::testing::{Fixture, Room, trial};
-use egui::{Key, Modifiers, Shape};
 
 use super::{Catalog, FontClass, FontFilters, FontPicker, FontPickerSettings};
 use crate::FontEnv;

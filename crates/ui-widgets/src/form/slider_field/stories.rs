@@ -6,8 +6,8 @@ use crate::layout_components::Stack;
 use crate::runtime::env::{Message, UnitKind};
 use crate::testing::{Drive, StoryData, StoryOutput, story};
 use crate::value_drag::{SliderScale, TrackPress};
-use waraq_behavior::Mixed;
 use egui::Ui;
+use waraq_behavior::Mixed;
 
 const PERCENT: std::ops::RangeInclusive<f64> = 0.0..=100.0;
 const CAP: f64 = 80.0;

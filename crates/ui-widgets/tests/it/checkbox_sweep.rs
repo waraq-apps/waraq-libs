@@ -3,11 +3,11 @@
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
+use egui::{Area, Id, LayerId, Order, Pos2, Rect, emath::TSTransform};
 use waraq_ui::choice::Checkbox;
 use waraq_ui::contract::{Bind, Props as _, Role, Show as _, ShowContainer as _};
 use waraq_ui::layout_components::Stack;
 use waraq_ui::testing::{Fixture, pointer, trial};
-use egui::{Area, Id, LayerId, Order, Pos2, Rect, emath::TSTransform};
 
 /// How a sibling leaves a sweep in the pass a drag crosses it.
 #[derive(Clone, Copy, Debug)]

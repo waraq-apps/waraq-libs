@@ -48,8 +48,8 @@ use crate::contract::{Access, Common, Component, Cx, MeasureCx, Numeric, PaintUi
 use crate::primitives::{DataWidth, PaintShape};
 use crate::runtime::env::Label;
 use crate::style::{ComponentStyle, DataColor, StyleCx};
-use waraq_behavior::{Axis, Input, Metrics, Sense};
 use egui::{Color32, CornerRadius, Rect, Response, Stroke, Vec2, pos2};
+use waraq_behavior::{Axis, Input, Metrics, Sense};
 
 /// The decibel range a meter shows, mapped linearly onto the bar.
 #[derive(Clone, Copy, Debug, PartialEq)]

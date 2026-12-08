@@ -2,8 +2,8 @@
 
 use super::ModifierKeysPanel;
 use crate::testing::{Drive, StoryData, StoryOutput, story};
-use waraq_keymap::Mods;
 use egui::Ui;
+use waraq_keymap::Mods;
 
 #[story(ModifierKeysPanel<'static>, covers = [], drive = Drive::Never, title = "Shift latched")]
 fn modifier_keys_panel(ui: &mut Ui, data: &mut StoryData) -> StoryOutput {

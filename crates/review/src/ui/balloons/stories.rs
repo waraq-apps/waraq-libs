@@ -1,11 +1,11 @@
 //! Stories of `CommentBalloons`: cards beside a page.
 
+use egui::{Color32, Pos2, Rect, Ui};
 use waraq_behavior::Selection;
 use waraq_behavior::kurbo::{Point, Rect as DocRect};
 use waraq_pages::ui::PlacedPage;
 use waraq_ui::testing::canvas_story::{OUTLINE, StoryPicture, StoryShape, accent, on_picture, paint_shapes};
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::{Color32, Pos2, Rect, Ui};
 
 use super::{BalloonItem, BalloonPlace, CommentBalloons};
 use crate::comments::{CommentAnchor, CommentMessage, CommentThread, ThreadId};

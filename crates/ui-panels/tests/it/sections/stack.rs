@@ -1,14 +1,14 @@
 //! A section stack moves a section by a drag from its header's title, as from the rest of its header: the title only
 //! clicks, so the drag falls through to the header's reorder band.
 
+use egui::{Ui, vec2};
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_ui::contract::{Props as _, Role, Show as _, ShowContainer as _, Sizing};
 use waraq_ui::display::Text;
 use waraq_ui::menu::MenuItem;
 use waraq_ui::sections::{DropAction, Section, SectionStack};
 use waraq_ui::testing::{Fixture, Target, trial};
-use egui::{Ui, vec2};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 const TITLES: [&str; 3] = ["Layers", "Effects", "Paths"];
 

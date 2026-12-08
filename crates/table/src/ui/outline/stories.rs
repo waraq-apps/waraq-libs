@@ -4,10 +4,10 @@ use std::collections::BTreeMap;
 
 use super::{OutlineAxis, OutlineBand, OutlineGroup, bands};
 use crate::ui::grid::{GridLayout, LineIndex, SheetGeometry, SheetMetrics};
+use egui::Ui;
 use waraq_ui::contract::Show as _;
 use waraq_ui::runtime::env::Env;
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
 
 const ROW_LEVELS: u8 = 2;
 const COLUMN_LEVELS: u8 = 1;

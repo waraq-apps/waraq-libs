@@ -6,6 +6,8 @@ use std::sync::mpsc::{Receiver, RecvTimeoutError, channel};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
+use egui::Context;
+use serde_json::{Value, json};
 use waraq_automation::client::{ConnectError, ControlClient};
 use waraq_automation::control::{ControlChannel, ControlRequest, ControlResponse, Reply, expired_error, result_reply, timeout_error};
 use waraq_automation::protocol::{MAX_RESPONSE_BYTES, write_reply};
@@ -14,8 +16,6 @@ use waraq_automation::server::{self, ServeOptions, ServerLimits};
 use waraq_ui::runtime::motion;
 use waraq_ui::runtime::windows::WindowHost;
 use waraq_ui::testing::trial;
-use egui::Context;
-use serde_json::{Value, json};
 
 /// An expired queued request is replied `expired_error` and never dispatched; a dispatched one that times out gets
 /// `timeout_error`.

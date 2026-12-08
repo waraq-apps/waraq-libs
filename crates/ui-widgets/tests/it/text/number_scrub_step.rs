@@ -1,13 +1,13 @@
 //! Numeric fields can keep fine discrete steps and a faster scrub.
 
+use egui::{Key, Modifiers, vec2};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_ui::contract::{Bind, Show as _, ShowContainer as _, SideLabel};
 use waraq_ui::form::Field;
 use waraq_ui::testing::pointer::{moved, wheel_lines};
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui::text::NumberField;
-use egui::{Key, Modifiers, vec2};
-use std::cell::Cell;
-use std::rc::Rc;
 
 const START: f64 = 30.0;
 

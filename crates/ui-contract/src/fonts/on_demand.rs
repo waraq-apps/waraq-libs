@@ -8,13 +8,13 @@ mod files;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
+use egui::{Context, FontData, Shape};
+use skrifa::MetadataProvider as _;
+use skrifa::raw::{FileRef, TableProvider as _};
 use waraq_host::Wake;
 #[cfg(not(target_arch = "wasm32"))]
 use waraq_host::target::Runtime;
 use waraq_i18n::Han;
-use egui::{Context, FontData, Shape};
-use skrifa::MetadataProvider as _;
-use skrifa::raw::{FileRef, TableProvider as _};
 
 use super::faces::{baseline_fallback, set_weight};
 use super::script::{EMOJI, MATH, SYMBOLS, script_of};

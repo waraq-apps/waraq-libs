@@ -7,10 +7,10 @@ pub(crate) mod stories;
 use super::TextField;
 use crate::contract::{Bind, GlyphLabel, LabelKind, SideLabel};
 use crate::runtime::env::Label;
+use std::borrow::Cow;
 use waraq_behavior::{Caret, Codec, NotAValue};
 use waraq_i18n::Word;
 use waraq_theme::Rgba;
-use std::borrow::Cow;
 
 /// A colour's hexadecimal digits, uppercase and without the `#`, which the field's row shows before them: `RRGGBB`, or
 /// `RGB` with one digit per channel, each channel on its nearest doubled digit (a web colour). With `alpha` the

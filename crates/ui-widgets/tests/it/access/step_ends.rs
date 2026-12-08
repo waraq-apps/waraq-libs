@@ -1,12 +1,12 @@
 //! A step that cannot move a value is not offered: a value at the end of its range declares no step past it, and a
 //! value that wraps declares both steps at either end.
 
+use egui::Ui;
 use waraq_ui::choice::Rating;
 use waraq_ui::contract::{Props as _, Role, Show as _};
 use waraq_ui::testing::access::Declared;
 use waraq_ui::testing::{Fixture, Story, StoryData, StoryOutput, trial};
 use waraq_ui::value_drag::AngleDial;
-use egui::Ui;
 
 fn top_rating(ui: &mut Ui, data: &mut StoryData) -> StoryOutput {
     Rating::new(data.bind("stars", 5u8), 5).label("Rating").show(ui).into()

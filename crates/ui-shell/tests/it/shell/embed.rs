@@ -1,5 +1,6 @@
 //! An app that drives its own frames hosts the runtime through the `embed` hooks alone.
 
+use egui::{Event, Key, Modifiers};
 use waraq_behavior::Intent;
 use waraq_ui::contract::{Bind, Props as _, Role, ShowContainer as _};
 use waraq_ui::dialog::Dialog;
@@ -15,7 +16,6 @@ use waraq_ui::testing::focus::key_release;
 use waraq_ui::testing::input::key_press;
 use waraq_ui::testing::{Frames, install_spec, trial};
 use waraq_ui_test_kit::windows::Windows;
-use egui::{Event, Key, Modifiers};
 
 /// The app's own state: its dialog's open state and the Escapes it read at window level.
 #[derive(Default)]

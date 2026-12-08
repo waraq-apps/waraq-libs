@@ -7,9 +7,9 @@ use crate::layout_components::{Row, Stack};
 use crate::primitives::FacePaint;
 use crate::testing::pictures::sample_picture;
 use crate::testing::{Drive, StoryData, StoryOutput, show_as_only_item, story};
+use egui::Ui;
 use waraq_behavior::Mixed;
 use waraq_theme::Srgba;
-use egui::Ui;
 
 const BLUE: Srgba = Srgba::rgb(0.24, 0.39, 0.87);
 

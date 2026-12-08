@@ -8,10 +8,10 @@ use crate::controls::disclosure::DisclosureGlyph;
 use crate::primitives::{IconSpec, Span, TextRun};
 use crate::runtime::env::Label;
 use crate::style::{StyleColor, TypeRole};
-use waraq_behavior::{ColumnKey, Flow, PartKey};
-use waraq_theme::ControlSize;
 use egui::{Rect, Vec2, vec2};
 use smallvec::SmallVec;
+use waraq_behavior::{ColumnKey, Flow, PartKey};
+use waraq_theme::ControlSize;
 
 /// The chevron of the up half of a step strip.
 const UP_GLYPH: DisclosureGlyph = DisclosureGlyph { open: -1.0, ..DisclosureGlyph::dropdown_form() };

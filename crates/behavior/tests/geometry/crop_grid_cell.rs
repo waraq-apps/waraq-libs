@@ -1,8 +1,8 @@
 //! The crop overlay's Grid guide: square cells of one step on screen, centred in the frame as the turn grid's are,
 //! with no line on the outline (photowaraq#17671).
 
-use waraq_behavior::geometry::{CropGuide, turn_grid};
 use kurbo::{Point, Rect};
+use waraq_behavior::geometry::{CropGuide, turn_grid};
 
 /// The reference application's cell: 48 screen points at every zoom.
 const CELL: f64 = 48.0;

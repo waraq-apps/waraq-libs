@@ -3,10 +3,10 @@
 use super::bar_words::CropBarWords;
 use super::options::{CROP_RATIOS, CROP_SIZES, CropPresetChoice, CropRatio, CropSizeFields};
 use super::{CropDocument, CropRatioChange, CropSettings, CropUserPreset};
+use egui::{Response, Ui};
 use waraq_ui::contract::{Bind, Entry, NoValue, Outcome, Show as _};
 use waraq_ui::pickers::Select;
 use waraq_ui::runtime::env::{Env, Units};
-use egui::{Response, Ui};
 
 /// The preset list: Free, Size, the ratios, the sizes, the user presets, Front Image, New, Delete,
 /// and Selection when [`selection_entry`](Self::selection_entry) is set. Picks go through

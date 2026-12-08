@@ -9,6 +9,9 @@
 //! claims the nudges declares Increment and Decrement on its node, and an AccessKit step moves what it holds as the
 //! arrow toward or away from the reading end does. A key the tool claims, pressed under a held pointer, drags again.
 
+use egui::{Key, Modifiers};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::geometry::CropBox;
 use waraq_behavior::kurbo::{Point, Rect};
 use waraq_behavior::{CancelReason, CanvasView};
@@ -26,9 +29,6 @@ use waraq_ui::testing::access::Declared;
 use waraq_ui::testing::focus::{AccessActionKind, key_release};
 use waraq_ui::testing::input::key_press;
 use waraq_ui::testing::{ToolFixture, pointer, trial};
-use egui::{Key, Modifiers};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 enum Seen {

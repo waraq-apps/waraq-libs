@@ -4,8 +4,8 @@
 //! the three children.
 #![cfg(not(target_arch = "wasm32"))]
 
-use waraq_ui::testing::trial;
 use std::{path::Path, process::Command};
+use waraq_ui::testing::trial;
 
 use waraq_theme::{ModeChoice, SuiteChoice, ThemeId, ThemePair};
 use waraq_theme_store::{Accepted, SelectionChange, Store, StoreError, StoreOptions, SuiteDir};

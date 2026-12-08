@@ -2,13 +2,13 @@
 //! run (the content shows unbounded there), and that call leaves the replay decision of the pass to the real call and
 //! reuses the measure of the last counting call.
 
+use egui::{Pos2, Rect, Ui, Vec2};
+use std::cell::{Cell, RefCell};
 use waraq_ui::contract::{MemoProps, MemoView, Props as _, Show as _, ShowContainer as _, Sizing};
 use waraq_ui::layout::BodyLayout;
 use waraq_ui::testing::layout::in_region;
 use waraq_ui::testing::{Frames, MemoRun, last_frame_memo_runs, last_pass_memo_runs, trial};
 use waraq_ui_test_kit::contract::{Panel, Probe, Seen};
-use egui::{Pos2, Rect, Ui, Vec2};
-use std::cell::{Cell, RefCell};
 
 /// A view that shows one probe `width` wide.
 #[derive(MemoProps)]

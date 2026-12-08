@@ -1,8 +1,8 @@
 //! The sheet's geometry: metrics, layout, the pass geometry and the header insets.
 
 use super::edges;
-use waraq_behavior::{CellAt, CellRange, Insets, LineIndex, SHEET_ZOOM};
 use egui::{Pos2, Rect, Vec2};
+use waraq_behavior::{CellAt, CellRange, Insets, LineIndex, SHEET_ZOOM};
 
 /// The least zoom the column headers' height follows: below it they stay at this share of their 100 % height, so the
 /// letters stay readable. A proportion, not a size.

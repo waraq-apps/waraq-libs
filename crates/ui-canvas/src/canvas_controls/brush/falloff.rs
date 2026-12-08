@@ -4,9 +4,9 @@ use crate::canvas::canvas_space;
 use crate::contract::{Access, Common, Component, Cx, PaintUi, Role};
 use crate::primitives::PaintShape;
 use crate::style::{ComponentStyle, DataColor, StyleColor, StyleCx};
+use egui::{Color32, Mesh, Pos2, Rect, Response, Shape, vec2};
 use waraq_behavior::kurbo::Point;
 use waraq_behavior::{Input, Metrics};
-use egui::{Color32, Mesh, Pos2, Rect, Response, Shape, vec2};
 
 /// The share of the bad tone's solid colour the preview is tinted with when the app gives no colour.
 const TINT_SHARE: f32 = 0.43;

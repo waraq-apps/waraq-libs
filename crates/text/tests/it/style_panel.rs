@@ -5,11 +5,11 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
+use egui::{Key, Modifiers};
 use waraq_behavior::Selection;
 use waraq_text::ui::style_panel::{TextStyleAction, TextStyleKind, TextStyleRow, TextStylesPanel};
 use waraq_ui::contract::{Bind, Role};
 use waraq_ui::testing::{Fixture, pointer, trial};
-use egui::{Key, Modifiers};
 
 /// The selection the panel shows, the actions it reported and the warnings it raised.
 type PanelState = Rc<RefCell<(Selection<u64>, Vec<TextStyleAction>, usize)>>;

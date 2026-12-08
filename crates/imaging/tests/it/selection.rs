@@ -1,6 +1,7 @@
 //! The selection overlay and the mask views: when the outline is traced again, and how the view commands change the
 //! view state.
 
+use egui::{Rect, Ui, pos2};
 use waraq_behavior::CanvasView;
 use waraq_behavior::kurbo::Point;
 use waraq_imaging::selection::PreviewMode;
@@ -9,7 +10,6 @@ use waraq_imaging::ui::selection::SelectionOverlay;
 use waraq_ui::canvas::Canvas;
 use waraq_ui::contract::ShowContainer as _;
 use waraq_ui::testing::{Fixture, Story, StoryData, StoryOutput, trial};
-use egui::{Rect, Ui, pos2};
 
 /// A rectangle mask whose revision the test sets.
 struct Block {

@@ -20,6 +20,9 @@ use crate::runtime::egui::{pass, repaint, scale, stack, style};
 use crate::runtime::frame::PerViewport;
 use crate::runtime::windows;
 use crate::style::{EnvKey, GlyphRole, Ink, SurfaceKind, UiTokens};
+use egui::{Context, Id, Ui, ViewportId};
+use std::ops::Deref;
+use std::sync::Arc;
 use waraq_behavior::MotionMode;
 use waraq_host::target::{Os, ShellInfo};
 use waraq_host::{Host, Jobs};
@@ -28,9 +31,6 @@ pub use waraq_i18n::{AgeStyle, Count, Counted, WordRows, WordSet, WordTemplate, 
 use waraq_i18n::{CalendarDate, DateFormat, Format};
 use waraq_theme::ControlSize;
 pub use waraq_ui_macros::EnvValue;
-use egui::{Context, Id, Ui, ViewportId};
-use std::ops::Deref;
-use std::sync::Arc;
 
 /// A value a higher layer defines and the env only carries: the layer that defines it reads it back by its type.
 pub(crate) type Held = Arc<dyn std::any::Any + Send + Sync>;
@@ -46,7 +46,6 @@ mod values;
 mod view;
 
 pub use app_values::{AppValues, EnvValue, StyleValue};
-pub use waraq_platform::appearance::SystemReader;
 use host_words::{host_dates, host_format, host_words};
 pub use overrides::{Overrides, ThemeScope, WheelScope, WordsOverride, in_room, with_env};
 pub use root::{ResolvedRoot, RootEnv};
@@ -58,6 +57,7 @@ pub(crate) use tokens::root_token_resolves;
 use tokens::tokens_for;
 pub use values::{AltCodeKeys, AltCodePages, ArenaId, ColumnAlign, InBar, MotionPolicy, PaneEdge, RowPressed, Scale, WheelSpeed};
 pub use view::EnvView;
+pub use waraq_platform::appearance::SystemReader;
 
 /// The inherited context of a `Ui`: one `Arc` clone per read.
 #[derive(Clone)]

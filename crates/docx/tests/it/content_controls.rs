@@ -139,8 +139,8 @@ fn radio_choices_require_an_explicit_noninteractive_conversion() {
 
 #[test]
 fn radio_wrappers_at_every_table_level_require_explicit_conversion() {
-    use waraq_wordmodel::Table;
     use std::sync::Arc;
+    use waraq_wordmodel::Table;
 
     let mut radio = radio_choices().control_ranges(StoryRef::Body)[1].control.clone();
     radio.title.clear();

@@ -3,9 +3,9 @@
 
 use std::marker::PhantomData;
 
-use waraq_host::{Host, Section};
 use serde::Serialize;
 use serde::de::DeserializeOwned;
+use waraq_host::{Host, Section};
 
 /// The settings section every remembered value lives in: one TOML table per scope key.
 ///

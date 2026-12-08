@@ -1,6 +1,10 @@
 //! A floating tool rail window: the window and every surface its content paints keep the window's rounded corners, and
 //! the window sizes itself to its rail's measured height.
 
+use egui::{Pos2, Rect, Ui, Vec2};
+use std::cell::Cell;
+use std::rc::Rc;
+use std::sync::Arc;
 use waraq_behavior::dock::{Column, Floating, Group, Layout, Workspace};
 use waraq_ui::contract::{Bind, BodyCx, Tracked};
 use waraq_ui::docking::{DockConfig, DockGrid, DockPanels, GroupAt, PanelSpec, PanelSpecs};
@@ -8,10 +12,6 @@ use waraq_ui::patterns::dock::DockArea;
 use waraq_ui::rails::{LastUsed, RailTool, ToolRail, ToolSlot};
 use waraq_ui::testing::pointer::moved;
 use waraq_ui::testing::{Fixture, audit_replays, trial};
-use egui::{Pos2, Rect, Ui, Vec2};
-use std::cell::Cell;
-use std::rc::Rc;
-use std::sync::Arc;
 
 const RAIL: usize = 1;
 const WINDOW_AT: Rect = Rect { min: Pos2::new(100.0, 40.0), max: Pos2::new(148.0, 440.0) };

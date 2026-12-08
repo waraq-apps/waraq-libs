@@ -11,12 +11,12 @@ use crate::layout_components::Stack;
 use crate::list::{ListRow, RowEvent, ToggleCell, ToggleState};
 use crate::runtime::env::{Env, Label};
 use crate::text::TextField;
-use waraq_behavior::{ColumnKey, ColumnWidth, DisplayOrder, EditEvent, ItemSource, Mixed};
-use waraq_i18n::matcher::Matcher;
-use waraq_theme::ControlSize;
 use egui::{Response, Ui};
 use std::borrow::Cow;
 use std::sync::Arc;
+use waraq_behavior::{ColumnKey, ColumnWidth, DisplayOrder, EditEvent, ItemSource, Mixed};
+use waraq_i18n::matcher::Matcher;
+use waraq_theme::ControlSize;
 
 const SHOW: ColumnKey = ColumnKey::new("show");
 const NAME: ColumnKey = ColumnKey::new("name");

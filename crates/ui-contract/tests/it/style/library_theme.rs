@@ -1,9 +1,9 @@
 //! A library theme the root names resolves from its own definition.
 
+use std::sync::Arc;
 use waraq_theme::{Appearance, ColorToken, Contrast, Mode, ModeChoice, Size, TextSize, ThemeId, builtins, resolve};
 use waraq_ui::runtime::env::{Env, RootEnv};
 use waraq_ui::testing::{Frames, trial};
-use std::sync::Arc;
 
 #[trial]
 fn a_library_theme_resolves_from_its_definition_and_an_unknown_id_from_the_default() {

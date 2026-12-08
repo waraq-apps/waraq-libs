@@ -3,6 +3,7 @@
 #[cfg(feature = "suite")]
 pub(crate) mod stories;
 
+use egui::{Color32, Ui};
 use waraq_behavior::{EditEvents, Mixed};
 use waraq_ui::contract::{Bind, EditResponse, Props as _, Show as _, ShowContainer as _};
 use waraq_ui::display::{Shade, Text};
@@ -11,7 +12,6 @@ use waraq_ui::layout_components::{Row, Stack};
 use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::style::{DataColor, TypeRole};
 use waraq_ui::value_drag::{Neighbours, OffThumbs, Order, Thumb, ThumbRow, TrackFace};
-use egui::{Color32, Ui};
 
 use crate::layer_style::BlendIfRange;
 use crate::ui::curve::ToneRamp;

@@ -1,7 +1,7 @@
 //! A hit shape with discs cut out: a point in a hole misses where the shape alone hits.
 
-use waraq_behavior::HitShape;
 use emath::{Pos2, Rect, pos2};
+use waraq_behavior::HitShape;
 
 #[test]
 fn a_point_inside_a_hole_misses_and_one_beside_it_hits() {

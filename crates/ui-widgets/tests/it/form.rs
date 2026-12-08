@@ -1,5 +1,6 @@
 //! `SliderField`: Tab visits its slider and its number field in the order a reader meets them on the row.
 
+use egui::{Key, Modifiers};
 use waraq_ui::contract::{Bind, Props as _, Role, Show as _, ShowContainer as _, TooltipSpec};
 use waraq_ui::form::{Field, SliderField, SliderFieldLayout};
 use waraq_ui::layout_components::Row;
@@ -7,7 +8,6 @@ use waraq_ui::runtime::env::Direction;
 use waraq_ui::testing::focus::AccessActionKind;
 use waraq_ui::testing::{Fixture, Target, trial};
 use waraq_ui::text::NumberField;
-use egui::{Key, Modifiers};
 
 /// A focused control: its role and its name.
 type Stop = (Option<Role>, Option<String>);

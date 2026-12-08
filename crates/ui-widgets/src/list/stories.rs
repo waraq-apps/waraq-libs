@@ -7,9 +7,9 @@ use crate::primitives::{ContentPainterCx, IconSpec, Span, StrokeWidth};
 use crate::runtime::env::{Env, with_env};
 use crate::style::{Corners, DataColor, SurfaceKind};
 use crate::testing::{Drive, StoryData, StoryOutput, show_as_only_item, show_as_only_item_across, story};
+use egui::{Color32, Pos2, Rangef, Rect, Ui};
 use waraq_behavior::{ColumnKey, IconId};
 use waraq_theme::variant::Tone;
-use egui::{Color32, Pos2, Rangef, Rect, Ui};
 
 #[story(ListRow<'static>, covers = [Default], drive = Drive::Activate)]
 fn list_row(ui: &mut Ui, _: &mut StoryData) -> StoryOutput {

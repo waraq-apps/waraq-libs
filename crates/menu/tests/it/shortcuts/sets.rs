@@ -1,10 +1,10 @@
 //! The set row: Cancel with sets, a delete prompt that outlives its set, export and import.
 
+use egui::{Key, Modifiers};
 use waraq_keymap::{Overrides, Profiles};
 use waraq_menu::shortcuts::Outcome;
 use waraq_ui::contract::Role;
 use waraq_ui::testing::trial;
-use egui::{Key, Modifiers};
 
 use super::fixture::{Rig, builtins, keymap, options};
 

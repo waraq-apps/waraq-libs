@@ -14,8 +14,8 @@ use crate::runtime::env::Env;
 use crate::runtime::lazy;
 use crate::runtime::pass_state;
 use crate::style::{SurfaceKind, UiTokens, scroll_bar_look, surface_style};
-use waraq_behavior::{Axis, PartKey, ScrollPos, ScrollSpan};
 use egui::{Context, Id, Pos2, Rect, Ui, Vec2};
+use waraq_behavior::{Axis, PartKey, ScrollPos, ScrollSpan};
 
 const SCROLL_Y: PartKey = PartKey::new("body_scroll_y");
 

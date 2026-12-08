@@ -107,8 +107,8 @@ use crate::shared::{active_rows, white_from_data_sourced};
 use crate::{
     BlackLevel, Camera, Cfa, ColorData, Limits, Mode, Opcode, OpcodeLists, Orientation, RawData, RawError, RawFormat, RawImage, Rect, Result,
 };
-use waraq_tiff::{ByteOrder, Ifd, Tiff, Value, tags as t};
 use rayon::prelude::*;
+use waraq_tiff::{ByteOrder, Ifd, Tiff, Value, tags as t};
 
 const SENSOR_WIDTH: u16 = 0x0002;
 const SENSOR_HEIGHT: u16 = 0x0003;

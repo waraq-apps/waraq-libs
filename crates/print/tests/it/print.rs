@@ -1,8 +1,8 @@
 //! Printer discovery and the chosen queue.
 
+use std::sync::mpsc::channel;
 use waraq_print::ui::{Destination, Discover, Feedback, Printer, State};
 use waraq_ui::testing::trial;
-use std::sync::mpsc::channel;
 
 fn queue(name: &str, default: bool) -> Printer {
     Printer::new(name).is_default(default)

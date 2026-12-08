@@ -1,10 +1,10 @@
 //! The commands of the Paths panel.
 
 use super::{PathKind, PathRow, PathsWords};
+use egui::{Response, Ui};
 use waraq_ui::contract::{CommandSet, Props as _, ShowContainer as _};
 use waraq_ui::menu::{Menu, MenuItem, MenuRow, menu_rows};
 use waraq_ui::runtime::env::Label;
-use egui::{Response, Ui};
 
 /// The commands of the Paths panel: its panel-menu rows, its row menu and the footer's buttons.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, CommandSet)]

@@ -1,10 +1,10 @@
 //! The hand-off of what the platform's menu queues: it reaches the frame that is running.
 
+use egui::{Ui, ViewportId};
+use std::cell::Cell;
 use waraq_keymap::{Chord, Key, Mods};
 use waraq_ui::runtime::windows::{KeyEquivalent, WindowHost};
 use waraq_ui::testing::{Frames, trial};
-use egui::{Ui, ViewportId};
-use std::cell::Cell;
 
 /// A key equivalent queued by a pass (the native menu's `poll` inside `App::update`) acts in that frame: the filter
 /// repeats the pass with the key press in its input.

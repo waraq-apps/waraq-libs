@@ -1,5 +1,7 @@
 //! Real pointer input for snapping the press and moving corners of a new crop.
 
+use egui::Modifiers;
+use std::sync::Arc;
 use waraq_behavior::Axis;
 use waraq_behavior::geometry::{CropBox, SnapKind, SnapOptions, SnapTargets};
 use waraq_behavior::kurbo::Rect;
@@ -7,8 +9,6 @@ use waraq_host::target::Os;
 use waraq_ui::canvas::{CropOutside, Snap};
 use waraq_ui::testing::trial;
 use waraq_ui::testing::windows::set_os;
-use egui::Modifiers;
-use std::sync::Arc;
 
 use super::{RECT, Rig, Setup, near};
 

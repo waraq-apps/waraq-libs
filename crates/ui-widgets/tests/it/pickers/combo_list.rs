@@ -1,12 +1,12 @@
 //! The keys in a ComboBox's open list put the active option's text in the field at once, and the list's Escape puts
 //! back what was typed. The option under the pointer is previewed without changing the field.
 
+use egui::{Key, Modifiers, Pos2, Ui};
 use waraq_behavior::Preview;
 use waraq_ui::contract::{Entry, Role, Show as _};
 use waraq_ui::pickers::ComboBox;
 use waraq_ui::testing::pointer::moved;
 use waraq_ui::testing::{Fixture, Story, StoryData, StoryOutput, trial};
-use egui::{Key, Modifiers, Pos2, Ui};
 
 const FAMILIES: [&str; 3] = ["Garamond", "Georgia", "Arial"];
 
@@ -124,9 +124,9 @@ fn keys_in_the_open_list_put_the_option_in_and_escape_puts_the_typed_text_back()
 /// draft and its list stay.
 #[trial]
 fn changing_a_combo_edit_target_retires_its_open_draft_without_moving_focus() {
-    use waraq_ui::contract::Bind;
     use std::cell::{Cell, RefCell};
     use std::rc::Rc;
+    use waraq_ui::contract::Bind;
 
     for (configured, navigated) in [(true, false), (true, true), (false, false)] {
         let target = Rc::new(Cell::new(0usize));

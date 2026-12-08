@@ -4,8 +4,8 @@
 
 use std::cell::RefCell;
 
-use waraq_figma_rest::{File, NodeType};
 use serde_json::Value;
+use waraq_figma_rest::{File, NodeType};
 
 use super::*;
 use crate::kiwi::{Schema, encode};

@@ -1,12 +1,12 @@
 //! `SliderField`'s typed range, wider than its track, and a field whose limits come reversed.
 
-use waraq_ui::contract::{Bind, Role, Show as _};
-use waraq_ui::form::SliderField;
-use waraq_ui::testing::{Fixture, trial};
 use egui::{Key, Modifiers, Vec2};
 use std::cell::Cell;
 use std::ops::RangeInclusive;
 use std::rc::Rc;
+use waraq_ui::contract::{Bind, Role, Show as _};
+use waraq_ui::form::SliderField;
+use waraq_ui::testing::{Fixture, trial};
 
 /// A slider field over `range` holding its value, and whether a commit reported a range alert.
 struct Rig {

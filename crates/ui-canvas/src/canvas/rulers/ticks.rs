@@ -2,8 +2,8 @@
 
 use crate::primitives::TickRank;
 use crate::runtime::env::UnitKind;
-use waraq_behavior::RulerUnits;
 use std::ops::RangeInclusive;
+use waraq_behavior::RulerUnits;
 
 /// Word's inch ruler: sixteenths, down to halves.
 pub const INCH_SIXTEENTHS: [u32; 4] = [16, 8, 4, 2];

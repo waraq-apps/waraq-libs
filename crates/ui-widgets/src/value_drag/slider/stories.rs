@@ -9,9 +9,9 @@ use crate::runtime::env::{Message, with_env};
 use crate::style::TrackFill;
 use crate::testing::{Drive, Grip, StoryData, StoryOutput, story};
 use crate::value_drag::TrackFace;
+use egui::Ui;
 use waraq_behavior::Mixed;
 use waraq_theme::ControlSize;
-use egui::Ui;
 
 const RANGE: std::ops::RangeInclusive<f64> = 0.0..=100.0;
 const CAP: f64 = 80.0;

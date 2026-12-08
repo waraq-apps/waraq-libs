@@ -1,5 +1,7 @@
 //! SDK installation and a UI pass must not extend an egui context's lifetime.
 
+use egui::{Context, Plugin, RawInput, Ui, ViewportBuilder, ViewportId, vec2};
+use std::sync::{Arc, Weak};
 use waraq_host::target::{WindowKind, WindowState};
 use waraq_ui::InstallSpec;
 use waraq_ui::contract::{MemoView, Show as _};
@@ -8,8 +10,6 @@ use waraq_ui::testing::layout::Block;
 use waraq_ui::testing::{MemoRun, last_frame_memo_runs, trial};
 use waraq_ui_test_kit::windows::Windows;
 use waraq_window::system::NoWindows;
-use egui::{Context, Plugin, RawInput, Ui, ViewportBuilder, ViewportId, vec2};
-use std::sync::{Arc, Weak};
 
 // Only the plugin owns this token. The result is a weak observer, not a handle to the context or its data map.
 struct Liveness {

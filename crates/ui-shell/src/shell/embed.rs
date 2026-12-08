@@ -99,9 +99,9 @@ fn fit_once(ctx: &Context) {
 #[cfg(not(target_arch = "wasm32"))]
 fn fit_first(ctx: &Context) -> bool {
     use crate::runtime::windows::{WindowAction, WindowHost};
+    use egui::ViewportId;
     use waraq_host::target::{Os, WindowState};
     use waraq_window::desktop::fits;
-    use egui::ViewportId;
     let host = WindowHost::of(ctx);
     let monitor = ctx.input(|input| input.viewport().monitor_size);
     let (Some(facts), Some(monitor)) = (host.facts(ViewportId::ROOT), monitor) else { return false };
@@ -123,9 +123,9 @@ fn fit_first(ctx: &Context) -> bool {
 /// [`ListingWindows`](waraq_window::system::ListingWindows) for macOS.
 #[cfg(all(feature = "app", not(target_arch = "wasm32")))]
 pub fn listed_monitors(cc: &eframe::CreationContext<'_>) -> std::sync::Arc<dyn waraq_window::system::WindowSystem> {
-    use waraq_window::system::ListingWindows;
     use std::collections::BTreeSet;
     use std::sync::{Arc, Weak};
+    use waraq_window::system::ListingWindows;
 
     let window = cc.winit_window().map_or_else(Weak::new, Arc::downgrade);
     Arc::new(ListingWindows::new(move || {
@@ -143,8 +143,8 @@ pub fn listed_monitors(cc: &eframe::CreationContext<'_>) -> std::sync::Arc<dyn w
         }
         #[cfg(not(windows))]
         {
-            use waraq_behavior::{Monitor, MonitorKey};
             use std::panic::{AssertUnwindSafe, catch_unwind};
+            use waraq_behavior::{Monitor, MonitorKey};
             // winit's X11 and macOS backends can panic when a display changes while it is listed.
             catch_unwind(AssertUnwindSafe(|| {
                 distinct()

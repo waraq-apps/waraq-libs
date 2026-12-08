@@ -1,6 +1,10 @@
 //! [`FileListPicker`]: a list of chosen files (or one folder) with Browse, Remove and the other list buttons, inside a
 //! dialog that loads several files.
 
+use egui::{Response, Ui};
+use std::borrow::Cow;
+use std::cell::RefCell;
+use std::path::{Path, PathBuf};
 use waraq_behavior::{DisplayOrder, EditEvent, ItemSource, Selection};
 use waraq_host::{PickId, PickKind, PickRequest};
 use waraq_ui::buttons::Button;
@@ -15,10 +19,6 @@ use waraq_ui::list::{List, ListRow};
 use waraq_ui::pickers::Select;
 use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::style::SurfaceKind;
-use egui::{Response, Ui};
-use std::borrow::Cow;
-use std::cell::RefCell;
-use std::path::{Path, PathBuf};
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

@@ -5,6 +5,7 @@ use super::chip::chip;
 use super::rows::{Filters, Row, TokenRows};
 use super::subject::Pick;
 use super::words::{layer_words, value_words};
+use egui::Ui;
 use waraq_behavior::{Selection, SelectionChange};
 use waraq_theme::{Explained, Mode};
 use waraq_ui::choice::Checkbox;
@@ -15,7 +16,6 @@ use waraq_ui::list::{List, ListRow, OpenSet, ThumbSize};
 use waraq_ui::runtime::memory::Remember as _;
 use waraq_ui::style::TypeRole;
 use waraq_ui::text::TextField;
-use egui::Ui;
 
 /// What the browser keeps between passes: the filters and which groups are open.
 #[derive(Clone, Default)]

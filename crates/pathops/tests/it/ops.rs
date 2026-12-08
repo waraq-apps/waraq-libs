@@ -1,8 +1,8 @@
 use std::f64::consts::PI;
 
+use kurbo::{ParamCurve, Point, Rect, Shape as _};
 use waraq_geom::{Anchor, AnchorKind, FillRule, PathData, SubPath};
 use waraq_pathops::*;
-use kurbo::{ParamCurve, Point, Rect, Shape as _};
 
 const NZ: FillRule = FillRule::NonZero;
 

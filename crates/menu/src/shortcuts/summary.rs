@@ -7,8 +7,8 @@ use std::sync::Arc;
 
 use waraq_host::Host;
 
-use waraq_keymap::{Binding, Keymap, Scope};
 use egui::Ui;
+use waraq_keymap::{Binding, Keymap, Scope};
 
 use super::rows::{AreaId, group};
 use super::words::Say;

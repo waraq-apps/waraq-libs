@@ -10,10 +10,10 @@ use crate::runtime::focus::FocusPolicy;
 use crate::runtime::memory::SaveKey;
 use crate::runtime::windows::WindowSpec;
 use crate::style::{GlyphRole, SurfaceKind};
+use egui::Rect;
 use waraq_behavior::{CanvasTransform, Roving};
 use waraq_theme::ControlSize;
 use waraq_theme::variant::Tone;
-use egui::Rect;
 
 pub use crate::runtime::env::{InBar, PaneEdge, ThemeScope};
 pub use crate::style::BandFill;

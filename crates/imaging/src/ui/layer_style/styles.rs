@@ -1,10 +1,10 @@
 //! The Styles page: the host's style presets in a [`PresetBrowser`] grid.
 
+use egui::Ui;
 use waraq_theme::TypeRole;
 use waraq_ui::contract::{Bind, Show as _};
 use waraq_ui::display::Text;
 use waraq_ui::patterns::presets::{PresetBrowser, PresetEvent, PresetRowMenu, PresetSource, PresetState};
-use egui::Ui;
 
 use super::labels::LayerStyleWords;
 

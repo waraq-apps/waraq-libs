@@ -19,12 +19,12 @@ use crate::primitives::{IconSpec, PaintShape};
 use crate::runtime::env::{Env, Label};
 use crate::runtime::overlay::CloseReason;
 use crate::style::{ComponentStyle, StyleColor, StyleCx, SurfaceKind, UiTokens};
+use egui::{Pos2, Rect, Response, Ui, Vec2};
+use std::sync::Arc;
 use waraq_behavior::kurbo::Point;
 use waraq_behavior::overlay::{Align, PlaceRequest, Side};
 use waraq_behavior::{EditEvent, GesturePhase, IconId, Metrics, Mixed, Sense};
 use waraq_theme::{Stateful, States};
-use egui::{Pos2, Rect, Response, Ui, Vec2};
-use std::sync::Arc;
 
 /// Where the task bar sits: pinned or following its anchor, and where the user moved it. The one owner of the bar's
 /// place; the serde shape is PhotoWaraq's, so saved preferences load unchanged, and a non-finite `at` or `offset`

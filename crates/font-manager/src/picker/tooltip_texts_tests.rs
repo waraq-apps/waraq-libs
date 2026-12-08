@@ -1,11 +1,11 @@
 use std::sync::Arc;
 
+use egui::{Key, Modifiers};
 use waraq_font_catalog::{Limits, Os, Source};
 use waraq_ui::contract::tooltip::DELAY;
 use waraq_ui::contract::{Bind, Show as _};
 use waraq_ui::testing::pointer::{gone, moved};
 use waraq_ui::testing::{Fixture, Room, trial};
-use egui::{Key, Modifiers};
 
 use super::{Catalog, FontFilters, FontPicker};
 use crate::FontEnv;

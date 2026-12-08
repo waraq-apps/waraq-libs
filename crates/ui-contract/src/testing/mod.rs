@@ -72,7 +72,6 @@ pub use crate::runtime::measure::{
 };
 #[cfg(feature = "testing")]
 pub use crate::runtime::pass_state::unbound_reads as unbound_pass_state_reads;
-pub use waraq_ui_macros::{story, trial};
 pub use fixture::{Fixture, Impure, Room, Target};
 pub use frames::Frames;
 #[cfg(feature = "suite")]
@@ -83,6 +82,7 @@ pub use story::{
     CollectionKind, Drive, EditKind, Grip, Required, Story, StoryData, StoryOutput, StoryRegistration, StorySnapshot, ValueAt, show_as_only_item,
     show_as_only_item_across,
 };
+pub use waraq_ui_macros::{story, trial};
 pub use windows::install_spec;
 
 /// One registered trial.

@@ -1,11 +1,11 @@
 //! `Pages`: a hidden page is measured only, once in each pass.
 
+use egui::{Ui, Vec2};
+use std::cell::{Cell, RefCell};
 use waraq_ui::contract::{Bind, BindMut, Common, Component, Cx, Edit as _, EditResponse, MeasureCx, Pages, Props as _, Role, Show as _};
 use waraq_ui::style::StyleCx;
 use waraq_ui::testing::{Frames, trial};
 use waraq_ui_test_kit::contract::PlainStyle;
-use egui::{Ui, Vec2};
-use std::cell::{Cell, RefCell};
 
 /// A leaf as wide as its bound value, or as `fixed` when given; it sets its value to `set_to` when given.
 #[derive(Component)]

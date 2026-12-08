@@ -35,10 +35,10 @@ pub mod summary;
 #[cfg(test)]
 mod tests;
 
-pub use waraq_color::{Matrix, Range};
-use waraq_color::{normalize_c, normalize_y, rgb_to_ycbcr, ycbcr_to_rgb};
 pub use frame::{Frame, FrameError};
 use serde::{Deserialize, Serialize};
+pub use waraq_color::{Matrix, Range};
+use waraq_color::{normalize_c, normalize_y, rgb_to_ycbcr, ycbcr_to_rgb};
 
 /// Largest decimated signal (a 1080p frame is sampled every 4th pixel both ways).
 pub const MAX_W: usize = 480;

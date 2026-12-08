@@ -2,10 +2,10 @@
 
 use std::sync::Arc;
 
+use proptest::prelude::*;
 use waraq_cdr::model::{Color, Image, LeftOut, Mono, Object, Pixels, Pt};
 use waraq_cdr::synth::{self, Bitmap, V, chunk};
 use waraq_cdr::{Limits, Warning, read};
-use proptest::prelude::*;
 
 /// A drawing of `version` holding the `bmp ` chunks `bitmaps` and one layer of `objects`; from
 /// version 16 a package whose chunk bodies are in data streams.

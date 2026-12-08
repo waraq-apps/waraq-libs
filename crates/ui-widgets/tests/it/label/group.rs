@@ -1,10 +1,10 @@
 //! A container for the label-column trials: its labelled rows share the widest label.
 
 use super::kit::PlainStyle;
+use egui::Response;
 use waraq_behavior::Sense;
 use waraq_ui::contract::{Common, Component, Container, ContainerProps, Cx, Props as _, Role};
 use waraq_ui::style::StyleCx;
-use egui::Response;
 
 /// A container with the props the trial gives it and a caller's body.
 #[derive(waraq_ui::contract::Component)]

@@ -1,5 +1,6 @@
 //! [`PinWarpBar`]: Puppet Warp's options bar.
 
+use egui::Ui;
 use waraq_behavior::{EditEvent, IconId};
 use waraq_theme::variant::Tone;
 use waraq_ui::bars::{Bar, BarKind};
@@ -12,7 +13,6 @@ use waraq_ui::layout_components::Row;
 use waraq_ui::pickers::Select;
 use waraq_ui::runtime::env::{Env, UnitKind};
 use waraq_ui::text::NumberField;
-use egui::Ui;
 
 use super::{Pin, PinDensity, PinEdit, PinMode, PinWarpOptions, PinWarpSession};
 

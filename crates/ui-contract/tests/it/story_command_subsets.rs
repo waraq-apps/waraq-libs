@@ -1,9 +1,9 @@
 //! Story command selections stay with each context.
 
+use std::sync::{Arc, Barrier};
 use waraq_ui::contract::CommandSet;
 use waraq_ui::runtime::commands::resolve;
 use waraq_ui::testing::{Fixture, Registry, trial};
-use std::sync::{Arc, Barrier};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, CommandSet)]
 #[command(prefix = "subsetAlpha", story)]

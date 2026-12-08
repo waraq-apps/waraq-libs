@@ -14,10 +14,10 @@ use crate::contract::Show as _;
 use crate::primitives::{Draw, Serials};
 use crate::runtime::env::Env;
 use crate::testing::{Drive, StoryData, StoryOutput, story};
+use egui::{Rect, Ui};
 use waraq_behavior::kurbo::{Point, Rect as DocRect, Vec2};
 use waraq_behavior::{CancelReason, CanvasView, Cursor, PaintedCursor, PointerButton};
 use waraq_keymap::Mods;
-use egui::{Rect, Ui};
 
 /// The zoom, in percent of one device pixel per document pixel.
 const ZOOM: f64 = 400.0;

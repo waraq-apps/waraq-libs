@@ -1,11 +1,11 @@
 //! The brush Size row: a reset sets the tip's original size, and follows the original the host shows.
 
-use waraq_draw::ui::brush_settings::BrushSizeField;
-use waraq_ui::contract::{Bind, Role};
-use waraq_ui::testing::{Fixture, trial};
 use egui::Vec2;
 use std::cell::RefCell;
 use std::rc::Rc;
+use waraq_draw::ui::brush_settings::BrushSizeField;
+use waraq_ui::contract::{Bind, Role};
+use waraq_ui::testing::{Fixture, trial};
 
 struct Host {
     diameter: f64,

@@ -1,7 +1,7 @@
 //! Deterministic mutation fuzzing: the demuxer must never panic on corrupted input.
 
-use waraq_media::isobmff::*;
 use std::io::Cursor;
+use waraq_media::isobmff::*;
 
 struct Rng(u64);
 impl Rng {

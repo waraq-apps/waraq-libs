@@ -3,8 +3,8 @@
 
 use std::collections::BTreeSet;
 
-use waraq_geom::{Anchor, AnchorKind, SubPath};
 use kurbo::{CubicBez, ParamCurve, ParamCurveArclen};
+use waraq_geom::{Anchor, AnchorKind, SubPath};
 
 use super::{ACCURACY, TINY};
 

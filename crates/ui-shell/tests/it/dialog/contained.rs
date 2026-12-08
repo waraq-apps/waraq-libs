@@ -1,5 +1,8 @@
 //! A dialog opened in an embedded shell is contained in that shell's region.
 
+use egui::{Rect, Ui};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{Bind, Role, Scroll, Show as _, ShowContainer as _};
 use waraq_ui::dialog::Dialog;
@@ -9,9 +12,6 @@ use waraq_ui::sections::{DialogRole, FooterButton};
 use waraq_ui::shell::{AppShell, Slot, SlotSize};
 use waraq_ui::testing::contract::clicked;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Rect, Ui};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 /// What the two regions of the fixture report.
 struct Seen {

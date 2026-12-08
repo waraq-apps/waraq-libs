@@ -4,11 +4,11 @@ use super::context::{Cx, CxCore};
 use crate::contract::{Component, EditResponse, Pointer as _, Validity, ValueOf};
 use crate::primitives::Adopted;
 use crate::runtime::memory::sub;
+use egui::Pos2;
+use std::sync::Arc;
 use waraq_behavior::{
     CancelReason, EditEvent, Gesture, GestureNote, GesturePhase, Mixed, PartRef, PointerButton, PressCancel, PressPhase, Sense, Value, WheelPhase,
 };
-use egui::Pos2;
-use std::sync::Arc;
 
 /// The number of the wheel gesture an edit-target switch blocked.
 #[derive(Clone, Default)]

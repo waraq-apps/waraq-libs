@@ -1,10 +1,10 @@
 #![cfg(not(target_arch = "wasm32"))]
 
-use waraq_ui::testing::trial;
 use std::{
     sync::Arc,
     time::{Duration, Instant},
 };
+use waraq_ui::testing::trial;
 
 use waraq_theme::{ContrastChoice, ModeChoice, SuiteChoice, TextSize, ThemeId, ThemePair};
 

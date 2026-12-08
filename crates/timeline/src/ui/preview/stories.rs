@@ -1,11 +1,11 @@
 //! Stories of the frame preview.
 
 use super::{FrameFit, FramePreview};
+use egui::{TextureId, Ui, Vec2, vec2};
 use waraq_ui::contract::Show as _;
 use waraq_ui::primitives::TextureCache;
 use waraq_ui::testing::pictures::{TEST_CARD_SIZE, test_card};
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, stage_fitting, story};
-use egui::{TextureId, Ui, Vec2, vec2};
 
 /// The test card, uploaded once.
 fn card(ui: &Ui) -> (TextureId, Vec2) {

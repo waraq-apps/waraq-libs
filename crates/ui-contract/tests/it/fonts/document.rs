@@ -7,6 +7,7 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, LazyLock, Mutex};
 use std::thread::ThreadId;
 
+use egui::{Color32, FontId, Response, Vec2};
 use waraq_behavior::Metrics;
 use waraq_host::{AppInfo, Host, ManualJobs};
 use waraq_ui::contract::{Common, Component, Cx, FacesCx, MeasureCx, MemoView, Role, Show as _};
@@ -14,7 +15,6 @@ use waraq_ui::fonts::{self, FaceBytes, FaceState};
 use waraq_ui::primitives::{DocRun, DocText};
 use waraq_ui::style::{ComponentStyle, DataColor, StyleCx};
 use waraq_ui::testing::{Frames, MemoRun, document_face_budget, last_frame_memo_runs, trial};
-use egui::{Color32, FontId, Response, Vec2};
 
 const FONT: &[u8] = include_bytes!("../../fonts/NotoSans-test.ttf");
 /// A variable font (`wght`, 400 to 900).

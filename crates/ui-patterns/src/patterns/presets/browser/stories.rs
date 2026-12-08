@@ -10,10 +10,10 @@ use crate::patterns::presets::{
 use crate::primitives::{FacePaint, IconSpec};
 use crate::runtime::env::{Env, Label};
 use crate::testing::{Drive, StoryData, StoryOutput, story};
-use waraq_behavior::{IconId, Selection, SelectionModel};
-use waraq_theme::Srgba;
 use egui::Ui;
 use egui::ecolor::{Color32, Hsva};
+use waraq_behavior::{IconId, Selection, SelectionModel};
+use waraq_theme::Srgba;
 
 /// The deepest level a group sits at: the Standard folders.
 const NESTING: usize = 2;

@@ -45,11 +45,11 @@
 //!
 //! [`CanvasTool`]: waraq_ui::canvas::CanvasTool
 
+use egui::Pos2;
+use kurbo::{Point, Rect};
 use waraq_behavior::geometry::SelectionOperation;
 use waraq_behavior::{Cursor, EditEvent, GestureId, PixelSize};
 use waraq_ui::canvas::{CanvasSpace, ToolContext};
-use egui::Pos2;
-use kurbo::{Point, Rect};
 
 mod drag;
 mod lasso;

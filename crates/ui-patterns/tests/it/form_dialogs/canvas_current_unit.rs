@@ -1,15 +1,15 @@
 //! Canvas Size shows the current width and height in the Width field's unit (photowaraq#14583).
 
+use egui::{Key, Modifiers, vec2};
+use serde_json::json;
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_behavior::PixelSize;
 use waraq_ui::dialog::{DialogHost, dialog_id};
 use waraq_ui::patterns::form_dialogs::{CanvasSize, CanvasSizeValues, HostedCanvasSize};
 use waraq_ui::runtime::env::{ColumnSize, UnitKind};
 use waraq_ui::testing::focus::AccessActionKind;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Key, Modifiers, vec2};
-use serde_json::json;
-use std::cell::RefCell;
-use std::rc::Rc;
 
 /// The measured document: 400 x 300 px at 72 ppi.
 const SIZE: PixelSize = PixelSize::new(400, 300);

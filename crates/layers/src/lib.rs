@@ -12,10 +12,10 @@ pub mod ui;
 #[cfg(feature = "screen-testing")]
 pub mod testing {
     use crate::ui::tree::{LayerInfo, LayerPart};
-    use waraq_ui::list::{ThumbTarget, TrailingPart};
-    use waraq_ui::testing::pointer::part_rect_of_node;
     use egui::accesskit::NodeId;
     use egui::{Context, Rect};
+    use waraq_ui::list::{ThumbTarget, TrailingPart};
+    use waraq_ui::testing::pointer::part_rect_of_node;
 
     #[cfg(feature = "suite")]
 

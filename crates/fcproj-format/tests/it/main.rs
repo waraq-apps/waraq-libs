@@ -1,6 +1,6 @@
 //! Original, generated project fragments exercise record ownership and preservation.
-use waraq_fcproj_format::{FormatError, MIGRATIONS, SCHEMA_VERSION, migrate_with, records::ProjectRecords};
 use serde_json::{Value, json};
+use waraq_fcproj_format::{FormatError, MIGRATIONS, SCHEMA_VERSION, migrate_with, records::ProjectRecords};
 
 fn project() -> Value {
     json!({

@@ -5,6 +5,7 @@ use super::{
     Symmetry, SymmetryChoice, SymmetryEvent, SymmetryHandles, SymmetryMenu, SymmetryMode, SymmetryOverlay, SymmetryPathRow, SymmetryTool,
     SymmetryTransform, SymmetryWords,
 };
+use egui::Ui;
 use waraq_behavior::kurbo::{Size, Vec2};
 use waraq_behavior::{CanvasView, EditEvent};
 use waraq_ui::bars::{Bar, BarKind};
@@ -12,7 +13,6 @@ use waraq_ui::canvas::Canvas;
 use waraq_ui::contract::{Bind, Show as _, ShowContainer as _};
 use waraq_ui::runtime::env::Env;
 use waraq_ui::testing::{Drive, EditKind, Grip, StoryData, StoryHost, StoryOutput, ToolStory, story, tool_story};
-use egui::Ui;
 
 waraq_ui::words! {
     /// The status line of the Transform Symmetry story.

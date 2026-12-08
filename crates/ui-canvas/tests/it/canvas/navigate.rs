@@ -1,5 +1,8 @@
 //! Navigation rules (wheel, page keys, flick, autoscroll), the zoom motion and the momentary tool order.
 
+use egui::{Color32, ColorImage, Key, Modifiers, Pos2, TouchPhase, Vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::canvas::zoom;
 use waraq_behavior::kurbo::{Point, Size};
 use waraq_behavior::{Axis, CancelReason, CanvasView, GESTURE_GAP, MotionMode, PixelSize, ZoomFloor, ZoomScheme};
@@ -19,9 +22,6 @@ use waraq_ui::runtime::env::with_env;
 use waraq_ui::runtime::frame;
 use waraq_ui::testing::{Fixture, pointer, trial};
 use waraq_ui::text::NumberField;
-use egui::{Color32, ColorImage, Key, Modifiers, Pos2, TouchPhase, Vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 /// A canvas over a large document with Touchpad Glide set to `touchpad_glide`, whose view starts 210 points short of
 /// the document's right edge with the pointer over it, so a fast [`swipe`] (150 points) lifts 60 points short of it:

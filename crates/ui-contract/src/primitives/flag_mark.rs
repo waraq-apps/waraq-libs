@@ -90,9 +90,9 @@ pub(crate) mod trials {
     use crate::primitives::{Draw, DrawEnv, PaintRecord, Span, TextLayout, TextRun, Wrap};
     use crate::style::Ink;
     use crate::testing::{Frames, trial};
-    use waraq_theme::{Contrast, Mode, variant::Tone};
     use egui::{Color32, Pos2, Shape, Stroke, Vec2, vec2};
     use std::cell::RefCell;
+    use waraq_theme::{Contrast, Mode, variant::Tone};
 
     #[trial]
     fn a_wave_stays_on_its_segment_and_straight_is_one_segment() {

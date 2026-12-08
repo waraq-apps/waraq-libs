@@ -4,8 +4,8 @@ use super::PixelGrid;
 use crate::canvas::testing::canvas_story::{StoryPicture, on_canvas_view, story_view};
 use crate::contract::Show as _;
 use crate::testing::{Drive, StoryData, StoryOutput, story};
-use waraq_behavior::kurbo::Point;
 use egui::{Color32, Ui};
+use waraq_behavior::kurbo::Point;
 
 /// The zoom the story shows the document at, in percent of one device pixel per document pixel: above the grid's
 /// threshold.

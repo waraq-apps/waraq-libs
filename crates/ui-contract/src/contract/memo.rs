@@ -336,8 +336,8 @@ use std::rc::Rc;
 use std::sync::Arc;
 use std::time::Duration;
 
-use waraq_tracked::{PlainData, Revision, Tracked};
 use siphasher::sip128::{Hasher128, SipHasher13};
+use waraq_tracked::{PlainData, Revision, Tracked};
 
 pub use waraq_ui_macros::MemoProps;
 

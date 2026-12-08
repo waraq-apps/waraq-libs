@@ -1,8 +1,8 @@
 //! The channel maths the colour area, strip, wheel and ramp share: a model channel's range and step, web-safe
 //! quantizing and the spoken form of a component.
 
-use waraq_theme::{ColorModel, ModelValues, Srgba};
 use std::ops::RangeInclusive;
+use waraq_theme::{ColorModel, ModelValues, Srgba};
 
 /// The levels of a web colour's channels: 0x00, 0x33 ... 0xFF.
 pub(crate) const WEB_LEVELS: usize = 6;

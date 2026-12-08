@@ -3,14 +3,14 @@
 //! enabled with `caps_on_closed`. Its labeled rows in a host's group: a label column of their own by default, the
 //! host group's with `host_labels`. A change of its edit target: the typed value and the invalid edit it drops.
 
+use egui::{Key, Modifiers};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_draw::ui::stroke::{LineCap, StrokeEditor, StrokeSections, StrokeStyle};
 use waraq_ui::contract::{Bind, Show as _, ShowContainer as _};
 use waraq_ui::form::{Field, FieldGroup};
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui::text::NumberField;
-use egui::{Key, Modifiers};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 /// The panel editor over a style with `dashes`, and the style it writes through to.
 fn editor(dashes: Vec<f32>) -> (Fixture, Rc<RefCell<StrokeStyle>>) {

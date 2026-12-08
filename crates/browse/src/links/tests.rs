@@ -1,9 +1,9 @@
 //! `LinkMonitor` over `FakeLinkFiles` and `ManualJobs`.
 
-use waraq_ui::testing::trial;
 use std::io;
 use std::path::Path;
 use std::sync::{Arc, Mutex, PoisonError};
+use waraq_ui::testing::trial;
 
 use waraq_docpath::links::{FakeLinkFiles, FileInfo, FolderEntry, Link, LinkFiles, LinkIdentity, LinkStatus};
 use waraq_host::{ManualJobs, Wake};

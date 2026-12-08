@@ -2,13 +2,13 @@
 //! its flyout's Edit Toolbar row (photowaraq#14620).
 
 use super::{CUT, REDO, UNDO, tools};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::Mixed;
 use waraq_ui::contract::{Role, Tracked};
 use waraq_ui::rails::{LastUsed, ToolRail, ToolSlot};
 use waraq_ui::testing::pointer::{moved, secondary};
 use waraq_ui::testing::{Fixture, Target, trial};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 const EDIT: &str = "Edit Toolbar…";
 

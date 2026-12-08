@@ -3,10 +3,10 @@
 //! graph calls it with [`HistogramLook::Backdrop`] behind its curve.
 
 use super::data::{Blend, ChannelColor, HistogramData, HistogramLook, HistogramScale, LevelRange, Plot, color32};
+use egui::{Color32, CornerRadius, Mesh, Pos2, Rect, Shape, Stroke, StrokeKind, pos2};
 use waraq_theme::Stroke as StrokeStep;
 use waraq_ui::primitives::ContentPainterCx;
 use waraq_ui::style::StyleCx;
-use egui::{Color32, CornerRadius, Mesh, Pos2, Rect, Shape, Stroke, StrokeKind, pos2};
 
 /// The colours of the bars, read in a style hook: the data tokens of the channels, the backdrop behind a curve, the
 /// scope the ribbons sit on and the outline's width.

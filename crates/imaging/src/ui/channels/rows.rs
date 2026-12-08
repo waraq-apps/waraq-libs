@@ -3,12 +3,12 @@
 use std::fmt::Debug;
 use std::hash::Hash;
 
+use egui::{Color32, Rect, vec2};
 use waraq_behavior::ColumnKey;
 use waraq_ui::contract::Props as _;
 use waraq_ui::list::{ListRow, ThumbSize, ToggleCell};
 use waraq_ui::primitives::textures::{Priority, ThumbPaint, ThumbRequest, ThumbSource, Thumbnails, fit_rect};
 use waraq_ui::runtime::env::Label;
-use egui::{Color32, Rect, vec2};
 
 use super::labels::ChannelsWords;
 use super::model::{ChannelKind, ChannelRow};

@@ -1,14 +1,14 @@
 //! The text layout memo seen from a component's measure.
 
+use egui::{Response, Vec2};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_behavior::Sense;
 use waraq_ui::contract::{Common, Component, Cx, MeasureCx, Props as _, Role, Show as _};
 use waraq_ui::primitives::TextRun;
 use waraq_ui::style::StyleCx;
 use waraq_ui::testing::{Fixture, last_pass_text_layouts, trial};
 use waraq_ui_test_kit::contract::PlainStyle;
-use egui::{Response, Vec2};
-use std::cell::Cell;
-use std::rc::Rc;
 
 #[derive(Component)]
 struct LeastTwice {

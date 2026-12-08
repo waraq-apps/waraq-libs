@@ -12,12 +12,12 @@ use crate::primitives::IconSpec;
 use crate::primitives::textures::{Priority, ThumbPaint, ThumbRequest, ThumbSource, Thumbnails};
 use crate::runtime::env::{Env, Label};
 use crate::sections::{FooterAction, FooterBar};
-use waraq_behavior::{ColumnKey, ColumnWidth, GesturePhase, IconId, Selection, SelectionChange, keyed};
-use waraq_keymap::Mods;
 use egui::{Response, Ui};
 use std::cell::RefCell;
 use std::collections::HashSet;
 use std::sync::Arc;
+use waraq_behavior::{ColumnKey, ColumnWidth, GesturePhase, IconId, Selection, SelectionChange, keyed};
+use waraq_keymap::Mods;
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

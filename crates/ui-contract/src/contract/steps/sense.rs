@@ -3,8 +3,8 @@
 use crate::runtime::env::WheelScope;
 use crate::runtime::wheel;
 use crate::style::{Flags, StateSet};
-use waraq_theme::{State, StateMix};
 use egui::{Context, Id};
+use waraq_theme::{State, StateMix};
 
 /// Registers a wheel taker for next pass's split (8.6): `sensed`, the taker the wheel bits of the component's sense
 /// make (`WheelTaker::for_sense`). A component that senses no wheel bit takes no wheel, value control or not: the wheel

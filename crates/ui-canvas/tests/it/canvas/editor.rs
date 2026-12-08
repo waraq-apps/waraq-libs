@@ -1,6 +1,9 @@
 //! `Canvas::editor`: the canvas's editor part holds key focus and the input method, and hands the pass's inputs to the
 //! body through its `ToolPass`.
 
+use egui::{Event, Id, ImeEvent, Key, Modifiers, Rect, Vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::kurbo::{Point, Size};
 use waraq_behavior::{CanvasView, EditCommand, EditorInput, Proposal, TextPos};
 use waraq_ui::buttons::Button;
@@ -16,9 +19,6 @@ use waraq_ui::runtime::frame;
 use waraq_ui::testing::focus::egui_focused;
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui::text::TextField;
-use egui::{Event, Id, ImeEvent, Key, Modifiers, Rect, Vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 /// The page the canvas shows, in document units.
 const PAGE: Size = Size::new(400.0, 300.0);

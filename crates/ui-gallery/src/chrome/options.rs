@@ -5,6 +5,7 @@ use crate::viewer::{
     CONTRASTS, DENSITIES, DIRECTIONS, GalleryCommands, MODES, MOTIONS, Preview, SCALES, SETS, TEXT_SIZES, VariantAxis, Viewer, Workspace,
     theme_entries,
 };
+use egui::Ui;
 use waraq_behavior::{IconId, Value};
 use waraq_ui::bars::{Bar, BarKind};
 use waraq_ui::buttons::{IconButton, ToggleButton};
@@ -16,7 +17,6 @@ use waraq_ui::layout_components::{Row, Stack};
 use waraq_ui::menu::Menu;
 use waraq_ui::pickers::Select;
 use waraq_ui::popover::Popover;
-use egui::Ui;
 
 /// A select over `entries` in a field with its caption.
 fn pick<T: Value>(ui: &mut Ui, caption: &'static str, value: &mut T, entries: &[Entry<T>]) {

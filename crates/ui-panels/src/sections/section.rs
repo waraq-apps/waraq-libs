@@ -12,8 +12,8 @@ use crate::contract::{
 };
 use crate::runtime::env::Label;
 use crate::style::{BandFill, ComponentStyle, StyleCx, SurfaceKind};
-use waraq_behavior::{Metrics, PointerButton, PressPhase, Sense};
 use egui::{Id, Response, Ui};
+use waraq_behavior::{Metrics, PointerButton, PressPhase, Sense};
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

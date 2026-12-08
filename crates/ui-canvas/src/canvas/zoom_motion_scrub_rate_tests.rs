@@ -1,8 +1,8 @@
 //! The Scrubby Zoom rate: about one doubling per 50 points past a short slow start (photowaraq#17966).
 
+use egui::{Pos2, Rect, Vec2};
 use waraq_behavior::kurbo::{Point, Size};
 use waraq_behavior::{CanvasView, ZoomScheme};
-use egui::{Pos2, Rect, Vec2};
 
 use waraq_ui::canvas::ZoomDrag;
 use waraq_ui::testing::trial;

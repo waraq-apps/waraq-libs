@@ -3,8 +3,8 @@
 use super::PathSetting;
 use crate::patterns::preferences::SettingsDraft;
 use crate::testing::{Drive, StoryData, StoryOutput, story};
-use waraq_host::PickRequest;
 use egui::Ui;
+use waraq_host::PickRequest;
 
 fn draft(path: &str) -> SettingsDraft {
     let mut draft = SettingsDraft::default();

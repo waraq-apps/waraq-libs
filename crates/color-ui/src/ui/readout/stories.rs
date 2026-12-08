@@ -1,11 +1,11 @@
 //! Stories of the readout's container, shown through `ColorReadout`.
 
+use egui::Ui;
 use waraq_behavior::Mixed;
 use waraq_theme::Rgba;
 use waraq_ui::contract::Validity;
 use waraq_ui::runtime::env::Message;
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
 
 use super::ColorReadout;
 

@@ -1,12 +1,12 @@
 //! The screen-pick button: an icon button that also reports the press and drag that follow it, for Photoshop's
 //! press-and-drag sampling.
 
+use egui::{Rect, Response, Vec2};
 use waraq_behavior::{IconId, Metrics, PressPhase, Sense};
 use waraq_theme::{Stateful, States, variant::Tone};
 use waraq_ui::contract::{Common, Component, Cx, MeasureCx, NoValue, Outcome, PaintUi, Pointer as _, Role, Styled as _};
 use waraq_ui::primitives::IconSpec;
 use waraq_ui::style::{ComponentStyle, FocusLook, IconLook, Ink, StyleCx};
-use egui::{Rect, Response, Vec2};
 
 use super::ScreenPickGesture;
 

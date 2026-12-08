@@ -7,10 +7,10 @@ use crate::contract::{Show as _, ShowContainer as _};
 use crate::primitives::Revision;
 use crate::runtime::env::Env;
 use crate::testing::{StoryOutput, stage};
+use egui::{Color32, ColorImage, Rect, Ui};
 use waraq_behavior::geometry::quad::Homography;
 use waraq_behavior::kurbo::{Affine, Line, ParamCurveNearest as _, PathEl, Point, Rect as DocRect, Shape as KurboShape, flatten};
 use waraq_behavior::{CanvasView, PixelSize};
-use egui::{Color32, ColorImage, Rect, Ui};
 
 /// The shared outline reader used to prepare story text without another font dependency in each story's crate.
 pub use waraq_font_catalog::FontOutline;

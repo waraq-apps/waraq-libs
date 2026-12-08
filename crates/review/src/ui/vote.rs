@@ -1,5 +1,6 @@
 //! The voting pill on a board.
 
+use egui::{Response, Ui};
 use waraq_theme::variant::Variant;
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{Bind, Entry, NoValue, Outcome, Pattern, Props, Remember as _, Show as _, ShowContainer as _, clicked};
@@ -9,7 +10,6 @@ use waraq_ui::pickers::Select;
 use waraq_ui::popover::Popover;
 use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::text::NumberField;
-use egui::{Response, Ui};
 
 use crate::collab::{CollabRequest, CollabTransport, VoteScope};
 

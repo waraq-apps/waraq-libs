@@ -34,8 +34,8 @@ use std::sync::mpsc::{self, Receiver, RecvTimeoutError, Sender, TryRecvError};
 use std::sync::{Arc, Condvar, Mutex, MutexGuard, PoisonError};
 use std::time::{Duration, Instant, SystemTime};
 
-use waraq_host::Wake;
 use sha2::{Digest as _, Sha256};
+use waraq_host::Wake;
 
 use crate::PlatformText;
 

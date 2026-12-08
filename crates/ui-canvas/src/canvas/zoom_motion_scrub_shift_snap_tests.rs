@@ -2,11 +2,11 @@
 //! tools' tests, for their rig.
 
 use super::{FRAME, Rig, options, pinned};
+use egui::Modifiers;
 use waraq_behavior::kurbo::Point;
 use waraq_behavior::{CanvasView, ZoomScheme};
 use waraq_ui::canvas::ZoomTool;
 use waraq_ui::testing::trial;
-use egui::Modifiers;
 
 /// A view of the rig's document at 100 %.
 fn hundred(room: egui::Rect) -> CanvasView {

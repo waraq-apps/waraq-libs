@@ -1,14 +1,14 @@
 //! `LayersPanel` reveals: the layer the app names scrolls into view, its closed groups opened or kept, and each
 //! document keeps its own scroll position.
 
+use egui::{Rect, Vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_layers::ui::mock::FakeLayers;
 use waraq_layers::ui::panel::{Groups, LayersEvent, LayersPanel};
 use waraq_layers::ui::tree::{LayerInfo, LayerKind, LayerPart, LayerSelection};
 use waraq_ui::contract::Tracked;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Rect, Vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 /// One panel's room: shorter than the tall tree, inside the 800 by 600 screen of a fixture.
 const ONE_PANEL: Vec2 = Vec2::new(400.0, 480.0);

@@ -1,12 +1,12 @@
 //! The focus ring's thickness is a theme role (`stroke.focus`), thicker than the standard line, as production's.
 
+use egui::{Key, Modifiers, Shape};
 use waraq_behavior::{ColumnKey, ColumnWidth, keyed};
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{CollectionEvent, ColumnSpec, Show as _, ShowCollection as _};
 use waraq_ui::list::{List, ListRow};
 use waraq_ui::table::Table;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Key, Modifiers, Shape};
 
 /// The widest rectangle stroke in the latest frame.
 fn widest_stroke(fixture: &mut Fixture) -> f32 {

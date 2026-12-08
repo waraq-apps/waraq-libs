@@ -39,11 +39,11 @@ pub use waraq_control::agents::{AgentSettings, WhenAppClosed, agents_allowed, fo
 
 #[cfg(all(feature = "agents", feature = "ui", not(target_arch = "wasm32")))]
 pub(crate) mod link;
+#[cfg(all(feature = "agents", feature = "ui", not(target_arch = "wasm32")))]
+pub use link::{AgentLink, AgentLinkStatus, LinkProblem, LinkUpdate, RETRY};
 #[cfg(all(feature = "agents", not(target_arch = "wasm32")))]
 pub use waraq_control::agents::{
     AgentSwitch, CONNECTION_FILE, ConnectFn, Connection, Consent, ConsentFn, HeadlessFn, HeadlessFolders, LAUNCH_POLL, LAUNCH_TIMEOUT, LaunchFn,
     Live, LiveConfig, POLL, PROBE_TIMEOUT, Route, TOKEN_FILE, Window, find_window, launcher, launcher_allows, mcp_flag, probe,
     publish_connection_if_absent, read_connection, remove_connection, remove_stale_connection, replace_unreadable_connection, write_connection,
 };
-#[cfg(all(feature = "agents", feature = "ui", not(target_arch = "wasm32")))]
-pub use link::{AgentLink, AgentLinkStatus, LinkProblem, LinkUpdate, RETRY};

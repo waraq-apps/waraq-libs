@@ -37,12 +37,12 @@ mod part;
 pub mod tagged;
 pub mod value;
 
-pub use waraq_xml::{El, Local, Node};
 pub use package::{Document, Limits, Package, write_package};
 pub use part::{
     CONTAINER_XML, Props, designmap_include, designmap_root, designmap_xml, designmap_xml_with_pi, parse_part, part_root, part_xml, prop, with_props,
     xml_limits,
 };
+pub use waraq_xml::{El, Local, Node};
 
 /// The IDML package mimetype (content of the first, stored `mimetype` entry).
 pub const MIMETYPE: &str = "application/vnd.adobe.indesign-idml-package";

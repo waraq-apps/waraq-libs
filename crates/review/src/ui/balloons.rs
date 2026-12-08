@@ -1,6 +1,8 @@
 //! `CommentBalloons`: comment and revision cards in the margin of the page view, with leaders to
 //! their anchors.
 
+use egui::{Pos2, Rect, Response, Ui, vec2};
+use kurbo::Point;
 use waraq_behavior::{Input, Metrics, Proposal};
 use waraq_pages::ui::PlacedPage;
 use waraq_ui::contract::{
@@ -9,8 +11,6 @@ use waraq_ui::contract::{
 use waraq_ui::primitives::{PaintShape, StrokeWidth};
 use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::style::{ComponentStyle, StyleColor, StyleCx};
-use egui::{Pos2, Rect, Response, Ui, vec2};
-use kurbo::Point;
 
 use super::comments::{CardActions, CardEvent, CommentEdit, CommentRow, CommentsPanelState, CommentsWords, apply};
 use crate::comments::{CommentThread, ThreadId};

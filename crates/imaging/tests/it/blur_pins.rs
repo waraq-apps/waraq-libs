@@ -3,6 +3,7 @@
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
+use egui::{Modifiers, Pos2, Rect, pos2};
 use waraq_behavior::kurbo::Point;
 use waraq_behavior::{CanvasView, Cursor, CursorIcon};
 use waraq_imaging::ui::blur_pins::{
@@ -12,7 +13,6 @@ use waraq_imaging::ui::blur_pins::{
 use waraq_ui::canvas::Canvas;
 use waraq_ui::contract::{Bind, Show as _, ShowContainer as _};
 use waraq_ui::testing::{Fixture, pointer, trial};
-use egui::{Modifiers, Pos2, Rect, pos2};
 
 const BOUNDS: [f64; 4] = [0.0, 0.0, 1000.0, 800.0];
 

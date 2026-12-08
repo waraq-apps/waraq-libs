@@ -506,11 +506,11 @@ mod backend {
 #[cfg(target_os = "macos")]
 mod backend {
     use super::{Arc, AtomicBool, MAX_MONITORS, Ordering, ScreenError, ScreenImage, add_to_budget, checked_stride, pixel_count, unpack_rgba};
-    use waraq_appkit::display::{active_displays, with_image_bytes};
     use objc2_core_graphics::{
         CGColorSpace, CGDisplayBounds, CGDisplayCopyDisplayMode, CGDisplayIsMain, CGDisplayMode, CGImage, CGImageAlphaInfo as Alpha,
         CGPreflightScreenCaptureAccess, CGRequestScreenCaptureAccess, CGWindowImageOption, CGWindowListOption, kCGNullWindowID,
     };
+    use waraq_appkit::display::{active_displays, with_image_bytes};
 
     /// Captures each display's composed image at native resolution. Without the Screen Recording
     /// permission the system prompt is shown once; a refusal is `Denied`.

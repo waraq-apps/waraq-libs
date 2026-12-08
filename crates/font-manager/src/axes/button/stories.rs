@@ -1,8 +1,8 @@
 //! Stories of `AxesButton`: the button closed, and its popover of sliders opened by the button.
 
+use egui::Ui;
 use waraq_ui::contract::Bind;
 use waraq_ui::testing::{Drive, Fixture, StoryData, StoryOutput, story};
-use egui::Ui;
 
 use super::AxesButton;
 use crate::axes::{AxisValues, FontAxis, NamedInstance};

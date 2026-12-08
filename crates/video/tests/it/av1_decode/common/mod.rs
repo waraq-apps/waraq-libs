@@ -2,9 +2,9 @@
 //! decode the reference) is used only as an external process.
 #![allow(dead_code)]
 
-use waraq_video::av1::decode::{Decoder, Picture};
 use std::path::{Path, PathBuf};
 use std::process::Command;
+use waraq_video::av1::decode::{Decoder, Picture};
 
 /// ffmpeg with libsvtav1 (fixtures) and libdav1d (reference), or `None` after reporting a skip.
 pub fn ffmpeg() -> Option<PathBuf> {

@@ -1,9 +1,9 @@
 //! `waraq_dialogs::save`, with a scripted `Files` and a `FileWatch` that takes digests and compares on threads (no `Wake`).
 
-use waraq_ui::testing::trial;
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 use std::sync::Mutex;
+use waraq_ui::testing::trial;
 
 use waraq_host::{FileError, FileFilter, Files, PickId, PickRequest, Picked, WriteIntent};
 use waraq_platform::watch::FileWatch;

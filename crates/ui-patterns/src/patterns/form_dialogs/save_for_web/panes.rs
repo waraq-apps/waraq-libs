@@ -14,8 +14,8 @@ use crate::pickers::Select;
 use crate::primitives::{ContentPainterCx, StrokeWidth, TextRun};
 use crate::runtime::env::{Label, Units};
 use crate::style::TypeRole;
-use waraq_behavior::{CanvasTransform, PixelSize};
 use egui::{Pos2, Rect, Ui, Vec2};
+use waraq_behavior::{CanvasTransform, PixelSize};
 
 /// Whether the zoom row has Preview in Browser.
 #[derive(Clone, Debug, Default, PartialEq)]

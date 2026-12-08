@@ -39,6 +39,8 @@ pub use words::FilterGalleryWords;
 use std::cell::RefCell;
 use std::sync::Arc;
 
+use egui::{Context, Ui};
+use serde_json::{Value, json};
 use waraq_behavior::edit_history::Step;
 use waraq_behavior::kurbo::Rect;
 use waraq_behavior::{CanvasView, EditEvent, EditHistory, Mixed, PixelSize};
@@ -56,8 +58,6 @@ use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::runtime::requests::{ColorRequest, PathRequest};
 use waraq_ui::runtime::words::CommonWords;
 use waraq_ui::sections::{DialogRole, FooterButton};
-use egui::{Context, Ui};
-use serde_json::{Value, json};
 
 use crate::ui::wide_angle::PreviewDone;
 

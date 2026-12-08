@@ -6,8 +6,8 @@ use crate::canvas::testing::canvas_story::{on_canvas_view, story_view};
 use crate::contract::Show as _;
 use crate::primitives::Serials;
 use crate::testing::{Frames, trial};
-use waraq_behavior::kurbo::{Point, Rect as DocRect};
 use egui::{Shape, Ui};
+use waraq_behavior::kurbo::{Point, Rect as DocRect};
 
 fn stamped(serials: &mut Serials) -> CoverageMask {
     let mut mask = CoverageMask::new(serials, DocRect::new(40.0, 60.0, 160.0, 140.0), 256);

@@ -11,9 +11,9 @@ use crate::runtime::lazy::{self, Call, Decision, Key, Place};
 use crate::runtime::measure::{MemoRun, count_memo_run};
 use crate::runtime::memory::sub;
 use crate::runtime::replay;
-use waraq_behavior::Axis;
 use egui::{Pos2, Rect, Ui, UiBuilder, Vec2};
 use std::hash::Hash;
+use waraq_behavior::Axis;
 
 /// A child of a scroll area that runs only while it is in view. Out of view its content does not run: it takes the
 /// extent it had in the last pass that showed it, at any room, and its stops from that pass keep their place in Tab

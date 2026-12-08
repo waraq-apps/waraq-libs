@@ -1,8 +1,8 @@
 //! Stories of `PathsPanel`: saved, work and shape paths; a work path being renamed; the host's row menu entries.
 
+use egui::Ui;
 use waraq_ui::contract::Entry;
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
 
 use super::{PathKind, PathRow, PathsOutput, PathsPanel};
 

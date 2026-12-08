@@ -1,13 +1,13 @@
 //! `RootEnv::dialog_tab`: which stops Tab visits inside a dialog's trap.
 
 use super::{control, focus, focused, id, tap};
+use egui::{Key, Modifiers, Ui};
 use waraq_behavior::{DocKey, Input, NavShape, Roving};
 use waraq_host::target::{Os, ShellInfo};
 use waraq_ui::runtime::env::RootEnv;
 use waraq_ui::runtime::focus::{FocusPolicy, FocusTarget, KeyUse, TabReach, request};
 use waraq_ui::testing::focus::{Group, Stop, pop_scope, push_scope, register_doc, register_group, register_stop, widget};
 use waraq_ui::testing::{Frames, install_spec, trial};
-use egui::{Key, Modifiers, Ui};
 
 /// Frames on `os` whose root env sets `dialog_tab`.
 fn frames_on(os: Os, dialog_tab: TabReach) -> Frames {

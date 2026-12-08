@@ -4,6 +4,7 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
+use egui::{Key, Modifiers, Vec2};
 use waraq_imaging::layer_style::{EffectId, EffectInstance, EffectKind, LayerStyle, LayerStyleDraft, LayerStylePage, StyleParams};
 use waraq_imaging::ui::adjust::{BrightnessContrast, BrightnessContrastEditor, CurvesPanel, HostedAdjustDialog, ToneChannels, ToneCurves, ToneSpace};
 use waraq_imaging::ui::curve::Curve;
@@ -12,7 +13,6 @@ use waraq_ui::contract::Role;
 use waraq_ui::dialog::{DialogHost, DialogResult, HeldOk, StackDialog, dialog_id};
 use waraq_ui::runtime::env::Label;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Key, Modifiers, Vec2};
 
 /// A fixture that runs `host` every pass.
 fn fixture(host: &Rc<RefCell<DialogHost>>) -> Fixture {

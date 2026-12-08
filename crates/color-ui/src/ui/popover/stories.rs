@@ -2,13 +2,13 @@
 
 use super::ColorPopover;
 use crate::ui::PickedColor;
+use egui::Ui;
 use waraq_theme::Srgba;
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::ShowContainer as _;
 use waraq_ui::contract::{Bind, Show as _};
 use waraq_ui::layout_components::Stack;
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
 
 fn picked() -> PickedColor {
     PickedColor { color: Srgba::rgb(0.2, 0.5, 0.8), model: None }

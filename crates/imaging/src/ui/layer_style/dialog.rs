@@ -3,6 +3,7 @@
 use std::borrow::Cow;
 use std::collections::HashMap;
 
+use egui::{Response, Ui};
 use waraq_color_ui::gradient::GradientStops;
 use waraq_theme::{Srgba, TypeRole};
 use waraq_ui::contract::{CommandSet as _, Entry, NoValue, Outcome, Pages, Pattern, Props as _, Show as _, ShowContainer as _};
@@ -11,7 +12,6 @@ use waraq_ui::layout_components::{Row, Stack};
 use waraq_ui::patterns::presets::{PresetFns, PresetSource};
 use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::runtime::requests::ColorRequest;
-use egui::{Response, Ui};
 
 use super::blending::{BlendingInput, blending_page};
 use super::contour::{ContourAction, ContourRequest, ContourSampler};

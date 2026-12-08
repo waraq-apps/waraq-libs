@@ -565,8 +565,8 @@ fn exported_borderless_tables_omit_rules() {
 
 #[test]
 fn table_borders_and_borderless_round_trip() {
-    use waraq_wordmodel::{Block, CharProps, Paragraph, Table, para_block};
     use std::sync::Arc;
+    use waraq_wordmodel::{Block, CharProps, Paragraph, Table, para_block};
 
     // 1. Borderless table.
     let mut doc = Document::new();

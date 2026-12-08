@@ -11,10 +11,10 @@ use crate::runtime::env::{UnitKind, with_env};
 use crate::runtime::requests::ColorRequest;
 use crate::testing::relations::{aligned_left, grows_with};
 use crate::testing::{Fixture, trial};
-use waraq_behavior::Axis;
-use waraq_theme::Rgba;
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
+use waraq_behavior::Axis;
+use waraq_theme::Rgba;
 
 /// The owner-less Preview box starts on at every open: turned off, it stays off while the dialog is open only.
 #[trial]

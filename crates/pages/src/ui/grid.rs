@@ -6,12 +6,12 @@
 pub(crate) mod stories;
 
 use super::view::PlacedPage;
+use egui::{Color32, Pos2, Response, Vec2};
+use kurbo::{Point, Rect};
 use waraq_behavior::{Input, Metrics, Sense};
 use waraq_ui::contract::{Common, Component, Cx, MeasureCx, PaintUi, Role};
 use waraq_ui::primitives::{PaintShape, StrokeWidth};
 use waraq_ui::style::{ComponentStyle, DataColor, StyleCx};
-use egui::{Color32, Pos2, Response, Vec2};
-use kurbo::{Point, Rect};
 
 /// The default colour of the margin rectangle.
 pub const DEFAULT_MARGINS: DataColor = DataColor::new(Color32::from_rgb(0xFF, 0x38, 0xFF));

@@ -7,13 +7,13 @@
 use super::sample;
 
 pub(super) fn run() {
-    use waraq_keymap::Mods;
-    use waraq_menu::{Alternate, CommandRef, Document, Gate, Item, LayoutOptions, MenuRole, Node, mac, mac_layout};
-    use waraq_ui::testing::Frames;
     use objc2::MainThreadMarker;
     use objc2::rc::Retained;
     use objc2_app_kit::{NSApplication, NSEvent, NSEventMask, NSEventModifierFlags, NSEventSubtype, NSEventType, NSMenu};
     use objc2_foundation::{NSPoint, NSString};
+    use waraq_keymap::Mods;
+    use waraq_menu::{Alternate, CommandRef, Document, Gate, Item, LayoutOptions, MenuRole, Node, mac, mac_layout};
+    use waraq_ui::testing::Frames;
 
     let Some(mtm) = MainThreadMarker::new() else {
         println!("mac_appkit: harness = false runs on the main thread");

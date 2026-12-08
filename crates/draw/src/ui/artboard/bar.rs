@@ -2,6 +2,8 @@
 
 use super::background::background_cells;
 use super::{ArtboardBackground, ArtboardItem, ArtboardPreset, ArtboardWords};
+use egui::{Response, Ui};
+use std::ops::RangeInclusive;
 use waraq_behavior::IconId;
 use waraq_behavior::kurbo::Size;
 use waraq_behavior::{EditEvent, EditEvents, Mixed};
@@ -15,8 +17,6 @@ use waraq_ui::pickers::Select;
 use waraq_ui::runtime::env::{Env, UnitKind};
 use waraq_ui::runtime::requests::ColorRequest;
 use waraq_ui::text::NumberField;
-use egui::{Response, Ui};
-use std::ops::RangeInclusive;
 
 /// The smallest and largest side of a board, in pixels (PhotoWaraq's field range).
 pub(super) const SIDE: RangeInclusive<f64> = 1.0..=300_000.0;

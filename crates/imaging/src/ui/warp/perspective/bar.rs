@@ -1,12 +1,12 @@
 //! [`PerspectiveBar`]: Perspective Warp's options bar.
 
+use egui::Ui;
 use waraq_ui::bars::{Bar, BarKind};
 use waraq_ui::buttons::Button;
 use waraq_ui::choice::Segmented;
 use waraq_ui::contract::{Bind, Entry, Props as _, Show as _, ShowContainer as _, clicked};
 use waraq_ui::display::{Divider, Shade, Text};
 use waraq_ui::runtime::env::Env;
-use egui::Ui;
 
 use super::{PerspectiveEdit, PerspectiveSession, PlaneMode, Straighten};
 

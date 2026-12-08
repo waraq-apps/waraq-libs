@@ -3,6 +3,7 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
+use egui::{Key, Modifiers, vec2};
 use waraq_behavior::keyed;
 use waraq_behavior::{ColumnKey, ColumnWidth, Selection};
 use waraq_browse::ui::bin::{BinEntry, BinItem, BinModel, BinView, OpenHow};
@@ -11,7 +12,6 @@ use waraq_ui::contract::{Bind, ColumnSort, ColumnSpec, ListDrag, ShowCollection 
 use waraq_ui::list::{List, ListRow};
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui::tile_grid::{TileStatus, TileWords};
-use egui::{Key, Modifiers, vec2};
 
 /// Bin 1 holds the bin 3 and the item 10; bin 2 holds the item 20.
 struct Project;

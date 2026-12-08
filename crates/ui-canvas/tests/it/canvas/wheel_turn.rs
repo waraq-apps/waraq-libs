@@ -1,14 +1,14 @@
 //! Page turns use the wheel service's gesture total and only the share delivered to this pass.
 
+use egui::{Event, Modifiers, MouseWheelSource, MouseWheelUnit, Pos2, Rect, TouchPhase, Vec2, vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::kurbo::{Point, Size};
 use waraq_behavior::{CanvasView, Wheel, WheelPhase, WheelUnit};
 use waraq_keymap::Mods;
 use waraq_ui::canvas::{Canvas, NavigationOptions, TurnAxis, canvas_space, wheel_turn};
 use waraq_ui::contract::ShowContainer as _;
 use waraq_ui::testing::{Fixture, pointer, trial};
-use egui::{Event, Modifiers, MouseWheelSource, MouseWheelUnit, Pos2, Rect, TouchPhase, Vec2, vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 fn share(unit: WheelUnit, scroll: Vec2, gathered: Vec2) -> Wheel {
     let mut wheel = Wheel::new(scroll, Mods::NONE, unit, WheelPhase::Move);

@@ -6,8 +6,8 @@
 use super::common;
 
 use common::{Yuv, annexb_nals, ffmpeg, ffmpeg_decode, ffmpeg_source, ffprobe, out_dir, psnr, synth};
-use waraq_video::h264::*;
 use std::process::Command;
+use waraq_video::h264::*;
 
 fn cfg(w: usize, h: usize, profile: Profile, preset: Preset, bframes: u8, rate: RateControl, slices: usize) -> EncoderConfig {
     let mut c = EncoderConfig::new(w as u32, h as u32, 30, 1);

@@ -3,6 +3,7 @@
 
 use std::sync::Arc;
 
+use egui::{Pos2, Rect, Vec2, pos2, vec2};
 use waraq_behavior::{
     CursorIcon, EditEvent, GestureId, Granularity, HitLevel, HitPriority, HitShape, Intent, Mixed, PartKey, PartRef, PointerButton, PressPhase, Sense,
 };
@@ -11,7 +12,6 @@ use waraq_ui::primitives::{PaintShape, StrokeWidth, TextRun};
 use waraq_ui::runtime::access::{Numeric, part_key};
 use waraq_ui::runtime::edit::next_gesture_id;
 use waraq_ui::style::{ScrollBarKind, Stateful, States, StyleColor, StyleCx, TypeRole};
-use egui::{Pos2, Rect, Vec2, pos2, vec2};
 
 use super::clips::{LineOwner, context_menu};
 use super::keyframes::{KeyframeInterpolation, keyframe_icon};

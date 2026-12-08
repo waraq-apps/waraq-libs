@@ -1,5 +1,9 @@
 //! `SectionList`: a pick is reported once, and the list stays where it is while the body scrolls.
 
+use egui::{Pos2, Rect, Vec2};
+use std::borrow::Cow;
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::{DisplayOrder, ItemSource};
 use waraq_ui::contract::Show as _;
 use waraq_ui::display::Text;
@@ -7,10 +11,6 @@ use waraq_ui::list::ListRow;
 use waraq_ui::patterns::form_dialogs::SectionList;
 use waraq_ui::runtime::env::Label;
 use waraq_ui::testing::{Fixture, pointer, trial};
-use egui::{Pos2, Rect, Vec2};
-use std::borrow::Cow;
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 const NAMES: [&str; 4] = ["General", "Compression", "Marks", "Output"];
 

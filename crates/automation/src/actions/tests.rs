@@ -1,7 +1,7 @@
 //! The action list, its file and the player.
 
-use waraq_ui::testing::trial;
 use serde_json::{Value, json};
+use waraq_ui::testing::trial;
 
 use super::*;
 

@@ -13,6 +13,8 @@ mod words;
 
 use std::sync::Arc;
 
+use egui::{Pos2, Rect, Response};
+use kurbo::ParamCurve as _;
 use waraq_behavior::geometry::{SelectionOperation, SnapKind, SnapKinds, axis_or_diagonal};
 use waraq_behavior::kurbo::{Affine, Point, Rect as DocRect, Vec2};
 use waraq_behavior::{
@@ -32,8 +34,6 @@ use waraq_ui::runtime::env::Label;
 use waraq_ui::runtime::focus::{EditSet, KeyUse};
 use waraq_ui::style::DataColor;
 use waraq_ui::style::{Flags, StyleCx};
-use egui::{Pos2, Rect, Response};
-use kurbo::ParamCurve as _;
 
 use hit_test::{Shown, nearest_on_screen, other_handles, shown_handles};
 pub(crate) use mark::paint_mark;

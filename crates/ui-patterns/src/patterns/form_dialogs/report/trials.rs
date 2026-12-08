@@ -6,10 +6,10 @@ use crate::contract::Bind;
 use crate::dialog::StackDialog as _;
 use crate::runtime::env::Env;
 use crate::testing::{Fixture, trial};
-use waraq_theme::variant::Tone;
 use serde_json::json;
 use std::cell::RefCell;
 use std::rc::Rc;
+use waraq_theme::variant::Tone;
 
 fn groups() -> Vec<ReportGroup> {
     vec![

@@ -1,13 +1,13 @@
 //! `GraphScale`: the scale beside an inline graph (`GraphLayout::Inline`), in its property row's list cell: the graph's
 //! name with the legend of its curves, and the ends of its range.
 
+use egui::{Pos2, Response, Vec2};
 use waraq_behavior::{Axis, Flow, Metrics, Sense};
 use waraq_theme::Stateful;
 use waraq_ui::contract::{Common, Component, Cx, MeasureCx, PaintUi, Props as _, Role, Styled as _};
 use waraq_ui::primitives::TextRun;
 use waraq_ui::runtime::env::Label;
 use waraq_ui::style::{ComponentStyle, StyleColor, StyleCx, TextLook, TypeRole};
-use egui::{Pos2, Response, Vec2};
 
 use super::{GraphMode, VALUE_ROLE, dimension_inks};
 

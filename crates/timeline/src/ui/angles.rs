@@ -4,6 +4,8 @@
 pub(crate) mod stories;
 
 use super::preview::{FrameFit, FramePreview, fill_letterbox, frame_rect};
+use egui::{CornerRadius, Rect, Response, TextureId, Ui, Vec2, pos2, vec2};
+use std::{borrow::Cow, sync::Arc};
 use waraq_behavior::{Axis, IconId, Metrics, NavShape, PartKey, Roving, Sense};
 use waraq_theme::{ControlSize, Variant};
 use waraq_ui::buttons::{ActiveLook, SwitchMeaning, ToggleButton};
@@ -18,8 +20,6 @@ use waraq_ui::runtime::access::part_key;
 use waraq_ui::runtime::commands::FireSource;
 use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::style::{ComponentStyle, FocusLook, StyleColor, StyleCx, TypeRole};
-use egui::{CornerRadius, Rect, Response, TextureId, Ui, Vec2, pos2, vec2};
-use std::{borrow::Cow, sync::Arc};
 
 /// One cell of an [`AngleGrid`].
 #[derive(Clone, Debug, PartialEq)]

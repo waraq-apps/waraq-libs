@@ -1,5 +1,9 @@
 //! The number field's own logic: stepping, the range on typed values, presets and the label scrub across a pointer warp.
 
+use egui::{Event, Key, Modifiers, Pos2, Rect, Ui, Vec2};
+use std::cell::{Cell, RefCell};
+use std::ops::RangeInclusive;
+use std::sync::Arc;
 use waraq_host::{AppInfo, Host};
 use waraq_ui::contract::{Bind, Entry, FieldLayout, GlyphLabel, InsideLabel, LabelKind, Props as _, Show as _, ShowContainer as _, SideLabel};
 use waraq_ui::form::Field;
@@ -8,10 +12,6 @@ use waraq_ui::testing::input::key_press;
 use waraq_ui::testing::pointer::{click, drag};
 use waraq_ui::testing::{Frames, trial};
 use waraq_ui::text::{FieldLook, NumberField, NumberPick};
-use egui::{Event, Key, Modifiers, Pos2, Rect, Ui, Vec2};
-use std::cell::{Cell, RefCell};
-use std::ops::RangeInclusive;
-use std::sync::Arc;
 
 const START: f64 = 10.0;
 
@@ -655,10 +655,10 @@ fn the_digits_sit_on_the_field_centre_line() {
 /// loss to another control's press; arrows, the wheel and a scrub that run into the end never report it.
 #[trial]
 fn a_typed_value_past_the_range_commits_the_end_and_reports_it_once() {
+    use std::rc::Rc;
     use waraq_ui::testing::Fixture;
     use waraq_ui::testing::pointer::{moved, wheel_lines};
     use waraq_ui::text::RangeAlert;
-    use std::rc::Rc;
     let value = Rc::new(Cell::new(Some(50.0)));
     let alerts: Rc<RefCell<Vec<RangeAlert>>> = Rc::default();
     let (held, seen) = (value.clone(), alerts.clone());
@@ -726,10 +726,10 @@ fn a_typed_value_past_the_range_commits_the_end_and_reports_it_once() {
 /// every case the field holds a value in its range.
 #[trial]
 fn a_draft_that_is_no_number_owes_no_range_alert() {
+    use std::rc::Rc;
     use waraq_ui::testing::Fixture;
     use waraq_ui::testing::input::text;
     use waraq_ui::text::RangeAlert;
-    use std::rc::Rc;
 
     /// A step run after the typing: it gets the fixture and a way to type text.
     type Step<'a> = &'a dyn Fn(&mut Fixture, &dyn Fn(&mut Fixture, &str));
@@ -821,10 +821,10 @@ fn step_name<V>(event: &waraq_behavior::EditEvent<V>) -> &'static str {
 /// nothing. A notch in the pass whose gap ends a run begins the next run.
 #[trial]
 fn a_wheel_run_on_a_field_is_one_edit_gesture() {
+    use std::rc::Rc;
     use waraq_behavior::GESTURE_GAP;
     use waraq_ui::testing::Fixture;
     use waraq_ui::testing::pointer::{moved, wheel_lines};
-    use std::rc::Rc;
     let value = Rc::new(RefCell::new(Some(START)));
     let steps: Rc<RefCell<Vec<&'static str>>> = Rc::default();
     let (held, seen) = (value.clone(), steps.clone());
@@ -884,8 +884,8 @@ fn a_wheel_run_on_a_field_is_one_edit_gesture() {
 /// An arrow over a typed sum applies the sum first and steps from it, and the field keeps focus.
 #[trial]
 fn arrow_keys_step_from_a_typed_sum() {
-    use waraq_ui::testing::Fixture;
     use std::rc::Rc;
+    use waraq_ui::testing::Fixture;
     let value = Rc::new(Cell::new(Some(100.0)));
     let id = Rc::new(Cell::new(egui::Id::NULL));
     let (held, seen) = (value.clone(), id.clone());
@@ -917,8 +917,8 @@ fn arrow_keys_step_from_a_typed_sum() {
 /// The inline scrub underline follows the installed face's descent, not the bottom of its line box.
 #[trial]
 fn an_inline_scrub_underline_sits_at_the_fonts_descent() {
-    use waraq_ui::testing::{Fixture, pointer};
     use egui::Shape;
+    use waraq_ui::testing::{Fixture, pointer};
     let mut fixture = Fixture::new(|ui| {
         NumberField::new("Size", Bind::given(Some(10.0))).look(FieldLook::Inline).show(ui);
     });
@@ -981,8 +981,8 @@ fn an_inline_scrub_underline_sits_at_the_fonts_descent() {
 
 #[trial]
 fn an_inline_field_opens_with_its_value_selected_and_leaves_its_edit_on_enter() {
-    use waraq_ui::testing::Fixture;
     use std::rc::Rc;
+    use waraq_ui::testing::Fixture;
     let value = Rc::new(Cell::new(Some(10.0)));
     let rerun = Rc::new(Cell::new(false));
     let (held, asks) = (value.clone(), rerun.clone());
@@ -1032,8 +1032,8 @@ fn an_inline_field_opens_with_its_value_selected_and_leaves_its_edit_on_enter() 
 /// takes the digit before the caret, nothing applies before Enter, and a click still selects the whole value.
 #[trial]
 fn an_inline_field_in_a_background_window_keeps_its_caret_keys_and_selection_between_inputs() {
-    use waraq_ui::testing::{Fixture, pointer};
     use std::rc::Rc;
+    use waraq_ui::testing::{Fixture, pointer};
     let value = Rc::new(Cell::new(Some(125.0)));
     let held = value.clone();
     let mut fixture = Fixture::new(move |ui| {
@@ -1139,8 +1139,8 @@ fn the_wheel_over_an_open_presets_list_scrolls_the_list_while_the_field_keeps_fo
 /// and Escape closes the list again with the draft and the focus left as they were.
 #[trial]
 fn alt_down_opens_the_presets_enter_picks_without_the_dialog_and_escape_returns() {
-    use waraq_ui::testing::Fixture;
     use std::rc::Rc;
+    use waraq_ui::testing::Fixture;
     let value = Rc::new(Cell::new(Some(START)));
     let picked: Rc<Cell<Option<NumberPick>>> = Rc::default();
     let id = Rc::new(Cell::new(egui::Id::NULL));
@@ -1208,9 +1208,9 @@ fn slider_number(fixture: &waraq_ui::testing::Fixture) -> (String, waraq_ui::tes
 /// With a step of 1 it shows "67", and a drag and a typed value land on whole steps.
 #[trial]
 fn a_slider_fields_step_decimals_win_over_the_percent_look_and_keep_the_snap() {
+    use std::rc::Rc;
     use waraq_ui::form::{FieldDecimals, SliderField};
     use waraq_ui::testing::Fixture;
-    use std::rc::Rc;
     let shown = |step: f64, decimals: FieldDecimals| {
         let value = Rc::new(Cell::new(66.7_f64));
         let held = Rc::clone(&value);
@@ -1256,9 +1256,9 @@ fn a_slider_fields_step_decimals_win_over_the_percent_look_and_keep_the_snap() {
 /// not by nothing.
 #[trial]
 fn a_slider_fields_scrub_keeps_the_steps_decimals_where_the_field_shows_fewer() {
+    use std::rc::Rc;
     use waraq_ui::form::{FieldDecimals, SliderField};
     use waraq_ui::testing::Fixture;
-    use std::rc::Rc;
     let value = Rc::new(Cell::new(50.0_f64));
     let held = Rc::clone(&value);
     let mut fixture = Fixture::new(move |ui| {
@@ -1279,11 +1279,11 @@ fn a_slider_fields_scrub_keeps_the_steps_decimals_where_the_field_shows_fewer() 
 /// A per-point drag rate changes the distance, not the written precision of the field's value.
 #[trial]
 fn a_slider_fields_scrub_rate_does_not_set_its_value_precision() {
+    use std::rc::Rc;
     use waraq_behavior::{NumberCodec, Reader};
     use waraq_ui::form::SliderField;
     use waraq_ui::testing::Fixture;
     use waraq_ui::value_drag::{DragModifier, DragModifiers};
-    use std::rc::Rc;
 
     let drag = |modifiers: Modifiers, distance: f32| {
         let value = Rc::new(Cell::new(0.0_f64));
@@ -1335,8 +1335,8 @@ fn a_percent_field_shows_the_decimals_its_caller_commits() {
 /// A floor label is displayed at rest while editing still uses and commits the numeric value.
 #[trial]
 fn floor_text_keeps_the_underlying_number_editable() {
-    use waraq_ui::testing::Fixture;
     use std::rc::Rc;
+    use waraq_ui::testing::Fixture;
     let value = Rc::new(RefCell::new(-96.0_f64));
     let held = value.clone();
     let mut fixture = Fixture::new(move |ui| {
@@ -1399,8 +1399,8 @@ fn the_roots_number_enter_decides_whether_a_number_fields_enter_reaches_the_defa
 
 #[trial]
 fn changing_a_number_fields_edit_target_clears_the_old_draft_with_equal_values() {
-    use waraq_ui::testing::Fixture;
     use std::rc::Rc;
+    use waraq_ui::testing::Fixture;
 
     for expression in ["10+", "9+9"] {
         let target = Rc::new(Cell::new(0));
@@ -1439,10 +1439,10 @@ fn changing_a_number_fields_edit_target_clears_the_old_draft_with_equal_values()
 /// A side-label scrub stays canceled under its press when the edit target changes to one with the same given value.
 #[trial]
 fn changing_a_number_fields_edit_target_keeps_its_caption_scrub_canceled_until_release() {
+    use std::rc::Rc;
     use waraq_behavior::EditEvent;
     use waraq_ui::contract::Role;
     use waraq_ui::testing::Fixture;
-    use std::rc::Rc;
 
     let target = Rc::new(Cell::new(0));
     let events = Rc::new(RefCell::new(Vec::new()));
@@ -1480,11 +1480,11 @@ fn changing_a_number_fields_edit_target_keeps_its_caption_scrub_canceled_until_r
 /// A held caption press stays blocked as its arena moves before and after a target switch.
 #[trial]
 fn a_remapped_caption_press_cannot_scrub_a_new_edit_target() {
+    use std::rc::Rc;
     use waraq_behavior::{CanvasTransform, EditEvent};
     use waraq_ui::contract::{ContainerProps, Role};
     use waraq_ui::testing::Fixture;
     use waraq_ui_test_kit::body::Slab;
-    use std::rc::Rc;
 
     let target = Rc::new(Cell::new(0));
     let offset = Rc::new(Cell::new(Vec2::new(18.0, 7.0)));
@@ -1530,10 +1530,10 @@ fn a_remapped_caption_press_cannot_scrub_a_new_edit_target() {
 /// A slider-chevron drag stays canceled through release after its edit target changes.
 #[trial]
 fn changing_a_number_fields_edit_target_blocks_its_slider_chevron_scrub_until_release() {
+    use std::rc::Rc;
     use waraq_behavior::EditEvent;
     use waraq_ui::contract::Role;
     use waraq_ui::testing::Fixture;
-    use std::rc::Rc;
 
     for read_only_on_switch in [false, true] {
         let target = Rc::new(Cell::new(0));
@@ -1589,8 +1589,8 @@ fn changing_a_number_fields_edit_target_blocks_its_slider_chevron_scrub_until_re
 /// A body click from the old target is absent from the new target's returned edit response.
 #[trial]
 fn changing_a_number_fields_edit_target_blocks_a_held_body_click_in_the_edit_response() {
-    use waraq_ui::testing::Fixture;
     use std::rc::Rc;
+    use waraq_ui::testing::Fixture;
 
     let target = Rc::new(Cell::new(0));
     let clicks = Rc::new(RefCell::new(Vec::new()));
@@ -1615,8 +1615,8 @@ fn changing_a_number_fields_edit_target_blocks_a_held_body_click_in_the_edit_res
 /// A root press outside the text widget, held across a switch, reports no click on the new target.
 #[trial]
 fn changing_a_number_fields_edit_target_blocks_a_held_root_press_outside_the_text() {
-    use waraq_ui::testing::Fixture;
     use std::rc::Rc;
+    use waraq_ui::testing::Fixture;
 
     let target = Rc::new(Cell::new(0));
     let clicks = Rc::new(RefCell::new(Vec::new()));
@@ -1660,10 +1660,10 @@ fn changing_a_number_fields_edit_target_blocks_a_held_root_press_outside_the_tex
 /// A press in already focused text cannot open the next target's presets.
 #[trial]
 fn changing_a_number_fields_edit_target_blocks_a_held_text_preset_click() {
+    use std::rc::Rc;
     use waraq_ui::testing::Fixture;
     use waraq_ui::testing::pointer::{moved, press};
     use waraq_ui::text::PresetClick;
-    use std::rc::Rc;
 
     let target = Rc::new(Cell::new(0));
     let shown_target = target.clone();
@@ -1697,10 +1697,10 @@ fn changing_a_number_fields_edit_target_blocks_a_held_text_preset_click() {
 /// A wheel gesture that began on the old target edits nothing on the new target; the next gesture does.
 #[trial]
 fn changing_a_number_fields_edit_target_ignores_the_rest_of_a_running_wheel_gesture() {
+    use std::rc::Rc;
     use waraq_behavior::GESTURE_GAP;
     use waraq_ui::testing::Fixture;
     use waraq_ui::testing::pointer::{moved, wheel_lines};
-    use std::rc::Rc;
 
     let target = Rc::new(Cell::new(0));
     let steps: Rc<RefCell<Vec<(i32, &'static str)>>> = Rc::default();
@@ -1741,10 +1741,10 @@ fn changing_a_number_fields_edit_target_ignores_the_rest_of_a_running_wheel_gest
 /// A field hidden for a pass that returns with a new edit target ignores momentum that resumes the old swipe.
 #[trial]
 fn a_number_field_returning_with_a_new_edit_target_ignores_the_rest_of_a_running_wheel_gesture() {
+    use std::rc::Rc;
     use waraq_behavior::GESTURE_GAP;
     use waraq_ui::testing::Fixture;
     use waraq_ui::testing::pointer::moved;
-    use std::rc::Rc;
 
     let target = Rc::new(Cell::new(0));
     let shown = Rc::new(Cell::new(true));
@@ -1802,10 +1802,10 @@ fn a_number_field_returning_with_a_new_edit_target_ignores_the_rest_of_a_running
 /// A fresh text press can open presets even when it shares a frame with an old target's release.
 #[trial]
 fn changing_a_number_fields_edit_target_allows_a_text_press_after_a_release_in_the_same_frame() {
+    use std::rc::Rc;
     use waraq_ui::testing::Fixture;
     use waraq_ui::testing::pointer::{moved, press, release};
     use waraq_ui::text::PresetClick;
-    use std::rc::Rc;
 
     for (carry_old_press, complete_fresh_click) in [(false, false), (true, false), (true, true)] {
         let target = Rc::new(Cell::new(0));
@@ -1856,10 +1856,10 @@ fn changing_a_number_fields_edit_target_allows_a_text_press_after_a_release_in_t
 /// A step arrow's old press cannot publish a click or step the next target.
 #[trial]
 fn changing_a_number_fields_edit_target_blocks_a_held_step_arrow_click() {
+    use std::rc::Rc;
     use waraq_ui::testing::Fixture;
     use waraq_ui::testing::pointer::{moved, press};
     use waraq_ui::text::StepArrows;
-    use std::rc::Rc;
 
     let target = Rc::new(Cell::new(0));
     let values = [Rc::new(Cell::new(Some(START))), Rc::new(Cell::new(Some(START)))];
@@ -1899,9 +1899,9 @@ fn changing_a_number_fields_edit_target_blocks_a_held_step_arrow_click() {
 /// Hiding a held scrub's chevron before the target switch keeps the old press blocked when it returns.
 #[trial]
 fn a_temporarily_hidden_slider_chevron_cannot_scrub_a_new_number_target() {
+    use std::rc::Rc;
     use waraq_ui::contract::Role;
     use waraq_ui::testing::Fixture;
-    use std::rc::Rc;
 
     let target = Rc::new(Cell::new(0));
     let chevron_visible = Rc::new(Cell::new(true));
@@ -1952,9 +1952,9 @@ fn a_temporarily_hidden_slider_chevron_cannot_scrub_a_new_number_target() {
 /// Rendering and switching an idle number field leaves scrub-block memory absent.
 #[trial]
 fn an_idle_number_field_allocates_no_scrub_block_memory() {
+    use std::rc::Rc;
     use waraq_ui::testing::Fixture;
     use waraq_ui::testing::memory::{slot_records_at, sub};
-    use std::rc::Rc;
 
     let target = Rc::new(Cell::new(0));
     let id = Rc::new(Cell::new(None));
@@ -1977,10 +1977,10 @@ fn an_idle_number_field_allocates_no_scrub_block_memory() {
 /// Pressing a control without a scrub leaves scrub tracking absent.
 #[trial]
 fn a_pressed_button_allocates_no_scrub_seen_memory() {
+    use std::rc::Rc;
     use waraq_ui::buttons::Button;
     use waraq_ui::testing::Fixture;
     use waraq_ui::testing::memory::{slot_records_at, sub};
-    use std::rc::Rc;
 
     let id = Rc::new(Cell::new(None));
     let shown_id = id.clone();
@@ -2000,10 +2000,10 @@ fn a_pressed_button_allocates_no_scrub_seen_memory() {
 /// Switching targets reloads the binding before display or input, and an increment steps from the new target's value.
 #[trial]
 fn changing_a_number_fields_edit_target_reloads_its_value_before_input() {
+    use std::rc::Rc;
     use waraq_behavior::{EditEvent, Mixed};
     use waraq_ui::contract::Role;
     use waraq_ui::testing::Fixture;
-    use std::rc::Rc;
 
     for increment in [false, true] {
         let target = Rc::new(Cell::new(0));
@@ -2081,10 +2081,10 @@ fn changing_a_number_fields_edit_target_reloads_its_value_before_input() {
 /// Escape restores a held caption scrub only while the field still edits the same target.
 #[trial]
 fn escape_during_a_number_fields_edit_target_switch_does_not_restore_the_old_value() {
+    use std::rc::Rc;
     use waraq_behavior::{CancelReason, EditEvent, Mixed};
     use waraq_ui::contract::Role;
     use waraq_ui::testing::Fixture;
-    use std::rc::Rc;
 
     const NEXT: f64 = 75.0;
     for switch in [true, false] {
@@ -2152,10 +2152,10 @@ fn escape_during_a_number_fields_edit_target_switch_does_not_restore_the_old_val
 /// An unfocused derived field rebuilds its resting text when a caption scrub's edit target changes.
 #[trial]
 fn changing_a_derived_number_fields_edit_target_reloads_its_resting_text() {
+    use std::rc::Rc;
     use waraq_behavior::EditEvent;
     use waraq_ui::contract::Role;
     use waraq_ui::testing::Fixture;
-    use std::rc::Rc;
 
     let target = Rc::new(Cell::new(0));
     let events = Rc::new(RefCell::new(Vec::new()));
@@ -2201,10 +2201,10 @@ fn changing_a_derived_number_fields_edit_target_reloads_its_resting_text() {
 /// A caption press begun on the old target cannot start a scrub after the edit target changes.
 #[trial]
 fn changing_a_number_fields_edit_target_blocks_its_pending_caption_scrub_until_release() {
+    use std::rc::Rc;
     use waraq_behavior::EditEvent;
     use waraq_ui::contract::Role;
     use waraq_ui::testing::Fixture;
-    use std::rc::Rc;
 
     let target = Rc::new(Cell::new(0));
     let events = Rc::new(RefCell::new(Vec::new()));
@@ -2240,11 +2240,11 @@ fn changing_a_number_fields_edit_target_blocks_its_pending_caption_scrub_until_r
 /// A repeated raw down cannot turn a held caption press into a fresh press on a different target.
 #[trial]
 fn a_repeated_caption_down_cannot_scrub_a_new_number_target() {
+    use std::rc::Rc;
     use waraq_behavior::EditEvent;
     use waraq_ui::contract::Role;
     use waraq_ui::testing::Fixture;
     use waraq_ui::testing::pointer::press;
-    use std::rc::Rc;
 
     let target = Rc::new(Cell::new(0));
     let values = Rc::new([Cell::new(Some(START)), Cell::new(Some(START))]);
@@ -2283,11 +2283,11 @@ fn a_repeated_caption_down_cannot_scrub_a_new_number_target() {
 /// A caption drag that releases in the switch pass stays blocked until its queued release is delivered.
 #[trial]
 fn changing_a_number_fields_edit_target_blocks_a_caption_drag_with_a_queued_release() {
+    use std::rc::Rc;
     use waraq_behavior::EditEvent;
     use waraq_ui::contract::Role;
     use waraq_ui::testing::Fixture;
     use waraq_ui::testing::pointer::{moved, release};
-    use std::rc::Rc;
 
     let target = Rc::new(Cell::new(0));
     let events = Rc::new(RefCell::new(Vec::new()));
@@ -2319,11 +2319,11 @@ fn changing_a_number_fields_edit_target_blocks_a_caption_drag_with_a_queued_rele
 /// A side caption retains its old press while the switch pass disables scrubbing.
 #[trial]
 fn changing_a_number_fields_edit_target_blocks_a_temporarily_disabled_caption_scrub() {
+    use std::rc::Rc;
     use waraq_behavior::EditEvent;
     use waraq_ui::contract::Role;
     use waraq_ui::runtime::env::ScrubDrags;
     use waraq_ui::testing::Fixture;
-    use std::rc::Rc;
 
     let target = Rc::new(Cell::new(0));
     let events = Rc::new(RefCell::new(Vec::new()));
@@ -2361,11 +2361,11 @@ fn changing_a_number_fields_edit_target_blocks_a_temporarily_disabled_caption_sc
 /// A caption release in the switch frame leaves a new body press free to scrub.
 #[trial]
 fn changing_a_number_fields_edit_target_allows_a_body_press_after_a_caption_release_in_the_same_frame() {
+    use std::rc::Rc;
     use waraq_behavior::EditEvent;
     use waraq_ui::contract::Role;
     use waraq_ui::testing::Fixture;
     use waraq_ui::testing::pointer::{moved, press, release};
-    use std::rc::Rc;
 
     let target = Rc::new(Cell::new(0));
     let events = Rc::new(RefCell::new(Vec::new()));
@@ -2400,9 +2400,9 @@ fn changing_a_number_fields_edit_target_allows_a_body_press_after_a_caption_rele
 /// A field-body press stays blocked through the text adapter's pointer handoff until release.
 #[trial]
 fn changing_a_number_fields_edit_target_blocks_its_pending_body_scrub_until_release() {
+    use std::rc::Rc;
     use waraq_behavior::EditEvent;
     use waraq_ui::testing::Fixture;
-    use std::rc::Rc;
 
     let target = Rc::new(Cell::new(0));
     let values = Rc::new([Cell::new(Some(START)), Cell::new(Some(START))]);
@@ -2446,10 +2446,10 @@ fn changing_a_number_fields_edit_target_blocks_its_pending_body_scrub_until_rele
 /// A canceled body press from the previous target cannot revert typing kept on window blur for the new target.
 #[trial]
 fn a_blocked_body_press_losing_window_focus_keeps_the_new_number_targets_typed_draft() {
+    use std::rc::Rc;
     use waraq_behavior::EditEvent;
     use waraq_ui::testing::Fixture;
     use waraq_ui::testing::pointer::window_blurred;
-    use std::rc::Rc;
 
     let target = Rc::new(Cell::new(0));
     let values = Rc::new([Cell::new(Some(START)), Cell::new(Some(START))]);
@@ -2497,8 +2497,8 @@ fn a_blocked_body_press_losing_window_focus_keeps_the_new_number_targets_typed_d
 /// A blocked body press keeps keyboard focus on the field after the target changes and the pointer moves.
 #[trial]
 fn a_blocked_body_press_keeps_focus_and_typing_reaches_the_new_number_target() {
-    use waraq_ui::testing::Fixture;
     use std::rc::Rc;
+    use waraq_ui::testing::Fixture;
 
     let target = Rc::new(Cell::new(0));
     let values = Rc::new([Cell::new(Some(START)), Cell::new(Some(START))]);
@@ -2530,11 +2530,11 @@ fn a_blocked_body_press_keeps_focus_and_typing_reaches_the_new_number_target() {
 /// A new press retires the previous scrub key even when each input batch ends with the button down.
 #[trial]
 fn repeated_release_and_press_batches_keep_a_number_fields_scrub_seen_bounded() {
+    use std::rc::Rc;
     use waraq_ui::contract::Role;
     use waraq_ui::testing::Fixture;
     use waraq_ui::testing::memory::scrub_seen_presses;
     use waraq_ui::testing::pointer::{press, release};
-    use std::rc::Rc;
 
     let id = Rc::new(Cell::new(egui::Id::NULL));
     let shown_id = id.clone();
@@ -2561,10 +2561,10 @@ fn repeated_release_and_press_batches_keep_a_number_fields_scrub_seen_bounded() 
 /// A middle-button press from the old target stays blocked through movement and release.
 #[trial]
 fn changing_a_number_fields_edit_target_blocks_its_middle_button_scrubs_until_release() {
+    use std::rc::Rc;
     use waraq_behavior::EditEvent;
     use waraq_ui::contract::Role;
     use waraq_ui::testing::Fixture;
-    use std::rc::Rc;
 
     for caption in [false, true] {
         for dragging in [false, true] {
@@ -2627,9 +2627,9 @@ fn changing_a_number_fields_edit_target_blocks_its_middle_button_scrubs_until_re
 /// A press outside the field leaves switch-frame typing live on the new binding.
 #[trial]
 fn changing_a_number_fields_edit_target_keeps_typing_live_with_an_unrelated_press() {
+    use std::rc::Rc;
     use waraq_behavior::{EditEvent, Sense};
     use waraq_ui::testing::Fixture;
-    use std::rc::Rc;
 
     let target = Rc::new(Cell::new(0));
     let values = Rc::new([Cell::new(Some(START)), Cell::new(Some(START))]);
@@ -2682,10 +2682,10 @@ fn changing_a_number_fields_edit_target_keeps_typing_live_with_an_unrelated_pres
 /// A held body scrub stays blocked when the switch pass disables its source and a later pass enables it again.
 #[trial]
 fn changing_a_number_fields_edit_target_blocks_a_temporarily_disabled_body_scrub() {
+    use std::rc::Rc;
     use waraq_behavior::EditEvent;
     use waraq_ui::runtime::env::ScrubDrags;
     use waraq_ui::testing::Fixture;
-    use std::rc::Rc;
 
     let target = Rc::new(Cell::new(0));
     let values = Rc::new([Cell::new(Some(START)), Cell::new(Some(START))]);
@@ -2799,11 +2799,11 @@ fn a_second_caption_press_from_one_batch_scrubs_the_new_number_target() {
 /// Reloading a narrower value reruns layout before the shared column can retain the old preview's width.
 #[trial]
 fn switching_number_targets_shrinks_a_shared_content_column_in_the_same_frame() {
+    use std::rc::Rc;
     use waraq_ui::contract::Sizing;
     use waraq_ui::layout::ColumnGroup;
     use waraq_ui::layout_components::Stack;
     use waraq_ui::testing::Fixture;
-    use std::rc::Rc;
 
     let target = Rc::new(Cell::new(0));
     let discards = Rc::new(Cell::new(0));
@@ -2847,9 +2847,9 @@ fn switching_number_targets_shrinks_a_shared_content_column_in_the_same_frame() 
 /// Reloading a target restores the content width in the same frame as its longer value.
 #[trial]
 fn changing_a_number_fields_edit_target_remeasures_its_content_width() {
+    use std::rc::Rc;
     use waraq_ui::contract::Sizing;
     use waraq_ui::testing::Fixture;
-    use std::rc::Rc;
 
     let target = Rc::new(Cell::new(0));
     let shown_target = target.clone();
@@ -2880,10 +2880,10 @@ fn changing_a_number_fields_edit_target_remeasures_its_content_width() {
 /// A size-changing target switch on the last allowed pass schedules another frame for layout.
 #[trial]
 fn switching_number_targets_requests_a_repaint_when_the_pass_budget_is_exhausted() {
-    use waraq_ui::contract::Sizing;
-    use waraq_ui::testing::Fixture;
     use std::rc::Rc;
     use std::sync::atomic::{AtomicUsize, Ordering};
+    use waraq_ui::contract::Sizing;
+    use waraq_ui::testing::Fixture;
 
     let target = Rc::new(Cell::new(0));
     let shown_target = target.clone();
@@ -2930,10 +2930,10 @@ fn switching_number_targets_requests_a_repaint_when_the_pass_budget_is_exhausted
 /// A stack narrower than either value's minimum still reruns when the reloaded value needs more width.
 #[trial]
 fn a_number_field_in_a_narrow_stack_discards_a_pass_when_the_targets_natural_width_changes() {
+    use std::rc::Rc;
     use waraq_ui::contract::Sizing;
     use waraq_ui::layout_components::Stack;
     use waraq_ui::testing::Fixture;
-    use std::rc::Rc;
 
     let target = Rc::new(Cell::new(0));
     let discards = Rc::new(Cell::new(0));
@@ -2975,9 +2975,9 @@ fn a_number_field_in_a_narrow_stack_discards_a_pass_when_the_targets_natural_wid
 /// A fixed rectangle keeps its placement when a target switch reloads a wider value.
 #[trial]
 fn a_number_field_at_a_fixed_rect_switches_targets_without_discarding_a_pass() {
+    use std::rc::Rc;
     use waraq_ui::contract::Sizing;
     use waraq_ui::testing::Fixture;
-    use std::rc::Rc;
 
     let target = Rc::new(Cell::new(0));
     let discards = Rc::new(Cell::new(0));
@@ -3016,10 +3016,10 @@ fn a_number_field_at_a_fixed_rect_switches_targets_without_discarding_a_pass() {
 /// A mixed target gets its own generated placeholder when its parts replace a numeric scrub preview.
 #[trial]
 fn changing_a_number_fields_edit_target_recomputes_its_mixed_placeholder() {
+    use std::rc::Rc;
     use waraq_behavior::Mixed;
     use waraq_ui::contract::Role;
     use waraq_ui::testing::Fixture;
-    use std::rc::Rc;
 
     for mixed_word in [false, true] {
         let target = Rc::new(Cell::new(0));
@@ -3054,10 +3054,10 @@ fn changing_a_number_fields_edit_target_recomputes_its_mixed_placeholder() {
 /// A pending caption press blocks only scrubbing after a target switch, so typing still previews on the binding.
 #[trial]
 fn typing_reaches_the_new_number_edit_target_while_an_old_caption_press_is_pending() {
+    use std::rc::Rc;
     use waraq_behavior::EditEvent;
     use waraq_ui::contract::Role;
     use waraq_ui::testing::Fixture;
-    use std::rc::Rc;
 
     let target = Rc::new(Cell::new(0));
     let values = Rc::new([Cell::new(Some(START)), Cell::new(Some(START))]);
@@ -3107,10 +3107,10 @@ fn typing_reaches_the_new_number_edit_target_while_an_old_caption_press_is_pendi
 /// A running caption scrub blocks only its carried press after a target switch; keyboard previews stay live.
 #[trial]
 fn typing_reaches_the_new_number_target_in_the_switch_and_release_passes_of_a_held_caption_scrub() {
+    use std::rc::Rc;
     use waraq_behavior::EditEvent;
     use waraq_ui::contract::Role;
     use waraq_ui::testing::Fixture;
-    use std::rc::Rc;
 
     let target = Rc::new(Cell::new(0));
     let values = Rc::new([Cell::new(Some(START)), Cell::new(Some(START))]);
@@ -3196,10 +3196,10 @@ fn typing_reaches_the_new_number_target_in_the_switch_and_release_passes_of_a_he
 /// Releasing an old caption scrub during a target switch lets typing update the new binding in that pass.
 #[trial]
 fn typing_reaches_the_new_number_edit_target_when_the_old_caption_scrub_releases() {
+    use std::rc::Rc;
     use waraq_behavior::EditEvent;
     use waraq_ui::contract::Role;
     use waraq_ui::testing::Fixture;
-    use std::rc::Rc;
 
     let target = Rc::new(Cell::new(0));
     let values = Rc::new([Cell::new(Some(START)), Cell::new(Some(START))]);
@@ -3261,11 +3261,11 @@ fn typing_reaches_the_new_number_edit_target_when_the_old_caption_scrub_releases
 /// Disabling caption scrubbing during a target switch leaves typing live under the old scrub's held press.
 #[trial]
 fn typing_reaches_the_new_number_edit_target_when_caption_scrubbing_is_disabled() {
+    use std::rc::Rc;
     use waraq_behavior::EditEvent;
     use waraq_ui::contract::Role;
     use waraq_ui::runtime::env::ScrubDrags;
     use waraq_ui::testing::Fixture;
-    use std::rc::Rc;
 
     let target = Rc::new(Cell::new(0));
     let values = Rc::new([Cell::new(Some(START)), Cell::new(Some(START))]);
@@ -3322,10 +3322,10 @@ fn typing_reaches_the_new_number_edit_target_when_caption_scrubbing_is_disabled(
 /// A caption press delivered before a discarded pass stays blocked when the rerun switches targets.
 #[trial]
 fn changing_a_number_fields_edit_target_on_a_rerun_blocks_the_old_caption_press() {
+    use std::rc::Rc;
     use waraq_behavior::EditEvent;
     use waraq_ui::contract::Role;
     use waraq_ui::testing::Fixture;
-    use std::rc::Rc;
 
     let target = Rc::new(Cell::new(0));
     let switch_on_rerun = Rc::new(Cell::new(false));
@@ -3365,10 +3365,10 @@ fn changing_a_number_fields_edit_target_on_a_rerun_blocks_the_old_caption_press(
 /// A caption press first sensed in the switch frame starts a scrub on the new target.
 #[trial]
 fn a_fresh_caption_press_in_the_target_switch_frame_scrubs_the_new_number_target() {
+    use std::rc::Rc;
     use waraq_behavior::EditEvent;
     use waraq_ui::contract::Role;
     use waraq_ui::testing::Fixture;
-    use std::rc::Rc;
 
     let target = Rc::new(Cell::new(0));
     let values = Rc::new([Cell::new(Some(START)), Cell::new(Some(START))]);
@@ -3412,11 +3412,11 @@ fn a_fresh_caption_press_in_the_target_switch_frame_scrubs_the_new_number_target
 /// A fresh caption press can scrub a different binding when the switch cancels an open typing edit.
 #[trial]
 fn a_fresh_caption_press_scrubs_a_different_number_target_after_typing() {
+    use std::rc::Rc;
     use waraq_behavior::EditEvent;
     use waraq_ui::contract::Role;
     use waraq_ui::testing::Fixture;
     use waraq_ui::testing::pointer::press;
-    use std::rc::Rc;
 
     const NEXT: f64 = 50.0;
     let target = Rc::new(Cell::new(0));
@@ -3464,10 +3464,10 @@ fn a_fresh_caption_press_scrubs_a_different_number_target_after_typing() {
 /// A target switch restores the caption's hit region and paint together when a wide scrub preview compressed its gap.
 #[trial]
 fn switching_number_targets_keeps_the_inside_caption_hit_region_aligned_with_paint() {
+    use std::rc::Rc;
     use waraq_ui::contract::Sizing;
     use waraq_ui::testing::{Fixture, layout::in_region};
     use waraq_ui::text::StepArrows;
-    use std::rc::Rc;
 
     let mut compressed = false;
     for width in (64..=160).step_by(8) {
@@ -3522,11 +3522,11 @@ fn switching_number_targets_keeps_the_inside_caption_hit_region_aligned_with_pai
 /// A canceled caption scrub stops hiding the pointer while its press stays held after the edit target changes.
 #[trial]
 fn changing_a_number_fields_edit_target_stops_hiding_its_caption_scrub_cursor() {
+    use std::rc::Rc;
     use waraq_behavior::{Cursor, PaintedCursor};
     use waraq_ui::contract::Role;
     use waraq_ui::runtime::cursor;
     use waraq_ui::testing::Fixture;
-    use std::rc::Rc;
 
     let target = Rc::new(Cell::new(0));
     let shown_target = target.clone();
@@ -3555,8 +3555,8 @@ fn changing_a_number_fields_edit_target_stops_hiding_its_caption_scrub_cursor() 
 /// The editor's Undo and Redo belong to the object being edited, even when the next object has the same value.
 #[trial]
 fn changing_a_number_fields_edit_target_discards_the_old_objects_undo_history() {
-    use waraq_ui::testing::Fixture;
     use std::rc::Rc;
+    use waraq_ui::testing::Fixture;
 
     let target = Rc::new(Cell::new(0));
     let values = Rc::new([Cell::new(Some(START)), Cell::new(Some(START))]);
@@ -3593,8 +3593,8 @@ fn changing_a_number_fields_edit_target_discards_the_old_objects_undo_history() 
 /// Reappearing after a hidden pass forgets the old object's editor history and composition, even for equal values.
 #[trial]
 fn a_hidden_number_field_discards_the_old_objects_history_when_switching_targets() {
-    use waraq_ui::testing::Fixture;
     use std::rc::Rc;
+    use waraq_ui::testing::Fixture;
 
     for composing in [false, true] {
         let visible = Rc::new(Cell::new(true));
@@ -3661,8 +3661,8 @@ fn a_hidden_number_field_discards_the_old_objects_history_when_switching_targets
 /// A composition begun for one object cannot commit into another object through the same field.
 #[trial]
 fn changing_a_number_fields_edit_target_discards_the_old_objects_composition() {
-    use waraq_ui::testing::Fixture;
     use std::rc::Rc;
+    use waraq_ui::testing::Fixture;
 
     for (leave, queued) in [(false, true), (false, false), (true, false)] {
         let target = Rc::new(Cell::new(0));
@@ -3817,10 +3817,10 @@ fn exact_float_steps_wheel_scrub_and_accessibility_keep_the_fractional_origin() 
 
 #[trial]
 fn exact_float_writes_stay_inside_a_nonrepresentable_range_endpoint() {
+    use std::rc::Rc;
     use waraq_ui::testing::Fixture;
     use waraq_ui::testing::focus::set_value;
     use waraq_ui::testing::pointer::{moved, wheel_lines};
-    use std::rc::Rc;
     let value = Rc::new(RefCell::new(Some(0.05)));
     let held = Rc::clone(&value);
     let owner = Rc::new(Cell::new(None));

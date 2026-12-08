@@ -16,13 +16,13 @@ use crate::runtime::words::CommonWords;
 use crate::sections::{DialogRole, FooterButton};
 use crate::style::{SurfaceKind, TypeRole};
 use crate::text::TextField;
-use waraq_behavior::{DisplayOrder, EditEvent, ItemSource, Mixed, Selection};
-use waraq_i18n::Folder;
 use egui::{Response, Ui};
 use std::borrow::Cow;
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 use std::sync::Arc;
+use waraq_behavior::{DisplayOrder, EditEvent, ItemSource, Mixed, Selection};
+use waraq_i18n::Folder;
 
 type UnderList<'a> = Box<dyn FnMut(&mut Ui) + 'a>;
 

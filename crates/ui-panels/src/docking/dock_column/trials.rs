@@ -8,10 +8,10 @@ use crate::style::UiTokens;
 use crate::tabs::PanelTabLook;
 use crate::testing::memory::global;
 use crate::testing::{Fixture, trial};
-use waraq_behavior::dock::{Column, DockEdge, Group};
 use egui::{CornerRadius, Pos2, Rect, Vec2};
 use std::cell::RefCell;
 use std::rc::Rc;
+use waraq_behavior::dock::{Column, DockEdge, Group};
 
 /// How far a painted edge may lie from the card's and still meet it, in points: the rounding to the pixel grid.
 const SLACK: f32 = 0.75;

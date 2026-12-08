@@ -6,9 +6,9 @@ use crate::display::{Elide, Text};
 use crate::layout::{Placed, arrange};
 use crate::runtime::env::Label;
 use crate::shell::{ShellWords, slots};
+use egui::{Rect, Ui, Vec2, vec2};
 use waraq_behavior::Arrangement;
 use waraq_theme::Variant;
-use egui::{Rect, Ui, Vec2, vec2};
 
 /// The title of the window's document, with the mark that says it has unsaved changes.
 ///

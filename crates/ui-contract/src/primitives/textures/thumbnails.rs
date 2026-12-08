@@ -8,14 +8,14 @@ use super::words::TextureWords;
 use crate::primitives::{ContentPainterCx, HAlign, IconSpec, Surface, TextRun, Wrap};
 use crate::runtime::egui::{memory, pass, repaint, textures};
 use crate::style::{Corners, DataColor, SurfaceKind, TypeRole, surface_style};
-use waraq_behavior::{IconId, PixelSize};
-use waraq_host::Jobs;
-use waraq_host::queue::{Cancel, QueueOptions};
 use egui::emath::GuiRounding as _;
 use egui::{Color32, ColorImage, Context, Rect, Vec2, pos2, vec2};
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 use std::time::Duration;
+use waraq_behavior::{IconId, PixelSize};
+use waraq_host::Jobs;
+use waraq_host::queue::{Cancel, QueueOptions};
 
 /// What a thumbnail is asked at: the side in pixels, the screen's density and the part of the frame wanted.
 #[derive(Clone, Copy, Debug, PartialEq)]

@@ -3,11 +3,11 @@
 
 use super::{HeaderColumns, TrackRow, TrackSizes, TrackStack, Tracks};
 use crate::model::{ActionId, SourcePatch, TrackAction, TrackId, TrackInfo, TrackKind};
+use egui::Ui;
 use waraq_ui::contract::CollectionEvent;
 use waraq_ui::contract::ShowCollection as _;
 use waraq_ui::runtime::env::Env;
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
 
 /// A record button, as an app's voice-over button: its secondary click opens its one-entry menu.
 const RECORD: ActionId = ActionId::new("record");

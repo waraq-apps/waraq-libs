@@ -3,11 +3,11 @@
 use super::{ChannelStrip, StripKind, StripRow, fader_meter};
 use crate::ui::controls::Fader;
 use crate::ui::meter::{ChannelLevel, MeterBridge};
+use egui::Ui;
 use waraq_ui::contract::{Bind, Gap, Scroll, Show as _, ShowContainer as _};
 use waraq_ui::display::Text;
 use waraq_ui::layout_components::{Row, Stack};
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
 
 const STEREO: [ChannelLevel; 2] = [ChannelLevel { level: -12.0, peak: -6.0 }, ChannelLevel { level: -18.0, peak: -9.0 }];
 const SURROUND: [ChannelLevel; 6] = [ChannelLevel { level: -12.0, peak: -6.0 }; 6];

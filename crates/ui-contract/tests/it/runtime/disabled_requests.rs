@@ -2,6 +2,10 @@
 //! context menu, step, value or custom action, on the component's own node or on its sub-nodes. The same requests on
 //! an enabled component do.
 
+use egui::accesskit::{ActionRequest, NodeId, TreeId};
+use egui::{Event, Id, Rect, Vec2, pos2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::{AccessAction, AccessData, Input, PartKey, PlainText, Sense};
 use waraq_ui::contract::{
     Access, Bind, BindMut, Common, Component, Cx, Edit as _, EditResponse, Focus as _, MeasureCx, Name, Numeric, Overlays as _, PaintUi, PartsCx,
@@ -12,10 +16,6 @@ use waraq_ui::runtime::focus::KeyUse;
 use waraq_ui::style::StyleCx;
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui_test_kit::contract::PlainStyle;
-use egui::accesskit::{ActionRequest, NodeId, TreeId};
-use egui::{Event, Id, Rect, Vec2, pos2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 const CHEVRON: PartKey = PartKey::new("chevron");
 const SECTION: PartKey = PartKey::new("section");

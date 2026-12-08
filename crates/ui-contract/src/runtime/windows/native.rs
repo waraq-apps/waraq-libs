@@ -9,11 +9,11 @@ use super::spec::{Standing, WindowLevel};
 use super::{HandOff, Record, SEARCH_EVERY, shared};
 use crate::runtime::egui::{pass, viewports};
 use crate::runtime::frame::{PerViewport, Stored};
+use egui::{Context, Pos2, Rect, Vec2, ViewportId};
+use std::sync::Arc;
 use waraq_host::target::{Caps, DoubleClick, Os, WindowState};
 use waraq_window::native::NativeWindow;
 use waraq_window::policy::Frame;
-use egui::{Context, Pos2, Rect, Vec2, ViewportId};
-use std::sync::Arc;
 
 /// The last title the host set for a viewport.
 #[derive(Default)]

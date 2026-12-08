@@ -21,12 +21,12 @@ use crate::testing::input::key_press;
 use crate::testing::relations::{aligned_left, apart_above, centred_across, grows_with, inside, off_foot, same_column};
 use crate::testing::{Fixture, Frames, trial};
 use crate::text::TextField;
-use waraq_behavior::{ColumnWidth, keyed};
-use waraq_quit::{CloseAnswer, CloseScope};
 use egui::{Key, Modifiers, Pos2, Rect, Ui, Vec2};
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 use std::time::Duration;
+use waraq_behavior::{ColumnWidth, keyed};
+use waraq_quit::{CloseAnswer, CloseScope};
 
 #[trial]
 fn escape_closes_a_cancellable_overlay_with_nothing_to_focus() {

@@ -23,14 +23,14 @@ use crate::runtime::memory::{MemoryStage, sub};
 use crate::runtime::{focus, keys, layout_memory, lazy, overlay, wheel};
 use crate::style::auto_scroll_mark_look;
 use crate::style::{ComponentStyle as _, FocusLook, StyleCx, SurfaceKind, UiTokens, scroll_bar_look, scroll_bar_thickness, surface_style};
+use egui::{Context, Id, Pos2, Rect, Ui, UiBuilder, Vec2};
+use std::rc::Rc;
+use std::sync::Arc;
 use waraq_behavior::{
     Axis, Buttons, CancelReason, EditEvent, Intent, ItemLayout, MiddleButton, MiddleScroll, Mixed, MoveMods, NavMove, PointerButton, PressPhase,
     Proposal, ScrollPos, ScrollSpan, SelectionModel, Sense, WheelRoom, WheelTaker,
 };
 use waraq_keymap::Chord;
-use egui::{Context, Id, Pos2, Rect, Ui, UiBuilder, Vec2};
-use std::rc::Rc;
-use std::sync::Arc;
 
 /// How far a distance from the end may differ from the one the binding held and still be that one: placing it as an
 /// offset and back rounds it.

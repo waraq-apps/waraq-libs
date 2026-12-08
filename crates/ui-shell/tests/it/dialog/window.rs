@@ -1,5 +1,8 @@
 //! A viewport window blocks nothing unless it is app-modal, and only an app-modal window closes on Escape.
 
+use egui::{Key, Modifiers};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_ui::buttons::Button;
 use waraq_ui::choice::Checkbox;
 use waraq_ui::contract::{Bind, Props as _, Show as _};
@@ -7,9 +10,6 @@ use waraq_ui::runtime::overlay::{Backdrop, CloseReason};
 use waraq_ui::shell::ViewportWindow;
 use waraq_ui::testing::contract::clicked;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Key, Modifiers};
-use std::cell::Cell;
-use std::rc::Rc;
 
 /// Presses on the button under the window, where it is, and the window's last close request.
 #[derive(Default)]

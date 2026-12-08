@@ -3,8 +3,8 @@
 //! exception is `process`: missing (or unreadable), it is V1, the rendering those older files were
 //! made with.
 
-use waraq_crop_geom::{CropGeometry, Homography, Orientation, Point};
 use serde::{Deserialize, Serialize};
+use waraq_crop_geom::{CropGeometry, Homography, Orientation, Point};
 
 pub const SCHEMA_VERSION: u32 = 1;
 

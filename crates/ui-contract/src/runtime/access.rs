@@ -13,10 +13,10 @@ pub(crate) mod text;
 
 use crate::runtime::egui::access::{self as adapter, NodeRole};
 use crate::runtime::env::Label;
-use waraq_behavior::PartRef;
-use waraq_theme::{Flags, Srgba, variant::Tone};
 use egui::Id;
 use std::ops::RangeInclusive;
+use waraq_behavior::PartRef;
+use waraq_theme::{Flags, Srgba, variant::Tone};
 
 pub use crate::runtime::egui::access::bounds;
 pub use crate::runtime::egui::access::focused_node;

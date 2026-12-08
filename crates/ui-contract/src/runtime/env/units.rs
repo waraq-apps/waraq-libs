@@ -2,12 +2,12 @@
 //! unit spellings of a number's kind in the user's language, and the file sizes and durations written with them.
 
 use super::{EnvValue, Label};
-use waraq_behavior::NumberCodec;
-use waraq_behavior::quantity::{Reader, is_unit_spelling};
-use waraq_i18n::{FileSize, Format, WordSet as _, Words};
 use serde::{Deserialize, Serialize};
 use std::ops::RangeInclusive;
 use std::sync::{Arc, OnceLock};
+use waraq_behavior::NumberCodec;
+use waraq_behavior::quantity::{Reader, is_unit_spelling};
+use waraq_i18n::{FileSize, Format, WordSet as _, Words};
 
 waraq_ui::words! {
     /// The unit words: `{n}` is where the number goes. The `_name` words name a unit in a list of units (a unit

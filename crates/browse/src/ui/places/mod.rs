@@ -20,6 +20,7 @@ pub(crate) mod stories;
 
 use std::path::{Path, PathBuf};
 
+use egui::{Response, Ui};
 use waraq_behavior::{DisplayOrder, IconId, ItemSource, Selection};
 use waraq_host::target::{Os, Runtime};
 use waraq_i18n::Format;
@@ -36,7 +37,6 @@ use waraq_ui::menu::{Menu, MenuItem};
 use waraq_ui::primitives::IconSpec;
 use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::style::TypeRole;
-use egui::{Response, Ui};
 
 use crate::places::{Folder, FolderCache, Listing, PlaceGroupKind, PlaceKind, Places, PlacesSettings, StandardFolder, folder_within, same_folder};
 

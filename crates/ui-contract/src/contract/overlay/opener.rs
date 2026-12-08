@@ -6,8 +6,8 @@ use super::props::Overlay;
 use crate::runtime::egui::areas::{self};
 use crate::runtime::egui::response;
 use crate::runtime::{keys, pointer};
-use waraq_behavior::PointerButton;
 use egui::{Context, Id, Pos2, Rect, Response};
+use waraq_behavior::PointerButton;
 
 /// How a free-standing popup's trigger fires.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

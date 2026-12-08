@@ -3,6 +3,7 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
+use egui::{Rect, vec2};
 use waraq_behavior::{EditEvent, SelectionChange};
 use waraq_timeline::ui::{Timeline, TimelineEdit, TimelineLook};
 use waraq_timeline::{
@@ -11,7 +12,6 @@ use waraq_timeline::{
 use waraq_ui::contract::Role;
 use waraq_ui::testing::pointer::{moved, wheel};
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Rect, vec2};
 
 const POINTS_PER_SECOND: f64 = 40.0;
 const V2: TrackId = TrackId(1);

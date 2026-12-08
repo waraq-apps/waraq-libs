@@ -6,8 +6,8 @@ use crate::primitives::{FocusKind, FocusRing, PaintShape, StateLayer, StateLayer
 use crate::runtime::egui::areas::Layer;
 use crate::runtime::env::{Env, EnvValue};
 use crate::style::{Ink, StateSet, StyleView, surface_style};
-use waraq_theme::Opacity;
 use egui::{Color32, Shape, Ui};
+use waraq_theme::Opacity;
 
 /// The ink the surface reads in: the surface kind of the state, else `inherited`.
 pub(crate) fn surface_ink(look: Option<&crate::style::SurfaceLook>, state: &StateSet, inherited: Ink) -> Ink {

@@ -1,8 +1,8 @@
 //! Regression coverage for contextual tab presence.
 
+use egui::Id;
 use waraq_ui::tabs::{TabPresence, TabPresenceFrame};
 use waraq_ui::testing::trial;
-use egui::Id;
 
 fn assert_settled(frame: TabPresenceFrame, id: Id, position: usize) {
     assert_eq!(frame.id, id);

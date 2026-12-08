@@ -1,14 +1,14 @@
 //! The step arrows of a number field: one press steps once, a held press repeats by the pass time, and a field that
 //! takes no input takes no press.
 
+use egui::Pos2;
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_behavior::{HoldRepeat, PartKey};
 use waraq_ui::contract::{Bind, Entry, Props as _, Show as _};
 use waraq_ui::runtime::env::Direction;
 use waraq_ui::testing::{Fixture, pointer, trial};
 use waraq_ui::text::{NumberField, NumberPick, StepArrows};
-use egui::Pos2;
-use std::cell::Cell;
-use std::rc::Rc;
 
 /// The number the field starts at; the default step is 1, so the value counts the steps.
 const START: f64 = 50.0;

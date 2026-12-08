@@ -3,6 +3,7 @@
 use super::channels::{QUANTIZE_CELLS, channel_range, channel_step, quantized, settled, snapped, spoken};
 use super::ramp::Gamut;
 use crate::AreaMode;
+use egui::{Color32, Mesh, Painter, Pos2, Rect, Stroke, Vec2, pos2};
 use waraq_behavior::{Metrics, Mixed, Proposal, Sense};
 use waraq_theme::{ModelValues, Srgba};
 use waraq_ui::contract::{
@@ -12,7 +13,6 @@ use waraq_ui::primitives::ContentPainterCx;
 use waraq_ui::runtime::env::Label;
 use waraq_ui::style::{ComponentStyle, MarkerLook, StyleColor, StyleCx};
 use waraq_ui::value_drag::{PointMark, PointPicker};
-use egui::{Color32, Mesh, Painter, Pos2, Rect, Stroke, Vec2, pos2};
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

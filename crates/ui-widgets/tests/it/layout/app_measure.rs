@@ -1,13 +1,13 @@
 //! An app that sizes a row itself, measuring the component inside `runtime::measure::run` and then showing it with
 //! `show_at` (LightWaraq's slider rows), leaves the body around it settled: a settled frame runs one pass.
 
+use egui::{Ui, vec2};
 use waraq_behavior::Proposal;
 use waraq_ui::contract::{Bind, Props as _, Show as _, ShowContainer as _};
 use waraq_ui::form::SliderField;
 use waraq_ui::layout_components::Stack;
 use waraq_ui::runtime::measure;
 use waraq_ui::testing::{Frames, trial};
-use egui::{Ui, vec2};
 
 fn rows(ui: &mut Ui) {
     let _ = Stack::new().id_salt("rows").show(ui, |ui, _| {

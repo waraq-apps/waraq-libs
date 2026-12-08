@@ -1,9 +1,9 @@
 //! Stories of `BlendIfBar`: halves together (one triangle per pair) and halves apart (split handles).
 
+use egui::Ui;
 use waraq_ui::contract::Show as _;
 use waraq_ui::display::{Shade, Text};
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
 
 use super::BlendIfBar;
 use crate::layer_style::BlendIfRange;

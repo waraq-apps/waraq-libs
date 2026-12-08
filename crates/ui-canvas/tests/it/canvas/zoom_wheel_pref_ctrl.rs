@@ -1,14 +1,14 @@
 //! Ctrl wheel gestures with Zoom with Scroll Wheel enabled.
 
+use egui::{Modifiers, MouseWheelSource, MouseWheelUnit, Pos2, TouchPhase, Vec2};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_behavior::kurbo::{Point, Size};
 use waraq_behavior::{CanvasView, Wheel, WheelPhase, WheelUnit};
 use waraq_keymap::{Mods, Platform};
 use waraq_ui::canvas::{Canvas, NavigationOptions, WheelAction, WheelInput, WheelNavigation, WheelScheme};
 use waraq_ui::contract::ShowContainer as _;
 use waraq_ui::testing::{Fixture, pointer, trial};
-use egui::{Modifiers, MouseWheelSource, MouseWheelUnit, Pos2, TouchPhase, Vec2};
-use std::cell::Cell;
-use std::rc::Rc;
 
 fn rig(os: Platform, zoom_modifier: Modifiers, sideways: bool) -> (Fixture, Rc<Cell<CanvasView>>) {
     let view = Rc::new(Cell::new(CanvasView::new(egui::Rect::ZERO, Point::new(1500.0, 1000.0), 1.0)));

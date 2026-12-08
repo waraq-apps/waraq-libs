@@ -12,13 +12,13 @@ use crate::runtime::overlay::CloseReason;
 use crate::runtime::words::CommonWords;
 use crate::sections::{DialogRole, FooterButton};
 use crate::text::TextField;
-use waraq_behavior::IconId;
-use waraq_theme::Variant;
-use waraq_theme::variant::{Emphasis, Tone};
 use egui::{Response, Ui};
 use std::any::Any;
 use std::cell::{Cell, RefCell};
 use std::fmt;
+use waraq_behavior::IconId;
+use waraq_theme::Variant;
+use waraq_theme::variant::{Emphasis, Tone};
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

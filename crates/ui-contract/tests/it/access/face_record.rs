@@ -1,14 +1,14 @@
 //! A face's own access facts reach its part's sub-node in the composite that paints it.
 
+use egui::{Id, Rect, Vec2};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_behavior::PartKey;
 use waraq_theme::Srgba;
 use waraq_ui::contract::{Access, Common, Component, Cx, MeasureCx, PaintUi, PartsCx, Props as _, Role, Show as _};
 use waraq_ui::style::StyleCx;
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui_test_kit::contract::PlainStyle;
-use egui::{Id, Rect, Vec2};
-use std::cell::Cell;
-use std::rc::Rc;
 
 const SWATCH: PartKey = PartKey::new("swatch");
 

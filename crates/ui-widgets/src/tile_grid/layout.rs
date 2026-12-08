@@ -4,10 +4,10 @@
 //! plus what the tile adds around it (`Around`), in every tiling.
 
 use crate::runtime::env::Label;
-use waraq_behavior::{IconId, ItemLayout, ItemSource, NavShape, ScrollPos, SizeHint, TileLayout as EqualTiles};
 use egui::{Pos2, Rect, Vec2, pos2, vec2};
 use std::ops::Range;
 use std::sync::Arc;
+use waraq_behavior::{IconId, ItemLayout, ItemSource, NavShape, ScrollPos, SizeHint, TileLayout as EqualTiles};
 
 /// A run of tiles under one header (a date, a folder): `start..start + count` in the order of the tiles the grid is
 /// given.

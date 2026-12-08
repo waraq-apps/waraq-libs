@@ -22,12 +22,12 @@ use crate::runtime::focus::FocusPolicy;
 use crate::runtime::windows::ResizeEdge;
 use crate::sections::{HeaderAction, HeaderStrength, MenuRows, TitleRow};
 use crate::style::{ComponentStyle, StyleCx, SurfaceKind};
-use waraq_behavior::dock::{ZoneSize, zones};
-use waraq_behavior::{DockSide, GesturePhase, Metrics, Sense};
 use egui::{Id, Pos2, Rect, Response, Ui, Vec2};
 use std::cell::{Cell, RefCell};
 use std::fmt::Debug;
 use std::hash::Hash;
+use waraq_behavior::dock::{ZoneSize, zones};
+use waraq_behavior::{DockSide, GesturePhase, Metrics, Sense};
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

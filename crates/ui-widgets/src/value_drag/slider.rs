@@ -14,12 +14,12 @@ use crate::runtime::focus::{ActivateKeys, KeepKeys, KeyUse};
 use crate::runtime::keys::{ScalarKeyPolicy, ScalarRow, register_scalar};
 use crate::style::{ComponentStyle, FocusLook, StyleColor, StyleCx, SurfaceStyle, TextLook, TrackLook};
 use crate::text::NumberStepper;
+use egui::{Pos2, Rect, Vec2};
+use std::ops::RangeInclusive;
 use waraq_behavior::intent::{MoveMods, NavMove};
 use waraq_behavior::nav::{LARGE_STEPS, StepResult, ValueAxes, ValueSteps, step_value};
 use waraq_behavior::{Axis, Flow, HitLevel, HitPriority, Metrics, PartKey, PressPhase, Proposal, Sense, WheelPhase};
 use waraq_theme::{KnobShape, Stateful};
-use egui::{Pos2, Rect, Vec2};
-use std::ops::RangeInclusive;
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

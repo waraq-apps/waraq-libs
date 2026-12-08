@@ -83,6 +83,7 @@ use std::cell::RefCell;
 use std::collections::BTreeMap;
 use std::ops::RangeInclusive;
 
+use egui::{Response, Ui};
 use waraq_behavior::edit_history::Step;
 use waraq_keymap::{Binding, Builtins, CommandDef, CommandRef, ForeignSet, ImportOptions, Keymap, ProfileError, Profiles, Trigger};
 use waraq_ui::contract::{Animate as _, Bind, NoValue, Pattern, Props as _, SaveKey, ShowContainer as _};
@@ -90,7 +91,6 @@ use waraq_ui::dialog::{Dialog, DialogOutput};
 use waraq_ui::runtime::commands::Commands as _;
 use waraq_ui::runtime::overlay::CloseReason;
 use waraq_ui::sections::{DialogRole, FooterButton};
-use egui::{Response, Ui};
 
 /// A plain word of the dialog as an owned string.
 macro_rules! word {

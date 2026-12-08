@@ -1,5 +1,12 @@
 //! The dialog host and stack.
 
+use egui::{Modifiers, Pos2, Rect, Response, Ui, Vec2, ViewportId, vec2};
+use serde_json::json;
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
+use std::sync::Arc;
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::time::Duration;
 use waraq_behavior::{Metrics, MotionMode, PartKey, Sense};
 use waraq_host::target::{Os, WindowChrome};
 use waraq_ui::contract::overlay::{Dismiss, OpenFilter, Outside, any_open};
@@ -19,13 +26,6 @@ use waraq_ui::sections::{DialogRole, FooterButton};
 use waraq_ui::style::{ComponentStyle, StyleCx};
 use waraq_ui::testing::{Fixture, Frames, Story, StoryData, StoryOutput, pointer, trial};
 use waraq_ui::text::TextField;
-use egui::{Modifiers, Pos2, Rect, Response, Ui, Vec2, ViewportId, vec2};
-use serde_json::json;
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
-use std::sync::Arc;
-use std::sync::atomic::{AtomicBool, Ordering};
-use std::time::Duration;
 
 /// A dialog with no content: it records whether it was the top of the stack when shown and finishes with
 /// `finish` once set.

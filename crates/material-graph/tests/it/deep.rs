@@ -2,8 +2,8 @@
 //! of its own instead of recursing along the graph, so a chain of any length needs no more stack than a short one. A
 //! function graph runs recursively per pixel, so how deep one may be is bounded, and a deeper one is an error.
 
-use waraq_material_graph::graph::Graph;
 use std::fmt::Write;
+use waraq_material_graph::graph::Graph;
 
 /// The stack of a thread spawned without asking for one (Rust's default), and of rayon's workers.
 const NORMAL_STACK: usize = 2 << 20;

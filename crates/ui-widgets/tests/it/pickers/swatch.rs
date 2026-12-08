@@ -4,6 +4,7 @@
 use std::cell::Cell;
 use std::rc::Rc;
 
+use egui::{Key, Modifiers, Shape, vec2};
 use waraq_behavior::Mixed;
 use waraq_theme::Srgba;
 use waraq_ui::choice::{RadioGroup, Swatch, SwatchShape};
@@ -12,7 +13,6 @@ use waraq_ui::layout_components::Row;
 use waraq_ui::primitives::MixedMark;
 use waraq_ui::runtime::drag;
 use waraq_ui::testing::{Fixture, pointer, trial};
-use egui::{Key, Modifiers, Shape, vec2};
 
 /// A swatch given a payload with `drag` starts a drag session carrying it once the pointer passes the slop, and a
 /// click on it still reports `clicked`; a swatch given `None` starts no drag.

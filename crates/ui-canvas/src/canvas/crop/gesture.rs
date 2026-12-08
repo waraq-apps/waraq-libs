@@ -1,12 +1,12 @@
 //! What a pointer drag does to the crop frame: the kinds of drag, the frame each step gives, and how image mode moves
 //! the view with it.
 
+use egui::Pos2;
 use waraq_behavior::geometry::crop::{direction, drawn, image_turn, normalized_angle};
 use waraq_behavior::geometry::{AspectHold, BoxPart, CropBox, SnapLine, crop_view_about, screen_step};
 use waraq_behavior::kurbo::{Point, Rect, Vec2};
 use waraq_behavior::{Axis, CanvasView};
 use waraq_keymap::{Mods, Platform};
-use egui::Pos2;
 
 use crate::canvas::{GestureSnap, Snap, snap_tolerance};
 

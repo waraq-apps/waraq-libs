@@ -3,9 +3,9 @@
 use std::cell::Cell;
 use std::rc::Rc;
 
+use egui::{Rect, vec2};
 use waraq_table::ui::Slicer;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Rect, vec2};
 
 const VALUES: [&str; 7] = ["North", "South", "East", "West", "Central", "Export", "Import"];
 

@@ -1,14 +1,14 @@
 //! Input passes through a passive status layer.
 
 use super::kit::{Leaf, Opened, Opener, Seen};
+use egui::{Align2, Key, Modifiers, Pos2, Rect, Ui};
+use std::cell::{Cell, RefCell};
 use waraq_ui::contract::{Overlay, Props as _, Show as _, Trigger};
 use waraq_ui::testing::focus::is_focused;
 use waraq_ui::testing::input::key_press;
 use waraq_ui::testing::pointer::{moved, press, release};
 use waraq_ui::testing::snapshot::layer_rects;
 use waraq_ui::testing::{Frames, trial};
-use egui::{Align2, Key, Modifiers, Pos2, Rect, Ui};
-use std::cell::{Cell, RefCell};
 
 const BODY: Rect = Rect { min: Pos2::new(100.0, 100.0), max: Pos2::new(600.0, 450.0) };
 const OPENER: Rect = Rect { min: Pos2::new(20.0, 20.0), max: Pos2::new(100.0, 40.0) };
@@ -59,11 +59,11 @@ fn a_status_card_takes_no_pointer_and_no_focus() {
 
 #[trial]
 fn a_passive_overlay_keeps_its_button_accessible_and_passes_the_click_through() {
+    use std::rc::Rc;
     use waraq_ui::buttons::Button;
     use waraq_ui::contract::{ContainerProps, Mount, ShowContainer as _, clicked};
     use waraq_ui::testing::Fixture;
     use waraq_ui_test_kit::body::Slab;
-    use std::rc::Rc;
 
     let under = Rc::new(Cell::new(0));
     let action = Rc::new(Cell::new(0));

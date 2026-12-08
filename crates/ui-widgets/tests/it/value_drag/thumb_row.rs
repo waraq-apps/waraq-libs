@@ -1,12 +1,12 @@
 //! `ThumbRow` rules: the order thumbs keep, split halves, wrapping; and what a press on the row moves.
 
+use egui::{Modifiers, Pos2, Rangef, Rect, Vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::{EditEvent, Mixed, MotionMode, MoveMods, NavMove};
 use waraq_ui::contract::{Bind, Props as _, Show as _};
 use waraq_ui::testing::{Fixture, pointer, trial};
 use waraq_ui::value_drag::{Anchor, Neighbours, OffThumbs, Order, RowOp, SliderScale, SpanEnd, SpanInk, Thumb, ThumbOp, ThumbRow, ThumbSpan};
-use egui::{Modifiers, Pos2, Rangef, Rect, Vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 fn forward(thumb: usize) -> RowOp {
     RowOp::new(thumb, ThumbOp::Move(NavMove::Forward, MoveMods::PLAIN))

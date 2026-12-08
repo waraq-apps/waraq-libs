@@ -3,6 +3,10 @@
 //! empty body does.
 
 use super::Numbered;
+use egui::{Key, Modifiers, Pos2, Rect, Ui, Vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
+use std::sync::Arc;
 use waraq_behavior::dock::{Action, Column, Floating, Group, Layout, Node, SplitSize, Workspace};
 use waraq_behavior::{Axis, PartKey};
 use waraq_ui::buttons::Button;
@@ -11,10 +15,6 @@ use waraq_ui::docking::{DockConfig, DockPanels};
 use waraq_ui::patterns::dock::DockArea;
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui::text::TextField;
-use egui::{Key, Modifiers, Pos2, Rect, Ui, Vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
-use std::sync::Arc;
 
 struct Panels;
 

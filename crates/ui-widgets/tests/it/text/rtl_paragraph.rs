@@ -1,12 +1,12 @@
 //! Right-to-left paragraphs: a line that starts with a Latin word keeps the paragraph's direction, and wrapped lines
 //! share the right edge, where right-to-left reading starts.
 
+use egui::Vec2;
 use waraq_ui::contract::Show as _;
 use waraq_ui::display::Text;
 use waraq_ui::fonts::{FontRef, I18nScripts, SystemFonts, UiFonts, deflated_default_definitions};
 use waraq_ui::runtime::env::Direction;
 use waraq_ui::testing::{Fixture, trial};
-use egui::Vec2;
 
 /// The framework's Arabic test face, for the Arabic script these paragraphs are written in.
 const ARABIC: &[u8] = include_bytes!("../../../../ui-contract/tests/fonts/NotoSansArabic-test.ttf");

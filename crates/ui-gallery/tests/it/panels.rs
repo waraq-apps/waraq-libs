@@ -1,5 +1,7 @@
 //! The viewer's panels as memoized views: which panel bodies run for an interaction, counted from the memo log.
 
+use egui::{Event, Vec2};
+use std::collections::BTreeSet;
 use waraq_behavior::Axis;
 use waraq_behavior::dock::{Column, DockEdge, Group, Layout, Node, SplitSize, Workspace as Dock};
 use waraq_settings::{Location, OpenOptions, SettingsStore};
@@ -8,8 +10,6 @@ use waraq_ui::shell::app::ShellApp;
 use waraq_ui::testing::{Fixture, MemoRun, input, last_frame_memo_runs, pointer, trial};
 use waraq_ui_gallery::chrome::{Gallery, Persisted};
 use waraq_ui_gallery::viewer::{Catalog, GallerySettings, PanelId, default_components, save_layout};
-use egui::{Event, Vec2};
-use std::collections::BTreeSet;
 
 /// The panel bodies by their props types.
 const PANELS: [(&str, &str); 6] = [

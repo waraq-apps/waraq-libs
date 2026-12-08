@@ -4,13 +4,13 @@
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
+use egui::{Key, Modifiers};
 use waraq_behavior::Mixed;
 use waraq_imaging::ui::adjust::{BrightnessContrast, BrightnessContrastEditor};
 use waraq_ui::contract::{Bind, Role};
 use waraq_ui::testing::access::name;
 use waraq_ui::testing::input::key_press;
 use waraq_ui::testing::{Fixture, Target, trial};
-use egui::{Key, Modifiers};
 
 const CLIP: &str = "Clip to SDR";
 

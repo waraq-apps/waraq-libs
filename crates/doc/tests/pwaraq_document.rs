@@ -3,8 +3,8 @@
 use super::common;
 
 use common::*;
-use waraq_doc::{Error, Kind, Limits, outline, pwaraq_document};
 use serde::Deserialize;
+use waraq_doc::{Error, Kind, Limits, outline, pwaraq_document};
 
 #[derive(Debug, Deserialize, PartialEq)]
 struct Head {

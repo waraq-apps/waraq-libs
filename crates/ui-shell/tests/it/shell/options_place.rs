@@ -1,13 +1,13 @@
 //! The options bar's place: a drag of its grip docks or floats it on the release; Escape, a blur and a release outside
 //! the body leave it where it was.
 
+use egui::{Event, Key, Modifiers, Pos2, Rect, pos2, vec2};
 use waraq_ui::contract::{Bind, Show as _};
 use waraq_ui::display::Text;
 use waraq_ui::runtime::env::WindowKey;
 use waraq_ui::shell::{AppShell, BarGrip, OptionsBarPlace};
 use waraq_ui::testing::pointer::{moved, press, release};
 use waraq_ui::testing::{Frames, trial};
-use egui::{Event, Key, Modifiers, Pos2, Rect, pos2, vec2};
 
 /// What one frame of the shell showed.
 struct Seen {

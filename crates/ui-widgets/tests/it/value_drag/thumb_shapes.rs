@@ -1,13 +1,13 @@
 //! A slider's thumb shapes on a vertical track: a tab is a small flat cap lying across the track, a fader's cap stands
 //! taller along it, whatever the theme's knob shape.
 
+use egui::{Id, Pos2, Rect};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_behavior::{Axis, MotionMode};
 use waraq_ui::contract::{Bind, Props as _, Show as _};
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui::value_drag::{Slider, SliderThumb};
-use egui::{Id, Pos2, Rect};
-use std::cell::Cell;
-use std::rc::Rc;
 
 const TRACK: Rect = Rect { min: Pos2::new(20.0, 20.0), max: Pos2::new(60.0, 220.0) };
 

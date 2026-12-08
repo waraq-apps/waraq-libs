@@ -4,8 +4,8 @@ use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 
-use waraq_settings::{DocumentMut, Location, MigrateError, OpenOptions, Probe, Settings, SettingsStore};
 use serde::{Deserialize, Serialize};
+use waraq_settings::{DocumentMut, Location, MigrateError, OpenOptions, Probe, Settings, SettingsStore};
 
 #[derive(Serialize, Deserialize, Default, Clone, PartialEq, Debug)]
 #[serde(default)]

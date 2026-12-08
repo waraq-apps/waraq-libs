@@ -3,6 +3,7 @@
 use std::collections::HashMap;
 use std::sync::{Mutex, PoisonError};
 
+use egui::{Color32, ColorImage, Rect, Ui, Vec2};
 use waraq_theme::Srgba;
 use waraq_ui::contract::{Show as _, ShowContainer as _};
 use waraq_ui::display::Divider;
@@ -13,7 +14,6 @@ use waraq_ui::runtime::env::Env;
 use waraq_ui::testing::pictures::sample_picture;
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
 use waraq_ui::tile_grid::TileFlag;
-use egui::{Color32, ColorImage, Rect, Ui, Vec2};
 
 use super::{ArrangeSpace, CompareCaption, CompareImage, ComparePair, CompareTile, RenderState, survey_cell};
 

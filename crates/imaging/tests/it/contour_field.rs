@@ -3,12 +3,12 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
+use egui::{Rect, pos2};
 use waraq_imaging::layer_style::Contour;
 use waraq_imaging::ui::layer_style::{ContourField, ContourKey, ContourRequest, contour_source};
 use waraq_ui::contract::{Bind, Role};
 use waraq_ui::patterns::presets::PresetState;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Rect, pos2};
 
 /// A field over Linear, recording the editor requests it reports.
 fn rig() -> (Fixture, Rc<RefCell<Vec<ContourRequest>>>) {

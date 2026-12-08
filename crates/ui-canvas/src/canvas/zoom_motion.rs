@@ -10,10 +10,10 @@ use super::navigate::{PanRest, TouchpadGlide, WheelNavigation};
 use crate::runtime::frame;
 use crate::runtime::memory::{global, with_session};
 use crate::runtime::motion::{MotionSpec, spec};
+use egui::{Context, Id, Pos2, Rect, Vec2};
 use waraq_behavior::canvas::zoom;
 use waraq_behavior::kurbo::{Point, Size};
 use waraq_behavior::{CanvasView, ZoomScheme};
-use egui::{Context, Id, Pos2, Rect, Vec2};
 
 /// One ease a tool asked for ([`ToolContext::ease_view`](super::ToolContext::ease_view)): no other ease on the same
 /// canvas has the same token, so the tool tells its own ease from one that replaced it toward the same view.

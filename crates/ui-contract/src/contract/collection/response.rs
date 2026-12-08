@@ -3,9 +3,9 @@
 use super::drops::DropAt;
 use super::events::{CollectionEvent, ContextMenuRequest, ReorderMove};
 use super::props::{CollectionProps, SelectMode};
-use waraq_behavior::ColumnKey;
 use egui::Response;
 use std::ops::Range;
+use waraq_behavior::ColumnKey;
 
 /// The output of a collection.
 #[derive(Debug)]

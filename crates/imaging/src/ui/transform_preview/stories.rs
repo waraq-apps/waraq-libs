@@ -6,13 +6,13 @@
 
 use std::sync::{Arc, Mutex, OnceLock, PoisonError};
 
+use egui::{Color32, ColorImage, Ui};
 use waraq_behavior::kurbo::{Point, Rect};
 use waraq_ui::canvas::{PixelRect, RasterSource};
 use waraq_ui::contract::Show as _;
 use waraq_ui::primitives::Serials;
 use waraq_ui::testing::canvas_story::StoryDocument;
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::{Color32, ColorImage, Ui};
 
 use super::{PreviewMap, PreviewQuality, PreviewTextures, StylePlan, StyledContent, StyledPreview, StyledSource, TransformPreview};
 use crate::ui::mock_image::{MockImage, StoryView, story_canvas};

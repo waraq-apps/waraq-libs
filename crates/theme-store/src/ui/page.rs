@@ -4,6 +4,7 @@ use super::chip::ThemeChip;
 #[cfg(doc)]
 use crate::SuiteClient;
 use crate::{SelectionChange, SuiteView};
+use egui::{Response, Ui};
 use waraq_theme::{ContrastChoice, ModeChoice, MotionChoice, Size, TextSize, ThemeDef, ThemeId, TypeRole, Variants, variant::Tone};
 use waraq_ui::choice::RadioGroup;
 use waraq_ui::contract::{Bind, Entry, Held, NoValue, Outcome, Props as _, Show as _, ShowContainer as _};
@@ -13,7 +14,6 @@ use waraq_ui::layout_components::{Row, Stack};
 use waraq_ui::menu::Menu;
 use waraq_ui::pickers::Select;
 use waraq_ui::runtime::env::{Env, Label};
-use egui::{Response, Ui};
 
 waraq_ui::words! {
     /// The words of the appearance page.

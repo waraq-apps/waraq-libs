@@ -1,6 +1,7 @@
 //! Stories of the scheme colour menu.
 
 use super::ThemeColorMenu;
+use egui::{Key, Modifiers, Ui};
 use waraq_drawingml::color::{ColorScheme, Rgba, SchemeSlot};
 use waraq_drawingml::theme::Theme;
 use waraq_ui::buttons::Button;
@@ -10,7 +11,6 @@ use waraq_ui::popover::Popover;
 use waraq_ui::runtime::access::Role;
 use waraq_ui::runtime::focus::Initial;
 use waraq_ui::testing::{Drive, Fixture, StoryData, StoryOutput, story};
-use egui::{Key, Modifiers, Ui};
 
 fn menu(ui: &mut Ui, data: &mut StoryData, scheme: &ColorScheme, none: Option<&'static str>, initial: Initial) -> StoryOutput {
     let shown = Stack::new().show(ui, |ui, _| {

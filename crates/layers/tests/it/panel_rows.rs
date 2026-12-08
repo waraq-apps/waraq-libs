@@ -1,6 +1,9 @@
 //! `LayersPanel` rows the app reads back: the hovered layer, a Smart Filter row selected on its own, its Blending
 //! Options button, and a frame's masks after its content thumbnail: linked and dragged by their own index.
 
+use egui::{Key, Modifiers, Vec2};
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_behavior::{EditEvent, Mixed, SelectionChange};
 use waraq_layers::testing;
 use waraq_layers::ui::mock::{FakeLayers, sub_row};
@@ -8,9 +11,6 @@ use waraq_layers::ui::panel::{ActivateOn, LayerDrop, LayersEvent, LayersPanel, M
 use waraq_layers::ui::tree::{LayerInfo, LayerKind, LayerPart, LayerRowKey, LayerSelection, MaskInfo, SubRow, SubRowGroup, SubRows};
 use waraq_ui::contract::Tracked;
 use waraq_ui::testing::{Fixture, Target, pointer, trial};
-use egui::{Key, Modifiers, Vec2};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 /// The panel's room: wide enough for a row's parts and inside the 800 by 600 screen of a fixture.
 const PANEL: Vec2 = Vec2::new(420.0, 560.0);

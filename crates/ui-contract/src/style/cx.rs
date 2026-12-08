@@ -12,16 +12,16 @@ use crate::fonts::stack_facts;
 use crate::runtime::env::{AppValues, MotionPolicy, Scale, StyleValue};
 use crate::runtime::motion::{MotionSpec, Presence};
 use crate::runtime::pass_state;
-use waraq_behavior::ControlMetrics;
-use waraq_host::target::Os;
-use waraq_i18n::Direction;
-use waraq_theme::Stroke as StrokeStep;
-use waraq_theme::{BySize, Contrast, ControlSize, Flags, RadiusStep, Rgba, Size, Stateful, States, TokenGroup, Variant, VariantLook, variant::Tone};
 use egui::{Color32, Context, CornerRadius, Id};
 use std::any::{Any, TypeId};
 use std::collections::HashMap;
 use std::hash::Hash;
 use std::sync::Arc;
+use waraq_behavior::ControlMetrics;
+use waraq_host::target::Os;
+use waraq_i18n::Direction;
+use waraq_theme::Stroke as StrokeStep;
+use waraq_theme::{BySize, Contrast, ControlSize, Flags, RadiusStep, Rgba, Size, Stateful, States, TokenGroup, Variant, VariantLook, variant::Tone};
 
 /// How the icon-only buttons of a scope show their glyph, set by the container that holds them
 /// (`ContainerProps::child_glyphs`) or on one component (`Props::glyphs`). Each role reads size tokens only.

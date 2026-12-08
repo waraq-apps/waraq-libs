@@ -11,11 +11,11 @@ use crate::primitives::{Checker, Revision};
 use crate::runtime::env::{Env, Label};
 use crate::runtime::measure;
 use crate::runtime::memory::{global, with_session};
+use egui::{Color32, ColorImage, Rect, Response, Ui};
+use std::sync::Arc;
 use waraq_behavior::geometry::quad::Homography;
 use waraq_behavior::kurbo::{Point, Rect as Rect64};
 use waraq_behavior::{EditEvent, Mixed, PixelSize};
-use egui::{Color32, ColorImage, Rect, Response, Ui};
-use std::sync::Arc;
 
 /// An image drawn over the canvas's image: the selection's ants, Content-Aware Fill's sampling tint, Liquify's freeze
 /// mask. The source covers the image's pixels as the image's own source does (one texel per pixel at factor 1); an

@@ -11,10 +11,10 @@ use crate::contract::Show as _;
 use crate::primitives::{Draw, PaintShape, StrokeWidth};
 use crate::style::DataColor;
 use crate::testing::{Drive, StoryData, StoryOutput, story};
+use egui::{Color32, Ui};
 use waraq_behavior::geometry::{ConstrainStyle, StrokeLock};
 use waraq_behavior::kurbo::{Point, Rect};
 use waraq_behavior::{CancelReason, CanvasView, Cursor, CursorIcon};
-use egui::{Color32, Ui};
 
 fn selection() -> Rect {
     Rect::new(240.0, 145.0, 400.0, 255.0)

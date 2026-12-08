@@ -1,6 +1,8 @@
 //! The components the foundation scenarios stand on. Each is the smallest component that exercises the contract
 //! path its scenario measures; the family components replace them as they land.
 
+use egui::{Rect, Response, Vec2, vec2};
+use std::convert::Infallible;
 use waraq_behavior::{DisplayOrder, ItemSource, PartKey, Selection, Sense, SpanLayout};
 use waraq_ui::contract::{
     Bind, BindMut, BodyCx, Collection, CollectionProps, CollectionResponse, Common, Component, Container, ContainerProps, Cx, ItemOutput, MeasureCx,
@@ -8,8 +10,6 @@ use waraq_ui::contract::{
 };
 use waraq_ui::primitives::TextRun;
 use waraq_ui::style::{ComponentStyle, Corners, Metrics, StyleCx, SurfaceKind};
-use egui::{Rect, Response, Vec2, vec2};
-use std::convert::Infallible;
 
 /// The height of every list row.
 pub const ROW_H: f32 = 20.0;

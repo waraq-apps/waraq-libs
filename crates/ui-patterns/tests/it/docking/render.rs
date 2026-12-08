@@ -1,12 +1,12 @@
 //! Docking render maths: divider travel with the shrink chain.
 
+use egui::{Pos2, Rect, Vec2};
 use waraq_behavior::Axis;
 use waraq_behavior::dock::{Column, DockEdge, Group, Node, SplitSize};
 use waraq_ui::contract::SizeLimits;
 use waraq_ui::docking::DockSizes;
 use waraq_ui::docking::tree::{self, FrameRules};
 use waraq_ui::testing::trial;
-use egui::{Pos2, Rect, Vec2};
 
 const WIDTH: f32 = 400.0;
 const HEIGHT: f32 = 300.0;

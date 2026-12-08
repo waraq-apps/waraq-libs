@@ -2,10 +2,10 @@
 
 use super::group::Group;
 use super::kit::{Dial, Seen};
-use waraq_ui::contract::{Props as _, ShowContainer as _, SideLabel};
-use waraq_ui::testing::{Frames, trial};
 use egui::Rect;
 use std::cell::RefCell;
+use waraq_ui::contract::{Props as _, ShowContainer as _, SideLabel};
+use waraq_ui::testing::{Frames, trial};
 
 /// A content-sized group is as wide as its rows at the widest label: a wide control under a short label, measured
 /// before the long label of a later row, stays inside the group.

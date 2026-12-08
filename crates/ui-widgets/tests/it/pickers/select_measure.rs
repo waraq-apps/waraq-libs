@@ -3,6 +3,7 @@
 //! own, so a face change that leaves the select's size alone asks for no discard pass, and one that changes it shows in
 //! its frame.
 
+use egui::Rect;
 use waraq_behavior::{ColumnWidth, Proposal};
 use waraq_theme::ControlSize;
 use waraq_ui::buttons::Button;
@@ -12,7 +13,6 @@ use waraq_ui::layout_components::{Grid, Row, Stack};
 use waraq_ui::pickers::Select;
 use waraq_ui::primitives::TextRun;
 use waraq_ui::testing::{Frames, kept_measurement_leaves, last_pass_measure_asks, last_pass_text_layouts, trial};
-use egui::Rect;
 
 /// The blend modes of a brush's Mode select.
 const MODES: [&str; 29] = [

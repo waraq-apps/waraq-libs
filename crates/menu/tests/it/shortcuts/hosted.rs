@@ -3,11 +3,11 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
+use serde_json::json;
 use waraq_keymap::{Binding, CommandRef, Platform};
 use waraq_menu::shortcuts::HostedShortcuts;
 use waraq_ui::dialog::{DialogHost, DialogResult};
 use waraq_ui::testing::{Fixture, trial};
-use serde_json::json;
 
 use super::fixture::keymap;
 

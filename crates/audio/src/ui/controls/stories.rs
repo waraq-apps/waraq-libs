@@ -1,11 +1,11 @@
 //! Stories of the mixer controls.
 
 use super::{Fader, PanKnob};
+use egui::Ui;
 use waraq_behavior::PartKey;
 use waraq_ui::runtime::env::Env;
 use waraq_ui::testing::{Drive, Grip, StoryData, StoryOutput, story};
 use waraq_ui::value_drag::Slider;
-use egui::Ui;
 
 const MARKS: &[f64] = &[-96.0, -60.0, -30.0, -18.0, -12.0, -6.0, 0.0, 6.0, 15.0];
 const THIN: &[f64] = &[-96.0, -30.0, -12.0, 0.0, 15.0];

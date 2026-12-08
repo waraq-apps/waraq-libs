@@ -34,6 +34,8 @@ use std::cell::{Cell, RefCell};
 use std::sync::Arc;
 use std::time::Duration;
 
+use egui::{Id, Ui};
+use serde_json::Value;
 use waraq_behavior::edit_history::Step;
 use waraq_behavior::{CancelReason, EditEvent, EditHistory, Mixed};
 use waraq_ui::canvas::{CanvasTool, HandTool, NavigationOptions, PickStep, RasterSource, ToolHost, ViewCommands, ZoomTool, tool_pick};
@@ -52,8 +54,6 @@ use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::runtime::pending::Job;
 use waraq_ui::runtime::words::CommonWords;
 use waraq_ui::sections::{DialogRole, FooterButton};
-use egui::{Id, Ui};
-use serde_json::Value;
 
 use crate::ui::live_preview::settings_hash;
 

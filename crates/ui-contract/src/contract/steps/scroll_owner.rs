@@ -3,8 +3,8 @@
 use crate::contract::cx::CxCore;
 use crate::runtime::egui::repaint;
 use crate::runtime::pass_state;
-use waraq_behavior::{MoveMods, NavMove};
 use egui::{Context, Id, Rect, Vec2};
+use waraq_behavior::{MoveMods, NavMove};
 
 use crate::runtime::egui::LayerId;
 

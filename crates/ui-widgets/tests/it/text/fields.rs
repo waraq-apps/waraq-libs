@@ -1,14 +1,14 @@
 //! Typing runs, submit and escape, undo, completion, the number field and the caret blink.
 
 use super::kit::Rig;
+use egui::{Event, Key, Modifiers};
+use std::ops::Range;
 use waraq_ui::contract::{Bind, Props as _, Show as _};
 use waraq_ui::primitives::{Completer, Completion};
 use waraq_ui::testing::input::key_press;
 use waraq_ui::testing::text::{caret, painted};
 use waraq_ui::testing::trial;
 use waraq_ui::text::{NumberField, TextField};
-use egui::{Event, Key, Modifiers};
-use std::ops::Range;
 
 struct Prefixes;
 

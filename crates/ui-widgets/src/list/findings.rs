@@ -12,11 +12,11 @@ use crate::contract::{
 use crate::primitives::{IconSpec, TextRun, glyph};
 use crate::runtime::env::{Label, WordSet as _};
 use crate::style::{ComponentStyle, IconLook, Stateful, StyleCx, SurfaceLook, TextLook, TypeRole};
+use egui::{Response, Vec2};
+use std::borrow::Cow;
 use waraq_behavior::{DisplayOrder, Flow, IconId, Insets, ItemSource, Metrics, Selection, Sense, SpanLayout};
 use waraq_i18n::Format;
 use waraq_theme::variant::Tone;
-use egui::{Response, Vec2};
-use std::borrow::Cow;
 
 /// How serious a finding is. The glyph's shape differs per severity as well as its colour.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]

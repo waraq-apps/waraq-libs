@@ -1,5 +1,9 @@
 //! The ruler tick rule (`Rulers::ticks`): labelled ticks stay at least `LABEL_STEP_MIN` apart at every zoom.
 
+use egui::{Color32, CornerRadius, Pos2, Rect, Shape, Vec2};
+use std::cell::{Cell, RefCell};
+use std::collections::BTreeSet;
+use std::rc::Rc;
 use waraq_behavior::geometry::{SnapOptions, SnapTargets};
 use waraq_behavior::kurbo::{Point, Rect as DocRect};
 use waraq_behavior::{CancelReason, CanvasView, Mixed, RulerUnits, TickLabels, Ticks};
@@ -13,10 +17,6 @@ use waraq_ui::primitives::{Draw, PaintShape};
 use waraq_ui::runtime::env::UnitKind;
 use waraq_ui::style::StyleColor;
 use waraq_ui::testing::{Fixture, ToolFixture, trial};
-use egui::{Color32, CornerRadius, Pos2, Rect, Shape, Vec2};
-use std::cell::{Cell, RefCell};
-use std::collections::BTreeSet;
-use std::rc::Rc;
 
 /// Screen points per document unit, from far out to deep in.
 const ZOOMS: [f64; 10] = [0.01, 0.0625, 0.25, 1.0 / 3.0, 1.0, 3.7, 16.0, 64.0, 320.0, 3200.0];

@@ -1,6 +1,9 @@
 //! `NamedPresetRow`: F2 on the picker renames a user preset and nothing else; New… opens the name prompt; the Icons
 //! style's Delete deletes only a user preset and its Save opens the prompt under the row.
 
+use egui::{Key, Modifiers};
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_theme::Variant;
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{Bind, Role, ShowContainer as _};
@@ -12,9 +15,6 @@ use waraq_ui::patterns::presets::{
 use waraq_ui::runtime::env::with_env;
 use waraq_ui::sections::{DialogRole, FooterButton};
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Key, Modifiers};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 const LINEAR: u32 = 1;
 const MINE: u32 = 2;

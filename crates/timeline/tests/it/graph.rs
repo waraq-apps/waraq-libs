@@ -3,6 +3,7 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
+use egui::{Key, Modifiers, Rect, vec2};
 use waraq_behavior::Selection;
 use waraq_timeline::ui::{
     GraphCurve, GraphEditor, GraphKey, GraphKeyDrag, GraphKeyMove, GraphLayout, GraphRange, HandleMove, KeyframeId, KeyframeInterpolation,
@@ -13,7 +14,6 @@ use waraq_ui::contract::{Bind, Props as _, Show as _, ShowContainer as _};
 use waraq_ui::menu::{Menu, MenuItem};
 use waraq_ui::testing::pointer::{moved, secondary};
 use waraq_ui::testing::{Fixture, Target, trial};
-use egui::{Key, Modifiers, Rect, vec2};
 
 fn secs(value: f64) -> Tick {
     Tick::from_seconds_f64(value)

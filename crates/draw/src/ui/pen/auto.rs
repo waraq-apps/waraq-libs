@@ -3,11 +3,11 @@
 
 use super::bezier::{BezierHit, BezierOverlay, BezierStyle, EditPath, EditSubpath, HandlesShown, HitMark, PathSelection, paint_mark};
 use super::{PenMode, PenTool};
+use egui::Pos2;
 use waraq_behavior::CanvasView;
 use waraq_keymap::Mods;
 use waraq_ui::primitives::Draw;
 use waraq_ui::style::StyleCx;
-use egui::Pos2;
 
 /// What Auto Add/Delete does to the draft for a press.
 #[derive(Clone, Copy, Debug, PartialEq)]

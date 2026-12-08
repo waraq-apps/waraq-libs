@@ -18,10 +18,10 @@ use crate::testing::pointer::secondary;
 use crate::testing::pointer::{moved, wheel};
 use crate::testing::relations::{above, equals_token, grows_with};
 use crate::testing::{Fixture, MemoRun, last_frame_derived_builds, last_frame_memo_runs, last_pass_memo_key_bytes, trial};
-use waraq_theme::Size;
 use egui::{Rect, Vec2};
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
+use waraq_theme::Size;
 
 /// The slots of the trials: one tool each, labelled Move, Brush, Pencil, Eraser and Clone Stamp.
 const LABELS: [&str; 5] = ["Move", "Brush", "Pencil", "Eraser", "Clone Stamp"];

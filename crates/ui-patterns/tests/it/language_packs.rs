@@ -5,12 +5,12 @@
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
+use egui::vec2;
 use waraq_ui::contract::Role;
 use waraq_ui::patterns::language_packs::{
     BarOffer, BarResponse, BarState, Consent, LanguagePackWords, MissingPackBar, consent, shown, shown_error, shown_lines,
 };
 use waraq_ui::testing::{Fixture, trial};
-use egui::vec2;
 
 const MESSAGE: &str = "Konkani spelling and hyphenation need a Language pack.";
 

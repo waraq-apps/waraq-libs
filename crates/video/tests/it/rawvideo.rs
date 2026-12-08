@@ -2,9 +2,9 @@
 //! reference (oracle; skipped when ffmpeg is absent, a failure with `WARAQ_MEDIA_REQUIRE_ORACLES=1`),
 //! and on bad input.
 
-use waraq_video::rawvideo::{Error, Frame, Kind, Layout, decode, encode};
 use std::path::Path;
 use std::process::Command;
+use waraq_video::rawvideo::{Error, Frame, Kind, Layout, decode, encode};
 
 const LAYOUTS: [Layout; 6] = [Layout::Uyvy, Layout::Yuyv, Layout::Yvyu, Layout::V210, Layout::R210, Layout::R10k];
 

@@ -1,14 +1,14 @@
 //! Along a container's main axis, a child that fills takes the room its siblings leave, those drawn before it and
 //! those drawn after it.
 
+use egui::{Rect, Vec2};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_behavior::ColumnWidth;
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{BodyCx, Gap, Show as _, ShowContainer as _};
 use waraq_ui::layout_components::{Grid, Row, Stack};
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Rect, Vec2};
-use std::cell::Cell;
-use std::rc::Rc;
 
 const TOLERANCE: f32 = 0.5;
 static PANES: [ColumnWidth; 2] = [ColumnWidth::fill(0.5), ColumnWidth::fill(0.5)];

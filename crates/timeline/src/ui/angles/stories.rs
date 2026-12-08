@@ -1,12 +1,12 @@
 //! Multi-camera grid stories.
 
 use super::{AngleCell, AngleGrid};
+use egui::{Ui, vec2};
 use waraq_ui::contract::ShowContainer as _;
 use waraq_ui::layout_components::Stack;
 use waraq_ui::primitives::TextureCache;
 use waraq_ui::testing::pictures::{TEST_CARD_SIZE, test_card};
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, stage_fitting, story};
-use egui::{Ui, vec2};
 
 fn cells() -> Vec<AngleCell> {
     ["1  Wide", "2  Close", "3  Left", "4  Right"].into_iter().map(AngleCell::new).collect()

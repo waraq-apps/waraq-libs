@@ -2,6 +2,9 @@
 //! canvas the dock hides, after the hide delay where there is one, and the list closes with it, choosing nothing. A
 //! button held during a drag that started in the dock still keeps it until release.
 
+use egui::{Event, Pos2, Rect, Sense, pos2, vec2};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_behavior::MotionMode;
 use waraq_ui::contract::{Bind, Entry, Show as _};
 use waraq_ui::pickers::Select;
@@ -11,9 +14,6 @@ use waraq_ui::runtime::overlay::{OpenFilter, any_open};
 use waraq_ui::shell::{AppShell, ScreenMode, Slot};
 use waraq_ui::testing::pointer::{moved, press, release};
 use waraq_ui::testing::{Frames, trial};
-use egui::{Event, Pos2, Rect, Sense, pos2, vec2};
-use std::cell::Cell;
-use std::rc::Rc;
 
 /// On the canvas, away from every strip and from the dock a reveal shows.
 const CANVAS: Pos2 = pos2(300.0, 200.0);

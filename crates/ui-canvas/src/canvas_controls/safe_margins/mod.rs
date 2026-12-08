@@ -8,9 +8,9 @@ use crate::contract::{Access, Common, Component, Cx, MeasureCx, PaintUi, Props a
 use crate::primitives::{PaintShape, StrokeColor, StrokeWidth};
 use crate::runtime::env::Label;
 use crate::style::{ComponentStyle, DataColor, StyleColor, StyleCx};
+use egui::Response;
 use waraq_behavior::kurbo::Rect;
 use waraq_behavior::{Input, Metrics};
-use egui::Response;
 
 /// The style of the safe margins: the line colour and the length of the centre cross.
 #[derive(Clone, Debug, PartialEq, ComponentStyle)]

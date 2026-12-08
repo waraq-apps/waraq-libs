@@ -3,6 +3,7 @@
 //! hidden panels (both sides after Tab, the end after Shift+Tab). In body-only mode Shift+Tab shows the end dock alone,
 //! Tab while it shows shows everything, and the revealed panels' room starts below the bars that cover the body.
 
+use egui::{Event, Key, Modifiers, Rect, Sense, ViewportId, pos2};
 use waraq_ui::contract::{Bind, Show as _};
 use waraq_ui::display::Text;
 use waraq_ui::runtime::env::{PaneEdge, RootEnv, ShellCx, WindowKey};
@@ -11,7 +12,6 @@ use waraq_ui::runtime::frame::{ChromeToggle, request_chrome_toggle};
 use waraq_ui::shell::{AppShell, ScreenMode, Slot};
 use waraq_ui::testing::pointer::moved;
 use waraq_ui::testing::{Frames, trial};
-use egui::{Event, Key, Modifiers, Rect, Sense, ViewportId, pos2};
 
 /// A window whose root lets a bare Tab toggle the chrome, as an app with a document canvas sets it.
 fn window() -> Frames {

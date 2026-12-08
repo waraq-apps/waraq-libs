@@ -1,8 +1,8 @@
 //! Stories of `FamilyCard` in its four states, and of the card list.
 
+use egui::Ui;
 use waraq_ui::contract::ShowCollection as _;
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, show_as_only_item, story};
-use egui::Ui;
 
 use super::{CardData, CardKeys, CardState, FamilyCard, FamilyCards};
 use crate::panel::jobs::Kind;

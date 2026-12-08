@@ -9,10 +9,10 @@ use crate::primitives::sensing::{self, MemberSpec};
 use crate::runtime::access::{self, SetPosition};
 use crate::runtime::env::{ArenaId, Env};
 use crate::style::Flags;
-use waraq_behavior::Sense;
 use egui::{Context, Id, Rect, Ui, ViewportId};
 use std::cell::RefCell;
 use std::collections::HashMap;
+use waraq_behavior::Sense;
 
 /// A member with its id, whether it is enabled, its sense, its item's automation key and what its run prepared.
 type Prepared<K, I> = (Member<K, ()>, Id, bool, Sense, Option<std::sync::Arc<str>>, run::MemberPrep<I>);

@@ -2,11 +2,11 @@
 //!
 //! The colour's own hex field is `waraq_ui::text::HexField`.
 
+use std::borrow::Cow;
 use waraq_behavior::{Caret, Codec, NotAValue};
 use waraq_ui::contract::Bind;
 use waraq_ui::runtime::env::Label;
 use waraq_ui::text::TextField;
-use std::borrow::Cow;
 
 /// The widest text a byte takes, for the field's ideal width.
 const WIDEST: &str = "FF";

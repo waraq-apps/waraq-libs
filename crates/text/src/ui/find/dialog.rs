@@ -3,6 +3,9 @@
 use std::borrow::Cow;
 use std::cell::Cell;
 
+use egui::{Context, Ui};
+use serde::{Deserialize, Serialize};
+use serde_json::{Map, Value};
 use waraq_behavior::{SelectionChange, keyed};
 use waraq_ui::buttons::Button;
 use waraq_ui::choice::Checkbox;
@@ -19,9 +22,6 @@ use waraq_ui::runtime::focus;
 use waraq_ui::sections::{DialogRole, FooterButton};
 use waraq_ui::tabs::{DialogTabLook, Tab, TabStrip};
 use waraq_ui::text::TextField;
-use egui::{Context, Ui};
-use serde::{Deserialize, Serialize};
-use serde_json::{Map, Value};
 
 use super::FindLabels;
 use crate::find::FindOptions;

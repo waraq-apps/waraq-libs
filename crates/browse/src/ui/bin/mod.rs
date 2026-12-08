@@ -31,6 +31,7 @@ use std::hash::Hash;
 use std::num::NonZeroU8;
 use std::sync::Arc;
 
+use egui::{Id, Pos2, Response, Ui, Vec2};
 use waraq_behavior::{ColumnKey, EditEvent, IconId, Mixed, Selection, SelectionChange};
 use waraq_theme::{Srgba, TypeRole};
 use waraq_ui::bars::{Bar, BarKind, BreadcrumbBar};
@@ -51,7 +52,6 @@ use waraq_ui::sections::{DropAction, FooterAction};
 use waraq_ui::style::SurfaceKind;
 use waraq_ui::text::TextField;
 use waraq_ui::tile_grid::{TileBadge, TileStatus, TileZoom, ZoomStep};
-use egui::{Id, Pos2, Response, Ui, Vec2};
 
 use super::freebin::{FreeBinMove, FreePlacement, FreeformCard};
 

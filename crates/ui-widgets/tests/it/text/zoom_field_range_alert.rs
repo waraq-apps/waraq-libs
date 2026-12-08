@@ -2,6 +2,9 @@
 //! applies the nearest end and reports the range for the "A number between ... is required" alert. Off, the field keeps
 //! its rule: zero and negative entries keep the view, and only a cut entry is reported.
 
+use egui::{Key, Modifiers, Pos2, Rect, Vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::CanvasView;
 use waraq_behavior::canvas::zoom;
 use waraq_behavior::kurbo::{Point, Size};
@@ -11,9 +14,6 @@ use waraq_ui::layout_components::Row;
 use waraq_ui::runtime::env::Env;
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui::text::{InvalidZoom, ZoomField};
-use egui::{Key, Modifiers, Pos2, Rect, Vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 /// A document whose zoom range runs from below 1 % to 12800 %.
 const LARGE: Size = Size::new(2000.0, 1500.0);

@@ -1,14 +1,14 @@
 //! `ActiveLook::Inverted`: a selected icon button lies on the `surface.inverse` tile, apart from the soft accent
 //! tile of the default look.
 
+use egui::Color32;
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_behavior::IconId;
 use waraq_ui::buttons::{ActiveLook, IconButton};
 use waraq_ui::contract::{Props as _, Show as _};
 use waraq_ui::runtime::env::{Env, with_env};
 use waraq_ui::testing::{Fixture, trial};
-use egui::Color32;
-use std::cell::Cell;
-use std::rc::Rc;
 
 /// The theme colours the test tells apart: `surface.inverse` and `accent.soft`.
 #[derive(Clone, Copy)]

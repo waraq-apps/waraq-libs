@@ -1,13 +1,13 @@
 //! [`MagneticLassoTool`]: an outline that snaps to the edges the app's [`EdgeTracer`] finds.
 
+use egui::{CornerRadius, Pos2, Rect as ScreenRect, Vec2};
+use kurbo::Point;
+use serde::{Deserialize, Serialize};
 use waraq_behavior::geometry::SelectionOperation;
 use waraq_behavior::{CancelReason, Cursor, CursorBadge, PaintedCursor, PointerGlyph};
 use waraq_keymap::{Key, Mods};
 use waraq_ui::canvas::{CanvasTool, ToolAccess, ToolAction, ToolClaims, ToolContext, ToolKey, ToolPath, ToolPointer};
 use waraq_ui::primitives::{Draw, PaintShape, StrokeWidth, ToolIcon};
-use egui::{CornerRadius, Pos2, Rect as ScreenRect, Vec2};
-use kurbo::Point;
-use serde::{Deserialize, Serialize};
 
 use super::drag::{PressRule, cmd_move_cursor, cursor_over};
 use super::lasso::{DraftKey, draft_command, outline_access};

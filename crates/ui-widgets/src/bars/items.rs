@@ -12,10 +12,10 @@ use crate::primitives::IconSpec;
 use crate::runtime::commands::{CommandRef, ResolvedCommand};
 use crate::runtime::env::Label;
 use crate::style::{ComponentStyle, FocusLook, GlyphRole, StyleCx};
+use egui::{Rect, Response, Vec2, pos2};
 use waraq_behavior::fit::{FitItem, FitKeep, fit_items};
 use waraq_behavior::{Axis, IconId, Metrics, NavShape, PartKey, PartRef, Proposal, Roving, Sense};
 use waraq_theme::{Flags, Variant};
-use egui::{Rect, Response, Vec2, pos2};
 
 const ITEM: PartKey = PartKey::new("item");
 const MORE: PartKey = PartKey::new("more");

@@ -6,6 +6,8 @@ use super::channels::{channel_step, finite, primary, settled, spoken};
 use super::disc::nearest_within;
 use super::ramp::Gamut;
 use crate::AreaMode;
+use egui::{Color32, Mesh, Pos2, Rect, Response, Vec2, vec2};
+use std::f32::consts::{SQRT_2, TAU};
 use waraq_behavior::nav::{NavShape, Roving};
 use waraq_behavior::{HitLevel, HitPriority, HitShape, Metrics, Mixed, NavMove, PartKey, PressPhase, Sense};
 use waraq_theme::{ColorModel, HsbModel, ModelValues, Srgba};
@@ -18,8 +20,6 @@ use waraq_ui::runtime::commands::FireSource;
 use waraq_ui::runtime::env::Label;
 use waraq_ui::runtime::focus::{ActivateKeys, FocusShape, KeepKeys, KeyUse};
 use waraq_ui::style::{ComponentStyle, FocusLook, MarkerLook, StyleColor, StyleCx};
-use egui::{Color32, Mesh, Pos2, Rect, Response, Vec2, vec2};
-use std::f32::consts::{SQRT_2, TAU};
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

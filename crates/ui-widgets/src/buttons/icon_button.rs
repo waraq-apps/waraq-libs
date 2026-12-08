@@ -8,13 +8,13 @@ use crate::primitives::{Draw, IconSpec, PaintShape, StrokeWidth};
 use crate::runtime::commands::{CommandRef, ResolvedCommand};
 use crate::runtime::env::Label;
 use crate::style::{ComponentStyle, FocusLook, IconLook, StyleColor, StyleCx, SurfaceLook};
+use egui::{Pos2, Vec2};
 use waraq_behavior::{Metrics, PointerButton, PressPhase, Sense};
 use waraq_i18n::Direction;
 use waraq_theme::{
     Stateful, States, Variant,
     variant::{Emphasis, Tone},
 };
-use egui::{Pos2, Vec2};
 
 const OVER_PICTURE_LOOK: waraq_theme::CustomVariant =
     waraq_theme::CustomVariant::new::<IconButtonStyleKey>("waraq_ui.over-picture", over_picture_look);

@@ -1,5 +1,6 @@
 //! [`ConnectorBar`]: the connector part of an options bar.
 
+use egui::{Rect, Response, Ui};
 use waraq_behavior::{IconId, Mixed};
 use waraq_ui::choice::Segmented;
 use waraq_ui::contract::{Bind, Entry, Outcome, Show as _, ShowContainer as _};
@@ -8,7 +9,6 @@ use waraq_ui::layout_components::Row;
 use waraq_ui::pickers::Select;
 use waraq_ui::primitives::ContentPainterCx;
 use waraq_ui::runtime::env::Env;
-use egui::{Rect, Response, Ui};
 
 use super::words::ConnectorBarWords;
 use crate::geometry::connector::Routing;

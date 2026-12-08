@@ -22,10 +22,10 @@ pub(crate) mod list;
 pub(crate) mod stories;
 
 pub use badge::StatusBadge;
-/// The link types the dialog's rows, candidates and file access are made of, for a host that names them here.
-pub use waraq_docpath::links::{Candidate, CandidateProblem, FileInfo, FolderEntry, Link, LinkFiles, LinkIdentity};
 pub use dialog::{
     CandidateChecker, RelinkCriterion, RelinkDialog, RelinkFlow, RelinkLayout, RelinkOptions, RelinkOutcome, RelinkRequest, RelinkRow,
     RelinkSearchLine, RelinkWords,
 };
 pub use list::{LinkFilter, LinkList, LinkListEvent, LinkListOutput, LinkListSettings, LinkListState, LinkListWords, LinkSort};
+/// The link types the dialog's rows, candidates and file access are made of, for a host that names them here.
+pub use waraq_docpath::links::{Candidate, CandidateProblem, FileInfo, FolderEntry, Link, LinkFiles, LinkIdentity};

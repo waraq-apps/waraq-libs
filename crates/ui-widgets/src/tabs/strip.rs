@@ -30,15 +30,15 @@ use crate::primitives::{PaintShape, StrokeWidth};
 use crate::runtime::commands::FireSource;
 use crate::runtime::env::Label;
 use crate::style::{ComponentStyle, FocusLook, StyleColor, StyleCx};
+use egui::{Id, Pos2, Rect, Response, Vec2};
+use std::cell::RefCell;
+use std::hash::Hash;
+use std::sync::{Arc, Mutex, PoisonError};
 use waraq_behavior::fit::{FitItem, fit_items};
 use waraq_behavior::{
     Flow, HitLevel, HitPriority, IconId, Insets, ItemLayout, ItemSource, Metrics, NavShape, PartKey, PressPhase, ScrollPos, Selection,
     SelectionChange, Sense,
 };
-use egui::{Id, Pos2, Rect, Response, Vec2};
-use std::cell::RefCell;
-use std::hash::Hash;
-use std::sync::{Arc, Mutex, PoisonError};
 
 const OVERFLOW: PartKey = PartKey::new("overflow");
 

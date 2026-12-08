@@ -5,6 +5,7 @@
 
 use std::sync::Arc;
 
+use egui::{CornerRadius, Pos2, Rect, Vec2};
 use waraq_behavior::geometry::{Constraint, SnapKind, SnapKinds};
 use waraq_behavior::kurbo::Point;
 use waraq_behavior::{CancelReason, CanvasView, Cursor, CursorIcon, EditEvent, GestureId, IconId, Mixed, PaintedCursor, PointerGlyph};
@@ -14,7 +15,6 @@ use waraq_ui::contract::{Bind, Show as _};
 use waraq_ui::patterns::form_dialogs::{Param, ParamDialog, ParamKind};
 use waraq_ui::primitives::{Draw, PaintShape, StrokeWidth};
 use waraq_ui::runtime::env::Env;
-use egui::{CornerRadius, Pos2, Rect, Vec2};
 
 use super::perspective_crop::{
     PerspectiveCropOutput, PerspectiveCropQuad, PerspectiveQuad, grid_color, grid_lines, grid_step, grid_steps, is_valid, ordered,

@@ -1,10 +1,10 @@
 //! Stories of the Blur Gallery's pins and the panel of the selected pin.
 
+use egui::{Ui, vec2};
 use waraq_ui::canvas::RasterSource as _;
 use waraq_ui::contract::{Show as _, Validity};
 use waraq_ui::runtime::env::Message;
 use waraq_ui::testing::{Drive, Grip, StoryData, StoryOutput, story};
-use egui::{Ui, vec2};
 
 use super::overlay::PIN;
 use super::{BlurKind, BlurPin, BlurPins, BlurPinsOverlay, BlurPinsPanel, IrisShape, TiltBand};

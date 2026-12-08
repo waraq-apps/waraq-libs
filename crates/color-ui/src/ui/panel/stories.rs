@@ -2,9 +2,9 @@
 
 use super::{ColorPanel, ColorPanelLayout, ColorPanelMode, ColorPanelRamp, ColorPanelShown, ColorPanelState, TintRow};
 use crate::ui::Gamut;
+use egui::Ui;
 use waraq_theme::Srgba;
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
 
 /// A foreground that is not a web colour and not printable, over a white background.
 const COLORS: [Srgba; 2] = [Srgba::rgb(0.07, 0.65, 0.58), Srgba::rgb(1.0, 1.0, 1.0)];

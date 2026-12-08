@@ -1,12 +1,12 @@
 //! Offset handles over a closed outline.
 
 use super::{HANDLE, OffsetHandle, OffsetHandles, OffsetMark, OffsetPlace};
+use egui::{Color32, Ui, vec2};
 use waraq_behavior::kurbo::{BezPath, Point};
 use waraq_ui::canvas::RasterSource as _;
 use waraq_ui::contract::Show as _;
 use waraq_ui::testing::canvas_story::{OUTLINE, StoryDocument, StoryPicture, StoryShape, on_picture, paint_shapes};
 use waraq_ui::testing::{Drive, Grip, StoryData, StoryOutput, story};
-use egui::{Color32, Ui, vec2};
 
 const OUTLINE_POINTS: [Point; 4] = [Point::new(320.0, 100.0), Point::new(450.0, 200.0), Point::new(320.0, 300.0), Point::new(190.0, 200.0)];
 

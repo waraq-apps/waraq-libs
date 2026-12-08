@@ -2,9 +2,9 @@
 
 use super::AgentsPage;
 use crate::agents::{AgentLinkStatus, LinkProblem};
+use egui::Ui;
 use waraq_ui::patterns::preferences::SettingsDraft;
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
 
 fn draft() -> SettingsDraft {
     let mut draft = SettingsDraft::default();

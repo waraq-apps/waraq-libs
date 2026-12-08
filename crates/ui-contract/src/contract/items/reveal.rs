@@ -6,9 +6,9 @@ use crate::contract::Collection;
 use crate::runtime::env::{Env, EnvView};
 use crate::runtime::lazy;
 use crate::runtime::memory::MemoryStage;
-use waraq_behavior::{ItemLayout, Proposal, ScrollPos};
 use egui::{Id, Rect, Ui, Vec2};
 use std::sync::Arc;
+use waraq_behavior::{ItemLayout, Proposal, ScrollPos};
 
 impl<C: Collection> ItemsHooks<'_, '_, C> {
     /// The item the collection was asked to reveal (`Collection::reveal`, a one-shot request of the pass): the lead

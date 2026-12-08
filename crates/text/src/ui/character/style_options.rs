@@ -1,6 +1,7 @@
 //! `TextStyleOptions`: the body of the Character Style and Paragraph Style options dialogs, a name and one include
 //! check with a field per row.
 
+use egui::{Response, Ui};
 use waraq_behavior::{EditEvent, IconId, Mixed};
 use waraq_theme::Srgba;
 use waraq_ui::buttons::IconButton;
@@ -14,7 +15,6 @@ use waraq_ui::layout_components::{Grid, Row, Stack};
 use waraq_ui::patterns::form_dialogs::HostRequests;
 use waraq_ui::runtime::env::{Env, Label, WordTemplate};
 use waraq_ui::text::TextField;
-use egui::{Response, Ui};
 
 use super::paragraph::{INDENT_RANGE, SPACE_RANGE};
 use super::rows::{

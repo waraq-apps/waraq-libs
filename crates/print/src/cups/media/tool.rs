@@ -1,7 +1,7 @@
 use super::{Destination, IppMedia, MediaCatalog, Server, destination_path, ipp_size_range};
-use waraq_plist::Value;
 use std::path::Path;
 use std::process::Command;
+use waraq_plist::Value;
 
 #[cfg(unix)]
 const MEDIA_REQUEST: &str = r#"

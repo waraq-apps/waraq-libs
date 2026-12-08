@@ -1,12 +1,12 @@
 //! Caps Lock swaps the painting cursor (photowaraq#16830): Precise shows the brush-tip circle, the other settings the
 //! crosshair, and Caps Lock off gives the setting's own cursor back.
 
+use egui::{Rect, pos2};
 use waraq_behavior::kurbo::Point;
 use waraq_behavior::{CanvasView, Cursor, PaintedCursor};
 use waraq_ui::canvas::ToolContext;
 use waraq_ui::canvas_controls::brush::{BrushCursor, BrushCursorOptions, BrushTip, BrushTipOutline, PaintingCursor};
 use waraq_ui::testing::trial;
-use egui::{Rect, pos2};
 
 const SETTINGS: [PaintingCursor; 4] =
     [PaintingCursor::Standard, PaintingCursor::Precise, PaintingCursor::NormalBrushTip, PaintingCursor::FullSizeBrushTip];

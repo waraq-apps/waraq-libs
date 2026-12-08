@@ -1,5 +1,6 @@
 //! The Marker dialog: the draft it edits, its result and the dialog itself.
 
+use egui::{Color32, Ui};
 use waraq_behavior::IconId;
 use waraq_theme::variant::Tone;
 use waraq_ui::buttons::IconButton;
@@ -15,7 +16,6 @@ use waraq_ui::runtime::env::Env;
 use waraq_ui::runtime::open::{OpenRequest, request_open};
 use waraq_ui::sections::{DialogRole, FooterButton, GroupBox};
 use waraq_ui::text::TextField;
-use egui::{Color32, Ui};
 
 use std::sync::Arc;
 

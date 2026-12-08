@@ -3,6 +3,10 @@
 //! it is neither maximized nor full screen; a `Window` mount puts its grips on the window's edges; a double click on the
 //! move band is reported once.
 
+use egui::viewport::ResizeDirection;
+use egui::{Event, Pos2, Rect, Response, Ui, Vec2, ViewportCommand, ViewportInfo, pos2, vec2};
+use std::cell::{Cell, RefCell};
+use std::sync::Arc;
 use waraq_behavior::{Cursor, CursorIcon};
 use waraq_host::target::{Backend, Os, ShellInfo, WindowChrome, WindowInfo, WindowKind};
 use waraq_ui::contract::overlay::Resize;
@@ -21,10 +25,6 @@ use waraq_ui::testing::windows::FakeSystem;
 use waraq_ui_test_kit::contract::{PlainStyle, Probe, Seen};
 use waraq_ui_test_kit::windows::Windows;
 use waraq_window::policy::{Desktop, DesktopKind, Runtime, TitleBarPref};
-use egui::viewport::ResizeDirection;
-use egui::{Event, Pos2, Rect, Response, Ui, Vec2, ViewportCommand, ViewportInfo, pos2, vec2};
-use std::cell::{Cell, RefCell};
-use std::sync::Arc;
 
 const HEADER: Vec2 = Vec2::new(100.0, 24.0);
 /// The size of the root window in the windows kit.

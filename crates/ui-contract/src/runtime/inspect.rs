@@ -7,10 +7,10 @@ use crate::runtime::egui::areas::Layer;
 use crate::runtime::egui::sizing::{Rerun, request_discard};
 use crate::runtime::reads::{self, BindKey};
 use crate::runtime::{focus, measure, pass_state, pointer};
-use waraq_behavior::PartRef;
-use waraq_keymap::CommandRef;
 use egui::{Context, Id, IdMap, IdSet, Rect, Ui};
 use std::sync::Arc;
+use waraq_behavior::PartRef;
+use waraq_keymap::CommandRef;
 
 /// A rule a component broke that the pipeline reports instead of panicking.
 #[doc(hidden)]

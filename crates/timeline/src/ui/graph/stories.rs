@@ -6,11 +6,11 @@ use crate::time::{Tick, TimeView};
 use crate::timecode::TimeFormat;
 use crate::ui::keyframes::{KeyframeId, KeyframeInterpolation};
 use crate::ui::view::TimelineView;
+use egui::{Color32, Ui};
 use waraq_behavior::{Mixed, Selection};
 use waraq_ui::contract::{Bind, Show as _, ShowContainer as _, Validity};
 use waraq_ui::runtime::env::Message;
 use waraq_ui::testing::{Drive, Fixture, StoryData, StoryOutput, story};
-use egui::{Color32, Ui};
 
 /// Seconds between a curve's samples.
 const SAMPLE_STEP: f64 = 0.05;

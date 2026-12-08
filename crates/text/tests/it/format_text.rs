@@ -3,6 +3,7 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
+use egui::{Key, Modifiers};
 use waraq_behavior::EditEvent;
 use waraq_text::ui::character::{CharacterChange, CharacterValues, FormatControl, FormatText, FormatTextChange, LineSpacing, ParagraphValues};
 use waraq_ui::contract::ShowContainer as _;
@@ -10,7 +11,6 @@ use waraq_ui::contract::tooltip::DELAY;
 use waraq_ui::runtime::env::Label;
 use waraq_ui::testing::pointer::moved;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Key, Modifiers};
 
 const BOLD_REASON: &str = "The font has no bold face";
 const LINE_REASON: &str = "Added text keeps its own line spacing";
@@ -156,10 +156,10 @@ fn the_size_field_reads_mixed_in_a_272_point_pane() {
 /// group spans the room, so the font field that fills it is inside the group and not cut at its edge.
 #[trial]
 fn the_font_field_stays_inside_the_panel_in_a_measured_container() {
+    use egui::{Rect, Vec2};
     use waraq_behavior::Proposal;
     use waraq_ui::contract::Props as _;
     use waraq_ui::layout_components::Stack;
-    use egui::{Rect, Vec2};
 
     const WIDTH: f32 = 290.0;
     const EDGE: f32 = 0.5;

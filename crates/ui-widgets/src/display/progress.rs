@@ -3,10 +3,10 @@
 use crate::contract::{Access, Animate as _, Common, Component, Cx, MeasureCx, Numeric, PaintUi, Role, Styled as _, WordSetCx as _};
 use crate::primitives::{PaintShape, StrokeWidth};
 use crate::style::{ComponentStyle, Flags, StyleColor, StyleCx, TrackLook};
+use egui::{CornerRadius, Rect, Response, Vec2};
 use waraq_behavior::{Flow, Metrics, Sense};
 use waraq_theme::variant::{Emphasis, Tone};
 use waraq_theme::{Stateful, Variant};
-use egui::{CornerRadius, Rect, Response, Vec2};
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

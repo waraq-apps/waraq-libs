@@ -3,6 +3,7 @@
 //!
 //! The pictures come from a `FakeThumbSource`; nothing decodes, spawns a thread or polls on a timer.
 
+use egui::{Ui, Vec2};
 use waraq_behavior::{ColumnKey, ColumnWidth, IconId, Selection};
 use waraq_theme::Srgba;
 use waraq_theme::variant::Tone;
@@ -12,7 +13,6 @@ use waraq_ui::primitives::textures::{FakeThumbSource, ThumbnailOptions, Thumbnai
 use waraq_ui::sections::FooterAction;
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
 use waraq_ui::tile_grid::{BadgeKind, BadgeSlot, TileBadge, TileStatus};
-use egui::{Ui, Vec2};
 
 use super::{BinEntry, BinItem, BinModel, BinState, BinView, MediaBin};
 use crate::ui::freebin::FreeformCard;

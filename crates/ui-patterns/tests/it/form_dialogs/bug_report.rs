@@ -1,12 +1,12 @@
 //! The report dialog files a single request and lets the reporter change consent after a failed attempt.
 
-use waraq_ui::dialog::{DialogHost, DialogResult, HeldOk, StackDialog};
-use waraq_ui::patterns::form_dialogs::{BugReportDialog, BugReportKind, RuntimeDiagnostics};
-use waraq_ui::testing::{Fixture, access, trial};
 use egui::{Key, Modifiers};
 use serde_json::json;
 use std::cell::RefCell;
 use std::rc::Rc;
+use waraq_ui::dialog::{DialogHost, DialogResult, HeldOk, StackDialog};
+use waraq_ui::patterns::form_dialogs::{BugReportDialog, BugReportKind, RuntimeDiagnostics};
+use waraq_ui::testing::{Fixture, access, trial};
 
 #[trial]
 fn a_failed_submission_keeps_the_description_and_lets_the_reporter_retry_with_details() {

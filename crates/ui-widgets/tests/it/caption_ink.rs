@@ -1,14 +1,14 @@
 //! `CaptionInk`: a field's caption in the muted ink by default and in the faint ink under `CaptionInk::Faint`, so a
 //! readout's captions stand back from its values (FilmWaraq's Info panel).
 
+use egui::{Color32, Rect, Vec2};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_ui::contract::{CaptionInk, Props as _, ShowContainer as _};
 use waraq_ui::display::Text;
 use waraq_ui::form::Field;
 use waraq_ui::runtime::env::{Env, with_env};
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Color32, Rect, Vec2};
-use std::cell::Cell;
-use std::rc::Rc;
 
 #[trial]
 fn a_faint_caption_paints_in_the_faint_ink_and_a_plain_one_in_the_muted() {

@@ -1,14 +1,14 @@
 //! A link opens its URL in the same tab on a plain click and in a new tab on a click with a modifier held, as a
 //! middle click does.
 
+use egui::{Key, Modifiers, Rect, pos2, vec2};
+use std::cell::Cell;
 use waraq_ui::buttons::Link;
 use waraq_ui::contract::{Role, Show as _};
 use waraq_ui::display::{Shade, Text};
 use waraq_ui::testing::focus::{egui_focused, key_release};
 use waraq_ui::testing::layout::in_region;
 use waraq_ui::testing::{Frames, input, pointer, trial};
-use egui::{Key, Modifiers, Rect, pos2, vec2};
-use std::cell::Cell;
 
 #[trial]
 fn a_modified_click_opens_the_link_in_a_new_tab() {

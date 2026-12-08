@@ -1,14 +1,14 @@
 //! Waveform reduction and the direction of a drag.
 
+use egui::{Rect, Shape, vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::EditEvent;
 use waraq_timeline::ui::{TimelineView, WaveData, WaveformStrip};
 use waraq_timeline::{FrameRate, Tick, TimeFormat, TimeView};
 use waraq_ui::contract::{Bind, Show as _, ShowContainer as _};
 use waraq_ui::runtime::drag::{self, DragPreview};
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Rect, Shape, vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 #[derive(Clone)]
 struct Payload;

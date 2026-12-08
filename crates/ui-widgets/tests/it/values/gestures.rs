@@ -2,14 +2,14 @@
 //! reset is one `Set`, a read-only component refuses edits and a composite adopts its children's edits.
 
 use super::kit::{APP_VALUE, AT, HELD, PlainStyle, Scrub, near};
+use egui::{Modifiers, Pos2, Ui, Vec2};
+use std::cell::RefCell;
 use waraq_behavior::{EditEvent, Mixed, Sense};
 use waraq_ui::buttons::ToggleButton;
 use waraq_ui::contract::{Bind, BindMut, Common, Component, Cx, Edit as _, EditResponse, MeasureCx, PaintUi, Props as _, Role, Show as _};
 use waraq_ui::style::StyleCx;
 use waraq_ui::testing::pointer::{moved, press, release};
 use waraq_ui::testing::{Frames, trial};
-use egui::{Modifiers, Pos2, Ui, Vec2};
-use std::cell::RefCell;
 
 fn start() -> Pos2 {
     Pos2::new(AT.left() + 10.0, AT.center().y)

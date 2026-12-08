@@ -1,5 +1,9 @@
 //! `path_runs` and `line_run`: the screen polylines a path outline is stroked from, and how a closed one is stroked.
 
+use egui::epaint::{ColorMode, Mesh, TessellationOptions, Tessellator};
+use egui::{Color32, Pos2, Rect, Shape, vec2};
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_behavior::CanvasView;
 use waraq_behavior::kurbo::{BezPath, Point, Rect as DocRect, Shape as _, Size};
 use waraq_ui::canvas::Canvas;
@@ -7,10 +11,6 @@ use waraq_ui::canvas_controls::{HoverOutline, HoverShape, Marquee, MarqueeLook, 
 use waraq_ui::contract::{Show as _, ShowContainer as _};
 use waraq_ui::style::DataColor;
 use waraq_ui::testing::{Fixture, trial};
-use egui::epaint::{ColorMode, Mesh, TessellationOptions, Tessellator};
-use egui::{Color32, Pos2, Rect, Shape, vec2};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 fn view() -> CanvasView {
     CanvasView::new(Rect::from_min_size(Pos2::ZERO, vec2(400.0, 300.0)), Point::new(200.0, 150.0), 1.0)

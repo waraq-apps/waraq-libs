@@ -1,13 +1,13 @@
 //! The edit menu of a text row in a modal form dialog follows that row: Cut, Copy and Delete with its selection, Select
 //! All unless all its text is selected, Paste and, after typing, Undo.
 
+use egui::{Key, Modifiers};
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_ui::contract::Bind;
 use waraq_ui::dialog::DialogHost;
 use waraq_ui::patterns::form_dialogs::{DialogFields, HostedParamDialog, Param, ParamDialog, ParamKind};
 use waraq_ui::testing::{Fixture, pointer, trial};
-use egui::{Key, Modifiers};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 /// A dialog with two text rows, Find holding "cat" and Change holding "dog", with the focus in Find.
 struct Rig {

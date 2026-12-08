@@ -6,9 +6,9 @@ use crate::contract::{BindMut, Component, ValueOf};
 use crate::runtime::commands::{CommandKind, ResolvedCommand};
 use crate::runtime::memory::MemoryStage;
 use crate::runtime::motion::StateTweens;
-use waraq_behavior::{CancelReason, EditEvent, Gesture, Mixed, Value};
 use egui::{Context, Id};
 use std::sync::Arc;
+use waraq_behavior::{CancelReason, EditEvent, Gesture, Mixed, Value};
 
 /// What a component showed last pass, in one shown slot under its id: the shown copy of its value, the
 /// `(hovered, focus_visible)` that `PartsCx::hovered` and `focus_visible` read, and its eased

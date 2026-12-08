@@ -2,12 +2,12 @@
 //! there first, so Cut, Copy, Delete and Select All read that field's selection, and the pick or Escape gives the focus
 //! back to it.
 
-use waraq_ui::contract::{Bind, Show as _};
-use waraq_ui::testing::{Fixture, pointer, trial};
-use waraq_ui::text::TextField;
 use egui::{Id, Key, Modifiers};
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
+use waraq_ui::contract::{Bind, Show as _};
+use waraq_ui::testing::{Fixture, pointer, trial};
+use waraq_ui::text::TextField;
 
 /// Two fields, Find holding "cat" and Change holding "dog", with the focus in Find.
 struct Rig {

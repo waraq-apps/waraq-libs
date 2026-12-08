@@ -1,5 +1,8 @@
 //! Drag and drop (8.4): the session, drop targets, the operation, cancel and the ghost layer's preview.
 
+use egui::{Pos2, Rect, Response, Shape, Ui, Vec2, ViewportBuilder, ViewportId, ViewportInfo};
+use std::cell::{Cell, RefCell};
+use std::sync::Arc;
 use waraq_behavior::{DropOperation, PartKey, PressCancel, PressPhase};
 use waraq_host::target::ShellInfo;
 use waraq_ui::contract::{
@@ -14,9 +17,6 @@ use waraq_ui::testing::pointer::{gone, moved, press, release};
 use waraq_ui::testing::windows::FakeSystem;
 use waraq_ui::testing::{Frames, trial};
 use waraq_ui_test_kit::windows::{FilesOver, Windows};
-use egui::{Pos2, Rect, Response, Shape, Ui, Vec2, ViewportBuilder, ViewportId, ViewportInfo};
-use std::cell::{Cell, RefCell};
-use std::sync::Arc;
 
 const GRIP: PartKey = PartKey::new("grip");
 

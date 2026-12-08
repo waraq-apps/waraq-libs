@@ -4,12 +4,12 @@
 use super::xml::{child, child_text};
 use super::{Marker, MarkerKind, referred, spend, warning};
 use crate::Result;
-use waraq_timeline::report::Report;
-use waraq_timeline::time::Tick;
 use roxmltree::{Node, NodeId};
 use serde_json::Value;
 use std::collections::hash_map::Entry;
 use std::collections::{BTreeMap, HashMap};
+use waraq_timeline::report::Report;
+use waraq_timeline::time::Tick;
 
 const MAX_MARKERS: usize = 10_000;
 const MAX_RECORD_BYTES: usize = 64 * 1024;

@@ -8,6 +8,7 @@
 #[cfg(feature = "suite")]
 pub(crate) mod stories;
 
+use egui::{Color32, Id, Response, Ui, Vec2};
 use waraq_behavior::{CancelReason, Cursor, IconId, PaintedCursor};
 use waraq_theme::Srgba;
 use waraq_ui::buttons::ToggleButton;
@@ -18,7 +19,6 @@ use waraq_ui::layout_components::Row;
 use waraq_ui::primitives::{Draw, IconSpec};
 use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::style::{DataColor, TypeRole};
-use egui::{Color32, Id, Response, Ui, Vec2};
 
 use super::AdjustWords;
 

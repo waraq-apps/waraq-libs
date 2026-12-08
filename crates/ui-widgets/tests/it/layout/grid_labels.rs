@@ -1,5 +1,8 @@
 //! The glyph labels beside the fields of one grid column share a width.
 
+use egui::{Rect, Ui};
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_behavior::ColumnWidth;
 use waraq_ui::contract::{Bind, Entry, GlyphLabel, LabelKind, Show as _, ShowContainer as _, SideLabel};
 use waraq_ui::display::Text;
@@ -8,9 +11,6 @@ use waraq_ui::layout_components::{Grid, Stack};
 use waraq_ui::pickers::Select;
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui::text::NumberField;
-use egui::{Rect, Ui};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 /// A column sized by its cells, then one that fills the rest.
 static COLUMNS: [ColumnWidth; 2] = [ColumnWidth::Content, ColumnWidth::fill(1.0)];

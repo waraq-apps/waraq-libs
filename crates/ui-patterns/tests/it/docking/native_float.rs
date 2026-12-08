@@ -2,6 +2,8 @@
 //! palettes yield to the open menu, and shows once the menu is gone.
 
 use super::Numbered;
+use egui::{Event, Key, Modifiers, Pos2, Rect, Ui, ViewportCommand, ViewportId, ViewportInfo};
+use std::sync::Arc;
 use waraq_behavior::dock::{Layout, Node, Permissions, Workspace};
 use waraq_host::target::{Caps, Os, ShellInfo};
 use waraq_ui::contract::{Bind, BodyCx, Role, Tracked};
@@ -14,8 +16,6 @@ use waraq_ui::testing::pointer::{moved, press, release, secondary};
 use waraq_ui::testing::trial;
 use waraq_ui::testing::windows::FakeSystem;
 use waraq_ui_test_kit::windows::Windows;
-use egui::{Event, Key, Modifiers, Pos2, Rect, Ui, ViewportCommand, ViewportId, ViewportInfo};
-use std::sync::Arc;
 
 const FLOATED: usize = 1;
 const LEFT: usize = 2;

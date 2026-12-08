@@ -2,9 +2,9 @@
 
 use crate::runtime::layout_memory;
 use crate::runtime::memory::sub;
+use egui::{Id, Ui, Vec2};
 use waraq_behavior::{Flow, LabelColumn, LabelPlacement};
 use waraq_theme::ControlSize;
-use egui::{Id, Ui, Vec2};
 
 /// Places a label of `label` size with baseline `label_baseline` and the control of `size` of the row `id` in `flow`'s
 /// rect. The label's baseline follows the control baseline `record_control_baseline` stored last pass. On the row's

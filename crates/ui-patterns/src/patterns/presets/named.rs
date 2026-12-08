@@ -29,11 +29,11 @@ use crate::runtime::env::{Env, Label, Message};
 use crate::runtime::focus::{self, FocusTarget};
 use crate::runtime::words::CommonWords;
 use crate::text::TextField;
-use waraq_behavior::{IconId, Value};
-use waraq_theme::Variant;
 use egui::{Response, Ui};
 use std::hash::Hash;
 use std::sync::Arc;
+use waraq_behavior::{IconId, Value};
+use waraq_theme::Variant;
 
 /// The commands of a row, run on the row that holds the focus: its menu rows, its buttons and the chords the keymap
 /// binds (F2 renames). The row reports each as the event of the same name.

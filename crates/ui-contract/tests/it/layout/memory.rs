@@ -1,6 +1,11 @@
 //! `LayoutMemory`: the tolerance rule, size tweens and the check of a kept transcript.
 
 use super::fill::{Held, scrolled_fixture};
+use egui::{Pos2, Rect, Ui, Vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
+use std::sync::Arc;
+use std::sync::atomic::{AtomicUsize, Ordering};
 use waraq_behavior::ColumnWidth;
 use waraq_ui::contract::{
     Bind, BindMut, Common, Component, ContainerProps, Cx, Edit as _, EditResponse, MeasureCx, Pages, PlainData, Props as _, Role, Scroll, Show as _,
@@ -13,11 +18,6 @@ use waraq_ui::testing::layout::{Block, body, in_region, measured_block};
 use waraq_ui::testing::{Frames, last_pass_measuring_runs, pointer, trial};
 use waraq_ui_test_kit::body::Slab;
 use waraq_ui_test_kit::contract::{Panel, PlainStyle, Probe, Seen};
-use egui::{Pos2, Rect, Ui, Vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
-use std::sync::Arc;
-use std::sync::atomic::{AtomicUsize, Ordering};
 
 static COLUMNS: [ColumnWidth; 2] = [ColumnWidth::Content, ColumnWidth::Content];
 
@@ -132,9 +132,9 @@ fn a_discard_asked_by_a_block_shows_in_will_rerun_in_the_same_pass() {
 /// the parent's kept transcript on every other frame.
 #[trial]
 fn hosted_measurements_do_not_invalidate_the_enclosing_transcript() {
+    use egui::Id;
     use waraq_behavior::Proposal;
     use waraq_ui::primitives::HostStyle;
-    use egui::Id;
 
     let mut frames = Frames::new();
     let show = |ui: &mut Ui| {

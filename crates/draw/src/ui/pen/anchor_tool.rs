@@ -3,11 +3,11 @@
 
 use super::tool::ICON_BOX;
 use super::{PathTool, PenTool};
+use egui::Vec2;
 use waraq_behavior::{CancelReason, Cursor, CursorBadge, CursorIcon, PaintedCursor, PointerButton};
 use waraq_keymap::Mods;
 use waraq_ui::canvas::{CanvasTool, ToolAccess, ToolAction, ToolClaims, ToolContext, ToolKey, ToolPath, ToolPointer};
 use waraq_ui::primitives::{Draw, ToolIcon};
-use egui::Vec2;
 
 /// The apex of the Convert Point icon's caret, in the units of the icon's box.
 const CONVERT_TIP: Vec2 = Vec2::new(ICON_BOX / 2.0, 5.5);

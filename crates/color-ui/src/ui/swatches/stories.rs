@@ -2,6 +2,7 @@
 
 use super::{SwatchKey, SwatchLibrary, SwatchesPanel, SwatchesState};
 use crate::palette::{SwatchColor, SwatchEntry, SwatchGroup, SwatchPaint};
+use egui::{Rect, Ui};
 use waraq_theme::Srgba;
 use waraq_ui::choice::SwatchFace;
 use waraq_ui::contract::Show as _;
@@ -9,7 +10,6 @@ use waraq_ui::display::Text;
 use waraq_ui::patterns::presets::ThumbInfo;
 use waraq_ui::primitives::{ContentPainterCx, IconSpec};
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::{Rect, Ui};
 
 /// The panel over a library and state kept in the story's data; the reported edits run on the library, so the story stays
 /// interactive.

@@ -5,6 +5,7 @@ use std::borrow::Cow;
 use std::cell::RefCell;
 use std::rc::Rc;
 
+use egui::{Key, Modifiers, Vec2};
 use waraq_behavior::EditEvent;
 use waraq_imaging::layer_style::{
     EffectField, EffectId, EffectInstance, EffectKind, EffectSpec, FieldKind, FieldUnit, LayerStyle, LayerStyleDraft, LayerStylePage, StyleParams,
@@ -16,7 +17,6 @@ use waraq_ui::patterns::presets::{PresetFns, PresetRow, PresetSource};
 use waraq_ui::testing::access::{NodeKey, name};
 use waraq_ui::testing::focus::AccessActionKind;
 use waraq_ui::testing::{Fixture, Target, pointer, trial};
-use egui::{Key, Modifiers, Vec2};
 
 /// The room the dialog is shown in: tall enough for the longest effect page.
 const ROOM: Vec2 = Vec2::new(900.0, 1400.0);

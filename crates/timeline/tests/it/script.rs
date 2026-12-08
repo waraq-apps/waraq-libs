@@ -4,6 +4,7 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
+use egui::{Modifiers, Pos2, Rect, Vec2, pos2, vec2};
 use waraq_timeline::ui::{
     LinedScript, ScriptEditor, ScriptEvent, ScriptField, ScriptMarkInfo, ScriptRowInfo, ScriptSelection, ScriptSetupInfo, ScriptTakeInfo, ScriptView,
 };
@@ -11,7 +12,6 @@ use waraq_ui::contract::{Bind, CommandSet, Props as _, Show as _, ShowContainer 
 use waraq_ui::layout_components::Stack;
 use waraq_ui::runtime::commands::Commands as _;
 use waraq_ui::testing::{Fixture, Target, pointer, trial};
-use egui::{Modifiers, Pos2, Rect, Vec2, pos2, vec2};
 
 /// A row that wraps in every room the trials use.
 const LONG: &str = "The rain does not let up all night; she keeps the lamp lit by the window and counts the cars that pass \

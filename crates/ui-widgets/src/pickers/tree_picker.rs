@@ -21,12 +21,12 @@ use crate::primitives::IconSpec;
 use crate::runtime::env::{EnvView, Label};
 use crate::runtime::words::CommonWords;
 use crate::style::{ComponentStyle, FocusLook, StyleCx, SurfaceLook};
-use waraq_behavior::{DisplayOrder, HitLevel, HitPriority, ItemSource, Metrics, PartKey, Selection, Sense, Value};
-use waraq_i18n::Folder;
 use egui::{Rect, Vec2};
 use std::borrow::Cow;
 use std::collections::HashMap;
 use std::hash::Hash;
+use waraq_behavior::{DisplayOrder, HitLevel, HitPriority, ItemSource, Metrics, PartKey, Selection, Sense, Value};
+use waraq_i18n::Folder;
 
 /// The face under the whole field.
 const FACE: PartKey = PartKey::new("face");

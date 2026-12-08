@@ -2,15 +2,15 @@
 //! each tool's command once, and a press held on one slot runs only that slot's button.
 
 use super::{CUT, HELD, REDO, UNDO, tools};
+use egui::Ui;
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_ui::contract::tooltip::DELAY;
 use waraq_ui::contract::{Role, Show as _, Tracked};
 use waraq_ui::display::Text;
 use waraq_ui::rails::{LastUsed, ToolRail, ToolSlot, ToolTips};
 use waraq_ui::testing::pointer::{moved, press};
 use waraq_ui::testing::{Fixture, MemoRun, audit_replays, last_pass_command_reads, last_pass_memo_runs, last_pass_runs, trial};
-use egui::Ui;
-use std::cell::Cell;
-use std::rc::Rc;
 
 /// Undo's tip, while `on`.
 struct Tips {

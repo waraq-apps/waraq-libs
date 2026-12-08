@@ -1,5 +1,5 @@
-use waraq_ui::testing::trial;
 use egui::{Rect, pos2};
+use waraq_ui::testing::trial;
 
 use super::*;
 

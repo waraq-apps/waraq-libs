@@ -1,13 +1,13 @@
 //! A held key's repeats (`RootEnv::shortcuts_repeat`): an app that turns them on runs a bound command again on each
 //! repeat, as a held Cmd+= keeps zooming in; a momentary command's repeats leave its key held, so the release ends it.
 
+use egui::{Key, Modifiers, Ui};
 use waraq_ui::runtime::commands::{AppCatalog, Binding, CommandDef, CommandInput, CommandKind, FirePhase, Scope};
 use waraq_ui::runtime::env::RootEnv;
 use waraq_ui::runtime::frame::take_output;
 use waraq_ui::testing::focus::key_release;
 use waraq_ui::testing::input::{key_press, key_repeat};
 use waraq_ui::testing::{Frames, trial};
-use egui::{Key, Modifiers, Ui};
 
 const ZOOM: &str = "repeatTrial.zoom";
 const PAN: &str = "repeatTrial.pan";

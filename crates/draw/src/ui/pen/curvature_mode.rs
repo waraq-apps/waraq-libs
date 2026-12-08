@@ -4,11 +4,11 @@
 use super::PenTool;
 use super::bezier::{EditSubpath, Knot};
 use super::tool::{Drag, Kind, PenEnd, PenEvent, PenStyle, paint_anchors, paint_close_cue, paint_path};
+use egui::Pos2;
 use waraq_behavior::CanvasView;
 use waraq_behavior::kurbo::{BezPath, Point};
 use waraq_ui::canvas::{ToolAction, ToolContext, ToolPointer};
 use waraq_ui::primitives::{Dashes, Draw, StrokeWidth};
-use egui::Pos2;
 
 impl PenTool {
     /// A press in Curvature mode against the draft now:

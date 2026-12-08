@@ -4,8 +4,8 @@ use super::dress::{RowDress, SelectPicture};
 use crate::contract::{Entry, Props as _, TooltipSpec};
 use crate::list::{ChosenOption, ListRow, ThumbAspect, ThumbSize};
 use crate::runtime::env::Label;
-use waraq_behavior::{DisplayOrder, ItemSource};
 use std::borrow::Cow;
+use waraq_behavior::{DisplayOrder, ItemSource};
 
 /// How an open pick list (a select's, a combo box's, a number field's presets) heads a group of its options. An app sets
 /// it once at its root (`RootEnv::values`).

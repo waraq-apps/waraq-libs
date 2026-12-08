@@ -1,11 +1,11 @@
 //! A Fixed Ratio marquee is the largest box of the ratio that fits inside the drag, anchored at the
 //! press (photowaraq#18142); the crop frame drawn with a ratio still covers its drag.
 
+use emath::pos2;
+use kurbo::{Point, Rect};
 use waraq_behavior::geometry::crop::drawn;
 use waraq_behavior::geometry::{Constraint, MarqueeGesture};
 use waraq_keymap::Mods;
-use emath::pos2;
-use kurbo::{Point, Rect};
 
 /// The marquee dragged from `from` by `by` with `mods` pressed after the press.
 fn dragged(constraint: Constraint, from: (f64, f64), by: (f64, f64), mods: Mods) -> (Point, Point) {

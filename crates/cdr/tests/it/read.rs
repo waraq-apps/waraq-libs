@@ -1,10 +1,10 @@
 //! Reading synthetic drawings of every version the reader takes, plain and compressed, and
 //! hostile files.
 
+use proptest::prelude::*;
 use waraq_cdr::model::{Align, Blend, Cap, Color, Flags, Geometry, Join, LayerKind, LeftOut, Matrix, Object, Segment, Text};
 use waraq_cdr::synth::{self, V, chunk, list};
 use waraq_cdr::{Error, Limits, Warning, preview, read};
-use proptest::prelude::*;
 
 fn shapes(objects: &[Object]) -> Vec<&waraq_cdr::model::Shape> {
     let mut out = Vec::new();

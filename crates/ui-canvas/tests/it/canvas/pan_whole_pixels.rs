@@ -1,14 +1,14 @@
 //! The canvas's pans (the wheel and its ease, a touchpad, a Hand drag and its glide) move the picture by whole device
 //! pixels and keep the part of a pixel for the next step, so a host that keeps its last frame can shift it.
 
+use egui::{Event, Key, Modifiers, Vec2, vec2};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_behavior::CanvasView;
 use waraq_behavior::kurbo::{Point, Size};
 use waraq_ui::canvas::{Canvas, HandTool, NavigationOptions, ToolHost, tool_pass};
 use waraq_ui::contract::ShowContainer as _;
 use waraq_ui::testing::{Fixture, pointer, trial};
-use egui::{Event, Key, Modifiers, Vec2, vec2};
-use std::cell::Cell;
-use std::rc::Rc;
 
 const DOCUMENT: Size = Size::new(3000.0, 2000.0);
 /// A zoom at which the document is larger than the canvas and is not drawn at a whole number of device pixels.

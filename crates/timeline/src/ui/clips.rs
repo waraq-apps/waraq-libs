@@ -11,6 +11,7 @@ use std::sync::Arc;
 #[cfg(feature = "suite")]
 pub(crate) mod stories;
 
+use egui::{CornerRadius, Pos2, Rect, Response, Vec2, pos2};
 use waraq_behavior::{
     Axis, CursorIcon, CursorPriority, EditEvent, GestureId, HitLevel, HitPriority, MarqueeMode, MarqueeSelect, Metrics, Mixed, PartKey, PartRef,
     PointerButton, PressCancel, PressPhase, PressState, SelectionChange, Sense,
@@ -24,7 +25,6 @@ use waraq_ui::primitives::{ContentPainterCx, Draw, PaintShape, StrokeWidth, Text
 use waraq_ui::runtime::edit::next_gesture_id;
 use waraq_ui::runtime::env::{Label, WordSet as _};
 use waraq_ui::style::{ComponentStyle, DataColor, Stateful, States, StyleColor, StyleCx, TypeRole};
-use egui::{CornerRadius, Pos2, Rect, Response, Vec2, pos2};
 
 use super::transition::{TransitionInfo, TransitionSpanEvents, TransitionSpans};
 use super::value_line::{ValueLine, ValueLineEdit, ValueLineLook};

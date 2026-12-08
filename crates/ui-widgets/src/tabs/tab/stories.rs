@@ -3,8 +3,8 @@
 use super::{Tab, TabKind, TabRole};
 use crate::contract::{Props as _, SetPosition, Show as _};
 use crate::testing::{Drive, StoryData, StoryOutput, story};
-use waraq_behavior::IconId;
 use egui::Ui;
+use waraq_behavior::IconId;
 
 #[story(Tab<'static>, covers = [Default], drive = Drive::Activate)]
 fn tab(ui: &mut Ui, _: &mut StoryData) -> StoryOutput {

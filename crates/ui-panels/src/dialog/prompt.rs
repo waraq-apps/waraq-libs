@@ -12,11 +12,11 @@ use crate::runtime::env::{Env, Label};
 use crate::runtime::focus::Initial;
 use crate::runtime::overlay::{CloseReason, LayerRole};
 use crate::sections::{DialogRole, FooterButton, Section};
+use egui::{Response, Ui};
+use std::sync::Arc;
 use waraq_behavior::{IconId, Mixed};
 use waraq_keymap::{Chord, mnemonic};
 use waraq_theme::variant::Tone;
-use egui::{Response, Ui};
-use std::sync::Arc;
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

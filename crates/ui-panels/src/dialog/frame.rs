@@ -13,8 +13,8 @@ use crate::runtime::overlay::CloseReason;
 use crate::sections::{DialogRole, FooterBar, FooterButton, HeaderAction, HeaderStrength, TitleAlign, TitleRow};
 use crate::style::Ink;
 use crate::style::{ComponentStyle, StyleCx, SurfaceKind};
-use waraq_behavior::{Metrics, Sense};
 use egui::{Response, Ui};
+use waraq_behavior::{Metrics, Sense};
 
 /// What a dialog shell returns: its response, how it closed in this pass, and the footer button that was picked.
 #[derive(Debug)]

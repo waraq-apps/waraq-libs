@@ -1,14 +1,14 @@
 //! A disabled component reports its effective state on the response it returns, without disabling its native parent.
 
+use egui::{Pos2, Rect};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{Bind, Props as _, Role, Show as _, ShowContainer as _};
 use waraq_ui::display::Text;
 use waraq_ui::popover::Popover;
 use waraq_ui::runtime::overlay::CloseReason;
 use waraq_ui::testing::{Fixture, pointer, trial};
-use egui::{Pos2, Rect};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 #[trial]
 fn a_button_reports_explicit_and_inherited_disabled_state_on_its_response() {

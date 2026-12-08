@@ -1,9 +1,9 @@
 //! Scroll bar parts: their declarations, thumb geometry and the moves their results ask for.
 
 use crate::primitives::sensing::PartResults;
-use waraq_behavior::{Axis, PartKey, PressPhase, ScrollSpan, ThumbEnd};
 use egui::{Pos2, Rect, Vec2};
 use std::ops::Range;
+use waraq_behavior::{Axis, PartKey, PressPhase, ScrollSpan, ThumbEnd};
 
 /// Whether the thumb covers the track's centre, the point an AccessKit click on the track pages toward: a click there
 /// pages nowhere.

@@ -5,6 +5,9 @@
 //! presets and Show Recent Brushes hides it; the Brushes panel's Brush Settings button sits right of Size and picks
 //! Open Settings.
 
+use egui::{Event, Key, Modifiers, PointerButton, Pos2, Rect, Vec2};
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_draw::ui::brush_presets::{
     BrushCardParts, BrushPick, BrushPickerSettings, BrushPickerState, BrushPickerValues, BrushPresetPicker, BrushRowPaint, BrushesPanel, brush_row,
 };
@@ -17,9 +20,6 @@ use waraq_ui::runtime::env::Env;
 use waraq_ui::testing::pointer::{moved, press, release};
 use waraq_ui::testing::{Fixture, MemoRun, last_frame_memo_runs, trial};
 use waraq_ui::text::RangeAlert;
-use egui::{Event, Key, Modifiers, PointerButton, Pos2, Rect, Vec2};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 const HARD: u32 = 2;
 

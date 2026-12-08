@@ -5,6 +5,7 @@ use std::cell::RefCell;
 use std::fmt::Debug;
 use std::hash::Hash;
 
+use egui::Ui;
 use waraq_behavior::geometry::selection_op::SelectionOperation;
 use waraq_behavior::{ColumnWidth, DisplayOrder, EditEvent, ItemSource, Selection, SelectionChange};
 use waraq_ui::contract::{
@@ -16,7 +17,6 @@ use waraq_ui::menu::MenuRow;
 use waraq_ui::runtime::commands::{CommandState, Commands as _};
 use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::runtime::memory::Remember as _;
-use egui::Ui;
 
 use super::footer::{PathDrag, show_footer};
 use super::menu::{RowMenu, RowPick, show_row_menu};

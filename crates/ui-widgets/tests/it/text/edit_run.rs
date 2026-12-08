@@ -2,14 +2,14 @@
 //! between passes selects a select-on-focus field's text before the next pass's typing; a pointer that brings focus
 //! keeps the caret or range it made; and a run cut short by the field's removal is forgotten.
 
+use egui::{Event, Id, Key, Modifiers, Pos2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::{CancelReason, EditEvent};
 use waraq_ui::contract::{Bind, Show as _};
 use waraq_ui::runtime::focus::{self, FocusTarget};
 use waraq_ui::testing::{Fixture, input, pointer, trial};
 use waraq_ui::text::TextField;
-use egui::{Event, Id, Key, Modifiers, Pos2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 /// How a pass of the field ended a typing run.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

@@ -12,11 +12,11 @@ pub use dialog::{
 };
 pub use panel::{Destinations, DriverControls, PrintPanel, PrintPanelLayout, PrintPanelOutput, PrintWords};
 
-use waraq_ui::contract::Bind;
-use waraq_ui::runtime::frame::request_repaint_after;
 use egui::{Context, Ui};
 use std::collections::HashMap;
 use std::sync::mpsc::{Receiver, TryRecvError};
+use waraq_ui::contract::Bind;
+use waraq_ui::runtime::frame::request_repaint_after;
 
 /// How often a running worker asks for the next pass, in seconds.
 const POLL_SECONDS: f64 = 0.1;

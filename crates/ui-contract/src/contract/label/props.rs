@@ -4,8 +4,8 @@ use crate::contract::Tooltip;
 use crate::primitives::IconSpec;
 use crate::runtime::access::scope::FieldLabelRole;
 use crate::runtime::env::{EnvView, Label};
-use waraq_behavior::{ColumnWidth, PartKey, PartRef, ValueDrag};
 use std::sync::Arc;
+use waraq_behavior::{ColumnWidth, PartKey, PartRef, ValueDrag};
 
 /// How a side label is shown.
 #[derive(Clone, Debug, Default, PartialEq)]

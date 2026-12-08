@@ -2,6 +2,10 @@
 //! key target, and its other panels are its own egui code (`PanelSpec::host_body`). Keys its shortcut table reads reach
 //! egui's input.
 
+use egui::{Id, Key, Modifiers, Sense, Ui, Vec2};
+use std::cell::Cell;
+use std::rc::Rc;
+use std::sync::Arc;
 use waraq_behavior::Axis;
 use waraq_behavior::dock::{Layout, Node, SplitSize, Workspace};
 use waraq_keymap::{Chord, Key as KeyChord, Mods, Overrides};
@@ -12,10 +16,6 @@ use waraq_ui::runtime::commands::{CommandSet as _, NavCommand};
 use waraq_ui::runtime::focus::{EditSet, KeepKeys, KeyUse, host_canvas};
 use waraq_ui::testing::input::{key_press, key_reached};
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Id, Key, Modifiers, Sense, Ui, Vec2};
-use std::cell::Cell;
-use std::rc::Rc;
-use std::sync::Arc;
 
 /// Panel 0 is the app's canvas; panels 1 and 2 are its own egui panels.
 const CANVAS: usize = 0;

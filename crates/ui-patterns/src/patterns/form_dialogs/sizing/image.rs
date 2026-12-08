@@ -8,10 +8,10 @@ use crate::layout_components::Row;
 use crate::pickers::Select;
 use crate::runtime::env::{ColumnSize, Label, UnitKind};
 use crate::runtime::{keys, overlay};
-use waraq_behavior::PixelSize;
-use waraq_keymap::{Chord, Mods};
 use egui::Ui;
 use serde_json::json;
+use waraq_behavior::PixelSize;
+use waraq_keymap::{Chord, Mods};
 
 /// What Image Size answers with at OK.
 #[derive(Clone, Debug, PartialEq)]

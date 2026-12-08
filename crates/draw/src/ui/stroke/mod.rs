@@ -14,10 +14,10 @@ mod words;
 
 use std::ops::BitOr;
 
+use egui::Rect;
 use waraq_behavior::Mixed;
 use waraq_ui::primitives::ContentPainterCx;
 use waraq_ui::runtime::env::Label;
-use egui::Rect;
 
 pub use crate::stroke::{DashAlign, DashUnit, LineCap, LineJoin, LineStyle, StrokeAlign, StrokeError, StrokeStyle};
 pub use button::StrokeButton;

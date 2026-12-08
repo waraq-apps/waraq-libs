@@ -6,9 +6,9 @@ use crate::contract::{
 };
 
 use crate::style::{ComponentStyle, FocusLook, StyleCx, SurfaceEdge, SurfaceKind, SurfaceLook, SurfaceStyle};
+use egui::{CornerRadius, Rect, Stroke, Vec2};
 use waraq_behavior::{Flow, Metrics, Sense};
 use waraq_theme::{Stateful, States};
-use egui::{CornerRadius, Rect, Stroke, Vec2};
 
 /// Where the thumb rests while the value is mixed: the middle of its travel.
 const MIXED_AT: f32 = 0.5;

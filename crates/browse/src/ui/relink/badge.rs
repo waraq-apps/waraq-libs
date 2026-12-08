@@ -1,12 +1,12 @@
 //! `StatusBadge`: a link's status as a glyph and as words, never colour alone.
 
+use egui::{Align2, Color32, FontFamily, FontId, Painter, Pos2, Rect, Shape, Stroke, vec2};
 use waraq_behavior::IconId;
 use waraq_docpath::Refused;
 use waraq_docpath::links::LinkStatus;
 use waraq_ui::primitives::{Glyph, IconSpec};
 use waraq_ui::runtime::env::Label;
 use waraq_ui::style::{TypeRole, UiTokens, rgba_color};
-use egui::{Align2, Color32, FontFamily, FontId, Painter, Pos2, Rect, Shape, Stroke, vec2};
 
 use super::LinkListWords;
 

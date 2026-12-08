@@ -2,14 +2,14 @@
 //! acts on switched away, the panel it sits in stopped drawing) is closed when the opener shows again, with no input.
 //! A fresh press opens it as before.
 
+use egui::Ui;
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{Props as _, Role, Show as _, ShowContainer as _, Trigger};
 use waraq_ui::layout_components::Stack;
 use waraq_ui::menu::{Menu, MenuItem};
 use waraq_ui::testing::{Fixture, pointer, trial};
-use egui::Ui;
-use std::cell::Cell;
-use std::rc::Rc;
 
 #[derive(Clone, Copy, Debug)]
 enum Opener {

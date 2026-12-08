@@ -71,10 +71,10 @@ fn the_hit_reach_is_one_read_in_a_scope_and_from_the_context() {
 
 #[waraq_ui::testing::trial]
 fn a_media_unit_reads_only_its_own_spelling() {
+    use std::sync::Arc;
     use waraq_behavior::quantity::is_unit_spelling;
     use waraq_i18n::{WordSet as _, Words};
     use waraq_ui::runtime::env::{PointSize, UnitKind, UnitWords, Units};
-    use std::sync::Arc;
 
     let format = waraq_i18n::Format::new(&waraq_i18n::Region::default(), waraq_i18n::Digits::default());
     let units = Units::new(Arc::new(format), Arc::new(UnitWords::english()), Arc::new(Words::english()), PointSize::default());

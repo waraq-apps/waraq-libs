@@ -4,8 +4,8 @@ use super::{SwitcherActions, SwitcherKind, WorkspaceSwitcher};
 use crate::docking::WorkspaceCommands;
 use crate::pickers::SelectLook;
 use crate::testing::{Drive, StoryData, StoryOutput, story};
-use waraq_behavior::dock::{NamedWorkspace, Workspace, WorkspaceSet};
 use egui::Ui;
+use waraq_behavior::dock::{NamedWorkspace, Workspace, WorkspaceSet};
 
 #[story(WorkspaceSwitcher<'static, u32>, covers = [], drive = Drive::Never)]
 fn workspace_switcher(ui: &mut Ui, _: &mut StoryData) -> StoryOutput {

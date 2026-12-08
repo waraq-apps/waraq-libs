@@ -4,11 +4,11 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
+use egui::vec2;
 use waraq_imaging::ui::adjust::ThresholdEditor;
 use waraq_ui::contract::{Bind, Props as _, Role, ShowContainer as _};
 use waraq_ui::layout_components::Stack;
 use waraq_ui::testing::{Fixture, trial};
-use egui::vec2;
 
 /// The level after a drag along the editor's slider, and how many edits the editor reported, inside a Stack that is
 /// `enabled` or not.

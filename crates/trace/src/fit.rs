@@ -1,7 +1,7 @@
 //! Loop → Bézier curves, and the pieces of that which centre lines use too.
 
-use waraq_geom::{Anchor, AnchorKind, Point, SubPath};
 use kurbo::ParamCurveArea;
+use waraq_geom::{Anchor, AnchorKind, Point, SubPath};
 
 use crate::contour::Loop;
 use crate::logo::{

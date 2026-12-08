@@ -1,5 +1,5 @@
-use waraq_geom::{Anchor, PathData, SubPath};
 use kurbo::{ParamCurve, Point};
+use waraq_geom::{Anchor, PathData, SubPath};
 
 use super::*;
 

@@ -1,6 +1,9 @@
 //! The curve editor: pointer and key editing of the points, the fields, the pencil, the corners and the AccessKit
 //! nodes, driven through the editor as a host would show it.
 
+use egui::{Pos2, Vec2, pos2, vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::EditEvent;
 use waraq_imaging::ui::ChannelColor;
 use waraq_imaging::ui::curve::{Curve, CurveChannel, CurveDomain, CurveEditor, CurveGraph};
@@ -8,9 +11,6 @@ use waraq_theme::{Contrast, Mode};
 use waraq_ui::contract::{Bind, Show as _};
 use waraq_ui::testing::pointer::{moved, press, release, secondary};
 use waraq_ui::testing::{Fixture, Room, style, trial};
-use egui::{Pos2, Vec2, pos2, vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 pub(crate) struct Rig {
     pub(crate) fixture: Fixture,
@@ -274,8 +274,8 @@ fn an_accent_curve_draws_in_the_accent_apart_from_the_other_channels() {
 /// an image editor's framed plot keeps the neutral curve in the text ink.
 #[trial]
 fn a_bare_plots_master_curve_takes_the_luma_ink_where_a_framed_plot_keeps_the_text_ink() {
-    use waraq_imaging::ui::curve::CurvePlot;
     use egui::epaint::ColorMode;
+    use waraq_imaging::ui::curve::CurvePlot;
 
     fn curve_inks(shape: egui::Shape, out: &mut Vec<egui::Color32>) {
         match shape {

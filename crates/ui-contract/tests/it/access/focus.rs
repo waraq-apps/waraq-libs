@@ -1,14 +1,14 @@
 //! The settled focus of the access tree: a focus that names no node of the update is the tree root, in the tree a
 //! frame hands out and in the per-viewport record the window host keeps.
 
+use egui::{Id, Ui, ViewportBuilder, ViewportId};
+use std::cell::RefCell;
 use waraq_ui::contract::{Props as _, Show as _};
 use waraq_ui::runtime::windows::WindowHost;
 use waraq_ui::testing::access::{NodeKey, focused_key};
 use waraq_ui::testing::{Frames, trial};
 use waraq_ui_test_kit::contract::{Probe, Seen};
 use waraq_ui_test_kit::windows::Windows;
-use egui::{Id, Ui, ViewportBuilder, ViewportId};
-use std::cell::RefCell;
 
 /// Gives egui focus to a widget that is never shown, so it has no node in the pass's update.
 fn focus_nowhere(ui: &mut Ui) {

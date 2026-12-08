@@ -1,5 +1,6 @@
 //! The panel menu's commands and the row context menus.
 
+use egui::{Response, Ui};
 use waraq_keymap::Platform;
 use waraq_ui::contract::{CommandSet, ContextMenuRequest, Props as _, Show as _, ShowContainer as _};
 use waraq_ui::display::Divider;
@@ -7,7 +8,6 @@ use waraq_ui::list::label_color_label;
 use waraq_ui::menu::{Menu, MenuItem, PanelRow};
 use waraq_ui::runtime::commands::{CommandRef, CommandState};
 use waraq_ui::runtime::env::Label;
-use egui::{Response, Ui};
 
 use super::body::{Body, delete_event};
 use super::footer::{play_target, selected_action};

@@ -6,6 +6,7 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::time::Duration;
 
+use egui::{Color32, ColorImage, Key, Modifiers, Pos2, Vec2};
 use waraq_behavior::PixelSize;
 use waraq_host::{AppInfo, Host, InlineJobs};
 use waraq_imaging::trace::MaskSource;
@@ -23,7 +24,6 @@ use waraq_ui::runtime::pending::Job;
 use waraq_ui::testing::focus::key_release;
 use waraq_ui::testing::input::key_press;
 use waraq_ui::testing::{Fixture, pointer, trial};
-use egui::{Color32, ColorImage, Key, Modifiers, Pos2, Vec2};
 
 /// The document's size in pixels.
 const DOCUMENT: [u32; 2] = [800, 600];

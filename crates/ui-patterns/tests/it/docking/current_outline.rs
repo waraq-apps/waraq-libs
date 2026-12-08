@@ -2,16 +2,16 @@
 //! the host's current panel, else of the group that last held key focus.
 
 use super::Numbered;
+use egui::{Pos2, Rect, Ui, Vec2};
+use std::cell::Cell;
+use std::rc::Rc;
+use std::sync::Arc;
 use waraq_behavior::Axis;
 use waraq_behavior::dock::{Layout, Node, SplitSize, Workspace};
 use waraq_ui::contract::{Bind, BodyCx, Tracked};
 use waraq_ui::docking::{DockConfig, DockPanels};
 use waraq_ui::patterns::dock::DockArea;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Pos2, Rect, Ui, Vec2};
-use std::cell::Cell;
-use std::rc::Rc;
-use std::sync::Arc;
 
 struct Panels;
 

@@ -3,6 +3,7 @@
 #[cfg(feature = "suite")]
 pub(crate) mod stories;
 
+use egui::{CornerRadius, Pos2, Rect, Response, Vec2};
 use waraq_behavior::{Axis, CancelReason, Metrics, PartKey, PointerButton, PressPhase, Sense};
 use waraq_ui::contract::{
     Bind, BindMut, Common, Component, Cx, Edit as _, EditResponse, MeasureCx, Outcome, PaintUi, PartsCx, Pointer as _, Props, Role, Styled as _,
@@ -12,7 +13,6 @@ use waraq_ui::primitives::{PaintShape, StrokeWidth, TextRun};
 use waraq_ui::runtime::drag::DragPreview;
 use waraq_ui::runtime::env::Label;
 use waraq_ui::style::{ComponentStyle, FocusLook, Stateful, StyleColor, StyleCx, TextLook, TypeRole};
-use egui::{CornerRadius, Pos2, Rect, Response, Vec2};
 
 use super::view::{TimelineLook, time_axis};
 

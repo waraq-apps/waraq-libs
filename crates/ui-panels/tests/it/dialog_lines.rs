@@ -3,6 +3,9 @@
 //! dialog wider, they keep to the line length by default, and under `ParagraphSpan::Column` lay their lines out across
 //! the dialog's width.
 
+use egui::{Rect, Ui, Vec2};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_ui::buttons::Button;
 use waraq_ui::choice::{Radio, RadioGroup};
 use waraq_ui::contract::{Bind, FieldLayout, Props as _, Role, Show as _, ShowContainer as _, SideLabel, WrapWidth};
@@ -13,9 +16,6 @@ use waraq_ui::layout_components::Row;
 use waraq_ui::runtime::env::Env;
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui::text::SelectableText;
-use egui::{Rect, Ui, Vec2};
-use std::cell::Cell;
-use std::rc::Rc;
 
 /// A paragraph far longer than the line length.
 const LONG: &str = "Search a folder for the missing media of the project. Each candidate shows whether its file name, extension, \

@@ -6,9 +6,9 @@ use crate::primitives::IconSpec;
 use crate::rails::RailDensity;
 use crate::runtime::commands::{CommandRef, CommandScope};
 use crate::runtime::env::Label;
+use egui::Vec2;
 use waraq_host::target::WindowKind;
 use waraq_theme::Srgba;
-use egui::Vec2;
 
 /// Body heights a panel asks for in a dock column while the user has not resized its group. Like [`SizeLimits`]
 /// they exclude the tab strip, and a group takes the largest of each among its panels. The dock picks the group that

@@ -1,11 +1,11 @@
 //! What the decoders read from: borrowed bytes or a shared [`ByteSource`], with small typed reads.
 
 use crate::{AudioError, Result};
-use waraq_media::ByteSource;
 #[cfg(feature = "symphonia")]
 use std::borrow::Cow;
 use std::io;
 use std::sync::Arc;
+use waraq_media::ByteSource;
 
 /// A source a [`crate::Decoder`] can own: a [`ByteSource`] that is `Send + Sync + 'static`, so
 /// the decoder can move between threads. On single-threaded WebAssembly (no `atomics`), where

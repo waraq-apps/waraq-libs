@@ -1,9 +1,9 @@
 //! App commands that share an id and differ by their parameters: each its own definition and state.
 
+use egui::Ui;
 use waraq_ui::contract::Tracked;
 use waraq_ui::runtime::commands::{self, AppCatalog, CommandDef, CommandInput, CommandRef, CommandState, CommandStates, Scope};
 use waraq_ui::testing::{Frames, trial};
-use egui::Ui;
 
 const OPEN: &str = "paramTrial.open";
 

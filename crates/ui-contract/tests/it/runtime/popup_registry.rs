@@ -1,11 +1,11 @@
 //! The popups a component registers are looked up by the component: its share of the registry's work in a pass does not
 //! grow with the number of other components that register popups.
 
+use egui::Vec2;
 use waraq_ui::contract::{Common, Component, Cx, MeasureCx, Overlays as _, Props as _, Role, Show as _};
 use waraq_ui::style::StyleCx;
 use waraq_ui::testing::{Fixture, popup_registry_visits, trial};
 use waraq_ui_test_kit::contract::PlainStyle;
-use egui::Vec2;
 
 /// A leaf with one popup it reads in `update` and never opens.
 #[derive(waraq_ui::contract::Component)]

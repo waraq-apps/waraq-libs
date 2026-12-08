@@ -3,6 +3,10 @@
 //! Shift held. Each trial binds the window's Toggle Panels command to the chord under test and
 //! reads whether it ran.
 
+use egui::{Event, ImeEvent, Key, Modifiers, Rect, Ui, ViewportId};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
+use std::sync::Arc;
 use waraq_behavior::{EditCommand, Input};
 use waraq_host::target::Os;
 use waraq_keymap::{Chord, Key as ChordKey, Mods, Overrides};
@@ -14,10 +18,6 @@ use waraq_ui::testing::focus::{Stop, intents_of, key_release, named_id, register
 use waraq_ui::testing::input::{key_press, text};
 use waraq_ui::testing::pointer::drag;
 use waraq_ui::testing::{Frames, trial};
-use egui::{Event, ImeEvent, Key, Modifiers, Rect, Ui, ViewportId};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
-use std::sync::Arc;
 
 /// What the window's text field read in a pass: the texts egui's input held for it and the edits routed to it.
 #[derive(Default)]

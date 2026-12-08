@@ -4,13 +4,13 @@
 #[cfg(feature = "suite")]
 pub(crate) mod stories;
 
+use egui::{CornerRadius, Rect, Response, TextureId, Vec2, pos2, vec2};
 use waraq_behavior::{Axis, Metrics, PartKey, Sense};
 use waraq_theme::variant::Tone;
 use waraq_ui::contract::{Access, Common, Component, Cx, Input, MeasureCx, Name, PaintUi, Props, Role, Styled as _, WordSetCx as _};
 use waraq_ui::primitives::{HAlign, PaintShape, StrokeWidth, TextRun};
 use waraq_ui::runtime::env::Label;
 use waraq_ui::style::{ComponentStyle, Stateful, StyleColor, StyleCx, TextLook, TypeRole};
-use egui::{CornerRadius, Rect, Response, TextureId, Vec2, pos2, vec2};
 
 use super::preview::{FramePreview, PictureProvider};
 

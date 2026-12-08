@@ -4,6 +4,7 @@ use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 use std::sync::Arc;
 
+use egui::{Color32, ColorImage, Modifiers, Pos2, Rect, Vec2, vec2};
 use waraq_behavior::PixelSize;
 use waraq_host::target::Os;
 use waraq_imaging::selection::PreviewMode;
@@ -15,7 +16,6 @@ use waraq_ui::fonts::{I18nScripts, UiFonts};
 use waraq_ui::primitives::Revision;
 use waraq_ui::runtime::env::Scale;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Color32, ColorImage, Modifiers, Pos2, Rect, Vec2, vec2};
 
 /// The proxy: 40 × 20 pixels shown in a square well, so the picture is letterboxed and the well has room off it. It is
 /// large enough that the fitted zoom stays inside the pane's zoom range, so the picture spans the well's width.

@@ -4,8 +4,8 @@
 use super::{EDGE_ALPHA, FILL_ALPHA, HoverMask, MaskLook, tint};
 use crate::primitives::Serials;
 use crate::testing::trial;
-use waraq_behavior::kurbo::Rect;
 use egui::{Color32, ColorImage};
+use waraq_behavior::kurbo::Rect;
 
 /// The alpha a covered edge texel carries, as the image stores it.
 const EDGE_A8: u8 = (EDGE_ALPHA * 255.0).round() as u8;

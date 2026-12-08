@@ -3,6 +3,7 @@
 use std::collections::hash_map::DefaultHasher;
 use std::hash::{Hash, Hasher};
 
+use egui::{Color32, Rect, Ui, Vec2};
 use waraq_behavior::{DisplayOrder, IconId, ItemSource};
 use waraq_i18n::Collator;
 use waraq_ui::contract::{
@@ -13,7 +14,6 @@ use waraq_ui::primitives::textures::{Priority, TextureKey, ThumbPaint, ThumbRequ
 use waraq_ui::primitives::{ContentPainterCx, IconSpec};
 use waraq_ui::style::DataColor;
 use waraq_ui::tile_grid::{BadgeLook, CaptionPlace, GridZoom, Tile, TileGrid, TilePartEvent};
-use egui::{Color32, Rect, Ui, Vec2};
 
 use super::list::{drop_items, inside_any, item_of, open_event, open_how_of, rename_event, reorder_event, sort_entries, stack_event};
 use super::{BinEntry, BinEvent, BinModel, BinState, BinWords, FOLDER_ZOOM, ThumbPair, ViewIn, ViewOut};

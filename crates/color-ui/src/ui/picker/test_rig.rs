@@ -4,12 +4,12 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
+use egui::{Key, Modifiers, vec2};
 use waraq_host::{AppInfo, Host};
 use waraq_theme::Srgba;
 use waraq_ui::contract::Role;
 use waraq_ui::dialog::{DialogHost, dialog_id};
 use waraq_ui::testing::{Fixture, Target};
-use egui::{Key, Modifiers, vec2};
 
 use crate::ui::ColorPickerDialog;
 

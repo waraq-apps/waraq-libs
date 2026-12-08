@@ -8,9 +8,10 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Condvar, Mutex, PoisonError};
 use std::time::Duration;
 
-use waraq_font_manager::waraq_font_catalog::Os;
+use egui::{Event, Key, Modifiers, Pos2, Vec2};
 use waraq_font_manager::index::Index;
 use waraq_font_manager::store::{Call, Conflict, FakeStore, Installer as _};
+use waraq_font_manager::waraq_font_catalog::Os;
 use waraq_font_manager::{CATALOGS, Catalog, FontEnv, FontsPanel, FontsPanelSettings, FontsPanelView, Options};
 use waraq_font_store::preview::{Fetch, Previews};
 use waraq_font_store::{Cancel, FetchError};
@@ -19,7 +20,6 @@ use waraq_i18n::I18n;
 use waraq_ui::contract::Role;
 use waraq_ui::testing::focus::AccessActionKind;
 use waraq_ui::testing::{Fixture, Room, Target, trial};
-use egui::{Event, Key, Modifiers, Pos2, Vec2};
 
 const HACK: &str = "ofl/hack/Hack-Regular.ttf";
 const UBUNTU: &str = "ufl/ubuntu/Ubuntu-Light.ttf";

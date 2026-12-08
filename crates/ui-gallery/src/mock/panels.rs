@@ -3,6 +3,8 @@
 use super::model::{Document, Layer, Panel, Tool};
 use super::tools::{MarqueeTool, MoveTool, Tools};
 use super::words::MockWords;
+use egui::{Color32, ColorImage, Ui};
+use std::borrow::Cow;
 use waraq_behavior::CanvasView;
 use waraq_behavior::dock::Permissions;
 use waraq_behavior::geometry::Directions;
@@ -27,8 +29,6 @@ use waraq_ui::runtime::env::UnitKind;
 use waraq_ui::shell::CanvasPanel;
 use waraq_ui::table::Table;
 use waraq_ui::tabs::{DocumentTab, DocumentTabs, DocumentTabsEvent};
-use egui::{Color32, ColorImage, Ui};
-use std::borrow::Cow;
 
 /// The units the rulers' menu offers.
 const UNITS: [UnitKind; 5] = [UnitKind::Pixels, UnitKind::Points, UnitKind::Inches, UnitKind::Centimetres, UnitKind::Millimetres];

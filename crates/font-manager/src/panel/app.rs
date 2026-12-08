@@ -8,12 +8,13 @@ use std::collections::HashMap;
 use std::path::PathBuf;
 use std::sync::Arc;
 
-use crate::waraq_font_catalog::{FontEnv, Limits, Os};
 use crate::filter::{Query, Search};
 use crate::index::{Category, Family, FontFile, Index, categories, source_label};
 use crate::installed::{InstalledFamily, group};
 use crate::store::{Conflict, Installer, MadeAvailable, RemoveRequest, StoreError};
+use crate::waraq_font_catalog::{FontEnv, Limits, Os};
 use crate::{Catalog, FaceInfo, Source};
+use egui::{Context, Response, Ui};
 use waraq_behavior::ColumnWidth;
 use waraq_host::{Host, Section, Wake};
 use waraq_i18n::Folder;
@@ -27,7 +28,6 @@ use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::runtime::focus::{self, FocusTarget};
 use waraq_ui::runtime::words::CommonWords;
 use waraq_ui::sections::{DialogRole, FooterButton};
-use egui::{Context, Response, Ui};
 
 use crate::axes::AxisValues;
 use crate::panel::browse::{FontsBrowseWords, Texts};

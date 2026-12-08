@@ -7,11 +7,11 @@ pub(crate) mod stories;
 use super::TextField;
 use crate::contract::{Bind, GlyphLabel, LabelKind, SideLabel};
 use crate::runtime::env::{Env, EnvView, Label};
+use egui::Ui;
+use std::borrow::Cow;
 use waraq_behavior::{Caret, Codec, NotAValue, ParseNote};
 use waraq_i18n::Word;
 use waraq_theme::Rgba;
-use egui::Ui;
-use std::borrow::Cow;
 
 /// Where a hex field's `#` stands. An app sets it once at its root (`RootEnv::values`); every hex field in the scope
 /// reads it.

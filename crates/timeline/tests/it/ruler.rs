@@ -5,6 +5,7 @@
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
+use egui::{Key, Modifiers, Pos2, Rect, pos2, vec2};
 use waraq_theme::{Contrast, Mode, TypeRole};
 use waraq_timeline::interchange::MarkerKind;
 use waraq_timeline::ui::{
@@ -17,7 +18,6 @@ use waraq_ui::dialog::{DialogStack, StackDialog as _};
 use waraq_ui::runtime::env::with_env;
 use waraq_ui::runtime::open::OpenRequest;
 use waraq_ui::testing::{Fixture, pointer, trial};
-use egui::{Key, Modifiers, Pos2, Rect, pos2, vec2};
 
 const POINTS_PER_SECOND: f64 = 40.0;
 

@@ -1,9 +1,9 @@
 //! The marquee gesture: square and centre count only after a release and a new press.
 
-use waraq_behavior::geometry::{Constraint, MarqueeGesture};
-use waraq_keymap::Mods;
 use emath::pos2;
 use kurbo::Point;
+use waraq_behavior::geometry::{Constraint, MarqueeGesture};
+use waraq_keymap::Mods;
 
 fn corners(gesture: &mut MarqueeGesture, to: Point) -> (Point, Point) {
     let rect = gesture.size_to(to, false, Constraint::Free);

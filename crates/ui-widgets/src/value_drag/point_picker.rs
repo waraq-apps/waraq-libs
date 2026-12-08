@@ -12,6 +12,8 @@ use crate::runtime::access::Name;
 use crate::runtime::focus::{ActivateKeys, KeepKeys, KeyUse};
 use crate::runtime::keys;
 use crate::style::{ComponentStyle, FocusLook, MarkerLook, StyleColor, StyleCx};
+use egui::{Pos2, Rect, Vec2, pos2};
+use std::ops::RangeInclusive;
 use waraq_behavior::GesturePhase;
 use waraq_behavior::nav::{LARGE_STEPS, STEP_SHARE, StepResult, ValueAxes, ValueSteps, snap_to_step, step_until_changed, step_value};
 use waraq_behavior::{
@@ -21,8 +23,6 @@ use waraq_behavior::{
 use waraq_keymap::{Chord, Key};
 use waraq_theme::PlotHeight;
 use waraq_theme::variant::Tone;
-use egui::{Pos2, Rect, Vec2, pos2};
-use std::ops::RangeInclusive;
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

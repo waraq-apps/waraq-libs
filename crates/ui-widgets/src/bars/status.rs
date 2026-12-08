@@ -8,10 +8,10 @@ use crate::runtime::commands::CommandRef;
 use crate::runtime::env::{Env, Label};
 use crate::style::TypeRole;
 use crate::text::SelectableText;
-use waraq_behavior::IconId;
-use waraq_theme::variant::Tone;
 use egui::{Response, Ui};
 use std::time::Duration;
+use waraq_behavior::IconId;
+use waraq_theme::variant::Tone;
 
 waraq_ui::words! {
     /// The words of a status bar's task progress.

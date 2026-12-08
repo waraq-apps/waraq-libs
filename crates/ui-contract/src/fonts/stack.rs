@@ -47,9 +47,9 @@ mod install;
 
 use std::sync::Arc;
 
+use egui::{FontData, FontDefinitions, FontFamily, FontProvider};
 use waraq_fonts_build::{EmbeddedFace, MONO_ROLE, SIGNATURE_ROLE, ServedFace};
 use waraq_theme::InterfaceFont;
-use egui::{FontData, FontDefinitions, FontFamily, FontProvider};
 
 pub(super) use chain::{EM_SQUARE_SCRIPTS, covers, is_cjk};
 pub(crate) use fit::descent;

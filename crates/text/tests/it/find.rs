@@ -1,12 +1,12 @@
 //! Go To in Find and Replace: the requests the app glue answers; the dialog asked for again while open.
 
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_text::find::FindOptions;
 use waraq_text::ui::find::{FindReplaceDialog, FindRequest, FindTab, GoToKind};
 use waraq_ui::dialog::{DialogStack, StackDialog as _};
 use waraq_ui::runtime::access::Role;
 use waraq_ui::testing::{Fixture, Target, trial};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 fn open(kinds: Vec<GoToKind>) -> (Fixture, Rc<RefCell<FindReplaceDialog>>) {
     let dialog = Rc::new(RefCell::new(FindReplaceDialog::new("", FindTab::GoTo).word(true).go_to_kinds(kinds)));

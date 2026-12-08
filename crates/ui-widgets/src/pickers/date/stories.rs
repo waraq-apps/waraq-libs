@@ -8,9 +8,9 @@ use crate::display::Text;
 use crate::layout_components::Stack;
 use crate::runtime::env::Message;
 use crate::testing::{Drive, Fixture, StoryData, StoryOutput, story};
+use egui::{Key, Modifiers, Ui};
 use waraq_behavior::Mixed;
 use waraq_theme::ControlSize;
-use egui::{Key, Modifiers, Ui};
 
 const TODAY: (i32, u8, u8) = (2026, 8, 14);
 const EARLIEST: (i32, u8, u8) = (2026, 8, 20);

@@ -5,12 +5,12 @@
 //! theme's colours at the chart's size, as an app's chart engine builds them from its palette and the chart's frame.
 
 use super::{ChartPrimitive, HAlign, VAlign, paint_chart};
+use egui::{Response, Ui, Vec2, vec2};
 use waraq_theme::TypeRole;
 use waraq_ui::contract::{Common, Component, Cx, MeasureCx, PaintUi, Props as _, Role, Show as _};
 use waraq_ui::primitives::StrokeWidth;
 use waraq_ui::style::{ComponentStyle, DataColor, StyleCx};
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, stage_width, story};
-use egui::{Response, Ui, Vec2, vec2};
 
 /// The style of the story's chart sheet: the colours the charts are drawn in.
 #[derive(Clone, Debug, PartialEq, ComponentStyle)]

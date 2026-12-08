@@ -70,9 +70,9 @@ fn a_toast_shows_in_the_body_of_its_own_window() {
 /// Dismissing the focused toast hands the focus to the next card, and the last one back to where it came from.
 #[trial]
 fn a_dismissed_toast_hands_the_focus_on_and_the_last_returns_it() {
+    use egui::{Key, Modifiers};
     use waraq_ui::buttons::Button;
     use waraq_ui::contract::Show as _;
-    use egui::{Key, Modifiers};
 
     let mut posted = false;
     let mut fixture = Fixture::new(move |ui| {
@@ -117,10 +117,10 @@ fn a_dismissed_toast_hands_the_focus_on_and_the_last_returns_it() {
 /// center reports `NoticeEnd::Dropped` for its own notice.
 #[trial]
 fn the_cap_drops_a_card_that_would_leave_by_itself_and_reports_it() {
-    use waraq_ui::notices::{NoticeCenter, NoticeEnd, PostedNotice};
-    use waraq_ui::runtime::toast::{ToastAction, ToastEnd};
     use std::cell::RefCell;
     use std::rc::Rc;
+    use waraq_ui::notices::{NoticeCenter, NoticeEnd, PostedNotice};
+    use waraq_ui::runtime::toast::{ToastAction, ToastEnd};
 
     let window = WindowKey::new("toast-cap-shell");
     let ends = Rc::new(RefCell::new(Vec::new()));
@@ -201,10 +201,10 @@ fn the_cap_never_drops_a_progress_card() {
 /// against it. It expires one full timeout after the leave.
 #[trial]
 fn a_card_left_after_a_long_still_hover_gets_its_whole_delay() {
-    use waraq_ui::runtime::toast::ToastEnd;
-    use waraq_ui::testing::pointer::moved;
     use std::cell::Cell;
     use std::rc::Rc;
+    use waraq_ui::runtime::toast::ToastEnd;
+    use waraq_ui::testing::pointer::moved;
 
     const TIMEOUT: f32 = 2.0;
     const MESSAGE: &str = "poster.png was saved.";
@@ -269,10 +269,10 @@ fn a_shell_can_center_its_toasts() {
 /// Close ends it as closed and the action as its action.
 #[trial]
 fn a_decision_card_ends_by_its_close_button_or_its_action() {
-    use waraq_ui::notices::{NoticeCenter, NoticeEnd, PostedNotice};
-    use waraq_ui::runtime::access::Role;
     use std::cell::RefCell;
     use std::rc::Rc;
+    use waraq_ui::notices::{NoticeCenter, NoticeEnd, PostedNotice};
+    use waraq_ui::runtime::access::Role;
 
     let window = WindowKey::new("decision-card-shell");
     let ends = Rc::new(RefCell::new(Vec::new()));

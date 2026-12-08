@@ -1,14 +1,14 @@
 //! `NumberField::explicit_plus`: a positive value shows its sign, zero shows none, and the shown text reads back as
 //! itself.
 
+use egui::{Key, Modifiers};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_ui::contract::{Bind, Show as _};
 use waraq_ui::form::SliderField;
 use waraq_ui::runtime::env::{LengthUnits, UnitKind};
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui::text::NumberField;
-use egui::{Key, Modifiers};
-use std::cell::Cell;
-use std::rc::Rc;
 
 fn angle(start: f64) -> (Fixture, Rc<Cell<Option<f64>>>) {
     let value = Rc::new(Cell::new(Some(start)));

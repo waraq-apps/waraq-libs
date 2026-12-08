@@ -5,14 +5,14 @@ use std::cell::RefCell;
 use std::rc::Rc;
 use std::sync::Arc;
 
-use waraq_font_manager::waraq_font_catalog::{Limits, Os, Source};
+use egui::{Key, Modifiers};
 use waraq_font_manager::picker::{
     FamilyInfos, FilterLayout, FontCase, FontFigures, FontFilters, FontPicker, FontPickerSettings, FontProperties, Grade, family_rows,
 };
+use waraq_font_manager::waraq_font_catalog::{Limits, Os, Source};
 use waraq_font_manager::{Catalog, FontEnv};
 use waraq_ui::contract::{Bind, Show as _};
 use waraq_ui::testing::{Fixture, Room, trial};
-use egui::{Key, Modifiers};
 use write_fonts::FontBuilder;
 use write_fonts::read::tables::glyf::CurvePoint;
 use write_fonts::tables::cmap::Cmap;

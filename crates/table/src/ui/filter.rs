@@ -1,6 +1,7 @@
 //! The filter button in a table's header cell.
 
 use super::cell_button;
+use egui::{Rect, Response, Vec2, pos2};
 use waraq_behavior::{IconId, Intent, Metrics, Sense};
 use waraq_theme::Variant;
 use waraq_ui::contract::{
@@ -9,7 +10,6 @@ use waraq_ui::contract::{
 };
 use waraq_ui::primitives::IconSpec;
 use waraq_ui::style::{ComponentStyle, FocusLook, IconLook, StyleCx, SurfaceLook};
-use egui::{Rect, Response, Vec2, pos2};
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

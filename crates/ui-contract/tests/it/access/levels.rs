@@ -1,11 +1,11 @@
 //! The levels and link addresses that sub-nodes state reach the tree, where the kit's readers find them.
 
+use egui::{Pos2, Rect, Response, Vec2};
 use waraq_behavior::PartKey;
 use waraq_ui::contract::{Access, Common, Component, Cx, MeasureCx, Name, PaintUi, Props as _, Role, Show as _};
 use waraq_ui::style::StyleCx;
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui_test_kit::contract::PlainStyle;
-use egui::{Pos2, Rect, Response, Vec2};
 
 const HEADING: PartKey = PartKey::new("heading");
 const ITEM: PartKey = PartKey::new("item");

@@ -2,6 +2,7 @@
 
 use std::cell::RefCell;
 
+use egui::Ui;
 use waraq_behavior::EditEvents;
 use waraq_ui::choice::Checkbox;
 use waraq_ui::contract::{Bind, Entry, Props as _, Show as _, ShowContainer as _};
@@ -11,7 +12,6 @@ use waraq_ui::pickers::Select;
 use waraq_ui::runtime::env::UnitKind;
 use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::sections::{HeaderStrength, Section};
-use egui::Ui;
 
 use super::BlendIfBar;
 use super::labels::LayerStyleWords;

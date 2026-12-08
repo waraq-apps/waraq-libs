@@ -2,6 +2,7 @@
 
 use std::ops::RangeInclusive;
 
+use egui::{Rect, Ui, pos2};
 use waraq_behavior::Mixed;
 use waraq_theme::PlotHeight;
 use waraq_ui::buttons::ControlPlace;
@@ -13,7 +14,6 @@ use waraq_ui::runtime::env::{Label, with_env};
 use waraq_ui::style::{Ink, TypeRole};
 use waraq_ui::text::{FieldLook, NumberField};
 use waraq_ui::value_drag::{PointDrag, PointMark, PointPicker};
-use egui::{Rect, Ui, pos2};
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

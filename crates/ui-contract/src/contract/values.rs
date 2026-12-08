@@ -6,12 +6,12 @@ use crate::primitives::LineBreak;
 use crate::runtime::env::Message;
 use crate::runtime::memory::{MemoryStage, Savable, SaveKey, StageAccess};
 use crate::runtime::reads::{self, BindKey};
-use waraq_behavior::{Applied, CanvasView, EditEvent, EditEvents, EditPolicy, Mixed, Value};
 use egui::Id;
 use egui::{Response, Ui};
 use std::any::TypeId;
 use std::cell::Cell;
 use std::sync::Arc;
+use waraq_behavior::{Applied, CanvasView, EditEvent, EditEvents, EditPolicy, Mixed, Value};
 
 /// What a check says about a value, with the message type of waraq-ui.
 pub type Validity<T> = waraq_behavior::Validity<T, Message>;

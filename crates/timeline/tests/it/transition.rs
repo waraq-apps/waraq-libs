@@ -3,13 +3,13 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
+use egui::{Key, Modifiers, pos2, vec2};
 use waraq_behavior::EditEvent;
 use waraq_timeline::clips::SnapTargets;
 use waraq_timeline::ui::{TimelineView, TransitionEdit, TransitionEnds, TransitionInfo, TransitionLane};
 use waraq_timeline::{ClipId, ClipInfo, FrameRate, Tick, TimeFormat, TimeRange, TimeView, TrackId};
 use waraq_ui::contract::{Bind, Show as _, ShowContainer as _};
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Key, Modifiers, pos2, vec2};
 
 fn seconds(value: f64) -> Tick {
     Tick::from_seconds_f64(value)
@@ -247,12 +247,12 @@ fn a_lane_shown_on_its_own_picks_with_a_tool_and_takes_nothing_without() {
 /// whole area, where a pair without it keeps both.
 #[trial]
 fn a_tight_pair_shows_its_first_body_alone_by_the_lanes_measured_height() {
+    use std::cell::Cell;
     use waraq_behavior::dock::SplitSize;
     use waraq_timeline::ui::TimelineRuler;
     use waraq_ui::contract::SizeLimits;
     use waraq_ui::docking::tree::FrameRules;
     use waraq_ui::docking::{SplitArea, SplitFramesCx as _};
-    use std::cell::Cell;
 
     let (height, alone, least) = (Rc::new(Cell::new(400.0_f32)), Rc::new(Cell::new(true)), Rc::new(Cell::new(0.0_f32)));
     let shown = Rc::new(RefCell::new((egui::Rect::NOTHING, Vec::<(usize, egui::Rect)>::new())));

@@ -5,8 +5,8 @@ use crate::runtime::egui::LayerId;
 use crate::runtime::egui::areas;
 use crate::runtime::focus::{self, StopRec};
 use crate::runtime::pointer;
-use waraq_behavior::{KeyOwner, MoveMods, NavMove, OwnerClass};
 use egui::{Context, Id, Rect};
+use waraq_behavior::{KeyOwner, MoveMods, NavMove, OwnerClass};
 
 /// Which real scalar row can take a vertical arrow, without moving keyboard focus.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]

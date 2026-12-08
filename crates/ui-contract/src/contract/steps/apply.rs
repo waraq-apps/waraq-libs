@@ -10,9 +10,9 @@ use crate::contract::{BindMut, Component, Cx, Validity};
 use crate::runtime::egui::sizing;
 use crate::runtime::reads::{self, BindKey};
 use crate::style::StyleView;
-use waraq_behavior::{Applied, CancelReason, EditEvent, Gesture, Mixed, Value};
 use egui::Vec2;
 use std::sync::Arc;
+use waraq_behavior::{Applied, CancelReason, EditEvent, Gesture, Mixed, Value};
 
 /// What an apply step did to the component's value, for the rerun decision of [`rerun_after_edit`].
 #[derive(Default)]

@@ -21,6 +21,9 @@ use crate::runtime::env::{Label, UnitKind};
 use crate::runtime::focus::KeyUse;
 use crate::runtime::memory::Remember as _;
 use crate::style::{ComponentStyle, RuleKind, StyleColor, StyleCx, TextLook, TypeRole};
+use egui::{CornerRadius, Pos2, Rect, Response, Vec2};
+use std::ops::{Deref, Range};
+use std::sync::Arc;
 use waraq_behavior::geometry::{across_axis, coordinate_across, motion_across};
 use waraq_behavior::kurbo::Point;
 use waraq_behavior::{
@@ -28,9 +31,6 @@ use waraq_behavior::{
 };
 use waraq_keymap::Mods;
 use waraq_theme::Stateful;
-use egui::{CornerRadius, Pos2, Rect, Response, Vec2};
-use std::ops::{Deref, Range};
-use std::sync::Arc;
 
 /// The strips: `STRIP.at(0)` along the top, `STRIP.at(1)` along the left.
 const STRIP: PartKey = PartKey::new("strip");

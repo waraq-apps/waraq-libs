@@ -1,7 +1,7 @@
 //! Stories of `AxisSliders`: the Weight and Width axes of a variable face with three named instances.
 
-use waraq_ui::testing::{Drive, StoryData, StoryOutput, ValueAt, story};
 use egui::Ui;
+use waraq_ui::testing::{Drive, StoryData, StoryOutput, ValueAt, story};
 
 use super::{AxisSliders, AxisValues, OpticalSize};
 use crate::axes::{FontAxis, NamedInstance};

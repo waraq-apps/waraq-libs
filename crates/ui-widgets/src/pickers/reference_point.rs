@@ -11,9 +11,9 @@ use crate::primitives::{PaintShape, StrokeWidth};
 use crate::runtime::env::Label;
 use crate::runtime::focus::{ActivateKeys, KeyUse};
 use crate::style::{ComponentStyle, Flags, FocusLook, Stateful, States, StyleColor, StyleCx, SurfaceKind, SurfaceLook, UiTokens};
+use egui::{CornerRadius, Pos2, Rect, Vec2, vec2};
 use waraq_behavior::{Anchor9, Metrics, NavShape, PartKey, PartRef, Roving, Sense};
 use waraq_theme::Rgba;
-use egui::{CornerRadius, Pos2, Rect, Vec2, vec2};
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

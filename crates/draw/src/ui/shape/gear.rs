@@ -5,6 +5,7 @@ use std::sync::Arc;
 use super::ShapeWords;
 use super::panel::{NumberCell, glyph_side};
 use crate::ui::shape_drag::{BoxConstraint, BoxConstraints};
+use egui::{Response, Ui};
 use waraq_behavior::{EditEvent, EditEvents, IconId, Mixed};
 use waraq_ui::buttons::IconButton;
 use waraq_ui::choice::{Checkbox, Radio, RadioGroup};
@@ -14,7 +15,6 @@ use waraq_ui::layout_components::{Row, Stack};
 use waraq_ui::popover::Popover;
 use waraq_ui::runtime::env::{Env, Label, Units};
 use waraq_ui::text::RangeAlert;
-use egui::{Response, Ui};
 
 /// The Rectangle tool's gear: a button that opens the box constraints of a drag. The popover holds the radios
 /// Unconstrained, Square, Fixed Size and Proportional, each size's W and H beside its radio and enabled only while it

@@ -7,6 +7,9 @@ pub(crate) mod stories;
 
 pub use scale::GraphScale;
 
+use egui::{Color32, CornerRadius, Pos2, Rect, Response, Vec2};
+use std::ops::Deref;
+use std::sync::Arc;
 use waraq_behavior::kurbo;
 use waraq_behavior::{
     Axis, CursorIcon, Granularity, HitLevel, HitPriority, IconId, Intent, MarqueeSelect, Metrics, NavShape, PartKey, PressPhase, PressState, Roving,
@@ -24,9 +27,6 @@ use waraq_ui::primitives::{Dashes, GridInk, GridLines, IconSpec, PaintShape, Rec
 use waraq_ui::runtime::env::Label;
 use waraq_ui::runtime::focus::KeyUse;
 use waraq_ui::style::{ComponentStyle, Flags, FocusLook, Resolve as _, State, StateMix, Stateful, States, StyleColor, StyleCx, TextLook, TypeRole};
-use egui::{Color32, CornerRadius, Pos2, Rect, Response, Vec2};
-use std::ops::Deref;
-use std::sync::Arc;
 
 use super::DragEvent;
 use super::clips::context_menu;

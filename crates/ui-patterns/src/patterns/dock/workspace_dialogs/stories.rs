@@ -4,8 +4,8 @@ use super::{DeleteWorkspaceDialog, EditWorkspacesAction, EditWorkspacesDialog, N
 use crate::buttons::Button;
 use crate::contract::{Bind, Show as _, clicked};
 use crate::testing::{Drive, Fixture, StoryData, StoryOutput, story};
-use waraq_behavior::dock::{NamedWorkspace, Workspace, WorkspaceChrome, WorkspaceKeeps, WorkspaceSet};
 use egui::Ui;
+use waraq_behavior::dock::{NamedWorkspace, Workspace, WorkspaceChrome, WorkspaceKeeps, WorkspaceSet};
 
 /// Essentials and Painting built in, Mine and Review saved, Review current.
 fn workspaces() -> WorkspaceSet<u32> {

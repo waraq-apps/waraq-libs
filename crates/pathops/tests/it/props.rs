@@ -2,10 +2,10 @@ use crate::common;
 
 use std::f64::consts::PI;
 
-use waraq_geom::{FillRule, PathData, SubPath};
-use waraq_pathops::*;
 use kurbo::{ParamCurve, Point, Rect, Shape as _};
 use proptest::prelude::*;
+use waraq_geom::{FillRule, PathData, SubPath};
+use waraq_pathops::*;
 
 const NZ: FillRule = FillRule::NonZero;
 

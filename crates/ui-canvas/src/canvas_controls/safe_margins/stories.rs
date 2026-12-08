@@ -6,8 +6,8 @@ use crate::canvas::{Canvas, RasterSource as _};
 use crate::contract::Show as _;
 use crate::style::DataColor;
 use crate::testing::{Drive, StoryData, StoryOutput, stage, story};
-use waraq_behavior::kurbo::{Point, Size};
 use egui::Ui;
+use waraq_behavior::kurbo::{Point, Size};
 
 // Builds its own canvas: `on_canvas` does not publish the document size that SafeMargins needs.
 fn on_margins(ui: &mut Ui, margins: SafeMargins<'_>) -> StoryOutput {

@@ -7,9 +7,9 @@ use super::targets::DockTargets;
 use crate::contract::{BodyCx, PlainData, Revision, Tracked};
 use crate::menu::PanelRow;
 use crate::runtime::memory;
-use waraq_behavior::dock::{Action, Permissions};
 use egui::{Context, Id, Pos2, Ui};
 use std::hash::Hash;
+use waraq_behavior::dock::{Action, Permissions};
 
 /// What a dock reads of the host's panels: each panel's spec and permissions. The host keeps an implementation in a
 /// [`Tracked`] and gives the dock a reference to it; the dock reads it only when the `Tracked`'s revision or the

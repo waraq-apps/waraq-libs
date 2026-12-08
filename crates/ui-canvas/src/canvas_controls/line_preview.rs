@@ -9,9 +9,9 @@ use crate::contract::{Access, Common, Component, Cx, MeasureCx, PaintUi, Props a
 use crate::primitives::{PaintShape, StrokeWidth};
 use crate::runtime::env::Label;
 use crate::style::{ComponentStyle, DataColor, StyleColor, StyleCx};
+use egui::Response;
 use waraq_behavior::kurbo::Point;
 use waraq_behavior::{Input, Metrics};
-use egui::Response;
 
 /// The style of the straight-line preview: a halo under a thin line.
 #[derive(Clone, Debug, PartialEq, ComponentStyle)]

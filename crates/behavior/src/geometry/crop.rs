@@ -4,10 +4,10 @@
 use super::marquee::Constraint;
 use super::quad::BoxPart;
 use crate::canvas::CanvasView;
-use waraq_keymap::Mods;
 use emath::vec2;
 use kurbo::{Point, Rect, Size, Vec2};
 use serde::{Deserialize, Serialize};
+use waraq_keymap::Mods;
 
 /// Smallest side (document units) a gesture may leave behind.
 const MIN_FRAME: f64 = 1.0;

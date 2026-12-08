@@ -1,10 +1,10 @@
 //! The Brush HUD's per-movement directions and limit behavior.
 
+use egui::{Pos2, Rect, pos2, vec2};
 use waraq_behavior::CanvasView;
 use waraq_behavior::kurbo::Point;
 use waraq_ui::canvas_controls::brush::{BrushDimensions, BrushResize, BrushResizeOptions};
 use waraq_ui::testing::trial;
-use egui::{Pos2, Rect, pos2, vec2};
 
 const START: Pos2 = pos2(200.0, 200.0);
 

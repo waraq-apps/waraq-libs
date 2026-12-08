@@ -2,6 +2,7 @@
 //! a divider declares the plain and Shift arrows, so a Cmd arrow runs the app's command bound to it, while a text
 //! field declares every combination and keeps Cmd+Left and Cmd+Right for its caret.
 
+use egui::{Key, Modifiers, Ui};
 use waraq_behavior::Input;
 use waraq_ui::runtime::commands::{AppCatalog, Binding, CommandDef, CommandInput, Scope};
 use waraq_ui::runtime::focus::{FocusTarget, KeyUse, request};
@@ -9,7 +10,6 @@ use waraq_ui::runtime::frame::take_output;
 use waraq_ui::testing::focus::{Stop, named_id, register_stop, widget};
 use waraq_ui::testing::input::key_press;
 use waraq_ui::testing::{Frames, trial};
-use egui::{Key, Modifiers, Ui};
 
 /// The app's commands on Cmd+Left and Cmd+Right.
 const LEFT: &str = "arrowTrial.left";

@@ -1,6 +1,9 @@
 //! A screen reader focusing a focusable sub-node with no focus stop of its own (a pointer-only part) hands the request
 //! to the owner as an access intent naming the part; a sub-node with its own stop takes the focus as before.
 
+use egui::{Id, Rect, Vec2, pos2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::{AccessAction, Input, PartKey, PartRef, Sense};
 use waraq_ui::contract::{Access, Common, Component, Cx, Focus as _, MeasureCx, Name, PartsCx, Pointer as _, Props as _, Role, Show as _};
 use waraq_ui::runtime::access::{SubDecl, SubNode, report_sub};
@@ -9,9 +12,6 @@ use waraq_ui::style::StyleCx;
 use waraq_ui::testing::focus::AccessActionKind;
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui_test_kit::contract::PlainStyle;
-use egui::{Id, Rect, Vec2, pos2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 const LOOSE: PartKey = PartKey::new("loose");
 const STOP: PartKey = PartKey::new("stop");

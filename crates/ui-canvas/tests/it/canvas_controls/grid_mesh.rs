@@ -1,13 +1,13 @@
 //! The grid's device-pixel meshes: dash tiles, clipped dashes keeping their phase, one-pixel crossings and the
 //! page-edge ink.
 
+use egui::epaint::Vertex;
+use egui::{Color32, Rect as ScreenRect, TextureFilter, TextureId, TextureWrapMode, pos2};
 use waraq_behavior::CanvasView;
 use waraq_behavior::kurbo::{Point, Rect, Vec2};
 use waraq_ui::canvas_controls::grid_mesh::{dash_texture, device_aligned, pixel_crossings, pixel_lines};
 use waraq_ui::canvas_controls::{GridCrowding, GridLines};
 use waraq_ui::testing::trial;
-use egui::epaint::Vertex;
-use egui::{Color32, Rect as ScreenRect, TextureFilter, TextureId, TextureWrapMode, pos2};
 
 #[trial]
 fn pixel_dash_tile_uploads_nearest_repeat_and_reuses_its_texture() {

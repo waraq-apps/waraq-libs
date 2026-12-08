@@ -1,14 +1,14 @@
 //! An inspected region and a memoized view: whether a region is open is part of the view's key, since a run records
 //! the region's steps for its components and a replay adds only the steps its run took.
 
-use waraq_ui::contract::{MemoProps, MemoView, Props as _, Show as _};
-use waraq_ui::runtime::inspect::{self, Recorded};
-use waraq_ui::testing::{Frames, MemoRun, last_frame_memo_runs, trial};
-use waraq_ui_test_kit::contract::{Probe, Seen};
 use egui::{Id, Ui, Vec2};
 use std::cell::RefCell;
 use std::rc::Rc;
 use std::sync::Arc;
+use waraq_ui::contract::{MemoProps, MemoView, Props as _, Show as _};
+use waraq_ui::runtime::inspect::{self, Recorded};
+use waraq_ui::testing::{Frames, MemoRun, last_frame_memo_runs, trial};
+use waraq_ui_test_kit::contract::{Probe, Seen};
 
 /// The view's props: one probe `size` wide.
 #[derive(MemoProps)]

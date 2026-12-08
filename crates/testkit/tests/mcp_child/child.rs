@@ -2,8 +2,8 @@ use std::io::{BufRead, Write};
 use std::process::ExitCode;
 use std::time::Duration;
 
-use waraq_testkit::mcp::{McpChild, McpError, McpLimits, PROTOCOL_VERSION};
 use serde_json::{Value, json};
+use waraq_testkit::mcp::{McpChild, McpError, McpLimits, PROTOCOL_VERSION};
 
 /// The server the child acts as.
 const CHILD_VAR: &str = "WARAQ_TESTKIT_MCP_CHILD";

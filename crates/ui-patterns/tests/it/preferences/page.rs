@@ -2,6 +2,9 @@
 //! [`PreferencesLayout::Cards`] the page is one scrolling column of cards: every page is shown at once, short choices
 //! are segmented and the search counts its matches.
 
+use egui::{Key, Modifiers, Ui, Vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{Bind, Entry, Role, Show as _, ShowContainer as _};
 use waraq_ui::display::Text;
@@ -14,9 +17,6 @@ use waraq_ui::runtime::env::{Env, UnitKind};
 use waraq_ui::runtime::words::CommonWords;
 use waraq_ui::testing::pointer::{moved, press, release};
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Key, Modifiers, Ui, Vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 /// One page with one check box row. Every `set` is recorded with the index of the pass it ran in. The model implements
 /// no `PreferencesDraft`, so nothing can apply or cancel a draft.

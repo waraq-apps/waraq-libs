@@ -1,8 +1,8 @@
 //! Stories of the Gradient Map editor.
 
+use egui::Ui;
 use waraq_theme::Srgba;
 use waraq_ui::testing::{StoryData, StoryOutput, story};
-use egui::Ui;
 
 use super::{GradientMap, GradientMapEditor};
 use waraq_color_ui::ui::gradient::{ColorStop, GradientStops};

@@ -2,13 +2,13 @@
 //! container's end padding, and it shows only while the pointer is over the container, or also at rest with
 //! `Scroll::at_rest`.
 
+use egui::{Pos2, Rect, Shape, Ui, Vec2};
+use std::cell::RefCell;
 use waraq_ui::contract::{ContainerProps, Pad, Props as _, Scroll, Show as _, ShowContainer as _, Sizing};
 use waraq_ui::runtime::env::{Direction, with_env};
 use waraq_ui::testing::{Frames, pointer, trial};
 use waraq_ui_test_kit::body::Slab;
 use waraq_ui_test_kit::contract::{Probe, Seen};
-use egui::{Pos2, Rect, Shape, Ui, Vec2};
-use std::cell::RefCell;
 
 /// Half a pixel at the scales the box runs.
 const SLACK: f32 = 0.5;

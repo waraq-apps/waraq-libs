@@ -5,12 +5,12 @@ use crate::primitives::{Draw, DrawEnv, PaintRecord};
 use crate::runtime::env::{AppValues, Scale};
 use crate::runtime::pass_state;
 use crate::style::{ComponentStyle, EnvKey, Ink, StyleCx, StyleKey, UiTokens, resolve_style};
-use waraq_host::target::Os;
-use waraq_i18n::Direction;
-use waraq_theme::{Appearance, Contrast, ControlSize, Mode, Size, TextSize, Variant, Variants, builtins, resolve};
 use egui::{Context, Shape};
 use std::cell::RefCell;
 use std::sync::Arc;
+use waraq_host::target::Os;
+use waraq_i18n::Direction;
+use waraq_theme::{Appearance, Contrast, ControlSize, Mode, Size, TextSize, Variant, Variants, builtins, resolve};
 
 /// The suite's default built-in theme resolved for `mode` and `contrast`.
 pub fn tokens(mode: Mode, contrast: Contrast) -> UiTokens {

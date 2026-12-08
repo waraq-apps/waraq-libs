@@ -1,10 +1,10 @@
 //! A heading is a caption over the rows after it: structure, never a command.
 
+use egui::{Key, Modifiers};
 use waraq_host::target::Os;
 use waraq_menu::{Item, LayoutOptions, Menu, MenuBar, MenuBarUi, Node, Target, tidy};
 use waraq_ui::contract::Tracked;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Key, Modifiers};
 
 use crate::sample::ids;
 

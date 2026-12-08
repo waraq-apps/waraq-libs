@@ -6,10 +6,10 @@ use crate::runtime::commands::{self, CommandRef, ResolvedCommand};
 use crate::runtime::env::{EnvView, Label};
 use crate::runtime::layout_memory;
 use crate::style::{ComponentStyle as _, Ink, UiTokens};
-use waraq_behavior::Proposal;
 use egui::{Id, Ui, Vec2};
 use std::fmt::Debug;
 use std::hash::Hash;
+use waraq_behavior::Proposal;
 
 /// What `measure` reads: step 5's view of the environment, the style, the resolved props and the shown value.
 #[non_exhaustive]

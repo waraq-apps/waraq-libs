@@ -3,10 +3,10 @@
 use std::cell::Cell;
 use std::rc::Rc;
 
+use egui::{Event, Key, Modifiers, PointerButton, Pos2, Rect, Shape, pos2, vec2};
 use waraq_theme::{ColorModel, HsbModel, RgbModel, Srgba};
 use waraq_ui::contract::{Bind, Role};
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Event, Key, Modifiers, PointerButton, Pos2, Rect, Shape, pos2, vec2};
 
 use crate::AreaMode;
 use crate::ui::{ColorPicker, ColorPickerLayout, PickedColor};

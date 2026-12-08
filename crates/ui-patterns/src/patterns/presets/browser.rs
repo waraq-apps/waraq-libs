@@ -36,18 +36,18 @@ use crate::runtime::env::{Env, Label};
 use crate::runtime::memory::Remember as _;
 use crate::text::TextField;
 use crate::tile_grid::{CaptionPlace, CardMark, CardText, GridEvent, GridZoom, GroupHeads, TailRow, Tile, TileGrid, TileGroup, TileZoom};
-use waraq_behavior::{
-    ColumnKey, ColumnWidth, DisplayOrder, DropOperation, EditEvent, GesturePhase, IconId, ItemSource, Mixed, Selection, SelectionChange,
-    SelectionModel,
-};
-use waraq_i18n::matcher::Matcher;
-use waraq_theme::variant::Tone;
 use egui::{Id, Pos2, Rect, Ui};
 use std::any::Any;
 use std::cell::RefCell;
 use std::hash::{Hash, Hasher};
 use std::rc::Rc;
 use std::sync::Arc;
+use waraq_behavior::{
+    ColumnKey, ColumnWidth, DisplayOrder, DropOperation, EditEvent, GesturePhase, IconId, ItemSource, Mixed, Selection, SelectionChange,
+    SelectionModel,
+};
+use waraq_i18n::matcher::Matcher;
+use waraq_theme::variant::Tone;
 
 /// The commands of a preset's context menu. They are app commands: the browser reports a run row as the event of the
 /// same name, and a host that binds a key to one handles it as it handles the event.

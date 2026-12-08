@@ -1,10 +1,10 @@
 //! [`VectorModeSelect`]: the Shape, Path and Pixels mode choice of the vector tools.
 
 use super::{ShapeWords, VectorMode};
+use egui::Ui;
 use waraq_ui::contract::{Bind, EditResponse, Entry, Show as _};
 use waraq_ui::pickers::Select;
 use waraq_ui::runtime::env::Env;
-use egui::Ui;
 
 /// The mode select of the vector tools' bars; a mode in `offered` with `false` shows disabled.
 #[must_use = "show the select with `show`"]

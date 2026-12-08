@@ -8,6 +8,7 @@ pub(crate) mod stories;
 use std::borrow::Cow;
 use std::sync::Arc;
 
+use egui::Ui;
 use waraq_behavior::{DisplayOrder, ItemSource};
 use waraq_font_catalog::{Catalog, Match};
 use waraq_ui::contract::{Bind, Props as _, SaveKey, SelectMode, Show as _, ShowCollection as _, ShowContainer as _, Sizing};
@@ -18,7 +19,6 @@ use waraq_ui::layout_components::Stack;
 use waraq_ui::list::{List, ListRow};
 use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::sections::{DialogRole, FooterButton, HeaderStrength, Section};
-use egui::Ui;
 
 use crate::picker::FontPicker;
 

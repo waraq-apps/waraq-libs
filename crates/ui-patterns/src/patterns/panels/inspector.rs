@@ -6,8 +6,8 @@ use crate::notices::{Notice, NoticeAction, NoticeIcon, NoticeLayout};
 use crate::primitives::IconSpec;
 use crate::runtime::env::{Env, EnvValue, Label};
 use crate::sections::{HeaderAction, HeaderStrength, MenuRows, Panel, PanelOutput};
-use waraq_theme::variant::Tone;
 use egui::{AsIdSalt, IdSalt, Ui};
+use waraq_theme::variant::Tone;
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

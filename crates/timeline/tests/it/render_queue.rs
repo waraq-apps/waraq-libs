@@ -3,11 +3,11 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
+use egui::vec2;
 use waraq_behavior::{EditEvent, Mixed, Selection};
 use waraq_timeline::ui::{RenderItemId, RenderQueueEvent, RenderQueueItem, RenderQueueList, RenderQueueLook, RenderQueueStyle, RenderStatus};
 use waraq_ui::contract::Bind;
 use waraq_ui::testing::{Fixture, Target, trial};
-use egui::vec2;
 
 #[derive(Default)]
 struct Seen {

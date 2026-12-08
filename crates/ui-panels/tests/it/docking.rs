@@ -1,6 +1,9 @@
 //! Dock Panel returns a floated panel to the place it left: its own frame beside the same neighbour, at the split size
 //! it had, also after the float closed and reopened.
 
+use egui::{Pos2, Rect, vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::Axis;
 use waraq_behavior::dock::{Layout, Node, PanelPlace, Permissions, SplitSize, Workspace};
 use waraq_theme::{Contrast, ControlSize, Mode, Variant};
@@ -11,9 +14,6 @@ use waraq_ui::docking::{SplitArea, SplitFramesCx as _};
 use waraq_ui::runtime::env::Env;
 use waraq_ui::testing::style::{tokens, with_cx};
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Pos2, Rect, vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 const EXPLORER: usize = 1;
 const LIBRARY: usize = 2;
@@ -47,12 +47,12 @@ fn floats(workspace: &Workspace<usize>) -> bool {
 /// layout: the edit goes back into the whole layout, not in its place.
 #[trial]
 fn a_divider_drag_in_a_first_body_shown_alone_keeps_the_second_body() {
+    use std::cell::{Cell, RefCell};
+    use std::rc::Rc;
     use waraq_ui::contract::{Bind, Role, ShowContainer as _, SizeLimits};
     use waraq_ui::docking::SplitArea;
     use waraq_ui::docking::tree::FrameRules;
     use waraq_ui::testing::Fixture;
-    use std::cell::{Cell, RefCell};
-    use std::rc::Rc;
 
     let first = Node::split(Axis::Y, SplitSize::Ratio(0.5), Node::tabs(vec![0usize], 0), Node::tabs(vec![1usize], 0));
     let root = Node::split(Axis::X, SplitSize::Ratio(0.5), first, Node::tabs(vec![2usize], 0));

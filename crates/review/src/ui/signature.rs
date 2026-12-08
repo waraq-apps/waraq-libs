@@ -3,6 +3,7 @@
 use std::path::PathBuf;
 use std::sync::mpsc::{Receiver, TryRecvError, channel};
 
+use egui::{ColorImage, Pos2, Rect, Vec2};
 use waraq_behavior::{EditCommand, Input, Metrics, PartKey, PointerButton, PressPhase, Sense};
 use waraq_host::{Host, PickId, PickRequest, Picked};
 use waraq_theme::variant::Tone;
@@ -25,7 +26,6 @@ use waraq_ui::runtime::focus::{ActivateKeys, EditSet, KeyUse};
 use waraq_ui::sections::{DialogRole, FooterButton};
 use waraq_ui::style::{ComponentStyle, DataColor, FocusLook, StyleColor, StyleCx, SurfaceKind};
 use waraq_ui::text::TextField;
-use egui::{ColorImage, Pos2, Rect, Vec2};
 
 use crate::signature::{
     MAX_SIGNATURE_CHARS, PAPER_CUTOFF, PAPER_FEATHER, PickError, SavedSignature, SignatureDraft, SignatureImage, SignatureTab, decode_fitted,

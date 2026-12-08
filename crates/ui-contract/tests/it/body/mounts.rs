@@ -1,5 +1,8 @@
 //! The mount host: a viewport mount saves its window placement and drops a stale close request.
 
+use egui::{Pos2, Rect, Ui, Vec2, ViewportCommand, ViewportEvent, ViewportInfo};
+use std::cell::Cell;
+use std::sync::{Arc, Mutex};
 use waraq_host::target::ShellInfo;
 use waraq_ui::contract::SaveKey;
 use waraq_ui::contract::{ContainerProps, Mount, Overlay, Props as _, Show as _, ShowContainer as _, Sizing};
@@ -12,9 +15,6 @@ use waraq_ui::testing::windows::{FakeSystem, NoWindows};
 use waraq_ui_test_kit::body::Slab;
 use waraq_ui_test_kit::windows::Windows;
 use waraq_window::restore::Store;
-use egui::{Pos2, Rect, Ui, Vec2, ViewportCommand, ViewportEvent, ViewportInfo};
-use std::cell::Cell;
-use std::sync::{Arc, Mutex};
 
 /// The inner size of the exported window, in points.
 const INNER: [f32; 2] = [420.0, 310.0];

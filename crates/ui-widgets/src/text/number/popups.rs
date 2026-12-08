@@ -8,9 +8,9 @@ use crate::contract::{
 use crate::list::{List, ListRow};
 use crate::runtime::env::Label;
 use crate::value_drag::Slider;
-use waraq_behavior::{DisplayOrder, ItemSource, Selection};
 use std::borrow::Cow;
 use std::ops::RangeInclusive;
+use waraq_behavior::{DisplayOrder, ItemSource, Selection};
 
 impl<'a, V: NumberValue + 'static> NumberField<'a, V> {
     pub(super) fn show_presets(&mut self, ui: &mut OverlayUi<'_>, cx: &mut Cx<'_, Self>, rows: &[Entry<NumberPick>]) {

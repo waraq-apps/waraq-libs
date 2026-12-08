@@ -1,14 +1,14 @@
 //! `PathSetting` over the settings draft, and draft keys that name a list entry.
 
-use waraq_host::{AppInfo, Host, PickId, PickRequest, Picked, ScriptedFiles};
-use waraq_ui::contract::Role;
-use waraq_ui::patterns::preferences::{PathSetting, SettingsDraft};
-use waraq_ui::testing::{Fixture, trial};
 use serde::{Deserialize, Serialize};
 use std::cell::{Cell, RefCell};
 use std::path::PathBuf;
 use std::rc::Rc;
 use std::sync::Arc;
+use waraq_host::{AppInfo, Host, PickId, PickRequest, Picked, ScriptedFiles};
+use waraq_ui::contract::Role;
+use waraq_ui::patterns::preferences::{PathSetting, SettingsDraft};
+use waraq_ui::testing::{Fixture, trial};
 
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 struct Disk {

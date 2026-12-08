@@ -10,10 +10,10 @@ use crate::primitives::{Completer, Completion, IconSpec, LineBreak, LineBreaks, 
 use crate::runtime::env::Message;
 use crate::style::TypeRole;
 use crate::testing::{Drive, Fixture, StoryData, StoryOutput, story};
-use waraq_behavior::{IconId, Mixed, PlainText};
-use waraq_theme::ControlSize;
 use egui::{Key, Modifiers, Ui};
 use std::ops::Range;
+use waraq_behavior::{IconId, Mixed, PlainText};
+use waraq_theme::ControlSize;
 
 const SIZES: [(&str, ControlSize); 2] = [("Sm", ControlSize::Sm), ("Md", ControlSize::Md)];
 const LAYER_LONG: &str = "A layer name long enough to scroll inside the field while the caret moves along it";

@@ -2,14 +2,14 @@
 //! its zoom after about 185 ms (photowaraq#18683). Fit on Screen keeps the canvas's other ease, and reduced motion or
 //! Animated Zoom off still jump.
 
+use egui::{Pos2, Vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::kurbo::{Point, Size};
 use waraq_behavior::{CanvasView, MotionMode};
 use waraq_ui::canvas::{Canvas, CanvasSpace, NavigationOptions, ToolHost, ViewCommands, ViewRequest, ZoomTool, tool_pass};
 use waraq_ui::contract::ShowContainer as _;
 use waraq_ui::testing::{Fixture, pointer, trial};
-use egui::{Pos2, Vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 /// The fixture's frame time.
 const FRAME: f64 = 1.0 / 60.0;

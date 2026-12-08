@@ -1,6 +1,8 @@
 //! `ChannelsCommands` and the menus: the row's context menu (`Menu::context`) and the rows the panel adds to its
 //! panel menu (`panel_rows`). Both list the commands one row kind offers.
 
+use egui::{Response, Ui};
+use std::sync::Arc;
 use waraq_behavior::geometry::selection_op::SelectionOperation;
 use waraq_behavior::{EditEvent, Mixed};
 use waraq_keymap::Mods;
@@ -8,8 +10,6 @@ use waraq_ui::contract::{CommandSet, Props as _, ReorderMove, ShowContainer as _
 use waraq_ui::menu::{Menu, MenuItem, PanelRow};
 use waraq_ui::runtime::commands::{CommandRef, CommandState};
 use waraq_ui::runtime::env::{Env, Label};
-use egui::{Response, Ui};
-use std::sync::Arc;
 
 use super::labels::ChannelsWords;
 use super::model::{ChannelKind, ChannelRow, ChannelsEvent, ColorIndicates, OVERLAY_OPACITIES, OverlayPreset, targeted_for_delete, targeted_row};

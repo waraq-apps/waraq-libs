@@ -8,10 +8,10 @@
 //! Without the variable the test prints that it skipped and passes; `WARAQ_CRW_REQUIRE_SAMPLES=1`
 //! (CI) turns the skip into a failure.
 
-use waraq_crw::{Error, Limits, decode, probe};
 use serde::Deserialize;
 use sha2::{Digest, Sha256};
 use std::path::PathBuf;
+use waraq_crw::{Error, Limits, decode, probe};
 
 #[derive(Deserialize)]
 struct Sample {

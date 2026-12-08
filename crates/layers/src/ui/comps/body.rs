@@ -5,6 +5,7 @@ use std::borrow::Cow;
 use std::cell::RefCell;
 use std::sync::Arc;
 
+use egui::{Id, Response, Ui};
 use waraq_behavior::{ColumnKey, ColumnWidth, DisplayOrder, EditEvent, IconId, ItemSource, Mixed, Selection, SelectionChange};
 use waraq_ui::contract::{
     Bind, BodyCx, CollectionEvent, ColumnSpec, Props as _, ReorderRule, SelectMode, Show as _, ShowCollection as _, ShowContainer as _, Sizing,
@@ -17,7 +18,6 @@ use waraq_ui::primitives::IconSpec;
 use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::runtime::memory::Remember as _;
 use waraq_ui::sections::{FooterAction, FooterBar};
-use egui::{Id, Response, Ui};
 
 use super::{CompOption, LayerCompRow, LayerCompsEvent, LayerCompsWords, Session};
 use crate::ui::sweep::{SweepOut, sweep_events};

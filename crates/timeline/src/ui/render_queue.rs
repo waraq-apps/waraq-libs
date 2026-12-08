@@ -8,6 +8,7 @@ use std::cell::RefCell;
 use std::sync::Arc;
 use std::time::Duration;
 
+use egui::{Response, Ui};
 use waraq_behavior::{DisplayOrder, EditEvent, IconId, ItemSource, Mixed, Selection, SelectionChange};
 use waraq_theme::{ControlSize, Variant, variant::Tone};
 use waraq_ui::buttons::{Button, ButtonOutput, IconButton};
@@ -21,7 +22,6 @@ use waraq_ui::layout_components::{Row, Stack};
 use waraq_ui::list::{List, ListRow, ProgressLayout, RowProgress};
 use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::style::GlyphRole;
-use egui::{Response, Ui};
 
 waraq_ui::words! {
     /// The queue's words, English by default (FilmWaraq's).

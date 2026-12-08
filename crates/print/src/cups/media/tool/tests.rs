@@ -1,8 +1,8 @@
 use super::{catalog_from_output, media_command};
 use crate::cups::{Destination, Server};
-use waraq_ui::testing::trial;
 use std::path::Path;
 use std::process::ExitStatus;
+use waraq_ui::testing::trial;
 
 #[trial]
 fn remote_cups_queries_keep_the_scheduler_authority_and_require_tls() {

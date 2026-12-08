@@ -4,10 +4,10 @@
 use super::{Act, BeginIn, DialogFocus, FocusOrigin, FocusTarget, Initial, PickedIn, State, Stop, StopKey, StopRec, TabReach};
 use crate::runtime::egui::focus as egui_focus;
 use crate::runtime::egui::memory::FastMap;
-use waraq_behavior::nav::step;
-use waraq_behavior::{Arrows, MoveMods, NavMove, NavOutline, NavStep, ScopeKind};
 use egui::{Context, Id};
 use std::collections::HashSet;
+use waraq_behavior::nav::step;
+use waraq_behavior::{Arrows, MoveMods, NavMove, NavOutline, NavStep, ScopeKind};
 
 /// One Tab stop: a component or part, or a roving group entered at its arrival member.
 enum Entry {

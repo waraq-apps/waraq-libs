@@ -1,5 +1,6 @@
 //! The label scheme a container sets: a form's rows and an inspector's rows, and the captions of a bar.
 
+use egui::{Rect, Ui};
 use waraq_ui::bars::{Bar, BarKind};
 use waraq_ui::choice::{Checkbox, Radio, RadioGroup};
 use waraq_ui::contract::{
@@ -11,7 +12,6 @@ use waraq_ui::pickers::Select;
 use waraq_ui::runtime::env::with_env;
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui::text::{HexField, NumberField, TextField};
-use egui::{Rect, Ui};
 
 const SHORT: &str = "Size";
 const LONG: &str = "Corner radius";

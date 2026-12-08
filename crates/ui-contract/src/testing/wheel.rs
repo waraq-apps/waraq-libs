@@ -2,8 +2,8 @@
 
 use crate::runtime::egui::fixture;
 use crate::runtime::wheel;
-use waraq_behavior::WheelTaker;
 use egui::{Context, Id, Vec2};
+use waraq_behavior::WheelTaker;
 
 /// Registers `taker` for the next pass's split.
 pub fn register(ctx: &Context, taker: WheelTaker<Id>) {

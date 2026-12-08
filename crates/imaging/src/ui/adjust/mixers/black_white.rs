@@ -1,5 +1,6 @@
 //! Black & White: its value and editor.
 
+use egui::Ui;
 use waraq_theme::Srgba;
 use waraq_ui::buttons::Button;
 use waraq_ui::choice::{Checkbox, Swatch};
@@ -7,7 +8,6 @@ use waraq_ui::contract::{Bind, EditResponse, Outcome, Pattern, Props as _, Remem
 use waraq_ui::layout_components::Row;
 use waraq_ui::runtime::env::{Label, UnitKind};
 use waraq_ui::runtime::requests::ColorRequest;
-use egui::Ui;
 
 use crate::ui::adjust::sliders::{Run, editor_group, lifted, read, words};
 use crate::ui::adjust::style::{mix, tones};

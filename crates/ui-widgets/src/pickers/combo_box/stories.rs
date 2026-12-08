@@ -5,8 +5,8 @@ use crate::contract::{Entry, Show as _, Validity};
 use crate::runtime::env::Message;
 use crate::testing::pointer::moved;
 use crate::testing::{Drive, Fixture, StoryData, StoryOutput, story};
-use waraq_behavior::{Mixed, Preview};
 use egui::{Key, Modifiers, Ui};
+use waraq_behavior::{Mixed, Preview};
 
 const FAMILIES: [&str; 5] = ["Arial", "Charter", "Garamond", "Verdana", "Zapfino"];
 

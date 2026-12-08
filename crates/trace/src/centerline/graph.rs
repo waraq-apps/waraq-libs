@@ -11,8 +11,8 @@
 
 use std::collections::BTreeSet;
 
-use waraq_geom::Point;
 use kurbo::Vec2;
+use waraq_geom::Point;
 
 use super::Grid;
 

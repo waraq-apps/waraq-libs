@@ -3,6 +3,9 @@
 
 /// The canvas's navigation: the wheel, the middle button and the Hand tool it falls back to.
 pub(crate) mod canvas_navigation {
+    use egui::{Color32, ColorImage, Pos2};
+    use std::cell::{Cell, RefCell};
+    use std::rc::Rc;
     use waraq_behavior::PixelSize;
     use waraq_behavior::kurbo::Point;
     use waraq_ui::canvas::{NavigationOptions, PixelRect, RasterSource, ViewCommands, WheelScheme};
@@ -10,9 +13,6 @@ pub(crate) mod canvas_navigation {
     use waraq_ui::dialog::{FullWindowCanvas, FullWindowView};
     use waraq_ui::primitives::Revision;
     use waraq_ui::testing::{Fixture, pointer, trial};
-    use egui::{Color32, ColorImage, Pos2};
-    use std::cell::{Cell, RefCell};
-    use std::rc::Rc;
 
     /// Where the pointer rests: inside the canvas, off its centre.
     const OVER: Pos2 = Pos2::new(260.0, 170.0);
@@ -110,6 +110,9 @@ pub(crate) mod canvas_navigation {
 
 /// The momentary tools every full-window canvas runs.
 pub(crate) mod momentary {
+    use egui::{Color32, ColorImage, Key, Modifiers, Vec2};
+    use std::cell::{Cell, RefCell};
+    use std::rc::Rc;
     use waraq_behavior::{CancelReason, PixelSize};
     use waraq_ui::canvas::{CanvasTool, PixelRect, RasterSource, ToolAction, ToolContext, ToolPath, ToolPointer};
     use waraq_ui::contract::{Bind, ShowContainer as _};
@@ -118,9 +121,6 @@ pub(crate) mod momentary {
     use waraq_ui::runtime::focus::Initial;
     use waraq_ui::testing::input::key_press;
     use waraq_ui::testing::{Fixture, pointer, trial};
-    use egui::{Color32, ColorImage, Key, Modifiers, Vec2};
-    use std::cell::{Cell, RefCell};
-    use std::rc::Rc;
 
     /// An image larger than the canvas.
     struct Grey;
@@ -201,6 +201,9 @@ pub(crate) mod momentary {
 
 /// Escape on a focused canvas inside a full-window dialog.
 pub(crate) mod escape {
+    use egui::{Color32, ColorImage, Key, Modifiers};
+    use std::cell::{Cell, RefCell};
+    use std::rc::Rc;
     use waraq_behavior::{CancelReason, Intent, PixelSize};
     use waraq_ui::canvas::{CanvasTool, PixelRect, RasterSource, ToolAction, ToolContext, ToolKey, ToolPath, ToolPointer};
     use waraq_ui::contract::{Bind, ShowContainer as _};
@@ -211,9 +214,6 @@ pub(crate) mod escape {
     use waraq_ui::runtime::keys;
     use waraq_ui::testing::input::key_press;
     use waraq_ui::testing::{Fixture, trial};
-    use egui::{Color32, ColorImage, Key, Modifiers};
-    use std::cell::{Cell, RefCell};
-    use std::rc::Rc;
 
     struct Grey;
 
@@ -299,14 +299,14 @@ pub(crate) mod escape {
 
 /// A full-window dialog in a window of its own.
 pub(crate) mod own_window {
+    use egui::{ViewportEvent, ViewportInfo};
+    use std::cell::Cell;
     use waraq_ui::contract::{Bind, ShowContainer as _};
     use waraq_ui::dialog::{DialogResult, FullWindowDialog};
     use waraq_ui::runtime::overlay::CloseReason;
     use waraq_ui::runtime::windows::WindowSpec;
     use waraq_ui::testing::trial;
     use waraq_ui_test_kit::windows::Windows;
-    use egui::{ViewportEvent, ViewportInfo};
-    use std::cell::Cell;
 
     // The OS closing the dialog's window (its close button, a window manager's close) is a cancel: the dialog reports
     // `Requested`, which every host but OK reads as Cancel, so an outer gesture over its edits is taken back.
@@ -347,13 +347,13 @@ pub(crate) mod own_window {
     /// not be moved.
     #[trial]
     fn a_full_window_dialogs_own_window_moves_by_its_title_row() {
+        use egui::{Pos2, Rect, Vec2, ViewportCommand, pos2, vec2};
+        use std::sync::Arc;
         use waraq_host::target::{Backend, Os, ShellInfo, WindowKind};
         use waraq_ui::runtime::InstallSpec;
         use waraq_ui::testing::pointer::{moved, press, release};
         use waraq_ui::testing::windows::FakeSystem;
         use waraq_window::policy::{Desktop, DesktopKind, Runtime, TitleBarPref};
-        use egui::{Pos2, Rect, Vec2, ViewportCommand, pos2, vec2};
-        use std::sync::Arc;
 
         let desktop = Desktop { kind: DesktopKind::Other, ssd: None, gtk_theme: None, icon_theme: None };
         let integrated =
@@ -397,6 +397,8 @@ pub(crate) mod own_window {
 
 /// An overlay drawn through a frame.
 pub(crate) mod mapped_overlay {
+    use egui::epaint::Mesh;
+    use egui::{Color32, ColorImage, Pos2, Shape};
     use waraq_behavior::PixelSize;
     use waraq_behavior::geometry::quad::Homography;
     use waraq_behavior::kurbo::{Point, Rect};
@@ -405,8 +407,6 @@ pub(crate) mod mapped_overlay {
     use waraq_ui::dialog::{FullWindowCanvas, FullWindowView, RasterOverlay};
     use waraq_ui::primitives::Revision;
     use waraq_ui::testing::{Frames, trial};
-    use egui::epaint::Mesh;
-    use egui::{Color32, ColorImage, Pos2, Shape};
 
     /// The overlay's and the document's size.
     const IMAGE: PixelSize = PixelSize::new(40, 40);

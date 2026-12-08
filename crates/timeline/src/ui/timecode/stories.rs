@@ -5,12 +5,12 @@ use super::{TimecodeField, TimecodePanel, TimecodeRow, TimecodeRowKind, Timecode
 use crate::rates::FrameRate;
 use crate::time::Tick;
 use crate::timecode::{TimeDisplay, TimeFormat};
+use egui::Ui;
 use waraq_behavior::Mixed;
 use waraq_ui::contract::{Show as _, Validity};
 use waraq_ui::runtime::env::Message;
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, stage_fitting, story};
 use waraq_ui::text::FieldLook;
-use egui::Ui;
 
 /// 29.97 frames per second with drop-frame counting.
 fn drop_frame() -> TimeFormat {

@@ -6,6 +6,7 @@ use std::rc::Rc;
 use std::sync::Arc;
 use std::time::Duration;
 
+use egui::{Color32, ColorImage, Key, Modifiers, Pos2, Vec2};
 use waraq_behavior::geometry::quad::Homography;
 use waraq_behavior::kurbo::Point;
 use waraq_behavior::{EditEvent, PixelSize};
@@ -20,7 +21,6 @@ use waraq_ui::dialog::{DialogHost, DialogResult, FullWindowWorkspace, HostedWork
 use waraq_ui::primitives::Revision;
 use waraq_ui::runtime::access::Role;
 use waraq_ui::testing::{Fixture, pointer, trial};
-use egui::{Color32, ColorImage, Key, Modifiers, Pos2, Vec2};
 
 /// The layer's size in document pixels.
 const LAYER: [u32; 2] = [800, 600];

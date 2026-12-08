@@ -8,11 +8,11 @@ use crate::runtime::focus::{FocusPolicy, Initial};
 use crate::runtime::motion::{MotionSpec, spec};
 use crate::runtime::overlay::{Backdrop, LayerRole, Rank};
 use crate::runtime::windows::ResizeEdge;
-use waraq_behavior::overlay::{Align, MinWidth, Side};
-use waraq_behavior::{GesturePhase, OwnerClass};
 use egui::emath::TSTransform;
 use egui::{Align2, Context, Id, Pos2, Rect, Response, Vec2};
 use std::borrow::Cow;
+use waraq_behavior::overlay::{Align, MinWidth, Side};
+use waraq_behavior::{GesturePhase, OwnerClass};
 
 /// What a press outside the layer and its anchor does.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]

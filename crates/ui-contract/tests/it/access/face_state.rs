@@ -1,13 +1,13 @@
 //! A face paints and reports its own inputs as a component does: a face given `selected(true)` is a selected node.
 
+use egui::{Id, Rect, Vec2, pos2};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_behavior::PartKey;
 use waraq_ui::contract::{Common, Component, Cx, MeasureCx, PaintUi, PartsCx, Props as _, Role, Show as _};
 use waraq_ui::style::StyleCx;
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui_test_kit::contract::PlainStyle;
-use egui::{Id, Rect, Vec2, pos2};
-use std::cell::Cell;
-use std::rc::Rc;
 
 const FACE: PartKey = PartKey::new("face");
 

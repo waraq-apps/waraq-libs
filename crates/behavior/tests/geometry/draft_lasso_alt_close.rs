@@ -1,9 +1,9 @@
 //! The Lasso's close on releasing ⌥ after Backspace: it goes through the point of the last release, which Backspace
 //! took off the drawn outline but not off the close.
 
+use kurbo::Point;
 use waraq_behavior::geometry::{DraftEvent, DraftKind, DraftPoint, DraftReach, OutlineDraft};
 use waraq_keymap::Mods;
-use kurbo::Point;
 
 const REACH: DraftReach = DraftReach::new(8.0, 3.0);
 

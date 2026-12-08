@@ -4,13 +4,13 @@ use crate::contract::{Common, Component, Cx, MeasureCx, PaintUi, Props as _, Rol
 use crate::primitives::{TextRun, Wrap};
 use crate::runtime::env::Label;
 use crate::style::{ComponentStyle, StyleCx, SurfaceLook, TextLook, TypeRole};
+use egui::{Response, Vec2};
+use std::borrow::Cow;
 use waraq_behavior::{Flow, Insets, Metrics, Sense};
 use waraq_theme::{
     Variant,
     variant::{Emphasis, Tone},
 };
-use egui::{Response, Vec2};
-use std::borrow::Cow;
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

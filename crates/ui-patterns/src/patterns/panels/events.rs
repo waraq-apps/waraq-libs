@@ -11,10 +11,10 @@ use crate::primitives::{IconSpec, Span};
 use crate::runtime::env::{Env, Label};
 use crate::style::SurfaceKind;
 use crate::text::SelectableText;
-use waraq_behavior::Selection;
 use egui::Ui;
 use std::cell::Cell;
 use std::sync::Arc;
+use waraq_behavior::Selection;
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

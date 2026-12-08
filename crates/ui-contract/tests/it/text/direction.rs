@@ -2,6 +2,9 @@
 //! its letters right to left and its ellipsis at its own end, and a left-to-right run holding a right-to-left phrase
 //! stays left to right.
 
+use egui::{Pos2, Rect, Response, Vec2};
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_ui::contract::{Common, Component, Cx, PaintUi, Role, Show as _};
 use waraq_ui::fonts::{FontRef, I18nScripts, SystemFonts, UiFonts, deflated_default_definitions};
 use waraq_ui::primitives::{TextRun, Wrap};
@@ -9,9 +12,6 @@ use waraq_ui::runtime::env::Direction;
 use waraq_ui::style::StyleCx;
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui_test_kit::contract::PlainStyle;
-use egui::{Pos2, Rect, Response, Vec2};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 /// The framework's Arabic test face, for the Arabic phrases below.
 const ARABIC: &[u8] = include_bytes!("../../fonts/NotoSansArabic-test.ttf");

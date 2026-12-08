@@ -5,6 +5,7 @@ use super::{
     DivideBy, DivideSlices, DivideSlicesDialog, SliceBackground, SliceBar, SliceCellAlign, SliceCellVAlign, SliceCommand, SliceEvent, SliceItem,
     SliceKind, SliceMode, SliceOptions, SliceOptionsDialog, SliceOrigin, SliceOverlay, SliceRules, SliceTool, SliceToolSettings, SliceToolWords,
 };
+use egui::Ui;
 use waraq_behavior::geometry::Constraint;
 use waraq_behavior::kurbo::Rect;
 use waraq_behavior::{CanvasView, EditEvent, PixelSize};
@@ -16,7 +17,6 @@ use waraq_ui::dialog::{DialogStack, StackDialog};
 use waraq_ui::runtime::env::{Env, LengthUnits, UnitKind};
 use waraq_ui::testing::canvas_story::StoryDocument;
 use waraq_ui::testing::{Drive, EditKind, StoryButton, StoryData, StoryHost, StoryOutput, ToolStory, story, tool_story};
-use egui::Ui;
 
 waraq_ui::words! {
     /// The status line of the Slice tool story.

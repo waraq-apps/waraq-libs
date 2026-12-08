@@ -1,12 +1,12 @@
 //! Stories of the document table widgets.
 
+use egui::Ui;
 use waraq_behavior::{CellAt, CellRange, CellSelection, Mixed};
 use waraq_ui::canvas::Canvas;
 use waraq_ui::contract::{Bind, Show as _, ShowContainer as _, Validity};
 use waraq_ui::layout_components::Row;
 use waraq_ui::runtime::env::{Message, UnitKind};
 use waraq_ui::testing::{Drive, Fixture, StoryData, StoryOutput, story};
-use egui::Ui;
 
 use super::{
     BorderEdges, CellAlign, CellSelectionOverlay, EdgeKey, EdgeLook, EdgePicker, RowHeight, SampleArea, TableGeometry, TableProperties,

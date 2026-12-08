@@ -1,5 +1,8 @@
 //! `PaneArea`: a pane docks only at the edges its spec allows, and Escape during a pane's title drag cancels the drag.
 
+use egui::{Key, Modifiers, Pos2, Rect, Ui, Vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::Intent;
 use waraq_i18n::Direction;
 use waraq_theme::{Contrast, Mode};
@@ -12,9 +15,6 @@ use waraq_ui::testing::layout::allocate;
 use waraq_ui::testing::pointer::{moved, press, release};
 use waraq_ui::testing::style::tokens;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Key, Modifiers, Pos2, Rect, Ui, Vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 const ROOM: Vec2 = Vec2::new(900.0, 600.0);
 /// The floating frame a pane starts in, clear of every edge band.

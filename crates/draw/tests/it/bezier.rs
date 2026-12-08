@@ -1,5 +1,8 @@
 //! `BezierOverlay`: the pure path operations, and the overlay's pointer, keyboard and tools through the public API.
 
+use egui::{Id, Pos2, Vec2 as ScreenVec, vec2};
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_behavior::geometry::{SnapKind, SnapOptions, SnapTarget, SnapTargets};
 use waraq_behavior::kurbo::{ParamCurve as _, Point, Size, Vec2};
 use waraq_behavior::{CanvasView, EditEvent, PartKey};
@@ -13,9 +16,6 @@ use waraq_ui::contract::{Bind, Props as _, Show as _, ShowContainer as _};
 use waraq_ui::primitives::cancel_press_of;
 use waraq_ui::runtime::access::Role;
 use waraq_ui::testing::{Fixture, pointer, trial};
-use egui::{Id, Pos2, Vec2 as ScreenVec, vec2};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 fn p(x: f64, y: f64) -> Point {
     Point::new(x, y)

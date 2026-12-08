@@ -3,11 +3,11 @@
 
 use crate::common;
 
+use proptest::prelude::*;
 use waraq_geom::{FillRule, PathData, Point, Rect};
 use waraq_pathops::*;
 use waraq_testkit::geom::{directed_hausdorff, grid, hausdorff, polygon_area, rel_close};
 use waraq_testkit::strategies::{arb_closed_shape, arb_convex_polygon, arb_ellipse, arb_rect, arb_smooth_curve, arb_star_polygon, polygon_path};
-use proptest::prelude::*;
 
 const NZ: FillRule = FillRule::NonZero;
 

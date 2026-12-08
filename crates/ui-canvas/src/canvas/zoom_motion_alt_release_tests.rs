@@ -2,6 +2,9 @@
 //! (photowaraq#18685), while a momentary tool is lent too; a Shift tap, a pointer move or a view command's ease that
 //! replaced the step does not.
 
+use egui::{Modifiers, Pos2, Vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::kurbo::{Point, Size};
 use waraq_behavior::{CanvasView, MotionMode};
 use waraq_ui::canvas::{
@@ -10,9 +13,6 @@ use waraq_ui::canvas::{
 use waraq_ui::contract::ShowContainer as _;
 use waraq_ui::runtime::commands::FirePhase;
 use waraq_ui::testing::{Fixture, pointer, trial};
-use egui::{Modifiers, Pos2, Vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 /// The selected Zoom tool behind a host on a large document, Animated Zoom on and full motion, keeping the app's view
 /// and the space the canvas showed in its last pass. The host has a momentary set, and the canvas takes the view

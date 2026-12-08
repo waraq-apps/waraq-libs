@@ -1,8 +1,8 @@
 //! Stories of `ColorChoice`: named colours with the custom row.
 
+use egui::Ui;
 use waraq_theme::Srgba;
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
 
 use super::{ChosenColor, ColorChoice, NamedColor};
 

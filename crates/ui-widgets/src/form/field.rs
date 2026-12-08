@@ -8,9 +8,9 @@ use crate::display::{Shade, Text};
 use crate::runtime::access::Access;
 use crate::runtime::env::Label;
 use crate::style::{ComponentStyle, StyleCx, TypeRole};
+use egui::{Response, Ui, Vec2};
 use waraq_behavior::{Metrics, Sense};
 use waraq_theme::variant::Tone;
-use egui::{Response, Ui, Vec2};
 
 /// The controls a field pins to its row's end (`Field::trailing`), or shows before its label (`Field::leading`).
 type TrailingFn<'a> = Box<dyn FnMut(&mut Ui, &mut BodyCx<'_>) + 'a>;

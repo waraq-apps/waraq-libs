@@ -5,8 +5,8 @@
 use std::ops::Range;
 use std::sync::Arc;
 
-use waraq_ui::style::UiTokens;
 use egui::{Pos2, Rect, Vec2, pos2, vec2};
+use waraq_ui::style::UiTokens;
 
 use super::{ScriptMargins, ScriptSetupInfo, ScriptTakeInfo};
 

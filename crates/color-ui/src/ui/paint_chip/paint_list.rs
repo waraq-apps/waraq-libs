@@ -1,5 +1,7 @@
 //! `PaintList`: named paints in rows, with their events and thumbnails.
 
+use egui::{Color32, Rect, Response, Ui};
+use std::cell::RefCell;
 use waraq_behavior::{Axis, EditEvent, IconId, Selection};
 use waraq_behavior::{DisplayOrder, ItemSource, Mixed, SelectionChange};
 use waraq_theme::Rgba;
@@ -14,8 +16,6 @@ use waraq_ui::list::{List, ListRow, RowEvent, ThumbAspect, ThumbSize, TrailingFa
 use waraq_ui::primitives::{ContentPainterCx, IconSpec, PaintShape};
 use waraq_ui::runtime::env::Label;
 use waraq_ui::text::{HexField, NumberField};
-use egui::{Color32, Rect, Response, Ui};
-use std::cell::RefCell;
 
 use super::{Paint, PaintChip, PaintWords, paint_image, ramp_stops};
 

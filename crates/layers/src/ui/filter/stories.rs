@@ -3,10 +3,10 @@
 use super::{EffectKind, FilterBy, FilterKind, FilterObject, FilterState, LayerAttribute, LayerFilter, LayerFilterBar, ObjectsSearch, SmartKind};
 use crate::ui::mock::FakeLayers;
 use crate::ui::tree::LayerTree as _;
+use egui::Ui;
 use waraq_theme::LabelColor;
 use waraq_ui::runtime::env::with_env;
 use waraq_ui::testing::{Drive, Fixture, StoryData, StoryOutput, ValueAt, story};
-use egui::Ui;
 
 /// The bar over `filter`, with the count of `tree`'s layers the filter lists.
 fn show_over(ui: &mut Ui, filter: &mut LayerFilter, filter_at: ValueAt<'_>, tree: &FakeLayers) -> StoryOutput {

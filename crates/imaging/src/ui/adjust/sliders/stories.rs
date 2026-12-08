@@ -3,9 +3,9 @@
 use super::{AdjustField, AdjustSliders, AdjustTrack};
 use crate::ui::adjust::AdjustWords;
 use crate::ui::adjust::style::{balance, mix, tones};
+use egui::Ui;
 use waraq_ui::runtime::env::UnitKind;
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
 
 /// Exposure's table: two places, four places and a short range.
 #[story(AdjustSliders<'static>, covers = [Default], drive = Drive::Never)]

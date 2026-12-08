@@ -7,6 +7,7 @@ pub(crate) mod stories;
 
 use std::ops::RangeInclusive;
 
+use egui::{Pos2, Rect, Response, Vec2};
 use waraq_behavior::kurbo::Point;
 use waraq_behavior::{Axis, Flow, Metrics, PartKey, PressPhase};
 use waraq_ui::canvas::{RulerMargins, Rulers, readout};
@@ -20,7 +21,6 @@ use waraq_ui::runtime::env::{Label, UnitKind, Units};
 use waraq_ui::runtime::focus::KeyUse;
 use waraq_ui::runtime::memory::Remember as _;
 use waraq_ui::style::{ComponentStyle, StyleColor, StyleCx};
-use egui::{Pos2, Rect, Response, Vec2};
 
 use crate::setup::Margins;
 use crate::ui::view::PlacedPage;

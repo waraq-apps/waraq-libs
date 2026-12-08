@@ -8,13 +8,13 @@ use super::{
 #[cfg(feature = "font-picker")]
 use super::{AxesLayout, FaceAxes};
 use crate::ui::type_options::TextAntiAlias;
+use egui::Ui;
 use waraq_theme::Rgba;
 use waraq_ui::contract::Show as _;
 use waraq_ui::dialog::stories::hosted;
 use waraq_ui::dialog::{DialogStack, StackDialog as _};
 use waraq_ui::display::Text;
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
 
 fn families() -> Vec<String> {
     ["Hack", "Ubuntu", "Noto Serif"].map(str::to_owned).to_vec()

@@ -3,6 +3,7 @@
 use std::ops::RangeInclusive;
 
 use crate::ui::length::{DocUnit, shown};
+use egui::{Response, Ui};
 use waraq_behavior::{EditEvent, IconId};
 use waraq_theme::Srgba;
 use waraq_ui::buttons::{IconButton, PopupMark};
@@ -18,7 +19,6 @@ use waraq_ui::menu::Menu;
 use waraq_ui::patterns::form_dialogs::HostRequests;
 use waraq_ui::pickers::Select;
 use waraq_ui::runtime::env::{Env, Label, Units};
-use egui::{Response, Ui};
 
 #[cfg(feature = "font-picker")]
 use super::FontPickerSource;

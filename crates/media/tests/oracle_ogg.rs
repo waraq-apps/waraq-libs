@@ -3,10 +3,10 @@
 
 use super::common;
 
-use waraq_media::ogg::{self, Codec, OggFile, OpusTiming, VorbisTiming};
 use serde_json::Value;
 use std::path::{Path, PathBuf};
 use std::process::Command;
+use waraq_media::ogg::{self, Codec, OggFile, OpusTiming, VorbisTiming};
 
 fn fixture_dir() -> PathBuf {
     common::fixture_subdir("ogg")

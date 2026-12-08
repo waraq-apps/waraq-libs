@@ -5,10 +5,10 @@ use super::AboutWords;
 use super::credits::{Contributor, ModelCredit};
 use crate::contract::ColumnSort;
 use crate::table::sort_rows;
-use waraq_behavior::ColumnKey;
-use waraq_i18n::{CalendarDate, DateFormat, DateStyle, DateTime, Format};
 use std::borrow::Cow;
 use std::cmp::Ordering;
+use waraq_behavior::ColumnKey;
+use waraq_i18n::{CalendarDate, DateFormat, DateStyle, DateTime, Format};
 
 /// Which name the Contributors tab shows.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]

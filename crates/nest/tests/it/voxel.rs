@@ -1,9 +1,9 @@
 //! The voxel skyline. The interlocking-L case is the one stencilwaraq#199 tested through
 //! StencilWaraq's page nesting.
 
+use kurbo::{BezPath, Rect, Shape};
 use waraq_nest::Skyline;
 use waraq_nest::voxel::{Options, Part, pack};
-use kurbo::{BezPath, Rect, Shape};
 
 /// An L 60 × 60 with 20-wide arms: along the top and down the left side.
 fn l_piece() -> BezPath {

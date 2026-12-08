@@ -4,6 +4,9 @@ use super::model::{Curve, CurveDomain, CurveRules, follow_corners};
 use super::ramp::ToneRamp;
 use super::words::CurveWords;
 use crate::ui::histogram::{ChannelColor, HistogramData, HistogramInks, HistogramLook, PlotFrame, paint_bins, paint_frame};
+use egui::{Color32, CornerRadius, Pos2, Rect, Response, Vec2, pos2, vec2};
+use std::ops::Deref;
+use std::rc::Rc;
 use waraq_behavior::{HitLevel, HitPriority, Input, Metrics, NavMove, PartKey, PointerButton, PressPhase, PressState, Proposal, Sense};
 use waraq_keymap::{Chord, Key, Mods};
 use waraq_ui::contract::{
@@ -15,9 +18,6 @@ use waraq_ui::runtime::access::Name;
 use waraq_ui::runtime::env::Label;
 use waraq_ui::runtime::focus::{ActivateKeys, KeyUse};
 use waraq_ui::style::{ComponentStyle, DataColor, FocusLook, Mix as _, RuleKind, StyleColor, StyleCx};
-use egui::{Color32, CornerRadius, Pos2, Rect, Response, Vec2, pos2, vec2};
-use std::ops::Deref;
-use std::rc::Rc;
 
 /// The plot of the graph: the area inside the border, where levels `0..=levels` map to.
 pub(super) const PLOT: PartKey = PartKey::new("plot");

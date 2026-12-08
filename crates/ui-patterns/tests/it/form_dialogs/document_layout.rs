@@ -1,10 +1,10 @@
 //! A document dialog (`ParamLayout::Document`) lays its rows out as production's dialogs do: captions at the row start
 //! with their control right after them, the preview under the rows, the buttons across the foot.
 
+use egui::{Rect, vec2};
 use waraq_ui::contract::Bind;
 use waraq_ui::patterns::form_dialogs::{DialogFields, DialogLayout, Param, ParamDialog, ParamLayout};
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Rect, vec2};
 
 /// A dialog of two number rows, with a preview pane, in `layout`.
 fn dialog(layout: ParamLayout) -> Fixture {

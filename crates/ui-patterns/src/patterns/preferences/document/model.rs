@@ -5,12 +5,12 @@ use super::rules::RuleKind;
 use super::texts::OPEN_RANGE;
 use super::{CustomSettings, SettingsDocument, table_of};
 use crate::patterns::preferences::model::{GroupSpec, PageSpec, PrefValue, PreferencesDraft, PreferencesModel};
-use waraq_theme::Rgba;
 use egui::Ui;
 use serde::Serialize;
 use serde::de::DeserializeOwned;
 use std::collections::BTreeSet;
 use std::sync::Arc;
+use waraq_theme::Rgba;
 
 /// The dotted `page.key` paths whose value differs between `from` and `to`, with `to`'s value (`None` where `to` lacks
 /// the key). The walk covers the keys of each page; a value inside a page, nested table or array, compares whole. A

@@ -2,8 +2,8 @@
 //! for files that state none.
 
 use crate::{BlackLevel, Cfa, LevelSource, Rect};
-use waraq_tiff::Tiff;
 use std::ops::Range;
+use waraq_tiff::Tiff;
 
 /// The colour-filter layout from the Exif `CFAPattern` tag (`0xa302`: two 16-bit repeat counts, found in either
 /// byte order, then one byte per site: 0 = red, 1 = green, 2 = blue), when it describes a 2×2 Bayer cell.

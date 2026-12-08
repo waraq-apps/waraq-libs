@@ -4,12 +4,12 @@
 
 use super::writer::pt;
 use super::xml::{Attrs, get, length};
+use std::sync::Arc;
 use waraq_flow::parse_color;
 use waraq_wordmodel::fill::{Fill, Gradient, GradientKind, PathShape};
 use waraq_wordmodel::line_dash::{DASH_PERCENT, LineDash, MAX_DASH_STOPS};
 use waraq_wordmodel::props::Rgb;
 use waraq_wordmodel::wordart::GradStop;
-use std::sync::Arc;
 
 /// The arrowhead WordWaraq writes (`draw:marker`, §16.39): a plain triangle pointing along the
 /// line, its tip at the line's end.

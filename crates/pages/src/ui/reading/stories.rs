@@ -1,8 +1,8 @@
 //! Stories of the reading view.
 
+use egui::Ui;
 use waraq_ui::contract::Show as _;
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
 
 use super::{ReadingNav, ReadingState, ReadingView};
 use crate::ui::fixtures::{DemoPages, PAPER};

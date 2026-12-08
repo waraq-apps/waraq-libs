@@ -6,6 +6,7 @@ use super::paint::{
     selection_edges, selection_shapes, sum, transfer_shapes,
 };
 use super::words::HistogramWords;
+use egui::{Color32, Pos2, Rect, Response, Vec2};
 use waraq_behavior::{AccessAction, CancelReason, CursorIcon, Flow, IconId, Intent, Metrics, NavMove, PartKey, PressPhase, Sense};
 pub use waraq_theme::PlotHeight;
 use waraq_theme::{Stateful, TypeRole};
@@ -17,7 +18,6 @@ use waraq_ui::primitives::{IconSpec, TextRun};
 use waraq_ui::runtime::env::Label;
 use waraq_ui::runtime::focus::{ActivateKeys, KeepKeys, KeyUse};
 use waraq_ui::style::{ComponentStyle, FocusLook, IconLook, StyleCx, TextLook};
-use egui::{Color32, Pos2, Rect, Response, Vec2};
 
 /// The plot of the whole histogram.
 pub(super) const PLOT: PartKey = PartKey::new("plot");

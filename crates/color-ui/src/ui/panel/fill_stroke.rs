@@ -2,6 +2,7 @@
 //! shows, the None, Black and White wells with the hex field, the Spectrum ramp and the Recent Colors. It reads the
 //! same `Body` as the Photoshop layout and shares its rows, wells, warnings and ramp helpers.
 
+use egui::Ui;
 use waraq_behavior::{EditEvent, Mixed};
 use waraq_theme::{ModelValues, Srgba};
 use waraq_ui::choice::{Swatch, SwatchSpacing};
@@ -12,7 +13,6 @@ use waraq_ui::layout_components::{Row, Stack};
 use waraq_ui::runtime::env::Label;
 use waraq_ui::style::TypeRole;
 use waraq_ui::text::{HexField, TextField};
-use egui::Ui;
 
 use super::{Body, ColorPanelMode, ColorPanelShown, PanelTarget, TintRow};
 use crate::ui::{ChannelRow, ChannelRule, ChannelUnit, ColorRamp, PaletteCell, PickedColor, RampKind, SwatchPalette};

@@ -3,11 +3,11 @@
 use super::{WaveData, WaveformStrip};
 use crate::ui::TimelineView;
 use crate::{FrameRate, Tick, TimeFormat, TimeView};
+use egui::Ui;
 use waraq_behavior::Mixed;
 use waraq_ui::contract::{Bind, Show as _, ShowContainer as _, Validity};
 use waraq_ui::runtime::env::Message;
 use waraq_ui::testing::{StoryData, StoryOutput, story};
-use egui::Ui;
 
 fn shown(ui: &mut Ui, data: &mut StoryData, wave: WaveData<'_>, marked: bool) -> StoryOutput {
     let (view, playhead) = data.value("waveform", (TimeView::new(Tick::ZERO, 40.0), Tick::from_seconds_f64(2.0)));

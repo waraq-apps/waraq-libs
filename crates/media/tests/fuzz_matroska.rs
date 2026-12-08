@@ -1,7 +1,7 @@
 //! Deterministic mutation fuzzing of the Matroska demuxer: it must never panic on corrupted input.
 
-use waraq_media::matroska::*;
 use std::io::Cursor;
+use waraq_media::matroska::*;
 
 struct Rng(u64);
 impl Rng {

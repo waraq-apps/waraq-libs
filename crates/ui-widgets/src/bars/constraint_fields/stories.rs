@@ -5,9 +5,9 @@ use crate::bars::{Bar, BarKind};
 use crate::contract::{Entry, ShowContainer as _};
 use crate::runtime::env::{Env, UnitKind};
 use crate::testing::{Drive, StoryData, StoryOutput, story};
+use egui::Ui;
 use waraq_behavior::PixelSize;
 use waraq_behavior::geometry::Constraint;
-use egui::Ui;
 
 const PIXELS_PER_INCH: f64 = 300.0;
 

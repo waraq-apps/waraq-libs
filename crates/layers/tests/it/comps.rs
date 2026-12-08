@@ -1,12 +1,12 @@
 //! `LayerCompsPanel`: reordering keeps Last Document State first, and a rename left open does not carry over to another
 //! document.
 
-use waraq_layers::ui::comps::{LayerCompRow, LayerCompsEvent, LayerCompsPanel};
-use waraq_ui::contract::Bind;
-use waraq_ui::testing::{Fixture, trial};
 use egui::{Key, Modifiers, Vec2};
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
+use waraq_layers::ui::comps::{LayerCompRow, LayerCompsEvent, LayerCompsPanel};
+use waraq_ui::contract::Bind;
+use waraq_ui::testing::{Fixture, trial};
 
 /// The room of the panel: wide enough for the columns, tall enough for the rows and the footer.
 const PANEL: Vec2 = Vec2::new(420.0, 400.0);

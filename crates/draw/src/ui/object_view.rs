@@ -2,11 +2,11 @@
 
 use waraq_behavior::kurbo::{Affine, BezPath, Point, Vec2};
 
+use egui::{Pos2, Vec2 as ScreenVec};
 use waraq_behavior::{Axis, CanvasView};
 use waraq_keymap::Mods;
 use waraq_ui::canvas::Snap;
 use waraq_ui::canvas_controls::path_runs;
-use egui::{Pos2, Vec2 as ScreenVec};
 
 /// The canvas view seen through an object's transform: a control's values are in the object's coordinates, which
 /// `object` maps to the document, and the canvas view maps the document to the screen. Snapping stays the canvas's:

@@ -4,9 +4,9 @@
 use crate::unpack::inflate;
 use crate::unpack::{f16_to_f32, f24_to_f32, read_u16s, undo_diff_u16, undo_float_predictor, unpack_lsb, unpack_msb, unpack_words32_msb_with};
 use crate::{Limits, RawData, RawError, Result, ljpeg};
+use rayon::prelude::*;
 use waraq_tiff::image::{Chunk, ImageInfo, chunk_bytes};
 use waraq_tiff::{ByteOrder, tags::compression as comp};
-use rayon::prelude::*;
 
 /// Bit packing for uncompressed integer data with bit depths other than 8/16.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

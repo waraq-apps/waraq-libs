@@ -3,13 +3,13 @@
 //! listing, the colour-ranked auto-pick and part-by-index decoding, and malformed
 //! inputs must error, never panic.
 
-use waraq_image_codecs::f16;
-use waraq_image_codecs::{
-    ChannelLayout, DecodeOptions, DecodeWarning, Format, Limits, SampleType, decode, decode_as_with, decode_exr_part, exr_info, probe_size,
-};
 use exr::prelude::{
     AnyChannel, AnyChannels, Blocks, Compression, Encoding, FlatSamples, Image, ImageAttributes, IntegerBounds, Layer, LayerAttributes, LineOrder,
     WritableImage,
+};
+use waraq_image_codecs::f16;
+use waraq_image_codecs::{
+    ChannelLayout, DecodeOptions, DecodeWarning, Format, Limits, SampleType, decode, decode_as_with, decode_exr_part, exr_info, probe_size,
 };
 
 fn layer_f32(name: &str, comp: Compression, chans: &[(&str, Vec<f32>)]) -> Layer<AnyChannels<FlatSamples>> {

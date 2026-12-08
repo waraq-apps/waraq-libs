@@ -7,8 +7,8 @@ use super::words::CanvasWords;
 use crate::contract::BodyCx;
 use crate::runtime::access::{self, Name, Role, SubDecl, SubNode};
 use crate::runtime::memory::key_salt;
-use waraq_behavior::PartKey;
 use egui::Rect;
+use waraq_behavior::PartKey;
 
 /// The part of a display part: `DISPLAY_PART.at(<key's salt>)`.
 const DISPLAY_PART: PartKey = PartKey::new("display part");

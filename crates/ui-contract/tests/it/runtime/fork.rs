@@ -2,6 +2,9 @@
 //! components' scroll offsets included, and keeps a runtime of its own: it runs passes inside the window's, and what it
 //! does stays its own.
 
+use egui::{Pos2, Rect, Ui, Vec2};
+use std::cell::{Cell, RefCell};
+use std::sync::Arc;
 use waraq_host::{AppInfo, Host, Jobs, ManualJobs};
 use waraq_ui::contract::{ContainerProps, Job, Pending, Props as _, Remember as _, Scroll, Show as _, ShowContainer as _};
 use waraq_ui::runtime::memory::{ForkError, fork_into};
@@ -9,9 +12,6 @@ use waraq_ui::testing::layout::{Block, in_region};
 use waraq_ui::testing::memory::{Stage, dispose_evicted, forget, global, slot_records};
 use waraq_ui::testing::{Frames, pointer, trial};
 use waraq_ui_test_kit::body::Slab;
-use egui::{Pos2, Rect, Ui, Vec2};
-use std::cell::{Cell, RefCell};
-use std::sync::Arc;
 
 const VIEW: Vec2 = Vec2::new(300.0, 200.0);
 const ORIGIN: Pos2 = Pos2::new(10.0, 10.0);

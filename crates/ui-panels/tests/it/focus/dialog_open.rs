@@ -2,12 +2,12 @@
 //! root's `DialogFocus`.
 
 use super::{control, focused, id, tap};
+use egui::{Key, Modifiers, Ui};
 use waraq_behavior::{Input, NavShape, Roving};
 use waraq_ui::runtime::env::RootEnv;
 use waraq_ui::runtime::focus::{DialogFocus, FocusPolicy, Initial, KeyUse};
 use waraq_ui::testing::focus::{Group, Stop, begin_body, end_body, pop_scope, push_scope, register_group, register_stop, widget};
 use waraq_ui::testing::{Frames, trial};
-use egui::{Key, Modifiers, Ui};
 
 /// The stop a dialog with no field and no default stop focuses when it opens: `body` names its body's stops, `end`
 /// the stops after its body (an end region's and a footer's buttons). A name starting with "text" is read-only text

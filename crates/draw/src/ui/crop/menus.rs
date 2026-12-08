@@ -3,6 +3,7 @@
 
 use super::bar_words::CropBarWords;
 use super::options::CropSettings;
+use egui::{Response, Ui};
 use waraq_behavior::geometry::crop::{CropGuide, GuideShow};
 use waraq_behavior::{IconId, Mixed};
 use waraq_keymap::{Chord, Key, Mods, Platform};
@@ -19,7 +20,6 @@ use waraq_ui::menu::{Menu, MenuItem};
 use waraq_ui::popover::Popover;
 use waraq_ui::runtime::env::{Env, UnitKind};
 use waraq_ui::runtime::requests::ColorRequest;
-use egui::{Response, Ui};
 
 /// The overlay's name in `words`.
 fn guide_name(words: &CropBarWords, guide: CropGuide) -> &str {

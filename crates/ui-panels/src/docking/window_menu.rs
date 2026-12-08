@@ -3,9 +3,9 @@
 use super::SpecSource;
 use crate::contract::Show as _;
 use crate::menu::MenuItem;
-use waraq_behavior::dock::{Action, Layout, PanelState};
 use egui::Ui;
 use std::hash::Hash;
+use waraq_behavior::dock::{Action, Layout, PanelState};
 
 /// One check row per panel in the order the app gives, for a Window menu. A row is checked while its panel is in the
 /// layout (closed panels are not), and its label and icon come from the panels' specs ([`PanelSpecs::spec`](super::PanelSpecs::spec)). A pick returns the action

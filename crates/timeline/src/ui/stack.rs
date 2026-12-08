@@ -17,6 +17,8 @@ use super::{DragEvent, LabelPalette, label_palette};
 use crate::clips::ClipEdit;
 use crate::model::{ActionId, ActionKind, ClipId, EditPointInfo, TrackAction, TrackId, TrackInfo, TrackKind};
 use crate::time::Tick;
+use egui::{CornerRadius, Pos2, Rect, Response, Ui, Vec2};
+use std::sync::Arc;
 use waraq_behavior::{
     ColumnKey, ColumnWidth, CursorIcon, DisplayOrder, EditEvent, EditEvents, HitLevel, HitPriority, IconId, ItemSource, MarqueeSelect, Metrics,
     Mixed, PartKey, PressPhase, Proposal, ScrollPos, Selection, SelectionChange, Sense, SizeHint, SpanLayout,
@@ -34,8 +36,6 @@ use waraq_ui::runtime::commands::FireSource;
 use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::runtime::focus::KeyUse;
 use waraq_ui::style::{ComponentStyle, DataColor, Flags, GlyphRole, Stateful, StyleColor, StyleCx, SurfaceLook, TextLook, TypeRole, UiTokens};
-use egui::{CornerRadius, Pos2, Rect, Response, Ui, Vec2};
-use std::sync::Arc;
 
 /// The colour strip: a click on it opens the label menu.
 pub const STRIP: ColumnKey = ColumnKey::new("strip");

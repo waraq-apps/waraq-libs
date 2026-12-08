@@ -23,8 +23,8 @@
 use std::io;
 use std::path::Path;
 
-use waraq_atomic::{AtomicFs, RealFs, RenameRetry};
 use serde_json::{Value, json};
+use waraq_atomic::{AtomicFs, RealFs, RenameRetry};
 
 use crate::runner::StepRecord;
 
@@ -62,8 +62,8 @@ fn write_custom(fs: &dyn AtomicFs, retry: RenameRetry, path: &Path, records: &[S
 mod tests {
     use super::*;
     use crate::runner::{Error, RunOptions, Step, run_steps_to};
-    use waraq_atomic::NewFilePermissions;
     use std::fs::{File, Permissions};
+    use waraq_atomic::NewFilePermissions;
 
     /// The real file system with every rename failing.
     struct FailingRename;

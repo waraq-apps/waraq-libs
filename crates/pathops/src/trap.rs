@@ -2,8 +2,8 @@
 //! area of an adjoining colour, so a slight misregistration on press leaves no paper gap between
 //! them. See `vectorwaraq_effects::trap` for which colour spreads and how the strip is painted.
 
-use waraq_geom::{FillRule, PathData};
 use kurbo::Affine;
+use waraq_geom::{FillRule, PathData};
 
 use crate::boolean::{BoolOp, try_boolean, try_normalize};
 use crate::offset::{Cap, Join, outline_stroke};

@@ -5,8 +5,8 @@
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::f64::consts::{FRAC_PI_2, PI, SQRT_2, TAU};
 
-use waraq_geom::{Anchor, AnchorKind, FillRule, PathData, SubPath, shapes};
 use kurbo::{CubicBez, ParamCurve, Point, Shape, Vec2};
+use waraq_geom::{Anchor, AnchorKind, FillRule, PathData, SubPath, shapes};
 
 use crate::boolean::{DEFAULT_PRECISION, try_unite_all_with};
 

@@ -1,6 +1,7 @@
 //! Stories of the transform fields: the panel form, and the options-bar form in percent and in a length unit.
 
 use super::{FieldArrangement, TransformFields, TransformGroups, TransformRow, size_unit_of};
+use egui::Ui;
 use waraq_behavior::geometry::quad::BoxState;
 use waraq_behavior::kurbo::{Rect, Size};
 use waraq_behavior::{RulerUnits, Ticks};
@@ -9,7 +10,6 @@ use waraq_ui::canvas::RulerText;
 use waraq_ui::contract::{Entry, ShowContainer as _};
 use waraq_ui::runtime::env::UnitKind;
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
 
 /// The box before the transform, in document units.
 const START: Rect = Rect::new(0.0, 0.0, 200.0, 100.0);

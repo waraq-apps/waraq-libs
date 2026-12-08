@@ -1,5 +1,9 @@
 //! The bounds of nodes a scrolling body shows only in part, or not at all.
 
+use egui::accesskit::{self, NodeId, TextDirection, TreeUpdate};
+use egui::{Pos2, Rect, Response, Vec2};
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_behavior::PartKey;
 use waraq_ui::contract::{Access, Common, Component, ContainerProps, Cx, PaintUi, Props as _, Role, Scroll, Show as _, ShowContainer as _};
 use waraq_ui::primitives::TextRun;
@@ -8,10 +12,6 @@ use waraq_ui::testing::layout::{Block, in_region};
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui_test_kit::body::Slab;
 use waraq_ui_test_kit::contract::{PlainStyle, Probe, Seen};
-use egui::accesskit::{self, NodeId, TextDirection, TreeUpdate};
-use egui::{Pos2, Rect, Response, Vec2};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 /// The scrolling body's region.
 const VIEW: Rect = Rect::from_min_max(Pos2::new(10.0, 10.0), Pos2::new(210.0, 110.0));

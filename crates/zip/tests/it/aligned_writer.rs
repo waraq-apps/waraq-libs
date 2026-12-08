@@ -1,5 +1,5 @@
-use waraq_zip::{Compression, Writer};
 use std::io::{Cursor, Read, Write};
+use waraq_zip::{Compression, Writer};
 
 #[test]
 fn aligned_stored_matches_previous_usdz_writer() {

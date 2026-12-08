@@ -3,6 +3,8 @@
 #[cfg(feature = "suite")]
 pub(crate) mod stories;
 
+use egui::{Rect, Response, Ui, Vec2, pos2};
+use std::cell::RefCell;
 use waraq_behavior::fit::{FitItem, FitKeep, fit_items};
 use waraq_behavior::{EditEvents, IconId, Metrics, NavShape, PartKey, Proposal, Roving, Sense};
 use waraq_theme::variant::Tone;
@@ -22,8 +24,6 @@ use waraq_ui::runtime::memory::Remember as _;
 use waraq_ui::style::TypeRole;
 use waraq_ui::style::{ComponentStyle, GlyphRole, StyleCx};
 use waraq_ui::value_drag::Slider;
-use egui::{Rect, Response, Ui, Vec2, pos2};
-use std::cell::RefCell;
 
 /// How far the arrows and the seek keys move the position, in seconds.
 const NUDGE: f64 = 0.25;

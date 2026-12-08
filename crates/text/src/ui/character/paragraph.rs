@@ -3,12 +3,12 @@
 use std::ops::RangeInclusive;
 
 use crate::ui::length::DocUnit;
+use egui::{AsIdSalt, IdSalt, Response, Ui};
 use waraq_behavior::EditEvent;
 use waraq_ui::choice::Checkbox;
 use waraq_ui::contract::{Bind, FieldLayout, GlyphLabel, NoValue, Outcome, Props as _, Show as _, ShowContainer as _};
 use waraq_ui::layout_components::{Grid, Stack};
 use waraq_ui::runtime::env::{Env, Label};
-use egui::{AsIdSalt, IdSalt, Response, Ui};
 
 use super::TWO_COLUMNS;
 use super::rows::{LengthRow, Lengths, Toggle, agree, mark, mixed, number_change, toggle_row};

@@ -10,11 +10,11 @@
 use super::{DockConfig, FloatingGroupOutput, PanelSpec};
 use crate::runtime::windows::{WindowAction, WindowHost, WindowSpec};
 use crate::runtime::{drag, memory, overlay, pointer};
+use egui::{Context, Pos2, Rect, Vec2, ViewportId};
 use waraq_behavior::dock::{Action, Floating};
 use waraq_behavior::placement::{Defaults, monitor_of, place};
 use waraq_behavior::{Buttons, GesturePhase, Monitor, MonitorKey};
 use waraq_host::target::{Os, WindowKind};
-use egui::{Context, Pos2, Rect, Vec2, ViewportId};
 
 /// How far the OS-reported size of a window may differ from the one the dock model keeps before the difference is a
 /// resize: the OS rounds to pixels, and a model that records its own rounding would re-send it for ever.

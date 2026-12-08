@@ -1,5 +1,8 @@
 //! `BarItems`: a strip too short for its items moves whole groups into "More"; the every-item menu lists them all.
 
+use egui::{Id, Key, Modifiers, Rect, Shape, TextureId, Vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::{IconId, PartKey};
 use waraq_ui::bars::{BarItem, BarItems, BarWords, ItemDisplay, MoreMenu};
 use waraq_ui::contract::tooltip::DELAY;
@@ -10,9 +13,6 @@ use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::runtime::focus::{FocusTarget, request};
 use waraq_ui::testing::access::Declared;
 use waraq_ui::testing::{Fixture, pointer, trial};
-use egui::{Id, Key, Modifiers, Rect, Shape, TextureId, Vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 fn strip(width: f32, more: MoreMenu) -> Fixture {
     let mut fixture = Fixture::new(move |ui| {
@@ -64,11 +64,11 @@ fn the_every_item_menu_lists_the_items_on_the_strip_too() {
 #[trial]
 fn an_item_keeps_its_key_and_disabled_state_in_the_overflow_menu() {
     use super::memo::ToolCommand;
+    use std::cell::Cell;
+    use std::rc::Rc;
     use waraq_ui::contract::{CommandSet, ShowContainer as _};
     use waraq_ui::layout_components::Stack;
     use waraq_ui::runtime::commands::Commands as _;
-    use std::cell::Cell;
-    use std::rc::Rc;
     let calls = Rc::new(Cell::new(0));
     let captured = calls.clone();
     let mut fixture = Fixture::new(move |ui| {

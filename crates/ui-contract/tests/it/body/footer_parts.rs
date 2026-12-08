@@ -1,6 +1,8 @@
 //! The band a container's own parts take under its body (`Container::footer_parts`): the body step reserves it, so
 //! the body is shorter by it and a part declared in it takes the pointer there.
 
+use egui::{Pos2, Rect, Response, Ui, Vec2};
+use std::cell::{Cell, RefCell};
 use waraq_behavior::{PartKey, PressPhase, Sense};
 use waraq_ui::contract::{
     Common, Component, Container, ContainerProps, Cx, MeasureCx, PartsCx, Pointer as _, Props as _, Role, ShowContainer as _, Sizing,
@@ -9,8 +11,6 @@ use waraq_ui::style::StyleCx;
 use waraq_ui::testing::pointer::{moved, press, release};
 use waraq_ui::testing::{Frames, trial};
 use waraq_ui_test_kit::contract::{PlainStyle, Seen};
-use egui::{Pos2, Rect, Response, Ui, Vec2};
-use std::cell::{Cell, RefCell};
 
 const BAR: PartKey = PartKey::new("bar");
 

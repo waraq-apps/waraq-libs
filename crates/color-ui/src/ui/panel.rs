@@ -5,6 +5,7 @@
 use std::hash::{DefaultHasher, Hash, Hasher};
 use std::sync::Arc;
 
+use egui::{Response, Ui};
 use waraq_behavior::{EditEvent, GestureId, GesturePhase, IconId, Mixed};
 use waraq_cms::convert::CmykConverter;
 use waraq_theme::{Channel, ChannelPrecision, ColorModel, HsbModel, LabModel, ModelValues, RgbModel, Srgba};
@@ -20,7 +21,6 @@ use waraq_ui::menu::{Menu, MenuItem, PanelRow};
 use waraq_ui::runtime::commands::{CommandRef, CommandState};
 use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::runtime::requests::ColorRequest;
-use egui::{Response, Ui};
 
 use super::channels::{WEB_LEVELS, finite_values};
 use super::picker::{ChannelRow, ChannelRule, ChannelUnit, channel_name};
@@ -1526,11 +1526,11 @@ const WEB_STEP: f64 = 51.0;
 
 #[cfg(test)]
 pub(crate) mod tests {
-    use waraq_theme::FloatRgbModel;
-    use waraq_ui::testing::{Fixture, trial};
     use egui::{Key, Modifiers};
     use std::cell::Cell;
     use std::rc::Rc;
+    use waraq_theme::FloatRgbModel;
+    use waraq_ui::testing::{Fixture, trial};
 
     use super::*;
 

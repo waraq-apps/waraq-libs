@@ -6,6 +6,7 @@ use std::sync::Arc;
 use super::auto::AutoEdit;
 use super::bezier::{EditSubpath, HandleSide, Knot, KnotRef};
 use super::{PathOptionsSettings, PenMode, PenWords};
+use egui::{CornerRadius, Pos2, Rect, Vec2};
 use waraq_behavior::geometry::turn_to_45;
 use waraq_behavior::kurbo::{Point, Rect as DocRect};
 use waraq_behavior::{CancelReason, CanvasView, Cursor, CursorBadge, EditEvent, GestureId, Mixed, PaintedCursor, PointerButton};
@@ -15,7 +16,6 @@ use waraq_ui::canvas::{CanvasTool, ToolAccess, ToolAction, ToolAnchor, ToolClaim
 use waraq_ui::canvas_controls::path_runs;
 use waraq_ui::primitives::{Dashes, Draw, PaintShape, StrokeWidth, ToolIcon};
 use waraq_ui::style::{HandleLook, StyleColor, StyleCx};
-use egui::{CornerRadius, Pos2, Rect, Vec2};
 
 /// The side of the box a tool icon is drawn on; an icon's hotspot is in these units.
 pub(super) const ICON_BOX: f32 = 24.0;

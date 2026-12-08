@@ -8,10 +8,10 @@ pub mod outer;
 
 use crate::runtime::edit::cancel_all;
 use crate::runtime::frame::{FrameOutput, OuterEdit};
-use waraq_behavior::{CancelReason, DocKey, EditEvent, GestureId, Mixed, Value};
 use egui::Context;
 use std::any::Any;
 use std::sync::Arc;
+use waraq_behavior::{CancelReason, DocKey, EditEvent, GestureId, Mixed, Value};
 
 /// The name of an undo step: the component's resolved label and its document key, both carried by the event that begins
 /// the step.

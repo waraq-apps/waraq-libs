@@ -1,10 +1,10 @@
 //! The words of the workspace's crates: one id carries one text, wherever the `words!` tables sit.
 
-use waraq_ui::testing::trial;
 use proc_macro2::{Delimiter, TokenStream, TokenTree};
 use std::collections::BTreeMap;
 use std::fs;
 use std::path::Path;
+use waraq_ui::testing::trial;
 
 /// The `"id" = "text"` rows of a `words!` table, in token order. A `context` row's first string is a context, not
 /// an id, a `plain` row has no id, and a row with an empty id is looked up by its English text.

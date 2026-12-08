@@ -1,13 +1,13 @@
 //! A panel's footer: a spaced footer (`FooterEdge::Spaced`) stands its content clear below the end of the body's
 //! scrolling view, where an open one meets it.
 
+use egui::{Rect, Vec2};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{Show as _, ShowContainer as _};
 use waraq_ui::sections::{FooterEdge, Panel};
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Rect, Vec2};
-use std::cell::Cell;
-use std::rc::Rc;
 
 /// The rect the body's scrolling view shows and the footer button's rect, in a panel with a tall body and `edge`.
 fn view_and_button(edge: FooterEdge) -> (Rect, Rect) {

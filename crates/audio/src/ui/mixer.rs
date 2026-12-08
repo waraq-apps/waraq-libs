@@ -1,5 +1,6 @@
 //! The mixer channel strip and the row of strips.
 
+use egui::{Response, Ui};
 use waraq_ui::buttons::ControlPlace;
 use waraq_ui::contract::{BodyCx, Gap, Lazy, LeastHeight, LeastWidth, Pattern, Props, Show as _, ShowContainer as _, Sizing};
 use waraq_ui::display::{Divider, Elide, Text};
@@ -7,7 +8,6 @@ use waraq_ui::layout::{RowAlign, SectionGroup};
 use waraq_ui::layout_components::{Row, Stack};
 use waraq_ui::runtime::env::{Env, Label, with_env};
 use waraq_ui::style::SurfaceKind;
-use egui::{Response, Ui};
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

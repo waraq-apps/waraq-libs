@@ -2,10 +2,10 @@
 
 use super::{TrimMonitor, TrimPicture, TrimSide};
 use crate::clips::TrimKind;
+use egui::{Ui, vec2};
 use waraq_ui::primitives::TextureCache;
 use waraq_ui::testing::pictures::{TEST_CARD_SIZE, test_card};
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::{Ui, vec2};
 
 fn monitor(ui: &mut Ui, side: TrimSide, kind: TrimKind, gap: bool) -> StoryOutput {
     let [width, height] = TEST_CARD_SIZE;

@@ -8,10 +8,10 @@ use crate::contract::{Bind, NoValue, Outcome, Props as _, Remember as _, Show as
 use crate::layout_components::Row;
 use crate::runtime::env::{Env, Label};
 use crate::text::TextField;
-use waraq_behavior::{EditEvents, IconId};
-use waraq_host::{PickId, PickRequest};
 use egui::{Response, Ui};
 use std::sync::Arc;
+use waraq_behavior::{EditEvents, IconId};
+use waraq_host::{PickId, PickRequest};
 
 waraq_ui::words! {
     /// The words of the path row.

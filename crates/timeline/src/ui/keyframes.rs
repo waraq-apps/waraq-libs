@@ -5,6 +5,7 @@ pub(crate) mod stories;
 
 use std::sync::Arc;
 
+use egui::{CornerRadius, Pos2, Rect, Response, Vec2, pos2, vec2};
 use waraq_behavior::{
     EditEvent, GestureId, Granularity, HitLevel, HitPriority, IconId, Intent, MarqueeSelect, Metrics, Mixed, PartKey, PointerButton, PressPhase,
     Selection, SelectionChange, Sense,
@@ -20,7 +21,6 @@ use waraq_ui::runtime::edit::next_gesture_id;
 use waraq_ui::runtime::env::Label;
 use waraq_ui::runtime::focus::KeyUse;
 use waraq_ui::style::{ComponentStyle, Ink, StyleColor, StyleCx};
-use egui::{CornerRadius, Pos2, Rect, Response, Vec2, pos2, vec2};
 
 use super::clips::context_menu;
 use super::{TimeAxis, time_axis};

@@ -6,12 +6,12 @@ use crate::runtime::egui::areas::LayerKey;
 use crate::runtime::egui::{output, pass, viewports};
 use crate::runtime::frame::PerViewport;
 use crate::runtime::windows;
-use waraq_behavior::cursor::pick_index;
-use waraq_behavior::{Cursor, CursorIcon, CursorPriority, PaintedCursor};
-use waraq_host::target::{Caps, Os};
 use egui::{Context, Rect, ViewportId};
 use std::any::Any;
 use std::sync::Arc;
+use waraq_behavior::cursor::pick_index;
+use waraq_behavior::{Cursor, CursorIcon, CursorPriority, PaintedCursor};
+use waraq_host::target::{Caps, Os};
 
 /// The largest side of a cursor image in device pixels on Linux, where X servers and hardware cursor planes commonly
 /// cap cursors at 256 and fall back to slow software cursors, or reject them, past that.

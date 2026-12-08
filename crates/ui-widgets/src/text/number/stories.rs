@@ -8,9 +8,9 @@ use crate::layout_components::Row;
 use crate::runtime::env::{Env, InchSpelling, LengthUnits, Message, UnitKind, with_env};
 use crate::testing::{Drive, Fixture, StoryData, StoryOutput, pointer, story};
 use crate::text::FieldLook;
+use egui::{Key, Modifiers, Ui};
 use waraq_behavior::{Mixed, NumberCodec, Reader};
 use waraq_theme::ControlSize;
-use egui::{Key, Modifiers, Ui};
 
 const SIZE: f64 = 12.5;
 const HUGE: f64 = 123_456_789_012_345.0;

@@ -5,6 +5,9 @@
 //! they take neither the row's line nor the grid's cells. In an `egui::Grid`'s cell a labelled control decides its
 //! label at its own width.
 
+use egui::Rect;
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_behavior::ColumnWidth;
 use waraq_theme::ControlSize;
 use waraq_ui::buttons::Button;
@@ -15,9 +18,6 @@ use waraq_ui::form::{Field, FieldGroup, Help};
 use waraq_ui::layout_components::{Grid, Row, Stack};
 use waraq_ui::runtime::env::{Label, with_env};
 use waraq_ui::testing::{Fixture, last_pass_measuring_runs, trial};
-use egui::Rect;
-use std::cell::Cell;
-use std::rc::Rc;
 
 /// Half a pixel at the scales the box runs.
 const ROUNDING: f32 = 0.5;

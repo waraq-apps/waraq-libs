@@ -1,6 +1,7 @@
 //! [`WarpFields`]: the Warp group of a transform's options bar: Split tools, Grid menu, warp style,
 //! orientation and Bend, H and V.
 
+use egui::Ui;
 use waraq_behavior::{EditEvent, IconId};
 use waraq_ui::buttons::ToggleButton;
 use waraq_ui::contract::{Bind, Entry, FieldLayout, Gap, LabelKind, Props as _, Show as _, ShowContainer as _, SideLabel, Sizing};
@@ -10,7 +11,6 @@ use waraq_ui::layout_components::Row;
 use waraq_ui::pickers::Select;
 use waraq_ui::runtime::env::{Env, Label, UnitKind};
 use waraq_ui::text::NumberField;
-use egui::Ui;
 
 use super::model::{WarpMesh, WarpSplit};
 

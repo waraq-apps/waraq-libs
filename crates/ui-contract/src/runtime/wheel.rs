@@ -7,13 +7,13 @@ use crate::runtime::focus;
 use crate::runtime::frame::PerViewport;
 use crate::runtime::pointer;
 use crate::runtime::sampler;
+use egui::{Context, Id, IdMap, Pos2, Vec2};
+use std::sync::atomic::{AtomicU64, Ordering};
 use waraq_behavior::wheel::split;
 use waraq_behavior::{
     GESTURE_GAP, PointerButton, PointerEvent, Wheel, WheelEase, WheelFocus, WheelGesture, WheelPhase, WheelSource, WheelTaker, WheelUnit,
 };
 use waraq_keymap::Mods;
-use egui::{Context, Id, IdMap, Pos2, Vec2};
-use std::sync::atomic::{AtomicU64, Ordering};
 
 /// The process-unique identity of a wheel share that can be claimed.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

@@ -1,11 +1,11 @@
 //! The words, number format and dates of the installed Host.
 
 use crate::runtime::egui::memory::Service;
+use egui::Context;
+use std::sync::Arc;
 use waraq_host::Host;
 use waraq_i18n::{DateFormat, Format};
 use waraq_i18n::{WordRows, Words};
-use egui::Context;
-use std::sync::Arc;
 
 /// The words of the installed `Host`, kept until another host is installed (`Host::generation`; `None` without a
 /// host) so that the word sets built from them are built once.

@@ -1,8 +1,8 @@
 //! The data of the Paths panel: its rows, events and output.
 
+use egui::Response;
 use waraq_behavior::geometry::selection_op::SelectionOperation;
 use waraq_ui::contract::{NoValue, Outcome};
-use egui::Response;
 
 /// What a path row is.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]

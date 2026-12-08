@@ -2,9 +2,9 @@
 //! movies video clips reference.
 
 use crate::{PoolAudio, SourceId};
-use waraq_audio::{AudioBuffer, AudioInfo, CodecId, Container, peaks::Peaks};
 use std::collections::BTreeMap;
 use std::sync::Arc;
+use waraq_audio::{AudioBuffer, AudioInfo, CodecId, Container, peaks::Peaks};
 
 /// The kind of file a source came from, as session files store it in [`Source::format`]. The
 /// variant names are part of the session format: waraq-audio's `Container` and `CodecId` name

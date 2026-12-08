@@ -5,15 +5,15 @@
 //! up the opener's focus. An opener in the window (no layer) needs no rule: a popup already takes an Escape while the
 //! focus is in no layer.
 
+use egui::{Id, Key, Modifiers, Ui};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::overlay::OpenerEscape;
 use waraq_ui::contract::{Bind, Show as _, ShowContainer as _, clicked};
 use waraq_ui::popover::Popover;
 use waraq_ui::runtime::focus::{self, FocusTarget, Initial};
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Id, Key, Modifiers, Ui};
-use std::cell::Cell;
-use std::rc::Rc;
 
 /// The group choices popover hanging from a "Group" button, which keeps the focus while the popover is open.
 fn choices(ui: &mut Ui, open: &Cell<bool>, opener: &Cell<Option<Id>>, rule: OpenerEscape) {

@@ -1,15 +1,15 @@
 //! photowaraq#16784: with `colon_ratio` on, the zoom field reads a ratio typed with a colon, `a:b`, as the zoom
 //! `a ÷ b × 100` %, as it reads `a/b`; plain numbers keep their reading. Off, the field keeps its grammar.
 
+use egui::{Key, Modifiers, Pos2, Rect, Vec2};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_behavior::CanvasView;
 use waraq_behavior::canvas::zoom;
 use waraq_behavior::kurbo::{Point, Size};
 use waraq_ui::runtime::env::Env;
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui::text::ZoomField;
-use egui::{Key, Modifiers, Pos2, Rect, Vec2};
-use std::cell::Cell;
-use std::rc::Rc;
 
 /// The document the field zooms: its zoom range runs from below 1 % to 12800 %.
 const DOCUMENT: Size = Size::new(2000.0, 1500.0);

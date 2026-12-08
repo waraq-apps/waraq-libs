@@ -1,9 +1,9 @@
 //! Stories of the file list picker.
 
 use super::{FileList, FileListMode, FileListPicker};
-use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
 use egui::Ui;
 use std::path::PathBuf;
+use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
 
 /// A name of the files the stories list.
 const FILES: [&str; 3] = ["sunrise.png", "harbour.png", "market.png"];

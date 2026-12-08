@@ -2,6 +2,7 @@
 
 use std::collections::HashMap;
 
+use egui::{Color32, CornerRadius, Pos2, Rect, Response, Ui, Vec2, pos2, vec2};
 use waraq_behavior::{GesturePhase, IconId, Metrics, Sense};
 use waraq_theme::variant::{RadiusStep, Variant};
 use waraq_theme::{ControlSize, CustomVariant, Mode, Rgba, States, Tokens, VariantLook};
@@ -19,7 +20,6 @@ use waraq_ui::runtime::env::{Env, EnvView, Label};
 use waraq_ui::runtime::overlay::CloseReason;
 use waraq_ui::style::{ComponentStyle, DataColor, StyleCx, SurfaceKind, TypeRole, UiTokens};
 use waraq_ui::text::TextField;
-use egui::{Color32, CornerRadius, Pos2, Rect, Response, Ui, Vec2, pos2, vec2};
 
 use crate::ui::annotate::DEFAULT_COLOR;
 use crate::ui::avatar::Avatar;

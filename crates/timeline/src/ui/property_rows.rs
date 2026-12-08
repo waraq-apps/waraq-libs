@@ -5,6 +5,7 @@ use std::borrow::Cow;
 use std::ops::Deref;
 use std::sync::Arc;
 
+use egui::{CornerRadius, Rect, Response, Ui, Vec2, pos2, vec2};
 use waraq_behavior::{
     ColumnKey, ColumnWidth, DisplayOrder, EditEvent, IconId, ItemSource, MarqueeSelect, Metrics, Mixed, PartKey, PressCancel, PressPhase, Proposal,
     Selection, SelectionChange, Sense, SizeHint, SpanLayout,
@@ -21,7 +22,6 @@ use waraq_ui::layout_components::Stack;
 use waraq_ui::primitives::{IconSpec, Mirror, PaintShape, RectSide, RuleKind, TextRun};
 use waraq_ui::runtime::env::{Env, Label, with_env};
 use waraq_ui::style::{ComponentStyle, Stateful, StyleColor, StyleCx, TextLook, TypeRole, UiTokens};
-use egui::{CornerRadius, Rect, Response, Ui, Vec2, pos2, vec2};
 
 use super::keyframes::{KeyGroup, KeyframeId, KeyframeLane, KeyframeLaneOutput, KeyframeMark, KeyframeWords};
 use super::stack::set_event;

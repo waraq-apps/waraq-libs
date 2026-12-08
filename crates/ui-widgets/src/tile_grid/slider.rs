@@ -7,9 +7,9 @@ use crate::contract::{
 };
 use crate::runtime::env::Label;
 use crate::style::{ComponentStyle, FocusLook, StyleCx};
-use waraq_behavior::{IconId, Metrics, Mixed, NavShape, PartKey, Roving, Sense};
 use egui::{Rect, Vec2};
 use std::ops::RangeInclusive;
+use waraq_behavior::{IconId, Metrics, Mixed, NavShape, PartKey, Roving, Sense};
 
 /// A step of the tile size, from Cmd/Ctrl + / - / 0 or the slider's end buttons.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]

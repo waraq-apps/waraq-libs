@@ -1,12 +1,12 @@
 //! The gesture record a component reads: the value its running gesture began with.
 
+use egui::Vec2;
+use std::sync::Arc;
 use waraq_behavior::{CancelReason, EditEvent, Mixed};
 use waraq_ui::contract::{Bind, BindMut, Common, Component, Cx, Edit as _, EditResponse, Props as _, Role, Show as _};
 use waraq_ui::style::StyleCx;
 use waraq_ui::testing::{Frames, trial};
 use waraq_ui_test_kit::contract::PlainStyle;
-use egui::Vec2;
-use std::sync::Arc;
 
 /// What a [`Dragger`] does in one pass.
 #[derive(Clone, Copy)]

@@ -5,6 +5,7 @@ pub(crate) mod stories;
 
 use super::session::{TransformEdit, TransformPhase, TransformSession, TransformSettings, TransformWarp};
 use super::transform_fields::{TransformFields, TransformGroups, TransformRow, size_unit_of};
+use egui::{Response, Ui};
 use waraq_behavior::{EditEvent, IconId, Mixed, RulerUnits};
 use waraq_ui::bars::{Bar, BarKind};
 use waraq_ui::buttons::IconButton;
@@ -13,7 +14,6 @@ use waraq_ui::choice::Checkbox;
 use waraq_ui::contract::{Bind, BodyCx, Entry, Outcome, Props as _, Show as _, ShowContainer as _, clicked};
 use waraq_ui::display::Divider;
 use waraq_ui::runtime::env::{Env, Label, UnitKind};
-use egui::{Response, Ui};
 
 waraq_ui::words! {
     /// The words of [`TransformBar`]. The commit and cancel names carry the phase: "Commit transform" in the Box phase,

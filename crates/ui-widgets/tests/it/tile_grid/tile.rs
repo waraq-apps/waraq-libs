@@ -1,20 +1,20 @@
 //! A tile's badge bar never draws one part over another: at every width the stars, the flag and the colour dot it
 //! shows are apart and inside the tile, and a part that does not fit is left out.
 
+use egui::{Color32, Rect, Shape, pos2, vec2};
 use waraq_theme::{Opacity, Srgba};
 use waraq_ui::contract::{Props as _, Show as _};
 use waraq_ui::list::ThumbAspect;
 use waraq_ui::testing::layout::in_region;
 use waraq_ui::testing::{Frames, trial};
 use waraq_ui::tile_grid::{BadgeVisibility, CaptionPlace, CaptionType, CardText, Tile, TileFlag};
-use egui::{Color32, Rect, Shape, pos2, vec2};
 
 #[trial]
 fn a_status_tip_shows_on_hover() {
-    use waraq_ui::testing::{Fixture, pointer};
-    use waraq_ui::tile_grid::TileStatus;
     use std::cell::Cell;
     use std::rc::Rc;
+    use waraq_ui::testing::{Fixture, pointer};
+    use waraq_ui::tile_grid::TileStatus;
     for (status, tip, expected) in [
         (TileStatus::Offline(Some("Missing media".into())), Some("Reconnect the media"), "Reconnect the media"),
         (TileStatus::Offline(Some("Missing media".into())), None, "Missing media"),
@@ -84,11 +84,11 @@ fn a_selected_offline_tiles_name_keeps_its_tone() {
 /// node apart from the sign, the unreadable badge after it included.
 #[trial]
 fn a_keyed_tiles_offline_sign_is_keyed_and_hovers_with_its_reason() {
+    use std::cell::Cell;
+    use std::rc::Rc;
     use waraq_theme::variant::Tone;
     use waraq_ui::testing::{Fixture, pointer};
     use waraq_ui::tile_grid::{BadgeKind, BadgeSlot, TileBadge, TileStatus};
-    use std::cell::Cell;
-    use std::rc::Rc;
     for status in [TileStatus::Offline(None), TileStatus::Unreadable] {
         let rect = Rc::new(Cell::new(Rect::NOTHING));
         let seen = rect.clone();
@@ -124,9 +124,9 @@ fn a_keyed_tiles_offline_sign_is_keyed_and_hovers_with_its_reason() {
 
 #[trial]
 fn a_cut_caption_shows_its_full_name_on_hover() {
-    use waraq_ui::testing::{Fixture, pointer};
     use std::cell::Cell;
     use std::rc::Rc;
+    use waraq_ui::testing::{Fixture, pointer};
     for (name, cut) in [("A very long recording name that cannot fit inside a tile caption.mov", true), ("Short", false)] {
         let caption = Rc::new(Cell::new(Rect::NOTHING));
         let seen = caption.clone();
@@ -875,6 +875,8 @@ fn a_body_caption_sets_the_name_larger_inside_a_taller_tile() {
 /// Rich item content stays out of the grid until the pointer rests long enough to open its tooltip layer.
 #[trial]
 fn an_items_painted_tip_shows_after_the_pointer_rests_on_it() {
+    use std::cell::Cell;
+    use std::rc::Rc;
     use waraq_behavior::keyed;
     use waraq_ui::contract::ShowCollection as _;
     use waraq_ui::contract::tooltip::DELAY;
@@ -883,8 +885,6 @@ fn an_items_painted_tip_shows_after_the_pointer_rests_on_it() {
     use waraq_ui::runtime::overlay::{self, OpenFilter};
     use waraq_ui::testing::{Fixture, pointer};
     use waraq_ui::tile_grid::TileGrid;
-    use std::cell::Cell;
-    use std::rc::Rc;
 
     let detail = Label::from("A painted preview with document details");
     let content = detail.clone();
@@ -967,13 +967,13 @@ fn a_page_tile_card_rests_on_a_tile_and_a_page_card_does_not() {
 /// (`BadgeLook::Plate`) the badges of a corner run along the picture's edge, so on a card they all show, in one row.
 #[trial]
 fn corner_badges_stay_inside_the_tile_and_apart() {
+    use std::cell::Cell;
+    use std::rc::Rc;
     use waraq_behavior::IconId;
     use waraq_theme::variant::Tone;
     use waraq_ui::list::ThumbAspect;
     use waraq_ui::testing::Fixture;
     use waraq_ui::tile_grid::{BadgeKind, BadgeLook, BadgeSlot, TileBadge};
-    use std::cell::Cell;
-    use std::rc::Rc;
     const PARTS: [&str; 4] = ["video", "audio", "sequence", "proxy"];
     for look in [BadgeLook::Pill, BadgeLook::Plate] {
         for width in [48.0, 80.0, 110.0, 240.0] {

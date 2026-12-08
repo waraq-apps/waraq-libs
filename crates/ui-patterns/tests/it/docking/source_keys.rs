@@ -2,6 +2,10 @@
 //! panel menu buttons (`DockPanels::menu_key`), so a script finds each by the host's name.
 
 use super::Numbered;
+use egui::{Pos2, Rect, Ui, Vec2};
+use std::cell::RefCell;
+use std::rc::Rc;
+use std::sync::Arc;
 use waraq_behavior::Axis;
 use waraq_behavior::dock::{Column, DockEdge, Floating, Group, Layout, Node, SplitSize, Workspace};
 use waraq_ui::contract::{Bind, BodyCx, Tracked};
@@ -9,10 +13,6 @@ use waraq_ui::docking::{DividerKind, DockConfig, DockPanels, DockSource, SourceK
 use waraq_ui::patterns::dock::DockArea;
 use waraq_ui::runtime::windows::ResizeEdge;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Pos2, Rect, Ui, Vec2};
-use std::cell::RefCell;
-use std::rc::Rc;
-use std::sync::Arc;
 
 /// The start dock's column: a group over a group.
 const UPPER: usize = 1;

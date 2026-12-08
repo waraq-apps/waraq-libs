@@ -3,13 +3,13 @@
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
+use egui::{Event, ImeEvent, Key, Modifiers};
 use waraq_text::find::{FindMatches, FindOptions};
 use waraq_text::ui::find::{FindBar, FindBarState};
 use waraq_ui::contract::{Role, ShowContainer as _};
 use waraq_ui::layout_components::Stack;
 use waraq_ui::runtime::commands::CommandScope;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Event, ImeEvent, Key, Modifiers};
 
 struct Bar {
     fixture: Fixture,

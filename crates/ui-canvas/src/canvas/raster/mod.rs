@@ -31,14 +31,14 @@ use crate::primitives::{
 use crate::runtime::env::Label;
 use crate::runtime::memory::Remember as _;
 use crate::style::{ComponentStyle, StyleCx};
-use waraq_behavior::geometry::quad::Homography;
-use waraq_behavior::kurbo::{Point as Point64, Rect as Rect64};
-use waraq_behavior::{CanvasView, Metrics, PixelSize};
 use detail::{texel_extent, texel_origin};
 use egui::epaint::{Mesh, Vertex};
 use egui::{Color32, ColorImage, Context, Id, Pos2, Response, Shape, TextureFilter, TextureOptions, TextureWrapMode, Vec2, pos2};
 use std::collections::HashMap;
 use std::ops::RangeInclusive;
+use waraq_behavior::geometry::quad::Homography;
+use waraq_behavior::kurbo::{Point as Point64, Rect as Rect64};
+use waraq_behavior::{CanvasView, Metrics, PixelSize};
 
 /// The style of a raster display: it has no look of its own.
 #[derive(Clone, Debug, Default, PartialEq, ComponentStyle)]

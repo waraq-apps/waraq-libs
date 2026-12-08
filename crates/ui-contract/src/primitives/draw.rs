@@ -11,12 +11,12 @@ use crate::fonts::stack_facts;
 use crate::fonts::{FaceBytes, FaceState, FontRef};
 use crate::runtime::egui::memory;
 use crate::style::{Corners, DataColor, Ink, StyleColor, SurfaceKind, SurfaceStyle, TypeRole, UiTokens, ink_color, rule_look, surface_style};
-use waraq_i18n::Direction;
-use waraq_theme::Srgba;
 use egui::epaint::{CircleShape, RectShape};
 use egui::{Color32, CornerRadius, Painter, Pos2, Rect, Shape, Stroke, StrokeKind, TextureId, Vec2};
 use std::cell::RefCell;
 use std::sync::Arc;
+use waraq_i18n::Direction;
+use waraq_theme::Srgba;
 
 /// The "no colour" diagonal of a well stops this share of the well's height short of its edges.
 const NONE_DIAGONAL_INSET: f32 = 0.15;

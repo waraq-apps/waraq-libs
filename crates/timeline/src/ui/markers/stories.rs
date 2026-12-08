@@ -1,11 +1,11 @@
 //! Stories of the marker strip and the Marker dialog.
 
+use egui::Ui;
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{Bind, Show as _, ShowContainer as _, clicked};
 use waraq_ui::dialog::{DialogStack, StackDialog as _};
 use waraq_ui::runtime::env::{Label, with_env};
 use waraq_ui::testing::{Drive, Fixture, StoryData, StoryOutput, story};
-use egui::Ui;
 
 use super::{MarkerDialog, MarkerDraft, MarkerFields, MarkerNames, MarkerStrip};
 use crate::interchange::MarkerKind;

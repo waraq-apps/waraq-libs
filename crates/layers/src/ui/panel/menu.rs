@@ -1,14 +1,14 @@
 //! The panel's commands and keys, its panel-menu rows, the row menu with its Label Color submenu and the eye's
 //! label-colour menu.
 
+use egui::{Response, Ui};
+use std::sync::Arc;
 use waraq_theme::LabelColor;
 use waraq_ui::contract::{CommandSet, Show as _, ShowContainer as _};
 use waraq_ui::display::Divider;
 use waraq_ui::list::{ListWords, label_color_label};
 use waraq_ui::menu::{Menu, MenuItem, MenuRow, PanelRow, menu_rows};
 use waraq_ui::runtime::commands::CommandRef;
-use egui::{Response, Ui};
-use std::sync::Arc;
 
 use super::LayersPanelWords;
 use super::Session;

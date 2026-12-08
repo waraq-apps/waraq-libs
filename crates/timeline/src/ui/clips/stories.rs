@@ -1,8 +1,8 @@
 //! A clip lane shown on its own in a timeline view.
 
+use egui::Ui;
 use waraq_ui::contract::{Bind, Show as _, ShowContainer as _};
 use waraq_ui::testing::{StoryData, StoryOutput, story};
-use egui::Ui;
 
 use super::{ClipFill, ClipLane};
 use crate::model::{ClipId, ClipInfo, TrackId};

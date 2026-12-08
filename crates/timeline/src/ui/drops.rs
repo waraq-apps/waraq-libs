@@ -4,11 +4,11 @@
 use std::marker::PhantomData;
 use std::sync::Arc;
 
+use egui::{Pos2, Rect};
 use waraq_behavior::DropOperation;
 use waraq_keymap::Mods;
 use waraq_ui::contract::{Component, Cx, DropMark, DropTarget, Pointer as _};
 use waraq_ui::runtime::env::Label;
-use egui::{Pos2, Rect};
 
 use super::panel::TimelineRow;
 use super::view::{DropPart, DropShape, Overlay, TimeAxis};

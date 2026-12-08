@@ -5,9 +5,9 @@ use crate::buttons::ActiveLook;
 use crate::contract::{Entry, Props as _, Show as _, Sizing, Validity};
 use crate::runtime::env::{Message, with_env};
 use crate::testing::{Drive, Fixture, StoryData, StoryOutput, story};
+use egui::Ui;
 use waraq_behavior::{IconId, Mixed};
 use waraq_theme::ControlSize;
-use egui::Ui;
 
 /// The combine modes of the text stories, of which a story shows the first three or all five.
 const MODES: [&str; 5] = ["New", "Add", "Subtract", "Intersect", "Exclude"];

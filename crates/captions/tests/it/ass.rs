@@ -1,8 +1,8 @@
 //! SubStation Alpha / Advanced SubStation Alpha: reading, writing, and ffmpeg as the reference
 //! (oracle; skipped when ffmpeg is absent, a failure with `WARAQ_MEDIA_REQUIRE_ORACLES=1`).
 
-use waraq_captions::{Cue, Document, Format, Tick, WriteOptions, detect, parse, write};
 use std::process::Command;
+use waraq_captions::{Cue, Document, Format, Tick, WriteOptions, detect, parse, write};
 
 const T: i64 = waraq_captions::TICKS_PER_SECOND;
 

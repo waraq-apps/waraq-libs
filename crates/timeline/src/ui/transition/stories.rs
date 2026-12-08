@@ -1,10 +1,10 @@
 //! Transition lanes inside a timeline view.
 
+use egui::Ui;
 use waraq_behavior::EditEvent;
 use waraq_ui::contract::{Bind, Show as _, ShowContainer as _};
 use waraq_ui::layout_components::Stack;
 use waraq_ui::testing::{StoryData, StoryOutput, story};
-use egui::Ui;
 
 use super::{TransitionEdit, TransitionEnds, TransitionFace, TransitionInfo, TransitionLane};
 use crate::model::{ClipId, ClipInfo, TrackId};

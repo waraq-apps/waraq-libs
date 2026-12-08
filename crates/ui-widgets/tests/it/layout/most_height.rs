@@ -2,13 +2,13 @@
 //! room its flow offers, and stops at that share when its content is taller: a 2D view's panel row leaves the rest of a
 //! short view to the picture.
 
+use egui::{Rect, Vec2};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{LeastHeight, MostHeight, Scroll, Show as _, ShowContainer as _};
 use waraq_ui::layout_components::{Row, Stack};
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Rect, Vec2};
-use std::cell::Cell;
-use std::rc::Rc;
 
 const ROOM: Vec2 = Vec2::new(400.0, 600.0);
 const SHARE: f32 = 0.25;

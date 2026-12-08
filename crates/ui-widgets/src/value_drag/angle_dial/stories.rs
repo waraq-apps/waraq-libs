@@ -4,9 +4,9 @@ use super::{AngleDial, AngleOrientation, DialDrag, DialLook, FACE};
 use crate::contract::{Props as _, Show as _, Validity};
 use crate::runtime::env::{Message, with_env};
 use crate::testing::{Drive, Grip, StoryData, StoryOutput, story};
+use egui::Ui;
 use waraq_behavior::Mixed;
 use waraq_theme::ControlSize;
-use egui::Ui;
 
 const ANGLE: f64 = 120.0;
 const CAP: f64 = 90.0;

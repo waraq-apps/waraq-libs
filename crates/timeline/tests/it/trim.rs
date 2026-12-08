@@ -3,12 +3,12 @@
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
+use egui::{Key, Modifiers, vec2};
 use waraq_theme::variant::Tone;
 use waraq_timeline::clips::TrimKind;
 use waraq_timeline::ui::{DragEvent, FramePreview, OutlineAround, TrimMonitor, TrimPicture, TrimSide};
 use waraq_ui::contract::Show as _;
 use waraq_ui::testing::{Fixture, pointer, trial};
-use egui::{Key, Modifiers, vec2};
 
 /// The provider is asked for both pictures with their laid-out size, which follows the room the monitor is given.
 #[trial]

@@ -1,12 +1,12 @@
 //! `BlendRows`: a percent field keeps its side label while the field's tooltip shows.
 
+use egui::Rect;
 use waraq_layers::ui::mock::FakeLayers;
 use waraq_layers::ui::rows::BlendRows;
 use waraq_layers::ui::tree::{LayerProperties, LayerTree as _};
 use waraq_ui::contract::tooltip::DELAY;
 use waraq_ui::testing::pointer::moved;
 use waraq_ui::testing::{Fixture, trial};
-use egui::Rect;
 
 /// The rect of the run whose text starts with `start`, if the last frame painted one.
 fn run(fixture: &Fixture, start: &str) -> Option<Rect> {

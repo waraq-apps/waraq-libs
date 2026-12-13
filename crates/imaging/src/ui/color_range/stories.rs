@@ -3,10 +3,10 @@
 
 use std::sync::Arc;
 
+use egui::Ui;
 use waraq_ui::dialog::stories::hosted;
 use waraq_ui::runtime::env::Label;
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
 
 use super::{ColorRangeDialog, ColorRangeSelect, ColorRangeValue, HostedColorRange, SampleSign};
 use crate::ui::mock_image::MockImage;

@@ -13,11 +13,11 @@ use crate::style::Ink;
 use crate::style::UiTokens;
 pub(crate) use art::Art;
 use art::Mark;
-use waraq_behavior::{CountMark, CursorBadge, PaintedCursor, PointerGlyph};
-use waraq_i18n::Direction;
 use egui::{Color32, Pos2, Rect, Stroke, Vec2};
 use std::cell::RefCell;
 use std::f32::consts::{FRAC_PI_2, PI, TAU};
+use waraq_behavior::{CountMark, CursorBadge, PaintedCursor, PointerGlyph};
+use waraq_i18n::Direction;
 
 /// The window image of the painted pointer `cursor` at `scale` device pixels per point, rasterised from the art the
 /// ghost paints; `None` when the art does not fit a cursor image.

@@ -1,8 +1,8 @@
 //! Stories: paragraph and character ranges, their text, and what text holds (tables, notes,
 //! anchored page items, hyperlink and change containers).
 
-use waraq_xml::{El, Local, Node};
 use std::collections::{BTreeMap, HashMap};
+use waraq_xml::{El, Local, Node};
 
 use super::{PageItem, Values, tidy};
 

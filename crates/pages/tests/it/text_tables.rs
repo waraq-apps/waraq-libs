@@ -1,9 +1,9 @@
 //! The document table geometry.
 
+use egui::pos2;
 use waraq_behavior::{CellAt, CellRange};
 use waraq_pages::ui::table::TableGeometry;
 use waraq_ui::testing::trial;
-use egui::pos2;
 
 #[trial]
 fn table_geometry_finds_cells_and_clamps_past_the_last_edge() {

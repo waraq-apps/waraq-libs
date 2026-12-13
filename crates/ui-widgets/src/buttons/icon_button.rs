@@ -8,13 +8,13 @@ use crate::primitives::{Draw, IconSpec, PaintShape, StrokeWidth};
 use crate::runtime::commands::{CommandRef, ResolvedCommand};
 use crate::runtime::env::Label;
 use crate::style::{ComponentStyle, FocusLook, IconLook, StyleColor, StyleCx, SurfaceLook};
+use egui::{Pos2, Vec2};
 use waraq_behavior::{Metrics, Sense};
 use waraq_i18n::Direction;
 use waraq_theme::{
     Variant,
     variant::{Emphasis, Tone},
 };
-use egui::{Pos2, Vec2};
 
 /// The marker dot's look: the one reading of the tokens that `IconButton` and `Tab` paint it from.
 #[derive(Clone, Copy, Debug, PartialEq)]

@@ -2,6 +2,7 @@
 
 use std::borrow::Cow;
 
+use egui::Response;
 use waraq_behavior::{DisplayOrder, ItemSource, Metrics, Selection, SpanLayout};
 use waraq_ui::contract::{
     ActivateOn, Bind, BindMut, Collection, CollectionProps, CollectionResponse, Common, Component, ContainerProps, Cx, ItemOutput, NoValue, Outcome,
@@ -9,7 +10,6 @@ use waraq_ui::contract::{
 };
 use waraq_ui::runtime::env::Label;
 use waraq_ui::style::{ComponentStyle, StyleCx};
-use egui::Response;
 
 use super::row::CommentRow;
 use crate::comments::{CommentThread, ThreadId};

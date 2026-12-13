@@ -4,6 +4,7 @@ use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 use std::sync::Arc;
 
+use egui::{Color32, ColorImage, Shape};
 use waraq_behavior::CanvasView;
 use waraq_behavior::kurbo::{Point, Rect as DocRect};
 use waraq_host::{AppInfo, Host, ManualJobs};
@@ -17,7 +18,6 @@ use waraq_ui::canvas::{Canvas, PixelRect};
 use waraq_ui::contract::{MemoProps, MemoView, PlainData, Show as _, ShowContainer as _, Tracked};
 use waraq_ui::primitives::Serials;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Color32, ColorImage, Shape};
 
 fn pt(x: f64, y: f64) -> Point {
     Point::new(x, y)

@@ -1,5 +1,8 @@
 //! The canvas tool: presses, drags, the "New Annotation..." form and the [`CanvasTool`] implementation.
 
+use egui::{Color32, Pos2};
+use kurbo::{Point, Rect, Vec2};
+use std::sync::Arc;
 use waraq_behavior::{CancelReason, CanvasView, Cursor, CursorIcon, EditEvent, GestureId, Mixed, PointerButton, SelectionChange};
 use waraq_keymap::Mods;
 use waraq_theme::Srgba;
@@ -8,9 +11,6 @@ use waraq_ui::patterns::form_dialogs::{DialogFields, FieldValue, Param, ParamKin
 use waraq_ui::primitives::{DataWidth, Draw, PaintShape, StrokeWidth};
 use waraq_ui::runtime::env::Label;
 use waraq_ui::style::DataColor;
-use egui::{Color32, Pos2};
-use kurbo::{Point, Rect, Vec2};
-use std::sync::Arc;
 
 use super::AnnotateWords;
 use super::overlay::ellipse_points;

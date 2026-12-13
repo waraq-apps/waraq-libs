@@ -1,5 +1,10 @@
 //! What a dock area shows while the shell hides the panels and keeps the tools (Shift+Tab) or hides the dock (Tab).
 
+use egui::{Pos2, Rect, Ui, Vec2};
+use std::cell::RefCell;
+use std::collections::BTreeSet;
+use std::rc::Rc;
+use std::sync::Arc;
 use waraq_behavior::Axis;
 use waraq_behavior::dock::{Column, DockEdge, Floating, Group, Layout, Node, Permissions, SplitSize, Workspace};
 use waraq_ui::contract::{Bind, BodyCx, PlainData, Tracked};
@@ -7,11 +12,6 @@ use waraq_ui::docking::{DockConfig, DockPanels, HidePanels, PanelKey, PanelSpec,
 use waraq_ui::patterns::dock::DockArea;
 use waraq_ui::runtime::env::{BodyMode, RevealEdge, ShellCx, ShellEntry, WindowKey};
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Pos2, Rect, Ui, Vec2};
-use std::cell::RefCell;
-use std::collections::BTreeSet;
-use std::rc::Rc;
-use std::sync::Arc;
 
 const CANVAS: usize = 1;
 /// Docked, and named by the host's `HidePanels::Except`.

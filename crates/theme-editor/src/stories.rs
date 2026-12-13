@@ -1,11 +1,11 @@
 //! Stories of the theme panels, over the first built-in theme.
 
 use super::{AppLayerEditor, Pick, Problems, ThemeSubject, ThemeWorkspace, TokenBrowser, TokenDetail};
+use egui::Ui;
+use std::sync::LazyLock;
 use waraq_theme::report::ContrastReport;
 use waraq_theme::{AppId, AppSizes, Appearance, Contrast, Explained, Mode, Size, TextSize, builtins};
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
-use std::sync::LazyLock;
 
 fn appearance() -> Appearance {
     Appearance { mode: Mode::Light, contrast: Contrast::Standard, size: Size::Compact, text_size: TextSize::Small, reduced_motion: false }

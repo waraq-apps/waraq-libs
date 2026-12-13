@@ -5,6 +5,7 @@ use std::cell::{Cell, RefCell};
 use std::collections::HashMap;
 use std::sync::Arc;
 
+use egui::{Response, Ui};
 use waraq_behavior::{DisplayOrder, EditEvent, IconId, ItemSource, Mixed, Selection, SelectionChange};
 use waraq_docpath::links::{Link, LinkStatus};
 use waraq_theme::variant::Tone;
@@ -20,7 +21,6 @@ use waraq_ui::primitives::textures::{Priority, TextureKey, ThumbPaint, ThumbRequ
 use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::runtime::memory::Remember as _;
 use waraq_ui::sections::{FooterAction, FooterBar, Section};
-use egui::{Response, Ui};
 
 use super::StatusBadge;
 

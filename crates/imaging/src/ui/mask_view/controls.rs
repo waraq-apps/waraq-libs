@@ -1,6 +1,7 @@
 //! [`MaskViewControls`]: the View Mode block of Select and Mask's Properties panel.
 
 use super::{MaskViewChange, MaskViewMode, MaskViewState, MaskViewWords};
+use egui::Ui;
 use waraq_theme::TypeRole;
 use waraq_ui::choice::Checkbox;
 use waraq_ui::contract::{Bind, Entry, Pattern, Props as _, Show as _, ShowContainer as _};
@@ -10,7 +11,6 @@ use waraq_ui::layout_components::Stack;
 use waraq_ui::pickers::Select;
 use waraq_ui::runtime::commands::Commands as _;
 use waraq_ui::runtime::env::{Env, Label, UnitKind};
-use egui::Ui;
 
 /// What the View Mode controls report.
 #[derive(Clone, Debug, PartialEq)]

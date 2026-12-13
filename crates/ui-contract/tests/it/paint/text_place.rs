@@ -1,12 +1,12 @@
 //! `Draw::text` places a run in its rect by the run's alignment, mirrored under right-to-left.
 
+use egui::{Pos2, Rect, Response};
 use waraq_ui::contract::{Common, Component, Cx, PaintUi, Role, Show as _};
 use waraq_ui::primitives::{HAlign, TextRun};
 use waraq_ui::runtime::env::Direction;
 use waraq_ui::style::StyleCx;
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui_test_kit::contract::PlainStyle;
-use egui::{Pos2, Rect, Response};
 
 const AT: Rect = Rect { min: Pos2::new(10.0, 10.0), max: Pos2::new(310.0, 40.0) };
 

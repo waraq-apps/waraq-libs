@@ -2,6 +2,9 @@
 //! opens the picker at a point without its field; a resized picker keeps its size; the head edits angle and
 //! roundness; Escape reverts the head's edits.
 
+use egui::{Key, Modifiers, Pos2, Rect, Vec2};
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_draw::ui::brush_presets::{BrushCardParts, BrushPick, BrushPickerState, BrushPickerValues, BrushPresetPicker, BrushRowPaint, brush_row};
 use waraq_draw::ui::brush_settings::TipAngle;
 use waraq_ui::contract::{Bind, Role, SaveKey};
@@ -10,9 +13,6 @@ use waraq_ui::primitives::FacePaint;
 use waraq_ui::runtime::env::Env;
 use waraq_ui::testing::pointer::{moved, press, release};
 use waraq_ui::testing::{Fixture, MemoRun, last_frame_memo_runs, trial};
-use egui::{Key, Modifiers, Pos2, Rect, Vec2};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 const HARD: u32 = 2;
 

@@ -1,5 +1,6 @@
 //! The revisions panel: a compared copy's changes to accept or reject.
 
+use egui::{CornerRadius, Response, Ui, Vec2};
 use waraq_behavior::{Metrics, Sense};
 use waraq_theme::variant::Variant;
 use waraq_ui::buttons::{Button, Link};
@@ -12,7 +13,6 @@ use waraq_ui::layout_components::{Row, Stack};
 use waraq_ui::primitives::PaintShape;
 use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::style::{ComponentStyle, StyleColor, StyleCx, SurfaceKind, TypeRole};
-use egui::{CornerRadius, Response, Ui, Vec2};
 
 use crate::revisions::{Revision, RevisionAction, RevisionKind};
 

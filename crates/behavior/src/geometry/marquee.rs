@@ -1,9 +1,9 @@
 //! The Ui-free rules of a marquee drag: [`MarqueeGesture`], the options bar's [`Constraint`], and the
 //! pixel rectangles a marquee selects.
 
-use waraq_keymap::Mods;
 use emath::Pos2;
 use kurbo::{Point, Rect};
+use waraq_keymap::Mods;
 
 /// The two corners of a marquee in document space, as dragged: not ordered, not rounded.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]

@@ -3,9 +3,9 @@
 
 use crate::patterns::form_dialogs::{LinkedSize, MAX_DOCUMENT_SIDE};
 use crate::runtime::env::{Label, UnitKind, Units};
-use waraq_behavior::PixelSize;
 use serde::{Deserialize, Serialize};
 use std::borrow::Cow;
+use waraq_behavior::PixelSize;
 
 use super::{DocumentSettings, NewDocumentWords};
 

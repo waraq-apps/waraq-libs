@@ -1,6 +1,8 @@
 //! The list trials: wheel chaining, keys and selection, and large sources.
 
 use super::kit::{Count, Dismissed, List, ROW_H, Row, Words};
+use egui::{Event, Id, Key, Modifiers, Pos2, Rect, Sense, Ui, Vec2};
+use std::cell::{Cell, RefCell};
 use waraq_behavior::{DisplayOrder, ItemSource, Selection, SelectionChange, SizeHint};
 use waraq_keymap::{Chord, Mods};
 use waraq_ui::contract::{Bind, CollectionEvent, CollectionResponse, Props as _, SelectMode, Show as _, ShowCollection as _};
@@ -8,8 +10,6 @@ use waraq_ui::runtime::focus::{FocusTarget, request};
 use waraq_ui::runtime::keys;
 use waraq_ui::testing::layout::in_region;
 use waraq_ui::testing::{Frames, input, pointer, trial};
-use egui::{Event, Id, Key, Modifiers, Pos2, Rect, Sense, Ui, Vec2};
-use std::cell::{Cell, RefCell};
 
 const VIEW: Vec2 = Vec2::new(300.0, 200.0);
 const ORIGIN: Pos2 = Pos2::new(10.0, 10.0);

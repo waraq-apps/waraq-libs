@@ -1,12 +1,12 @@
 //! A field takes the width of its control size: a small field, as an options bar shows it, is narrower than the same
 //! field at the standard size, as a dialog shows it.
 
+use std::cell::Cell;
 use waraq_theme::ControlSize;
 use waraq_ui::contract::{Bind, Entry, Props as _, Show as _};
 use waraq_ui::pickers::Select;
 use waraq_ui::testing::{Frames, trial};
 use waraq_ui::text::{NumberField, TextField};
-use std::cell::Cell;
 
 /// The widths of a text field, a select and a number field shown at `size` in a wide row.
 fn widths(size: ControlSize) -> [f32; 3] {
@@ -63,9 +63,9 @@ fn a_field_takes_the_width_of_the_characters_it_asks_for() {
 /// needs: under a number cell, the chevron and a quarter cell. A field over a long range keeps one cell.
 #[trial]
 fn a_small_percent_field_shows_its_value_whole_beside_the_chevron() {
+    use std::rc::Rc;
     use waraq_ui::contract::Role;
     use waraq_ui::runtime::env::UnitKind;
-    use std::rc::Rc;
     let widths = Rc::new(Cell::new([0.0; 3]));
     let seen = widths.clone();
     let mut fixture = waraq_ui::testing::Fixture::new(move |ui| {

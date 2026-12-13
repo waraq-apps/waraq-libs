@@ -17,10 +17,10 @@ use crate::runtime::overlay::CloseReason;
 use crate::sections::GroupBox;
 use crate::style::TypeRole;
 use crate::text::TextField;
-use waraq_behavior::dock::{WorkspaceError, WorkspaceKeeps, WorkspaceSet};
-use waraq_theme::variant::Tone;
 use egui::{Response, Ui};
 use std::hash::Hash;
+use waraq_behavior::dock::{WorkspaceError, WorkspaceKeeps, WorkspaceSet};
+use waraq_theme::variant::Tone;
 
 /// What New Workspace answers: the name to pass to `WorkspaceSet::save` and what the workspace captures.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]

@@ -1,10 +1,10 @@
 //! Stories of the Foundations cards.
 
 use super::{Colours, EditPolicy, PointerLooks, Surfaces};
+use egui::Ui;
 use waraq_behavior::EditPolicy as Policy;
 use waraq_ui::runtime::env::Env;
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
 
 // The colour roles of the story's own theme: the card shows the theme, mode and contrast it is drawn in.
 #[story(Colours<'static>, covers = [], drive = Drive::Never, title = "Semantic")]

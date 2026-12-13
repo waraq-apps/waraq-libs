@@ -4,9 +4,9 @@ use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
 
+use egui::ColorImage;
 use waraq_host::queue::Cancel;
 use waraq_ui::primitives::textures::{LoadFailure, LoadedPicture, Revision, ThumbRender, ThumbRequest, ThumbSource};
-use egui::ColorImage;
 
 use super::{DecodeRequest, DecodedThumb, FileThumbKey, StoreKey, ThumbDecoder, ThumbError, ThumbStore};
 

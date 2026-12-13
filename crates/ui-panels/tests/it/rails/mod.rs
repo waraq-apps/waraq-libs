@@ -4,6 +4,9 @@
 pub(crate) mod drawer;
 pub(crate) mod locate;
 
+use egui::{Key, Modifiers, Pos2, Rect, Vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::{GesturePhase, Mixed};
 use waraq_ui::contract::overlay::{PlacementChange, PlacementKind};
 use waraq_ui::contract::{Props as _, Role, Show as _};
@@ -14,9 +17,6 @@ use waraq_ui::runtime::drag;
 use waraq_ui::runtime::frame::take_output;
 use waraq_ui::testing::pointer::{moved, press, secondary};
 use waraq_ui::testing::{Fixture, Target, trial};
-use egui::{Key, Modifiers, Pos2, Rect, Vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 const UNDO: u8 = 1;
 const REDO: u8 = 2;

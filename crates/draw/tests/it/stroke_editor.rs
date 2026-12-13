@@ -1,12 +1,12 @@
 //! The stroke editor's dash fields: typing in the blank after the pattern adds an entry, clearing a later field ends
 //! the pattern there, and the first field never clears.
 
-use waraq_draw::ui::stroke::{StrokeEditor, StrokeSections, StrokeStyle};
-use waraq_ui::contract::Bind;
-use waraq_ui::testing::{Fixture, trial};
 use egui::{Key, Modifiers};
 use std::cell::RefCell;
 use std::rc::Rc;
+use waraq_draw::ui::stroke::{StrokeEditor, StrokeSections, StrokeStyle};
+use waraq_ui::contract::Bind;
+use waraq_ui::testing::{Fixture, trial};
 
 /// The panel editor over a style with `dashes`, and the style it writes through to.
 fn editor(dashes: Vec<f32>) -> (Fixture, Rc<RefCell<StrokeStyle>>) {

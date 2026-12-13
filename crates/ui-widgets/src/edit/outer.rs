@@ -6,9 +6,9 @@ use crate::runtime::edit::{RemovalWatch, next_gesture_id};
 use crate::runtime::frame::{OuterEdit, note_outer_edit};
 use crate::runtime::memory::{MemoryStage, sub};
 use crate::runtime::overlay;
-use waraq_behavior::GestureId;
 use egui::{Context, Id};
 use std::sync::Arc;
+use waraq_behavior::GestureId;
 
 /// How a container's close ends its outer gesture.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

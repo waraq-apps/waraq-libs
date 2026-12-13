@@ -50,13 +50,13 @@ mod styles;
 #[doc(hidden)]
 pub mod testing;
 
-pub use waraq_sheet::{DEFAULT_PALETTE, quote_sheet, sheet_needs_quotes};
 pub use model::{
     Alignment, BorderLine, BorderStyle, Borders, Calc, CalcMode, Cell, CellError, CellFormat, CellRef, ClientAnchor, Color, Column, ConditionRule,
     ConditionalFormat, DataValidation, DefinedName, DifferentialFormat, DxfFill, ErrorStyle, Fill, Font, Formula, HAlign, Note, Operator, Pattern,
     Picture, Range, Row, Script, Sheet, Underline, VAlign, ValidationType, Value, View, Visibility, Workbook,
 };
 pub use read::{is_encrypted, is_xls, read, read_with, read_with_password};
+pub use waraq_sheet::{DEFAULT_PALETTE, quote_sheet, sheet_needs_quotes};
 
 /// Why a workbook could not be read.
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]

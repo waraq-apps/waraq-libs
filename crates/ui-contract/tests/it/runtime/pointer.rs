@@ -1,12 +1,12 @@
 //! The sensing core over probe roots: the press lifecycle, arenas, press targets, parts and the shape record.
 
+use egui::{Pos2, Rect, Ui, Vec2};
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_behavior::{CanvasTransform, HitLevel, PartKey, PointerButton, PressPhase, Sense};
 use waraq_ui::testing::pointer::{self, drag};
 use waraq_ui::testing::sensing::{ProbeMember, ProbePart, ProbeRoot, RootReport, SenseReport, egui_click_target, show};
 use waraq_ui::testing::{Frames, trial};
-use egui::{Pos2, Rect, Ui, Vec2};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 const BACKGROUND: PartKey = PartKey::new("background");
 

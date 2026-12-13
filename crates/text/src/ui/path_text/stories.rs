@@ -1,11 +1,11 @@
 //! Stories of the type-on-a-path markers: an open path, a closed one, text that overflows and locked markers.
 
 use super::{MARK, PathRange, PathTextMarkers, PathTrack};
+use egui::{Color32, Ui, vec2};
 use waraq_behavior::kurbo::{BezPath, Circle, ParamCurve, ParamCurveArclen, ParamCurveNearest, PathSeg, Point, Shape as _, Vec2 as PathVec};
 use waraq_ui::contract::Show as _;
 use waraq_ui::testing::canvas_story::{self, OUTLINE, StoryPicture, StoryShape, paint_shapes};
 use waraq_ui::testing::{Drive, Grip, StoryData, StoryOutput, story};
-use egui::{Color32, Ui, vec2};
 
 /// The accuracy of arc length and nearest point computations, in document units.
 const ACCURACY: f64 = 1e-3;

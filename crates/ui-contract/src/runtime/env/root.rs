@@ -4,14 +4,14 @@ use super::app_values::AppValues;
 use super::values::{AltCodePages, Scale, WheelSpeed};
 use crate::runtime::egui::memory::Service;
 use crate::runtime::focus::TabReach;
+use egui::Context;
+use std::sync::Arc;
 use waraq_behavior::MotionMode;
 use waraq_i18n::CalendarDate;
 use waraq_i18n::Direction;
 use waraq_theme::{
     AppSizes, Appearance, ComponentSet, Contrast, ContrastChoice, Mode, ModeChoice, MotionChoice, Size, SystemAppearance, TextSize, ThemeDef, ThemeId,
 };
-use egui::Context;
-use std::sync::Arc;
 
 /// The app's root values each frame.
 #[derive(Clone)]

@@ -2,6 +2,9 @@
 //! bar gives way from its end, a status bar's trailing group keeps its width, and a row of labelled controls in it
 //! lays out under right-to-left.
 
+use egui::{Rect, Vec2};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_behavior::CanvasView;
 use waraq_behavior::IconId;
 use waraq_behavior::kurbo::{Point, Size};
@@ -19,9 +22,6 @@ use waraq_ui::testing::focus::AccessActionKind;
 use waraq_ui::testing::layout::Block;
 use waraq_ui::testing::{Fixture, shrink_least_runs, trial};
 use waraq_ui::text::TextField;
-use egui::{Rect, Vec2};
-use std::cell::Cell;
-use std::rc::Rc;
 
 const SLACK: f32 = 0.5;
 
@@ -418,8 +418,8 @@ fn status_zoom(zoom: f64, comma: bool) -> Fixture {
         });
     });
     if comma {
-        use waraq_host::{AppInfo, Host};
         use std::sync::Arc;
+        use waraq_host::{AppInfo, Host};
         let (i18n, problems) = waraq_i18n::I18n::from_owned([("de".to_owned(), String::new(), String::new())], &["de"]);
         assert!(problems.is_empty(), "{problems:?}");
         i18n.set_format(waraq_i18n::Format::from_tag("de"));

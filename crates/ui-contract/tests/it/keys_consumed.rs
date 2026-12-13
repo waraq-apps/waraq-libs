@@ -2,13 +2,13 @@
 //! a later one; the release of a key the stage left alone still reaches egui. A captured press takes the text it
 //! typed too, so a focused field types nothing for it.
 
+use egui::{Event, Key, Modifiers, Ui};
+use std::cell::Cell;
 use waraq_keymap::{Chord, Mods};
 use waraq_ui::runtime::focus::{FocusTarget, KeyUse, request};
 use waraq_ui::testing::focus::{Stop, key_release, named_id, register_stop, take_claimed, widget};
 use waraq_ui::testing::input::{key_press, text};
 use waraq_ui::testing::{Frames, trial};
-use egui::{Event, Key, Modifiers, Ui};
-use std::cell::Cell;
 
 const CLAIMS: &[Chord] = &[Chord::new(Mods::CMD, waraq_keymap::Key::K)];
 

@@ -1,10 +1,10 @@
 //! Stories of the selection statistics readout.
 
 use super::{SelectionStats, SelectionStatsReadout, StatsShown, StatsWords, stats_parts};
+use egui::{Key, Modifiers, Ui};
 use waraq_ui::contract::{Show as _, Validity};
 use waraq_ui::runtime::env::Message;
 use waraq_ui::testing::{Drive, Fixture, StoryData, StoryOutput, story};
-use egui::{Key, Modifiers, Ui};
 
 fn stats() -> SelectionStats {
     SelectionStats::new(4, 2, 7.0, 2.0, 5.0)

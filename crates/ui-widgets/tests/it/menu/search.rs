@@ -1,12 +1,12 @@
 //! The command search: how `SearchIndex` and `rank` find and order commands, every word of a query and the command id.
 
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_i18n::Words;
 use waraq_ui::menu::{HelpEntry, SearchIndex, SearchWords, Synonyms, rank};
 use waraq_ui::runtime::commands::CommandRef;
 use waraq_ui::runtime::env::Env;
 use waraq_ui::testing::{Fixture, trial};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 fn entry(id: &str, label: &str) -> HelpEntry {
     HelpEntry::new(CommandRef::new(id), label.to_owned())

@@ -1,10 +1,10 @@
 //! A screen reader's Scroll Into View shows its node and leaves keyboard focus where it was; a Focus request moves it.
 
+use egui::{Key, Modifiers};
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::Show as _;
 use waraq_ui::testing::focus::AccessActionKind;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Key, Modifiers};
 
 #[trial]
 fn scroll_into_view_moves_no_focus() {

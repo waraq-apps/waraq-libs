@@ -1,6 +1,11 @@
 //! `LayoutMemory`: the tolerance rule, size tweens and the check of a kept transcript.
 
 use super::fill::{Held, scrolled_fixture};
+use egui::{Pos2, Rect, Ui, Vec2};
+use std::cell::Cell;
+use std::rc::Rc;
+use std::sync::Arc;
+use std::sync::atomic::{AtomicUsize, Ordering};
 use waraq_behavior::ColumnWidth;
 use waraq_ui::contract::{ContainerProps, Props as _, Show as _, ShowContainer as _, Sizing};
 use waraq_ui::layout::BodyLayout;
@@ -8,11 +13,6 @@ use waraq_ui::runtime::frame;
 use waraq_ui::testing::layout::{Block, body, measured_block};
 use waraq_ui::testing::{Frames, last_pass_measuring_runs, pointer, trial};
 use waraq_ui_test_kit::body::Slab;
-use egui::{Pos2, Rect, Ui, Vec2};
-use std::cell::Cell;
-use std::rc::Rc;
-use std::sync::Arc;
-use std::sync::atomic::{AtomicUsize, Ordering};
 
 static COLUMNS: [ColumnWidth; 2] = [ColumnWidth::Content, ColumnWidth::Content];
 

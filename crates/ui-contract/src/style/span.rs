@@ -1,7 +1,7 @@
 //! `Span`: one styled stretch of a text run.
 
-use waraq_theme::variant::Tone;
 use std::borrow::Cow;
+use waraq_theme::variant::Tone;
 
 /// One styled stretch of a run.
 #[derive(Clone, Debug, PartialEq)]

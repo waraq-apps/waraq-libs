@@ -1,10 +1,10 @@
 //! Hold shortcuts in the dialog: the switch, the Hold column, and what Cancel and OK leave of the setting.
 
+use egui::{Key, Modifiers};
 use waraq_keymap::{Binding, CommandRef, Platform, Policy};
 use waraq_menu::shortcuts::{HoldSetting, Outcome};
 use waraq_ui::contract::Role;
 use waraq_ui::testing::trial;
-use egui::{Key, Modifiers};
 
 use super::fixture::{self, Rig};
 

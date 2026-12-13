@@ -2,6 +2,7 @@
 
 use std::sync::Arc;
 
+use egui::{Response, Ui};
 use waraq_behavior::{EditEvent, EditEvents, Mixed};
 use waraq_theme::{ControlSize, TypeRole};
 use waraq_ui::buttons::Button;
@@ -13,7 +14,6 @@ use waraq_ui::layout_components::{Row, Stack};
 use waraq_ui::pickers::Select;
 use waraq_ui::runtime::env::{Env, Label, UnitKind};
 use waraq_ui::sections::Section;
-use egui::{Response, Ui};
 
 use super::session::{ConstraintOrientation, WideAngleConstraintEdit, WideAngleModel, WideAngleSession};
 use super::words::WideAngleWords;

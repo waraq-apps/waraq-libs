@@ -3,13 +3,13 @@
 #[cfg(feature = "suite")]
 pub(crate) mod stories;
 
+use egui::{Color32, CornerRadius, Rect, Response, TextureId, Vec2, pos2};
 use waraq_behavior::{Axis, Metrics, Sense};
 use waraq_theme::Stateful;
 use waraq_ui::contract::{Access, Common, Component, Cx, DisabledLook, Input, MeasureCx, Name, PaintUi, Props, Role, Styled as _};
 use waraq_ui::primitives::{PaintShape, TextRun};
 use waraq_ui::runtime::env::Label;
 use waraq_ui::style::{ComponentStyle, DataColor, StyleCx, TextLook, TypeRole};
-use egui::{Color32, CornerRadius, Rect, Response, TextureId, Vec2, pos2};
 
 /// How a frame fills its box.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]

@@ -1,5 +1,8 @@
 //! Collections for the trials, written with the derives and nothing else of the library.
 
+use egui::{Rect, Response, Ui, Vec2};
+use std::borrow::Cow;
+use std::cell::{Cell, RefCell};
 use waraq_behavior::{DisplayOrder, ItemSource, Selection, SpanLayout};
 use waraq_ui::contract::{
     Bind, BindMut, Collection, CollectionProps, CollectionResponse, Common, Component, ContainerProps, Cx, DropKind, ItemOutput, ListDrag, Outcome,
@@ -7,9 +10,6 @@ use waraq_ui::contract::{
 };
 use waraq_ui::style::StyleCx;
 use waraq_ui_test_kit::contract::PlainStyle;
-use egui::{Rect, Response, Ui, Vec2};
-use std::borrow::Cow;
-use std::cell::{Cell, RefCell};
 
 /// Row height of every list of the trials.
 pub const ROW_H: f32 = 20.0;

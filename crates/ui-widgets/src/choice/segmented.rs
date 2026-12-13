@@ -10,9 +10,9 @@ use crate::contract::{
 use crate::primitives::IconSpec;
 use crate::runtime::env::Label;
 use crate::style::{ComponentStyle, Flags, FocusLook, IconLook, StyleCx, SurfaceKind, SurfaceLook, TextLook, TypeRole, UiTokens};
+use egui::{Rect, Vec2};
 use waraq_behavior::{Flow, Metrics, NavShape, PartKey, PartRef, Roving, Sense, Value};
 use waraq_theme::{Rgba, Stateful, States};
-use egui::{Rect, Vec2};
 
 const SEGMENT: PartKey = PartKey::new("segment");
 

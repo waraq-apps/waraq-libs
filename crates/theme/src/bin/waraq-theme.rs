@@ -3,10 +3,10 @@
 
 use std::process::ExitCode;
 
+use serde_json::{Value, json};
 use waraq_theme::ThemeDef;
 use waraq_theme::format;
 use waraq_theme::report::contrast_report;
-use serde_json::{Value, json};
 
 const USAGE: &str = "usage: waraq-theme check <file>... [--json]";
 

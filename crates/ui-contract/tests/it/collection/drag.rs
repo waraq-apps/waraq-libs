@@ -3,6 +3,8 @@
 
 use super::kit::{Count, Dismissed, ROW_H, Row};
 use super::table::Table;
+use egui::{Event, Modifiers, Pos2, Rect, Ui, Vec2};
+use std::cell::{Cell, RefCell};
 use waraq_behavior::{ItemSource, Selection, SelectionModel};
 use waraq_ui::contract::{
     CollectionEvent, CollectionProps, ContainerProps, Props as _, ReorderRule, Scroll, SelectMode, Show as _, ShowCollection as _, ShowContainer as _,
@@ -10,8 +12,6 @@ use waraq_ui::contract::{
 use waraq_ui::testing::layout::{Block, in_region};
 use waraq_ui::testing::{Frames, pointer, trial};
 use waraq_ui_test_kit::body::Slab;
-use egui::{Event, Modifiers, Pos2, Rect, Ui, Vec2};
-use std::cell::{Cell, RefCell};
 
 const ORIGIN: Pos2 = Pos2::new(10.0, 10.0);
 const VIEW: Vec2 = Vec2::new(400.0, 240.0);

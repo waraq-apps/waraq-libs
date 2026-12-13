@@ -2,12 +2,12 @@
 
 use super::{FollowFrame, PeopleBar, RemoteCursor, RemoteCursors};
 use crate::collab::{CollabRequest, CollabTransport, CursorChat, JoinState, PEOPLE_COLORS, Participant, ParticipantId, VoteSession};
+use egui::Ui;
+use kurbo::Point;
 use waraq_behavior::CanvasView;
 use waraq_ui::canvas::Canvas;
 use waraq_ui::contract::ShowContainer as _;
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
-use kurbo::Point;
 
 /// A session of people, you the first, and whether you may remove the others.
 pub(crate) struct Room(pub Vec<Participant>, pub bool);

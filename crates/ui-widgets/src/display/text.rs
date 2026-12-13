@@ -7,9 +7,9 @@ use crate::runtime::env::Label;
 use std::borrow::Cow;
 
 use crate::style::{ComponentStyle, StyleCx, TextLook, TypeRole};
+use egui::{Response, Vec2};
 use waraq_behavior::{Metrics, Proposal, Sense};
 use waraq_theme::{Stateful, States, variant::Tone};
-use egui::{Response, Vec2};
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

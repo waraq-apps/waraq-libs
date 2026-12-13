@@ -10,12 +10,12 @@ pub use black_white::{BlackWhite, BlackWhiteEditor, BlackWhiteOutput};
 pub use channel_mixer::{ChannelMixer, ChannelMixerEditor};
 pub use selective_color::{SelectiveColor, SelectiveColorEditor, SelectiveColorOutput, SelectiveMethod};
 
+use egui::Ui;
 use waraq_behavior::Value;
 use waraq_ui::contract::{Bind, Entry, Props as _, Show as _, ShowContainer as _};
 use waraq_ui::form::Field;
 use waraq_ui::pickers::Select;
 use waraq_ui::runtime::env::Label;
-use egui::Ui;
 
 use super::AdjustField;
 use super::sliders::Run;

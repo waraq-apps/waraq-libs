@@ -12,9 +12,9 @@
 use std::collections::HashMap;
 use std::ops::Range;
 
+use egui::{Pos2, Rect};
 use waraq_behavior::{PartKey, PartRef};
 use waraq_ui::contract::{Access, GridPlace, Name, Role};
-use egui::{Pos2, Rect};
 
 use super::view::PlacedPage;
 

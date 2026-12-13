@@ -4,10 +4,10 @@
 use super::frame::maximize;
 use super::tree::{self, FrameRules};
 use super::{ColumnBar, DockSizes, HidePanels, PanelSpec, column_cells, group_rects};
-use waraq_behavior::Flow;
-use waraq_behavior::dock::{Column, Layout, Node};
 use egui::Rect;
 use std::hash::Hash;
+use waraq_behavior::Flow;
+use waraq_behavior::dock::{Column, Layout, Node};
 
 /// How a dock lays out its panels, which its drop target reads to mark where a drop puts them
 /// (`DockDropTarget::placing`).

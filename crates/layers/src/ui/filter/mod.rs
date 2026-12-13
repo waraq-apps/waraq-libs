@@ -8,6 +8,7 @@
 #[cfg(feature = "suite")]
 pub(crate) mod stories;
 
+use egui::{Response, Ui};
 use waraq_behavior::{EditEvent, IconId, Mixed, SelectionChange};
 use waraq_theme::{ControlSize, LabelColor};
 use waraq_ui::buttons::{Button, IconButton, ToggleButton};
@@ -23,7 +24,6 @@ use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::runtime::focus::{self, FocusTarget};
 use waraq_ui::runtime::memory::Remember as _;
 use waraq_ui::text::TextField;
-use egui::{Response, Ui};
 
 use super::panel::LayerSelect;
 use super::tree::{LayerInfo, LayerKind, LayerPart, LayerTree};
@@ -652,8 +652,8 @@ fn outer_artboard<T: LayerTree + ?Sized>(tree: &T, id: &T::Id) -> Option<T::Id> 
 
 /// [`LayerFilter::color`] as a label colour's name, `"none"` for no label.
 mod label_name {
-    use waraq_theme::LabelColor;
     use serde::{Deserialize as _, Deserializer, Serializer, de::Error as _};
+    use waraq_theme::LabelColor;
 
     pub(super) fn serialize<S: Serializer>(color: &Option<LabelColor>, serializer: S) -> Result<S::Ok, S::Error> {
         serializer.serialize_str(color.map_or("none", LabelColor::name))

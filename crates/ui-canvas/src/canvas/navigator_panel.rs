@@ -4,9 +4,9 @@ use crate::canvas::{NavigationOptions, Navigator, NavigatorPreview, NavigatorZoo
 use crate::contract::{Bind, NoValue, Outcome, Props as _, Show as _, ShowContainer as _, Sizing};
 use crate::layout_components::Stack;
 use crate::runtime::env::Label;
+use egui::{Response, Ui};
 use waraq_behavior::kurbo::Size;
 use waraq_behavior::{CanvasView, EditEvents};
-use egui::{Response, Ui};
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

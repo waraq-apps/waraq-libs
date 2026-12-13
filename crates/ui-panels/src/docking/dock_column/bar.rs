@@ -9,12 +9,12 @@ use crate::docking::group::GroupGrip;
 use crate::docking::{ColumnArrow, DockWords, DragUnit, GroupDrag, PanelKey, PanelSpec};
 use crate::menu::{GroupItem, Menu, MenuWords, PanelMenu, PanelRow};
 use crate::runtime::env::Label;
+use egui::{Rect, Ui, UiBuilder, Vec2};
+use std::hash::Hash;
 use waraq_behavior::PartKey;
 use waraq_behavior::dock::{Column, DockEdge};
 use waraq_theme::variant::Tone;
 use waraq_theme::{ControlSize, CustomVariant, Emphasis, States, Tokens, Variant, VariantLook};
-use egui::{Rect, Ui, UiBuilder, Vec2};
-use std::hash::Hash;
 
 /// The chevron of a column's bar: a click collapses an expanded column to icons and expands an iconic one.
 pub(in crate::docking) const CHEVRON: PartKey = PartKey::new("chevron");

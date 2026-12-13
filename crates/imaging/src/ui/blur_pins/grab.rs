@@ -1,8 +1,8 @@
 //! What a press on the pins grabs, and the drag that follows.
 
+use egui::Pos2;
 use waraq_behavior::kurbo::Point;
 use waraq_behavior::{CanvasView, CursorIcon};
-use egui::Pos2;
 
 use super::model::{BlurKind, BlurPin, BlurPins, IrisShape, TiltBand};
 

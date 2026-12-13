@@ -25,14 +25,14 @@ use crate::runtime::env::Label;
 use crate::runtime::focus::FocusMove;
 use crate::runtime::overlay::CloseReason;
 use crate::style::{ComponentStyle, Ink, StyleCx, SurfaceKind, SurfaceLook, TextLook, TypeRole};
+use egui::{Rect, Ui, Vec2};
+use std::borrow::Cow;
 use waraq_behavior::nav::{StepResult, ValueAxes, ValueSteps};
 use waraq_behavior::overlay::MinWidth;
 use waraq_behavior::{
     CancelReason, GesturePhase, HitLevel, HitPriority, IconId, Metrics, NavMove, PartKey, Selection, Sense, TypeAhead, Value, WheelPhase, wheel_step,
 };
 use waraq_theme::{Flags, Stateful, States};
-use egui::{Rect, Ui, Vec2};
-use std::borrow::Cow;
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

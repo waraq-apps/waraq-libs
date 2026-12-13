@@ -43,14 +43,14 @@ fn a_panel_paints_its_title_only_when_titled_and_is_named_by_it_either_way() {
 
 #[trial]
 fn panel_routes_unused_arrow_from_button_to_its_collection() {
+    use egui::{Id, Key, Modifiers};
+    use std::cell::RefCell;
+    use std::rc::Rc;
     use waraq_behavior::keyed;
     use waraq_ui::buttons::Button;
     use waraq_ui::contract::{CollectionEvent, Props as _, Show as _, ShowCollection as _};
     use waraq_ui::list::{List, ListRow};
     use waraq_ui::runtime::focus::{FocusTarget, request};
-    use egui::{Id, Key, Modifiers};
-    use std::cell::RefCell;
-    use std::rc::Rc;
     let events = Rc::new(RefCell::new(Vec::new()));
     let seen = Rc::clone(&events);
     let list_id = Id::unique("panel fallback list");
@@ -76,9 +76,9 @@ fn panel_routes_unused_arrow_from_button_to_its_collection() {
 /// rule.
 #[trial]
 fn the_first_section_under_a_heading_quiet_title_draws_no_rule() {
+    use egui::Shape;
     use waraq_ui::contract::QuietHeader;
     use waraq_ui::sections::{HeaderStrength, Section};
-    use egui::Shape;
     let rules = |sections: &'static [&'static str], quiet: QuietHeader| {
         let mut fixture = Fixture::new(move |ui| {
             Panel::new("Properties").titled().strength(HeaderStrength::Quiet).show(ui, |ui, _| {

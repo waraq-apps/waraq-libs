@@ -1,9 +1,9 @@
 //! Stories of the pins, the thread popover and the composer.
 
+use egui::{Rect, Ui, Vec2, pos2, vec2};
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{Show as _, clicked};
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::{Rect, Ui, Vec2, pos2, vec2};
 
 use super::pins::{Face, PinBubble};
 use super::{CommentComposer, CommentPin, CommentPins, ComposerClose, ComposerDraft, NoteDrafts, NotePopup, NotePopupMessage, ThreadPopover};

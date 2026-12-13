@@ -6,6 +6,7 @@ use std::ops::RangeInclusive;
 use super::arrowheads::arrow_rows;
 use super::stroke_cells::{style_button, take_width, width_cell};
 use super::{LINE_WEIGHT_RANGE, LiveShape, RADIUS_RANGE, ShapeAppearance, ShapeChange, ShapeWords};
+use egui::Ui;
 use waraq_behavior::{EditEvent, EditEvents, NumberCodec};
 use waraq_color_ui::ui::{Paint, PaintChip, PaintChipOutput, ScreenPickGesture};
 use waraq_theme::Srgba;
@@ -17,7 +18,6 @@ use waraq_ui::runtime::env::{Env, Label, LengthUnits, UnitKind, Units, with_env}
 use waraq_ui::runtime::requests::ColorRequest;
 use waraq_ui::sections::Section;
 use waraq_ui::text::{NumberField, RangeAlert};
-use egui::Ui;
 
 /// Which paint a chip edits, for [`ShapePanel::chips`] and [`ShapeBar::chips`](super::ShapeBar::chips).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]

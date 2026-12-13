@@ -1,8 +1,8 @@
 //! The canvas outside a crop frame, as the convex pieces the shield fills.
 
+use kurbo::Point;
 use waraq_behavior::geometry::crop::turn;
 use waraq_behavior::geometry::outside_pieces;
-use kurbo::Point;
 
 const CANVAS: [Point; 4] = [Point::new(0.0, 0.0), Point::new(400.0, 0.0), Point::new(400.0, 300.0), Point::new(0.0, 300.0)];
 

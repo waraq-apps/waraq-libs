@@ -1,6 +1,10 @@
 //! A panel's documents are tabs of its group's strip after the panel tabs; a tab's swatch is a data colour before its
 //! name.
 
+use egui::{Ui, Vec2};
+use std::cell::RefCell;
+use std::rc::Rc;
+use std::sync::Arc;
 use waraq_behavior::dock::{Action, Layout, Node, Workspace};
 use waraq_theme::Srgba;
 use waraq_ui::contract::{Bind, BodyCx, PlainData, Role, Tracked};
@@ -8,10 +12,6 @@ use waraq_ui::docking::{DockConfig, DockEvent, DockPanels, DockSource, PanelDocu
 use waraq_ui::patterns::dock::DockArea;
 use waraq_ui::testing::pointer::{middle, moved};
 use waraq_ui::testing::{Fixture, Target, access, trial};
-use egui::{Ui, Vec2};
-use std::cell::RefCell;
-use std::rc::Rc;
-use std::sync::Arc;
 
 /// A list the trial and the body it hosts both see.
 type Shared<T> = Rc<RefCell<Vec<T>>>;

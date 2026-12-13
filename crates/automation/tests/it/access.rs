@@ -5,6 +5,8 @@
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
+use egui::{Pos2, ViewportId};
+use serde_json::{Value, json};
 use waraq_automation::access::{AMBIGUOUS, NO_CONTROL, NO_TREE, NodeTarget, access_method, inspect, resolve};
 use waraq_automation::synthetic::input_method;
 use waraq_ui::buttons::Button;
@@ -17,8 +19,6 @@ use waraq_ui::runtime::windows::WindowHost;
 use waraq_ui::sections::{DialogRole, FooterButton};
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui::text::TextField;
-use egui::{Pos2, ViewportId};
-use serde_json::{Value, json};
 
 /// Two buttons and a text field named "Name", with the clicks each button got and where the pointer was.
 struct Rig {

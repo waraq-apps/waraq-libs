@@ -1,6 +1,11 @@
 //! New Document: saved presets, the Save Document Preset pane, Bitmap's depth, the Web and Mobile cards' Artboards and
 //! the pixel aspect ratio.
 
+use egui::{Key, Modifiers, Ui, Vec2};
+use serde::{Deserialize, Serialize};
+use serde_json::json;
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_behavior::MotionMode;
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{Bind, SaveKey, Show as _, clicked};
@@ -13,11 +18,6 @@ use waraq_ui::patterns::form_dialogs::{
 use waraq_ui::patterns::presets::{GroupPath, NamedPresetEvent, PresetLibrary};
 use waraq_ui::runtime::memory::MemoryStage;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Key, Modifiers, Ui, Vec2};
-use serde::{Deserialize, Serialize};
-use serde_json::json;
-use std::cell::RefCell;
-use std::rc::Rc;
 
 /// Opens the Save Document Preset pane with the icon on the Name row, types `name` over the proposed one and saves.
 fn save_preset(fixture: &mut Fixture, name: &str) {
@@ -314,11 +314,11 @@ fn bitmap_is_one_bit_without_a_transparent_background() {
 
 #[trial]
 fn recent_preset_cards_paint_one_small_page_at_its_aspect() {
+    use std::cell::Cell;
     use waraq_behavior::PixelSize;
     use waraq_host::target::Os;
     use waraq_ui::runtime::access::Role;
     use waraq_ui::testing::{Frames, install_spec, pointer};
-    use std::cell::Cell;
 
     let wide = PixelSize::new(1200, 900);
     let tall = PixelSize::new(600, 1200);
@@ -527,9 +527,9 @@ fn section_captions_paint_in_capitals_and_keep_their_text() {
 /// under the page outline.
 #[trial]
 fn the_preset_cards_fill_the_column_and_show_their_size_lines_whole() {
+    use std::cell::Cell;
     use waraq_ui::contract::Gap;
     use waraq_ui::runtime::access::Role;
-    use std::cell::Cell;
 
     let mut options = DocumentOptions::default();
     let column_gap = Rc::new(Cell::new(0.0f32));

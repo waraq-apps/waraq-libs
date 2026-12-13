@@ -1,5 +1,6 @@
 //! [`EffectParameters`]: the selected effect layer's filter select and parameters.
 
+use egui::{Response, Ui};
 use waraq_ui::contract::{Bind, NoValue, Outcome, Show as _, ShowContainer as _};
 use waraq_ui::display::{Shade, Text};
 use waraq_ui::layout_components::Stack;
@@ -8,7 +9,6 @@ use waraq_ui::pickers::Select;
 use waraq_ui::runtime::env::Env;
 use waraq_ui::runtime::requests::{ColorRequest, PathRequest};
 use waraq_ui::style::TypeRole;
-use egui::{Response, Ui};
 
 use super::catalog::FilterIndex;
 use super::session::{EffectChange, EffectLayer};

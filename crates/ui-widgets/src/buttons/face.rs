@@ -6,12 +6,12 @@ use crate::contract::{Component, Cx, MeasureCx, PaintUi, Styled as _};
 use crate::list::ThumbAspect;
 use crate::primitives::{HAlign, IconSpec, TextLayout, TextRun};
 use crate::style::{FocusLook, GlyphRole, IconLook, StyleColor, StyleCx, SurfaceKind, SurfaceLook, TextLook, TypeRole, UiTokens, VariantParts};
+use egui::{Rect, Vec2, pos2};
 use waraq_behavior::{Flow, Insets, Metrics, Proposal};
 use waraq_theme::{
     Stateful, States, Variant,
     variant::{Emphasis, Tone},
 };
-use egui::{Rect, Vec2, pos2};
 
 /// The parts of a button's look that the face paints besides its text and icon looks.
 #[derive(Clone, Debug, PartialEq)]

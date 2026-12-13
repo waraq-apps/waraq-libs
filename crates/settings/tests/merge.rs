@@ -2,9 +2,9 @@
 use super::common;
 
 use common::{Prefs, open_in, read_config, write_config};
+use serde::{Deserialize, Serialize};
 use waraq_settings::document::{merge_changes, parse};
 use waraq_settings::{MergeRule, Settings};
-use serde::{Deserialize, Serialize};
 
 fn merged(base: &str, ours: &str, theirs: &str) -> String {
     merged_as::<Prefs>(base, ours, theirs)

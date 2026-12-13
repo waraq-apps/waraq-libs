@@ -2,6 +2,8 @@
 //! output.
 
 use super::kit::{AppCommand, Tap};
+use egui::{Id, Key, Modifiers, Ui};
+use std::cell::{Cell, RefCell};
 use waraq_ui::contract::{Props as _, Show as _};
 use waraq_ui::runtime::commands::Commands as _;
 use waraq_ui::runtime::env::WindowKey;
@@ -10,8 +12,6 @@ use waraq_ui::runtime::frame::take_output;
 use waraq_ui::shell::AppShell;
 use waraq_ui::testing::Frames;
 use waraq_ui::testing::input::key_press;
-use egui::{Id, Key, Modifiers, Ui};
-use std::cell::{Cell, RefCell};
 
 #[waraq_ui::testing::trial]
 fn an_app_command_pressed_with_the_focus_in_a_shell_body_is_taken_by_the_body_and_not_left_in_the_output() {

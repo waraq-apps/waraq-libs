@@ -7,13 +7,13 @@ use crate::setup::Margins;
 use crate::ui::fixtures::{DemoPages, PAPER, demo_placed};
 use crate::ui::margins::PageEdges;
 use crate::ui::view::{PageView, PageViewState};
+use egui::{Rangef, Rect, Ui, pos2, vec2};
 use waraq_text::ui::DocUnit;
 use waraq_text::ui::ruler::{RulerValues, TabAlign};
 use waraq_ui::contract::{Bind, Show as _};
 use waraq_ui::primitives::RulerFace;
 use waraq_ui::runtime::env::UnitKind;
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::{Rangef, Rect, Ui, pos2, vec2};
 
 /// The strip's width the vertical story gives the ruler, points.
 const STRIP: f32 = 24.0;

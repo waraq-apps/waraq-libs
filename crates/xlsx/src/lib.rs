@@ -68,11 +68,6 @@ mod workbook;
 mod write;
 mod xlsb;
 
-pub use waraq_drawingml;
-pub use waraq_sheet::{
-    BorderStyle, CellError, CellRef, DEFAULT_PALETTE, HAlign, MAX_COLS, MAX_ROWS, Pattern, Range, Script, Underline, VAlign, Value, Visibility,
-    builtin_format, builtin_format_id, quote_sheet, sheet_needs_quotes,
-};
 pub use document::{Document, DrawingPart, KeptPart, PivotCachePart, PivotTablePart, TablePart, Worksheet, XlsxKind};
 pub use drawing::{Anchor, Drawing, Item, Marker, ObjectKind, Placement};
 pub use external::{ExternalBook, ExternalLink, ExternalName, ExternalSheetData};
@@ -91,6 +86,11 @@ pub use sheet::{Cell, CellFormula, CellValue, Column, FormulaKind, Row, SheetPar
 pub use strings::{PhoneticProps, PhoneticRun, StringItem, TextRun, decode_xstring, encode_xstring, rich_text, t_el};
 pub use styles::{
     Alignment, Border, BorderEdge, CellStyle, Color, ColorSource, Dxf, Fill, Font, FontScheme, GradientFill, PatternFill, Protection, Styles, Xf,
+};
+pub use waraq_drawingml;
+pub use waraq_sheet::{
+    BorderStyle, CellError, CellRef, DEFAULT_PALETTE, HAlign, MAX_COLS, MAX_ROWS, Pattern, Range, Script, Underline, VAlign, Value, Visibility,
+    builtin_format, builtin_format_id, quote_sheet, sheet_needs_quotes,
 };
 pub use workbook::{DefinedName, PivotCacheEntry, SheetEntry, SheetKind, Workbook};
 pub use write::num;

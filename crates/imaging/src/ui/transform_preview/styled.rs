@@ -11,11 +11,11 @@
 
 use std::sync::{Arc, Mutex, PoisonError};
 
+use egui::{Color32, ColorImage, Context, TextureOptions};
 use waraq_behavior::geometry::Homography;
 use waraq_behavior::kurbo::{Point, Rect};
 use waraq_ui::canvas::PixelRect;
 use waraq_ui::primitives::{Revision, TextureStore, TextureStoreOptions};
-use egui::{Color32, ColorImage, Context, TextureOptions};
 
 use super::{PreviewDisplay, PreviewQuality, PreviewTextures};
 

@@ -1,12 +1,12 @@
 //! The number keys of a tool's opacity: a digit key fires its `OpacityDigit` command, which sets the opacity, and
 //! Shift with it the second value.
 
+use egui::{Key, Modifiers, Ui};
 use waraq_behavior::DigitKeys;
 use waraq_ui::canvas::OpacityDigit;
 use waraq_ui::runtime::frame::take_output;
 use waraq_ui::testing::input::key_press;
 use waraq_ui::testing::{Frames, trial};
-use egui::{Key, Modifiers, Ui};
 
 #[trial]
 fn a_digit_key_sets_the_opacity_and_shift_with_it_the_second_value() {

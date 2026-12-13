@@ -4,15 +4,15 @@
 use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
+use egui::epaint::TextShape;
+use egui::epaint::text::{Fonts, TextOptions};
+use egui::{Color32, FontData, FontDefinitions, FontFamily, FontId, Galley, Pos2, Rect, Response, Shape};
 use waraq_ui::contract::{Common, Component, Cx, PaintUi, Role, Show as _};
 use waraq_ui::fonts::{EmbeddedFace, FaceBytes, FontRef, I18nScripts, SystemFonts, UiFonts};
 use waraq_ui::primitives::FaceRun;
 use waraq_ui::style::{DataColor, StyleCx};
 use waraq_ui::testing::{Frames, trial};
 use waraq_ui_test_kit::contract::PlainStyle;
-use egui::epaint::TextShape;
-use egui::epaint::text::{Fonts, TextOptions};
-use egui::{Color32, FontData, FontDefinitions, FontFamily, FontId, Galley, Pos2, Rect, Response, Shape};
 
 /// The document face: Latin, no kana.
 const NOTO: &[u8] = include_bytes!("../../fonts/NotoSans-test.ttf");

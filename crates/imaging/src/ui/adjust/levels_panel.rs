@@ -6,6 +6,7 @@ pub(crate) mod stories;
 
 use std::sync::Arc;
 
+use egui::{Id, Response, Ui};
 use waraq_behavior::{EditEvent, EditEvents, Mixed};
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{
@@ -16,7 +17,6 @@ use waraq_ui::layout_components::{Row, Stack};
 use waraq_ui::pickers::Select;
 use waraq_ui::runtime::env::Env;
 use waraq_ui::style::TypeRole;
-use egui::{Id, Response, Ui};
 
 use super::context::{read_shown, write_shown};
 use super::{AdjustContext, AdjustWords, Levels, LevelsClip, LevelsEditor, ToneChannelCommands, ToneChannels, TonePicker, TonePickerRow};

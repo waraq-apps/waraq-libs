@@ -3,12 +3,12 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
+use egui::{Rect, Vec2};
 use waraq_timeline::ui::{Timeline, TimelineEdit};
 use waraq_timeline::{ClipId, ClipInfo, TimeRange, TimelineModel, TrackId, TrackInfo};
 use waraq_timeline::{FrameRate, Tick, TimeFormat, TimeView, TrackKind};
 use waraq_ui::contract::Role;
 use waraq_ui::testing::{Fixture, Target, trial};
-use egui::{Rect, Vec2};
 
 const RATE: FrameRate = FrameRate::FPS_29_97;
 

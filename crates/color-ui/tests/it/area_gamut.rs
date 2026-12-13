@@ -1,11 +1,11 @@
 //! The colour area's gamut shading: which cells of the 16 × 16 grid are shaded and where the edges run.
 
+use egui::{Color32, Pos2, Rect, Shape, Ui, Vec2};
 use waraq_color_ui::AreaMode;
 use waraq_color_ui::ui::{AreaShape, ColorArea, Gamut};
 use waraq_theme::{ColorModel, HsbModel, Srgba};
 use waraq_ui::contract::Show as _;
 use waraq_ui::testing::{Fixture, Story, StoryData, StoryOutput, trial};
-use egui::{Color32, Pos2, Rect, Shape, Ui, Vec2};
 
 const GRID: f32 = 16.0;
 

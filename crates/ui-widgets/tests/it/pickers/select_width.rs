@@ -1,10 +1,10 @@
 //! A select's width: the field width by default, its widest entry when it is sized to its content.
 
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_ui::contract::{Bind, Entry, Props as _, Show as _, Sizing};
 use waraq_ui::pickers::{Select, SelectLook};
 use waraq_ui::testing::{Fixture, trial};
-use std::cell::Cell;
-use std::rc::Rc;
 
 /// A select sized to its content is narrower than the field width a select takes by default, and still shows its
 /// widest entry whole.

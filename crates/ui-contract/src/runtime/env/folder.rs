@@ -1,9 +1,9 @@
 //! `Env::folder` and `Env::collator`: the text folding and the sort order of the scope's language.
 
 use super::{Env, EnvView, Scoped};
-use waraq_i18n::{Collator, Folder};
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex, OnceLock};
+use waraq_i18n::{Collator, Folder};
 
 impl Scoped {
     /// The language code of the host's interface language, English without a host or a catalog.

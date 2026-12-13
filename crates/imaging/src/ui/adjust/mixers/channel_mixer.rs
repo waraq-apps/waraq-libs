@@ -1,5 +1,6 @@
 //! Channel Mixer: its value and editor.
 
+use egui::Ui;
 use waraq_theme::variant::Tone;
 use waraq_ui::choice::Checkbox;
 use waraq_ui::contract::{Bind, EditResponse, Entry, Pattern, Props as _, Remember as _, Show as _, ShowContainer as _};
@@ -7,7 +8,6 @@ use waraq_ui::display::Text;
 use waraq_ui::form::{Field, Help};
 use waraq_ui::runtime::env::{Env, Label, UnitKind, Units};
 use waraq_ui::style::TypeRole;
-use egui::Ui;
 
 use super::Tables;
 use crate::ui::adjust::sliders::{Run, editor_group, lifted, read, words};

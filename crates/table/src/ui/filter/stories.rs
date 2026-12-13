@@ -1,10 +1,10 @@
 //! Stories of `FilterButton`: plain, filtered and sorted.
 
 use super::FilterButton;
+use egui::Ui;
 use waraq_behavior::ColumnKey;
 use waraq_ui::contract::{ColumnSort, Show as _};
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
 
 #[story(FilterButton, covers = [Default], drive = Drive::Activate)]
 fn filter_button(ui: &mut Ui, _: &mut StoryData) -> StoryOutput {

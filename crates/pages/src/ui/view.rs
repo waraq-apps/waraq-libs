@@ -22,6 +22,10 @@ use super::access::AccessDescriber;
 use crate::layout::{
     Fit, LayoutOptions, PageDisplay, PageSpacing, PagedLayout, SCREEN_POINTS_PER_POINT, ViewDefaults, ZOOM_RANGE, fit_scale, place_pages, shown_row,
 };
+use egui::{Rect, Ui, Vec2, pos2};
+use std::cell::RefCell;
+use std::ops::Range;
+use std::sync::Arc;
 use waraq_behavior::geometry::{SnapOptions, SnapTarget, SnapTargets};
 use waraq_behavior::kurbo::{Point, Rect as DocRect, Size};
 use waraq_behavior::{Axis, CanvasView, NavMove, PressPhase, ZoomScheme};
@@ -37,10 +41,6 @@ use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::runtime::focus::{EditSet, NudgeMods};
 use waraq_ui::runtime::memory::Remember as _;
 use waraq_ui::style::DataColor;
-use egui::{Rect, Ui, Vec2, pos2};
-use std::cell::RefCell;
-use std::ops::Range;
-use std::sync::Arc;
 
 /// The document and page revisions represented by a page picture.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]

@@ -1,7 +1,7 @@
 //! Annotation geometry.
 
-use waraq_ui::testing::trial;
 use kurbo::{Point, Rect};
+use waraq_ui::testing::trial;
 
 use crate::annotate::{
     Annotation, AnnotationHandle, AnnotationHit, AnnotationId, AnnotationKind, CALLOUT_KNEE_GAP, HandleRule, ShiftLock, callout_reshaped, handles,

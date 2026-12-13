@@ -7,10 +7,10 @@ use crate::layout_components::Row;
 use crate::runtime::env::Env;
 use crate::text::{InvalidZoom, ZoomField};
 use crate::value_drag::{Slider, SliderScale};
+use egui::{Response, Ui};
 use waraq_behavior::canvas::zoom;
 use waraq_behavior::kurbo::Size;
 use waraq_behavior::{CanvasView, EditEvent, EditEvents, IconId, Mixed, ZoomScheme};
-use egui::{Response, Ui};
 
 /// What the zoom row reports.
 #[derive(Debug)]

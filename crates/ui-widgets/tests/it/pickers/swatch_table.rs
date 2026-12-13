@@ -4,13 +4,13 @@
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
+use egui::{Key, Modifiers, Pos2, Rect, vec2};
 use waraq_behavior::Preview;
 use waraq_theme::Srgba;
 use waraq_ui::choice::{SwatchArrangement, SwatchTable};
 use waraq_ui::runtime::env::Label;
 use waraq_ui::testing::pointer::moved;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Key, Modifiers, Pos2, Rect, vec2};
 
 /// Fifteen cells: the hexagon of side 3 (19 cells) cut short, rows of 3, 4, 5 and a short last row of 3 where the full
 /// row has 4.

@@ -8,6 +8,7 @@ pub(crate) mod cards;
 use std::borrow::Cow;
 use std::sync::Arc;
 
+use egui::{Id, Pos2, Rect, Response, Ui, Vec2};
 use waraq_behavior::{ColumnWidth, DisplayOrder, Flow, ItemSource, Metrics, Proposal, Selection, SelectionChange, SpanLayout};
 use waraq_host::Host;
 use waraq_i18n::{Folder, Format};
@@ -31,7 +32,6 @@ use waraq_ui::sections::Section;
 use waraq_ui::style::{ComponentStyle, Ink, RuleKind, Stateful, StyleCx, TextLook, TypeRole, Variant};
 use waraq_ui::tabs::{Tab as TabItem, TabKind, TabStrip};
 use waraq_ui::text::TextField;
-use egui::{Id, Pos2, Rect, Response, Ui, Vec2};
 
 use crate::index::{Category, Index, source_label};
 use crate::panel::app::{

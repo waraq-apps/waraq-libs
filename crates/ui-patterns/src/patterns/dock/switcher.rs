@@ -10,9 +10,9 @@ use crate::menu::MenuItem;
 use crate::pickers::{Select, SelectLook};
 use crate::runtime::commands::CommandRef;
 use crate::runtime::env::Env;
+use egui::{Response, Ui};
 use waraq_behavior::dock::WorkspaceSet;
 use waraq_theme::ControlSize;
-use egui::{Response, Ui};
 
 /// What a [`WorkspaceSwitcher`] reports.
 #[derive(Debug)]

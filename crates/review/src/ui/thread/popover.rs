@@ -1,5 +1,6 @@
 //! The thread popover and the comment composer.
 
+use egui::{Pos2, Rect, Response, Ui};
 use waraq_behavior::IconId;
 use waraq_theme::variant::{Tone, Variant};
 use waraq_ui::buttons::{Button, IconButton, ToggleButton};
@@ -14,7 +15,6 @@ use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::runtime::focus::Initial;
 use waraq_ui::style::TypeRole;
 use waraq_ui::text::TextField;
-use egui::{Pos2, Rect, Response, Ui};
 
 use crate::comments::CommentThread;
 use crate::ui::avatar::Avatar;

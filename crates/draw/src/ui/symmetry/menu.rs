@@ -1,12 +1,12 @@
 //! `SymmetryMenu`: the brush options bar's painting symmetry button and its menu.
 
 use super::model::SymmetryMode;
+use egui::{Response, Ui};
 use waraq_behavior::IconId;
 use waraq_ui::buttons::IconButton;
 use waraq_ui::contract::{Entry, Outcome, PopupKind, Props as _, Show as _, Trigger};
 use waraq_ui::menu::Menu;
 use waraq_ui::runtime::env::{Env, Label};
-use egui::{Response, Ui};
 
 waraq_ui::words! {
     /// The words of painting symmetry: the menu, the transform's bar and its accessible names.

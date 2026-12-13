@@ -1,11 +1,11 @@
 //! A footer bar's buttons are Tab stops of their own: Tab moves between them and the arrows leave the focus where it is.
 
+use egui::{Key, Modifiers};
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{Show as _, ShowContainer as _};
 use waraq_ui::layout_components::Stack;
 use waraq_ui::sections::{DialogRole, FooterBar, FooterButton};
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Key, Modifiers};
 
 /// Which of `labels` holds the focus.
 fn focused<'a>(fixture: &Fixture, labels: &[&'a str]) -> Option<&'a str> {

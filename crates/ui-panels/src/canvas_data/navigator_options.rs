@@ -1,8 +1,8 @@
 //! Panel Options as data: `NavigatorSettings`, `NavigatorOptions` and `ProxyColor`. The dialog that edits them is
 //! `patterns::form_dialogs::NavigatorOptionsDialog`.
 
-use waraq_theme::Srgba;
 use egui::Color32;
+use waraq_theme::Srgba;
 
 /// The proxy rectangle's colour (Panel Options, Color).
 ///

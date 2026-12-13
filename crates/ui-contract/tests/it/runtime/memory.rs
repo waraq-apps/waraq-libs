@@ -1,5 +1,9 @@
 //! Memory lifetimes, eviction by owner and the runtime sub-id derivation.
 
+use egui::{Id, Response, Ui, Vec2};
+use std::cell::{Cell, RefCell};
+use std::sync::Arc;
+use std::sync::atomic::{AtomicUsize, Ordering};
 use waraq_host::{AppInfo, Host, MemorySections, SectionStore};
 use waraq_ui::contract::{
     Bind, BindMut, Common, Component, Container, ContainerProps, Cx, Mount, NoValue, Outcome, Overlay, Props as _, Role, ShowContainer as _,
@@ -9,10 +13,6 @@ use waraq_ui::style::StyleCx;
 use waraq_ui::testing::memory::{Stage, dispose_evicted, forget, forget_saved, global, records_written};
 use waraq_ui::testing::{Frames, trial};
 use waraq_ui_test_kit::contract::PlainStyle;
-use egui::{Id, Response, Ui, Vec2};
-use std::cell::{Cell, RefCell};
-use std::sync::Arc;
-use std::sync::atomic::{AtomicUsize, Ordering};
 
 const PLACE: SaveKey = SaveKey::new("waraq_tests.place");
 const KEPT: SaveKey = SaveKey::new("waraq_tests.kept");

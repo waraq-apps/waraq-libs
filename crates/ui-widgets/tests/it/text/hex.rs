@@ -1,6 +1,9 @@
 //! The hex field: uppercase digits without the `#`, which its row shows, a typed colour applies before
 //! Enter, one digit per channel reads and writes web colours, and a draft that is no colour says why.
 
+use egui::{Event, Key, Modifiers};
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_theme::Rgba;
 use waraq_ui::contract::tooltip::DELAY;
 use waraq_ui::contract::{Bind, Show as _, ShowContainer as _};
@@ -8,9 +11,6 @@ use waraq_ui::form::Field;
 use waraq_ui::testing::pointer::moved;
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui::text::HexField;
-use egui::{Event, Key, Modifiers};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 fn focused(start: Rgba, digits: usize) -> (Fixture, Rc<RefCell<Rgba>>) {
     let value = Rc::new(RefCell::new(start));

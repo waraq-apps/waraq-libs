@@ -2,6 +2,7 @@
 
 use super::HANDLE_SHARE;
 use super::model::Symmetry;
+use egui::{CornerRadius, Pos2, Rect, Response, Vec2};
 use waraq_behavior::kurbo::Size;
 use waraq_behavior::{Input, Metrics};
 use waraq_ui::canvas::canvas_space;
@@ -9,7 +10,6 @@ use waraq_ui::contract::{Access, Common, Component, Cx, MeasureCx, PaintUi, Prop
 use waraq_ui::primitives::{PaintShape, StrokeWidth};
 use waraq_ui::runtime::env::Label;
 use waraq_ui::style::{ComponentStyle, HandleLook, StyleColor, StyleCx};
-use egui::{CornerRadius, Pos2, Rect, Response, Vec2};
 
 /// The style of the symmetry guides: the line colour of the overlay tokens and the look of the centre and rotation
 /// handle marks.

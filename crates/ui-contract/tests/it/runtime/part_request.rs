@@ -1,15 +1,15 @@
 //! A request for a part lands on that part: one declared in the pass its owner asks for it (from `update`, before the
 //! stops register) waits for its stop instead of landing on another of the owner's parts.
 
+use egui::{Id, Rect, Vec2, pos2};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_behavior::{Input, PartKey, PartRef};
 use waraq_ui::contract::{Common, Component, Cx, Focus as _, MeasureCx, PartsCx, Props as _, Role, Show as _};
 use waraq_ui::runtime::focus::{FocusTarget, KeyUse, request};
 use waraq_ui::style::StyleCx;
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui_test_kit::contract::PlainStyle;
-use egui::{Id, Rect, Vec2, pos2};
-use std::cell::Cell;
-use std::rc::Rc;
 
 const CELL: PartKey = PartKey::new("cell");
 

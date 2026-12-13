@@ -11,6 +11,7 @@ use std::fmt::Debug;
 use std::hash::Hash;
 use std::sync::Arc;
 
+use egui::{Id, Pos2, Rect, Response, Ui, Vec2, vec2};
 use waraq_behavior::{CanvasTransform, EditEvent, IconId, Metrics, Mixed, SelectionChange, Sense, keyed};
 use waraq_keymap::CommandRef;
 use waraq_ui::buttons::IconButton;
@@ -27,12 +28,11 @@ use waraq_ui::runtime::memory::with_session;
 use waraq_ui::runtime::motion::{Animate as _, spec};
 use waraq_ui::style::{ComponentStyle, StyleCx};
 use waraq_ui::tabs::{StripEnd, Tab, TabKind, TabRole, TabStrip, TabStripOutput};
-use egui::{Id, Pos2, Rect, Response, Ui, Vec2, vec2};
 
-pub use waraq_ui::buttons::{GroupLevel, RibbonLook};
 pub use gallery::{Gallery, GalleryFace, GalleryItem, GalleryMore, GalleryOutput};
 pub use group::RibbonGroup;
 pub use plan::{GroupWidths, plan};
+pub use waraq_ui::buttons::{GroupLevel, RibbonLook};
 
 type ContextMenuBody<'a> = &'a mut dyn FnMut(&mut Ui, &RibbonMenuRequest, &mut BodyCx<'_>);
 

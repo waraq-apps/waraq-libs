@@ -76,14 +76,14 @@ use crate::runtime::env::Label;
 use crate::runtime::focus::KeyUse;
 use crate::runtime::memory::sub;
 use crate::style::{ComponentStyle, StyleCx};
-use waraq_behavior::dock::{DockEdge, Layout, Node, SplitSize};
-use waraq_behavior::{Axis, EditEvents, Flow, Metrics, PartKey, Sense};
 use divider::{Divider, Drag};
 use egui::{Rect, Response, Vec2};
 use std::fmt::Debug;
 use std::hash::{DefaultHasher, Hash, Hasher};
 use std::sync::Arc;
 use tree::{FrameRules, SplitHandle};
+use waraq_behavior::dock::{DockEdge, Layout, Node, SplitSize};
+use waraq_behavior::{Axis, EditEvents, Flow, Metrics, PartKey, Sense};
 
 const HANDLE: PartKey = PartKey::new("handle");
 

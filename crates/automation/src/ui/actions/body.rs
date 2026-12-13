@@ -1,6 +1,7 @@
 //! The body above the footer: the empty notice, Button Mode's buttons or the tree, and the mapping
 //! of the list's events to the panel's.
 
+use egui::{Id, Response, Ui};
 use waraq_behavior::{ColumnWidth, EditEvent, IconId, Mixed, Selection};
 use waraq_theme::variant::Tone;
 use waraq_ui::buttons::Button;
@@ -14,7 +15,6 @@ use waraq_ui::list::{List, ListWords};
 use waraq_ui::notices::{Notice, NoticeIcon, NoticeLayout};
 use waraq_ui::primitives::{HAlign, IconSpec};
 use waraq_ui::runtime::env::{Env, Label};
-use egui::{Id, Response, Ui};
 
 use super::menu::OpenMenu;
 use super::panel::{ActionSelection, ActionsEvent, ActionsHost, ActionsPanelState, Session, StepCells};

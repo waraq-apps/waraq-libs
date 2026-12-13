@@ -4,13 +4,13 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
+use egui::{Color32, Event, Key, Modifiers, Rect, Shape, TextureId, Vec2, vec2};
 use waraq_behavior::EditEvent;
 use waraq_color_ui::ui::gradient::stops::{AltDrop, StopRules, sample};
 use waraq_color_ui::ui::gradient::{ColorStop, GradientEditor, GradientStops, OpacityStop, StopDrop, StopRef, StopRows};
 use waraq_theme::Srgba;
 use waraq_ui::contract::Bind;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Color32, Event, Key, Modifiers, Rect, Shape, TextureId, Vec2, vec2};
 
 const RED: Srgba = Srgba::rgb(1.0, 0.0, 0.0);
 const BLUE: Srgba = Srgba::rgb(0.0, 0.0, 1.0);

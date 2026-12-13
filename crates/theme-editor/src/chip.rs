@@ -1,9 +1,9 @@
 //! The specimens the theme panels draw in a row's thumbnail: a colour, and a foreground colour beside its
 //! background.
 
+use egui::{Color32, Rect, pos2};
 use waraq_theme::Rgba;
 use waraq_ui::primitives::ContentPainterCx;
-use egui::{Color32, Rect, pos2};
 
 fn color_of(color: Rgba) -> Color32 {
     let [r, g, b, a] = color.0;

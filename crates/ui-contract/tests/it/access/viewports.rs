@@ -1,12 +1,12 @@
 //! A second window open while the main window's tree is checked.
 
+use egui::{ViewportBuilder, ViewportId};
+use std::cell::RefCell;
 use waraq_ui::contract::{Props as _, Show as _, ShowContainer as _};
 use waraq_ui::testing::access::NodeKey;
 use waraq_ui::testing::trial;
 use waraq_ui_test_kit::contract::{Panel, Probe, Seen};
 use waraq_ui_test_kit::windows::Windows;
-use egui::{ViewportBuilder, ViewportId};
-use std::cell::RefCell;
 
 const CHILD: &str = "second window";
 

@@ -7,8 +7,8 @@ use crate::contract::{
 };
 use crate::layout::{BodyLayout, CellAlign, GridFit, RowAlign};
 use crate::style::{ComponentStyle, StyleCx};
-use waraq_behavior::{ColumnWidth, Insets, Metrics, Sense};
 use egui::{Response, Ui};
+use waraq_behavior::{ColumnWidth, Insets, Metrics, Sense};
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

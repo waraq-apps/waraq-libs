@@ -1,11 +1,11 @@
 //! `Swatch`: the focus ring of a shaped well follows its outline.
 
+use egui::{Key, Modifiers, Shape, vec2};
 use waraq_theme::Srgba;
 use waraq_ui::choice::{RadioGroup, Swatch, SwatchShape};
 use waraq_ui::contract::{Bind, Show as _, ShowContainer as _};
 use waraq_ui::layout_components::Row;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Key, Modifiers, Shape, vec2};
 
 /// Every shape of the frame, groups opened.
 fn flat(shapes: Vec<Shape>) -> Vec<Shape> {

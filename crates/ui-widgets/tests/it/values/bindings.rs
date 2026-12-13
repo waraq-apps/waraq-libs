@@ -2,14 +2,14 @@
 //! check fixes or refuses.
 
 use super::kit::{AT, CAP, DRAGGED, Ev, INITIAL, Scrub, Seen, ev_of, near};
+use egui::{Pos2, Ui, Vec2};
+use std::cell::RefCell;
 use waraq_behavior::CancelReason;
 use waraq_ui::contract::{Bind, Props as _, Show as _, Validity};
 use waraq_ui::runtime::env::Message;
 use waraq_ui::style::Flags;
 use waraq_ui::testing::pointer::{moved, press, release};
 use waraq_ui::testing::{Frames, trial};
-use egui::{Pos2, Ui, Vec2};
-use std::cell::RefCell;
 
 /// Hover, press and release a drag along the track: the first move passes the drag slop in one step, so the drag
 /// starts and proposes its first value in one pass.

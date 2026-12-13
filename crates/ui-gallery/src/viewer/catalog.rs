@@ -1,9 +1,9 @@
 //! What the viewer lists: every registered story, grouped by the component it shows.
 
-use waraq_ui::contract::{self, Level, MemoProps, Probe, Registration, Tracked};
-use waraq_ui::testing::StoryRegistration;
 use std::collections::HashMap;
 use std::sync::OnceLock;
+use waraq_ui::contract::{self, Level, MemoProps, Probe, Registration, Tracked};
+use waraq_ui::testing::StoryRegistration;
 
 /// One registered story with the facts the viewer lists.
 #[derive(Clone, Copy)]

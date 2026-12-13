@@ -4,6 +4,7 @@
 use super::chip::chip;
 use super::subject::Pick;
 use super::words::{layer_words, pin_words, ramp_name, value_words};
+use egui::{Response, Ui};
 use waraq_behavior::keyed;
 use waraq_theme::{ColorOrigin, ColorToken, Explained, Rgba, SizeOrigin};
 use waraq_ui::contract::{Gap, Pattern, Props, Scroll, SelectMode, Show as _, ShowCollection as _, ShowContainer as _, Sizing};
@@ -12,7 +13,6 @@ use waraq_ui::layout_components::Stack;
 use waraq_ui::list::{List, ListRow, ThumbSize};
 use waraq_ui::sections::Section;
 use waraq_ui::style::TypeRole;
-use egui::{Response, Ui};
 
 /// One line of a facts list: a name, a value, an optional colour chip and an optional note under the name.
 struct Fact {

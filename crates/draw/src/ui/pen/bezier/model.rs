@@ -2,8 +2,8 @@
 //! the overlays report. The host converts its own path type to these each frame and applies the
 //! edits to its own.
 
-use waraq_theme::Srgba;
 use kurbo::{BezPath, CubicBez, Point, Vec2};
+use waraq_theme::Srgba;
 
 /// One point of a path: its anchor and its two direction handles, in document units. A handle at
 /// its anchor is retracted.

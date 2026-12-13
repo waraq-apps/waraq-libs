@@ -1,12 +1,12 @@
 //! `LinkedFields`: the ratio and equal rules, and a typed edit keeping the gesture's starting ratio.
 
+use egui::{Key, Modifiers};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_behavior::Mixed;
 use waraq_ui::contract::{Bind, Show as _};
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui::text::{LinkMode, LinkedFields};
-use egui::{Key, Modifiers};
-use std::cell::Cell;
-use std::rc::Rc;
 
 type Parts = [Mixed<Option<f64>>; 2];
 type Values = Rc<Cell<Parts>>;

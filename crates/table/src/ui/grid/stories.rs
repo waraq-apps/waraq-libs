@@ -4,13 +4,13 @@
 
 use std::collections::BTreeMap;
 
+use egui::{Key, Modifiers, Rect, Ui, Vec2, pos2, vec2};
 use waraq_behavior::{CellDirection, CellSelection, ColumnKey};
 use waraq_ui::contract::{ColumnSort, PaintUi, Props as _};
 use waraq_ui::primitives::TextRun;
 use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::style::{Corners, SurfaceKind, TypeRole};
 use waraq_ui::testing::{Drive, Fixture, StoryData, StoryOutput, show_as_only_item, story};
-use egui::{Key, Modifiers, Rect, Ui, Vec2, pos2, vec2};
 
 use super::row::GridRow;
 use super::{

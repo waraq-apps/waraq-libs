@@ -1,9 +1,9 @@
 //! Brightness/Contrast: its value and editor.
 
+use egui::Ui;
 use waraq_ui::choice::Checkbox;
 use waraq_ui::contract::{Bind, EditResponse, Pattern, Props as _, Remember as _, Show as _};
 use waraq_ui::runtime::env::Label;
-use egui::Ui;
 
 use crate::ui::adjust::sliders::{Run, editor_group, lifted, read, words};
 use crate::ui::adjust::{AdjustContext, AdjustField};

@@ -6,6 +6,7 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
+use egui::{Color32, ColorImage, Event, Key, Modifiers, Rect, Vec2, ViewportId, ViewportInfo, pos2};
 use waraq_behavior::placement::Placement;
 use waraq_behavior::{Monitor, MonitorKey, PixelSize};
 use waraq_host::target::ShellInfo;
@@ -27,7 +28,6 @@ use waraq_ui::testing::windows::{FakeSystem, NoWindows};
 use waraq_ui::testing::{Fixture, Target, pointer, trial};
 use waraq_ui_test_kit::windows::Windows;
 use waraq_window::restore::Store;
-use egui::{Color32, ColorImage, Event, Key, Modifiers, Rect, Vec2, ViewportId, ViewportInfo, pos2};
 
 const IMAGE: [u32; 2] = [400, 200];
 

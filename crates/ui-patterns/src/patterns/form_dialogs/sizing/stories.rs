@@ -3,8 +3,8 @@
 use super::{CanvasSize, CanvasSizeValues, HostedCanvasSize, HostedImageSize, ImageSize, ImageSizeValues};
 use crate::dialog::stories::hosted;
 use crate::testing::{Drive, StoryData, StoryOutput, story};
-use waraq_behavior::PixelSize;
 use egui::Ui;
+use waraq_behavior::PixelSize;
 
 const PICTURE: PixelSize = PixelSize::new(1600, 900);
 

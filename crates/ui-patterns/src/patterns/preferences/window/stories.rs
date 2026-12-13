@@ -6,8 +6,8 @@ use crate::contract::{Bind, Entry, Show as _, clicked};
 use crate::patterns::preferences::{GroupSpec, PageSpec, PrefValue, PreferencesDraft, PreferencesModel, RowKind, RowSpec};
 use crate::runtime::env::{LengthUnits, UnitKind};
 use crate::testing::{Drive, StoryData, StoryOutput, story};
-use waraq_theme::Rgba;
 use egui::Ui;
+use waraq_theme::Rgba;
 
 /// The settings the stories edit.
 #[derive(Clone, Debug, PartialEq)]

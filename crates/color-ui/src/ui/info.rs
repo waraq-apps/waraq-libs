@@ -1,5 +1,6 @@
 //! [`InfoPanel`]: a read-only readout grid of the colour, position and size under the pointer.
 
+use egui::{Response, Ui};
 use waraq_behavior::ColumnWidth;
 use waraq_cms::convert::CmykConverter;
 use waraq_theme::Srgba;
@@ -11,7 +12,6 @@ use waraq_ui::layout::{CellAlign, GridFit};
 use waraq_ui::layout_components::{Grid, Stack};
 use waraq_ui::notices::{Notice, NoticeLayout};
 use waraq_ui::runtime::env::{Env, Label};
-use egui::{Response, Ui};
 
 use super::SamplerReadout;
 

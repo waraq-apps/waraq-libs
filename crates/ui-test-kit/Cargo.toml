@@ -1,0 +1,25 @@
+[package]
+name = "waraq-ui-test-kit"
+description = "Test kits shared by the waraq-ui crates' integration binaries."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[lib]
+test = false
+doctest = false
+
+[features]
+suite = ["waraq-ui-contract/suite"]
+
+[dependencies]
+waraq-ui-contract = { workspace = true, features = ["testing"] }
+egui = { workspace = true }
+waraq-behavior = { workspace = true }
+waraq-host = { workspace = true }

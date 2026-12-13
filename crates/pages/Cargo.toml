@@ -1,0 +1,45 @@
+[package]
+name = "waraq-pages"
+description = "Pages for the Waraq document apps: page geometry, page setup, page ranges and numbering; with `ui`, the page view, thumbnails, page setup dialog, rulers' margin handles, header and footer zones and document tables."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+autotests = false
+
+[lib]
+# The lib's test target is the crate's one test executable: its trials and, with `screen-testing`, the
+# screen tests in tests/it.
+harness = false
+
+[lints]
+workspace = true
+
+[features]
+suite = ["screen-testing", "waraq-ui/suite"]
+default = []
+# The page widgets (`waraq_pages::ui`), on waraq-ui.
+ui = ["dep:waraq-behavior", "dep:waraq-keymap", "dep:waraq-ui", "dep:waraq-theme", "dep:egui", "dep:serde_json", "waraq-text/ui"]
+# The stories and the integration tests (`tests/it`).
+screen-testing = ["ui", "waraq-ui/testing"]
+
+[dependencies]
+# `numbering` formats page numbers with waraq-text's list number styles.
+waraq-text = { path = "../text", default-features = false }
+kurbo = { workspace = true }
+serde = { workspace = true }
+# `ui::range` keeps a page-range row's value as a dialog's JSON field.
+serde_json = { workspace = true, optional = true }
+waraq-behavior = { workspace = true, optional = true }
+# The arrows the page view reads come with the modifiers held.
+waraq-keymap = { workspace = true, optional = true }
+waraq-ui = { workspace = true, optional = true }
+waraq-theme = { workspace = true, optional = true }
+egui = { workspace = true, optional = true }
+
+[dev-dependencies]
+waraq-ui = { workspace = true, features = ["suite"] }
+egui = { workspace = true }
+waraq-i18n = { workspace = true }
+serde_json = { workspace = true }

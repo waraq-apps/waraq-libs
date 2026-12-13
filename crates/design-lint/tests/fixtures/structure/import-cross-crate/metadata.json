@@ -1,0 +1,36 @@
+{
+ "packages": [
+  {
+   "name": "waraq-ui",
+   "features": {},
+   "dependencies": [
+    {
+     "name": "waraq-domain",
+     "kind": null,
+     "optional": false
+    }
+   ],
+   "targets": [
+    {
+     "kind": [
+      "lib"
+     ],
+     "src_path": "crates/ui/src/lib.rs"
+    }
+   ]
+  },
+  {
+   "name": "waraq-domain",
+   "features": {},
+   "dependencies": [],
+   "targets": [
+    {
+     "kind": [
+      "lib"
+     ],
+     "src_path": "crates/domain/src/lib.rs"
+    }
+   ]
+  }
+ ]
+}

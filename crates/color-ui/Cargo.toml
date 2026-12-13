@@ -1,0 +1,51 @@
+[package]
+name = "waraq-color-ui"
+description = "Colour for Waraq apps: the colour picker, wells, swatch tables, ramps and the hex field."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+autotests = false
+
+[lib]
+# The lib's test target is the crate's one test executable: its trials and, with `screen-testing`, the
+# screen tests in tests/it.
+harness = false
+
+[lints]
+workspace = true
+
+[features]
+suite = ["screen-testing", "waraq-ui/suite", "drawingml"]
+default = []
+# A colour menu over a DrawingML scheme.
+drawingml = ["ui", "dep:waraq-drawingml"]
+# The colour widgets (`waraq_color_ui::ui`).
+ui = ["dep:waraq-behavior", "dep:waraq-keymap", "dep:waraq-ui", "dep:egui", "dep:waraq-settings", "dep:waraq-window", "waraq-platform/screen", "dep:serde_json"]
+# Screenshot and input tests of the widgets with egui_kittest (desktop only).
+screen-testing = ["ui", "waraq-ui/testing"]
+
+[dependencies]
+waraq-behavior = { workspace = true, optional = true }
+waraq-cms = { workspace = true }
+waraq-drawingml = { workspace = true, optional = true }
+waraq-host = { workspace = true }
+waraq-i18n = { workspace = true }
+waraq-keymap = { workspace = true, optional = true }
+waraq-platform = { workspace = true }
+waraq-settings = { workspace = true, optional = true }
+waraq-theme = { workspace = true }
+waraq-ui = { workspace = true, optional = true }
+waraq-window = { workspace = true, optional = true }
+egui = { workspace = true, optional = true }
+serde = { workspace = true }
+serde_json = { workspace = true, optional = true }
+
+[dev-dependencies]
+waraq-ui = { workspace = true, features = ["suite"] }
+egui = { workspace = true }
+serde_json = { workspace = true }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dev-dependencies]
+egui_kittest = { version = "0.37", features = ["wgpu"] }

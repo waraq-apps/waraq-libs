@@ -1,0 +1,39 @@
+Copyright notices that stood at the head of individual source files, kept verbatim.
+
+crates/audio-dsp/README.md: Copyright (c) 2026 ArtCraft Team and the FilmCraft contributors.
+crates/audio-dsp/README.md: Copyright (c) 2026 ArtCraft Team and the SoundCraft contributors.
+crates/audio-dsp/README.md: Copyright (c) 2026 The Craft contributors.
+crates/ber/src/lib.rs: // SPDX-FileCopyrightText: MailCraft contributors
+crates/gzip/src/lib.rs: //! Copyright (c) 2026 ArtCraft Team and the VectorCraft contributors.
+crates/proto/src/i18n.rs: // SPDX-FileCopyrightText: Craft contributors
+crates/proto/src/imap/gmail_labels_tests.rs: // SPDX-FileCopyrightText: MailCraft contributors
+crates/proto/src/imap/gmail_tests.rs: // SPDX-FileCopyrightText: MailCraft contributors
+crates/proto/src/imap/idle.rs: // SPDX-FileCopyrightText: MailCraft contributors
+crates/proto/src/imap/idle_tests.rs: // SPDX-FileCopyrightText: MailCraft contributors
+crates/proto/src/imap/limits_tests.rs: // SPDX-FileCopyrightText: MailCraft contributors
+crates/proto/src/imap/mod.rs: // SPDX-FileCopyrightText: MailCraft contributors
+crates/proto/src/imap/parse.rs: // SPDX-FileCopyrightText: MailCraft contributors
+crates/proto/src/imap/password.rs: // SPDX-FileCopyrightText: MailCraft contributors
+crates/proto/src/imap/password_tests.rs: // SPDX-FileCopyrightText: MailCraft contributors
+crates/proto/src/imap/status.rs: // SPDX-FileCopyrightText: MailCraft contributors
+crates/proto/src/imap/status_tests.rs: // SPDX-FileCopyrightText: MailCraft contributors
+crates/proto/src/imap/tests.rs: // SPDX-FileCopyrightText: MailCraft contributors
+crates/proto/src/imap/utf7.rs: // SPDX-FileCopyrightText: MailCraft contributors
+crates/proto/src/lib.rs: // SPDX-FileCopyrightText: Craft contributors
+crates/proto/src/line.rs: // SPDX-FileCopyrightText: MailCraft contributors
+crates/proto/src/script.rs: // SPDX-FileCopyrightText: MailCraft contributors
+crates/proto/src/smtp/mod.rs: // SPDX-FileCopyrightText: MailCraft contributors
+crates/proto/src/smtp/tests.rs: // SPDX-FileCopyrightText: MailCraft contributors
+crates/smime/src/algorithms.rs: // SPDX-FileCopyrightText: MailCraft contributors
+crates/smime/src/cert.rs: // SPDX-FileCopyrightText: MailCraft contributors
+crates/smime/src/chain.rs: // SPDX-FileCopyrightText: MailCraft contributors
+crates/smime/src/digital_signature.rs: // SPDX-FileCopyrightText: MailCraft contributors
+crates/smime/src/import.rs: // SPDX-FileCopyrightText: MailCraft contributors
+crates/smime/src/import_tests.rs: // SPDX-FileCopyrightText: MailCraft contributors
+crates/smime/src/lib.rs: // SPDX-FileCopyrightText: MailCraft contributors
+crates/smime/src/names.rs: // SPDX-FileCopyrightText: MailCraft contributors
+crates/smime/src/pkcs12.rs: // SPDX-FileCopyrightText: MailCraft contributors
+crates/smime/src/pkcs12_tests.rs: // SPDX-FileCopyrightText: MailCraft contributors
+crates/smime/src/tests.rs: // SPDX-FileCopyrightText: MailCraft contributors
+crates/smime/src/verify.rs: // SPDX-FileCopyrightText: MailCraft contributors
+crates/vectorcraft-format/src/stream.rs: //! Copyright (c) 2026 ArtCraft Team and the VectorCraft contributors.

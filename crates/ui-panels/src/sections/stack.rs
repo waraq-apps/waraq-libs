@@ -11,9 +11,9 @@ use crate::contract::{
 use crate::runtime::access::SetPosition;
 use crate::runtime::env::Label;
 use crate::style::{ComponentStyle, StyleCx};
-use waraq_behavior::{Axis, EditEvent, Metrics, Mixed, Sense};
 use egui::{Pos2, Rect, Response, Ui};
 use std::sync::{Arc, Mutex, PoisonError};
+use waraq_behavior::{Axis, EditEvent, Metrics, Mixed, Sense};
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

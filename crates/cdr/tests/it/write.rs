@@ -2,12 +2,12 @@
 
 use std::io::Read as _;
 
+use proptest::prelude::*;
 use waraq_cdr::WriteError as Error;
 use waraq_cdr::model::{
     Blend, Cap, Color, Drawing, Flags, Geometry, Guideline, Join, Layer, LayerKind, Matrix, Object, Outline, Page, Path, Pt, Segment, Shape, SubPath,
 };
 use waraq_cdr::{Limits, WRITTEN_VERSION, is_cdr, read, write};
-use proptest::prelude::*;
 
 /// `n` coordinate units (1/254000 inch) in points, which the file stores exactly.
 fn u(n: i32) -> f64 {

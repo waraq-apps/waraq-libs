@@ -4,13 +4,13 @@
 use super::items::FIRST;
 use super::{ParagraphModel, RulerNumbers, RulerValues, TabAlign, TabLeader, TabStop, TextRuler};
 use crate::ui::length::DocUnit;
+use egui::Ui;
 use waraq_behavior::Mixed;
 use waraq_ui::canvas::Rulers;
 use waraq_ui::contract::{Show as _, Validity};
 use waraq_ui::primitives::RulerFace;
 use waraq_ui::runtime::env::{Message, UnitKind};
 use waraq_ui::testing::{Drive, Grip, StoryData, StoryOutput, story};
-use egui::Ui;
 
 /// The column's width, points: a 6.5 in text width.
 const COLUMN: f32 = 468.0;

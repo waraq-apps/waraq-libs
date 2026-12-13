@@ -6,6 +6,7 @@ use super::words::CornerWords;
 use super::{CornerEdit, CornerRef, CornerTarget};
 use crate::geometry::fillet::fillet;
 use crate::ui::transform::TransformReach;
+use egui::{Pos2, Rect, Response, Vec2};
 use waraq_behavior::kurbo::{Point, Vec2 as DocVec};
 use waraq_behavior::{HitLevel, HitPriority, HitShape, NavShape, PartKey, PointerButton, PressPhase, Roving, Sense};
 use waraq_ui::canvas::{NUDGE, NUDGE_FAR, canvas_space, readout};
@@ -18,7 +19,6 @@ use waraq_ui::runtime::commands::FireSource;
 use waraq_ui::runtime::env::Label;
 use waraq_ui::runtime::focus::{ActivateKeys, KeyUse};
 use waraq_ui::style::{DataColor, StyleCx};
-use egui::{Pos2, Rect, Response, Vec2};
 
 /// The part of one widget: `WIDGET.at(i)`, `i` counted over the shown widgets in target order, then corner order.
 pub(super) const WIDGET: PartKey = PartKey::new("widget");

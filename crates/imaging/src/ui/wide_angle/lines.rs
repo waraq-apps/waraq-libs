@@ -4,6 +4,7 @@
 //! click on its curve asks for the context menu); the arrow keys move the focused constraint one document pixel
 //! (Shift ten) and Delete or Backspace removes it. The edits come back in the output: the session is the app's.
 
+use egui::{Pos2, Rect, Response, Vec2};
 use waraq_behavior::kurbo::Point;
 use waraq_behavior::{CanvasView, Granularity, HitShape, Intent, Metrics, NavShape, PartKey, Roving, Sense};
 use waraq_ui::canvas::{canvas_space, context_click};
@@ -14,7 +15,6 @@ use waraq_ui::primitives::{FocusKind, FocusRing, PaintShape, StrokeWidth};
 use waraq_ui::runtime::env::Label;
 use waraq_ui::runtime::focus::KeyUse;
 use waraq_ui::style::{ComponentStyle, FocusLook, StyleColor, StyleCx};
-use egui::{Pos2, Rect, Response, Vec2};
 
 use super::session::{ConstraintOrientation, WideAngleConstraintEdit, WideAngleGeometry, WideAngleSession};
 use super::words::WideAngleWords;

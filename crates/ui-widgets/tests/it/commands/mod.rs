@@ -2,6 +2,9 @@
 
 pub(crate) mod panel_scope;
 
+use egui::{Rect, Ui};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_behavior::IconId;
 use waraq_ui::buttons::{Button, IconButton};
 use waraq_ui::contract::tooltip::DELAY;
@@ -9,9 +12,6 @@ use waraq_ui::contract::{CommandSet, Props as _, Show as _};
 use waraq_ui::runtime::commands::CommandState;
 use waraq_ui::testing::pointer::moved;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Rect, Ui};
-use std::cell::Cell;
-use std::rc::Rc;
 
 /// App-scope commands whose state carries a hint.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, CommandSet)]

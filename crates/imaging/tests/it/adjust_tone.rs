@@ -4,12 +4,12 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
+use egui::Vec2;
 use waraq_imaging::ui::adjust::{CurvesPanel, Levels, LevelsEditor, ToneChannels, ToneCurves, ToneSpace};
 use waraq_imaging::ui::curve::Curve;
 use waraq_theme::Srgba;
 use waraq_ui::contract::{Bind, Show as _};
 use waraq_ui::testing::{Fixture, trial};
-use egui::Vec2;
 
 fn grey(v: f32) -> Srgba {
     Srgba { r: v, g: v, b: v, a: 1.0 }

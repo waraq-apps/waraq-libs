@@ -6,8 +6,6 @@ use crate::runtime::egui::text_layout;
 pub use crate::style::Span;
 use crate::style::text_measure::{paragraph_job, span_format};
 use crate::style::{DataColor, LetterCase, StyleColor, TypeRole, UiTokens};
-use waraq_i18n::Direction;
-use waraq_theme::variant::Tone;
 use egui::epaint::text::FontCacheRevision;
 use egui::text::{LayoutJob, TextWrapping};
 use egui::{Color32, Context, Galley};
@@ -16,6 +14,8 @@ use std::collections::HashMap;
 use std::hash::{Hash, Hasher};
 use std::ops::Range;
 use std::sync::{Arc, OnceLock};
+use waraq_i18n::Direction;
+use waraq_theme::variant::Tone;
 
 /// How a run fits its room.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]

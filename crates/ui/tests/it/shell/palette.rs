@@ -1,5 +1,8 @@
 //! The command palette in an embedded shell, whose region a modal layer may fill.
 
+use egui::{Rect, Vec2};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_ui::contract::{Bind, Role};
 use waraq_ui::menu::search::{HelpEntry, SearchIndex, SearchWords, Synonyms};
 use waraq_ui::patterns::panels::CommandPalette;
@@ -7,9 +10,6 @@ use waraq_ui::runtime::commands::CommandRef;
 use waraq_ui::runtime::env::{Env, WindowKey};
 use waraq_ui::shell::AppShell;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Rect, Vec2};
-use std::cell::Cell;
-use std::rc::Rc;
 
 /// The names of the listed rows.
 fn names(fixture: &Fixture) -> Vec<String> {

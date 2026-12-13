@@ -2,10 +2,10 @@
 //! ([`ViewCommands`](crate::canvas::ViewCommands)) act on it.
 
 use crate::canvas::{ViewCommands, ViewTarget};
+use egui::Rect;
 use waraq_behavior::canvas::zoom;
 use waraq_behavior::kurbo::{Point, Size};
 use waraq_behavior::{CanvasView, PixelSize, ZoomScheme};
-use egui::Rect;
 
 /// Zooms closer than this are the same zoom (a round trip through points per unit and back differs in the last
 /// bits).

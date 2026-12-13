@@ -123,8 +123,6 @@ pub mod ribbon;
 pub mod shortcuts;
 
 pub use bar::{MenuBarOutput, MenuBarUi};
-pub use waraq_keymap::{Chord, CommandRef};
-pub use waraq_ui::menu::Alternate;
 pub use customize::Customization;
 pub use documents::DOCUMENT_COMMAND_PREFIX;
 pub use driver::{Attempt, Backend, ClipboardKeys, CommandHook, Dispatch, Event, Gate, NativeMenu, REBUILD_RETRY, RebuildRetry};
@@ -142,6 +140,8 @@ pub use ribbon::{
     RibbonRow, RibbonTab, plan,
 };
 pub use theme::{THEME_COMMAND, ThemeChoice, ThemeLabels, ThemeMenu, ThemeRow};
+pub use waraq_keymap::{Chord, CommandRef};
+pub use waraq_ui::menu::Alternate;
 
 #[cfg(feature = "screen-testing")]
 /// The stories and words this crate registers, for the story tests.

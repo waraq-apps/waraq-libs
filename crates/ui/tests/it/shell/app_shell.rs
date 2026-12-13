@@ -1,5 +1,7 @@
 //! The app shell's own rules: the reveal state machine.
 
+use egui::{Event, Pos2, Ui, pos2};
+use std::cell::{Cell, RefCell};
 use waraq_i18n::Direction;
 use waraq_ui::canvas::Canvas;
 use waraq_ui::contract::{Bind, Show as _, ShowContainer as _};
@@ -8,8 +10,6 @@ use waraq_ui::runtime::env::{RootEnv, WindowKey};
 use waraq_ui::shell::{AppShell, AppShellOutput, ScreenMode, Slot};
 use waraq_ui::testing::pointer::{moved, press, release};
 use waraq_ui::testing::{Frames, trial};
-use egui::{Event, Pos2, Ui, pos2};
-use std::cell::{Cell, RefCell};
 
 const CENTER: Pos2 = pos2(400.0, 300.0);
 const TOP_STRIP: Pos2 = pos2(400.0, 1.0);

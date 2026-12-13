@@ -1,6 +1,7 @@
 //! The error checking tag beside a cell.
 
 use super::cell_button;
+use egui::{Rect, Response, Vec2};
 use waraq_behavior::{IconId, Metrics, Sense};
 use waraq_theme::Variant;
 use waraq_theme::variant::Tone;
@@ -14,7 +15,6 @@ use waraq_ui::primitives::IconSpec;
 use waraq_ui::runtime::env::Label;
 use waraq_ui::runtime::env::WordSet as _;
 use waraq_ui::style::{ComponentStyle, FocusLook, IconLook, StyleCx, SurfaceLook};
-use egui::{Rect, Response, Vec2};
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

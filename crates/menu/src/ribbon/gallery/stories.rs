@@ -1,5 +1,6 @@
 //! Stories of the in-ribbon gallery.
 
+use egui::Ui;
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{Show as _, clicked};
 use waraq_ui::list::{ThumbAspect, ThumbSize};
@@ -9,7 +10,6 @@ use waraq_ui::runtime::env::{Label, with_env};
 use waraq_ui::testing::pictures::sample_picture;
 use waraq_ui::testing::{Drive, Fixture, StoryData, StoryOutput, story};
 use waraq_ui::tile_grid::CaptionPlace;
-use egui::Ui;
 
 use super::{Gallery, GalleryFace, GalleryItem, GalleryMore};
 use crate::ribbon::GroupLevel;

@@ -10,8 +10,8 @@ use std::sync::mpsc::{Receiver, Sender, TryRecvError, channel};
 use std::sync::{Arc, Condvar, Mutex, MutexGuard, PoisonError};
 use std::time::{Duration, Instant};
 
-use waraq_control_protocol::ReadFailure;
 use serde_json::{Value, json};
+use waraq_control_protocol::ReadFailure;
 
 use crate::Effect;
 use crate::auth::tokens_match;

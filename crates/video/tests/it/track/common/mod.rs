@@ -2,11 +2,11 @@
 //! own decode of each fixture as the reference, and the checks every codec runs.
 #![allow(dead_code)]
 
+use std::path::{Path, PathBuf};
+use std::process::Command;
 use waraq_media::CodecParams;
 use waraq_video::TrackDecoder;
 use waraq_video::frame::{Samples, VideoFrame};
-use std::path::{Path, PathBuf};
-use std::process::Command;
 
 /// Frames in every fixture.
 pub const FRAMES: usize = 24;

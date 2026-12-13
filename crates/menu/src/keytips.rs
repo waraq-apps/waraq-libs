@@ -6,6 +6,7 @@ pub(crate) mod stories;
 
 use std::sync::Arc;
 
+use egui::{Context, Id, Pos2, Rect, Response, Ui, Vec2};
 use waraq_behavior::{Insets, Metrics, Sense};
 use waraq_keymap::mnemonic::assign_keytips;
 use waraq_keymap::{Chord, CommandRef, Key, Mods};
@@ -16,7 +17,6 @@ use waraq_ui::runtime::env::Label;
 use waraq_ui::runtime::overlay::{self, OpenFilter};
 use waraq_ui::runtime::{focus, inspect};
 use waraq_ui::style::{ComponentStyle, StateSet, Stateful, StyleCx, SurfaceLook, TextLook, TypeRole, UiTokens};
-use egui::{Context, Id, Pos2, Rect, Response, Ui, Vec2};
 
 /// Escape ends the keytips while they show.
 const ESCAPE: Chord = Chord::plain(Key::Escape);

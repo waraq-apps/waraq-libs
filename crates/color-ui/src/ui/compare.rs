@@ -1,5 +1,6 @@
 //! [`CompareSwatch`]: the Color Picker's compare block, the colour being edited over the colour it started from.
 
+use egui::{CornerRadius, Rect, Response, Vec2, pos2};
 use waraq_behavior::{Metrics, Mixed, PartKey, Sense};
 use waraq_theme::Srgba;
 use waraq_ui::contract::{Access, Common, Component, Cx, MeasureCx, Name, Outcome, PaintUi, PartsCx, Props as _, Role};
@@ -7,7 +8,6 @@ use waraq_ui::display::{Shade, Text};
 use waraq_ui::primitives::{PaintShape, StrokeWidth, TextRun, WellFill};
 use waraq_ui::runtime::env::Label;
 use waraq_ui::style::{ComponentStyle, FocusLook, StyleColor, StyleCx, TypeRole};
-use egui::{CornerRadius, Rect, Response, Vec2, pos2};
 
 use super::picker::ColorPickerWords;
 use super::warning::{ColorWarning, ColorWarningChip};

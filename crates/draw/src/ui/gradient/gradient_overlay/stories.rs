@@ -1,13 +1,13 @@
 //! Stories of the gradient overlay.
 
+use egui::{Color32, Ui, vec2};
+use std::hash::{DefaultHasher, Hash as _, Hasher as _};
 use waraq_behavior::kurbo::Point;
 use waraq_theme::Srgba;
 use waraq_ui::canvas::RasterSource;
 use waraq_ui::contract::{Bind, Show as _};
 use waraq_ui::testing::canvas_story::{StoryDocument, StoryPicture};
 use waraq_ui::testing::{Drive, Grip, StoryData, StoryOutput, story};
-use egui::{Color32, Ui, vec2};
-use std::hash::{DefaultHasher, Hash as _, Hasher as _};
 
 use super::GradientOverlay;
 use super::parts::END;

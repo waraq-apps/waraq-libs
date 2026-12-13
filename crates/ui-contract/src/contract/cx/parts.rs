@@ -6,11 +6,11 @@ use crate::contract::{Component, Tooltip};
 use crate::primitives::sensing::PartDecl;
 use crate::runtime::focus::FocusShape;
 use crate::runtime::memory::{MemoryStage, Slot};
-use waraq_behavior::{Axis, Cursor, CursorIcon, Flow, HitLevel, HitPriority, HitShape, PartKey, PartRef, Roving, ScrollSpan, Sense};
-use waraq_theme::Flags;
 use egui::{Id, Rect};
 use std::fmt::Debug;
 use std::ops::Deref;
+use waraq_behavior::{Axis, Cursor, CursorIcon, Flow, HitLevel, HitPriority, HitShape, PartKey, PartRef, Roving, ScrollSpan, Sense};
+use waraq_theme::Flags;
 
 /// A part that opens and closes a popup of its component, from `PartBuilder::toggles`.
 #[derive(Clone, Copy, Debug)]

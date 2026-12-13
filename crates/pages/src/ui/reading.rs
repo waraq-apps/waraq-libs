@@ -4,6 +4,7 @@
 //! The app lays its text out into pages of [`reading_size`] and gives them to a [`ReadingView`]; this module has the
 //! geometry and the turning. [`ReadingNav`] is the row of page-turn buttons under the columns.
 
+use egui::{CornerRadius, Pos2, Rect, Response, Ui, Vec2, pos2, vec2};
 use waraq_behavior::{IconId, Metrics, NavMove, PartKey, PressPhase, Sense};
 use waraq_ui::buttons::{Button, IconButton};
 use waraq_ui::contract::{
@@ -18,7 +19,6 @@ use waraq_ui::runtime::commands::FireSource;
 use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::runtime::focus::{ActivateKeys, KeepKeys, KeyUse};
 use waraq_ui::style::{ComponentStyle, DataColor, FocusLook, StyleCx, UiTokens};
-use egui::{CornerRadius, Pos2, Rect, Response, Ui, Vec2, pos2, vec2};
 
 use super::view::PageSource;
 use crate::layout::SCREEN_POINTS_PER_POINT;

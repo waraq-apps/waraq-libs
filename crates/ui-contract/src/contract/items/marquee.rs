@@ -5,8 +5,8 @@ use super::ItemsHooks;
 use crate::contract::collection::{CollectionProps, SelectMode};
 use crate::contract::{Collection, Cx};
 use crate::runtime::env::Env;
-use waraq_behavior::{ItemLayout, MarqueeSelect, PointerButton, PressPhase, ScrollPos, SelectionChange};
 use egui::{Pos2, Rect, Ui, Vec2};
+use waraq_behavior::{ItemLayout, MarqueeSelect, PointerButton, PressPhase, ScrollPos, SelectionChange};
 
 /// A marquee in progress. Its corners are in the layout's logical content coordinates, so a scroll during the drag
 /// moves the rectangle with the rows.

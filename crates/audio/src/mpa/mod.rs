@@ -39,8 +39,8 @@
 pub mod encoder;
 pub(crate) mod tables;
 
-use waraq_media::bitstream::BitReader;
 use tables::AllocTable;
+use waraq_media::bitstream::BitReader;
 
 /// Errors from header parsing and decoding.
 #[non_exhaustive]

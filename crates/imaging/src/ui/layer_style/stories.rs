@@ -2,6 +2,7 @@
 //! document, one story per effect page and the Styles page. Each opens a [`HostedLayerStyle`] on the story's dialog
 //! host from a button.
 
+use egui::{Rect, Ui};
 use waraq_color_ui::gradient::{ColorStop, GradientStops};
 use waraq_theme::Srgba;
 use waraq_ui::contract::Entry;
@@ -11,7 +12,6 @@ use waraq_ui::patterns::presets::{PresetFns, PresetRow, PresetSource, ThumbInfo}
 use waraq_ui::primitives::ContentPainterCx;
 use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::{Rect, Ui};
 
 use super::{HostedLayerStyle, LayerStyleDialog};
 use crate::layer_style::{BlendIf, Blending, EffectId, EffectInstance, EffectKind, EffectSpec, LayerStyle, LayerStyleDraft, LayerStylePage};

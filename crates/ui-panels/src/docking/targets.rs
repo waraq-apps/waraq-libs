@@ -9,10 +9,10 @@ use crate::contract::DropMark;
 use crate::rails::RailDensity;
 use crate::runtime::frame::{self, PassStep, PerViewport, Stamped, Stored};
 use crate::style::{RuleKind, RuleWidth, StyleCx};
-use waraq_behavior::DockSide;
-use waraq_behavior::dock::{Action, Column, DockEdge, Layout, Node, ZoneSize, node_at, zones};
 use egui::{Context, Id, Pos2, Rect, Vec2};
 use std::fmt::Debug;
+use waraq_behavior::DockSide;
+use waraq_behavior::dock::{Action, Column, DockEdge, Layout, Node, ZoneSize, node_at, zones};
 
 pub use waraq_behavior::dock::{SIDE_ZONE_DEPTH_SHARE, SIDE_ZONE_FRACTION};
 

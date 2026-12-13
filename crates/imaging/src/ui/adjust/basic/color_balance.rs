@@ -1,11 +1,11 @@
 //! Color Balance: its value, tone and editor.
 
+use egui::Ui;
 use waraq_ui::choice::{Checkbox, Radio, RadioGroup};
 use waraq_ui::contract::{Bind, EditResponse, Outcome, Pattern, Props as _, Remember as _, Show as _, ShowContainer as _};
 use waraq_ui::form::Field;
 use waraq_ui::layout_components::Row;
 use waraq_ui::runtime::env::Label;
-use egui::Ui;
 
 use crate::ui::adjust::sliders::{Run, editor_group, lifted, read, words};
 use crate::ui::adjust::{AdjustContext, AdjustField};

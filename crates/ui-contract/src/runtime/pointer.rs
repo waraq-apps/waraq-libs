@@ -9,6 +9,10 @@ use crate::runtime::egui::{input, pass};
 use crate::runtime::frame::{PerViewport, Stamped};
 use crate::runtime::inputs::{self, Input};
 use crate::runtime::sampler;
+use egui::{Context, Id, IdMap, IdSet, Pos2, Rect, TouchId, TouchPhase, Vec2, ViewportId};
+use smallvec::SmallVec;
+use std::collections::HashMap;
+use std::sync::Arc;
 use waraq_behavior::press::{MULTI_TAP_SLOP, MULTI_TAP_TIME};
 use waraq_behavior::{
     Buttons, MultiTap, MultiTouch, PartKey, PartRef, PointerButton, PointerEvent, PointerKind, PointerSample, PressCancel, PressStart, ResolveFor,
@@ -16,10 +20,6 @@ use waraq_behavior::{
 };
 use waraq_keymap::Mods;
 use waraq_theme::HitSizes;
-use egui::{Context, Id, IdMap, IdSet, Pos2, Rect, TouchId, TouchPhase, Vec2, ViewportId};
-use smallvec::SmallVec;
-use std::collections::HashMap;
-use std::sync::Arc;
 
 /// The key of a container's move band, the part a press-drag moves its layer or window by (the body step declares
 /// it). The press winners give it no drag from under a control over it ([`PressWinners`]).

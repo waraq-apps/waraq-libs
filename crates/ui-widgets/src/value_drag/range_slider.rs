@@ -13,10 +13,10 @@ use crate::primitives::PaintShape;
 use crate::runtime::env::Label;
 use crate::runtime::focus::{ActivateKeys, FocusShape, KeepKeys, KeyUse};
 use crate::style::{ComponentStyle, FocusLook, StyleColor, StyleCx, SurfaceStyle, TextLook, TrackLook};
-use waraq_behavior::{AccessAction, Flow, HitLevel, HitPriority, Metrics, Mixed, MoveMods, NavMove, PartKey, PressPhase, PressState, Sense};
-use waraq_theme::Stateful;
 use egui::{Pos2, Rect, Vec2};
 use std::ops::RangeInclusive;
+use waraq_behavior::{AccessAction, Flow, HitLevel, HitPriority, Metrics, Mixed, MoveMods, NavMove, PartKey, PressPhase, PressState, Sense};
+use waraq_theme::Stateful;
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

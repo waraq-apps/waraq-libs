@@ -2,6 +2,7 @@
 
 use super::{DrawPad, ScanEvent, SignaturePadDialog};
 use crate::signature::{SignatureDraft, SignatureImage, SignatureTab};
+use egui::Ui;
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{Show as _, Validity, clicked};
 use waraq_ui::dialog::StackDialog as _;
@@ -9,7 +10,6 @@ use waraq_ui::display::Text;
 use waraq_ui::popover::DropVeil;
 use waraq_ui::runtime::env::Message;
 use waraq_ui::testing::{Drive, Grip, StoryData, StoryOutput, story};
-use egui::Ui;
 
 #[story(DrawPad<'static>, covers = [Default], drive = Drive::Drag(Grip::new(super::PAD)))]
 fn draw_pad_with_strokes(ui: &mut Ui, data: &mut StoryData) -> StoryOutput {

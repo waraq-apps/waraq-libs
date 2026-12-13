@@ -12,13 +12,13 @@ use crate::runtime::egui::input_filter;
 use crate::runtime::egui::screenshot::{ScreenshotFacts, ScreenshotSlot};
 use crate::runtime::egui::{pass, screenshot, viewports};
 use crate::runtime::frame::PerViewport;
+use egui::{Context, Id, Pos2, Rect, Vec2, ViewportId};
 use waraq_behavior::placement::Placement;
 use waraq_behavior::{Monitor, PointerButton};
 use waraq_host::target::{Caps, ShellInfo, WindowState};
 use waraq_keymap::{Chord, Key, Mods};
 use waraq_window::desktop::Desktop;
 use waraq_window::policy::{Decision, Frame, LayoutWatch};
-use egui::{Context, Id, Pos2, Rect, Vec2, ViewportId};
 
 /// What the OS tells about a window, in desktop points.
 #[derive(Clone, Copy, Debug, PartialEq)]

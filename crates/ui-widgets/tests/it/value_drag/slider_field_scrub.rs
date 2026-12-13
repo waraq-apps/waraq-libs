@@ -1,14 +1,14 @@
 //! A `SliderField`'s scrub rate reaches its number field: a sideways drag on the value moves it by the rate per
 //! point, as the same drag on the thumb would with a rate of the range over the track's width.
 
+use egui::{Pos2, Rect, vec2};
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_behavior::{EditEvent, MotionMode};
 use waraq_ui::contract::{Bind, Role, Show as _};
 use waraq_ui::form::SliderField;
 use waraq_ui::runtime::env::{LengthUnits, UnitKind};
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Pos2, Rect, vec2};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 const ROW: Rect = Rect { min: Pos2::new(20.0, 20.0), max: Pos2::new(420.0, 80.0) };
 

@@ -3,13 +3,13 @@
 use std::cell::RefCell;
 use std::collections::BTreeSet;
 
+use egui::{Response, Ui};
 use waraq_keymap::{Chord, Key, Mods, Platform};
 use waraq_ui::contract::{NoValue, Outcome, Props as _, ShowContainer as _, SweepApply};
 use waraq_ui::layout_components::Stack;
 use waraq_ui::list::ListWords;
 use waraq_ui::runtime::env::Env;
 use waraq_ui::runtime::memory::Remember as _;
-use egui::{Response, Ui};
 
 use super::body::{Body, show_body};
 use super::footer::show_footer;

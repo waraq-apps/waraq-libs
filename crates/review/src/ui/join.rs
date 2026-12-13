@@ -1,5 +1,6 @@
 //! The join field: enter a session code or an invite link.
 
+use egui::{Response, Ui};
 use waraq_theme::variant::{Tone, Variant};
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{Bind, NoValue, Outcome, Pattern, Props, Show as _, ShowContainer as _, clicked};
@@ -8,7 +9,6 @@ use waraq_ui::layout_components::{Row, Stack};
 use waraq_ui::notices::{Notice, NoticeAction, NoticeLayout};
 use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::text::TextField;
-use egui::{Response, Ui};
 
 use crate::collab::{CollabRequest, CollabTransport, JoinState};
 

@@ -1,6 +1,8 @@
 //! Components for the label-step trials: a scrubbing value control, a field container and a control that fills its
 //! row.
 
+use egui::{Id, Rect, Response, Vec2};
+use std::cell::RefCell;
 use waraq_behavior::{Metrics, Sense, ValueDrag};
 use waraq_ui::contract::{
     Accessible as _, Bind, BindMut, Common, Component, Container, ContainerProps, Cx, Edit as _, EditResponse, FieldLabel, MeasureCx, PaintUi,
@@ -8,8 +10,6 @@ use waraq_ui::contract::{
 };
 use waraq_ui::primitives::TextRun;
 use waraq_ui::style::{ComponentStyle, StyleCx};
-use egui::{Id, Rect, Response, Vec2};
-use std::cell::RefCell;
 
 /// A style with no padding.
 #[derive(Clone, Debug, Default, PartialEq, ComponentStyle)]

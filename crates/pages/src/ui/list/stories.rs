@@ -1,9 +1,9 @@
 //! Stories of the page list.
 
 use super::{PageList, PageListRow};
+use egui::Ui;
 use waraq_behavior::Selection;
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
 
 #[story(PageList<'static>, covers = [], drive = Drive::Never)]
 fn artboards(ui: &mut Ui, data: &mut StoryData) -> StoryOutput {

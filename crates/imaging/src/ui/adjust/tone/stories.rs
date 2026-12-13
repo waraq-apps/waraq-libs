@@ -1,8 +1,8 @@
 //! Stories of the point picker row: one picker armed, and the row in a colour mode without pickers.
 
 use super::{TonePicker, TonePickerRow};
-use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
 use egui::Ui;
+use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
 
 #[story(TonePickerRow<'static>, covers = [Default], drive = Drive::Never)]
 fn tone_picker_row(ui: &mut Ui, data: &mut StoryData) -> StoryOutput {

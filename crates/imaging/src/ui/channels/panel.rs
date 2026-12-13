@@ -5,6 +5,7 @@ use std::cell::RefCell;
 use std::fmt::Debug;
 use std::hash::Hash;
 
+use egui::Ui;
 use waraq_behavior::geometry::selection_op::SelectionOperation;
 use waraq_behavior::{ColumnKey, ColumnWidth, DisplayOrder, EditEvent, IconId, ItemSource, Selection, SelectionChange};
 use waraq_ui::contract::{
@@ -17,7 +18,6 @@ use waraq_ui::primitives::textures::{ThumbSource, Thumbnails};
 use waraq_ui::runtime::commands::Commands as _;
 use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::runtime::memory::Remember as _;
-use egui::Ui;
 
 use super::footer::{ChannelDrag, show_footer};
 use super::labels::{ChannelsWords, shortcut_numbers};

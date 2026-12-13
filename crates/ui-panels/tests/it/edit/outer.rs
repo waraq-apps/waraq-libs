@@ -1,6 +1,10 @@
 //! A dialog with `outer_gesture`: the edits of its fields reach the app's undo history as one step, which OK keeps and
 //! Cancel or Escape takes back.
 
+use egui::{Context, Key, Modifiers};
+use std::cell::RefCell;
+use std::rc::Rc;
+use std::sync::Arc;
 use waraq_behavior::Mixed;
 use waraq_ui::choice::Checkbox;
 use waraq_ui::contract::{Bind, Props as _, Show as _, ShowContainer as _};
@@ -9,10 +13,6 @@ use waraq_ui::edit::{GestureHost, StepName, UndoMarks};
 use waraq_ui::runtime::frame::{OuterEdit, take_output};
 use waraq_ui::sections::{DialogRole, FooterButton};
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Context, Key, Modifiers};
-use std::cell::RefCell;
-use std::rc::Rc;
-use std::sync::Arc;
 
 const TITLE: &str = "Grid Options";
 

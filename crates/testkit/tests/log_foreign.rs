@@ -1,8 +1,8 @@
 //! Capture in a process where another logger was installed first.
 #![cfg(not(target_arch = "wasm32"))]
 
-use waraq_testkit::log::{CaptureError, capture_global, records, warnings};
 use log::{LevelFilter, Log, Metadata, Record};
+use waraq_testkit::log::{CaptureError, capture_global, records, warnings};
 
 struct Foreign;
 

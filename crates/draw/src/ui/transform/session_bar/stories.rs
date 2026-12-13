@@ -2,11 +2,11 @@
 
 use super::{BarSlot, TransformBar};
 use super::{TransformEdit, TransformSession, TransformSettings};
+use egui::Ui;
 use waraq_behavior::kurbo::Rect;
 use waraq_ui::contract::Show as _;
 use waraq_ui::display::Text;
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
 
 /// The box before the transform, in document units.
 const START: Rect = Rect::new(0.0, 0.0, 200.0, 100.0);

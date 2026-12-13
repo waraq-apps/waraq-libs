@@ -10,10 +10,10 @@ use crate::runtime::focus::{self, FocusTarget};
 use crate::style::StyleCx;
 use crate::text::{InvalidZoom, ZoomField};
 use crate::value_drag::{Slider, SliderScale};
+use egui::{Id, Response, Ui, Vec2};
 use waraq_behavior::canvas::zoom;
 use waraq_behavior::kurbo::Size;
 use waraq_behavior::{CanvasView, EditEvent, EditEvents, IconId, Mixed, Proposal, ZoomScheme};
-use egui::{Id, Response, Ui, Vec2};
 
 /// What the zoom row reports.
 #[derive(Debug)]

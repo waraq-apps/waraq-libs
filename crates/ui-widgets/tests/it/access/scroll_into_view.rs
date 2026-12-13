@@ -1,5 +1,8 @@
 //! A screen reader's Scroll Into View shows its node and leaves keyboard focus where it was; a Focus request moves it.
 
+use egui::{Id, Key, Modifiers, Rect, Vec2};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_behavior::{Selection, keyed};
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{Bind, Props as _, Scroll, Show as _, ShowCollection as _, ShowContainer as _};
@@ -8,9 +11,6 @@ use waraq_ui::list::{List, ListRow};
 use waraq_ui::testing::focus::AccessActionKind;
 use waraq_ui::testing::layout::Block;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Id, Key, Modifiers, Rect, Vec2};
-use std::cell::Cell;
-use std::rc::Rc;
 
 #[trial]
 fn scroll_into_view_moves_no_focus() {

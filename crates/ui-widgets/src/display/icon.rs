@@ -3,10 +3,10 @@
 use crate::contract::{Access, Common, Component, Cx, MeasureCx, PaintUi, Role, Styled as _};
 use crate::primitives::IconSpec;
 use crate::style::{ComponentStyle, IconLook, Ink, StyleCx};
+use egui::{Response, Vec2};
 use waraq_behavior::{Metrics, Sense};
 use waraq_theme::variant::Tone;
 use waraq_theme::{Stateful, States};
-use egui::{Response, Vec2};
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

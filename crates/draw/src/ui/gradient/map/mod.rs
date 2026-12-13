@@ -7,6 +7,8 @@
 #[cfg(feature = "suite")]
 pub(crate) mod stories;
 
+use egui::{Response, Ui};
+use std::sync::Arc;
 use waraq_behavior::{EditEvent, Mixed};
 use waraq_ui::buttons::Button;
 use waraq_ui::choice::Checkbox;
@@ -17,11 +19,9 @@ use waraq_ui::layout_components::Stack;
 use waraq_ui::patterns::presets::{PickerField, PresetFns, PresetPicker, PresetRow, PresetSource};
 use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::style::TypeRole;
-use egui::{Response, Ui};
-use std::sync::Arc;
 
-use waraq_color_ui::ui::gradient::{ColorStop, GradientEditor, GradientStops, Sampler, StopColor, StopRows, StopRules};
 use serde::{Deserialize, Serialize};
+use waraq_color_ui::ui::gradient::{ColorStop, GradientEditor, GradientStops, Sampler, StopColor, StopRows, StopRules};
 
 use super::{GradientGroup, GradientRef};
 

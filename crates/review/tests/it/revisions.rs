@@ -1,9 +1,9 @@
 //! The Revisions panel's cards in a narrow pane.
 
+use egui::{Rect, Vec2};
 use waraq_review::ui::RevisionsPanel;
 use waraq_review::{Revision, RevisionKind};
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Rect, Vec2};
 
 /// The bounds of the card's Reject button with the panel in a room `width` wide.
 fn reject_in(width: f32) -> Rect {

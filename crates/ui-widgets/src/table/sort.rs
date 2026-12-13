@@ -1,8 +1,8 @@
 //! Ordering rows by the table's sort state.
 
 use crate::contract::ColumnSort;
-use waraq_behavior::ColumnKey;
 use std::cmp::Ordering;
+use waraq_behavior::ColumnKey;
 
 /// Sorts `rows` in place by `sort`: `compare` orders two rows by one column, ascending, and a descending sort
 /// reverses its result. Rows that compare equal keep their order in both directions. `None` leaves the rows as they

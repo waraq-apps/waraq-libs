@@ -1,11 +1,11 @@
 //! One owner for a length kept in points and shown in the document's unit: the unit type the text controls take,
 //! and the number field over it.
 
+use std::ops::RangeInclusive;
 use waraq_behavior::Mixed;
 use waraq_ui::contract::Bind;
 use waraq_ui::runtime::env::{Label, LengthUnits, UnitKind, Units};
 use waraq_ui::text::NumberField;
-use std::ops::RangeInclusive;
 
 /// The unit a text control shows its lengths in. Lengths are stored in points.
 #[derive(Clone, Copy, Debug, PartialEq)]

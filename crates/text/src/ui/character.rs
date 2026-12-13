@@ -5,18 +5,19 @@
 //! controls change nothing themselves: each returns the edit events of the changes the user made
 //! this pass.
 
+use std::ops::RangeInclusive;
+#[cfg(feature = "font-picker")]
+use std::sync::Arc;
 #[cfg(feature = "font-picker")]
 use waraq_font_manager::Catalog;
 #[cfg(feature = "font-picker")]
 use waraq_font_manager::axes::{AxesButton, AxisSliders};
 #[cfg(feature = "font-picker")]
 use waraq_font_manager::picker::{FamilySet, FilterLayout, FontFilters, FontPickerSettings, FontScript, HostFontGroup};
-use std::ops::RangeInclusive;
-#[cfg(feature = "font-picker")]
-use std::sync::Arc;
 
 use crate::ui::length::DocUnit;
 use crate::ui::type_options::{TextAntiAlias, TypeOptionWords};
+use egui::{Response, Ui};
 use waraq_behavior::{ColumnWidth, EditEvent, IconId, Preview};
 use waraq_theme::{Rgba, Srgba};
 use waraq_ui::choice::Swatch;
@@ -28,7 +29,6 @@ use waraq_ui::layout_components::{Grid, Stack};
 use waraq_ui::patterns::form_dialogs::HostRequests;
 use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::text::{NamedOr, NumberName, NumberPick, NumberValue as _};
-use egui::{Response, Ui};
 
 pub(crate) mod format_text;
 pub(crate) mod paragraph;

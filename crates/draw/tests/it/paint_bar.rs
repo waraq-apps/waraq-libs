@@ -4,6 +4,7 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
+use egui::{Color32, ColorImage, Key, Modifiers, Pos2, Shape, TextureId};
 use waraq_behavior::{EditEvent, Mixed};
 use waraq_draw::ui::{EraserMode, MIXER_COMBINATIONS, MixerLoad, PaintBar, PaintTool, PaintValues};
 use waraq_theme::Srgba;
@@ -14,7 +15,6 @@ use waraq_ui::testing::focus::AccessActionKind;
 use waraq_ui::testing::pointer::{moved, press, release};
 use waraq_ui::testing::{Fixture, Room, trial};
 use waraq_ui::text::RangeAlert;
-use egui::{Color32, ColorImage, Key, Modifiers, Pos2, Shape, TextureId};
 
 struct Host {
     values: PaintValues<u32>,

@@ -90,9 +90,9 @@ fn fit_once(ctx: &Context) {
 #[cfg(not(target_arch = "wasm32"))]
 fn fit_first(ctx: &Context) -> bool {
     use crate::runtime::windows::{WindowAction, WindowHost};
+    use egui::ViewportId;
     use waraq_host::target::{Os, WindowState};
     use waraq_window::desktop::fits;
-    use egui::ViewportId;
     let host = WindowHost::of(ctx);
     let monitor = ctx.input(|input| input.viewport().monitor_size);
     let (Some(facts), Some(monitor)) = (host.facts(ViewportId::ROOT), monitor) else { return false };
@@ -111,10 +111,10 @@ fn fit_first(ctx: &Context) -> bool {
 /// Lists the root window's distinct monitors through an opt-in window system.
 #[cfg(all(feature = "app", not(target_arch = "wasm32")))]
 pub fn listed_monitors(cc: &eframe::CreationContext<'_>) -> std::sync::Arc<dyn waraq_window::system::WindowSystem> {
-    use waraq_behavior::{Monitor, MonitorKey};
-    use waraq_window::system::{HeldButtons, SystemWindows, WindowSystem};
     use std::collections::BTreeSet;
     use std::sync::Arc;
+    use waraq_behavior::{Monitor, MonitorKey};
+    use waraq_window::system::{HeldButtons, SystemWindows, WindowSystem};
 
     struct ListedMonitors {
         system: SystemWindows,

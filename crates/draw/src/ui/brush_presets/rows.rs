@@ -1,11 +1,11 @@
 //! The rows of the Brush Preset picker: a preset row shows the tip or the stroke by the parts the picker shows.
 
+use egui::Rect;
+use std::hash::{Hash, Hasher};
 use waraq_ui::list::ThumbAspect;
 use waraq_ui::patterns::presets::PresetRow;
 use waraq_ui::primitives::FacePaint;
 use waraq_ui::runtime::env::Env;
-use egui::Rect;
-use std::hash::{Hash, Hasher};
 
 use super::settings::BrushCardParts;
 use super::words::BrushPresetWords;

@@ -1,5 +1,9 @@
 //! `TextureStore` and `TextureLoader`: revisions, eviction, region updates and background jobs.
 
+use egui::{Color32, ColorImage, Context, Rect, TextureId, pos2};
+use std::cell::Cell;
+use std::sync::Arc;
+use std::sync::atomic::{AtomicUsize, Ordering};
 use waraq_behavior::PixelSize;
 use waraq_host::ManualJobs;
 use waraq_host::queue::Cancel;
@@ -7,10 +11,6 @@ use waraq_ui::primitives::{
     LoadResult, LoadedPicture, LoaderOptions, Priority, Revision, TextureBudget, TextureLoader, TextureState, TextureStore, TextureStoreOptions,
 };
 use waraq_ui::testing::{Frames, trial};
-use egui::{Color32, ColorImage, Context, Rect, TextureId, pos2};
-use std::cell::Cell;
-use std::sync::Arc;
-use std::sync::atomic::{AtomicUsize, Ordering};
 
 const SMALL: usize = 4;
 

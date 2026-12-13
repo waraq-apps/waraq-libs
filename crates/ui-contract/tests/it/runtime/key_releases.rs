@@ -1,15 +1,15 @@
 //! Key releases routed to the focused component (`Intents::take_release`): each release of a key the window saw go down
 //! arrives once, in order with the presses of its pass, with where the pointer was when the key went up.
 
+use egui::{Id, Key, Modifiers, Pos2, Ui};
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_behavior::{Input, Intent, NavMove};
 use waraq_keymap::Key as KeymapKey;
 use waraq_ui::runtime::focus::{FocusTarget, KeyUse};
 use waraq_ui::testing::focus::{Stop, intents_of, key_release, named_id, register_stop, widget};
 use waraq_ui::testing::input::{key_press, key_repeat};
 use waraq_ui::testing::{Frames, pointer, trial};
-use egui::{Id, Key, Modifiers, Pos2, Ui};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 /// What the focused component read, in the order it read it.
 #[derive(Clone, Debug, PartialEq)]

@@ -3,6 +3,9 @@
 //! settled region holding one replays the veiled paint. `DisabledLook::States`: the data colours its `Draw` paints dim
 //! and keep their hues.
 
+use egui::epaint::ColorMode;
+use egui::{Color32, Rect, Shape, Ui, pos2};
+use std::cell::Cell;
 use waraq_behavior::IconId;
 use waraq_theme::variant::Tone;
 use waraq_theme::{Opacity, Srgba};
@@ -15,9 +18,6 @@ use waraq_ui::style::DataColor;
 use waraq_ui::testing::layout::in_region;
 use waraq_ui::testing::{Frames, MemoRun, last_frame_memo_runs, trial};
 use waraq_ui::tile_grid::{BadgeKind, BadgeSlot, Tile, TileBadge};
-use egui::epaint::ColorMode;
-use egui::{Color32, Rect, Shape, Ui, pos2};
-use std::cell::Cell;
 
 const REGION: Rect = Rect { min: pos2(10.0, 10.0), max: pos2(210.0, 310.0) };
 /// The tile's picture fill.

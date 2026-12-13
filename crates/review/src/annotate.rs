@@ -2,8 +2,8 @@
 //! drawing or editing gesture reports (N5.03). Coordinates are page units (points, y down), as
 //! the canvas tool host gives them.
 
-use waraq_behavior::geometry::turn_to_45;
 use kurbo::{Point, Rect, Vec2};
+use waraq_behavior::geometry::turn_to_45;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash, serde::Serialize, serde::Deserialize)]
 #[serde(transparent)]

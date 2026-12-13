@@ -1,5 +1,5 @@
-use waraq_vectorwaraq_format::stream::{Envelope, Indent, KeyScan};
 use std::io::{self, Write};
+use waraq_vectorwaraq_format::stream::{Envelope, Indent, KeyScan};
 
 #[test]
 fn envelope_streams_nested_json_and_escapes_keys() {
@@ -111,13 +111,13 @@ fn native_schema_order_and_versions() {
 // indented and appended. Compare decoded file bytes, not backend-dependent gzip bytes.
 #[test]
 fn streamed_native_file_matches_previous_framing() {
+    use flate2::{Compression, read::GzDecoder, write::GzEncoder};
+    use std::collections::BTreeMap;
+    use std::io::Read;
     use waraq_vectorwaraq_format::{
         Tail,
         stream::{FileHeader, write_file_json},
     };
-    use flate2::{Compression, read::GzDecoder, write::GzEncoder};
-    use std::collections::BTreeMap;
-    use std::io::Read;
 
     fn old_field(out: &mut Vec<u8>, first: &mut bool, pretty: bool, key: &str, value: &impl serde::Serialize) {
         out.extend_from_slice(if std::mem::take(first) { b"{" } else { b"," });

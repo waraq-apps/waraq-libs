@@ -1,6 +1,10 @@
 //! Drops through the drag session: a dock's `DockDropTarget` takes a tab or a group grip drag, shows the mark
 //! and the released drop applies to the layout.
 
+use egui::{Id, Pos2, Rect, Response, Ui, Vec2};
+use std::cell::RefCell;
+use std::rc::Rc;
+use std::sync::Arc;
 use waraq_behavior::Axis;
 use waraq_behavior::dock::{Layout, Node, Permissions, SplitSize, Workspace};
 use waraq_ui::contract::SizeLimits;
@@ -17,10 +21,6 @@ use waraq_ui::runtime::drag;
 use waraq_ui::style::{ComponentStyle, StyleCx};
 use waraq_ui::testing::pointer::{moved, press, release};
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Id, Pos2, Rect, Response, Ui, Vec2};
-use std::cell::RefCell;
-use std::rc::Rc;
-use std::sync::Arc;
 
 /// The docking sizes with a one-point divider, a 40-point least pane and a 24-point strip.
 fn sizes() -> DockSizes {

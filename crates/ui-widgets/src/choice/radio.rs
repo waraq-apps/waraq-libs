@@ -9,11 +9,11 @@ use crate::contract::{
 use crate::primitives::glyph;
 use crate::runtime::env::EnvValue;
 use crate::style::{ComponentStyle, Flags, FocusLook, StyleColor, StyleCx, SurfaceLook};
-use waraq_behavior::{Metrics, NavShape, Roving, Value};
-use waraq_theme::Stateful;
 use egui::{CornerRadius, Rect, Vec2};
 use std::marker::PhantomData;
 use std::sync::{Arc, Mutex};
+use waraq_behavior::{Metrics, NavShape, Roving, Value};
+use waraq_theme::Stateful;
 
 /// The group kind of radios whose members stand for values of type `T`.
 pub struct RadioKind<T>(PhantomData<fn() -> T>);

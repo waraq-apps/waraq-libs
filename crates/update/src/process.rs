@@ -632,9 +632,9 @@ pub(crate) mod run_tests {
 #[cfg(test)]
 pub(crate) mod inherited_pipe_tests {
     use super::*;
-    use waraq_ui::testing::trial;
     use std::io::{BufRead, BufReader, Read, Write};
     use std::net::{TcpListener, TcpStream};
+    use waraq_ui::testing::trial;
 
     fn fixture_args(name: &str, marker: &str) -> Vec<String> {
         let (_, module) = module_path!().split_once("::").unwrap();

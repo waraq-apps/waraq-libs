@@ -5,13 +5,13 @@ use std::cell::RefCell;
 use std::ops::Range;
 use std::rc::Rc;
 
+use egui::{Modifiers, Pos2, vec2};
 use waraq_behavior::kurbo::{Point, Rect};
 use waraq_pages::ui::fixtures::demo_placed;
 use waraq_pages::ui::{PageTextSource, PageTexts, PlacedPage, TextSelectState, TextSelectTool, TextSelection, TextSpan};
 use waraq_ui::canvas::{Canvas, ToolHost, tool_pass};
 use waraq_ui::contract::ShowContainer as _;
 use waraq_ui::testing::{Fixture, pointer, trial};
-use egui::{Modifiers, Pos2, vec2};
 
 const GLYPH_WIDTH: f64 = 10.0;
 const LINE_HEIGHT: f64 = 14.0;

@@ -1,5 +1,7 @@
 //! The free bin: the flow of unplaced cards.
 
+use egui::{Pos2, Rect, Ui, Vec2};
+use std::cell::RefCell;
 use waraq_behavior::{DisplayOrder, ItemSource};
 use waraq_browse::ui::freebin::{FreeBin, FreeBinMove, FreeformCard};
 use waraq_ui::contract::{Props as _, ShowCollection as _};
@@ -7,8 +9,6 @@ use waraq_ui::list::ThumbAspect;
 use waraq_ui::testing::layout::in_region;
 use waraq_ui::testing::{Frames, trial};
 use waraq_ui::tile_grid::Tile;
-use egui::{Pos2, Rect, Ui, Vec2};
-use std::cell::RefCell;
 
 const ORIGIN: Pos2 = Pos2::new(10.0, 10.0);
 const VIEW: Vec2 = offset(700.0, 400.0);

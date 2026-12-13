@@ -1,5 +1,8 @@
 //! Menus and their openers: a context menu over a popover, and a second opener's menu beside an open one.
 
+use egui::{Pos2, Rect, Shape, pos2};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_behavior::IconId;
 use waraq_ui::buttons::{Button, IconButton, PopupMark};
 use waraq_ui::contract::{Bind, PopupKind, Props as _, Role, Show as _, ShowContainer as _, Trigger};
@@ -9,9 +12,6 @@ use waraq_ui::runtime::commands::{self, CommandSet as _, EditCommands, FireSourc
 use waraq_ui::runtime::env::Direction;
 use waraq_ui::runtime::frame::take_output;
 use waraq_ui::testing::{Fixture, pointer, trial};
-use egui::{Pos2, Rect, Shape, pos2};
-use std::cell::Cell;
-use std::rc::Rc;
 
 fn menu_rect(fixture: &Fixture) -> Option<egui::Rect> {
     fixture.by_role(Role::MENU).first().map(|menu| menu.rect)

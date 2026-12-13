@@ -24,8 +24,8 @@ fn ramp16() -> Vec<u16> {
 #[cfg(feature = "png")]
 mod png {
     use super::*;
-    use waraq_texture::ImageError;
     use png_encoder::{BitDepth, ColorType, Encoder};
+    use waraq_texture::ImageError;
 
     pub(super) fn encode(w: u32, h: u32, color: ColorType, depth: BitDepth, data: &[u8]) -> Vec<u8> {
         let mut out = Vec::new();

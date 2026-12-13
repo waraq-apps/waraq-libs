@@ -1,11 +1,11 @@
 //! The optional `.swaraqz` ZIP container for a `.swaraq` session and its embedded audio files.
 
 use crate::{FileFormat, MAX_SESSION_BYTES, SESSION_EXTENSION, Session};
-use waraq_audio::{BitDepth, EncodeFormat, EncodeOptions, encode};
-use waraq_zip::{Archive, Compression, Limits, Writer};
 use std::collections::{HashMap, HashSet};
 use std::ffi::OsStr;
 use std::path::Path;
+use waraq_audio::{BitDepth, EncodeFormat, EncodeOptions, encode};
+use waraq_zip::{Archive, Compression, Limits, Writer};
 
 /// Extension of a ZIP bundle containing a `.swaraq` session and its audio files.
 pub const BUNDLE_EXTENSION: &str = "swaraqz";
@@ -186,8 +186,8 @@ mod tests {
     #[test]
     fn audio_is_stored_as_float_wav_and_the_session_path_is_rewritten() {
         use crate::{FileFormat, Source, SourceAudio, SourceId};
-        use waraq_audio::AudioBuffer;
         use std::sync::Arc;
+        use waraq_audio::AudioBuffer;
 
         let id = SourceId(1);
         let samples = [-2.0, -0.25, 0.5, 1.5];

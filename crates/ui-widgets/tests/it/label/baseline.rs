@@ -1,5 +1,6 @@
 //! A side label beside a row of controls of different heights lines up with the text of the control it names.
 
+use egui::Ui;
 use waraq_ui::choice::Checkbox;
 use waraq_ui::contract::{Bind, Props as _, Show as _, ShowContainer as _};
 use waraq_ui::form::{Field, FieldGroup};
@@ -7,7 +8,6 @@ use waraq_ui::layout_components::Row;
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui::text::NumberField;
 use waraq_ui::value_drag::AngleDial;
-use egui::Ui;
 
 /// How far two baselines may differ and still line up, in points.
 const SLACK: f32 = 1.0;

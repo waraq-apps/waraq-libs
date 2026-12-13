@@ -1,9 +1,9 @@
 //! Stories of `CompareSwatch`: an opaque pair with both warnings, and a translucent pair.
 
+use egui::Ui;
 use waraq_theme::Srgba;
 use waraq_ui::contract::Show as _;
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
 
 use super::CompareSwatch;
 use crate::ui::ColorWarning;

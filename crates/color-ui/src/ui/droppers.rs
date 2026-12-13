@@ -23,6 +23,7 @@
 //! }
 //! ```
 
+use egui::{Color32, CornerRadius, Pos2, Rect, Response, Ui, Vec2, pos2, vec2};
 use waraq_behavior::kurbo::Point;
 use waraq_behavior::{CancelReason, Cursor, CursorIcon, IconId, PaintedCursor, PointerButton};
 use waraq_keymap::Mods;
@@ -34,7 +35,6 @@ use waraq_ui::primitives::{Draw, PaintShape, StrokeWidth, TextRun};
 use waraq_ui::runtime::env::Label;
 use waraq_ui::runtime::requests::EyedropperRequest;
 use waraq_ui::style::{DataColor, SurfaceKind, TypeRole};
-use egui::{Color32, CornerRadius, Pos2, Rect, Response, Ui, Vec2, pos2, vec2};
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

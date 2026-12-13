@@ -2,6 +2,7 @@
 //! the label above reads "columns x rows Table" or Insert Table, and the page shows a live preview of the hovered table
 //! (Word).
 
+use egui::{Rect, Response, Stroke, Vec2, pos2, vec2};
 use waraq_behavior::{Metrics, NavShape, PartKey, PartRef, Roving, Sense};
 use waraq_ui::contract::{
     Access, Common, Component, Cx, Focus as _, GridPlace, Input, MeasureCx, Name, NoValue, Outcome, PaintUi, PartsCx, Pointer as _, Props as _, Role,
@@ -11,7 +12,6 @@ use waraq_ui::primitives::TextRun;
 use waraq_ui::runtime::env::Label;
 use waraq_ui::runtime::focus::{ActivateKeys, KeyUse};
 use waraq_ui::style::{ComponentStyle, Flags, FocusLook, Stateful, StyleCx, SurfaceEdge, SurfaceKind, SurfaceStyle, TextLook, TypeRole};
-use egui::{Rect, Response, Stroke, Vec2, pos2, vec2};
 
 const CELL: PartKey = PartKey::new("cell");
 

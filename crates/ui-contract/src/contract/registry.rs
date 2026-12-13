@@ -8,9 +8,9 @@ use super::{
 };
 use crate::runtime::access::Role;
 use crate::runtime::focus::KeyUse;
-use waraq_behavior::{Input, ItemSource};
 use egui::{Rect, Response, Ui};
 use std::any::{Any, TypeId};
+use waraq_behavior::{Input, ItemSource};
 
 /// Shows a leaf at a rect: the component, boxed. `None` when the box holds another type.
 pub type LeafEntry = fn(&mut Ui, Rect, Box<dyn Any>) -> Option<Response>;

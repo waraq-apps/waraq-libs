@@ -5,9 +5,9 @@ use crate::contract::Role;
 use crate::contract::{Props as _, Show as _, Validity};
 use crate::runtime::env::Message;
 use crate::testing::{Drive, Fixture, StoryData, StoryOutput, story};
+use egui::Ui;
 use waraq_behavior::Mixed;
 use waraq_theme::ControlSize;
-use egui::Ui;
 
 fn keywords() -> Vec<String> {
     ["kite", "red", "beach"].map(String::from).to_vec()

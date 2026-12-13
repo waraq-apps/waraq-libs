@@ -3,11 +3,11 @@
 use super::route::push;
 use super::{Nudge, Source, Stage, current, with};
 use crate::runtime::focus::{self};
+use egui::{Context, Id, Vec2};
+use std::sync::Arc;
 use waraq_behavior::focus::{EscapeFacts, EscapeStep, escape_step};
 use waraq_behavior::{AccessRequest, CancelRule, EditCommand, EditorInput, Intent, MoveMods, NavMove, OwnerClass, PartRef};
 use waraq_keymap::{Chord, Key, Mods};
-use egui::{Context, Id, Vec2};
-use std::sync::Arc;
 
 /// An owned copy of the intents routed to one id this pass; read through `cx.intents()`.
 #[derive(Clone, Debug, Default)]

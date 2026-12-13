@@ -1,6 +1,6 @@
 //! Independently specified version16 wire streams: one header, consecutive set bodies.
-use waraq_psd::{atn, descriptor::Value, error::PsdError};
 use proptest::prelude::*;
+use waraq_psd::{atn, descriptor::Value, error::PsdError};
 
 fn u32be(out: &mut Vec<u8>, value: u32) {
     out.extend_from_slice(&value.to_be_bytes());

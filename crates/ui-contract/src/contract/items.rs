@@ -5,10 +5,10 @@ pub(super) mod rows;
 use super::collection::{CollectionEvent, ColumnLayout, LeadSource, ShownRow};
 use super::{Collection, ItemFn};
 use crate::runtime::egui::areas;
-use waraq_behavior::{Axis, GestureId, ItemSource, ScrollPos, TypeAhead};
 use egui::{Pos2, Rect, Ui, Vec2};
 use std::ops::Range;
 use std::sync::Arc;
+use waraq_behavior::{Axis, GestureId, ItemSource, ScrollPos, TypeAhead};
 
 /// Runs `body` with the item facts of the item at `at` of a set installed and the id that position gives the item, so
 /// measuring and showing an item see one id and one environment.

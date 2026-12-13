@@ -1,13 +1,13 @@
 //! Previous and Next in the preferences window's footer.
 
+use egui::Ui;
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_ui::contract::Bind;
 use waraq_ui::patterns::preferences::{
     PageSpec, PrefValue, PreferencesDraft, PreferencesModel, PreferencesState, PreferencesWindow, RowKind, RowSpec,
 };
 use waraq_ui::testing::{Fixture, trial};
-use egui::Ui;
-use std::cell::RefCell;
-use std::rc::Rc;
 
 struct Model;
 

@@ -1,11 +1,11 @@
 //! `Segmented` in a room narrower than its line.
 
-use waraq_ui::choice::Segmented;
-use waraq_ui::contract::{Bind, Entry, Role, Show as _};
-use waraq_ui::testing::{Fixture, trial};
 use egui::Vec2;
 use std::cell::Cell;
 use std::rc::Rc;
+use waraq_ui::choice::Segmented;
+use waraq_ui::contract::{Bind, Entry, Role, Show as _};
+use waraq_ui::testing::{Fixture, trial};
 
 const MODES: [&str; 5] = ["New selection", "Add to selection", "Subtract", "Intersect", "Exclude overlap"];
 

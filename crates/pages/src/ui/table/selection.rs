@@ -14,11 +14,11 @@
 //!   the last cell, where the app adds a row (InDesign, Word);
 //! - Esc toggles between the cells and the first cell's text (the app's text tool).
 
+use egui::{CornerRadius, Pos2, Rect, Response, Vec2, pos2};
 use waraq_behavior::{CellAt, CellRange, CellSelection, Metrics, Sense};
 use waraq_ui::contract::{Common, Component, Cx, MeasureCx, PaintUi, Role};
 use waraq_ui::primitives::{PaintShape, StrokeWidth};
 use waraq_ui::style::{ComponentStyle, StyleColor, StyleCx};
-use egui::{CornerRadius, Pos2, Rect, Response, Vec2, pos2};
 
 /// Where the table's rows and columns are on screen: the edges, top to bottom and left to right (n + 1 values for n
 /// rows).

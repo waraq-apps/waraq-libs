@@ -10,10 +10,10 @@ use crate::primitives::{
 };
 use crate::runtime::env::Label;
 use crate::style::{ComponentStyle, StyleCx};
-use waraq_behavior::{Metrics, Proposal, Sense};
 use egui::{Color32, ColorImage, Id, Rect, Response, Vec2};
 use std::collections::hash_map::DefaultHasher;
 use std::hash::{Hash, Hasher};
+use waraq_behavior::{Metrics, Proposal, Sense};
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

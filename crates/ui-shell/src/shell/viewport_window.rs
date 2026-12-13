@@ -8,8 +8,8 @@ use crate::dialog::Dialog;
 use crate::runtime::env::Label;
 use crate::runtime::overlay::{Backdrop, CloseReason};
 use crate::runtime::windows::WindowSpec;
-use waraq_host::target::WindowChrome;
 use egui::{Response, Ui};
+use waraq_host::target::WindowChrome;
 
 /// What a window pass reports.
 #[derive(Debug)]

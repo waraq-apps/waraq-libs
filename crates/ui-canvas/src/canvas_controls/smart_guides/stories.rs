@@ -5,8 +5,8 @@ use crate::canvas::RasterSource as _;
 use crate::canvas::testing::canvas_story::{OUTLINE, StoryDocument, StoryPicture, StoryShape, on_canvas_view, paint_shapes};
 use crate::contract::Show as _;
 use crate::testing::{StoryData, StoryOutput, story};
-use waraq_behavior::kurbo::{Point, Rect as DocRect};
 use egui::{Color32, Ui};
+use waraq_behavior::kurbo::{Point, Rect as DocRect};
 
 /// The box that stays put.
 const STILL: DocRect = DocRect::new(120.0, 80.0, 280.0, 200.0);

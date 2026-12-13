@@ -1,6 +1,8 @@
 //! The frame loop: installed options, the one-press rule, the per-frame output, and the command states a settled
 //! memoized view shows.
 
+use egui::{Event, Id, Modifiers, PointerButton, Pos2, Rect, Response, Ui, Vec2};
+use std::cell::{Cell, RefCell};
 use waraq_ui::contract::{
     CommandSet, Common, Component, Container, ContainerProps, Cx, MemoProps, MemoView, Mount, Overlay, Props as _, Role, Show as _,
     ShowContainer as _,
@@ -10,8 +12,6 @@ use waraq_ui::style::StyleCx;
 use waraq_ui::testing::layout::in_region;
 use waraq_ui::testing::{Frames, MemoRun, last_frame_memo_runs, trial};
 use waraq_ui_test_kit::contract::{PlainStyle, Probe, Seen};
-use egui::{Event, Id, Modifiers, PointerButton, Pos2, Rect, Response, Ui, Vec2};
-use std::cell::{Cell, RefCell};
 
 const AT: Pos2 = Pos2::new(20.0, 12.0);
 

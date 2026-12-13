@@ -12,11 +12,11 @@ use crate::contract::{
 use crate::primitives::{Completer, IconSpec, SubmitKey, TabKey, TextOptions, TextRun, Wrap};
 use crate::runtime::env::{Label, Message};
 use crate::style::{FieldLook, Span, TypeRole};
-use waraq_behavior::{Codec, EditEvent, Granularity, IconId, Intent, Mixed, PartKey, PlainText, Proposal, Sense};
 use egui::{Id, Rect, Vec2};
 use smallvec::SmallVec;
 use std::borrow::Cow;
 use std::sync::Arc;
+use waraq_behavior::{Codec, EditEvent, Granularity, IconId, Intent, Mixed, PartKey, PlainText, Proposal, Sense};
 
 /// The clear part of a search field.
 const CLEAR: PartKey = PartKey::new("clear");

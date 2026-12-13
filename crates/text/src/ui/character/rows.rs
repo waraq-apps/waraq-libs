@@ -4,6 +4,7 @@ use std::ops::RangeInclusive;
 use std::sync::Arc;
 
 use crate::ui::length::{DocUnit, length_field, shown};
+use egui::{Color32, Painter, Rect, Shape, Stroke, Ui, vec2};
 use waraq_behavior::{DocKey, EditEvent, EditEvents, IconId, Mixed, NumberCodec, Preview, Value};
 use waraq_ui::buttons::ToggleButton;
 use waraq_ui::contract::{Bind, Entry, FieldLayout, GlyphLabel, LabelKind, Props, Show as _, ShowContainer as _, SideLabel, Sizing, TooltipSpec};
@@ -14,7 +15,6 @@ use waraq_ui::primitives::{Glyph, IconSpec};
 use waraq_ui::runtime::env::{Label, UnitKind, Units};
 use waraq_ui::style::UiTokens;
 use waraq_ui::text::{NamedOr, NumberField, NumberPick};
-use egui::{Color32, Painter, Rect, Shape, Stroke, Ui, vec2};
 
 #[cfg(feature = "font-picker")]
 use super::FontPickerSource;

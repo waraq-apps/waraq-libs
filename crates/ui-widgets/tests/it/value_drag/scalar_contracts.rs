@@ -1,4 +1,7 @@
 //! Public scalar contracts: real sensed thumbs, not synthetic response coordinates.
+use egui::{Id, Key, Modifiers, Pos2, Rect, Vec2};
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_behavior::{CancelReason, EditEvent, MotionMode};
 use waraq_ui::contract::{Bind, Props as _, Role, Show as _};
 use waraq_ui::form::{SliderField, SliderFieldLayout};
@@ -6,9 +9,6 @@ use waraq_ui::runtime::edit::cancel_all;
 use waraq_ui::testing::focus::AccessActionKind;
 use waraq_ui::testing::{Fixture, pointer, trial};
 use waraq_ui::value_drag::{DragModifier, DragModifiers, Slider};
-use egui::{Id, Key, Modifiers, Pos2, Rect, Vec2};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 const ROWS: [Rect; 2] =
     [Rect { min: Pos2::new(20.0, 20.0), max: Pos2::new(420.0, 90.0) }, Rect { min: Pos2::new(20.0, 120.0), max: Pos2::new(420.0, 190.0) }];

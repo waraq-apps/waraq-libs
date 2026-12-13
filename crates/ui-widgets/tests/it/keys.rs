@@ -1,15 +1,15 @@
 //! Which key roles take Delete: a command scope gets Delete from a focused button, while a deletable list and a text
 //! field keep it, and a collection that leaves its arrows to its owner lets the owner's arrow command run.
 
+use egui::{Key, Modifiers};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_ui::contract::{Bind, CommandSet, Commands as _, Show as _, ShowContainer as _};
 use waraq_ui::popover::Popover;
 use waraq_ui::runtime::commands::CommandScope;
 use waraq_ui::runtime::focus::Initial;
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui::text::TextField;
-use egui::{Key, Modifiers};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 /// The commands of the scope: Delete and a bare Down, both kept from the window's shortcuts while focus is inside.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, CommandSet)]

@@ -1,12 +1,12 @@
 //! [`GradientSwatch`]: a well that shows a gradient.
 
+use egui::{CornerRadius, Response, Vec2};
 use waraq_behavior::{CursorIcon, CursorPriority, Metrics, Sense};
 use waraq_ui::choice::SwatchMetrics;
 use waraq_ui::contract::{
     Access, Common, Component, Cx, DisabledLook, InBar, MeasureCx, Outcome, PaintUi, Pointer as _, PopupKind, Props as _, Role, Sizing,
 };
 use waraq_ui::style::{ComponentStyle, FocusLook, StyleColor, StyleCx};
-use egui::{CornerRadius, Response, Vec2};
 
 use waraq_color_ui::ui::gradient::{GradientRamp, GradientStops, Sampler, StopRows, default_sampler};
 

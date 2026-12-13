@@ -4,8 +4,8 @@
 
 use std::collections::HashSet;
 
-use waraq_theme::Srgba;
 use kurbo::{BezPath, CubicBez, Point, Vec2};
+use waraq_theme::Srgba;
 
 /// One point of a path: its anchor and its two direction handles, in document units. A handle at
 /// its anchor is retracted.

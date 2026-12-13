@@ -7,6 +7,7 @@ use std::rc::Rc;
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
+use egui::{Key, Modifiers};
 use waraq_keymap::Mods;
 use waraq_menu::{
     Alternate, Attempt, Backend, Builtin, Chord, ClipboardKeys, CommandRef, Dispatch, Event, Gate, ItemState, LayoutOptions, MenuBar, NativeMenu,
@@ -18,7 +19,6 @@ use waraq_ui::testing::input::key_press;
 use waraq_ui::testing::pointer::click;
 use waraq_ui::testing::{Frames, trial};
 use waraq_ui::text::SelectableText;
-use egui::{Key, Modifiers};
 
 use crate::sample::{chord, cmd, held, sample, typing};
 

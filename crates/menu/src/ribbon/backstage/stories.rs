@@ -1,13 +1,13 @@
 //! Stories of the File view.
 
 use super::{BackLook, BackstageEntry, BackstageEvent, BackstageView};
+use egui::Ui;
 use waraq_behavior::IconId;
 use waraq_ui::contract::{Show as _, ShowContainer as _};
 use waraq_ui::display::Text;
 use waraq_ui::layout_components::Stack;
 use waraq_ui::testing::focus::AccessActionKind;
 use waraq_ui::testing::{Drive, Fixture, StoryData, StoryOutput, stage, story};
-use egui::Ui;
 
 #[story(BackstageView<'static, u32>, covers = [Default], drive = Drive::Never)]
 fn backstage(ui: &mut Ui, data: &mut StoryData) -> StoryOutput {

@@ -23,14 +23,14 @@ use crate::runtime::memory::{MemoryStage, sub};
 use crate::runtime::{focus, keys, layout_memory, lazy, overlay, wheel};
 use crate::style::auto_scroll_mark_look;
 use crate::style::{ComponentStyle as _, FocusLook, StyleCx, SurfaceKind, UiTokens, scroll_bar_look, surface_style};
+use egui::{Context, Id, Pos2, Rect, Ui, UiBuilder, Vec2};
+use std::rc::Rc;
+use std::sync::Arc;
 use waraq_behavior::{
     Axis, Buttons, CancelReason, EditEvent, Intent, ItemLayout, MiddleButton, MiddleScroll, Mixed, MoveMods, NavMove, PointerButton, PressPhase,
     Proposal, ScrollPos, ScrollSpan, SelectionModel, Sense, WheelRoom, WheelTaker,
 };
 use waraq_keymap::Chord;
-use egui::{Context, Id, Pos2, Rect, Ui, UiBuilder, Vec2};
-use std::rc::Rc;
-use std::sync::Arc;
 
 impl<C: Collection> ShapeHooks<C> for ItemsHooks<'_, '_, C> {
     fn shape(&self) -> ShapeKind {

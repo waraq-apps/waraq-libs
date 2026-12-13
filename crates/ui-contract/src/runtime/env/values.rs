@@ -1,10 +1,10 @@
 //! The library values the env carries: scale, motion policy, arena id and the component set.
 
 use super::EnvValue;
-use waraq_behavior::{ColumnKey, MotionMode};
-use waraq_theme::MotionTokens;
 use egui::Id;
 use std::hash::Hash;
+use waraq_behavior::{ColumnKey, MotionMode};
+use waraq_theme::MotionTokens;
 
 /// The interface scale: pixels per point.
 #[derive(Clone, Copy, Debug, PartialEq)]

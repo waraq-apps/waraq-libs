@@ -16,10 +16,10 @@ use crate::primitives::{ContentPainterCx, Revision, Rule};
 use crate::runtime::env::Label;
 use crate::runtime::memory::Remember as _;
 use crate::style::{ComponentStyle, RuleLook, RuleWidth, StyleCx};
-use waraq_behavior::kurbo::Point;
-use waraq_behavior::{CanvasView, Input, Metrics};
 use egui::{Color32, ColorImage, Response, Shape};
 use std::sync::Arc;
+use waraq_behavior::kurbo::Point;
+use waraq_behavior::{CanvasView, Input, Metrics};
 
 /// One grid line piece in document pixels, axis-aligned, with its colour.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

@@ -11,9 +11,9 @@ use crate::h264::decode::picture::{Frame, FrameRef, MbKind, MbState, Planes, Ref
 use crate::h264::decode::slice::{SliceHeader, SliceType};
 use crate::h264::decode::tables::{BLK4_XY, QPC_TABLE, RASTER_TO_BLK4, ZIGZAG4, ZIGZAG8};
 use crate::h264::decode::transform::{self, Dequant, LevelScale};
-use waraq_media::bitstream::BitReader;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
+use waraq_media::bitstream::BitReader;
 
 /// Per-slice data kept with the picture (deblocking, motion field export).
 #[derive(Clone, Debug, Default)]

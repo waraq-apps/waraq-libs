@@ -1,5 +1,9 @@
 //! Dock columns: room sharing between groups, and a dock side's total width shared between its columns.
 
+use egui::{Modifiers, Pos2, Rect, Ui, Vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
+use std::sync::Arc;
 use waraq_behavior::Axis;
 use waraq_behavior::dock::{Action, Column, DockEdge, Floating, Group, Layout, Node, Permissions, SplitSize, Workspace, node_at};
 use waraq_theme::{AppSizes, SizeValue};
@@ -12,10 +16,6 @@ use waraq_ui::docking::{
 use waraq_ui::patterns::dock::DockArea;
 use waraq_ui::runtime::env::{Direction, RootEnv};
 use waraq_ui::testing::{Fixture, pointer, trial};
-use egui::{Modifiers, Pos2, Rect, Ui, Vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
-use std::sync::Arc;
 
 const STRIP: f32 = 20.0;
 const MIN: f32 = 60.0;

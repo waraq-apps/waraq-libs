@@ -10,9 +10,9 @@ use crate::form::Field;
 use crate::layout_components::Row;
 use crate::runtime::env::{Env, UnitKind};
 use crate::text::{InvalidZoom, NumberField, ZoomField};
+use egui::{Response, Ui};
 use waraq_behavior::geometry::crop::normalized_angle;
 use waraq_behavior::{CanvasView, EditEvents, IconId, Mixed};
-use egui::{Response, Ui};
 
 /// What the navigate bar reports.
 #[derive(Debug)]

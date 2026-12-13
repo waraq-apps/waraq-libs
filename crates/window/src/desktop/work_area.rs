@@ -6,8 +6,8 @@
 //! window's content rect then run under the taskbar: [`visible_part`] is the content rect cut to
 //! the monitor less that room.
 
-use waraq_behavior::{Monitor, placement::monitor_of};
 use egui::{Rect, Vec2, ViewportInfo, pos2, vec2};
+use waraq_behavior::{Monitor, placement::monitor_of};
 
 /// Room kept free at the monitor's bottom edge for a taskbar or Dock egui can't see (the Windows
 /// taskbar is 40–48 pt tall; a bottom Dock about as much).

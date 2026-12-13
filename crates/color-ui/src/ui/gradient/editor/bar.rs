@@ -3,6 +3,7 @@
 
 use std::marker::PhantomData;
 
+use egui::{Color32, CornerRadius, Pos2, Rect, Response, Vec2, pos2, vec2};
 use waraq_behavior::part::PartRef;
 use waraq_behavior::{
     Axis, CursorIcon, Granularity, HitLevel, HitPriority, Intent, Metrics, NavShape, PartKey, PointerButton, PressPhase, Roving, Sense,
@@ -18,7 +19,6 @@ use waraq_ui::runtime::commands::FireSource;
 use waraq_ui::runtime::env::Units;
 use waraq_ui::runtime::focus::{ActivateKeys, FocusShape, KeyUse};
 use waraq_ui::style::{ComponentStyle, DataColor, Flags, FocusLook, StyleColor, StyleCx};
-use egui::{Color32, CornerRadius, Pos2, Rect, Response, Vec2, pos2, vec2};
 
 use crate::gradient::stops::{self, STOP_STEP, STOP_STEP_FAR, Sampler, StopRules, default_sampler, location, locations, midpoint, midpoint_at};
 use crate::gradient::{GradientStops, StopRow, StopRows};

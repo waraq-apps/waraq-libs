@@ -1,11 +1,11 @@
 //! The components index (`docs/components-index.md`) is what the registrations give, and the level tables name only
 //! registered types.
 
+use std::path::Path;
 use waraq_ui::contract::stale_table_rows;
 use waraq_ui::testing::index::components_index;
 use waraq_ui::testing::library_registrations;
 use waraq_ui::testing::trial;
-use std::path::Path;
 
 #[trial]
 fn the_committed_components_index_is_what_the_registrations_give() {

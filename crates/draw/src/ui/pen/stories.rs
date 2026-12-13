@@ -1,9 +1,9 @@
 //! Stories of the Path Options popover.
 
 use super::{PathOptionsPopover, PathOptionsSettings};
+use egui::Ui;
 use waraq_theme::Srgba;
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
 
 /// The colour the popover's swatch shows while the settings hold none.
 fn line_color() -> Srgba {

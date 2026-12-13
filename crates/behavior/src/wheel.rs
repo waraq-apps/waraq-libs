@@ -51,8 +51,8 @@ impl WheelSource {
 }
 
 use crate::Sense;
-use waraq_keymap::Mods;
 use emath::{Pos2, Rect, Vec2};
+use waraq_keymap::Mods;
 
 /// One wheel event, or the sum of one pass's, as a taker reads it with `take_wheel`.
 #[derive(Clone, Copy, Debug, PartialEq)]

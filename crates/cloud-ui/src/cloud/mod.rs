@@ -37,9 +37,9 @@ use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::mpsc::{Receiver, Sender, channel};
 use std::time::Duration;
 
-use waraq_cloud::{Capability, Entry, EntryKind};
 use egui::{Align2, Rect, RichText, Sense, Stroke, Ui, pos2, vec2};
 use serde_json::{Value as Json, json};
+use waraq_cloud::{Capability, Entry, EntryKind};
 
 mod app;
 mod backend;

@@ -5,6 +5,7 @@
 //! header strip, the row headers, the corner, the header edges, the fill handle and the range border are the grid's own
 //! parts and paint.
 
+use egui::{Rect, Response, Vec2};
 pub use waraq_behavior::{CellAdvance, CellAt, CellDirection, CellRange, CellSelection, CellSpace, LineIndex, Positions, SHEET_ZOOM};
 use waraq_behavior::{DisplayOrder, EditEvent, Insets, ItemSource, Metrics, Mixed, ScrollPos, SheetLayout};
 use waraq_ui::contract::{
@@ -14,7 +15,6 @@ use waraq_ui::contract::{
 use waraq_ui::runtime::env::Label;
 use waraq_ui::runtime::focus::{EndKey, KeepKeys, KeyUse};
 use waraq_ui::style::{ComponentStyle, Stateful, StyleColor, StyleCx, SurfaceLook};
-use egui::{Rect, Response, Vec2};
 
 use super::filter::FilterButtonEvent;
 use super::outline::{OutlineAction, OutlineAxis};

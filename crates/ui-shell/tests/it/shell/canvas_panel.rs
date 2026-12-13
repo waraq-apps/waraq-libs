@@ -1,6 +1,8 @@
 //! `CanvasPanel`: a double click on the empty document area is the panel's `empty_double` (the host opens a file);
 //! over a document whose canvas takes the press, it is never reported. The tab strip is as high as its tabs.
 
+use egui::{Event, Rect, Response, Vec2};
+use std::sync::Arc;
 use waraq_behavior::{HitLevel, HitPriority, PartKey, Sense};
 use waraq_theme::{AppSizes, SizeValue};
 use waraq_ui::contract::{Common, Component, Cx, MeasureCx, PartsCx, Role, Show as _};
@@ -11,8 +13,6 @@ use waraq_ui::testing::pointer::{moved, press, release};
 use waraq_ui::testing::trial;
 use waraq_ui_test_kit::contract::PlainStyle;
 use waraq_ui_test_kit::windows::Windows;
-use egui::{Event, Rect, Response, Vec2};
-use std::sync::Arc;
 
 const BACKGROUND: PartKey = PartKey::new("background");
 

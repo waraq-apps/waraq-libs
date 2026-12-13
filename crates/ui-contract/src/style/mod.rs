@@ -15,12 +15,6 @@ pub(crate) mod text_measure;
 mod tokens;
 
 pub use cache::{Accepted, accepted_variant};
-pub use waraq_behavior::{ControlMetrics, Insets, Metrics};
-#[doc(hidden)]
-pub use waraq_theme::GroupValues;
-pub use waraq_theme::LetterCase;
-pub use waraq_theme::{FlagMask, Flags, Mix, Resolve, State, StateMix, Stateful, States, TokenGroup, Tokens, TypeRole, Variant};
-pub use waraq_ui_macros::{ComponentStyle, TokenGroup};
 pub(crate) use cx::control_metrics;
 pub use cx::{GlyphRole, StyleCx, VariantParts};
 pub use key::{EnvKey, Ink, StyleKey};
@@ -40,6 +34,12 @@ pub use surface::{BandFill, SurfaceEdge, SurfaceStyle};
 pub use surround::SurroundLook;
 pub use tokens::UiTokens;
 pub(crate) use tokens::log_once;
+pub use waraq_behavior::{ControlMetrics, Insets, Metrics};
+#[doc(hidden)]
+pub use waraq_theme::GroupValues;
+pub use waraq_theme::LetterCase;
+pub use waraq_theme::{FlagMask, Flags, Mix, Resolve, State, StateMix, Stateful, States, TokenGroup, Tokens, TypeRole, Variant};
+pub use waraq_ui_macros::{ComponentStyle, TokenGroup};
 
 #[doc(hidden)]
 pub use cache::resolve_style;

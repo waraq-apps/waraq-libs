@@ -22,15 +22,15 @@ pub(crate) mod stacked;
 pub(crate) mod tooltip;
 
 use self::kit::{Dial, Field, Seen, Wide};
+use egui::{Pos2, Rect, Ui, Vec2};
+use std::cell::RefCell;
+use std::sync::Arc;
 use waraq_host::target::ShellInfo;
 use waraq_ui::contract::{Props as _, Show as _, ShowContainer as _, SideLabel};
 use waraq_ui::runtime::InstallSpec;
 use waraq_ui::testing::pointer::{moved, press};
 use waraq_ui::testing::windows::FakeSystem;
 use waraq_ui::testing::{Frames, trial};
-use egui::{Pos2, Rect, Ui, Vec2};
-use std::cell::RefCell;
-use std::sync::Arc;
 
 /// The label drag of the scrub trial, in points.
 const DRAG: f32 = 30.0;

@@ -2,6 +2,8 @@
 
 use super::options::{CropLength, FIELD_MAX, LENGTH_MIN, ResolutionUnit, trim_number};
 use super::{CropBarWords, CropDocument, CropSizeFields};
+use egui::Ui;
+use std::ops::RangeInclusive;
 use waraq_behavior::{IconId, NumberCodec};
 use waraq_ui::buttons::IconButton;
 use waraq_ui::contract::{Bind, Entry, Props as _, Show as _, ShowContainer as _, clicked};
@@ -9,8 +11,6 @@ use waraq_ui::form::Field;
 use waraq_ui::pickers::Select;
 use waraq_ui::runtime::env::{LengthUnits, UnitKind, Units};
 use waraq_ui::text::{NumberField, RangeAlert};
-use egui::Ui;
-use std::ops::RangeInclusive;
 
 /// Pixels per inch in one pixel per centimetre: 1 px/cm is 2.54 px/in.
 const CM_PER_INCH: f64 = 2.54;

@@ -2,13 +2,13 @@
 //! rectangular Marquee.
 
 use super::model::{Document, LayerMove, MarqueeDrag};
+use egui::Pos2;
 use waraq_behavior::geometry::{ConstrainStyle, Directions, MoveGesture, MoveValue};
 use waraq_behavior::kurbo::{Point, Rect as DocRect};
 use waraq_behavior::{CancelReason, Cursor, CursorIcon};
 use waraq_ui::canvas::{CanvasTool, HandTool, Momentary, NavigationOptions, ToolAction, ToolContext, ToolKey, ToolPath, ToolPointer, ZoomTool};
 use waraq_ui::primitives::Draw;
 use waraq_ui::runtime::env::Label;
-use egui::Pos2;
 
 /// The tools the canvas runs for the rail's Hand and Zoom, and the momentary pair of both.
 #[derive(Clone, Debug)]

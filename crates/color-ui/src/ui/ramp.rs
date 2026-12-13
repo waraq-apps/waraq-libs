@@ -1,6 +1,9 @@
 //! [`ColorRamp`]: the bar under a colour panel's slider rows, with white and black boxes at its end.
 
 use super::channels::primary;
+use egui::{Color32, CornerRadius, Mesh, Pos2, Rect, Response, Vec2, pos2};
+use std::hash::{DefaultHasher, Hash, Hasher};
+use std::sync::Arc;
 use waraq_behavior::{Axis, Metrics, NavMove, PartKey, PressPhase, Sense};
 use waraq_cms::convert::CmykConverter;
 use waraq_theme::{Hsb, Srgba};
@@ -14,9 +17,6 @@ use waraq_ui::runtime::commands::FireSource;
 use waraq_ui::runtime::env::Label;
 use waraq_ui::runtime::focus::{KeepKeys, KeyUse};
 use waraq_ui::style::{ComponentStyle, DataColor, FocusLook, MarkerLook, StyleColor, StyleCx};
-use egui::{Color32, CornerRadius, Mesh, Pos2, Rect, Response, Vec2, pos2};
-use std::hash::{DefaultHasher, Hash, Hasher};
-use std::sync::Arc;
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

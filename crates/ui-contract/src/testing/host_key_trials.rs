@@ -20,11 +20,11 @@ use crate::testing::input::{key_press, key_reached, slop};
 use crate::testing::pointer::{self, moved, press, release};
 use crate::testing::sensing::{self, ProbeRoot};
 use crate::testing::{Frames, trial};
-use waraq_behavior::{EditCommand, EditorInput, Input, Intent, Metrics, Sense};
 use egui::{Event, Id, ImeEvent, Key, Modifiers, Pos2, Rect, Response, Ui, ViewportId};
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 use std::sync::Arc;
+use waraq_behavior::{EditCommand, EditorInput, Input, Intent, Metrics, Sense};
 
 fn field() -> Id {
     named_id("host field")

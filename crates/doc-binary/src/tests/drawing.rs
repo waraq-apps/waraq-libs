@@ -1,10 +1,10 @@
 //! Pictures and drawings: OfficeArt records ([MS-ODRAW]) hand-built for these tests from the
 //! specification, with tiny pictures generated in code. No file produced by Word is used.
 
+use proptest::prelude::*;
 use waraq_wordmodel::fill::Fill;
 use waraq_wordmodel::para::{Anchor, InlineObject, ShapeKind, Wrap};
 use waraq_wordmodel::props::Rgb;
-use proptest::prelude::*;
 
 use super::{StructSpec, grpprl, plc, read, struct_doc, structured_spec};
 use crate::officeart;

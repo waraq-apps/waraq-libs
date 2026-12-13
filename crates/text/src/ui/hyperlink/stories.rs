@@ -1,11 +1,11 @@
 //! Stories of `HyperlinkDialog`.
 
 use super::{CurrentLink, HyperlinkDialog, HyperlinkParts, LinkPlace, LinkPlaceGroup};
+use egui::Ui;
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{Show as _, clicked};
 use waraq_ui::dialog::stories::hosted;
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
 
 #[story(HyperlinkDialog, covers = [], drive = Drive::Never)]
 fn hyperlink_dialog_new_web_link(ui: &mut Ui, data: &mut StoryData) -> StoryOutput {

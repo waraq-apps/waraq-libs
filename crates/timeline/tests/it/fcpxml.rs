@@ -3,6 +3,9 @@
 
 use super::support;
 
+use proptest::prelude::*;
+#[allow(clippy::wildcard_imports, reason = "tests use most of the module under test and its helpers")]
+use support::*;
 use waraq_timeline::interchange::{
     BinEntry, ClipId, ItemId, ItemKind, Keyframe, Label, Marker, MarkerId, MarkerKind, MediaRef, Param, ParamValue, Project, Sequence, TrackKind,
     TransitionAlign,
@@ -10,9 +13,6 @@ use waraq_timeline::interchange::{
 use waraq_timeline::{ExportOptions, FcpxmlVersion, Format, Report, detect_text as detect};
 use waraq_timeline::{FrameRate, TICKS_PER_SECOND, Tick};
 use waraq_ui::testing::trial;
-use proptest::prelude::*;
-#[allow(clippy::wildcard_imports, reason = "tests use most of the module under test and its helpers")]
-use support::*;
 
 /// Frame `n` at 23.976 as an FCPXML time, offset by `base` frames.
 fn ft(n: i64) -> String {

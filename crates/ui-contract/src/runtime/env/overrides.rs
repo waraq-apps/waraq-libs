@@ -6,11 +6,11 @@ use super::host_words::overlaid_words;
 use super::tokens::{same_def, tokens_for};
 use super::{Env, Restore, Scoped};
 use crate::runtime::egui::child;
+use egui::{Context, Rect, Ui, UiBuilder};
+use std::sync::Arc;
 use waraq_behavior::MotionMode;
 use waraq_i18n::{Direction, WordRows, Words};
 use waraq_theme::{Contrast, ControlSize, Mode, Size, ThemeDef};
-use egui::{Context, Rect, Ui, UiBuilder};
-use std::sync::Arc;
 
 /// Token-changing values for a container: the container itself (its surface, header, rules, scroll bars, pads and
 /// focus ring), its regions and body, and every layer opened from them resolve their tokens from another theme

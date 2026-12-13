@@ -7,10 +7,10 @@ use crate::contract::{Gap, Props as _, Show as _};
 use crate::menu::PanelRow;
 use crate::runtime::commands::{CommandRef, EditCommands};
 use crate::testing::{Drive, Fixture, StoryData, StoryOutput, story};
+use egui::Ui;
 use waraq_behavior::IconId;
 use waraq_behavior::kurbo::{Point, Vec2};
 use waraq_behavior::overlay::{Align, Side};
-use egui::Ui;
 
 /// The corners of a crop frame turned by a few degrees about the document's middle: the Crop tool hangs its bar from
 /// them, so the bar sits under the frame's lowest corner.

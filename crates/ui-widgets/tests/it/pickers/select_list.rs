@@ -2,6 +2,10 @@
 //! chooses it, and typing on the closed field opens the list on the first match. The keys the list takes are its own;
 //! a command or app shortcut it leaves runs and closes it.
 
+use egui::{Event, Key, Modifiers, Ui, Vec2};
+use std::cell::Cell;
+use std::rc::Rc;
+use std::sync::Arc;
 use waraq_host::{AppInfo, Host};
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::overlay::close_popups;
@@ -12,10 +16,6 @@ use waraq_ui::runtime::commands::Commands as _;
 use waraq_ui::testing::focus::key_release;
 use waraq_ui::testing::input::{key_press, text};
 use waraq_ui::testing::{Fixture, Story, StoryData, StoryOutput, trial};
-use egui::{Event, Key, Modifiers, Ui, Vec2};
-use std::cell::Cell;
-use std::rc::Rc;
-use std::sync::Arc;
 
 /// A select over One to Four.
 fn select(ui: &mut Ui, data: &mut StoryData) -> StoryOutput {
@@ -303,10 +303,10 @@ fn step_name<V>(event: &waraq_behavior::EditEvent<V>) -> &'static str {
 /// the row the keys previewed: the run commits once when the wheel stops, with nothing put back.
 #[trial]
 fn the_wheel_steps_the_open_select_a_line_an_entry_and_commits_when_it_stops() {
-    use waraq_behavior::GESTURE_GAP;
-    use waraq_ui::testing::pointer::{moved, wheel_lines};
     use std::cell::RefCell;
     use std::rc::Rc;
+    use waraq_behavior::GESTURE_GAP;
+    use waraq_ui::testing::pointer::{moved, wheel_lines};
     let value = Rc::new(RefCell::new(1u8));
     let steps: Rc<RefCell<Vec<&'static str>>> = Rc::default();
     let (held, seen) = (value.clone(), steps.clone());

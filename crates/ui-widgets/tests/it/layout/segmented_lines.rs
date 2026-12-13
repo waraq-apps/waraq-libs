@@ -1,6 +1,7 @@
 //! A segmented strip in a column narrower than its one line moves the segments that do not fit to the next line, so
 //! it stays inside the room; in a room it fits, and in a row or bar, it keeps one line.
 
+use egui::{Key, Modifiers, Rect, Vec2};
 use waraq_i18n::Direction;
 use waraq_ui::bars::{Bar, BarKind};
 use waraq_ui::buttons::Button;
@@ -8,7 +9,6 @@ use waraq_ui::choice::Segmented;
 use waraq_ui::contract::{Bind, Entry, Show as _, ShowContainer as _};
 use waraq_ui::layout_components::Row;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Key, Modifiers, Rect, Vec2};
 
 const MODES: [&str; 5] = ["New", "Add", "Subtract", "Intersect", "Exclude"];
 

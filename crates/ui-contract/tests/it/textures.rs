@@ -1,5 +1,10 @@
 //! A picture that failed to load is asked for again only when its revision changes.
 
+use egui::{Color32, ColorImage, Context};
+use std::any::Any;
+use std::cell::Cell;
+use std::sync::atomic::{AtomicUsize, Ordering};
+use std::sync::{Arc, Weak};
 use waraq_host::ManualJobs;
 use waraq_host::queue::Cancel;
 use waraq_ui::primitives::{
@@ -7,11 +12,6 @@ use waraq_ui::primitives::{
     ThumbRender, ThumbRequest, ThumbSource, ThumbnailOptions, Thumbnails,
 };
 use waraq_ui::testing::{Frames, trial};
-use egui::{Color32, ColorImage, Context};
-use std::any::Any;
-use std::cell::Cell;
-use std::sync::atomic::{AtomicUsize, Ordering};
-use std::sync::{Arc, Weak};
 
 /// The frames the failed revision is asked for after its failure is stored.
 const ASKED_AGAIN: usize = 4;

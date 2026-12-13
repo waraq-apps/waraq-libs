@@ -1,6 +1,8 @@
 //! Drop kinds: a list takes a drag that started elsewhere, of its declared payload type, onto a row or into a gap.
 
 use super::kit::{Dismissed, List, Row, Words};
+use egui::{Pos2, Rect, Ui, Vec2};
+use std::cell::RefCell;
 use waraq_ui::contract::{
     CollectionEvent, CollectionResponse, DropAt, DropKind, DropMark, DropPlace, ListDrag, PendingDrop, Props as _, SelectMode, ShowCollection as _,
 };
@@ -8,8 +10,6 @@ use waraq_ui::runtime::drag;
 use waraq_ui::testing::layout::in_region;
 use waraq_ui::testing::pointer::{moved, press, release};
 use waraq_ui::testing::{Frames, trial};
-use egui::{Pos2, Rect, Ui, Vec2};
-use std::cell::RefCell;
 
 const SIZE: Vec2 = Vec2::new(150.0, 100.0);
 
@@ -141,8 +141,8 @@ fn rows_from_another_list_drop_into_a_gap_only_where_a_kind_takes_them() {
 /// key moves.
 #[trial]
 fn a_lists_copy_keys_pick_the_key_that_copies_its_rows() {
-    use waraq_behavior::{CopyKeys, Cursor, CursorIcon};
     use egui::Modifiers;
+    use waraq_behavior::{CopyKeys, Cursor, CursorIcon};
     let ctrl = Modifiers::CTRL | Modifiers::COMMAND;
     let platform = if cfg!(target_os = "macos") { (Modifiers::ALT, ctrl) } else { (ctrl, Modifiers::ALT) };
     for (keys, copies, moves) in [(CopyKeys::Platform, platform.0, platform.1), (CopyKeys::Alt, Modifiers::ALT, ctrl)] {

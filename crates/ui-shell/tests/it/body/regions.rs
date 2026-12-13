@@ -1,5 +1,7 @@
 //! The regions of a body: a filling body placed from this pass's header and footer.
 
+use egui::{Pos2, Rect, Response, Ui, Vec2};
+use std::cell::RefCell;
 use waraq_behavior::Sense;
 use waraq_ui::contract::{
     BodyCx, Common, Component, Container, ContainerProps, Cx, FooterRegion, Gap, HeaderRegion, Role, ShowContainer as _, Sizing,
@@ -9,8 +11,6 @@ use waraq_ui::testing::layout::allocate;
 use waraq_ui::testing::{Frames, trial};
 use waraq_ui_test_kit::body::Slab;
 use waraq_ui_test_kit::contract::PlainStyle;
-use egui::{Pos2, Rect, Response, Ui, Vec2};
-use std::cell::RefCell;
 
 const AREA: Rect = Rect { min: Pos2::new(10.0, 10.0), max: Pos2::new(410.0, 210.0) };
 
@@ -133,9 +133,9 @@ fn a_footer_inset_keeps_the_footer_off_the_sides_and_the_foot() {
 /// a wrapping text there shows on one line while the line has room for it, between the header and the end region.
 #[trial]
 fn a_row_body_between_an_inline_header_and_an_end_region_measures_in_the_line_they_leave() {
+    use egui::UiBuilder;
     use waraq_ui::contract::{BodyLayout, EndRegion, Show as _};
     use waraq_ui::display::Text;
-    use egui::UiBuilder;
     const WORDS: &str = "File  Edit  Image";
     let props =
         ContainerProps::new().sizing(Sizing::FillWidth).layout(BodyLayout::row()).header(HeaderRegion::new().inline(true)).end(EndRegion::new());
@@ -301,8 +301,8 @@ fn an_end_region_with_a_rule_has_a_line_along_its_edge_toward_the_body() {
 /// and a rule is as wide in points at 2x as at 1x.
 #[trial]
 fn region_rules_take_their_own_band_at_every_scale() {
-    use waraq_ui::contract::EndRegion;
     use egui::Shape;
+    use waraq_ui::contract::EndRegion;
     let rules_at = |pixels_per_point: f32| {
         let props = ContainerProps::new()
             .sizing(Sizing::Fill)

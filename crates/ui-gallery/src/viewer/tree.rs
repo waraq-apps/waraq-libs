@@ -1,10 +1,10 @@
 //! The component tree: one group per level, the components of each under it, narrowed by the filter.
 
 use super::catalog::{ComponentInfo, fold_filter};
+use std::borrow::Cow;
 use waraq_behavior::{DisplayOrder, ItemSource};
 use waraq_ui::contract::{Level, Tracked};
 use waraq_ui::list::OpenSet;
-use std::borrow::Cow;
 
 /// The key of a tree row.
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, waraq_ui::contract::PlainData)]

@@ -6,6 +6,7 @@
 use std::cell::Cell;
 use std::rc::Rc;
 
+use egui::vec2;
 use waraq_host::target::{Os, WindowChrome};
 use waraq_menu::{CommandRef, MenuBar, MenuBarUi, Row, Target, from_items};
 use waraq_ui::contract::{Role, Show as _, ShowContainer as _, Tracked};
@@ -14,7 +15,6 @@ use waraq_ui::layout_components::Stack;
 use waraq_ui::runtime::env::WindowKey;
 use waraq_ui::shell::{AppShell, Caption, CaptionFamily, Captions, Frame, Title, TitleBar};
 use waraq_ui::testing::{Fixture, trial};
-use egui::vec2;
 
 const MENUS: [&str; 10] = ["File", "Edit", "Image", "Layer", "Type", "Select", "Filter", "View", "Window", "Help"];
 const PREFERRED: [(&str, char); 10] = [

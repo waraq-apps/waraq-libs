@@ -4,9 +4,9 @@
 
 use super::GroupHeads;
 use super::layout::{Slot, TailRow, TileGroup, group_spans, headers_through, outline_position, slot_at};
-use waraq_behavior::{ColumnKey, DisplayOrder, ItemSource, SizeHint};
 use std::borrow::Cow;
 use std::hash::{Hash, Hasher};
+use waraq_behavior::{ColumnKey, DisplayOrder, ItemSource, SizeHint};
 
 /// A group header as the outline holds it.
 struct Header<K> {

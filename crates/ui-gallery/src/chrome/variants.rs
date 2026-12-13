@@ -5,6 +5,7 @@ use super::card::Look;
 use super::overview::{Centre, Spec, SpecStory, apply, grid, on_background};
 use super::panels::{selected_of, target_story};
 use crate::viewer::{DIRECTIONS, MODES, SETS, VariantAxis, entry_of};
+use egui::Ui;
 use waraq_i18n::Direction;
 use waraq_theme::variant::Tone;
 use waraq_theme::{ControlSize, Mode, ModeChoice};
@@ -14,7 +15,6 @@ use waraq_ui::display::{Shade, Text};
 use waraq_ui::layout_components::Row;
 use waraq_ui::notices::Notice;
 use waraq_ui::style::TypeRole;
-use egui::Ui;
 
 /// The Variants view open in a centre tab: its axis, and the window's look, which the card that shows it now notes.
 #[derive(Clone, Copy, Debug, PartialEq, MemoProps)]

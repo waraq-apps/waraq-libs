@@ -3,6 +3,7 @@
 
 use super::channels::{finite, primary};
 use super::wheel::{hue_at, hue_direction, vertex};
+use egui::{Color32, Mesh, Pos2, Response, Vec2};
 use waraq_behavior::nav::{Arrows, NavShape, Roving};
 use waraq_behavior::{CancelReason, HitShape, Metrics, NavMove, PartKey, PointerButton, PressPhase, Sense};
 use waraq_theme::{ColorModel, HsbModel, ModelValues, Srgba};
@@ -14,7 +15,6 @@ use waraq_ui::primitives::{Marker, MarkerSize, PaintShape, StrokeWidth};
 use waraq_ui::runtime::env::Label;
 use waraq_ui::runtime::focus::{ActivateKeys, FocusShape, KeepKeys, KeyUse};
 use waraq_ui::style::{ComponentStyle, FocusLook, MarkerLook, StyleColor, StyleCx};
-use egui::{Color32, Mesh, Pos2, Response, Vec2};
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

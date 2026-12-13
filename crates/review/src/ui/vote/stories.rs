@@ -2,8 +2,8 @@
 
 use super::VotePill;
 use crate::collab::{CollabTransport, JoinState, Participant, ParticipantId, VoteScope, VoteSession};
-use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
 use egui::Ui;
+use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
 
 /// A session with at most one vote.
 struct Board(Option<VoteSession>);

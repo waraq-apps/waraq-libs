@@ -2,11 +2,11 @@
 
 use super::{HeaderColumns, TrackRow, TrackStack, Tracks};
 use crate::model::{TrackId, TrackInfo, TrackKind};
+use egui::Ui;
 use waraq_ui::contract::CollectionEvent;
 use waraq_ui::contract::ShowCollection as _;
 use waraq_ui::runtime::env::Env;
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
 
 fn track(id: u64, name: &str) -> TrackInfo<'_> {
     TrackInfo {

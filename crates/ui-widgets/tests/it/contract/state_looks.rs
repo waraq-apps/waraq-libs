@@ -1,12 +1,12 @@
 //! Hover and press looks: a part declared `state_layer` takes the theme's hover fill under the pointer, and a check
 //! indicator shows the press.
 
+use egui::{Rect, Shape, pos2, vec2};
+use std::cell::Cell;
 use waraq_ui::choice::{Checkbox, Rating};
 use waraq_ui::contract::{Bind, Props as _, Show as _};
 use waraq_ui::testing::layout::in_region;
 use waraq_ui::testing::{Frames, pointer, trial};
-use egui::{Rect, Shape, pos2, vec2};
-use std::cell::Cell;
 
 /// The filled rects inside `within`.
 fn plates(shapes: &[Shape], within: Rect) -> usize {

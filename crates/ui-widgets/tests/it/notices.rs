@@ -1,5 +1,8 @@
 //! Notices: the live region of an announced notice, a card's bullet lines and a centred notice's hosted content.
 
+use egui::{Id, Rect, Vec2};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_theme::variant::Tone;
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{Politeness, Props as _, Show as _};
@@ -9,9 +12,6 @@ use waraq_ui::runtime::memory::set_saved_value;
 use waraq_ui::testing::access::Declared;
 use waraq_ui::testing::focus::AccessActionKind;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Id, Rect, Vec2};
-use std::cell::Cell;
-use std::rc::Rc;
 
 /// An announced notice is a live region whose name follows its message, so a message that changes while it shows is
 /// announced again.

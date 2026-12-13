@@ -9,8 +9,8 @@ use crate::shell::{Caption, CaptionFamily, Captions, Frame, MacInset};
 use crate::shell::{Title, UnsavedMark};
 use crate::style::SurfaceKind;
 use crate::testing::{Drive, StoryData, StoryOutput, story};
-use waraq_window::Layout;
 use egui::Ui;
+use waraq_window::Layout;
 
 fn captions(family: CaptionFamily, left: &[Caption], right: &[Caption]) -> Frame {
     Frame::Integrated(Captions { family, layout: Layout { left: left.to_vec(), right: right.to_vec() } })

@@ -7,8 +7,8 @@ use crate::display::{Shade, Text};
 use crate::runtime::env::Env;
 use crate::style::TypeRole;
 use crate::testing::{Drive, StoryData, StoryOutput, story};
-use waraq_behavior::Flow;
 use egui::{Ui, UiBuilder};
+use waraq_behavior::Flow;
 
 /// The tools of the stories.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, waraq_ui_macros::CommandSet)]

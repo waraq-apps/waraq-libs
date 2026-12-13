@@ -2,8 +2,8 @@
 //! layer deletion that preserves geometry, and membership pruning on load
 //! (D-03/D-04/D-17/D-19, MODEL-07).
 
-use waraq_stencilwaraq_document::{DocError, Document, Layer, Operation, OperationKind, OperationSettings};
 use kurbo::BezPath;
+use waraq_stencilwaraq_document::{DocError, Document, Layer, Operation, OperationKind, OperationSettings};
 
 fn rect_path(x: f64, y: f64, w: f64, h: f64) -> BezPath {
     let mut p = BezPath::new();

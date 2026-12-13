@@ -1,8 +1,8 @@
 //! Original nested-picture controls. No native output or external assets are embedded.
+use std::{io::Write, sync::Arc};
 use waraq_wordmodel::para::{Anchor, CanvasStyle, Float, GroupChild, ShapeKind, Wrap};
 use waraq_wordmodel::props::Rgb;
 use waraq_wordmodel::{Document, InlineObject, Paragraph, PartKind, Pos, StoryRef, TextBody, para_block};
-use std::{io::Write, sync::Arc};
 
 // Original solid RGB(0,72,192), generated in code for these controls.
 const BLUE_PNG: &[u8] = &[

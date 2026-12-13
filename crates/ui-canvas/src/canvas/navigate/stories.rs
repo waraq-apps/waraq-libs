@@ -8,9 +8,9 @@ use crate::contract::{Bind, Show as _, ShowContainer as _, Validity};
 use crate::runtime::access::Role;
 use crate::runtime::env::Message;
 use crate::testing::{Drive, Fixture, StoryData, StoryOutput, pointer, story};
+use egui::{Rect, Ui, Vec2};
 use waraq_behavior::kurbo::Point;
 use waraq_behavior::{CanvasView, MiddleButton, Mixed};
-use egui::{Rect, Ui, Vec2};
 
 /// The angle the stories start at, in degrees.
 const TURNED: f64 = 30.0;

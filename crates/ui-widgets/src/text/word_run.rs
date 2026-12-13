@@ -10,10 +10,10 @@ use crate::contract::{
 use crate::primitives::{PaintShape, Span, TextRun};
 use crate::runtime::env::Label;
 use crate::style::{ComponentStyle, Flags, FocusLook, StyleColor, StyleCx, TextLook, TypeRole, UiTokens};
-use waraq_behavior::{Flow, Metrics, NavShape, PartKey, PartRef, Proposal, Roving, Sense, Value};
-use waraq_theme::{Rgba, Stateful, States};
 use egui::{CornerRadius, Rect, Response, Vec2, pos2, vec2};
 use std::ops::Deref;
+use waraq_behavior::{Flow, Metrics, NavShape, PartKey, PartRef, Proposal, Roving, Sense, Value};
+use waraq_theme::{Rgba, Stateful, States};
 
 /// A word of the run: its text on its fill.
 const WORD: PartKey = PartKey::new("word");

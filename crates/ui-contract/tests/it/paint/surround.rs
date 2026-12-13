@@ -1,12 +1,12 @@
 //! The canvas surround: a theme's pattern draws the dot texture over the fill; a theme without one, or the preference
 //! turned off, draws the fill alone and makes no texture (#4542).
 
+use egui::{CornerRadius, Rect, Shape, TextureId, pos2, vec2};
+use std::sync::Arc;
 use waraq_theme::{Contrast, Mode, Rgba, Size};
 use waraq_ui::primitives::{CheckerArea, paint_surround};
 use waraq_ui::style::{SurroundLook, UiTokens};
 use waraq_ui::testing::{Frames, trial};
-use egui::{CornerRadius, Rect, Shape, TextureId, pos2, vec2};
-use std::sync::Arc;
 
 /// `base` with its canvas pattern set to `pattern`, or to the canvas fill for none.
 fn with_pattern(base: &UiTokens, pattern: Option<Rgba>) -> UiTokens {

@@ -1,0 +1,41 @@
+[package]
+name = "waraq-layers"
+description = "The Layers panel for Waraq apps over the app's layer tree: rows, thumbnails, blend and lock rows, the filter bar and the panel options."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[lib]
+# Every test lives in the `it` integration binary, so `cargo test` builds the library once.
+test = false
+
+[lints]
+workspace = true
+
+# UI-only: egui and waraq-ui are plain dependencies, so there is no `ui` feature.
+[features]
+suite = ["screen-testing", "waraq-ui/suite"]
+default = []
+# The test kit and `mock` helpers.
+screen-testing = ["waraq-ui/testing"]
+
+[dependencies]
+waraq-behavior = { workspace = true }
+waraq-i18n = { workspace = true }
+waraq-keymap = { workspace = true }
+waraq-theme = { workspace = true }
+waraq-ui = { workspace = true }
+egui = { workspace = true }
+serde = { workspace = true }
+
+[dev-dependencies]
+egui = { workspace = true }
+serde_json = { workspace = true }
+
+[[test]]
+name = "it"
+path = "tests/it/main.rs"
+harness = false
+required-features = ["suite"]

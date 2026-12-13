@@ -1,0 +1,81 @@
+# API map of the "Channels panel" family: old path to new path and setter renames.
+# Filled in by the family track; the codemods and the app scan read it.
+
+family = "Channels panel"
+new_module = "waraq_imaging::ui::channels"
+
+[[type]]
+name = "ChannelsPanel"
+old = "waraq_imaging::ui::channels::ChannelsPanel"
+new = "waraq_imaging::ui::channels::ChannelsPanel"
+status = "replaced"
+note = "A pattern on a `Stack`: a `List` of layer-form rows over the app's `ChannelRow`s and a `FooterBar`. `ChannelsPanel::new(&rows)`; the thumbnails, the size and the rename request are props."
+
+[[type]]
+name = "ChannelsLabels"
+old = "waraq_imaging::ui::channels::ChannelsLabels"
+new = ""
+status = "removed"
+
+[[type]]
+name = "ChannelsWords"
+old = ""
+new = "waraq_imaging::ui::channels::ChannelsWords"
+status = "replaced"
+note = "Ids move from `channels.*` to `channelsPanel.*`."
+
+[[type]]
+name = "ChannelsStyle"
+old = "waraq_imaging::ui::channels::ChannelsStyle"
+new = ""
+status = "removed"
+note = "Sizes come from `ThumbSize` and the row form."
+
+[[type]]
+name = "ChannelsCommand"
+old = "waraq_imaging::ui::channels::ChannelsCommand"
+new = ""
+status = "removed"
+
+[[type]]
+name = "ChannelsCommands"
+old = ""
+new = "waraq_imaging::ui::channels::ChannelsCommands"
+status = "replaced"
+note = "A `CommandSet`; the overlay colours and opacities are commands of it (`overlay_color`, `overlay_opacity`)."
+
+[[type]]
+name = "ChannelsEvent"
+old = "waraq_imaging::ui::channels::ChannelsEvent"
+new = "waraq_imaging::ui::channels::ChannelsEvent"
+status = "same"
+note = "`Visibility` carries a `waraq_ui::contract::SweepStep<K>` (`Flip` and `Restore`; Alt is ignored); `Reorder` carries a `ReorderMove`; `Footer` carries the modifiers; `Command` carries a `ChannelsCommands`."
+
+[[type]]
+name = "ChannelsOutput"
+old = "waraq_imaging::ui::channels::ChannelsOutput"
+new = "waraq_imaging::ui::channels::ChannelsOutput"
+status = "same"
+note = "Now an `Outcome`."
+
+[[type]]
+name = "ChannelRow"
+old = "waraq_imaging::ui::channels::ChannelRow"
+new = "waraq_imaging::ui::channels::ChannelRow"
+status = "same"
+note = "Unchanged."
+
+[[type]]
+name = "ChannelKind"
+old = "waraq_imaging::ui::channels::ChannelKind"
+new = "waraq_imaging::ui::channels::ChannelKind"
+status = "same"
+note = "Unchanged."
+
+[[type]]
+name = "ChannelsFooterButton"
+old = "waraq_imaging::ui::channels::ChannelsFooterButton"
+new = "waraq_imaging::ui::channels::ChannelsFooterButton"
+status = "same"
+note = "Unchanged."
+

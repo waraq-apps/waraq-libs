@@ -1,0 +1,30 @@
+[package]
+name = "waraq-media-source"
+description = "Compositor MediaSource trait and a pluggable open_bytes / open_reader registry"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+y4m = ["dep:waraq-y4m"]
+
+[dependencies]
+waraq-audio = { workspace = true }
+waraq-color = { workspace = true }
+waraq-frame = { workspace = true }
+waraq-media = { workspace = true }
+waraq-time = { workspace = true }
+waraq-video = { workspace = true }
+waraq-y4m = { workspace = true, optional = true }
+serde = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+# FFV1 round trips for the decoded-picture conversion's tests.
+waraq-video = { workspace = true, features = ["ffv1"] }
+serde_json = { workspace = true }

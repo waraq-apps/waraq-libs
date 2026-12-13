@@ -1,0 +1,60 @@
+[package]
+name = "waraq-ui-widgets"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+description = "Components of the waraq UI library: buttons, choices, fields, lists, menus, pickers, tabs, tables and bars"
+
+[lib]
+# Every test lives in the `it` integration binary.
+test = false
+
+[lints]
+workspace = true
+
+# Files of other crates that this crate's build or tests read. CI selects this crate's tests
+# when one of them changes (waraq-common-actions' select-platforms).
+[package.metadata.waraq]
+reads = [
+    "crates/ui-contract/tests/fonts/NotoSansArabic-test.ttf",
+    "crates/font-subset/tests/data/abel/Abel-Regular.ttf",
+]
+
+[features]
+suite = ["testing", "waraq-ui-contract/suite"]
+default = []
+# `waraq_ui::testing` with the story helpers that show components.
+testing = ["waraq-ui-contract/testing"]
+
+[dependencies]
+waraq-ui-contract = { workspace = true }
+waraq-behavior = { workspace = true }
+waraq-keymap = { workspace = true, features = ["egui"] }
+waraq-theme = { workspace = true }
+waraq-ui-macros = { workspace = true }
+egui = { workspace = true }
+waraq-host = { workspace = true }
+waraq-i18n = { workspace = true, features = ["collate"] }
+smallvec = { workspace = true }
+serde = { workspace = true }
+# Picture rasterising: the bounded usvg/resvg stack every Waraq app shares, without text or raster images.
+waraq-svg = { workspace = true, features = ["draw"] }
+# A picture whose SVG is refused says why once, as the icon set does.
+log = { workspace = true }
+
+[dev-dependencies]
+waraq-ui-widgets = { path = ".", features = ["suite"] }
+waraq-behavior = { workspace = true }
+waraq-host = { workspace = true }
+waraq-i18n = { workspace = true, features = ["collate"] }
+waraq-keymap = { workspace = true, features = ["egui"] }
+waraq-theme = { workspace = true }
+waraq-ui-test-kit = { workspace = true, features = ["suite"] }
+egui = { workspace = true }
+
+[[test]]
+name = "it"
+path = "tests/it/main.rs"
+harness = false

@@ -1,11 +1,11 @@
 //! The size the preferences window opens at.
 
+use egui::{Rect, Ui, Vec2, vec2};
 use waraq_ui::contract::{Bind, Role};
 use waraq_ui::patterns::preferences::{
     MIN_SIZE, PageSpec, PrefValue, PreferencesDraft, PreferencesModel, PreferencesState, PreferencesWindow, RowKind, RowSpec,
 };
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Rect, Ui, Vec2, vec2};
 
 struct Model;
 

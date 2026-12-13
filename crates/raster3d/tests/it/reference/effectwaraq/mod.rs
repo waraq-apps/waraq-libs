@@ -13,8 +13,8 @@ pub mod shade;
 
 use rayon::prelude::*;
 
-use waraq_raster3d::Scene;
 use raster::Target;
+use waraq_raster3d::Scene;
 
 pub struct Image {
     pub width: u32,

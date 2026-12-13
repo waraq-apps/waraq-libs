@@ -3,13 +3,13 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
+use egui::Vec2;
 use waraq_imaging::layer_style::{EffectId, EffectInstance, EffectKind, LayerStyle, LayerStyleDraft, LayerStylePage, StyleParams};
 use waraq_imaging::ui::layer_style::HostedLayerStyle;
 use waraq_ui::contract::{Entry, Role};
 use waraq_ui::dialog::{DialogHost, DialogResult};
 use waraq_ui::testing::access::name;
 use waraq_ui::testing::{Fixture, Target, trial};
-use egui::Vec2;
 
 fn mode(label: &str) -> Entry<String> {
     Entry::new(label.to_owned(), label.to_owned())

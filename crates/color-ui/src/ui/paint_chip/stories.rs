@@ -1,6 +1,7 @@
 //! Stories of the paint chip and the paint list.
 
 use super::{GradientPreview, ImagePreview, Paint, PaintChip, PaintChipSize, PaintLink, PaintLinkKind, PaintList, PaintListOptions, PaintRow};
+use egui::Ui;
 use waraq_behavior::Mixed;
 use waraq_theme::Srgba;
 use waraq_ui::buttons::PopupMark;
@@ -12,7 +13,6 @@ use waraq_ui::patterns::presets::PresetState;
 use waraq_ui::primitives::FacePaint;
 use waraq_ui::runtime::env::Message;
 use waraq_ui::testing::{Drive, Fixture, StoryData, StoryOutput, story};
-use egui::Ui;
 
 use crate::palette::{SwatchColor, SwatchEntry, SwatchGroup};
 use crate::ui::SwatchKey;

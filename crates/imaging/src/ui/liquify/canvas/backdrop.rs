@@ -1,9 +1,9 @@
 //! The backdrop layering, the layered image and the freeze mask source.
 
+use egui::{Color32, ColorImage};
 use waraq_behavior::PixelSize;
 use waraq_ui::canvas::{PixelRect, RasterSource};
 use waraq_ui::primitives::Revision;
-use egui::{Color32, ColorImage};
 
 use crate::ui::liquify::session::BackdropMode;
 

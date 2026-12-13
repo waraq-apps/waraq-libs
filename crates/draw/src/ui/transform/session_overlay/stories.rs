@@ -2,6 +2,7 @@
 
 use super::{TransformOverlay, TransformTool};
 use crate::ui::transform::{Interpolation, TransformBar, TransformEdit, TransformPhase, TransformRequest, TransformSession, TransformSettings};
+use egui::{Color32, Ui};
 use waraq_behavior::CanvasView;
 use waraq_behavior::geometry::quad::BoxState;
 use waraq_behavior::kurbo::{Line, Rect as DocRect};
@@ -11,7 +12,6 @@ use waraq_ui::runtime::env::Env;
 use waraq_ui::runtime::pointer;
 use waraq_ui::testing::canvas_story::{OUTLINE, StoryDocument, StoryPicture, StoryShape, accent, paint_shapes};
 use waraq_ui::testing::{EditKind, StoryData, StoryHost, StoryOutput, ToolStory, story, story_tool, tool_story};
-use egui::{Color32, Ui};
 
 waraq_ui::words! {
     /// The status line of the transform session story.

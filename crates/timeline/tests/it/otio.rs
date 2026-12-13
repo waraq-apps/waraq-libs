@@ -3,6 +3,9 @@
 
 use super::support;
 
+use proptest::prelude::*;
+#[allow(clippy::wildcard_imports, reason = "tests use most of the module under test and its helpers")]
+use support::*;
 use waraq_timeline::interchange::{
     AudioChannels, ClipId, Generator, ItemId, Keyframe, Label, Marker, MarkerId, MarkerKind, MediaRef, Param, ParamValue, Project, TrackKind,
     TransitionAlign,
@@ -10,9 +13,6 @@ use waraq_timeline::interchange::{
 use waraq_timeline::{ExportOptions, Format, detect_text as detect};
 use waraq_timeline::{FrameRate, TICKS_PER_SECOND, Tick};
 use waraq_ui::testing::trial;
-use proptest::prelude::*;
-#[allow(clippy::wildcard_imports, reason = "tests use most of the module under test and its helpers")]
-use support::*;
 
 fn rt(v: f64, rate: f64) -> String {
     format!(r#"{{"OTIO_SCHEMA": "RationalTime.1", "rate": {rate}, "value": {v}}}"#)

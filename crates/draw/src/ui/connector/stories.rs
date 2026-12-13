@@ -1,6 +1,8 @@
 //! Stories of the Connector tool, run live over three boxes, of its routes between every pair of sides, and of the
 //! connector handles and the connector bar.
 
+use egui::{Color32, Ui, vec2};
+use std::hash::{DefaultHasher, Hash as _, Hasher as _};
 use waraq_behavior::kurbo::{BezPath, Point, Rect, Size, Vec2};
 use waraq_behavior::{CanvasView, EditEvent, Mixed};
 use waraq_ui::bars::{Bar, BarKind};
@@ -9,8 +11,6 @@ use waraq_ui::contract::{Bind, Show as _, ShowContainer as _};
 use waraq_ui::runtime::env::Env;
 use waraq_ui::testing::canvas_story::{OUTLINE, StoryDocument, StoryPicture, StoryShape, accent, on_picture, paint_shapes};
 use waraq_ui::testing::{Drive, EditKind, Grip, StoryButton, StoryData, StoryHost, StoryOutput, ToolStory, story, tool_story};
-use egui::{Color32, Ui, vec2};
-use std::hash::{DefaultHasher, Hash as _, Hasher as _};
 
 use super::{
     ConnectionSite, ConnectionTarget, ConnectorBar, ConnectorEnd, ConnectorEvent, ConnectorHandles, ConnectorItem, ConnectorLine, ConnectorTool,

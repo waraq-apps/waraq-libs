@@ -1,13 +1,13 @@
 //! A tile's badge bar never draws one part over another: at every width the stars, the flag and the colour dot it
 //! shows are apart and inside the tile, and a part that does not fit is left out.
 
+use egui::{Color32, Rect, Shape, pos2, vec2};
 use waraq_theme::{Opacity, Srgba};
 use waraq_ui::contract::{Props as _, Show as _};
 use waraq_ui::list::ThumbAspect;
 use waraq_ui::testing::layout::in_region;
 use waraq_ui::testing::{Frames, trial};
 use waraq_ui::tile_grid::{BadgeVisibility, CaptionPlace, CaptionType, CardText, Tile, TileFlag};
-use egui::{Color32, Rect, Shape, pos2, vec2};
 
 /// The tile's rect and the bounds of the glyphs (stars and flag) and colour dots it paints in a region `width` wide.
 fn badges(width: f32) -> (Rect, Vec<Rect>, Vec<Rect>) {
@@ -608,6 +608,8 @@ fn a_body_caption_sets_the_name_larger_inside_a_taller_tile() {
 /// Rich item content stays out of the grid until the pointer rests long enough to open its tooltip layer.
 #[trial]
 fn an_items_painted_tip_shows_after_the_pointer_rests_on_it() {
+    use std::cell::Cell;
+    use std::rc::Rc;
     use waraq_behavior::keyed;
     use waraq_ui::contract::ShowCollection as _;
     use waraq_ui::contract::tooltip::DELAY;
@@ -616,8 +618,6 @@ fn an_items_painted_tip_shows_after_the_pointer_rests_on_it() {
     use waraq_ui::runtime::overlay::{self, OpenFilter};
     use waraq_ui::testing::{Fixture, pointer};
     use waraq_ui::tile_grid::TileGrid;
-    use std::cell::Cell;
-    use std::rc::Rc;
 
     let detail = Label::from("A painted preview with document details");
     let content = detail.clone();

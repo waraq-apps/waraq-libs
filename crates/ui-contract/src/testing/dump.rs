@@ -14,8 +14,8 @@ use std::path::{Path, PathBuf};
 
 use crate::style::{ComponentStyle, StyleCx, StyleKey, UiTokens, Variant};
 use crate::testing::style::{style_of, with_cx};
-use waraq_theme::{Contrast, ControlSize};
 use egui::{Color32, CornerRadius, FontFamily, FontId, Margin, Rangef, Shadow, Stroke, Vec2};
+use waraq_theme::{Contrast, ControlSize};
 
 /// Ordered `key = value` lines.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]

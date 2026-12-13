@@ -5,10 +5,10 @@
 use crate::contract::{Access, Animate as _, Common, Component, Cx, MeasureCx, PaintUi, Role, Styled as _};
 use crate::primitives::{PaintShape, StrokeWidth};
 use crate::style::{ComponentStyle, Flags, IconLook, StyleCx};
-use waraq_behavior::{Metrics, Sense};
-use waraq_theme::Stateful;
 use egui::{Pos2, Response, Vec2, vec2};
 use std::f32::consts::{PI, TAU};
+use waraq_behavior::{Metrics, Sense};
+use waraq_theme::Stateful;
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

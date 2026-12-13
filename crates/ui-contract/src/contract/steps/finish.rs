@@ -6,8 +6,8 @@ use crate::runtime::commands::{self, FireSource};
 use crate::runtime::egui::response;
 use crate::runtime::pointer;
 use crate::runtime::{layout_memory, windows};
-use waraq_behavior::{EditEvent, Mixed};
 use egui::{Context, Id, Response, Ui, Vec2};
+use waraq_behavior::{EditEvent, Mixed};
 
 /// Step 17, finish, before `C::finish`: the click flags of the response are rewritten, so every output built from it
 /// carries them, and the bound command of an activation fires, once: with the source `Cx::activate` injected, else

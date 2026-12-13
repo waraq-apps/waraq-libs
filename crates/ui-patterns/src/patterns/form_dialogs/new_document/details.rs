@@ -22,9 +22,9 @@ use crate::runtime::words::CommonWords;
 use crate::sections::{HeaderStrength, Section};
 use crate::style::TypeRole;
 use crate::text::{NumberField, TextField};
+use egui::Ui;
 use waraq_behavior::{ColumnWidth, EditEvent, EditEvents, IconId, NumberCodec, PixelSize};
 use waraq_theme::Srgba;
-use egui::Ui;
 
 /// What the details column asks the dialog to do after the pass.
 #[derive(Default)]

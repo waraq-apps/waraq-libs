@@ -8,10 +8,10 @@ use std::sync::mpsc::{Receiver, Sender, channel};
 use std::thread::JoinHandle;
 use std::time::Duration;
 
-use waraq_ui::runtime::motion;
-use waraq_ui::runtime::windows::WindowHost;
 use egui::ViewportId;
 use serde_json::{Value, json};
+use waraq_ui::runtime::motion;
+use waraq_ui::runtime::windows::WindowHost;
 
 use crate::control::{ControlRequest, REPLY_DEADLINE};
 use crate::protocol::{MAX_RESPONSE_BYTES, write_reply};

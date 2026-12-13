@@ -4,9 +4,9 @@
 //! applied), within an SNR of ffmpeg's decode; truncated and corrupted copies never panic. Fixtures
 //! are written by ffmpeg (skipped without it).
 
-use waraq_audio::{ChannelLayout, CodecId, Container, decode, probe};
 use std::path::{Path, PathBuf};
 use std::process::Command;
+use waraq_audio::{ChannelLayout, CodecId, Container, decode, probe};
 
 /// Five seconds of two tones and a little noise per channel.
 const STEREO: &str =

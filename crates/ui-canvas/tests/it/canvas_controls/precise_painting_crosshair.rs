@@ -2,6 +2,7 @@
 //! Only Crosshair While Painting give four arms round an empty gap with a dot on the hotspot, while the crosshair that
 //! stands in for a tip too small to read keeps its plain look.
 
+use egui::{Pos2, Rect, Vec2};
 use waraq_behavior::kurbo::Point;
 use waraq_behavior::{CanvasView, Cursor, PaintedCursor};
 use waraq_ui::canvas::ToolContext;
@@ -10,7 +11,6 @@ use waraq_ui::primitives::painted_image;
 use waraq_ui::runtime::cursor::CursorBitmap;
 use waraq_ui::runtime::env::Env;
 use waraq_ui::testing::{Frames, trial};
-use egui::{Pos2, Rect, Vec2};
 
 /// The pointer of a brush tip `diameter` document units across at 100 %, under `options`, with Caps Lock `caps_lock`
 /// and a stroke in progress while `painting`.

@@ -1,6 +1,9 @@
 //! `Canvas::focus_on_show`: the canvas takes the keyboard when what it shows changes, once no modal covers it, and
 //! leaves it with a text field.
 
+use egui::{Id, Key, Modifiers, Response, Vec2};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_ui::buttons::Button;
 use waraq_ui::canvas::Canvas;
 use waraq_ui::contract::{Bind, Common, Component, Container, ContainerProps, Cx, Mount, Overlay, Props as _, Role, Show as _, ShowContainer as _};
@@ -10,9 +13,6 @@ use waraq_ui::style::StyleCx;
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui::text::TextField;
 use waraq_ui_test_kit::contract::PlainStyle;
-use egui::{Id, Key, Modifiers, Response, Vec2};
-use std::cell::Cell;
-use std::rc::Rc;
 
 /// A modal layer with an empty body.
 #[derive(waraq_ui::contract::Component)]

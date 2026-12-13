@@ -4,8 +4,8 @@
 use super::common;
 
 use common::{Yuv, Yuv16, ffmpeg, le16, synth, synth10};
-use waraq_video::h264::*;
 use std::process::Command;
+use waraq_video::h264::*;
 
 /// `raw` (frames of `from`) converted by ffmpeg to frames of `to`.
 fn convert(raw: &[u8], w: usize, h: usize, from: &str, to: &str) -> Vec<u8> {

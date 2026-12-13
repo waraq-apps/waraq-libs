@@ -3,11 +3,11 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
+use egui::{Key, Modifiers, vec2};
 use waraq_color_ui::ui::{ChosenColor, ColorChoice, NamedColor};
 use waraq_theme::Srgba;
 use waraq_ui::runtime::requests::ColorRequest;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Key, Modifiers, vec2};
 
 const RED: Srgba = Srgba::rgb(0.8, 0.1, 0.2);
 const BLUE: Srgba = Srgba::rgb(0.1, 0.2, 0.8);

@@ -5,6 +5,7 @@
 #[cfg(feature = "suite")]
 pub(crate) mod stories;
 
+use egui::{CornerRadius, Pos2, Rect, Response, Vec2};
 use waraq_behavior::divider::{Give, Segment, resize, travel};
 use waraq_behavior::{Axis, Metrics, PartKey};
 use waraq_ui::contract::{
@@ -16,7 +17,6 @@ use waraq_ui::primitives::{PaintShape, StrokeWidth, TextRun};
 use waraq_ui::runtime::env::Label;
 use waraq_ui::runtime::focus::KeyUse;
 use waraq_ui::style::{ComponentStyle, FocusLook, StyleColor, StyleCx, TypeRole};
-use egui::{CornerRadius, Pos2, Rect, Response, Vec2};
 
 /// The divider after column `i`: `DIVIDER.at(i)`.
 const DIVIDER: PartKey = PartKey::new("divider");

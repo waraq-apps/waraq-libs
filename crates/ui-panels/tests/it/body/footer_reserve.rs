@@ -1,5 +1,8 @@
 //! A content-sized layer reserves its footer under a body that fills.
 
+use egui::Rect;
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_behavior::{DisplayOrder, ItemSource};
 use waraq_ui::contract::{Bind, ShowCollection as _, ShowContainer as _};
 use waraq_ui::contract::{Scroll, Show as _};
@@ -9,9 +12,6 @@ use waraq_ui::layout_components::{Row, Stack};
 use waraq_ui::list::{List, ListRow};
 use waraq_ui::sections::{DialogRole, FooterButton};
 use waraq_ui::testing::{Fixture, trial};
-use egui::Rect;
-use std::cell::Cell;
-use std::rc::Rc;
 
 const ROWS: usize = 80;
 

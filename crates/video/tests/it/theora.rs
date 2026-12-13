@@ -1,8 +1,8 @@
 //! Clean-room pure-Rust Theora video tests (headers, codec roundtrips, hostile inputs, and FFmpeg oracle).
 
+use std::process::Command;
 use waraq_video::frame::VideoFrame;
 use waraq_video::theora::{ColorSpace, Decoder, Encoder, EncoderConfig, Error, IdentificationHeader, Picture, PixelFormat, SetupHeader};
-use std::process::Command;
 
 fn test_picture(w: usize, h: usize) -> Picture {
     let mut y = vec![0u8; w * h];

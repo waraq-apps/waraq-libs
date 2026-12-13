@@ -15,6 +15,7 @@
 //! ```
 
 use super::length::DocUnit;
+use egui::{CornerRadius, Rect, Response, Vec2};
 use waraq_behavior::{Axis, GesturePhase, HitLevel, HitPriority, Metrics, NavShape, Roving, Sense};
 use waraq_theme::over;
 use waraq_ui::contract::{
@@ -24,7 +25,6 @@ use waraq_ui::contract::{
 use waraq_ui::primitives::RulerFace;
 use waraq_ui::runtime::focus::{ActivateKeys, FocusShape, KeyUse};
 use waraq_ui::style::{ComponentStyle, Flags, FocusLook, Stateful, States, StyleColor, StyleCx, TextLook, TypeRole, UiTokens};
-use egui::{CornerRadius, Rect, Response, Vec2};
 
 mod geometry;
 mod items;

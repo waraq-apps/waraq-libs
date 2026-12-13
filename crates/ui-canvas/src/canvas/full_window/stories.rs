@@ -16,8 +16,8 @@ use crate::runtime::windows::WindowSpec;
 use crate::runtime::words::CommonWords;
 use crate::sections::{DialogRole, FooterButton};
 use crate::testing::{Drive, Fixture, StoryData, StoryOutput, story};
-use waraq_behavior::PixelSize;
 use egui::{Color32, ColorImage, Context, Ui};
+use waraq_behavior::PixelSize;
 
 /// The drive of the workspace: a click on Cancel.
 fn cancel(fixture: &mut Fixture) {

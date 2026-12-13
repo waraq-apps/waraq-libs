@@ -1,4 +1,7 @@
 //! Physical primary track Down must produce its opt-in preview before movement or release.
+use egui::{Event, Id, Key, Modifiers, PointerButton, Pos2, Rect, UiBuilder, Vec2};
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_behavior::{EditEvent, GestureId, Mixed, MotionMode};
 use waraq_ui::contract::{Bind, Props as _, Role, Show as _};
 use waraq_ui::form::{SliderField, SliderFieldLayout};
@@ -6,9 +9,6 @@ use waraq_ui::runtime::focus;
 use waraq_ui::testing::input::key_press;
 use waraq_ui::testing::{Fixture, pointer, trial};
 use waraq_ui::value_drag::Slider;
-use egui::{Event, Id, Key, Modifiers, PointerButton, Pos2, Rect, UiBuilder, Vec2};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 #[path = "primary_down_route.rs"]
 mod route;

@@ -1,5 +1,8 @@
 //! `LayersPanel` input: an eye sweep as one undo step, and where a dragged layer lands.
 
+use egui::{Key, Modifiers, Pos2, Ui, Vec2};
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_behavior::edit_history::Step;
 use waraq_behavior::{EditEvent, EditHistory, Mixed, SelectionChange};
 use waraq_layers::ui::mock::FakeLayers;
@@ -9,9 +12,6 @@ use waraq_ui::contract::{MemoProps, MemoView, Outbox, Tracked};
 use waraq_ui::testing::access::focused_key;
 use waraq_ui::testing::focus::AccessActionKind;
 use waraq_ui::testing::{Fixture, Target, pointer, trial};
-use egui::{Key, Modifiers, Pos2, Ui, Vec2};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 /// The app around the panel: the tree it shows and what it reported.
 struct App {

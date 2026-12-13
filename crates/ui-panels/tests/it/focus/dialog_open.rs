@@ -1,11 +1,11 @@
 //! Where focus goes when a dialog with no text field and no default stop opens.
 
 use super::{control, focused, id};
+use egui::Ui;
 use waraq_behavior::{Input, NavShape, Roving};
 use waraq_ui::runtime::focus::{FocusPolicy, KeyUse};
 use waraq_ui::testing::focus::{Group, Stop, begin_body, end_body, pop_scope, push_scope, register_group, register_stop, widget};
 use waraq_ui::testing::{Frames, trial};
-use egui::Ui;
 
 /// The stop a dialog with no field and no default stop focuses when it opens: `body` names its body's stops, `end`
 /// the stops after its body (an end region's and a footer's buttons). A name starting with "text" is read-only text

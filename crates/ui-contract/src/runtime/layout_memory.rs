@@ -18,12 +18,12 @@ use crate::runtime::egui::sizing;
 use crate::runtime::frame::{self, PerViewport};
 use crate::runtime::inputs::Input;
 use crate::runtime::reads::BindKey;
-use waraq_behavior::layout_memory::{SizeTween, measure_tolerance, measured_change_asks_for_discard};
-use waraq_behavior::{Axis, Proposal};
 use egui::{Context, Id, IdMap, IdSet, Vec2};
 use std::any::Any;
 use std::collections::HashSet;
 use std::sync::{Arc, Mutex};
+use waraq_behavior::layout_memory::{SizeTween, measure_tolerance, measured_change_asks_for_discard};
+use waraq_behavior::{Axis, Proposal};
 
 /// What an entry holds.
 #[derive(Clone, Copy, Debug)]

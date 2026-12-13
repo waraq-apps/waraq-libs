@@ -2,10 +2,10 @@
 
 use std::sync::{Arc, Mutex};
 
+use egui::{FontFamily, FontId};
 use waraq_fonts_build::ServedFace;
 use waraq_ui::fonts::{Family, FetchDone, FetchWake, FontFetcher, FontRef, I18nScripts, SystemFonts, UiFonts};
 use waraq_ui::testing::{Frames, trial};
-use egui::{FontFamily, FontId};
 
 const ARABIC: &[u8] = include_bytes!("../../fonts/NotoSansArabic-test.ttf");
 /// Noto Sans with Vietnamese ổ but not ẫ.

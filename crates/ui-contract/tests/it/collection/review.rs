@@ -2,6 +2,8 @@
 //! a press that shares its frame with a wheel scroll, and the host's lead requests.
 
 use super::kit::{Count, Dismissed, List, ROW_H, Row};
+use egui::{Key, Modifiers, Pos2, Rect, Ui, Vec2};
+use std::cell::{Cell, RefCell};
 use waraq_behavior::{DisplayOrder, ItemSource, Selection, SpanLayout};
 use waraq_ui::contract::{
     Bind, BindMut, Collection, CollectionEvent, CollectionProps, CollectionResponse, Common, Component, ContainerProps, Cx, DragScope, DragSelection,
@@ -11,8 +13,6 @@ use waraq_ui::style::StyleCx;
 use waraq_ui::testing::layout::in_region;
 use waraq_ui::testing::{Frames, input, pointer, trial};
 use waraq_ui_test_kit::contract::PlainStyle;
-use egui::{Key, Modifiers, Pos2, Rect, Ui, Vec2};
-use std::cell::{Cell, RefCell};
 
 const VIEW: Vec2 = Vec2::new(300.0, 200.0);
 const ORIGIN: Pos2 = Pos2::new(10.0, 10.0);

@@ -6,6 +6,7 @@ use std::rc::Rc;
 use std::sync::Arc;
 use std::time::Duration;
 
+use egui::{Color32, ColorImage, Key, Modifiers, Vec2};
 use waraq_behavior::PixelSize;
 use waraq_host::{AppInfo, Host};
 use waraq_imaging::ui::filter_gallery::{
@@ -22,7 +23,6 @@ use waraq_ui::primitives::textures::{FakeThumbSource, ThumbSource, ThumbnailOpti
 use waraq_ui::runtime::requests::{PathKind, PathRequest};
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui::value_drag::SliderScale;
-use egui::{Color32, ColorImage, Key, Modifiers, Vec2};
 
 const WINDOW: Vec2 = Vec2::new(1100.0, 640.0);
 const LAYER: PixelSize = PixelSize::new(400, 300);

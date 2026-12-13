@@ -1,13 +1,13 @@
 //! A field's trailing group: after the control at the row's end, and after it in Tab order.
 
+use egui::{Key, Modifiers, Rect, Vec2};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_behavior::IconId;
 use waraq_ui::buttons::IconButton;
 use waraq_ui::contract::{Bind, Props as _, Role, Show as _, ShowContainer as _};
 use waraq_ui::form::{Field, SliderField, SliderFieldLayout};
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Key, Modifiers, Rect, Vec2};
-use std::cell::Cell;
-use std::rc::Rc;
 
 const SLACK: f32 = 0.5;
 const EXPOSE: &str = "Expose as input";

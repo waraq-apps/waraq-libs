@@ -8,8 +8,8 @@ use crate::runtime::env::Message;
 use crate::style::DataColor;
 use crate::testing::{Drive, Grip, StoryData, StoryOutput, story};
 use crate::value_drag::TrackFace;
-use waraq_behavior::Mixed;
 use egui::{Color32, Ui};
+use waraq_behavior::Mixed;
 
 const LEVELS: std::ops::RangeInclusive<f64> = 0.0..=255.0;
 const HUES: std::ops::RangeInclusive<f64> = 0.0..=360.0;

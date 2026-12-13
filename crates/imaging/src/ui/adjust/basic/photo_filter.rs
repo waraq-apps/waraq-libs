@@ -1,5 +1,6 @@
 //! Photo Filter: its presets, value and editor.
 
+use egui::Ui;
 use waraq_theme::Srgba;
 use waraq_ui::choice::{Checkbox, Radio, RadioGroup, Swatch};
 use waraq_ui::contract::{
@@ -10,7 +11,6 @@ use waraq_ui::layout_components::Row;
 use waraq_ui::pickers::Select;
 use waraq_ui::runtime::env::{Label, UnitKind};
 use waraq_ui::runtime::requests::ColorRequest;
-use egui::Ui;
 
 use crate::ui::adjust::sliders::{Run, editor_group, lifted, read, words};
 use crate::ui::adjust::{AdjustContext, AdjustField, AdjustWords};

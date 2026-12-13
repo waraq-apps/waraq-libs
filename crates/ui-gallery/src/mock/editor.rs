@@ -5,6 +5,8 @@ use super::model::{MockState, Panel, Tool, ToolKey};
 use super::panels::Panels;
 use super::tools::Tools;
 use super::words::MockWords;
+use egui::{Rect, Ui};
+use std::sync::Arc;
 use waraq_behavior::IconId;
 use waraq_behavior::dock::PanelState;
 use waraq_theme::variant::Tone;
@@ -24,8 +26,6 @@ use waraq_ui::runtime::commands::{self, CommandRef, Commands as _, EditCommands}
 use waraq_ui::runtime::env::{Env, Label, WindowKey};
 use waraq_ui::shell::{AppShell, AppShellOutput, CaptionFamily, Captions, Frame, ScreenMode, ShellDialogsCx as _, Title, TitleBar};
 use waraq_window::Layout;
-use egui::{Rect, Ui};
-use std::sync::Arc;
 
 /// The parameters of Gaussian Blur.
 const BLUR: &str = r#"{"radius":0.1..1000=1}"#;

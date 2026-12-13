@@ -7,9 +7,9 @@ use crate::contract::Show as _;
 use crate::primitives::Checker;
 use crate::style::DataColor;
 use crate::testing::{Drive, Fixture, StoryData, StoryOutput, stage, story};
+use egui::{Color32, Rect, Ui};
 use waraq_behavior::CanvasView;
 use waraq_behavior::kurbo::{Point, Rect as DocRect};
-use egui::{Color32, Rect, Ui};
 
 /// Degrees the turned story rotates the view by.
 const TURN: f64 = 15.0;

@@ -6,11 +6,11 @@ use crate::contract::{Bind, Cx, PaintUi, PartsCx, Pointer as _, Remember as _, R
 use crate::fonts::FontRef;
 use crate::primitives::{DocRun, DocText, Draw, IconSpec, PaintShape, StrokeWidth, TextRun};
 use crate::style::{DataColor, Flags, StyleColor};
+use egui::{CornerRadius, Pos2, Rect, Vec2};
 use waraq_behavior::{
     CancelReason, CanvasTransform, EditEvent, GestureId, HitLevel, HitPriority, IconId, Mixed, PartKey, PointerButton, PressPhase, PressStart,
     PressState, Selection, Sense,
 };
-use egui::{CornerRadius, Pos2, Rect, Vec2};
 
 /// The body of a backdrop: a press selects it, a drag moves it.
 pub(super) const BACKDROP: PartKey = PartKey::new("backdrop");

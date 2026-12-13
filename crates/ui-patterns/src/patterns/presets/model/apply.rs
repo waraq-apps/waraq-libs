@@ -4,9 +4,9 @@ use super::library::{GroupPath, PresetChange, PresetError, PresetGroup, PresetId
 use super::{PresetRow, children_end};
 use crate::contract::ReorderMove;
 use crate::patterns::presets::PresetEvent;
-use waraq_behavior::EditEvent;
 use std::collections::hash_map::Entry;
 use std::collections::{HashMap, HashSet};
+use waraq_behavior::EditEvent;
 
 /// Where moved rows land relative to the row they are placed against.
 #[derive(Clone, Copy, PartialEq, Eq)]

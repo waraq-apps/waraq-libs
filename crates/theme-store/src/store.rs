@@ -7,12 +7,12 @@ use std::{
     time::Duration,
 };
 
+use serde_json::Map;
 use waraq_theme::{
     Appearance, Contrast, ContrastIntent, Mode, Size, TextSize, ThemeDef, ThemeId, ThemePair, Variants, builtins,
     format::{self, ErrorKind, FormatError, FormatErrors, MAX_THEME_BYTES},
     resolve,
 };
-use serde_json::Map;
 
 use crate::{
     SuiteDir,

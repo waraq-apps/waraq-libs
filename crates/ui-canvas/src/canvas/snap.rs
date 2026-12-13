@@ -1,11 +1,11 @@
 //! `Snap`: a canvas's snapping of a coordinate the pointer sets.
 
 use crate::runtime::env::{AppValues, EnvValue, EnvView};
+use std::sync::Arc;
 use waraq_behavior::geometry::{SNAP_PX, SnapLine, SnapOptions, SnapSuspend, SnapTargets};
 use waraq_behavior::kurbo::{Point, Vec2};
 use waraq_behavior::{Axis, CanvasView};
 use waraq_keymap::{Mods, Platform};
-use std::sync::Arc;
 
 /// How far apart two coordinates may be and still line up: boards and layers sit on whole pixels.
 const ALIGNED: f64 = 1e-6;

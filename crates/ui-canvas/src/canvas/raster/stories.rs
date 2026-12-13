@@ -8,11 +8,11 @@ use crate::canvas_controls::PixelGrid;
 use crate::contract::Show as _;
 use crate::primitives::{Checker, ContentPainterCx};
 use crate::testing::{Drive, StoryData, StoryOutput, story};
+use egui::epaint::{Mesh, Vertex};
+use egui::{Color32, Rect, Shape, Ui};
 use waraq_behavior::geometry::quad::Homography;
 use waraq_behavior::kurbo::{Point, Rect as Rect64};
 use waraq_behavior::{CanvasView, PixelSize};
-use egui::epaint::{Mesh, Vertex};
-use egui::{Color32, Rect, Shape, Ui};
 
 /// The document's size in pixels.
 const DOCUMENT: PixelSize = PixelSize::new(640, 400);

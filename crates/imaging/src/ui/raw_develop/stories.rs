@@ -6,6 +6,7 @@
 use std::sync::Arc;
 use std::time::Duration;
 
+use egui::{Color32, ColorImage, Key, Modifiers, Ui};
 use waraq_behavior::PixelSize;
 use waraq_ui::canvas::{PixelRect, RasterSource};
 use waraq_ui::contract::{Bind, Role};
@@ -14,7 +15,6 @@ use waraq_ui::primitives::Revision;
 use waraq_ui::runtime::pending::Job;
 use waraq_ui::testing::input::key_press;
 use waraq_ui::testing::{Drive, Fixture, StoryData, StoryOutput, story};
-use egui::{Color32, ColorImage, Key, Modifiers, Ui};
 
 use super::{
     Demosaic, RawDevelopOpen, RawDevelopPanel, RawDevelopSource, RawDevelopWorkspace, RawFilmItem, RawFilmstrip, RawFloatingScope, RawPreviewRequest,

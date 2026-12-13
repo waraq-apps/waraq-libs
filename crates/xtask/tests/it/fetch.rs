@@ -5,8 +5,8 @@ use std::io::{self, Write};
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
-use waraq_xtask::fetch::{ExtractOptions, FetchError, FetchSummary, Pin, Transport, extract, fetch_archive_with, fetch_pinned_with, sha256_hex};
 use tempfile::TempDir;
+use waraq_xtask::fetch::{ExtractOptions, FetchError, FetchSummary, Pin, Transport, extract, fetch_archive_with, fetch_pinned_with, sha256_hex};
 
 /// A folder under the system temporary folder, created with a unique name and removed when
 /// dropped.

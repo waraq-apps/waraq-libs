@@ -1,11 +1,11 @@
 //! Selective Color: its value and editor.
 
+use egui::Ui;
 use waraq_ui::choice::{Radio, RadioGroup};
 use waraq_ui::contract::{Bind, EditResponse, Entry, Outcome, Pattern, Props as _, Remember as _, Show as _, ShowContainer as _};
 use waraq_ui::form::Field;
 use waraq_ui::layout_components::Row;
 use waraq_ui::runtime::env::{Label, UnitKind};
-use egui::Ui;
 
 use super::Tables;
 use crate::ui::adjust::sliders::{Run, editor_group, lifted, read, words};

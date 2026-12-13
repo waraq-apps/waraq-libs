@@ -2,9 +2,9 @@
 
 use super::shared;
 use super::shell::{base_shell, os_of};
+use egui::{Context, ViewportId};
 use waraq_host::target::{Os, WindowChrome, WindowKind};
 use waraq_window::policy::{CaptionFamily, Captions, Frame, MacInset, tool_frame};
-use egui::{Context, ViewportId};
 
 /// Where a window stands in the stack of windows.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]

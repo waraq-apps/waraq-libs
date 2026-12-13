@@ -1,9 +1,9 @@
 //! [`GradientFill`]: the gradient fill value of shapes and Gradient Fill layers.
 
+use serde::{Deserialize, Serialize};
 use waraq_behavior::IconId;
 use waraq_color_ui::ui::gradient::GradientStops;
 use waraq_ui::runtime::env::Label;
-use serde::{Deserialize, Serialize};
 
 use super::fill_editor::GradientFillWords;
 

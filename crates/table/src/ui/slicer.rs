@@ -2,6 +2,7 @@
 
 use std::borrow::Cow;
 
+use egui::{Rect, Response, Ui, Vec2, pos2};
 use waraq_behavior::{DisplayOrder, IconId, ItemSource, Metrics, Proposal, Selection, Sense, TileLayout};
 use waraq_theme::Variant;
 use waraq_theme::variant::{Emphasis, Tone};
@@ -15,7 +16,6 @@ use waraq_ui::primitives::{IconSpec, TextRun};
 use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::sections::{HeaderStrength, TitleRow};
 use waraq_ui::style::{ComponentStyle, Flags, FocusLook, Stateful, StyleColor, StyleCx, SurfaceKind, SurfaceLook, TextLook, TypeRole, UiTokens};
-use egui::{Rect, Response, Ui, Vec2, pos2};
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

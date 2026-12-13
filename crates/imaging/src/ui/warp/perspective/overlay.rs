@@ -1,6 +1,7 @@
 //! [`PerspectiveWarp`]: Perspective Warp's planes on the canvas, drawn, linked, snapped and dragged by pointer and
 //! keyboard. Each corner is a part in the canvas's arena; the picture below them takes the drag that draws a plane.
 
+use egui::{CornerRadius, Pos2, Rect, Response, Vec2};
 use waraq_behavior::kurbo::{Point, Vec2 as DocVec};
 use waraq_behavior::{
     CancelReason, CanvasView, CursorIcon, Granularity, HitLevel, HitPriority, HitShape, Intent, Metrics, NavShape, PartKey, PointerButton,
@@ -15,7 +16,6 @@ use waraq_ui::primitives::{PaintShape, StrokeWidth};
 use waraq_ui::runtime::env::Label;
 use waraq_ui::runtime::focus::KeyUse;
 use waraq_ui::style::{ComponentStyle, StyleColor, StyleCx};
-use egui::{CornerRadius, Pos2, Rect, Response, Vec2};
 
 use super::{PLANE_MINIMUM, PerspectiveEdit, PerspectiveSession, Plane, PlaneCorner, PlaneMode, linked_corners};
 use crate::ui::warp::pin::point_text;

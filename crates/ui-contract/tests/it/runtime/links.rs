@@ -1,8 +1,8 @@
 //! The link opener: on a native build with one installed, the URLs a pass asks for open through it instead of being
 //! left to the integration.
 
-use waraq_ui::testing::{Frames, install_spec, trial};
 use std::sync::{Arc, Mutex};
+use waraq_ui::testing::{Frames, install_spec, trial};
 
 /// Asks the platform to open `url` in a new tab, as `Cx::open_url` and an app's own `OpenUrl` both do.
 fn ask(ui: &mut egui::Ui, url: &str) {

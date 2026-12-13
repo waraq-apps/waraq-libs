@@ -1,5 +1,6 @@
 //! Stories of the Keyboard Shortcuts dialog: one per state the dialog is required to show, over one keymap.
 
+use egui::Ui;
 use waraq_keymap::{
     Binding, Chord, CommandDef, ContextRule, Flavor, ForeignEntry, ForeignKey, ForeignSet, ImportOptions, Key, Keymap, Overrides, Platform, Profiles,
     Scope, Scopes, Trigger,
@@ -7,7 +8,6 @@ use waraq_keymap::{
 use waraq_ui::contract::Show as _;
 use waraq_ui::display::Text;
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
 
 use super::state::{DialogState, Env, Target};
 use super::words::Say;

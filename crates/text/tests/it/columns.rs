@@ -1,11 +1,11 @@
 //! The Columns dialog's preset thumbnails and page preview.
 
-use waraq_text::ui::columns::{ColumnsApply, TextColumns, TextColumnsDialog};
-use waraq_ui::dialog::{DialogStack, StackDialog as _};
-use waraq_ui::testing::{Fixture, trial};
 use egui::{Key, Modifiers};
 use std::cell::RefCell;
 use std::rc::Rc;
+use waraq_text::ui::columns::{ColumnsApply, TextColumns, TextColumnsDialog};
+use waraq_ui::dialog::{DialogStack, StackDialog as _};
+use waraq_ui::testing::{Fixture, trial};
 
 fn opened() -> (Fixture, Rc<RefCell<TextColumnsDialog>>) {
     let columns = TextColumns { count: Some(1), spacing: Some(36.0), equal_width: Some(true), line_between: Some(false), ..TextColumns::default() };

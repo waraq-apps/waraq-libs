@@ -1,6 +1,8 @@
 //! The shape menu: the preset glyphs, their words and [`ShapeMenu`].
 
 use crate::geometry::presets::{PRESETS, ShapePreset};
+use egui::{Color32, Mesh, Painter, Pos2, Rect, Shape, Stroke, Ui, pos2};
+use kurbo::{BezPath, PathEl};
 use waraq_theme::Opacity;
 use waraq_ui::contract::{Props as _, Show as _, ShowContainer as _};
 use waraq_ui::display::Divider;
@@ -8,8 +10,6 @@ use waraq_ui::menu::{Menu, MenuItem};
 use waraq_ui::primitives::{Glyph, IconSpec};
 use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::style::UiTokens;
-use egui::{Color32, Mesh, Painter, Pos2, Rect, Shape, Stroke, Ui, pos2};
-use kurbo::{BezPath, PathEl};
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

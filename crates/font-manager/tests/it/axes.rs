@@ -3,10 +3,10 @@
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
+use egui::{Key, Modifiers, vec2};
 use waraq_font_manager::axes::{AxesButton, AxisSliders, AxisValues, FontAxis};
 use waraq_ui::contract::{Bind, Role};
 use waraq_ui::testing::{Fixture, Target, trial};
-use egui::{Key, Modifiers, vec2};
 
 const WGHT: [u8; 4] = *b"wght";
 const WDTH: [u8; 4] = *b"wdth";

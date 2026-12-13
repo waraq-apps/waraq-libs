@@ -4,8 +4,8 @@
 use std::cmp::Ordering;
 use std::collections::BinaryHeap;
 
-use waraq_geom::{FillRule, PathData};
 use kurbo::{Affine, BezPath, PathEl, Point, Rect, Shape as _};
+use waraq_geom::{FillRule, PathData};
 
 use crate::boolean::{eps_for, fill_bezpath, normalize_bez};
 

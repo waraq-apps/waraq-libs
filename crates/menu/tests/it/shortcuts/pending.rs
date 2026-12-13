@@ -1,11 +1,11 @@
 //! `CellEdit::Pending`: a chord pressed into a row's shortcut cell waits there until it is accepted.
 
+use egui::{Key, Modifiers};
 use waraq_keymap::{CommandRef, Platform};
 use waraq_menu::shortcuts::{CellEdit, ConflictMode};
 use waraq_ui::contract::Role;
 use waraq_ui::testing::pointer::{moved, press, release};
 use waraq_ui::testing::trial;
-use egui::{Key, Modifiers};
 
 use super::fixture::Rig;
 

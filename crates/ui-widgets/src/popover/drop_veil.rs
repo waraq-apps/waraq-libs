@@ -9,9 +9,9 @@ use crate::display::Text;
 use crate::runtime::drag;
 use crate::runtime::env::Label;
 use crate::style::{ComponentStyle, Corners, Insets, Stateful, StyleCx, SurfaceKind, SurfaceLook, TypeRole, UiTokens};
-use waraq_behavior::{Metrics, Proposal, Sense};
 use egui::{Rect, Response, Ui};
 use std::sync::{Arc, Mutex, PoisonError};
+use waraq_behavior::{Metrics, Proposal, Sense};
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

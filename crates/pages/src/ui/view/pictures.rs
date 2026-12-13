@@ -4,6 +4,7 @@
 use super::{PageSource, PlacedPage};
 use crate::layout::PageSpacing;
 use crate::ui::access::{AccessDescriber, describe};
+use egui::{Context, Id, Rect, Response, Vec2, pos2, vec2};
 use waraq_behavior::{Input, Metrics, PixelSize, Sense};
 use waraq_theme::ComponentSet;
 use waraq_ui::canvas::DetailPlan;
@@ -13,7 +14,6 @@ use waraq_ui::primitives::textures::{
     Priority, StateLook, TextureState, TextureStoreOptions, ThumbFit, ThumbPaint, ThumbRequest, ThumbnailOptions, Thumbnails, texture_side,
 };
 use waraq_ui::style::{ComponentStyle, DataColor, StyleCx};
-use egui::{Context, Id, Rect, Response, Vec2, pos2, vec2};
 
 /// The options of the page view's picture stores: textures up to the context's side, kept as pages are.
 pub(super) fn picture_options(ctx: &Context) -> ThumbnailOptions {

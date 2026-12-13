@@ -2,6 +2,7 @@
 //! and nothing antialiased, and tabular figures, so labels with as many digits are as wide; the text sits further from
 //! the left edge than from the right, as the reference application's does.
 
+use egui::{Color32, Rect, Shape};
 use waraq_behavior::kurbo::Point;
 use waraq_behavior::{CancelReason, CanvasView};
 use waraq_ui::canvas::{CanvasTool, ToolAction, ToolContext, ToolPath, ToolPointer};
@@ -9,7 +10,6 @@ use waraq_ui::canvas_controls::{Measure, SmartGuides};
 use waraq_ui::primitives::Draw;
 use waraq_ui::style::DataColor;
 use waraq_ui::testing::{ToolFixture, trial};
-use egui::{Color32, Rect, Shape};
 
 /// A fill no other part of the frame paints in.
 const FILL: Color32 = Color32::from_rgb(255, 255, 74);

@@ -1,12 +1,12 @@
 //! A field laid out `Line` inside a row: the label sits on the line of its number field, not in the middle of the row's
 //! room.
 
+use egui::Vec2;
 use waraq_ui::contract::{Bind, FieldLayout, Props as _, Show as _, ShowContainer as _, Sizing};
 use waraq_ui::form::Field;
 use waraq_ui::layout_components::Row;
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui::text::NumberField;
-use egui::Vec2;
 
 /// How far two baselines may differ and still line up, in points.
 const SLACK: f32 = 1.0;

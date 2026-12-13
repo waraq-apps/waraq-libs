@@ -1,14 +1,14 @@
 //! Page keys and wheel scrolling stop at the scrollbar's retained image strip (#16775).
 
+use egui::{Event, Key, Modifiers, Rect, Vec2, vec2};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_behavior::CanvasView;
 use waraq_behavior::kurbo::{Point, Rect as DocRect, Size};
 use waraq_ui::canvas::{Canvas, HandTool, NavigationOptions, ToolHost, tool_pass};
 use waraq_ui::contract::ShowContainer as _;
 use waraq_ui::runtime::access::Role;
 use waraq_ui::testing::{Fixture, pointer, trial};
-use egui::{Event, Key, Modifiers, Rect, Vec2, vec2};
-use std::cell::Cell;
-use std::rc::Rc;
 
 const DOCUMENT: Size = Size::new(3000.0, 2000.0);
 

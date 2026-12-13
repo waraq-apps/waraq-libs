@@ -1,5 +1,6 @@
 //! Photoshop's tip angle and roundness widget ([`TipEllipse`]) and its geometry.
 
+use egui::{CornerRadius, Pos2, Rect, Vec2, vec2};
 use waraq_behavior::{HitLevel, HitPriority, HitShape, Metrics, MoveMods, NavMove, PartKey, PressPhase, Sense};
 use waraq_theme::{Stateful, States};
 use waraq_ui::contract::{
@@ -9,7 +10,6 @@ use waraq_ui::contract::{
 use waraq_ui::primitives::{PaintShape, StrokeWidth};
 use waraq_ui::runtime::focus::{ActivateKeys, KeepKeys, KeyUse};
 use waraq_ui::style::{ComponentStyle, FocusLook, Mix as _, StyleColor, StyleCx, SurfaceLook};
-use egui::{CornerRadius, Pos2, Rect, Vec2, vec2};
 
 use super::words::BrushSettingsWords;
 

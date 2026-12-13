@@ -1,6 +1,12 @@
 //! Item keys that are not equal but hash the same.
 
 use super::kit::{Dismissed, ROW_H, RowOut};
+use egui::Event;
+use egui::accesskit::{Action, ActionRequest, TreeId};
+use egui::{Id, Pos2, Rect, Ui, Vec2};
+use std::cell::{Cell, RefCell};
+use std::hash::{Hash, Hasher};
+use std::sync::Arc;
 use waraq_behavior::{DisplayOrder, ItemSource, ScrollPos, SpanLayout};
 use waraq_ui::contract::{
     Bind, BindMut, Collection, CollectionEvent, CollectionProps, CollectionResponse, Common, Component, ContainerProps, Cx, MeasureCx, Props as _,
@@ -12,12 +18,6 @@ use waraq_ui::testing::layout::in_region;
 use waraq_ui::testing::memory::dispose_evicted;
 use waraq_ui::testing::{Frames, trial};
 use waraq_ui_test_kit::contract::PlainStyle;
-use egui::Event;
-use egui::accesskit::{Action, ActionRequest, TreeId};
-use egui::{Id, Pos2, Rect, Ui, Vec2};
-use std::cell::{Cell, RefCell};
-use std::hash::{Hash, Hasher};
-use std::sync::Arc;
 
 /// Keys below [`OWN_HASH`] hash the same. Larger values hash separately.
 #[derive(Clone, Debug, PartialEq, Eq)]

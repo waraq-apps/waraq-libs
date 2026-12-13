@@ -1,6 +1,9 @@
 //! The page rulers: ruler numbers keep clear of table column markers, the margin handles stop short of the opposite
 //! edge and swap sides on a mirrored even page, and a table row grip drags as one gesture.
 
+use egui::{Key, Modifiers, Rangef, Rect, pos2, vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::{EditEvent, GesturePhase};
 use waraq_pages::setup::Margins;
 use waraq_pages::ui::fixtures::demo_placed;
@@ -12,9 +15,6 @@ use waraq_text::ui::ruler::{RulerValues, TabAlign, TabLeader, TabStop, TextRuler
 use waraq_ui::contract::{Bind, Role, Show as _};
 use waraq_ui::runtime::env::{Direction, UnitKind};
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Key, Modifiers, Rangef, Rect, pos2, vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 /// Where the page's top-left corner sits in the fixture, points.
 const PAGE_AT: (f32, f32) = (80.0, 60.0);

@@ -4,9 +4,9 @@ use super::{CellMarks, SwatchArrangement, SwatchSpacing, SwatchTable, SwatchTabl
 use crate::contract::ActivateOn;
 use crate::runtime::env::Label;
 use crate::testing::{Drive, StoryData, StoryOutput, story};
+use egui::Ui;
 use waraq_behavior::{IconId, Preview, Selection};
 use waraq_theme::Srgba;
-use egui::Ui;
 
 fn named(entries: impl IntoIterator<Item = (String, Srgba)>) -> Vec<(Label, Srgba)> {
     entries.into_iter().map(|(name, color)| (Label::from(name), color)).collect()

@@ -1,9 +1,9 @@
 //! Regression coverage for content insets.
 
-use waraq_ui::layout::ContentInset;
-use waraq_ui::testing::trial;
 use egui::UiBuilder;
 use egui::{Context, RawInput, Rect, Vec2};
+use waraq_ui::layout::ContentInset;
+use waraq_ui::testing::trial;
 
 #[trial]
 fn trailing_padding_separates_a_following_horizontal_sibling() {

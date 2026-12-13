@@ -3,6 +3,7 @@
 use std::ops::RangeInclusive;
 use std::sync::Arc;
 
+use egui::{Response, Ui};
 use waraq_behavior::{EditEvent, EditEvents, Mixed, Value};
 use waraq_ui::buttons::Button;
 use waraq_ui::choice::Checkbox;
@@ -15,7 +16,6 @@ use waraq_ui::pickers::Select;
 use waraq_ui::runtime::env::{Env, Label, UnitKind};
 use waraq_ui::runtime::requests::{IMAGE_EXTENSIONS, PathKind, PathRequest};
 use waraq_ui::text::NumberField;
-use egui::{Response, Ui};
 
 use super::{PictureFill, PictureFillWords, PictureMode, TileAlignment, TileMirror};
 

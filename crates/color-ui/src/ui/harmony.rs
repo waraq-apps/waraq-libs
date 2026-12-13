@@ -1,6 +1,10 @@
 //! Harmony controls: `HarmonyWheel`, the colours of a harmony as markers on a hue and saturation wheel, and
 //! `HarmonyPanel`, Color Guide (rule, harmony strip, variation grid). The maths is [`crate::harmony`].
 
+use egui::{Response, Ui};
+use std::hash::{DefaultHasher, Hash, Hasher};
+use std::marker::PhantomData;
+use std::sync::Arc;
 use waraq_behavior::{EditEvent, Selection};
 use waraq_theme::{Hsb, Srgba};
 use waraq_ui::contract::{Bind, CommandSet, Entry, Held, NoValue, Outcome, Pattern, Props as _, Remember as _, Show as _, ShowContainer as _};
@@ -11,10 +15,6 @@ use waraq_ui::menu::PanelRow;
 use waraq_ui::pickers::Select;
 use waraq_ui::runtime::commands::{CommandRef, CommandState};
 use waraq_ui::runtime::env::{Env, Label};
-use egui::{Response, Ui};
-use std::hash::{DefaultHasher, Hash, Hasher};
-use std::marker::PhantomData;
-use std::sync::Arc;
 
 use super::picker::{ChannelRow, ChannelRule};
 use super::{ColorDisc, DiscHit, DiscLook, DiscRadius};

@@ -1,13 +1,13 @@
 //! A caption above its control counts whole toward its field's least width.
 
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_behavior::Proposal;
 use waraq_theme::Srgba;
 use waraq_ui::choice::Swatch;
 use waraq_ui::contract::{FieldLayout, Props as _, Show as _, ShowContainer as _, Sizing};
 use waraq_ui::form::Field;
 use waraq_ui::testing::{Fixture, trial};
-use std::cell::Cell;
-use std::rc::Rc;
 
 const CAPTION: &str = "Preview of the page";
 const GREY: Srgba = Srgba { r: 0.5, g: 0.5, b: 0.5, a: 1.0 };

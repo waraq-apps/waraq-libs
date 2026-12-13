@@ -1,12 +1,12 @@
 //! `ui.dock.apply` on a workspace, with the host's permissions and lock.
 
+use serde_json::{Value, json};
 use waraq_automation::dock::{dock_method, inspect};
 use waraq_behavior::DockSide;
 use waraq_behavior::dock::{Action, DockError, DockPlacement, Layout, Node, PanelState, Permissions, Workspace};
 use waraq_ui::contract::PlainData;
 use waraq_ui::docking::{PanelSpec, PanelSpecs};
 use waraq_ui::testing::trial;
-use serde_json::{Value, json};
 
 /// Two panels, the first protected as a canvas is.
 #[derive(PlainData)]

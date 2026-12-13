@@ -2,13 +2,13 @@
 
 use super::{AppearancePage, ThemeChip};
 use crate::{SelectionChange, SuiteClient};
+use egui::Ui;
 use waraq_theme::{ThemeId, builtins};
 use waraq_ui::choice::RadioGroup;
 use waraq_ui::contract::{Props as _, Show as _, ShowContainer as _};
 use waraq_ui::form::FieldGroup;
 use waraq_ui::layout_components::Row;
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
 
 /// The favourites of the page stories: every third built-in theme after the first.
 fn favorites() -> Vec<ThemeId> {

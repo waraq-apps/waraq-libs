@@ -460,8 +460,8 @@ pub(crate) fn z_index(float: Option<&Float>, stacking: Stacking) -> u32 {
 
 /// Include group members and inline frames too: the ODF writer emits their orders.
 pub(crate) fn stacking(doc: &waraq_wordmodel::Document) -> Result<Stacking, String> {
-    use waraq_wordmodel::para::{GroupChild, InlineObject};
     use std::collections::BTreeSet;
+    use waraq_wordmodel::para::{GroupChild, InlineObject};
     fn members(children: &[GroupChild], depth: usize, orders: &mut BTreeSet<u32>) {
         for c in children {
             if let Some((_, _, f)) = c.obj.frame()

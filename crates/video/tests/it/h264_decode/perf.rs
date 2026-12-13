@@ -3,8 +3,8 @@
 
 use super::common;
 
-use waraq_video::h264::decode::Decoder;
 use std::time::Instant;
+use waraq_video::h264::decode::Decoder;
 
 /// Best time of `iters` decodes fed access unit by access unit, as a player does (one `decode`
 /// call may start at most 64 pictures).

@@ -7,11 +7,11 @@ use crate::runtime::egui::access::{self as adapter, NodeEnd, RunNode, TextNode};
 use crate::runtime::egui::memory::Service;
 use crate::runtime::keys;
 use crate::runtime::memory::sub;
-use waraq_behavior::{AccessRequest, PartKey, PartRef, TextPos};
 use egui::{Context, Id, Rect};
 use std::collections::{HashMap, HashSet};
 use std::ops::Range;
 use std::sync::Arc;
+use waraq_behavior::{AccessRequest, PartKey, PartRef, TextPos};
 
 /// The part key of a run node, indexed in document order.
 const RUN: PartKey = PartKey::new("text_run");

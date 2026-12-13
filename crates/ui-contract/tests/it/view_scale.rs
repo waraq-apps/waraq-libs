@@ -1,6 +1,8 @@
 //! The view scale (`EnvView::view_scale`): the product of the transform scales of the bodies around a scope, which a
 //! child measures for, starting over at 1.0 in a layer opened inside them.
 
+use egui::{Pos2, Rect, Response, Ui, Vec2};
+use std::cell::{Cell, RefCell};
 use waraq_behavior::CanvasTransform;
 use waraq_ui::contract::{
     Common, Component, Container, ContainerProps, Cx, MemoProps, MemoView, Mount, Overlay, Props as _, Role, Show as _, ShowContainer as _, Sizing,
@@ -10,8 +12,6 @@ use waraq_ui::style::StyleCx;
 use waraq_ui::testing::layout::in_region;
 use waraq_ui::testing::{Frames, MemoRun, last_frame_memo_runs, trial};
 use waraq_ui_test_kit::contract::{PlainStyle, Probe, Seen};
-use egui::{Pos2, Rect, Response, Ui, Vec2};
-use std::cell::{Cell, RefCell};
 
 /// A container whose body shows through the transform its props give, or opens a layer.
 #[derive(Component)]

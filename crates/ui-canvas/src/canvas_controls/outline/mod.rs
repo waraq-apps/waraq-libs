@@ -13,11 +13,11 @@ use crate::primitives::{ContentPainterCx, Dashes, PaintShape, dashed, outline_wi
 use crate::runtime::env::Label;
 use crate::runtime::memory::Remember as _;
 use crate::style::{ComponentStyle, DataColor, StyleColor, StyleCx};
-use waraq_behavior::kurbo::{self, BezPath, PathEl, Point, Rect};
-use waraq_behavior::{CanvasView, Input, Metrics};
 use egui::epaint::Vertex;
 use egui::{Color32, ColorImage, Mesh, Pos2, Response, Shape, Stroke, Vec2, pos2};
 use std::sync::Arc;
+use waraq_behavior::kurbo::{self, BezPath, PathEl, Point, Rect};
+use waraq_behavior::{CanvasView, Input, Metrics};
 
 pub use hover::HoverMask;
 

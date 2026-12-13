@@ -9,12 +9,12 @@ use crate::contract::{Common, Component, Cx, MeasureCx, Meta as _, PaintUi, Role
 use crate::primitives::{ContentPainterCx, Dashes, PaintShape, Rule, Span, StrokeWidth, TextRun};
 use crate::runtime::env::{Env, Units};
 use crate::style::{ComponentStyle, DataColor, RuleLook, RuleWidth, StyleColor, StyleCx, TypeRole};
+use egui::emath::GuiRounding as _;
+use egui::{Color32, Pos2, Rect, Response, Vec2};
 use waraq_behavior::geometry::{EqualGap, SnapLine};
 use waraq_behavior::kurbo::{Point, Rect as DocRect};
 use waraq_behavior::{Axis, CanvasView, Metrics, Sense};
 use waraq_theme::{Rgba, contrast_ratio};
-use egui::emath::GuiRounding as _;
-use egui::{Color32, Pos2, Rect, Response, Vec2};
 
 /// An alignment line of [`SmartGuides`], in document coordinates.
 #[derive(Clone, Copy, Debug, PartialEq)]

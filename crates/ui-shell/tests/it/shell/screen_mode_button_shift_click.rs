@@ -1,5 +1,7 @@
 //! PhotoWaraq #16845: only a primary Shift click reverses the screen-mode command.
 
+use egui::{Event, Key, Modifiers, PointerButton};
+use std::{cell::Cell, rc::Rc};
 use waraq_ui::contract::{Bind, Role};
 use waraq_ui::runtime::commands::CommandRef;
 use waraq_ui::runtime::env::WindowKey;
@@ -7,8 +9,6 @@ use waraq_ui::runtime::frame::take_output;
 use waraq_ui::shell::{AppShell, ScreenMode, ScreenModeButton, ScreenModeCommands};
 use waraq_ui::testing::focus::AccessActionKind;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Event, Key, Modifiers, PointerButton};
-use std::{cell::Cell, rc::Rc};
 
 fn rig(mode: ScreenMode) -> (Fixture, Rc<Cell<ScreenMode>>) {
     let current = Rc::new(Cell::new(mode));

@@ -1165,8 +1165,10 @@ mod tests {
         let m = libs_metadata(&[("waraq-xml", &git_source(LIBS, "aaa")), ("waraq-zip", &format!("git+{LIBS}?branch=main#bbb"))]);
         assert!(matches!(violation(check_libs(&m, &[])), Violation::Commits { .. }));
         // A repository whose URL only starts the same is another repository.
-        let m =
-            libs_metadata(&[("waraq-xml", &git_source(LIBS, "aaa")), ("other", &git_source("https://github.com/waraq-apps/waraq-libs-extra", "bbb"))]);
+        let m = libs_metadata(&[
+            ("waraq-xml", &git_source(LIBS, "aaa")),
+            ("other", &git_source("https://github.com/waraq-apps/waraq-libs-extra", "bbb")),
+        ]);
         assert!(check_libs(&m, &[]).is_ok());
         let m = libs_metadata(&[("waraq-xml", &format!("git+{LIBS}?rev=aaa"))]);
         assert!(output_error(check_libs(&m, &[])).contains("names no commit"));

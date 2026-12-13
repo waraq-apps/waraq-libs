@@ -75,8 +75,6 @@ pub use container::{
     LeastHeight, LeastWidth, MostHeight, Mount, MoveBandCursor, Notch, POPOVER_PAD, POPUP_PAD, Pad, PadEdges, PaneEdge, QuietHeader, Scroll,
     ScrollAnchor, ScrollAxes, ScrollIndicator, SectionRhythm, ShellPane, Sizing, ThemeScope, WrapWidth,
 };
-pub use waraq_tracked::{PlainData, Revision, Tracked};
-pub use waraq_ui_macros::{CommandSet, Component, Pattern, PlainData, Props, register_contract};
 #[doc(hidden)]
 pub use cx::THUMB;
 pub use cx::{
@@ -90,6 +88,8 @@ pub use held::Held;
 pub use hosted::{Hosted, HostedKey, Hosting};
 pub use items::lead_position;
 pub use items::{item_node, item_node_in};
+pub use waraq_tracked::{PlainData, Revision, Tracked};
+pub use waraq_ui_macros::{CommandSet, Component, Pattern, PlainData, Props, register_contract};
 // PLAN: assumed items::cancel_rename<K>(ctx: &Context, collection: Id) (panels-w12)
 pub use items::{ColumnCommands, SweepApply, SweepStep, cancel_rename, item_part_open, request_rename, section_part};
 #[doc(hidden)]
@@ -125,25 +125,25 @@ use crate::runtime::env::Env;
 use crate::runtime::memory::sub;
 use crate::runtime::overlay::CloseReason;
 use crate::style::{ComponentStyle, Flags, StyleCx, StyleKey};
-pub use waraq_behavior::Input;
-use waraq_behavior::{CellSpace, ItemLayout, ItemSource, PartRef, Proposal, ScrollPos, SelectionModel, Sense};
 use egui::{Id, IdSalt, Pos2, Rect, Ui, Vec2};
 use run::ShowAt;
 use std::hash::Hash;
 use std::ops::Deref;
+pub use waraq_behavior::Input;
+use waraq_behavior::{CellSpace, ItemLayout, ItemSource, PartRef, Proposal, ScrollPos, SelectionModel, Sense};
 
 pub use crate::runtime::drag::{DragPreview, DropMark, DropTarget, DropZone, OsFile, OsFiles, WindowDropTarget};
 pub(crate) use body::MOVE_BAND;
-pub use waraq_behavior::ColumnKey;
-pub use waraq_behavior::DropOperation;
-pub use waraq_behavior::MiddleButton;
-pub use waraq_behavior::ReorderKeys;
 pub(crate) use run::measure_under;
 #[cfg(feature = "testing")]
 pub(crate) use steps::queue_reveal;
 pub use steps::scroll_step;
 pub(crate) use steps::{child_reveal, peek_reveal, queue_child_reveal, take_reveal};
 pub(crate) use steps::{draft, keeping_ids};
+pub use waraq_behavior::ColumnKey;
+pub use waraq_behavior::DropOperation;
+pub use waraq_behavior::MiddleButton;
+pub use waraq_behavior::ReorderKeys;
 
 /// Adds the runtime to `ctx`: `runtime::install` with the overlay host's ghost-layer painter in the end hook.
 pub fn install(ctx: &egui::Context, spec: crate::runtime::InstallSpec) -> Result<(), crate::runtime::InstallError> {

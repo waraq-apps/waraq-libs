@@ -3,11 +3,11 @@
 use super::TypeBar;
 use crate::ui::character::{CharacterValues, ParagraphValues, TextAlign};
 use crate::ui::type_options::{TextAntiAlias, TextOrientation};
+use egui::Ui;
 use waraq_theme::Rgba;
 use waraq_ui::bars::{Bar, BarKind};
 use waraq_ui::contract::ShowContainer as _;
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
 
 fn families() -> Vec<String> {
     ["Hack", "Ubuntu", "Noto Serif"].map(str::to_owned).to_vec()

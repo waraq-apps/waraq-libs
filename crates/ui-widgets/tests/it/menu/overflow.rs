@@ -3,6 +3,9 @@
 //! low row opens upward. A context menu that fits on neither side of the pointer, or of the control a key asked it
 //! for, but fits the window covers its anchor instead of scrolling; a tooltip at the pointer never covers the pointer.
 
+use egui::{Id, Key, Modifiers, Rect, Vec2};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_host::target::Os;
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::tooltip::DELAY;
@@ -11,9 +14,6 @@ use waraq_ui::menu::bar::{MenuBar, MenuTitle};
 use waraq_ui::menu::{Menu, MenuItem};
 use waraq_ui::pickers::Select;
 use waraq_ui::testing::{Fixture, pointer, trial};
-use egui::{Id, Key, Modifiers, Rect, Vec2};
-use std::cell::Cell;
-use std::rc::Rc;
 
 const ROWS: usize = 40;
 

@@ -6,9 +6,9 @@
 
 #![cfg(feature = "orf")]
 
-use waraq_raw::{RawData, RawFormat, decode, probe_info};
 use sha2::{Digest, Sha256};
 use std::path::PathBuf;
+use waraq_raw::{RawData, RawFormat, decode, probe_info};
 
 // (filename, input SHA256, sensor dimensions, reference sensor SHA256)
 const CASES: &[(&str, &str, (usize, usize), &str)] = &[

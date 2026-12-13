@@ -1,5 +1,5 @@
-use waraq_midi::{CtrlEvent, CtrlKind, MAX_EVENTS, MAX_TRACKS, MidiError, Note, Sequence, Smf, SmfTrack, read_smf, write_smf};
 use proptest::prelude::*;
+use waraq_midi::{CtrlEvent, CtrlKind, MAX_EVENTS, MAX_TRACKS, MidiError, Note, Sequence, Smf, SmfTrack, read_smf, write_smf};
 
 fn vlq(mut v: u32) -> Vec<u8> {
     let mut out = vec![(v & 0x7F) as u8];

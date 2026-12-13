@@ -348,8 +348,8 @@ fn a_style_at_an_unnumbered_level_has_no_number_from_its_parent() {
 /// number the outline itself gives a heading goes with the outline.
 #[test]
 fn a_heading_in_a_list_linked_to_a_style_stays_in_it() {
-    use waraq_wordmodel::props::NumRef;
     use std::sync::Arc;
+    use waraq_wordmodel::props::NumRef;
     let mut d = Document::new();
     let numbering = Arc::make_mut(&mut d.numbering);
     let num = numbering.add_list(waraq_wordmodel::numbering::ListKind::Numbered);
@@ -374,8 +374,8 @@ fn a_heading_in_a_list_linked_to_a_style_stays_in_it() {
 /// Past Heading 6 the outline written has no number to give, so a heading there keeps its list.
 #[test]
 fn a_heading_past_level_six_keeps_its_list() {
-    use waraq_wordmodel::props::NumRef;
     use std::sync::Arc;
+    use waraq_wordmodel::props::NumRef;
     let mut d = Document::new();
     let num = Arc::make_mut(&mut d.numbering).add_list(waraq_wordmodel::numbering::ListKind::Numbered);
     Arc::make_mut(&mut d.styles).get_mut("Heading1").unwrap().para.numbering = Some(NumRef { num, level: 0 });

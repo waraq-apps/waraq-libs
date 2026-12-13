@@ -1,6 +1,9 @@
 //! The column bar: a divider drag or an arrow key moves the two columns it divides. The Page Setup dialog's Document
 //! grid: the counts follow the kind, and a refused OK shows its reason.
 
+use egui::{Key, Modifiers, Vec2};
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_pages::ui::reading::MAX_COLUMNS;
 use waraq_pages::ui::{ColumnBar, PageSetupDialog};
 use waraq_pages::{DocumentGrid, GridKind, MAX_GRID_COUNT, PageSetup};
@@ -8,9 +11,6 @@ use waraq_ui::contract::{Bind, Show as _};
 use waraq_ui::dialog::HeldAnswer;
 use waraq_ui::runtime::env::Label;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Key, Modifiers, Vec2};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 /// A column's width at the start of the column tests, and the number of columns.
 const EQUAL: f64 = 1.0;

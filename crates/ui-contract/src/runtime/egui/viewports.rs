@@ -1,9 +1,9 @@
 //! `show_viewport_immediate`, viewport-builder conversion, viewport facts and window commands.
 
-use waraq_host::target::{Backend, WindowChrome};
 use egui::{
     Context, Pos2, Rect, Ui, UserAttentionType, Vec2, ViewportBuilder, ViewportCommand, ViewportId, ViewportInfo, WindowLevel, X11WindowType,
 };
+use waraq_host::target::{Backend, WindowChrome};
 
 /// Whether the integration opens OS viewports: false where egui embeds them in the root (web, tests).
 pub(crate) fn available(ctx: &Context) -> bool {

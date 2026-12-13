@@ -6,9 +6,9 @@ use crate::canvas::{Canvas, Guide, GuideKey, GuideLine, RasterSource, RulerText,
 use crate::contract::{Bind, Props as _, Role, Show as _, ShowContainer as _, Validity};
 use crate::runtime::env::{Message, UnitKind};
 use crate::testing::{Drive, Fixture, StoryData, StoryOutput, stage, story};
+use egui::{Id, Rect, Ui, Vec2};
 use waraq_behavior::kurbo::{Point, Rect as DocRect};
 use waraq_behavior::{Axis, Mixed, RulerUnits};
-use egui::{Id, Rect, Ui, Vec2};
 
 /// The most guides the invalid story accepts.
 const MOST_GUIDES: usize = 2;

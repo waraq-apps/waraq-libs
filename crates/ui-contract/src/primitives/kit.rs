@@ -8,13 +8,13 @@ use super::rule::{Rule, RuleKind};
 use super::surface::Surface;
 use super::textures::{TextureCache, UNTINTED};
 use crate::style::{Corners, DataColor, RuleLook, RuleWidth, SurfaceKind, UiTokens, ink_color, rgba_color, rule_look, surface_style};
-use waraq_behavior::{Axis, CanvasView, kurbo};
 use egui::epaint::{RectShape, Vertex};
 use egui::{
     Color32, ColorImage, Context, CornerRadius, Mesh, Pos2, Rect, Shape, Stroke, TextureFilter, TextureId, TextureOptions, TextureWrapMode, Vec2,
     pos2,
 };
 use std::f32::consts::{FRAC_PI_2, TAU};
+use waraq_behavior::{Axis, CanvasView, kurbo};
 
 /// Which edge of a rect a tick row sits on, and so which way its marks point.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

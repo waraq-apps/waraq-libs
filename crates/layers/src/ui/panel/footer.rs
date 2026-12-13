@@ -1,11 +1,11 @@
 //! The footer: `LayersFooterButton`, `LayersFooterAction`, the press menus and the footer drops.
 
+use egui::Ui;
 use waraq_behavior::IconId;
 use waraq_ui::contract::{PopupKind, Trigger};
 use waraq_ui::menu::Menu;
 use waraq_ui::primitives::IconSpec;
 use waraq_ui::sections::{FooterAction, FooterBar};
-use egui::Ui;
 
 use super::LayersPanelWords;
 use super::context::PanelContext;

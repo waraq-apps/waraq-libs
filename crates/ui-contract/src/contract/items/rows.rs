@@ -8,11 +8,11 @@ use crate::runtime::egui::memory as store;
 use crate::runtime::memory::sub;
 use crate::runtime::{focus, lazy};
 use crate::style::Flags;
+use egui::{Context, Id, Vec2};
+use std::sync::Arc;
 use waraq_behavior::{
     CellAt, CellDirection, CellSpace, Granularity, ItemLayout, MoveMods, NavMove, NavShape, PlacedSelection, RowAt, SelectionChange, SelectionModel,
 };
-use egui::{Context, Id, Vec2};
-use std::sync::Arc;
 
 /// The roving group of the children and parts of the item `item`'s row.
 pub(super) fn row_group(item: Id) -> Id {

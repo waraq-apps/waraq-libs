@@ -27,14 +27,14 @@ use crate::primitives::{DataWidth, HAlign, PaintShape, StrokeWidth, TextRun};
 use crate::runtime::focus::{KeepKeys, KeyUse};
 use crate::style::{ComponentStyle, Flags, Stateful, States, StyleColor, StyleCx, TypeRole, UiTokens};
 use annotation::Layers;
+use egui::{CornerRadius, Pos2, Rect, Response, Vec2};
+use node::port_center;
+use std::cell::Cell;
 use waraq_behavior::{
     CanvasTransform, EditEvent, FreeLayout, GestureId, HitLevel, HitPriority, HitShape, ItemSource, Metrics, Mixed, PartKey, PartRef, PointerButton,
     PressPhase, PressState, Selection, SelectionChange, SelectionModel, Sense, Value,
 };
 use waraq_keymap::Mods;
-use egui::{CornerRadius, Pos2, Rect, Response, Vec2};
-use node::port_center;
-use std::cell::Cell;
 
 const WIRE: PartKey = PartKey::new("wire");
 

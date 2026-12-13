@@ -1,14 +1,14 @@
 //! Cell sizes: a grid sizes content cells from what its tiles measure and keeps that measure while nothing it reads
 //! changes, and packs tiles without a caption closer than captioned ones.
 
+use egui::Vec2;
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_behavior::{IconId, keyed};
 use waraq_ui::contract::{Props as _, ShowCollection as _, Sizing};
 use waraq_ui::primitives::IconSpec;
 use waraq_ui::testing::{Fixture, pointer, trial, widest_runs};
 use waraq_ui::tile_grid::{CaptionPlace, Tile, TileActionPlace, TileGrid};
-use egui::Vec2;
-use std::cell::Cell;
-use std::rc::Rc;
 
 const KEYS: [usize; 12] = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
 

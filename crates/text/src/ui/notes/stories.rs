@@ -1,11 +1,11 @@
 //! Stories of the notes editor.
 
+use egui::Ui;
 use waraq_theme::variant::Tone;
 use waraq_ui::contract::{Props as _, Show as _};
 use waraq_ui::primitives::FlagMark;
 use waraq_ui::runtime::env::with_env;
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
 
 use super::{NotesEditor, NotesEditorForm, NotesFlag, NotesFlagPolicy, NotesParagraph, NotesRun, NotesText};
 use crate::lists::ListMarker;

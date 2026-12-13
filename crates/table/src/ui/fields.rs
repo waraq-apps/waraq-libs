@@ -5,6 +5,7 @@ use std::cell::RefCell;
 use std::collections::HashSet;
 use std::sync::Arc;
 
+use egui::{Id, Response, Ui};
 use waraq_behavior::{ColumnKey, ColumnWidth, DisplayOrder, EditEvent, IconId, ItemSource, Mixed};
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{
@@ -19,7 +20,6 @@ use waraq_ui::primitives::IconSpec;
 use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::sections::Panel;
 use waraq_ui::style::{SurfaceKind, TypeRole};
-use egui::{Id, Response, Ui};
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

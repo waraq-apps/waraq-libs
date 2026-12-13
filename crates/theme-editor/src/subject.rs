@@ -1,8 +1,8 @@
 //! The theme under inspection, what the user picked in the panels, and the caches of the two sweeps.
 
+use std::sync::Arc;
 use waraq_theme::report::{ContrastReport, contrast_report};
 use waraq_theme::{AppId, AppSizes, Appearance, ColorToken, Explained, ThemeDef, ThemeId, explain_sized};
-use std::sync::Arc;
 
 /// The theme and appearance the panels explain, and the app whose pins apply.
 #[derive(Clone)]

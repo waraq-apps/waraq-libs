@@ -1,6 +1,10 @@
 //! A group the host takes with `group_view` lays out in the group's rect, not in the room the dock area has left; a
 //! tool rail the host takes has the dock's grip strip on top.
 
+use egui::{Pos2, Rect, Shape, Ui, Vec2, ViewportId, ViewportInfo};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
+use std::sync::Arc;
 use waraq_behavior::Axis;
 use waraq_behavior::dock::{Column, DockEdge, Group, Layout, Node, SplitSize, Workspace};
 use waraq_host::target::{Caps, Os, ShellInfo};
@@ -17,10 +21,6 @@ use waraq_ui::runtime::drag;
 use waraq_ui::testing::windows::{FakeSystem, HeldButtons};
 use waraq_ui::testing::{Fixture, last_pass_runs, pointer, trial};
 use waraq_ui_test_kit::windows::Windows;
-use egui::{Pos2, Rect, Shape, Ui, Vec2, ViewportId, ViewportInfo};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
-use std::sync::Arc;
 
 /// Panel 0 is a canvas the host draws in its group's place; it records the group's rect and the `Ui` it was given.
 struct Panels {

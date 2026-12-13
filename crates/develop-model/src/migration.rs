@@ -6,8 +6,8 @@
 
 use std::{error::Error, fmt};
 
-use waraq_crop_geom::Point;
 use serde_json::Value;
+use waraq_crop_geom::Point;
 
 use crate::{DevelopSettings, VignetteStyle, WbMode, Wheel, controls, crs};
 

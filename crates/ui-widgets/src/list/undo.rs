@@ -9,9 +9,9 @@ use crate::contract::{
 };
 use crate::runtime::env::Label;
 use crate::style::{ComponentStyle, StyleCx};
+use std::borrow::Cow;
 use waraq_behavior::{DisplayOrder, ItemSource, Metrics, RowAt, SelectionChange, SelectionModel, SpanLayout};
 use waraq_i18n::Format;
-use std::borrow::Cow;
 
 /// The marked actions of an undo list: the row at `marked` and every newer one (a smaller position).
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]

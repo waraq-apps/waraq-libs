@@ -5,6 +5,11 @@ use std::cell::Cell;
 use std::collections::{HashMap, HashSet};
 use std::sync::{Arc, Mutex, PoisonError};
 
+use skrifa::MetadataProvider as _;
+use skrifa::instance::Size;
+use skrifa::outline::{DrawSettings, OutlinePen};
+use skrifa::raw::{FontRef, TableProvider};
+use skrifa::{GlyphId, Tag};
 use waraq_font_catalog::{Catalog, FaceData, FaceInfo, LocalizedName, Outlines, is_private_family};
 use waraq_host::Wake;
 use waraq_host::queue::{JobQueue, Priority, QueueOptions};
@@ -13,11 +18,6 @@ use waraq_i18n::matcher::{Matcher, Rank};
 use waraq_i18n::{Collator, Folder};
 use waraq_ui::contract::Cx;
 use waraq_ui::fonts::FaceBytes;
-use skrifa::MetadataProvider as _;
-use skrifa::instance::Size;
-use skrifa::outline::{DrawSettings, OutlinePen};
-use skrifa::raw::{FontRef, TableProvider};
-use skrifa::{GlyphId, Tag};
 
 use super::{
     FamilyRow, FamilySet, FontCase, FontClass, FontFigures, FontFilters, FontFormat, FontPicker, FontPickerSettings, FontProperties, FontScript,

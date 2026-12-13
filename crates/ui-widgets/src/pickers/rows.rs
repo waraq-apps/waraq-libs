@@ -4,8 +4,8 @@ use super::dress::{RowDress, SelectPicture};
 use crate::contract::{Entry, Props as _, TooltipSpec};
 use crate::list::{ListRow, ThumbAspect, ThumbSize};
 use crate::runtime::env::Label;
-use waraq_behavior::{DisplayOrder, ItemSource};
 use std::borrow::Cow;
+use waraq_behavior::{DisplayOrder, ItemSource};
 
 /// The entries as a collection source, keyed by entry position: the entries are fixed while the list is open, and the
 /// list's filter leaves out the ones that do not match.

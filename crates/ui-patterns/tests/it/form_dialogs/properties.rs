@@ -1,16 +1,16 @@
 //! `PropertiesDialog` and `HostedPropertiesDialog`: Reset Panel next to the form's own Reset, and the shown tab and the
 //! values as the fields automation reads and sets.
 
+use egui::{Modifiers, Vec2};
+use serde_json::{Value, json};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{Bind, CanvasGesture, Outcome as _, Show as _, clicked};
 use waraq_ui::dialog::{DialogHost, DialogId};
 use waraq_ui::patterns::form_dialogs::{DialogFields, HostedPropertiesDialog, Param, ParamKind, PropertiesDialog, PropertiesTab, PropertyRow};
 use waraq_ui::runtime::sampler;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Modifiers, Vec2};
-use serde_json::{Value, json};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 /// Two tabs: Character resets and holds a row without a default (`extra`), a check box and the row it enables;
 /// Paragraph does not reset.

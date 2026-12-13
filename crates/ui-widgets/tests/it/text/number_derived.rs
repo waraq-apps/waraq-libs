@@ -1,12 +1,12 @@
 //! A derived number (an automatic leading) shows in parentheses until it is edited, and an edit starts from the plain number.
 
+use egui::{Key, Modifiers};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_ui::contract::{Bind, Props as _, Show as _};
 use waraq_ui::runtime::env::UnitKind;
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui::text::NumberField;
-use egui::{Key, Modifiers};
-use std::cell::Cell;
-use std::rc::Rc;
 
 /// The value the automatic setting works out.
 const COMPUTED: f64 = 87.6;

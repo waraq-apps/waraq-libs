@@ -1,6 +1,9 @@
 //! A press on the canvas background focuses the canvas, also while a control in its body holds the framework's focus:
 //! a tool's claimed chords then reach the tool.
 
+use egui::{Key, Modifiers, vec2};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_behavior::CancelReason;
 use waraq_keymap::{Chord, Key as ChordKey, Mods};
 use waraq_ui::buttons::Button;
@@ -9,9 +12,6 @@ use waraq_ui::contract::{Bind, Show as _, ShowContainer as _};
 use waraq_ui::popover::Popover;
 use waraq_ui::primitives::Draw;
 use waraq_ui::testing::{ToolFixture, trial};
-use egui::{Key, Modifiers, vec2};
-use std::cell::Cell;
-use std::rc::Rc;
 
 /// A tool that claims plain Enter and takes every key it is offered.
 #[derive(Default)]

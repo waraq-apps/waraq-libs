@@ -7,6 +7,10 @@
 //! it closes after its timeout, the placement of a minimized window, the root frame decided again, a held close, `act`,
 //! a hosted window's Control-click and window-input policy, and the shown windows under a desktop point.
 
+use egui::{Event, Pos2, Rect, Response, UserAttentionType, Vec2, ViewportBuilder, ViewportCommand, ViewportEvent, ViewportId, ViewportInfo};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
+use std::sync::{Arc, Mutex};
 use waraq_behavior::{Cursor, CursorIcon, PointerButton, Sense};
 use waraq_host::target::{Backend, Caps, Os, ShellInfo, WindowChrome, WindowInfo, WindowKind};
 use waraq_keymap::{Key, Mods};
@@ -27,10 +31,6 @@ use waraq_ui_test_kit::contract::{PlainStyle, Probe, Seen};
 use waraq_ui_test_kit::windows::{FilesOver, Out, Windows};
 use waraq_window::policy::{Decision, Desktop, DesktopKind, Frame, MacInset, Runtime, TitleBarPref};
 use waraq_window::restore::Store;
-use egui::{Event, Pos2, Rect, Response, UserAttentionType, Vec2, ViewportBuilder, ViewportCommand, ViewportEvent, ViewportId, ViewportInfo};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
-use std::sync::{Arc, Mutex};
 
 fn child() -> ViewportId {
     ViewportId::from_hash_of("child")

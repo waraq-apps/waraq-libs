@@ -3,6 +3,7 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
+use egui::{Key, Modifiers, Ui};
 use waraq_host::target::Os;
 use waraq_keymap::{
     Binding, CommandDef, CommandKind, CommandRef, ForeignSet, ImportOptions, Keymap, Overrides, Platform, ProfileError, Profiles, Scope, Scopes,
@@ -10,7 +11,6 @@ use waraq_keymap::{
 use waraq_menu::shortcuts::{DialogState, HoldSetting, Options, Outcome, ShortcutsDialog};
 use waraq_ui::contract::Role;
 use waraq_ui::testing::{Fixture, Target};
-use egui::{Key, Modifiers, Ui};
 
 fn binding(text: &str) -> Binding {
     Binding::parse(text).unwrap_or_else(|e| panic!("{text}: {e}"))

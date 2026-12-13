@@ -1,6 +1,9 @@
 //! A single-line text part set at a size of the caller's own: its row is taller than the role's and still lies in the
 //! part, on the part's centre line where the role's own row sits.
 
+use egui::{Rect, Vec2};
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_behavior::{PartKey, PlainText, Sense};
 use waraq_ui::contract::{
     Bind, BindMut, Common, Component, Cx, Edit as _, EditResponse, Input, MeasureCx, PaintUi, PartsCx, Props as _, Role, Show as _,
@@ -9,9 +12,6 @@ use waraq_ui::primitives::{TextKey, TextOptions};
 use waraq_ui::style::StyleCx;
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui_test_kit::contract::PlainStyle;
-use egui::{Rect, Vec2};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 const TEXT: PartKey = PartKey::new("text");
 

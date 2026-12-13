@@ -173,8 +173,8 @@ pub use preview::{
 #[cfg(feature = "dng")]
 pub use semantic::{SemanticMask, semantic_masks};
 
-use waraq_tiff::{Tiff, TiffError};
 use serde::{Deserialize, Serialize};
+use waraq_tiff::{Tiff, TiffError};
 
 /// A 3×3 matrix, row-major.
 pub type Matrix3 = [[f64; 3]; 3];

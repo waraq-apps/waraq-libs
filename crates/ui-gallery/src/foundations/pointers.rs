@@ -1,5 +1,7 @@
 //! `PointerLooks`: the painted I-beam, type and path-text pointers as the window shows them, at three display scales.
 
+use egui::{Color32, ColorImage, Ui};
+use std::hash::{DefaultHasher, Hash as _, Hasher as _};
 use waraq_behavior::PaintedCursor;
 use waraq_ui::contract::{Gap, Pattern, Props, Show as _, ShowContainer as _};
 use waraq_ui::display::{Picture, PictureSize, Shade, Text};
@@ -7,8 +9,6 @@ use waraq_ui::layout_components::{Row, Stack};
 use waraq_ui::primitives::painted_image;
 use waraq_ui::runtime::env::Env;
 use waraq_ui::style::TypeRole;
-use egui::{Color32, ColorImage, Ui};
-use std::hash::{DefaultHasher, Hash as _, Hasher as _};
 
 /// The display scales, in device pixels per point, the pointers are drawn at.
 const SCALES: [f32; 3] = [1.0, 1.25, 1.5];

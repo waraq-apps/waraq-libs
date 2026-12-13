@@ -5,9 +5,9 @@ use super::placement::opener_of;
 use super::view::{ContainerPass, ContainerView};
 use crate::contract::{BindMut, Container, ContainerProps, Mount};
 use crate::runtime::memory::{MemoryStage, SaveKey, open_slot as session_open_slot, sub};
-use waraq_behavior::{EditEvent, Mixed};
 use egui::{Context, Id};
 use serde::{Deserialize, Serialize};
+use waraq_behavior::{EditEvent, Mixed};
 
 /// The open state a container with no `Container::open` binding keeps: for the session, or saved under `save`.
 #[derive(Clone, Default, Serialize, Deserialize)]

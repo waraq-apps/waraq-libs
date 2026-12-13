@@ -1,10 +1,10 @@
 //! A number field is sized by the shaped width of the widest value it shows, not by the longest text.
 
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_ui::contract::{Bind, Props as _, Show as _, Sizing};
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui::text::{NumberField, NumberLook};
-use std::cell::Cell;
-use std::rc::Rc;
 
 /// The ends of a range whose two texts are the same length and different widths: the inline look sets the number in
 /// the proportional face, where "1" is narrower than "0", so "100" is wider than "111".

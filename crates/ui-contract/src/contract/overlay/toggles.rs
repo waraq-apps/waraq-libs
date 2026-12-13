@@ -4,9 +4,9 @@ use super::popups::{OpenOp, PopupHandle, queue};
 use crate::contract::PartBuilder;
 use crate::contract::cx::CxCore;
 use crate::runtime::focus::{self};
+use egui::Id;
 use waraq_behavior::Intent;
 use waraq_behavior::PartRef;
-use egui::Id;
 
 /// What a part declared with `PartBuilder::toggles_at`: the popup it opens and whether it acts on press.
 #[derive(Clone, Copy, Debug)]

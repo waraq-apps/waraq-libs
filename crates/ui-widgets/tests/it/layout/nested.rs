@@ -1,5 +1,8 @@
 //! Nested content-sized blocks record their size in the pass that first shows them.
 
+use egui::Response;
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_behavior::{ColumnWidth, Sense};
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{Bind, Common, Component, Container, ContainerProps, Cx, Role, Show as _, ShowContainer as _};
@@ -8,9 +11,6 @@ use waraq_ui::popover::Popover;
 use waraq_ui::style::StyleCx;
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui_test_kit::contract::PlainStyle;
-use egui::Response;
-use std::cell::Cell;
-use std::rc::Rc;
 
 /// A content-sized container whose body is laid out by `layout`.
 #[derive(Component)]

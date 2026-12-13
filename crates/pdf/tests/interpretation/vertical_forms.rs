@@ -8,12 +8,12 @@
 //! 「 with `uni300C.vert`. Other tests replace its GSUB with one written here, whose lookup
 //! replaces 「 with the fixture's "A", so which glyph is drawn tells the forms apart.
 
+use kurbo::{Affine, BezPath, Rect};
+use std::sync::Arc;
 use waraq_pdf::interpret::font::{FontData, Glyph};
 use waraq_pdf::interpret::{
     BlendMode, ClipPath, Context, Device, GlyphDrawMode, Image, InterpreterCache, InterpreterSettings, Paint, PathDrawMode, SoftMask, TransformExt,
 };
-use kurbo::{Affine, BezPath, Rect};
-use std::sync::Arc;
 
 const TINY_GLYF: &[u8] = include_bytes!("../../../fonts-build/tests/fixture/subset/Tiny-glyf.ttf");
 

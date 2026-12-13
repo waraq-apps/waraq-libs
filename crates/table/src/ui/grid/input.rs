@@ -3,12 +3,12 @@
 
 use std::sync::Arc;
 
+use egui::{Pos2, Rect};
 use waraq_behavior::{EditEvent, EditorInput, GestureId, ItemLayout as _, Mixed, PointerButton, PressCancel, PressPhase, PressState};
 use waraq_keymap::{Chord, Key, Mods};
 use waraq_ui::contract::{Cx, Focus as _, Pointer as _, Remember as _};
 use waraq_ui::runtime::commands::{ClipContent, Commands as _};
 use waraq_ui::runtime::pending::Pending;
-use egui::{Pos2, Rect};
 
 use super::editor::{EditState, Mode};
 use super::paint::{BORDER, COLUMN, COLUMN_EDGE, CORNER, FILL, ROW, ROW_EDGE};

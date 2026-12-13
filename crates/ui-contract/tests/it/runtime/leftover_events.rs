@@ -1,6 +1,9 @@
 //! `runtime::keys::leftover_events`: the keys of a pass that nothing took, for a host that runs shortcuts of its own on
 //! a window's input.
 
+use egui::{Event, Key, Modifiers, Ui};
+use std::cell::{Cell, RefCell};
+use std::sync::Arc;
 use waraq_keymap::Overrides;
 use waraq_ui::contract::Tracked;
 use waraq_ui::runtime::commands::{
@@ -11,9 +14,6 @@ use waraq_ui::runtime::keys::leftover_events;
 use waraq_ui::testing::focus::key_release;
 use waraq_ui::testing::input::{key_press, key_repeat, text};
 use waraq_ui::testing::{Frames, trial};
-use egui::{Event, Key, Modifiers, Ui};
-use std::cell::{Cell, RefCell};
-use std::sync::Arc;
 
 /// The presses and releases of `events`, in order, each with whether it is a press.
 fn key_events(events: Vec<Event>) -> Vec<(Key, bool)> {

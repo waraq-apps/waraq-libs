@@ -2,6 +2,9 @@
 //! region shares the members' line; a member that fills takes the room the bar leaves; a rule before a member the bar
 //! hides is not drawn, and a settled bar replays it so; a button label elides no further than its readable least.
 
+use egui::{Pos2, Rect, Shape, Ui, Vec2};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_behavior::IconId;
 use waraq_behavior::geometry::Constraint;
 use waraq_i18n::Direction;
@@ -19,9 +22,6 @@ use waraq_ui::testing::layout::in_region;
 use waraq_ui::testing::pointer;
 use waraq_ui::testing::{Fixture, Frames, MemoRun, last_frame_memo_runs, trial};
 use waraq_ui::value_drag::Slider;
-use egui::{Pos2, Rect, Shape, Ui, Vec2};
-use std::cell::Cell;
-use std::rc::Rc;
 
 const SLACK: f32 = 0.5;
 const ROOM: Vec2 = Vec2::new(400.0, 80.0);

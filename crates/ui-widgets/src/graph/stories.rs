@@ -9,8 +9,8 @@ use crate::controls::disclosure::Disclosure;
 use crate::primitives::IconSpec;
 use crate::style::{DataColor, StyleCx};
 use crate::testing::{Drive, Fixture, StoryData, StoryOutput, story};
-use waraq_behavior::{CanvasTransform, EditEvents, IconId, Selection, keyed};
 use egui::{Color32, Pos2, Rect, Ui, Vec2};
+use waraq_behavior::{CanvasTransform, EditEvents, IconId, Selection, keyed};
 
 /// How far the zoomed story magnifies the graph.
 const ZOOM: f32 = 2.0;

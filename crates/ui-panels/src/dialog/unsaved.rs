@@ -10,11 +10,11 @@ use crate::runtime::env::{Env, Label};
 use crate::runtime::overlay::CloseReason;
 use crate::runtime::words::CommonWords;
 use crate::sections::DialogRole;
+use egui::{Context, Response, Ui};
+use serde_json::{Value, json};
 use waraq_keymap::{Chord, Key, Mods};
 use waraq_quit::{CloseAnswer, CloseScope};
 use waraq_theme::variant::Tone;
-use egui::{Context, Response, Ui};
-use serde_json::{Value, json};
 
 /// The answer for one document, with whether it applies to the rest.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]

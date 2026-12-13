@@ -1,11 +1,11 @@
 #![cfg(feature = "read")]
 #![allow(clippy::unwrap_used)]
 
-use waraq_pdf::{CancellableOpenError, OpenError, OpenOptions, open, open_slice_with_options_and_cancel, open_with_options_and_cancel, syntax};
 use std::sync::{
     Arc,
     atomic::{AtomicUsize, Ordering},
 };
+use waraq_pdf::{CancellableOpenError, OpenError, OpenOptions, open, open_slice_with_options_and_cancel, open_with_options_and_cancel, syntax};
 
 fn fixture() -> Vec<u8> {
     b"%PDF-1.7\n1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj\n2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj\n3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 40 20] >> endobj\ntrailer << /Root 1 0 R >>\n%%EOF".to_vec()

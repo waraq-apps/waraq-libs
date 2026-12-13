@@ -1,13 +1,13 @@
 //! Stories of `FreeBin`.
 
 use super::{FreeBin, FreeformCard};
+use egui::{Ui, vec2};
 use waraq_behavior::{DisplayOrder, ItemSource};
 use waraq_ui::contract::ShowCollection as _;
 use waraq_ui::list::ThumbAspect;
 use waraq_ui::testing::pictures::StoryPictures;
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
 use waraq_ui::tile_grid::Tile;
-use egui::{Ui, vec2};
 
 /// Cards keyed by position.
 struct Cards(usize);

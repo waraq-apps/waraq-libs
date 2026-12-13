@@ -4,6 +4,7 @@
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
+use egui::{Key, Modifiers, Vec2};
 use waraq_behavior::{EditEvent, Mixed, Selection};
 use waraq_color_ui::palette::{SwatchColor, SwatchEntry, SwatchGroup, SwatchNote, read_swatches};
 use waraq_color_ui::ui::{
@@ -24,7 +25,6 @@ use waraq_ui::runtime::requests::ColorRequest;
 use waraq_ui::testing::focus::AccessActionKind;
 use waraq_ui::testing::pointer::moved;
 use waraq_ui::testing::{Fixture, Target, trial};
-use egui::{Key, Modifiers, Vec2};
 
 const RED: Srgba = Srgba::rgb(1.0, 0.0, 0.0);
 const BLUE: Srgba = Srgba::rgb(0.0, 0.0, 1.0);
@@ -1657,10 +1657,10 @@ fn a_click_uses_every_kind_of_swatch() {
 /// gradient's stops take), and the panel's own drag still moves a swatch onto another group.
 #[trial]
 fn a_dragged_swatch_carries_the_hosts_payload_beside_the_panels_own_move() {
+    use egui::{Pos2, Rect, UiBuilder};
     use waraq_ui::contract::{ListDrag, ShowContainer as _};
     use waraq_ui::display::Text;
     use waraq_ui::sections::DropAction;
-    use egui::{Pos2, Rect, UiBuilder};
     #[derive(Clone, Debug, PartialEq)]
     struct Paint(String);
     const PANEL: Rect = Rect { min: Pos2::new(0.0, 0.0), max: Pos2::new(320.0, 300.0) };
@@ -1710,11 +1710,11 @@ fn a_dragged_swatch_carries_the_hosts_payload_beside_the_panels_own_move() {
 
 #[trial]
 fn swatches_keep_both_host_drop_places() {
+    use egui::{Pos2, Rect, UiBuilder};
     use waraq_color_ui::palette::SwatchEntry;
     use waraq_ui::contract::{DropAt, DropPlace, ListDrag, ShowCollection as _};
     use waraq_ui::list::{List, ListRow};
     use waraq_ui::patterns::presets::{PresetEvent, PresetView};
-    use egui::{Pos2, Rect, UiBuilder};
 
     #[derive(Clone)]
     struct Art;

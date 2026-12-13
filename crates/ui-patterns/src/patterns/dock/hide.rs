@@ -7,9 +7,9 @@ use crate::contract::Tracked;
 use crate::docking::frame::{FrameView, maximize};
 use crate::docking::{HidePanels, PanelKey};
 use crate::runtime::env::{PaneEdge, ShellCx};
-use waraq_behavior::dock::{DockEdge, Layout, Node, PanelPlace, node_at};
 use std::collections::BTreeSet;
 use std::hash::Hash;
+use waraq_behavior::dock::{DockEdge, Layout, Node, PanelPlace, node_at};
 
 /// What the pruned layout is a function of: the workspace, the specs and the lock (the protected panels), what the
 /// host hides, which docks the shell shows, whether floating windows show and the maximized panel.

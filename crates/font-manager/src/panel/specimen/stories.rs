@@ -2,16 +2,16 @@
 
 use std::sync::Arc;
 
+use egui::Ui;
 use waraq_ui::contract::Show as _;
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
 
 use super::{FontSample, SampleFace};
-use crate::waraq_font_catalog::{Limits, Os};
 use crate::panel::faces::Owner;
 use crate::panel::fixtures::{VARIABLE, story_catalog};
 use crate::panel::samples::PANGRAM;
 use crate::panel::subsets::SubsetFont;
+use crate::waraq_font_catalog::{Limits, Os};
 use crate::{Catalog, FontEnv, Source};
 
 /// The sample size of the stories: the panel's default sample size in points.

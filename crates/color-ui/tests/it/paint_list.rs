@@ -3,11 +3,11 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
+use egui::{Key, Modifiers, vec2};
 use waraq_color_ui::ui::{Paint, PaintList, PaintListEvent, PaintListOptions};
 use waraq_theme::Srgba;
 use waraq_ui::contract::Bind;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Key, Modifiers, vec2};
 
 /// A hex typed into a translucent row's field reports the typed colour with the row's alpha.
 #[trial]

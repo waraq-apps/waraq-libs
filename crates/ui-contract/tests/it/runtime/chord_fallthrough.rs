@@ -4,6 +4,8 @@
 //! floating window. An app catalog's panel-scope commands fire only inside their scope, and a fired chord commits the
 //! focused draft first.
 
+use egui::{Event, Id, Key, Modifiers, Pos2, Rect, Response, Ui, Vec2, ViewportCommand, ViewportEvent, ViewportId, ViewportInfo};
+use std::cell::{Cell, RefCell};
 use waraq_behavior::Input;
 use waraq_behavior::{EditPolicy, GesturePhase, PartKey, PlainText, Sense};
 use waraq_ui::contract::overlay::{PlacementChange, PlacementKind};
@@ -26,8 +28,6 @@ use waraq_ui::testing::layout::allocate;
 use waraq_ui::testing::{Frames, trial};
 use waraq_ui_test_kit::contract::{PlainStyle, Probe, Seen};
 use waraq_ui_test_kit::windows::Windows;
-use egui::{Event, Id, Key, Modifiers, Pos2, Rect, Response, Ui, Vec2, ViewportCommand, ViewportEvent, ViewportId, ViewportInfo};
-use std::cell::{Cell, RefCell};
 
 /// The app's command on Alt+F7.
 const SPELLING: &str = "chordTrial.spelling";

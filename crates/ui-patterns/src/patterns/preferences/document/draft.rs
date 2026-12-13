@@ -2,9 +2,9 @@
 
 #[cfg(doc)]
 use super::{CustomSettings, SettingRule};
-use waraq_theme::{Rgba, Srgba};
 use serde::Serialize;
 use serde::de::DeserializeOwned;
+use waraq_theme::{Rgba, Srgba};
 
 /// The draft values by dotted key, for custom rows and pages.
 #[derive(Clone, Debug, Default, PartialEq)]

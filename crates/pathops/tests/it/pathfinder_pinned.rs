@@ -4,9 +4,9 @@
 //! Minus Back, Intersect and Exclude on the same inputs are also checked point by point against the
 //! inputs' own coverage, so the pins do not rest on the sweep that computed them alone.
 
+use kurbo::{BezPath, Shape as _};
 use waraq_geom::{FillRule, PathData, Point, Rect, SubPath, shapes};
 use waraq_pathops::{PathfinderOp, Shape, pathfinder};
-use kurbo::{BezPath, Shape as _};
 
 fn shapes_of(n: usize, seed: u64) -> Vec<Shape> {
     let mut r = seed | 1;

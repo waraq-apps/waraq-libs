@@ -3,9 +3,9 @@
 
 use crate::primitives::SvgIcon;
 use crate::runtime::cursor::{CursorArt, CursorBitmap};
-use waraq_svg::tree::draw::tiny_skia;
 use egui::{Color32, Painter, Pos2, Rect, Shape, Stroke, Vec2};
 use std::sync::Arc;
+use waraq_svg::tree::draw::tiny_skia;
 
 /// How far past a mark's geometry its antialiasing reaches, in device pixels.
 const FRINGE_PX: f32 = 1.0;

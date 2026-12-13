@@ -13,8 +13,8 @@
 //! Smart Guides and also snap the Move tool to other layers' edges and centres.
 
 use crate::flow::Axis;
-use waraq_keymap::{Mods, Platform};
 use kurbo::{Point, Rect, Vec2};
+use waraq_keymap::{Mods, Platform};
 
 /// Screen points within which a position snaps (Photoshop): 7 still snaps, 8 does not, at any zoom.
 pub const SNAP_PX: f64 = 7.0;

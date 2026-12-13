@@ -2,15 +2,15 @@
 //! editing component's size follows the value.
 
 use super::kit::{AT, INITIAL, Scrub, Seen};
+use egui::{Pos2, Rect, Ui, Vec2};
+use std::any::TypeId;
+use std::cell::Cell;
 use waraq_behavior::Mixed;
 use waraq_ui::choice::{Radio, RadioGroup};
 use waraq_ui::contract::{Bind, Props as _, Show as _, ShowContainer as _};
 use waraq_ui::layout_components::Stack;
 use waraq_ui::testing::pointer::{moved, press, release};
 use waraq_ui::testing::{Fixture, Frames, StoryData, trial};
-use egui::{Pos2, Rect, Ui, Vec2};
-use std::any::TypeId;
-use std::cell::Cell;
 
 /// Where a second scrub bound to the same value is shown: above `AT` in the pass when `before`, else below it.
 const READER: Rect = Rect { min: Pos2::new(10.0, 60.0), max: Pos2::new(110.0, 80.0) };

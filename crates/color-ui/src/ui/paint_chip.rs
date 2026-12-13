@@ -9,6 +9,7 @@
 
 use std::collections::HashMap;
 
+use egui::{Color32, Pos2, Rect, Response, Ui, pos2, vec2};
 use waraq_behavior::Mixed;
 use waraq_behavior::{Axis, EditEvent, EditEvents, Metrics, PartKey};
 use waraq_cms::convert::CmykConverter;
@@ -28,7 +29,6 @@ use waraq_ui::primitives::{ContentPainterCx, FacePaint, MixedMark, PaintShape, S
 use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::runtime::requests::ColorRequest;
 use waraq_ui::style::{ComponentStyle, DataColor, Flags, FocusLook, State, StateMix, StateSet, StyleColor, StyleCx, SurfaceEdge, SurfaceStyle};
-use egui::{Color32, Pos2, Rect, Response, Ui, pos2, vec2};
 
 use super::popover::compact_picker;
 use super::{PickedColor, ScreenPickGesture, SwatchKey, SwatchPalette, swatch_source};

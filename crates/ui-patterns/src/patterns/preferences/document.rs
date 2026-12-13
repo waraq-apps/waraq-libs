@@ -3,12 +3,12 @@
 use std::collections::BTreeMap;
 use std::sync::{Arc, OnceLock};
 
-use waraq_host::Host;
-use waraq_host::target::Os;
-use waraq_i18n::{I18n, Lang, Words};
 use egui::Ui;
 use serde::Serialize;
 use serde::de::DeserializeOwned;
+use waraq_host::Host;
+use waraq_host::target::Os;
+use waraq_i18n::{I18n, Lang, Words};
 
 use super::words::SettingsDocumentWords;
 

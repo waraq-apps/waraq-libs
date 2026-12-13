@@ -1,8 +1,8 @@
 //! Stories of the picture fill editor: Stretch and Tile.
 
 use super::{PictureFill, PictureFillEditor, PictureMode, TileAlignment, TileMirror};
-use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
 use egui::Ui;
+use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
 
 #[story(PictureFillEditor<'static>, covers = [], drive = Drive::Never)]
 fn picture_fill_stretch(ui: &mut Ui, data: &mut StoryData) -> StoryOutput {

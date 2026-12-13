@@ -1,6 +1,9 @@
 //! Dock Panel returns a floated panel to the place it left: its own frame beside the same neighbour, at the split size
 //! it had, also after the float closed and reopened.
 
+use egui::{Pos2, Rect, vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::Axis;
 use waraq_behavior::dock::{Layout, Node, PanelPlace, Permissions, SplitSize, Workspace};
 use waraq_theme::{Contrast, ControlSize, Mode, Variant};
@@ -11,9 +14,6 @@ use waraq_ui::docking::{SplitArea, SplitFramesCx as _};
 use waraq_ui::runtime::env::Env;
 use waraq_ui::testing::style::{tokens, with_cx};
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Pos2, Rect, vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 const EXPLORER: usize = 1;
 const LIBRARY: usize = 2;

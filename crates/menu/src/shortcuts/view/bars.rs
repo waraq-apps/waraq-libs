@@ -1,6 +1,7 @@
 //! The bars under the table: the question being asked, the conflict bar, the message after an action, and the
 //! counts and problems of the keymap as a whole.
 
+use egui::Ui;
 use waraq_keymap::keymap::Problem;
 use waraq_theme::variant::Tone;
 use waraq_ui::buttons::Button;
@@ -10,7 +11,6 @@ use waraq_ui::layout_components::{Row, Stack};
 use waraq_ui::notices::{Notice, NoticeAction, NoticeLayout};
 use waraq_ui::runtime::access::Politeness;
 use waraq_ui::sections::Section;
-use egui::Ui;
 
 use crate::shortcuts::CellEdit;
 use crate::shortcuts::rows::Filter;

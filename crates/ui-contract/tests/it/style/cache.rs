@@ -1,11 +1,11 @@
 //! The style cache, the env key and app style replacements.
 
+use std::sync::atomic::{AtomicUsize, Ordering};
 use waraq_theme::{Contrast, ContrastChoice, ControlSize, Mode, ModeChoice, Variant};
 use waraq_ui::runtime::env::{Env, RootEnv, system_appearance, system_text_scale};
 use waraq_ui::style::{ComponentStyle, Metrics, StyleCx, StyleKey};
 use waraq_ui::testing::style::{report_os_contrast, report_os_text_scale, root_token_resolves, style_of, tokens, with_cx};
 use waraq_ui::testing::{Frames, trial};
-use std::sync::atomic::{AtomicUsize, Ordering};
 
 #[derive(Clone, Copy, PartialEq, Eq, Hash)]
 struct FirstKey;
@@ -102,8 +102,8 @@ fn a_reported_text_scale_reaches_the_systems_text_scale_and_raises_the_generatio
 /// OS's, and single-mode themes keep their own variant's curve.
 #[trial]
 fn egui_font_transfer_function_follows_the_resolved_theme_mode() {
-    use waraq_theme::ThemeId;
     use egui::epaint::FontColorTransferFunction;
+    use waraq_theme::ThemeId;
 
     let mut frames = Frames::new();
     let mut transfer = None;

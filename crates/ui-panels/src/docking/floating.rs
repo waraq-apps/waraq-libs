@@ -27,12 +27,12 @@ use crate::runtime::overlay::CloseReason;
 use crate::runtime::windows::{ResizeEdge, WindowSpec};
 use crate::sections::{HeaderAction, HeaderStrength, MenuRows, TitleRow};
 use crate::style::{ComponentStyle, FocusLook, StyleCx, SurfaceKind, UiTokens};
-use waraq_behavior::dock::DockEdge;
-use waraq_behavior::{GesturePhase, IconId, Metrics, Sense};
-use waraq_ui_widgets::popover::WholeWindow;
 use egui::{Event, Id, Modifiers, Pos2, Rect, Response, Ui, Vec2};
 use std::cell::RefCell;
 use std::hash::Hash;
+use waraq_behavior::dock::DockEdge;
+use waraq_behavior::{GesturePhase, IconId, Metrics, Sense};
+use waraq_ui_widgets::popover::WholeWindow;
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

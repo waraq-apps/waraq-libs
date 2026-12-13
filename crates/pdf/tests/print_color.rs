@@ -14,8 +14,8 @@ use backend::page::PageSettings;
 use backend::paint::{Fill, LinearGradient, SpreadMethod, Stop};
 use backend::surface::Surface;
 use backend::{GroupColorSpace, SerializeSettings};
-use waraq_pdf::write::{Metadata, Writer, backend};
 use hayro_syntax::object::{Array, Dict};
+use waraq_pdf::write::{Metadata, Writer, backend};
 
 fn cmyk_settings() -> SerializeSettings {
     SerializeSettings { group_color_space: GroupColorSpace::Cmyk, ..Default::default() }

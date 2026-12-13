@@ -1,12 +1,12 @@
 //! A docked panel group.
 
+use egui::{Pos2, Rect, Vec2};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{Show as _, ShowContainer as _};
 use waraq_ui::docking::{DockGroup, DragUnit, GroupGrip, PanelKey, PanelTitle, Titles};
 use waraq_ui::testing::{Fixture, Frames, pointer, trial};
-use egui::{Pos2, Rect, Vec2};
-use std::cell::Cell;
-use std::rc::Rc;
 
 // A minimized group shows its header alone: its body does not run, so it leaves no node and nothing a press could
 // reach under the groups below it. Expanded, the same body shows.

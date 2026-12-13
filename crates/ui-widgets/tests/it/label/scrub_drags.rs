@@ -1,14 +1,14 @@
 //! The root's `ScrubDrags` decides which drags scrub a number field: its body, its side label, both or neither.
 
 use super::START;
+use egui::{Pos2, Vec2};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_ui::contract::{Bind, Role, Show as _, ShowContainer as _, SideLabel};
 use waraq_ui::form::Field;
 use waraq_ui::runtime::env::ScrubDrags;
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui::text::NumberField;
-use egui::{Pos2, Vec2};
-use std::cell::Cell;
-use std::rc::Rc;
 
 const DRAG: f32 = 40.0;
 

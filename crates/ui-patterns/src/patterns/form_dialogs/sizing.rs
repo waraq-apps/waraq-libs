@@ -12,12 +12,12 @@ use crate::pickers::UnitSelect;
 use crate::runtime::env::{Env, Label, UnitKind, Units};
 use crate::runtime::overlay::CloseReason;
 use crate::text::{LinkMode, LinkedWords, link_toggle};
-use waraq_behavior::PixelSize;
-use waraq_keymap::Key;
-use waraq_theme::variant::Tone;
 use egui::{Response, Ui};
 use serde::{Deserialize, Serialize};
 use std::sync::Arc;
+use waraq_behavior::PixelSize;
+use waraq_keymap::Key;
+use waraq_theme::variant::Tone;
 
 pub(crate) mod canvas;
 pub(crate) mod image;

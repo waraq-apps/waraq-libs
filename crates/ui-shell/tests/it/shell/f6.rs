@@ -1,6 +1,9 @@
 //! F6 through the app shell: the pane move visits the shell's slots in their order, then the body, then wraps, with the
 //! slots replaying their last run.
 
+use egui::{Id, Key, Modifiers, Ui};
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::Show as _;
 use waraq_ui::runtime::env::WindowKey;
@@ -8,9 +11,6 @@ use waraq_ui::shell::{AppShell, Slot};
 use waraq_ui::testing::focus::egui_focused;
 use waraq_ui::testing::input::key_press;
 use waraq_ui::testing::{Frames, trial};
-use egui::{Id, Key, Modifiers, Ui};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 /// The key the trial gives the body pane beside the slot keys.
 const BODY: &str = "body";

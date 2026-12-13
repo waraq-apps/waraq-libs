@@ -14,11 +14,11 @@ use crate::runtime::overlay::{self, CloseReason};
 use crate::runtime::windows::{WindowAction, WindowHost, WindowLevel, WindowSpec};
 use crate::sections::{HeaderAction, HeaderStrength, TitleRow};
 use crate::style::{ComponentStyle, StyleCx, SurfaceKind};
+use egui::{Rect, Response, Ui, Vec2, ViewportId};
 use waraq_behavior::placement::{capped, cascade, monitor_of};
 use waraq_behavior::{Metrics, Monitor, Sense};
 use waraq_host::target::WindowState;
 use waraq_window::{WindowId, WindowList};
-use egui::{Rect, Response, Ui, Vec2, ViewportId};
 
 /// The style of a document window: the surface comes from the container.
 #[derive(Clone, Debug, Default, PartialEq, ComponentStyle)]

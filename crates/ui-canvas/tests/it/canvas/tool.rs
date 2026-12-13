@@ -1,6 +1,10 @@
 //! `CanvasTool`, `ToolHost` and `tool_pick` (8.3): a drag is one `Begin`...`Commit`, Escape cancels it once, a press
 //! on a canvas control never reaches the tool, and a group's letter picks and cycles its tools.
 
+use egui::{Color32, Event, Id, Key, Modifiers, Pos2, Rect, Response, Shape, Vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
+use std::sync::Arc;
 use waraq_behavior::geometry::{SnapKind, SnapLine, SnapOptions, SnapTarget, SnapTargets};
 use waraq_behavior::kurbo::{Point, Size};
 use waraq_behavior::{Axis, CancelReason, CanvasView, Cursor, CursorIcon, GesturePhase, PointerButton, PointerKind, PointerSample};
@@ -33,10 +37,6 @@ use waraq_ui::testing::layout::in_region;
 use waraq_ui::testing::{Fixture, MemoRun, ToolFixture, last_frame_memo_runs, pointer, trial};
 use waraq_ui::text::NumberField;
 use waraq_ui_test_kit::contract::PlainStyle;
-use egui::{Color32, Event, Id, Key, Modifiers, Pos2, Rect, Response, Shape, Vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
-use std::sync::Arc;
 
 const DOCUMENT: Size = Size::new(1200.0, 900.0);
 

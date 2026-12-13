@@ -3,6 +3,9 @@
 
 use super::support;
 
+use proptest::prelude::*;
+#[allow(clippy::wildcard_imports, reason = "tests use most of the module under test and its helpers")]
+use support::*;
 use waraq_timeline::interchange::{
     BinEntry, ClipId, Generator, ItemId, ItemKind, Keyframe, Label, Marker, MarkerId, MarkerKind, MediaRef, Param, ParamValue, Project, Sequence,
     TrackKind, TransitionAlign,
@@ -10,9 +13,6 @@ use waraq_timeline::interchange::{
 use waraq_timeline::{ExportOptions, Format, Imported, Report, detect_text};
 use waraq_timeline::{FrameRate, Tick};
 use waraq_ui::testing::trial;
-use proptest::prelude::*;
-#[allow(clippy::wildcard_imports, reason = "tests use most of the module under test and its helpers")]
-use support::*;
 
 const RATE: &str = "<rate><timebase>24</timebase><ntsc>TRUE</ntsc></rate>";
 

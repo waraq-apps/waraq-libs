@@ -36,10 +36,10 @@
 //! `crates/engine/src/cmd/flatten.rs` (the image reaching a pixel past its area). VectorWaraq
 //! renders RGB over white; here the plates give each ink's tint directly.
 
+use kurbo::{Affine, Rect, Shape as _};
 use waraq_pdf::OpenError;
 use waraq_pdf::interpret::color::CmykConversion;
 use waraq_pdf::write::backend::SerializeSettings;
-use kurbo::{Affine, Rect, Shape as _};
 
 use super::document::{FlattenDocumentError, FlattenDocumentOptions, flatten_document_with_limits};
 use super::pdf::{ReadError, ReadOptions, ReadReport};

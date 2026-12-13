@@ -8,8 +8,8 @@ use crate::primitives::IconSpec;
 use crate::sections::sample::body;
 use crate::sections::{HeaderAction, HeaderCommand};
 use crate::testing::{Drive, StoryData, StoryOutput, story};
-use waraq_behavior::IconId;
 use egui::Ui;
+use waraq_behavior::IconId;
 
 /// The header commands of the stories.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, waraq_ui_macros::CommandSet)]

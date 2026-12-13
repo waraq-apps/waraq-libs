@@ -5,6 +5,7 @@ use super::overview::{self, Centre};
 use super::panels::{self, ThemePanels};
 use super::variants::{VariantsEvent, VariantsIn};
 use crate::viewer::{Browser, GalleryCommands, PanelId, Preview};
+use egui::Ui;
 use waraq_behavior::dock::Permissions;
 use waraq_theme::variant::Tone;
 use waraq_ui::contract::Show as _;
@@ -14,7 +15,6 @@ use waraq_ui::docking::{DockHeights, DockPanels, PanelSpec, PanelSpecs};
 use waraq_ui::menu::PanelRow;
 use waraq_ui::notices::Notice;
 use waraq_window::policy::WindowKind;
-use egui::Ui;
 
 /// The viewer's panels as the dock's contents. The panels' requests that change the viewer beyond the browser's state
 /// collect in `opened` and `variants_out` for the shell to apply after the dock.

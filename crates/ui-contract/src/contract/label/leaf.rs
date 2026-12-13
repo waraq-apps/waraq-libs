@@ -10,10 +10,10 @@ use crate::runtime::access::{Access, Name};
 use crate::runtime::env::{Env, Label};
 use crate::runtime::words::CommonWords;
 use crate::style::{ComponentStyle, ResetMarkLook, Stateful, StyleColor, StyleCx, SurfaceKind, TextLook, TypeRole};
-use waraq_behavior::{Flow, Metrics, PartKey, PressState, Sense};
-use waraq_theme::States;
 use egui::{Rect, Response, Vec2};
 use std::cell::Cell;
+use waraq_behavior::{Flow, Metrics, PartKey, PressState, Sense};
+use waraq_theme::States;
 
 /// The part key of the reset dot.
 const DOT: PartKey = PartKey::new("reset");

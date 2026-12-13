@@ -2,11 +2,11 @@
 //! tools use it unchanged). Public for the app's own tools: the Magic Wand in New mode drags the outline like a
 //! marquee, so it takes [`PressRule::Drags`].
 
+use kurbo::{Point, Vec2};
+use std::sync::Arc;
 use waraq_behavior::geometry::{ConstrainStyle, Directions, MoveGesture, MoveValue, SelectionOperation, SnapKind, SnapKinds};
 use waraq_behavior::{CancelReason, Cursor, CursorBadge, CursorIcon, EditEvent, GestureId, Mixed, PaintedCursor};
 use waraq_keymap::Mods;
-use kurbo::{Point, Vec2};
-use std::sync::Arc;
 
 use super::{DragKind, SelectEvent, SelectionDrag, SelectionProbe};
 

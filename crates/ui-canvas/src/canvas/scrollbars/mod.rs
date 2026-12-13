@@ -34,12 +34,12 @@ use crate::runtime::env::{Env, Label};
 use crate::runtime::focus::KeyUse;
 use crate::runtime::frame;
 use crate::style::{ComponentStyle, ScrollBarKind, ScrollBarLook, Stateful, StyleColor, StyleCx, UiTokens};
+use egui::{CornerRadius, Pos2, Rect, Response, Ui, Vec2, pos2, vec2};
+use std::ops::{Deref, Range};
 use waraq_behavior::kurbo::{Point, Rect as DocRect};
 use waraq_behavior::overlay::{Align, Side};
 use waraq_behavior::scroll::ScrollSpan;
 use waraq_behavior::{Axis, CanvasView, Metrics, PartKey, PartRef, PointerButton, PressPhase, PressStart, Sense};
-use egui::{CornerRadius, Pos2, Rect, Response, Ui, Vec2, pos2, vec2};
-use std::ops::{Deref, Range};
 
 const HORIZONTAL: PartKey = PartKey::new("horizontal");
 const CORNER: PartKey = PartKey::new("corner");

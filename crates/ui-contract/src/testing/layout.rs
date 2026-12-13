@@ -7,10 +7,10 @@ use crate::runtime::egui::fixture;
 use crate::runtime::layout_memory;
 use crate::runtime::memory::sub;
 use crate::style::{ComponentStyle, StyleCx};
-use waraq_behavior::{Metrics, Sense};
 use egui::{Id, Rect, Response, Ui, Vec2};
 use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering};
+use waraq_behavior::{Metrics, Sense};
 
 /// Runs a body laid out by `layout` under `key` and places one child per entry of `sizes` in flow, as step 6
 /// does. Returns each child's rect.

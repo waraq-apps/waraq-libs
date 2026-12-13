@@ -3,9 +3,9 @@
 //! stream to the samples ffmpeg decodes, our encoder writes the same bytes, and ffmpeg decodes
 //! packets of ours (patched into a transport stream) to our samples.
 
-use waraq_audio::s302m::{Encoder, decode, parse_header};
 use std::path::Path;
 use std::process::Command;
+use waraq_audio::s302m::{Encoder, decode, parse_header};
 
 fn signal(channels: usize, frames: usize, seed: u32) -> Vec<i32> {
     let mut x = seed | 1;

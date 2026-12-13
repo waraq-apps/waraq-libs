@@ -9,9 +9,9 @@ use crate::sections::Panel;
 use crate::tabs::PanelTabLook;
 use crate::testing::memory::global;
 use crate::testing::{Drive, StoryData, StoryOutput, story};
+use egui::{Ui, UiBuilder};
 use waraq_behavior::Flow;
 use waraq_behavior::dock::{Column, Group};
-use egui::{Ui, UiBuilder};
 
 /// The height of the card stories' columns.
 const CARD_HEIGHT: f32 = 160.0;

@@ -5,10 +5,10 @@
 //! [`declare_focusing`] in its parts, `pointer` and [`keys`] in its update, and [`describe`] in its access, and declares `KeyUse::SPLITTER` for the arrow keys.
 
 use crate::contract::{Access, Component, Cx, Focus as _, Name, Numeric, PartBuilder, PartsCx, Pointer as _, Role};
+use egui::{Pos2, Rect};
 use waraq_behavior::dock::DockEdge;
 use waraq_behavior::nav::{StepResult, ValueAxes, ValueSteps, step_value};
 use waraq_behavior::{Axis, CursorIcon, Flow, HitLevel, HitPriority, HitShape, NavMove, PartKey, PressPhase, Sense};
-use egui::{Pos2, Rect};
 
 /// A divider as its container lays it out, in reading order.
 #[derive(Clone, Copy, Debug, PartialEq)]

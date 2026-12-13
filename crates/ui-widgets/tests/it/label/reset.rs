@@ -1,6 +1,9 @@
 //! The reset dot of a text control: a number field with a reset value shows the dot in its field's label while its
 //! value differs, and the dot's tooltip names the default as the field words it.
 
+use egui::{Id, Pos2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::PartKey;
 use waraq_ui::contract::tooltip::DELAY;
 use waraq_ui::contract::{Bind, Props as _, Show as _, ShowContainer as _, SideLabel};
@@ -9,9 +12,6 @@ use waraq_ui::runtime::memory::sub;
 use waraq_ui::testing::pointer::moved;
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui::text::NumberField;
-use egui::{Id, Pos2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 /// The label leaf's reset dot.
 const DOT: PartKey = PartKey::new("reset");

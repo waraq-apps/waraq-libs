@@ -7,11 +7,11 @@
 use super::{MaskCoverage, MaskViewControls, MaskViewMode, MaskViewRecipe, MaskViewState, VeilMask};
 use crate::ui::mock_image::{MockImage, MockSubject, StoryView, story_canvas};
 use crate::ui::selection::SelectionOverlay;
+use egui::{Color32, ColorImage, Ui};
 use waraq_behavior::PixelSize;
 use waraq_ui::canvas::{PixelRect, RasterSource};
 use waraq_ui::primitives::Revision;
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::{Color32, ColorImage, Ui};
 
 /// Show Edge's band: its half width as a fraction of the picture's width.
 const BAND: f64 = 0.008;

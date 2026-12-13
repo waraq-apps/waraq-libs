@@ -1,6 +1,9 @@
 //! A canvas as a node graph's host: the graph follows the view through its layer transform and builds the nodes the
 //! view shows, and a document with no edges fits what it is asked to within its zoom scheme.
 
+use egui::{Modifiers, Pos2, Rect, Vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::canvas::zoom;
 use waraq_behavior::kurbo::{Point, Rect as DocRect};
 use waraq_behavior::{CanvasView, EditEvent, Selection, ZoomFloor, ZoomScheme, keyed};
@@ -13,9 +16,6 @@ use waraq_ui::runtime::env::with_env;
 use waraq_ui::testing::focus::AccessActionKind;
 use waraq_ui::testing::layout::in_region;
 use waraq_ui::testing::{Fixture, pointer, trial};
-use egui::{Modifiers, Pos2, Rect, Vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 /// A node with an input on the left and an output on the right, whose ports are named after the node, so a trial
 /// finds each node's ports by name.

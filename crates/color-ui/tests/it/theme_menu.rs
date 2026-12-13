@@ -4,6 +4,7 @@ use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 use std::sync::Arc;
 
+use egui::{Event, Key, Modifiers, vec2};
 use waraq_color_ui::ui::{ColorPick, ThemeColorMenu};
 use waraq_drawingml::color::{ColorScheme, Rgba, SchemeSlot, variants_of};
 use waraq_drawingml::theme::Theme;
@@ -13,7 +14,6 @@ use waraq_ui::contract::Show as _;
 use waraq_ui::runtime::access::Role;
 use waraq_ui::runtime::requests::{EyedropperRequest, HostAnswer};
 use waraq_ui::testing::{Fixture, Target, trial};
-use egui::{Event, Key, Modifiers, vec2};
 
 use crate::ui::theme_menu::ThemeColorMenuWords;
 

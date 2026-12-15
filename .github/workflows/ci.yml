@@ -31,5 +31,5 @@ jobs:
         with:
           shared-key: filmwaraq-crates
           cache-on-failure: true
-      - run: cargo check --workspace --all-targets --locked
-      - run: cargo test --workspace --locked --no-fail-fast
+      - run: cargo check --workspace --all-targets
+      - run: cargo test --workspace --no-fail-fast

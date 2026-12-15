@@ -45,7 +45,7 @@ settings work in memory and nothing touches the disk.
 
 `<app>` is the app's lowercase id (`photowaraq`, `designwaraq`, …) on every platform, macOS
 included (decided in #12). Existing Linux folder names do not change; the Launcher moves from
-`ai.storyteller.waraq-launcher` to `waraq-launcher`.
+`com.waraqapps.waraq-launcher` to `waraq-launcher`.
 
 If the folder cannot be created or written (a portable marker in `/Applications`, an AppImage
 mount), the store opens read-only and says so at startup.
@@ -100,7 +100,7 @@ files there too.
 | SheetsWaraq | `~/.config/sheetswaraq/prefs.json` + `ui.json`; saves on exit, ignores failures | Same as DesignWaraq |
 | LightWaraq | global `ui.json`; library `prefs.json`, `presets.json`, `view.json`; atomic, backups, overwrite protection | Global settings via `open`; library settings via `open_at(library_dir)` |
 | VectorWaraq | `~/.config/vectorwaraq/ui.json` with engine preferences inside; atomic, ignores failures | Split engine preferences out into `config.toml`; keep UI state in `ui.json` |
-| Waraq Hub | `~/.local/share/ai.storyteller.waraq-launcher/app.ron` (eframe) | Import from `app.ron`; needs its own tick timer while in the tray |
+| Waraq Hub | `~/.local/share/com.waraqapps.waraq-launcher/app.ron` (eframe) | Import from `app.ron`; needs its own tick timer while in the tray |
 
 Adoption order: PhotoWaraq and DesignWaraq first (closest to and furthest from the target
 behaviour), then the rest.

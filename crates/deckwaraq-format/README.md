@@ -2,7 +2,7 @@
 
 The SlidesWaraq `.slideswaraq` package. A file is a ZIP that holds, in this order:
 
-- `mimetype`, stored: `application/vnd.storyteller.slideswaraq+zip`. Files from before the
+- `mimetype`, stored: `application/vnd.waraqapps.slideswaraq+zip`. Files from before the
   SlideWaraq rename carry the legacy type, and `sniff` accepts both.
 - `presentation.json`, deflated: `{"format":"slideswaraq","version":1,"generator":…,"presentation":…}`.
   It is compact JSON, and non-finite numbers are written as `0` (`Finite`).

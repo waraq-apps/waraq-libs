@@ -30,7 +30,7 @@ use crate::PlatformText;
 pub struct AppIdentity {
     /// The name under `HKLM\Software\RegisteredApplications` (Windows), e.g. `WriteWaraq`.
     pub registered_name: String,
-    /// The freedesktop desktop entry, e.g. `ai.storyteller.writewaraq.desktop`; also the
+    /// The freedesktop desktop entry, e.g. `com.waraqapps.writewaraq.desktop`; also the
     /// Flatpak's app id without `.desktop`.
     pub desktop_id: String,
     /// The MIME types to take over on Linux and BSD, every one listed in the desktop entry's

@@ -11368,6 +11368,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "waraq-icons"
+version = "0.1.0"
+
+[[package]]
 name = "waraq-idml"
 version = "0.1.0"
 dependencies = [

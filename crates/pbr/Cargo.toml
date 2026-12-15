@@ -1,0 +1,36 @@
+[package]
+name = "waraq-pbr"
+description = "Image-based lighting for physically based rendering: equirect environments, a GGX-prefiltered specular chain, SH9 diffuse irradiance and the metallic-roughness BRDF"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[features]
+default = []
+parallel = ["dep:rayon"]
+# The conversion from waraq-mesh's glTF metallic-roughness material.
+mesh = ["dep:waraq-mesh"]
+# The conversion from waraq-materialx's resolved shader inputs.
+materialx = ["dep:waraq-materialx"]
+
+[lints]
+workspace = true
+
+[dependencies]
+waraq-materialx = { workspace = true, optional = true }
+waraq-mesh = { path = "../mesh", default-features = false, optional = true }
+waraq-texture = { workspace = true }
+rayon = { workspace = true, optional = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+waraq-materialx = { workspace = true }
+waraq-mesh = { path = "../mesh", default-features = false }
+waraq-pbr = { path = ".", features = ["parallel", "mesh", "materialx"] }
+# The differential tests run verbatim copies of the apps' previous code, which uses glam and rayon.
+glam = "0.30"
+# Parses and validates the WGSL text of `SHADE_WGSL`.
+naga = { version = "30.0.1", features = ["wgsl-in"] }
+rayon = { workspace = true }

@@ -1,0 +1,226 @@
+# API map of the "Imaging: transform preview, blur pins" family: old path to new path and setter renames.
+
+family = "Imaging: transform preview, blur pins"
+new_module = "waraq_imaging::ui"
+
+[[type]]
+name = "PreviewMap"
+old = "waraq_imaging::ui::transform_preview::PreviewMap"
+new = "waraq_imaging::ui::transform_preview::PreviewMap"
+status = "same"
+
+[[type]]
+name = "PreviewQuality"
+old = "waraq_imaging::ui::transform_preview::PreviewQuality"
+new = "waraq_imaging::ui::transform_preview::PreviewQuality"
+status = "same"
+
+[[type]]
+name = "PreviewTextures"
+old = "waraq_imaging::ui::transform_preview::PreviewTextures"
+new = "waraq_imaging::ui::transform_preview::PreviewTextures"
+status = "same"
+note = "`PreviewTextures::new(name, pixels)` takes no `Context`; the uploads go through the texture store when the preview is painted. `pick` takes the context and is public."
+
+[[type]]
+name = "StyledPreview"
+old = "waraq_imaging::ui::transform_preview::StyledPreview"
+new = "waraq_imaging::ui::transform_preview::StyledPreview"
+status = "same"
+note = "`StyledPreview::texture` is `composite`; the composite is a texture store entry under the preview's name."
+
+[[type]]
+name = "TransformPreview"
+old = "waraq_imaging::ui::transform_preview::TransformPreview"
+new = "waraq_imaging::ui::transform_preview::TransformPreview"
+status = "same"
+note = "A paint-only canvas control: `TransformPreview::new(label, &textures)` shown with `show_at(ui, canvas_rect)` in the canvas body under the guides and the box; its view is the canvas's. `above` is removed: show a `RasterDisplay` of the layers above right after it."
+
+[[type]]
+name = "PreviewPixels"
+old = "waraq_imaging::ui::transform_preview::PreviewPixels"
+new = "waraq_imaging::ui::transform_preview::PreviewPixels"
+status = "same"
+
+[[type]]
+name = "PreviewMask"
+old = "waraq_imaging::ui::transform_preview::PreviewMask"
+new = "waraq_imaging::ui::transform_preview::PreviewMask"
+status = "same"
+
+[[type]]
+name = "PreviewDisplay"
+old = "waraq_imaging::ui::transform_preview::PreviewDisplay"
+new = "waraq_imaging::ui::transform_preview::PreviewDisplay"
+status = "same"
+
+[[type]]
+name = "TextureChoice"
+old = "waraq_imaging::ui::transform_preview::TextureChoice"
+new = "waraq_imaging::ui::transform_preview::TextureChoice"
+status = "same"
+
+[[type]]
+name = "StylePlan"
+old = "waraq_imaging::ui::transform_preview::StylePlan"
+new = "waraq_imaging::ui::transform_preview::StylePlan"
+status = "same"
+
+[[type]]
+name = "StyledBudget"
+old = "waraq_imaging::ui::transform_preview::StyledBudget"
+new = "waraq_imaging::ui::transform_preview::StyledBudget"
+status = "same"
+
+[[type]]
+name = "StyledContent"
+old = "waraq_imaging::ui::transform_preview::StyledContent"
+new = "waraq_imaging::ui::transform_preview::StyledContent"
+status = "same"
+
+[[type]]
+name = "StyledSource"
+old = "waraq_imaging::ui::transform_preview::StyledSource"
+new = "waraq_imaging::ui::transform_preview::StyledSource"
+status = "same"
+
+[[type]]
+name = "PreviewMesh"
+old = ""
+new = "waraq_imaging::ui::transform_preview::PreviewMesh"
+status = "replaced"
+note = "The mesh a map draws, in document units: `PreviewMap::build` and `PreviewMesh::clipped` are public so the maps can be checked."
+
+[[type]]
+name = "StyledFrame"
+old = ""
+new = "waraq_imaging::ui::transform_preview::StyledFrame"
+status = "replaced"
+note = "What a styled composite is made from in one pass: `StyledFrame::new(textures, quad, canvas, zoom)`."
+
+[[type]]
+name = "resample"
+old = ""
+new = "waraq_imaging::ui::transform_preview::resample"
+status = "replaced"
+note = "The resampling of the moving texels over a work rectangle, public so it can be checked."
+
+[[type]]
+name = "BlurKind"
+old = "waraq_imaging::ui::blur_pins::BlurKind"
+new = "waraq_imaging::ui::blur_pins::BlurKind"
+status = "same"
+
+[[type]]
+name = "BlurPin"
+old = "waraq_imaging::ui::blur_pins::BlurPin"
+new = "waraq_imaging::ui::blur_pins::BlurPin"
+status = "same"
+note = "Built with `BlurPin::new(x, y, amount)`; the types are `#[non_exhaustive]`."
+
+[[type]]
+name = "BlurPins"
+old = "waraq_imaging::ui::blur_pins::BlurPins"
+new = "waraq_imaging::ui::blur_pins::BlurPins"
+status = "same"
+
+[[type]]
+name = "IrisShape"
+old = "waraq_imaging::ui::blur_pins::IrisShape"
+new = "waraq_imaging::ui::blur_pins::IrisShape"
+status = "same"
+
+[[type]]
+name = "TiltBand"
+old = "waraq_imaging::ui::blur_pins::TiltBand"
+new = "waraq_imaging::ui::blur_pins::TiltBand"
+status = "same"
+
+[[type]]
+name = "BlurGrab"
+old = "waraq_imaging::ui::blur_pins::BlurGrab"
+new = "waraq_imaging::ui::blur_pins::BlurGrab"
+status = "same"
+
+[[type]]
+name = "BlurPinsOverlay"
+old = "waraq_imaging::ui::blur_pins::BlurPinsOverlay"
+new = "waraq_imaging::ui::blur_pins::BlurPinsOverlay"
+status = "same"
+note = "A canvas control: `BlurPinsOverlay::new(label, Bind<BlurPins>)` shown with `show_at(ui, canvas_rect)`; a press on the canvas outside the pins adds one (a background part)."
+
+[[type]]
+name = "BlurPinsPanel"
+old = "waraq_imaging::ui::blur_pins::BlurPinsPanel"
+new = "waraq_imaging::ui::blur_pins::BlurPinsPanel"
+status = "same"
+note = "A pattern: `BlurPinsPanel::new(&mut pins).show(ui)`."
+
+[[type]]
+name = "BlurPinsPanelOutput"
+old = "waraq_imaging::ui::blur_pins::BlurPinsPanelOutput"
+new = "waraq_imaging::ui::blur_pins::BlurPinsPanelOutput"
+status = "same"
+
+[[type]]
+name = "BlurPinsStyle"
+old = "waraq_imaging::ui::blur_pins::BlurPinsStyle"
+new = "waraq_imaging::ui::blur_pins::BlurPinsStyle"
+status = "same"
+note = "The overlay's `ComponentStyle`; it has no setters."
+
+[[type]]
+name = "grab"
+old = "waraq_imaging::ui::blur_pins::grab"
+new = "waraq_imaging::ui::blur_pins::grab"
+status = "same"
+note = "Takes a `PinReach` in place of the style."
+
+[[type]]
+name = "drag"
+old = "waraq_imaging::ui::blur_pins::drag"
+new = "waraq_imaging::ui::blur_pins::drag"
+status = "same"
+
+[[type]]
+name = "BlurPinsResponse"
+old = "waraq_imaging::ui::blur_pins::BlurPinsResponse"
+new = ""
+status = "removed"
+note = "Replaced by `BlurPinsOutput { edit }`; there is no `claimed` flag, the pins are parts in the canvas's arena."
+
+[[type]]
+name = "BlurPinsOutput"
+old = ""
+new = "waraq_imaging::ui::blur_pins::BlurPinsOutput"
+status = "replaced"
+note = "Legacy `BlurPinsResponse`."
+
+[[type]]
+name = "BlurPinsLabels"
+old = "waraq_imaging::ui::blur_pins::BlurPinsLabels"
+new = ""
+status = "removed"
+note = "Replaced by `BlurPinsWords`."
+
+[[type]]
+name = "BlurPinsWords"
+old = ""
+new = "waraq_imaging::ui::blur_pins::BlurPinsWords"
+status = "replaced"
+note = "Legacy `BlurPinsLabels`; the keys are unchanged."
+
+[[type]]
+name = "BlurPinsCommand"
+old = ""
+new = "waraq_imaging::ui::blur_pins::BlurPinsCommand"
+status = "replaced"
+note = "New: Add Pin (the keyboard path to creating a pin) and Delete Pin; `BlurPinsCommand::apply(&mut pins)`."
+
+[[type]]
+name = "PinReach"
+old = ""
+new = "waraq_imaging::ui::blur_pins::PinReach"
+status = "replaced"
+note = "New: how near a press grabs each mark, taken by `grab`."
+

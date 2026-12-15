@@ -10878,6 +10878,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "waraq-egui-kit"
+version = "0.1.0"
+source = "git+https://github.com/waraq-apps/waraq-egui-kit?rev=ee46aaace97a0520428c9b96bcc2a8e6d7c18556#ee46aaace97a0520428c9b96bcc2a8e6d7c18556"
+dependencies = [
+ "egui",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "waraq-elf"
 version = "0.1.0"
 dependencies = [
@@ -13156,6 +13166,18 @@ dependencies = [
  "winreg",
  "winsafe",
  "zip",
+]
+
+[[package]]
+name = "waraq-update-notice"
+version = "0.1.0"
+dependencies = [
+ "egui",
+ "egui_kittest",
+ "image",
+ "serde_json",
+ "ureq",
+ "waraq-egui-kit",
 ]
 
 [[package]]

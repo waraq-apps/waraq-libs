@@ -1,0 +1,80 @@
+# waraq-update-notice only: its tests on Windows and Linux, and pictures of the bar (Arabic and English)
+# for review. The workspace CI (ci.yml) still checks that the whole workspace builds.
+name: update-notice
+
+on:
+  push:
+    paths:
+      - "crates/update-notice/**"
+      - ".github/workflows/update-notice.yml"
+      - "Cargo.lock"
+    tags: ["v*-update-notice"]
+  workflow_dispatch:
+
+concurrency:
+  group: update-notice-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: "0"
+  CARGO_PROFILE_DEV_DEBUG: "0"
+
+jobs:
+  lock:
+    name: Lockfile is current
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo metadata --format-version 1 > /dev/null
+      - name: Changes cargo would make
+        run: git diff --stat Cargo.lock && git diff Cargo.lock | head -200
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cargo-lock
+          path: Cargo.lock
+          retention-days: 3
+
+  test:
+    name: Tests (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - run: git config --global core.longpaths true
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: update-notice-${{ matrix.os }}
+          cache-on-failure: true
+      - name: Software Vulkan (pictures)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y mesa-vulkan-drivers libvulkan1
+      - name: Tests
+        run: cargo test --locked -p waraq-update-notice
+      - name: Tests without the egui bar
+        run: cargo test --locked -p waraq-update-notice --no-default-features --lib
+      - name: Pictures of the bar
+        if: runner.os == 'Linux'
+        env:
+          WARAQ_SNAPSHOT_DIR: ${{ github.workspace }}/pictures
+        run: cargo test --locked -p waraq-update-notice --test pictures -- --ignored --nocapture
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'Linux' && always()
+        with:
+          name: update-bar-pictures
+          path: pictures/*.png
+          if-no-files-found: warn
+          retention-days: 7
+      - name: No old brand words
+        if: runner.os == 'Linux'
+        run: bash tools/no-craft.sh

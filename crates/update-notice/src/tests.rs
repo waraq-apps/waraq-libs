@@ -1,0 +1,371 @@
+//! Version order, the token choice, and the check against a mock site on 127.0.0.1: an update, `null`,
+//! an owner-only product, offline, a timeout, a bad answer, the daily limit and «لاحقاً».
+
+use std::{
+    io::{BufRead, BufReader, Write},
+    net::{TcpListener, TcpStream},
+    sync::{Arc, Mutex},
+    thread,
+    time::{Duration, Instant},
+};
+
+use super::*;
+
+fn b64url(bytes: &[u8]) -> String {
+    const A: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+    let mut s = String::new();
+    for c in bytes.chunks(3) {
+        let n = (u32::from(c[0]) << 16) | (u32::from(*c.get(1).unwrap_or(&0)) << 8) | u32::from(*c.get(2).unwrap_or(&0));
+        for i in 0..=c.len() {
+            s.push(A[((n >> (18 - 6 * i)) & 63) as usize] as char);
+        }
+    }
+    s
+}
+
+/// A token as the site makes it (payload.signature); the signature is not looked at by this crate.
+fn token(products: Value, iat: i64) -> String {
+    format!("{}.c2lnbmF0dXJl", b64url(json!({ "v": 1, "products": products, "iat": iat }).to_string().as_bytes()))
+}
+
+fn owner_token() -> String {
+    token(json!({ "pdf": { "plan": "owner", "end": null }, "write": { "plan": "owner", "end": null } }), 100)
+}
+
+fn user_token(iat: i64) -> String {
+    token(json!({ "pdf": { "plan": "1y", "end": "2027-12-01" } }), iat)
+}
+
+fn temp_dir(name: &str) -> PathBuf {
+    let d = std::env::temp_dir().join(format!("waraq-update-notice-{name}-{}", std::process::id()));
+    let _ = fs::remove_dir_all(&d);
+    fs::create_dir_all(&d).unwrap();
+    d
+}
+
+fn write(dir: &Path, name: &str, v: Value) {
+    fs::write(dir.join(name), v.to_string()).unwrap();
+}
+
+fn cfg(dir: &Path, base: &str, product: &str, current: &str) -> Config {
+    Config {
+        product: product.into(),
+        current: current.into(),
+        api_base: base.into(),
+        data_dir: dir.to_path_buf(),
+        programs_dir: None,
+        interval: DEFAULT_INTERVAL,
+        timeout: Duration::from_millis(1500),
+    }
+}
+
+/// What the mock site saw: the request line and the Authorization header.
+#[derive(Clone, Debug, Default)]
+struct Seen {
+    path: String,
+    auth: Option<String>,
+}
+
+/// A mock `/api/update`: `owner_only` products answer only to the owner token; `hang` never answers.
+struct Site {
+    base: String,
+    seen: Arc<Mutex<Vec<Seen>>>,
+}
+
+fn site(answers: Vec<(&'static str, Value)>, owner_only: &'static [&'static str], hang: bool) -> Site {
+    let l = TcpListener::bind("127.0.0.1:0").unwrap();
+    let base = format!("http://127.0.0.1:{}", l.local_addr().unwrap().port());
+    let seen: Arc<Mutex<Vec<Seen>>> = Arc::default();
+    let s2 = seen.clone();
+    let owner = owner_token();
+    thread::spawn(move || {
+        for conn in l.incoming() {
+            let Ok(mut c) = conn else { continue };
+            let (answers, s2, owner) = (answers.clone(), s2.clone(), owner.clone());
+            thread::spawn(move || serve(&mut c, &answers, owner_only, hang, &s2, &owner));
+        }
+    });
+    Site { base, seen }
+}
+
+fn serve(c: &mut TcpStream, answers: &[(&str, Value)], owner_only: &[&str], hang: bool, seen: &Mutex<Vec<Seen>>, owner: &str) {
+    let mut r = BufReader::new(c.try_clone().unwrap());
+    let mut first = String::new();
+    let _ = r.read_line(&mut first);
+    let mut auth = None;
+    loop {
+        let mut h = String::new();
+        if r.read_line(&mut h).unwrap_or(0) == 0 || h.trim().is_empty() {
+            break;
+        }
+        if let Some((k, v)) = h.split_once(':')
+            && k.eq_ignore_ascii_case("authorization")
+        {
+            auth = Some(v.trim().to_string());
+        }
+    }
+    let path = first.split_whitespace().nth(1).unwrap_or("").to_string();
+    seen.lock().unwrap().push(Seen { path: path.clone(), auth: auth.clone() });
+    if hang {
+        thread::sleep(Duration::from_secs(10));
+        return;
+    }
+    let product = path.split("product=").nth(1).and_then(|s| s.split('&').next()).unwrap_or("");
+    let allowed = !owner_only.contains(&product) || auth.as_deref() == Some(owner);
+    let update = answers.iter().find(|(p, _)| *p == product && allowed).map(|(_, v)| v.clone()).unwrap_or(Value::Null);
+    let body = if product == "broken" { "<html>not json</html>".to_string() } else { json!({ "ok": true, "update": update }).to_string() };
+    let _ = write!(c, "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{}", body.len(), body);
+}
+
+fn upd(v: &str) -> Value {
+    json!({ "version": v, "notes": "", "url": "/download/1", "sha256": "00", "sig": "x", "size": 1, "mandatory": false })
+}
+
+// ---------- versions ----------
+
+#[test]
+fn versions_compare_as_numbers() {
+    assert!(is_newer("0.20.4", "0.20.3"));
+    assert!(is_newer("3.44", "3.5"));
+    assert!(is_newer("0.20.10", "0.20.9"));
+    assert!(is_newer("1.0", "0.99.99"));
+    assert!(is_newer("0.20.4", "v0.20.3-waraq.1"));
+    assert!(!is_newer("0.20.4", "0.20.4"));
+    assert!(!is_newer("1.2", "1.2.0"));
+    assert!(!is_newer("0.20.3", "0.20.4"));
+    assert!(!is_newer("abc", "0.1"));
+    assert!(!is_newer("0.2", ""));
+    assert!(!is_newer("1..2", "0.1"));
+    assert_eq!(parse_version("v0.20.4-waraq.1"), Some(vec![0, 20, 4]));
+    assert_eq!(parse_version("3.44"), Some(vec![3, 44]));
+    assert_eq!(parse_version("3.x"), None);
+}
+
+#[test]
+fn package_file_beats_the_built_in_version() {
+    let d = temp_dir("pkg");
+    assert_eq!(package_version(&d), None);
+    write(&d, "waraq-package.json", json!({ "id": "write", "version": "0.20.4", "exe": "Waraq Write.exe" }));
+    assert_eq!(package_version(&d).as_deref(), Some("0.20.4"));
+    write(&d, "waraq-package.json", json!({ "version": "soon" }));
+    assert_eq!(package_version(&d), None);
+}
+
+// ---------- the token ----------
+
+#[test]
+fn signed_out_sends_nothing() {
+    let d = temp_dir("signedout");
+    write(&d, "licence-write.json", json!({ "token": user_token(5) }));
+    assert_eq!(auth_token(&d), None, "no account.json = signed out, like the Hub");
+}
+
+#[test]
+fn newest_user_token_wins() {
+    let d = temp_dir("newest");
+    write(&d, "account.json", json!({ "v": 1, "token": user_token(10) }));
+    write(&d, "licence-pdf.json", json!({ "token": user_token(30) }));
+    write(&d, "licence-write.json", json!({ "token": user_token(20) }));
+    write(&d, "licence-sheets.json", json!({ "token": "garbage" }));
+    assert_eq!(auth_token(&d), Some(user_token(30)));
+}
+
+#[test]
+fn owner_marker_sends_the_owner_token() {
+    let d = temp_dir("owner");
+    write(&d, "account.json", json!({ "v": 1, "token": null, "owner": true }));
+    write(&d, "licence-pdf.json", json!({ "token": user_token(999) }));
+    write(&d, "licence-write.json", json!({ "token": owner_token() }));
+    assert_eq!(auth_token(&d), Some(owner_token()));
+}
+
+#[test]
+fn an_owner_copy_after_a_different_sign_in_is_used_last() {
+    let d = temp_dir("ownercopy");
+    write(&d, "account.json", json!({ "v": 1, "token": user_token(50) }));
+    write(&d, "licence-write.json", json!({ "token": owner_token() }));
+    assert_eq!(auth_token(&d), Some(user_token(50)));
+}
+
+// ---------- the check ----------
+
+#[test]
+fn newer_version_gives_a_notice_and_sends_the_version() {
+    let d = temp_dir("newer");
+    let s = site(vec![("write", upd("0.20.4"))], &[], false);
+    let c = cfg(&d, &s.base, "write", "0.20.3");
+    assert_eq!(check_at(&c, 1_000), Some(Notice { version: "0.20.4".into() }));
+    let seen = s.seen.lock().unwrap().clone();
+    assert_eq!(seen.len(), 1);
+    assert_eq!(seen[0].path, "/api/update?product=write&platform=".to_string() + platform() + "&version=0.20.3");
+    assert_eq!(seen[0].auth, None, "signed out: no Authorization");
+}
+
+#[test]
+fn same_version_gives_nothing() {
+    let d = temp_dir("same");
+    let s = site(vec![("write", upd("0.20.4"))], &[], false);
+    assert_eq!(check_at(&cfg(&d, &s.base, "write", "0.20.4"), 1_000), None);
+}
+
+#[test]
+fn null_update_gives_nothing() {
+    let d = temp_dir("null");
+    let s = site(vec![], &[], false);
+    assert_eq!(check_at(&cfg(&d, &s.base, "sheets", "0.20.1"), 1_000), None);
+    assert_eq!(s.seen.lock().unwrap().len(), 1);
+}
+
+#[test]
+fn owner_only_product_answers_the_owner_only() {
+    let s = site(vec![("slides", upd("0.20.2"))], &["slides"], false);
+    // Signed out: the site answers null.
+    let d = temp_dir("oo-out");
+    assert_eq!(check_at(&cfg(&d, &s.base, "slides", "0.20.1"), 1_000), None);
+    // A reader: still null.
+    let d = temp_dir("oo-user");
+    write(&d, "account.json", json!({ "v": 1, "token": user_token(7) }));
+    assert_eq!(check_at(&cfg(&d, &s.base, "slides", "0.20.1"), 1_000), None);
+    // The owner: the update, and the owner token went in Authorization.
+    let d = temp_dir("oo-owner");
+    write(&d, "account.json", json!({ "v": 1, "token": null, "owner": true }));
+    write(&d, "licence-slides.json", json!({ "token": owner_token() }));
+    assert_eq!(check_at(&cfg(&d, &s.base, "slides", "0.20.1"), 1_000), Some(Notice { version: "0.20.2".into() }));
+    let seen = s.seen.lock().unwrap().clone();
+    assert_eq!(seen.last().unwrap().auth.as_deref(), Some(owner_token().as_str()));
+}
+
+#[test]
+fn offline_is_silent() {
+    let d = temp_dir("offline");
+    // A port nobody listens on.
+    let port = TcpListener::bind("127.0.0.1:0").unwrap().local_addr().unwrap().port();
+    let c = cfg(&d, &format!("http://127.0.0.1:{port}"), "write", "0.20.3");
+    assert_eq!(check_at(&c, 1_000), None);
+    assert!(!c.state_path().exists(), "a failed check is not remembered as a check");
+}
+
+#[test]
+fn timeout_is_silent_and_quick() {
+    let d = temp_dir("timeout");
+    let s = site(vec![("write", upd("0.20.4"))], &[], true);
+    let mut c = cfg(&d, &s.base, "write", "0.20.3");
+    c.timeout = Duration::from_millis(400);
+    let t = Instant::now();
+    assert_eq!(check_at(&c, 1_000), None);
+    assert!(t.elapsed() < Duration::from_secs(5), "gave up after {:?}", t.elapsed());
+}
+
+#[test]
+fn bad_answers_are_silent() {
+    let d = temp_dir("bad");
+    let s = site(vec![], &[], false);
+    assert_eq!(check_at(&cfg(&d, &s.base, "broken", "0.1"), 1_000), None);
+    // Refused before asking: a bad product id or a plain-http remote base.
+    assert_eq!(check_at(&cfg(&d, &s.base, "../x", "0.1"), 1_000), None);
+    assert_eq!(check_at(&cfg(&d, "http://example.com", "write", "0.1"), 1_000), None);
+    assert_eq!(s.seen.lock().unwrap().len(), 1);
+}
+
+#[test]
+fn once_a_day_then_from_memory() {
+    let d = temp_dir("daily");
+    let s = site(vec![("write", upd("0.20.4"))], &[], false);
+    let c = cfg(&d, &s.base, "write", "0.20.3");
+    assert!(check_at(&c, 10_000).is_some());
+    // Later the same day: no request, the remembered answer still shows the bar.
+    assert!(check_at(&c, 10_000 + 3_600).is_some());
+    assert_eq!(s.seen.lock().unwrap().len(), 1);
+    // A day later: asked again.
+    assert!(check_at(&c, 10_000 + 86_400).is_some());
+    assert_eq!(s.seen.lock().unwrap().len(), 2);
+    // The program was updated meanwhile: no bar from the remembered answer.
+    let c2 = cfg(&d, &s.base, "write", "0.20.4");
+    assert_eq!(check_at(&c2, 10_000 + 86_400 + 60), None);
+}
+
+#[test]
+fn later_hides_until_the_next_version() {
+    let d = temp_dir("later");
+    let s = site(vec![("write", upd("0.20.4"))], &[], false);
+    let c = cfg(&d, &s.base, "write", "0.20.3");
+    assert!(check_at(&c, 1_000).is_some());
+    dismiss(&c, "0.20.4");
+    assert_eq!(check_at(&c, 2_000), None);
+    // The site publishes 0.20.5: the bar comes back.
+    let s2 = site(vec![("write", upd("0.20.5"))], &[], false);
+    let c2 = cfg(&d, &s2.base, "write", "0.20.3");
+    assert_eq!(check_at(&c2, 1_000 + 86_400), Some(Notice { version: "0.20.5".into() }));
+}
+
+#[test]
+fn base_rules() {
+    assert!(base_allowed("https://waraqapps.com"));
+    assert!(base_allowed("http://127.0.0.1:8787"));
+    assert!(!base_allowed("http://waraqapps.com"));
+    assert!(!base_allowed("file:///c:/x"));
+}
+
+// ---------- the bar ----------
+
+#[cfg(feature = "ui")]
+mod bar {
+    use egui_kittest::{Harness, kittest::Queryable};
+
+    use super::*;
+    use crate::ui::{BarAction, Lang, UpdateBar};
+
+    fn no_open(_: &Config) {}
+
+    fn harness(bar: UpdateBar, lang: Lang, out: Arc<Mutex<Vec<BarAction>>>) -> Harness<'static> {
+        let bar = Mutex::new(bar);
+        Harness::builder().with_size(egui::vec2(900.0, 160.0)).build_ui(move |ui| {
+            let a = bar.lock().unwrap().show_inline(ui, lang);
+            out.lock().unwrap().push(a);
+        })
+    }
+
+    #[test]
+    fn nothing_without_a_notice() {
+        let d = temp_dir("bar-none");
+        let bar = UpdateBar::with_notice(cfg(&d, DEFAULT_BASE, "write", "0.20.3"), None);
+        let out = Arc::default();
+        let mut h = harness(bar, Lang::En, out);
+        h.run();
+        assert!(h.query_by_label("Later").is_none());
+    }
+
+    #[test]
+    fn later_is_remembered() {
+        let d = temp_dir("bar-later");
+        let c = cfg(&d, DEFAULT_BASE, "write", "0.20.3");
+        let bar = UpdateBar::with_notice(c.clone(), Some(Notice { version: "0.20.4".into() })).with_opener(no_open);
+        let out: Arc<Mutex<Vec<BarAction>>> = Arc::default();
+        let mut h = harness(bar, Lang::En, out.clone());
+        h.run();
+        assert!(h.query_by_label("A new version 0.20.4 is available").is_some());
+        h.get_by_label("Later").click();
+        h.run();
+        assert!(out.lock().unwrap().contains(&BarAction::Later));
+        assert!(h.query_by_label("Later").is_none(), "the bar is gone");
+        assert_eq!(load_state(&c).dismissed.as_deref(), Some("0.20.4"));
+    }
+
+    #[test]
+    fn update_now_opens_the_hub_once() {
+        static OPENED: Mutex<u32> = Mutex::new(0);
+        fn count(_: &Config) {
+            *OPENED.lock().unwrap() += 1;
+        }
+        let d = temp_dir("bar-update");
+        let bar = UpdateBar::with_notice(cfg(&d, DEFAULT_BASE, "write", "0.20.3"), Some(Notice { version: "0.20.4".into() })).with_opener(count);
+        let out: Arc<Mutex<Vec<BarAction>>> = Arc::default();
+        let mut h = harness(bar, Lang::Ar, out.clone());
+        h.run();
+        h.get_by_label("حدّث الآن").click();
+        h.run();
+        assert_eq!(*OPENED.lock().unwrap(), 1);
+        assert!(out.lock().unwrap().contains(&BarAction::UpdateNow));
+        assert!(h.query_by_label("لاحقاً").is_none());
+    }
+}

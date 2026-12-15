@@ -1,0 +1,138 @@
+//! The bar inside the program, in the Waraq look (waraq-egui-kit tokens and buttons, like the licence
+//! banner of waraq-licence): never a native dialog, never in the way.
+//!
+//! ```ignore
+//! // once, when the window is made:
+//! let bar = UpdateBar::start(Config::new("write", env!("CARGO_PKG_VERSION")), &cc.egui_ctx);
+//! // every frame, before the central panel:
+//! bar.show(ui, if arabic { Lang::Ar } else { Lang::En });
+//! ```
+
+use std::sync::{Arc, Mutex};
+
+use egui::{Align, Frame, Margin, RichText, Ui};
+pub use waraq_egui_kit::Lang;
+use waraq_egui_kit::{Tokens, widgets};
+
+use crate::{Config, Notice};
+
+/// What the person did this frame.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum BarAction {
+    None,
+    /// «حدّث الآن»: the Hub was opened (or the download page, without the Hub).
+    UpdateNow,
+    /// «لاحقاً»: hidden until a later version.
+    Later,
+}
+
+/// The bar's words.
+pub fn text(lang: Lang, version: &str) -> (String, &'static str, &'static str) {
+    match lang {
+        Lang::Ar => (format!("يتوفر إصدار جديد {version}"), "حدّث الآن", "لاحقاً"),
+        Lang::En => (format!("A new version {version} is available"), "Update now", "Later"),
+    }
+}
+
+/// The update notice of one program window.
+pub struct UpdateBar {
+    cfg: Config,
+    slot: Arc<Mutex<Option<Notice>>>,
+    hidden: bool,
+    open: fn(&Config),
+}
+
+impl UpdateBar {
+    /// Starts the check in the background (it never blocks the window) and returns the bar to draw.
+    /// The window repaints when the answer arrives.
+    pub fn start(cfg: Config, ctx: &egui::Context) -> UpdateBar {
+        let slot = Arc::new(Mutex::new(None));
+        let (c, s, ctx) = (cfg.clone(), slot.clone(), ctx.clone());
+        let _ = std::thread::Builder::new().name("waraq-update-notice".into()).spawn(move || {
+            if let Some(n) = crate::check(&c) {
+                if let Ok(mut g) = s.lock() {
+                    *g = Some(n);
+                }
+                ctx.request_repaint();
+            }
+        });
+        UpdateBar { cfg, slot, hidden: false, open: crate::open_hub }
+    }
+
+    /// [`UpdateBar::start`] with [`Config::new`].
+    pub fn for_program(product: &str, version: &str, ctx: &egui::Context) -> UpdateBar {
+        UpdateBar::start(Config::new(product, version), ctx)
+    }
+
+    /// A bar that already knows the answer (pictures and tests); nothing is asked.
+    pub fn with_notice(cfg: Config, notice: Option<Notice>) -> UpdateBar {
+        UpdateBar { cfg, slot: Arc::new(Mutex::new(notice)), hidden: false, open: crate::open_hub }
+    }
+
+    /// Replaces what «حدّث الآن» does (tests).
+    #[must_use]
+    pub fn with_opener(mut self, open: fn(&Config)) -> UpdateBar {
+        self.open = open;
+        self
+    }
+
+    /// The newer version, while the bar is to be shown.
+    pub fn notice(&self) -> Option<Notice> {
+        if self.hidden {
+            return None;
+        }
+        self.slot.lock().ok().and_then(|g| g.clone())
+    }
+
+    /// Draws the bar as a thin panel at the top of `ui`, when there is a newer version. Call it before the
+    /// central panel.
+    pub fn show(&mut self, ui: &mut Ui, lang: Lang) -> BarAction {
+        let Some(n) = self.notice() else { return BarAction::None };
+        let fill = Tokens::of(ui).color.info_bg;
+        let mut act = BarAction::None;
+        egui::Panel::top("waraq-update-notice")
+            .frame(Frame::new().fill(fill).inner_margin(Margin::symmetric(12, 6)))
+            .show(ui, |ui| act = self.row(ui, lang, &n));
+        act
+    }
+
+    /// Draws the bar in place, for a program that lays out its own top area.
+    pub fn show_inline(&mut self, ui: &mut Ui, lang: Lang) -> BarAction {
+        let Some(n) = self.notice() else { return BarAction::None };
+        let fill = Tokens::of(ui).color.info_bg;
+        let mut act = BarAction::None;
+        Frame::new().fill(fill).inner_margin(Margin::symmetric(12, 6)).show(ui, |ui| {
+            ui.set_width(ui.available_width());
+            act = self.row(ui, lang, &n);
+        });
+        act
+    }
+
+    fn row(&mut self, ui: &mut Ui, lang: Lang, n: &Notice) -> BarAction {
+        let t = Tokens::of(ui);
+        let (label, update, later) = text(lang, &n.version);
+        let mut act = BarAction::None;
+        ui.with_layout(lang.row_layout(Align::Center), |ui| {
+            ui.label(RichText::new(label).color(t.color.ink));
+            ui.add_space(4.0);
+            if widgets::primary_button(ui, update).clicked() {
+                act = BarAction::UpdateNow;
+            }
+            if widgets::quiet_button(ui, later).clicked() {
+                act = BarAction::Later;
+            }
+        });
+        match act {
+            BarAction::UpdateNow => {
+                (self.open)(&self.cfg);
+                self.hidden = true;
+            }
+            BarAction::Later => {
+                crate::dismiss(&self.cfg, &n.version);
+                self.hidden = true;
+            }
+            BarAction::None => {}
+        }
+        act
+    }
+}

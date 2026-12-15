@@ -13,9 +13,9 @@
 use std::collections::{BTreeSet, HashMap};
 use std::io::Read;
 
-use waraq_pwaraq_format::TileRef;
 use serde::de::{self, IgnoredAny, MapAccess, Visitor};
 use serde::{Deserialize, Deserializer};
+use waraq_pwaraq_format::TileRef;
 
 use crate::zip::{Entry, Zip};
 use crate::{Budget, Error, Kind, Limits, counted, malformed, pwaraq, sniff};

@@ -1,7 +1,7 @@
 //! Sketch pages and layers → REST API file JSON nodes.
 
-use waraq_figma_rest::ext::VectorNetwork;
 use std::borrow::Cow;
+use waraq_figma_rest::ext::VectorNetwork;
 
 use kurbo::{Affine, Rect};
 use serde_json::{Map as JsonMap, Value, json};

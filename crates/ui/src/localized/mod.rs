@@ -14,7 +14,6 @@ use std::ops::RangeInclusive;
 use std::rc::Rc;
 use std::sync::Arc;
 
-use waraq_i18n::{Format, I18n, Lang, NumberError};
 use egui::emath::{Numeric, round_to_decimals};
 use egui::response::Flags;
 use egui::text::{CCursor, CCursorRange};
@@ -22,6 +21,7 @@ use egui::{
     Align2, AsIdSalt, Color32, Context, CornerRadius, CursorIcon, DragValue, Event, Frame, Id, IdSalt, Key, Margin, Modifiers, MouseWheelUnit, Rect,
     Response, Sense, Stroke, StrokeKind, Style, TextEdit, Ui, Vec2, Widget, vec2,
 };
+use waraq_i18n::{Format, I18n, Lang, NumberError};
 
 #[cfg(test)]
 mod tests;

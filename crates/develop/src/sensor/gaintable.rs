@@ -40,8 +40,8 @@
 //! `MapPointsV` / `MapPointsH` is below 256 (their product is at most [`MAX_TABLES`]), so swapped
 //! it is at least 2^24 and the size checks reject it. We write in the file's byte order.
 
-pub use waraq_raw::gaintable::GainTableMap;
 use serde::{Deserialize, Serialize};
+pub use waraq_raw::gaintable::GainTableMap;
 
 /// Applying a gain table map (the map, and reading and writing its tag, is `waraq-raw`'s).
 pub trait GainTableMapApply {

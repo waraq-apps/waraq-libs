@@ -40,10 +40,10 @@ use crate::shared::{cfa_from_exif, white_from_data_sourced};
 use crate::tiffraw::{Packing, read_image};
 use crate::unpack::unpack_msb;
 use crate::{BlackLevel, Camera, Cfa, ColorData, Limits, Mode, OpcodeLists, Orientation, RawData, RawError, RawFormat, RawImage, Rect, Result};
+use rayon::prelude::*;
 use waraq_tiff::image::chunk_bytes;
 use waraq_tiff::makernote::MakerNote;
 use waraq_tiff::{Ifd, Tiff, Value, makernote, tags as t};
-use rayon::prelude::*;
 
 const CAMERA_SETTINGS: u16 = 0x2020;
 const IMAGE_PROCESSING: u16 = 0x2040;

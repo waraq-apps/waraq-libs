@@ -1858,11 +1858,8 @@ mod tests {
         ] {
             assert!(windows_package_manager_owns(Path::new(owned)), "{owned}");
         }
-        for loose in [
-            r"C:\Tools\Waraq Hub\waraq-launcher.exe",
-            r"D:\myscoopy\apps\waraq-launcher.exe",
-            r"C:\Users\Ada\Downloads\waraq-launcher.exe",
-        ] {
+        for loose in [r"C:\Tools\Waraq Hub\waraq-launcher.exe", r"D:\myscoopy\apps\waraq-launcher.exe", r"C:\Users\Ada\Downloads\waraq-launcher.exe"]
+        {
             assert!(!windows_package_manager_owns(Path::new(loose)), "{loose}");
         }
     }
@@ -4302,9 +4299,7 @@ mod tests {
         let (exe, step) = portable_update(dir.path());
         if let Finish::Portable { zip, .. } = &step {
             let mut writer = zip::ZipWriter::new(std::fs::File::create(zip).unwrap());
-            writer
-                .start_file("waraq-launcher-0.2.0-windows-x64-portable/waraq-launcher.exe", zip::write::SimpleFileOptions::default())
-                .unwrap();
+            writer.start_file("waraq-launcher-0.2.0-windows-x64-portable/waraq-launcher.exe", zip::write::SimpleFileOptions::default()).unwrap();
             writer.write_all(&std::fs::read(system_program("cmd.exe")).unwrap()).unwrap();
             writer.start_file("waraq-launcher-0.2.0-windows-x64-portable/portable.txt", zip::write::SimpleFileOptions::default()).unwrap();
             writer.finish().unwrap();

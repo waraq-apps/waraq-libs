@@ -1,8 +1,8 @@
 #[path = "support/mod.rs"]
 mod support;
 
-use waraq_pcap::Capture;
 use support::{block, pcapng};
+use waraq_pcap::Capture;
 
 fn capture(original: u32, snaplen: u32, payload: &[u8]) -> Vec<u8> {
     let mut out = pcapng(&[]);

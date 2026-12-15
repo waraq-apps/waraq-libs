@@ -1,7 +1,7 @@
 use std::io::{self, Read, Write};
 
-use waraq_gzip::Gz;
 use flate2::{Compression, read::GzDecoder, write::GzEncoder};
+use waraq_gzip::Gz;
 
 fn decode(bytes: &[u8]) -> Vec<u8> {
     let mut result = Vec::new();

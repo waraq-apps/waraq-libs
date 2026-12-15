@@ -12,11 +12,11 @@
 pub(crate) mod keys;
 pub(crate) mod nav;
 
-use waraq_keymap::{CommandRef, Platform};
 use egui::accesskit::{HasPopup, Role, Toggled};
 use egui::containers::menu::{MenuConfig, MenuState, SubMenu, SubMenuButton};
 use egui::text::LayoutJob;
 use egui::{Color32, Id, PopupCloseBehavior, Response, TextFormat, TextStyle, Ui, UiKind, UiStackInfo, WidgetText};
+use waraq_keymap::{CommandRef, Platform};
 
 use crate::model::Builtin;
 use crate::{Gate, Item, ItemKind, Menu, MenuBar, Node, Target};

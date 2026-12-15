@@ -20,12 +20,12 @@ use std::path::PathBuf;
 use std::rc::Rc;
 use std::sync::{Arc, Mutex};
 
+use egui::{Context, Event, FullOutput, PointerButton, Pos2, RawInput, Rect, Theme, Visuals, accesskit, pos2, vec2};
+use egui_kittest::{TestRenderer, wgpu::WgpuTestRenderer};
 use waraq_cloud::{Capability, Contact, Permission, Share, ShareTarget};
 use waraq_ui::account::{Account, AccountMenu};
 use waraq_ui::presence::{Peer, PresenceBar};
 use waraq_ui::share::{Answer, Failure, Replier, Request, ShareBackend, ShareDialog};
-use egui::{Context, Event, FullOutput, PointerButton, Pos2, RawInput, Rect, Theme, Visuals, accesskit, pos2, vec2};
-use egui_kittest::{TestRenderer, wgpu::WgpuTestRenderer};
 
 const DOCUMENT: &str = "files/Budget 2026.xlsx";
 

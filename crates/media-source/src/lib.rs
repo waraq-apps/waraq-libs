@@ -19,12 +19,12 @@ use std::io;
 use std::path::Path;
 use std::sync::Arc;
 
+use serde::{Deserialize, Serialize};
 use waraq_audio::AudioBuffer;
 use waraq_color::{ColorInfo, HdrMetadata};
 use waraq_frame::VideoFrame;
 use waraq_media::ByteSource;
 use waraq_time::{FrameRate, Tick};
-use serde::{Deserialize, Serialize};
 
 pub mod cancel;
 #[cfg(feature = "y4m")]

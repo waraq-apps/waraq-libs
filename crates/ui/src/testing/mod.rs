@@ -69,9 +69,9 @@ mod tests;
 
 use std::rc::Rc;
 
-use waraq_i18n::Direction;
 use egui::{Align, Context, Event, ImeEvent, Layout, Ui, Vec2};
 use egui_kittest::{Harness, SnapshotResults};
+use waraq_i18n::Direction;
 
 use crate::fonts::{I18nScripts, SystemFonts, UiFonts};
 

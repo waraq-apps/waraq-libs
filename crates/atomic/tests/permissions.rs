@@ -1,12 +1,12 @@
 #![cfg(unix)]
 
-use waraq_atomic::{NewFilePermissions, WriteOptions, atomic_write, write_new};
 use std::fs::{self, File, Permissions};
 use std::io::{self, Write};
 use std::os::unix::fs::PermissionsExt;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::sync::atomic::{AtomicU64, Ordering};
+use waraq_atomic::{NewFilePermissions, WriteOptions, atomic_write, write_new};
 
 struct TempDir(PathBuf);
 impl TempDir {

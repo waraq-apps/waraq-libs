@@ -6,7 +6,7 @@ use std::sync::Arc;
 use egui::FontFamily;
 use egui::epaint::text::Blob;
 
-use super::{CjkRows, WaraqFace, EM_SQUARE_SCRIPTS, Stack, baseline_fallback, set_weight};
+use super::{CjkRows, EM_SQUARE_SCRIPTS, Stack, WaraqFace, baseline_fallback, set_weight};
 
 #[cfg(any(test, target_arch = "wasm32"))]
 pub(super) mod loader;

@@ -4,12 +4,12 @@
 #![cfg(feature = "interpret")]
 #![allow(clippy::unwrap_used, clippy::panic)]
 
+use hayro_cmap::BfString;
+use kurbo::{Affine, BezPath, Rect};
 use waraq_pdf::interpret::{
     BlendMode, ClipPath, Context, Device, GlyphDrawMode, Image, InterpreterCache, InterpreterSettings, Paint, PathDrawMode, SoftMask, TransformExt,
     font::Glyph,
 };
-use hayro_cmap::BfString;
-use kurbo::{Affine, BezPath, Rect};
 
 /// The text of each glyph drawn, `None` where the font gives none, and how it was drawn.
 #[derive(Default)]

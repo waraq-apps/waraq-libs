@@ -10,12 +10,12 @@
 
 use std::path::PathBuf;
 
-use waraq_keymap::ui::{DialogState, English, Options, ShortcutsDialog, Text};
-use waraq_keymap::{ContextRule, Flavor, ForeignEntry, ForeignKey, ForeignSet, ImportOptions, Keymap, Overrides, Platform, Profiles};
 use egui::{Key as EguiKey, Modifiers, Theme, Vec2};
 use egui_kittest::Harness;
 use egui_kittest::kittest::Queryable;
 use ui_fixture::{EnglishRtl, Pseudo, fixture, with_long_label};
+use waraq_keymap::ui::{DialogState, English, Options, ShortcutsDialog, Text};
+use waraq_keymap::{ContextRule, Flavor, ForeignEntry, ForeignKey, ForeignSet, ImportOptions, Keymap, Overrides, Platform, Profiles};
 
 #[path = "support/fonts.rs"]
 mod test_fonts;

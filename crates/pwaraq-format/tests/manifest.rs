@@ -1,8 +1,8 @@
+use serde::{Deserialize, Serialize};
 use waraq_pwaraq_format::{
     BLOBS_DIR, COMPOSITE, COMPOSITE_DIR, EXTENSION, FORMAT_VERSION, FULL_COMPOSITE, Limits, MANIFEST, Manifest, OBJECT_SUFFIX, SAVE_LOCK, Step,
     THUMB, TILES_DIR, TileRef, blob_path, is_valid_hash, tile_path,
 };
-use serde::{Deserialize, Serialize};
 
 fn read<D: serde::de::DeserializeOwned>(text: &str) -> Result<Manifest<D>, waraq_pwaraq_format::Error> {
     let none: &[Step] = &[];

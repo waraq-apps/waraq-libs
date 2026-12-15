@@ -3,13 +3,13 @@
 
 use crate::support;
 
+use proptest::prelude::*;
+use support::*;
 use waraq_timeline::model::{
     ClipId, Generator, ItemId, Keyframe, Label, Marker, MarkerId, MarkerKind, MediaRef, Param, ParamValue, Project, TrackKind, TransitionAlign,
 };
 use waraq_timeline::time::{FrameRate, TICKS_PER_SECOND, Tick};
 use waraq_timeline::{ExportOptions, Format, detect_text as detect};
-use proptest::prelude::*;
-use support::*;
 
 fn rt(v: f64, rate: f64) -> String {
     format!(r#"{{"OTIO_SCHEMA": "RationalTime.1", "rate": {rate}, "value": {v}}}"#)

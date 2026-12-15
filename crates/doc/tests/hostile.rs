@@ -4,8 +4,8 @@
 mod common;
 
 use common::*;
-use waraq_doc::{Error, Limits, info, outline, renditions, sniff};
 use proptest::prelude::*;
+use waraq_doc::{Error, Limits, info, outline, renditions, sniff};
 
 fn small() -> Limits {
     let mut l = Limits::default();

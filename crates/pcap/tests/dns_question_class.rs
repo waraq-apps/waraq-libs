@@ -1,8 +1,8 @@
 #[path = "support/mod.rs"]
 mod support;
 
-use waraq_pcap::{decode, summarize};
 use support::{dns_query, eth, ipv4_pkt, pcap, udp};
+use waraq_pcap::{decode, summarize};
 
 fn packet(message: &[u8]) -> Vec<u8> {
     eth(0x0800, &ipv4_pkt(17, [192, 0, 2, 1], [192, 0, 2, 2], &udp(51000, 53, message)))

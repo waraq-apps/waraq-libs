@@ -8,14 +8,14 @@ use std::collections::HashMap;
 use std::path::PathBuf;
 use std::sync::Arc;
 
-use waraq_font_manager::waraq_font_catalog::Os;
-use waraq_font_manager::index::Index;
-use waraq_font_manager::store::{Call, FakeStore, Installer};
-use waraq_font_manager::{Catalog, FontEnv, Source};
-use waraq_font_manager::{FontsPanel, Look, Options, Palette, Runner, Settings, Tab, install_interface_fonts};
 use egui::accesskit::Role;
 use egui_kittest::Harness;
 use egui_kittest::kittest::{By, NodeT, Queryable};
+use waraq_font_manager::index::Index;
+use waraq_font_manager::store::{Call, FakeStore, Installer};
+use waraq_font_manager::waraq_font_catalog::Os;
+use waraq_font_manager::{Catalog, FontEnv, Source};
+use waraq_font_manager::{FontsPanel, Look, Options, Palette, Runner, Settings, Tab, install_interface_fonts};
 
 const HACK: &str = "ofl/hack/Hack-Regular.ttf";
 const UBUNTU: &str = "ufl/ubuntu/Ubuntu-Light.ttf";

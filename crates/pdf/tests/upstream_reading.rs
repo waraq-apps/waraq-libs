@@ -2,12 +2,12 @@
 #![cfg(feature = "interpret")]
 #![allow(clippy::unwrap_used, clippy::panic)]
 
+use hayro_cmap::BfString;
+use kurbo::{Affine, BezPath, Rect};
 use waraq_pdf::interpret::{
     BlendMode, ClipPath, Context, Device, GlyphDrawMode, Image, InterpreterCache, InterpreterSettings, Paint, PathDrawMode, SoftMask, TransformExt,
     font::Glyph,
 };
-use hayro_cmap::BfString;
-use kurbo::{Affine, BezPath, Rect};
 
 #[cfg(waraq_pdf_unicode_fixtures)]
 const INTER: &[u8] = include_bytes!(concat!(env!("WARAQ_PDF_TEST_FONT_DIR"), "/Inter-Regular.ttf"));

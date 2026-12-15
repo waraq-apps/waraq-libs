@@ -3,8 +3,8 @@
 //! Do not regenerate expectations from the new implementation: they establish the baseline.
 //! Legacy WCAFF1 bytes remain frozen, but are explicitly refused by the WCAFF2 engine.
 
-use waraq_proof::affix::{AffixDict, capitalize};
 use std::fmt::Write;
+use waraq_proof::affix::{AffixDict, capitalize};
 
 #[path = "fixtures/affix_compatibility_cases.rs"]
 mod fixtures;

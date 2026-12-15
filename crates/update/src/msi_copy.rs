@@ -342,10 +342,7 @@ mod tests {
 
     #[test]
     fn app_paths_values_may_be_quoted() {
-        assert_eq!(
-            app_path_value(r#""C:\Program Files\Waraq\GridWaraq\gridwaraq.exe""#),
-            Some(p(r"C:\Program Files\Waraq\GridWaraq\gridwaraq.exe"))
-        );
+        assert_eq!(app_path_value(r#""C:\Program Files\Waraq\GridWaraq\gridwaraq.exe""#), Some(p(r"C:\Program Files\Waraq\GridWaraq\gridwaraq.exe")));
         assert_eq!(app_path_value("  "), None);
     }
 }

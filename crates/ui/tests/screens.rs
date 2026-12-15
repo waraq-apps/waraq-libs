@@ -2,11 +2,11 @@
 //!
 //! The snapshots are in `tests/snapshots/rename-*.png`; `UPDATE_SNAPSHOTS=1` rewrites them.
 
-use waraq_ui::fonts::WaraqFace;
-use waraq_ui::testing::{JAPANESE, KOREAN, Locale, Screens, compose};
 use egui::accesskit::Role;
 use egui::{FontData, FontFamily, Ui};
 use egui_kittest::kittest::Queryable as _;
+use waraq_ui::fonts::WaraqFace;
+use waraq_ui::testing::{JAPANESE, KOREAN, Locale, Screens, compose};
 
 const ARABIC: WaraqFace = WaraqFace {
     family: "Noto Sans Arabic",

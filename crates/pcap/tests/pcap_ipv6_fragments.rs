@@ -1,8 +1,8 @@
 #[path = "support/mod.rs"]
 mod support;
 
-use waraq_pcap::decode;
 use support::{eth, udp};
+use waraq_pcap::decode;
 
 fn packet(offset: u16, next: u8, payload: &[u8]) -> Vec<u8> {
     let mut ip = vec![0u8; 40];

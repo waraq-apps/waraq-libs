@@ -2,12 +2,12 @@
 //! exact input samples through `waraq_audio::decode`, and ffmpeg decodes our encoder's packets,
 //! muxed into M4A, to the exact input samples. Both in WAV channel order.
 
-use waraq_audio::alac::{Encoder, EncoderConfig, alac_order};
-use waraq_audio::waraq_media::isobmff::{Brand, CodecConfig, FourCc, Mp4Writer, SampleEntry, TrackConfig, WriteSample, WriterOptions};
-use waraq_audio::{CodecId, decode};
 use std::io::Cursor;
 use std::path::{Path, PathBuf};
 use std::process::Command;
+use waraq_audio::alac::{Encoder, EncoderConfig, alac_order};
+use waraq_audio::waraq_media::isobmff::{Brand, CodecConfig, FourCc, Mp4Writer, SampleEntry, TrackConfig, WriteSample, WriterOptions};
+use waraq_audio::{CodecId, decode};
 
 fn dir() -> PathBuf {
     crate::testkit::fixtures_dir("alac")

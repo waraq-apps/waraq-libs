@@ -4,11 +4,11 @@
 
 mod common;
 
-use waraq_media::CodecId;
-use waraq_media::mpegts::{Codec, File, Format, Kind, open};
 use serde_json::Value;
 use std::path::{Path, PathBuf};
 use std::process::Command;
+use waraq_media::CodecId;
+use waraq_media::mpegts::{Codec, File, Format, Kind, open};
 
 const PIC: &[&str] = &["-f", "lavfi", "-i", "testsrc2=size=320x240:rate=25"];
 /// Stereo audio with different content per channel.

@@ -2,8 +2,8 @@
 
 mod common;
 
-use waraq_media::isobmff::*;
 use std::io::Cursor;
+use waraq_media::isobmff::*;
 
 struct Rng(u64);
 impl Rng {

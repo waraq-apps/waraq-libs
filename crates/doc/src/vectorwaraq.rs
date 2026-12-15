@@ -20,10 +20,10 @@ use std::fmt;
 use std::io::Read;
 use std::marker::PhantomData;
 
-use waraq_vectorwaraq_format::{BLOB_MAGIC, Image, entry, is_compressed, marker_at};
 use flate2::read::GzDecoder;
 use serde::Deserialize;
 use serde::de::{self, Deserializer, IgnoredAny, MapAccess, SeqAccess, Visitor};
+use waraq_vectorwaraq_format::{BLOB_MAGIC, Image, entry, is_compressed, marker_at};
 
 use crate::cancel::Reader;
 use crate::{

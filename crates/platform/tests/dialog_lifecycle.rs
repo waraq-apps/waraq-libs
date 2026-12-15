@@ -1,14 +1,14 @@
 #![cfg(all(feature = "dialogs", not(target_arch = "wasm32")))]
-use waraq_platform::{
-    dialog_outcome::{DialogError, ErrorKind, Outcome},
-    dialogs::{NativeDialogs, wait_prepared},
-};
 use std::sync::{
     Arc,
     atomic::{AtomicUsize, Ordering},
     mpsc,
 };
 use std::time::{Duration, Instant};
+use waraq_platform::{
+    dialog_outcome::{DialogError, ErrorKind, Outcome},
+    dialogs::{NativeDialogs, wait_prepared},
+};
 fn pump_until<R, T: Send + 'static>(
     service: &mut NativeDialogs<R, T>,
     mut create: impl FnMut(R) -> waraq_platform::dialogs::DialogFuture<T>,

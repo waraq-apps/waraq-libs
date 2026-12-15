@@ -15,10 +15,10 @@ use std::collections::BTreeMap;
 use std::io;
 use std::path::{Path, PathBuf};
 
+use serde_json::{Map, Value, json};
 use waraq_atomic::{NewFilePermissions, WriteOptions};
 use waraq_settings::paths::{self, Location, Portable, Probe};
 use waraq_settings::recovery;
-use serde_json::{Map, Value, json};
 
 use super::place::{Placement, sane};
 

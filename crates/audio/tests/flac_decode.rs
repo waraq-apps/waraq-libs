@@ -3,9 +3,9 @@
 //! skipped when ffmpeg is absent, a failure with `WARAQ_MEDIA_REQUIRE_ORACLES=1`) for files
 //! ffmpeg's encoder writes at every compression level.
 
+use std::process::Command;
 use waraq_audio::flac::{DecodeError, Decoder, Encoder, EncoderConfig, STREAMINFO_OFFSET, StreamInfo, decode};
 use waraq_audio::{AudioError, CodecId, CodecParams, SampleFormat, TrackDecoder};
-use std::process::Command;
 
 fn signal(channels: usize, frames: usize, bits: u32, seed: u32) -> Vec<Vec<i32>> {
     let max = if bits == 32 { i32::MAX as f64 } else { ((1i64 << (bits - 1)) - 1) as f64 };

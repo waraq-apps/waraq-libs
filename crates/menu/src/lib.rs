@@ -88,13 +88,13 @@ mod model;
 pub mod mac;
 
 pub use bar::{BarStyle, Labeled, MenuBarUi};
-pub use waraq_keymap::{Chord, CommandRef};
 pub use driver::{Backend, ClipboardKeys, CommandHook, Dispatch, Event, Gate, NativeMenu, had_input};
 pub use keymap::{ItemState, apply_keymap, apply_state};
 pub use layout::{Clash, Layout, LayoutOptions, Target, desktop_layout, layout, mac_layout, web_layout};
 pub use model::{
     Builtin, Document, Item, ItemKind, ItemRole, Menu, MenuBar, MenuRole, Node, Platforms, Row, Standard, from_items, structure_key, tidy, window_key,
 };
+pub use waraq_keymap::{Chord, CommandRef};
 
 #[cfg(test)]
 mod tests;

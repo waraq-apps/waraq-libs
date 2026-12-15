@@ -2,9 +2,9 @@
 //! Revert Set, Export, Import… and Summarize…; actions that do not fit go into a More menu. New
 //! Set… and Rename… open an inline form under the row.
 
+use egui::{Key as EguiKey, RichText, TextEdit, Ui};
 use waraq_ui::ComboBox;
 use waraq_ui::layout::fit_toolbar;
-use egui::{Key as EguiKey, RichText, TextEdit, Ui};
 
 use super::{Draw, FIELD_W};
 use crate::profiles::{Profiles, set_name};

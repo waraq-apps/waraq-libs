@@ -1,8 +1,8 @@
 #[path = "support/mod.rs"]
 mod support;
 
-use waraq_pcap::decode;
 use support::{ipv4_pkt, udp};
+use waraq_pcap::decode;
 
 #[test]
 fn incomplete_ipv4_base_headers_explain_why_decoding_stopped() {

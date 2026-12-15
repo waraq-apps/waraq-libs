@@ -1,8 +1,8 @@
 #![cfg(feature = "egui")]
 
+use egui::{Event, InputState, Key as EguiKey, Modifiers};
 use waraq_keymap::egui::{Dispatcher, Hit, matches, platform};
 use waraq_keymap::{Active, Bindable, Binding, Chord, CommandRef, Key, KeyInput, Keymap, Kind, Layout, Mods, Platform, Scope, Scopes, Trigger};
-use egui::{Event, InputState, Key as EguiKey, Modifiers};
 
 fn chord(text: &str) -> Chord {
     Chord::parse(text).unwrap_or_else(|e| panic!("{text}: {e}"))

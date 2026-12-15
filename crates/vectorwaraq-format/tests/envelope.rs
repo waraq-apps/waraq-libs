@@ -1,11 +1,11 @@
 use std::io::Write;
 
+use serde::de::IgnoredAny;
+use serde::{Deserialize, Serialize};
 use waraq_vectorwaraq_format::{
     BLOB_MAGIC, Contents, EXTENSION, Entries, Error, File, Head, INLINE_MAX, Image, LEGACY_EXTENSION, MAX_ENTRY, ReadError, Tail, VERSION, base64,
     check, entry, is_compressed, json_part, marker_at, sniff, split_tail,
 };
-use serde::de::IgnoredAny;
-use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 struct Layer {

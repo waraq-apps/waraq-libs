@@ -19,9 +19,9 @@ use backend::page::PageSettings;
 use backend::paint::{Fill, LinearGradient, MeshGradient, MeshPatch, SpreadMethod, Stop, SweepGradient};
 use backend::surface::Surface;
 use backend::{GroupColorSpace, SerializeSettings, Trapped};
+use hayro_syntax::object::{Array, Dict, Name, Object, Stream};
 use waraq_pdf::write::print::{self, PrintColor};
 use waraq_pdf::write::{Metadata, WriteError, Writer, backend};
-use hayro_syntax::object::{Array, Dict, Name, Object, Stream};
 
 const CMYK_PROFILE: &[u8] = include_bytes!("../../cms/profiles/photowaraq-coated-cmyk.icc");
 

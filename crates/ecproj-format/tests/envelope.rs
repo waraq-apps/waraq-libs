@@ -1,7 +1,7 @@
 use std::collections::BTreeMap;
 
-use waraq_ecproj_format::{File, Head, ReadError, SCHEMA_VERSION, check_schema};
 use serde::{Deserialize, Serialize};
+use waraq_ecproj_format::{File, Head, ReadError, SCHEMA_VERSION, check_schema};
 
 #[derive(Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]

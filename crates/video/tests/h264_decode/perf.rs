@@ -3,8 +3,8 @@
 
 use crate::common;
 
-use waraq_video::h264::decode::Decoder;
 use std::time::Instant;
+use waraq_video::h264::decode::Decoder;
 
 fn bench(data: &[u8], threads: usize, iters: usize) -> (usize, f64) {
     let mut best = f64::MAX;

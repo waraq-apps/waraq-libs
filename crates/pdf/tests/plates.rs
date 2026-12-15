@@ -6,13 +6,13 @@
 #[path = "support/synthetic_icc.rs"]
 mod synthetic_icc;
 
+use std::sync::{Arc, Mutex};
 use waraq_pdf::interpret::InterpreterSettings;
 use waraq_pdf::interpret::color::{CmykConversion, CmykSimulation, Ink, InkSinkFn, NoSimulation, PCS_WHITE, Plate};
 use waraq_pdf::{
     open_slice,
     raster::{self, Options, RenderCache},
 };
-use std::sync::{Arc, Mutex};
 
 /// A 40 × 40 pt page with `content` and `resources`, and `objects` numbered from 5 (each a
 /// whole object body: a dictionary, or a dictionary and its stream).

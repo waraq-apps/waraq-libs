@@ -7,8 +7,8 @@
 
 use crate::common;
 use common::*;
-use waraq_video::av1::decode::{DecodeStats, Decoder, Stage};
 use std::time::Instant;
+use waraq_video::av1::decode::{DecodeStats, Decoder, Stage};
 
 fn thread_cpu_secs() -> Option<f64> {
     // shortcut: no thread CPU clock (FilmWaraq read it through rustix); wall-clock figures only,

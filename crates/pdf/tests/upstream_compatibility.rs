@@ -230,11 +230,11 @@ mod page_trees {
 #[cfg(feature = "interpret")]
 mod painting {
     use super::{assemble, stream};
+    use kurbo::{Affine, BezPath, Point, Rect};
     use waraq_pdf::interpret::{
         BlendMode, ClipPath, Context, Device, GlyphDrawMode, Image, InterpreterCache, InterpreterSettings, Paint, PathDrawMode, SoftMask,
         TransformExt, font::Glyph,
     };
-    use kurbo::{Affine, BezPath, Point, Rect};
 
     #[cfg(waraq_pdf_unicode_fixtures)]
     const INTER: &[u8] = include_bytes!(concat!(env!("WARAQ_PDF_TEST_FONT_DIR"), "/Inter-Regular.ttf"));

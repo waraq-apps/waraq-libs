@@ -1,5 +1,5 @@
-use waraq_pwaraq_format::{Error, FORMAT_VERSION, Step, migrate};
 use serde_json::{Value, json};
+use waraq_pwaraq_format::{Error, FORMAT_VERSION, Step, migrate};
 
 fn rename_title(v: &mut Value) -> Result<(), Error> {
     let document = v.get_mut("document").and_then(Value::as_object_mut).ok_or(Error::Corrupt("no document".into()))?;

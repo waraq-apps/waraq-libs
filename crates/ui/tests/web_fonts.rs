@@ -13,8 +13,8 @@
 //! `NO_HEADLESS=1`, which serves the test page for any browser to open.
 #![cfg(target_arch = "wasm32")]
 
-use waraq_ui::fonts::{I18nScripts, ServedFace, SystemFonts, UiFonts};
 use egui::{FontDefinitions, FontFamily, FontId};
+use waraq_ui::fonts::{I18nScripts, ServedFace, SystemFonts, UiFonts};
 use wasm_bindgen::JsCast as _;
 use wasm_bindgen_futures::JsFuture;
 use wasm_bindgen_test::{wasm_bindgen_test, wasm_bindgen_test_configure};

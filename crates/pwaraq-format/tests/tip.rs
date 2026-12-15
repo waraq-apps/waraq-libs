@@ -1,5 +1,5 @@
-use waraq_pwaraq_format::tip::{MAX_SAMPLES, MAX_SIDE, decode, decode_with_max_side, encode};
 use std::io::Write;
+use waraq_pwaraq_format::tip::{MAX_SAMPLES, MAX_SIDE, decode, decode_with_max_side, encode};
 
 fn fixture(bits: u8, width: u32, height: u32, samples: &[u8]) -> Vec<u8> {
     let mut out = b"PCTIP1".to_vec();

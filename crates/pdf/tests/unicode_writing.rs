@@ -5,13 +5,13 @@
 use backend::geom::Point;
 use backend::page::PageSettings;
 use backend::text::{GlyphId, KrillaGlyph};
-use waraq_pdf::write::{self, Metadata, Writer, backend};
 use hayro_cmap::BfString;
 use hayro_interpret::{
     BlendMode, ClipPath, Context, Device, GlyphDrawMode, Image, InterpreterCache, InterpreterSettings, Paint, PathDrawMode, SoftMask, TransformExt,
     font::Glyph,
 };
 use kurbo::{Affine, BezPath, Rect};
+use waraq_pdf::write::{self, Metadata, Writer, backend};
 
 #[cfg(waraq_pdf_unicode_fixtures)]
 const INTER: &[u8] = include_bytes!(concat!(env!("WARAQ_PDF_TEST_FONT_DIR"), "/Inter-Regular.ttf"));

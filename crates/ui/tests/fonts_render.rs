@@ -3,10 +3,10 @@
 //! The kittest harness panics on any character no installed face can draw, so these tests fail
 //! on a replacement box ("tofu") rather than passing a snapshot nobody looks at.
 
-use waraq_ui::fonts::{WaraqFace, I18nScripts, SystemFonts, UiFonts};
 use egui::{FontDefinitions, FontFamily};
 use egui_kittest::Harness;
 use egui_kittest::kittest::Queryable as _;
+use waraq_ui::fonts::{I18nScripts, SystemFonts, UiFonts, WaraqFace};
 
 const ARABIC: WaraqFace =
     WaraqFace { family: "Noto Sans Arabic", style: "Regular", scripts: &["Arab"], bytes: include_bytes!("fonts/NotoSansArabic-test.ttf"), index: 0 };

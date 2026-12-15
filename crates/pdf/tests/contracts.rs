@@ -1,12 +1,12 @@
 #![cfg(feature = "raster")]
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
-use waraq_pdf::{
-    interpret::InterpreterSettings,
-    raster::{self, Error, Options, RenderCache},
-};
 use std::sync::{
     Arc,
     atomic::{AtomicBool, AtomicUsize, Ordering},
+};
+use waraq_pdf::{
+    interpret::InterpreterSettings,
+    raster::{self, Error, Options, RenderCache},
 };
 
 fn pdf(content: &str, extra: &str) -> Arc<Vec<u8>> {

@@ -1,9 +1,9 @@
 //! Property tests: write with our muxers, read back, compare sample tables and bytes.
 
-use waraq_media::isobmff::*;
 use proptest::prelude::*;
 use std::collections::BTreeMap;
 use std::io::{Cursor, Seek, SeekFrom, Write};
+use waraq_media::isobmff::*;
 
 #[derive(Clone, Debug)]
 struct S {

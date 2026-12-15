@@ -1,8 +1,8 @@
 //! The dialog's colors and the icon-button style built from them.
 
+use egui::{Color32, Stroke, Visuals};
 use waraq_ui::buttons::{ButtonVisuals, IconButtonStyle};
 use waraq_ui::layout::ResizeHandleStyle;
-use egui::{Color32, Stroke, Visuals};
 
 /// The dialog's colors.
 #[derive(Clone, Copy, Debug, PartialEq)]

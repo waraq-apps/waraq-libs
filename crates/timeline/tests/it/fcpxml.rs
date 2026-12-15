@@ -3,14 +3,14 @@
 
 use crate::support;
 
+use proptest::prelude::*;
+use support::*;
 use waraq_timeline::model::{
     BinEntry, ClipId, ItemId, ItemKind, Keyframe, Label, Marker, MarkerId, MarkerKind, MediaRef, Param, ParamValue, Project, Sequence, TrackKind,
     TransitionAlign,
 };
 use waraq_timeline::time::{FrameRate, TICKS_PER_SECOND, Tick};
 use waraq_timeline::{ExportOptions, FcpxmlVersion, Format, Report, detect_text as detect};
-use proptest::prelude::*;
-use support::*;
 
 /// Frame `n` at 23.976 as an FCPXML time, offset by `base` frames.
 fn ft(n: i64) -> String {

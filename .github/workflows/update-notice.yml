@@ -4,6 +4,7 @@ name: update-notice
 
 on:
   push:
+    branches: ["**"]
     paths:
       - "crates/update-notice/**"
       - ".github/workflows/update-notice.yml"

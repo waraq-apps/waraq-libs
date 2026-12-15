@@ -16,10 +16,10 @@ use crate::runtime::commands::CommandRef;
 use crate::runtime::env::Message;
 use crate::tabs::PanelTabLook;
 use crate::testing::{Drive, Fixture, StoryData, StoryOutput, story};
+use egui::{Ui, Vec2};
 use waraq_behavior::dock::{Layout, Node, SplitSize};
 use waraq_behavior::{Axis, IconId, Mixed};
 use waraq_theme::Srgba;
-use egui::{Ui, Vec2};
 
 const LAYERS: usize = 0;
 const CHANNELS: usize = 1;

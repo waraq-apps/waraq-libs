@@ -6,13 +6,13 @@ use super::units::{PointSize, UnitWords, Units, ZoomPrecision};
 use super::values::{MotionPolicy, Scale};
 use super::{Held, ItemFacts, Scoped};
 use crate::runtime::commands::CommandChain;
+use egui::Id;
+use std::sync::Arc;
 use waraq_host::Host;
 use waraq_host::target::ShellInfo;
 use waraq_i18n::{AgeStyle, Counted, Direction, WordSet};
 use waraq_i18n::{CalendarDate, DateFormat, Format};
 use waraq_theme::Mode;
-use egui::Id;
-use std::sync::Arc;
 
 /// What component code sees: everything in `Env` except tokens, size, enabled, read-only, arena, transform
 /// and `ids_stable`.

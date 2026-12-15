@@ -1,9 +1,9 @@
 //! The frame server.
 
-use waraq_ui::testing::trial;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
+use waraq_ui::testing::trial;
 
 use crate::cache_tests::{TestFrame, TestKey};
 use crate::frames::{CancelToken, FrameRenderer, FrameServer};

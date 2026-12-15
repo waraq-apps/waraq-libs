@@ -3,6 +3,12 @@
 //! labels and shown states, reopening under the same key, the
 //! request slots and the rows an edit changed, disabled options and the remembered values a row refuses.
 
+use egui::load::SizedTexture;
+use egui::{Key, Modifiers, TextureId, Vec2, vec2};
+use serde_json::json;
+use std::cell::{Cell, RefCell};
+use std::path::PathBuf;
+use std::rc::Rc;
 use waraq_ui::buttons::Button;
 use waraq_ui::choice::Checkbox;
 use waraq_ui::contract::{Bind, Outcome as _, Props as _, Role, SaveKey, Show as _, clicked};
@@ -18,12 +24,6 @@ use waraq_ui::runtime::overlay::CloseReason;
 use waraq_ui::sections::{DialogRole, FooterButton};
 use waraq_ui::testing::relations::{above, left_of};
 use waraq_ui::testing::{Fixture, trial};
-use egui::load::SizedTexture;
-use egui::{Key, Modifiers, TextureId, Vec2, vec2};
-use serde_json::json;
-use std::cell::{Cell, RefCell};
-use std::path::PathBuf;
-use std::rc::Rc;
 
 const SPEC: &str = r#"{"radius":0..100=10,"smooth":bool}"#;
 

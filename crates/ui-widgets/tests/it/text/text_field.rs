@@ -1,14 +1,14 @@
 //! `TextField`: the search form's clear part empties the text; a multi-line field grows to `max_lines` or fills its
 //! room and scrolls its text inside; a bound caret goes both ways.
 
+use egui::{Id, Key, Modifiers, Rect, Vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::PartKey;
 use waraq_ui::contract::{Bind, Props as _, Show as _, ShowContainer as _, Sizing};
 use waraq_ui::layout_components::Stack;
 use waraq_ui::testing::{Fixture, pointer, trial};
 use waraq_ui::text::TextField;
-use egui::{Id, Key, Modifiers, Rect, Vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 const CLEAR: PartKey = PartKey::new("clear");
 

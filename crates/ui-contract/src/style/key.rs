@@ -2,9 +2,9 @@
 //! ink text and icons read on a surface.
 
 use crate::runtime::env::Scale;
+use std::hash::{Hash, Hasher};
 use waraq_host::target::Os;
 use waraq_i18n::Direction;
-use std::hash::{Hash, Hasher};
 
 /// A `'static` key of the instance inputs a style depends on: unique per component type, so two components that
 /// share a `Style` type have separate cache entries. A component with no inputs declares a unit struct.

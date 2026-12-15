@@ -8,10 +8,10 @@ use crate::contract::{
 use crate::primitives::{PaintShape, StrokeWidth};
 use crate::runtime::env::Env;
 use crate::style::{ComponentStyle, StyleColor, StyleCx, UiTokens};
-use waraq_behavior::{Metrics, Sense};
-use waraq_theme::Mix as _;
 use egui::{CornerRadius, Rect, Response, Ui};
 use std::f32::consts::TAU;
+use waraq_behavior::{Metrics, Sense};
+use waraq_theme::Mix as _;
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

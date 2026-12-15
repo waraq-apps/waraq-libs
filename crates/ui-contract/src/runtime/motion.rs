@@ -4,10 +4,10 @@ use crate::runtime::egui::{memory as store, pass, repaint};
 use crate::runtime::env::MotionPolicy;
 use crate::runtime::frame::{self, PerViewport};
 use crate::runtime::memory::{self, MemoryStage};
-use waraq_behavior::{MotionKind, Playback};
-use waraq_theme::Motion;
 use egui::{Context, Id, Pos2, Rect, Vec2};
 use std::hash::Hash;
+use waraq_behavior::{MotionKind, Playback};
+use waraq_theme::Motion;
 
 /// Which token of `MotionTokens` gives a spec its duration and curve.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

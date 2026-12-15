@@ -14,8 +14,8 @@ use crate::runtime::egui::{alloc, child};
 use crate::runtime::env::{Env, Label};
 use crate::runtime::keys;
 use crate::runtime::memory::sub;
-use waraq_behavior::Flow;
 use egui::{Id, Rect, Ui, UiBuilder, Vec2};
+use waraq_behavior::Flow;
 
 /// What the step needs of the row it runs for.
 pub(crate) struct LabelIn<'a> {

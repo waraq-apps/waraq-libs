@@ -6,9 +6,9 @@ use crate::contract::{PopupKind, Props as _, Show as _, ShowContainer as _};
 use crate::runtime::env::with_env;
 use crate::story_kit::sample::words;
 use crate::testing::{Drive, StoryData, StoryOutput, story};
+use egui::Ui;
 use waraq_behavior::IconId;
 use waraq_theme::variant::Tone;
-use egui::Ui;
 
 #[story(FooterBar, covers = [Default])]
 fn footer_bar(ui: &mut Ui, _: &mut StoryData) -> StoryOutput {

@@ -1,9 +1,9 @@
 //! `PenSource`: the tablet's readings, which the runtime's one pointer feed pairs with each pointer move.
 
 use crate::runtime::pass_state;
-use waraq_behavior::PointerSample;
 use egui::Context;
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
+use waraq_behavior::PointerSample;
 
 /// The most readings kept between two passes: a stalled app drops the oldest rather than grow without bound.
 const MOST_QUEUED: usize = 4096;

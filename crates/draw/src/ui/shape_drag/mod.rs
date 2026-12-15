@@ -13,10 +13,10 @@ mod words;
 
 use std::ops::RangeInclusive;
 
-use waraq_behavior::EditEvent;
-use waraq_keymap::Mods;
 use kurbo::Point;
 use serde::{Deserialize, Serialize};
+use waraq_behavior::EditEvent;
+use waraq_keymap::Mods;
 
 use crate::geometry::shape::ShapeGeometry;
 use crate::ui::shape::VectorMode;

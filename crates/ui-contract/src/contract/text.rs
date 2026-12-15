@@ -14,13 +14,13 @@ use crate::runtime::focus::{EditSet, KeepKeys, KeyUse};
 use crate::runtime::keys;
 use crate::runtime::memory::{MemoryStage, sub};
 use crate::runtime::motion::Animate as _;
+use egui::{Rect, Ui};
+use std::any::Any;
+use std::sync::Arc;
 use waraq_behavior::{
     CancelReason, Caret, Codec, EditCommand, EditRun, Ended, EscapeRule, Escaped, Gesture, NotAValue, PartKey, PartRef, Typed, TypingRun,
 };
 use waraq_keymap::Mods;
-use egui::{Rect, Ui};
-use std::any::Any;
-use std::sync::Arc;
 
 /// The popup name of a text part's edit menu: step 8b registers it for every text part, and the text control opens
 /// and shows it from its `overlay` hook.

@@ -1,9 +1,9 @@
 //! The window host's fixtures: install inputs that open no OS windows, and the scripted system.
 
 use crate::runtime::InstallSpec;
+use std::sync::Arc;
 use waraq_host::InlineJobs;
 use waraq_host::target::ShellInfo;
-use std::sync::Arc;
 
 pub use crate::runtime::egui::fixture::{FullOutput, RawInput, dragged_id, record_input_hooks};
 

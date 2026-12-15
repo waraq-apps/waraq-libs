@@ -1,6 +1,9 @@
 //! Popups: the dismissal rules, and the wheel and keys of an open popup list.
 
 use crate::overlay::kit::{Leaf, Opened, Opener, Seen};
+use egui::{Key, Modifiers, Pos2, Rect, Ui, Vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::{DisplayOrder, ItemSource};
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{
@@ -12,9 +15,6 @@ use waraq_ui::popover::{Popover, PopupList, PopupListKind};
 use waraq_ui::testing::pointer::{self, click, moved, press, release};
 use waraq_ui::testing::{Fixture, Frames, trial};
 use waraq_ui::text::NumberField;
-use egui::{Key, Modifiers, Pos2, Rect, Ui, Vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 const OPENER: Rect = Rect { min: Pos2::new(100.0, 100.0), max: Pos2::new(180.0, 120.0) };
 const BELOW: Rect = Rect { min: Pos2::new(300.0, 300.0), max: Pos2::new(360.0, 330.0) };

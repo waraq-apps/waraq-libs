@@ -11,6 +11,9 @@
 
 use super::length::{DocUnit, length_field, shown};
 use super::ruler::{MAX_POSITION, SAME_POSITION, TabAlign, TabLeader, TabStop};
+use egui::Ui;
+use std::borrow::Cow;
+use std::cell::{Cell, RefCell};
 use waraq_behavior::{ColumnKey, ColumnWidth, DisplayOrder, EditEvent, ItemSource, Mixed, Selection, SelectionChange};
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{
@@ -26,9 +29,6 @@ use waraq_ui::runtime::focus::{self, FocusTarget};
 use waraq_ui::runtime::words::CommonWords;
 use waraq_ui::sections::{DialogRole, FooterButton};
 use waraq_ui::table::Table;
-use egui::Ui;
-use std::borrow::Cow;
-use std::cell::{Cell, RefCell};
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

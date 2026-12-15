@@ -1,6 +1,8 @@
 //! Collections with columns and reordering, and the trials of the header's sideways reveal and its bound layout.
 
 use super::kit::{Count, Dismissed, ROW_H, Row};
+use egui::{Key, Modifiers, Pos2, Rect, Ui, Vec2};
+use std::cell::RefCell;
 use waraq_behavior::{CanvasTransform, ColumnKey, ColumnWidth, ItemSource, Selection, SpanLayout};
 use waraq_ui::contract::{
     Bind, BindMut, Collection, CollectionEvent, CollectionProps, CollectionResponse, ColumnEvent, ColumnLayout, ColumnSpec, Common, Component,
@@ -10,8 +12,6 @@ use waraq_ui::style::StyleCx;
 use waraq_ui::testing::layout::in_region;
 use waraq_ui::testing::{Frames, input, pointer, trial};
 use waraq_ui_test_kit::contract::PlainStyle;
-use egui::{Key, Modifiers, Pos2, Rect, Ui, Vec2};
-use std::cell::RefCell;
 
 /// A list of rows at `ROW_H` with the collection props the trial gives, and the column layout it binds.
 #[derive(waraq_ui::contract::Component)]

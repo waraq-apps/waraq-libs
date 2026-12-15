@@ -6,8 +6,8 @@
 //! selection overlay (`waraq_imaging::ui::selection::SelectionOverlay::preview`) builds its texture
 //! with these rules; an engine that composites the preview itself uses them directly.
 
-use waraq_theme::{Rgba, Srgba};
 use serde::{Deserialize, Serialize};
+use waraq_theme::{Rgba, Srgba};
 
 /// A 0..=1 value as a byte, rounded half up.
 fn byte(v: f32) -> u8 {

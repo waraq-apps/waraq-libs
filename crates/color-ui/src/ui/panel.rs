@@ -5,6 +5,7 @@
 use std::hash::{DefaultHasher, Hash, Hasher};
 use std::sync::Arc;
 
+use egui::{Response, Ui};
 use waraq_behavior::{EditEvent, GestureId, GesturePhase, IconId, Mixed};
 use waraq_cms::convert::CmykConverter;
 use waraq_theme::{ColorModel, HsbModel, LabModel, ModelValues, RgbModel, Srgba};
@@ -20,7 +21,6 @@ use waraq_ui::menu::{Menu, MenuItem, PanelRow};
 use waraq_ui::runtime::commands::{CommandRef, CommandState};
 use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::runtime::requests::ColorRequest;
-use egui::{Response, Ui};
 
 use super::channels::finite_values;
 use super::picker::{ChannelRow, ChannelRule, ChannelUnit, channel_name};

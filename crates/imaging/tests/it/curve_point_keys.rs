@@ -2,9 +2,9 @@
 //! Delete on an end point deselects it with `end_delete_deselects`.
 
 use super::curve::{Rig, rig_with};
+use egui::{Key, Modifiers};
 use waraq_ui::testing::input::key_press;
 use waraq_ui::testing::trial;
-use egui::{Key, Modifiers};
 
 const FOUR: [[f32; 2]; 4] = [[0.0, 0.0], [64.0, 64.0], [192.0, 192.0], [255.0, 255.0]];
 

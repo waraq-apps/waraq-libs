@@ -1,9 +1,9 @@
 //! Stories of Hue/Saturation: Master, a colour range with its thumbs, Colorize, and edited ranges on their swatches.
 
 use super::{HueRangeValue, HueSaturation, HueSaturationEditor};
+use egui::Ui;
 use waraq_theme::{Hsb, Srgba};
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
 
 /// What `color` becomes under `value`: a stand-in for the host's engine. Colorize tints the colour with the master hue
 /// and saturation; otherwise the master and the ranges whose full span holds the colour's hue shift that hue, scale

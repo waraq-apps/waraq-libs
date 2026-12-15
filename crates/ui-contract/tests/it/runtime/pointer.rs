@@ -1,13 +1,13 @@
 //! The sensing core over probe roots: the press lifecycle, arenas, press targets, parts and the shape record.
 
+use egui::{Pos2, Rect, Ui, Vec2};
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_behavior::{CanvasTransform, HitLevel, PartKey, PointerButton, PressPhase, Sense};
 use waraq_ui::contract::{MemoProps, MemoView};
 use waraq_ui::testing::pointer::{self, drag};
 use waraq_ui::testing::sensing::{ProbeMember, ProbePart, ProbeRoot, RootReport, SenseReport, egui_click_target, show};
 use waraq_ui::testing::{Frames, MemoRun, known_part_lookups, last_frame_memo_runs, trial};
-use egui::{Pos2, Rect, Ui, Vec2};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 const BACKGROUND: PartKey = PartKey::new("background");
 
@@ -926,8 +926,8 @@ fn a_press_after_a_drag_starts_a_new_click_run() {
 /// onto another root's shape, into a rect that follows the pointer, or into the window from outside runs one.
 #[trial]
 fn a_move_that_changes_nothing_under_the_pointer_needs_no_pass() {
-    use waraq_ui::runtime::pointer::{follows_pointer, move_needs_pass};
     use egui::ViewportId;
+    use waraq_ui::runtime::pointer::{follows_pointer, move_needs_pass};
     let left = rect(100.0, 100.0, 120.0, 40.0);
     let right = rect(300.0, 100.0, 120.0, 40.0);
     let follow = rect(100.0, 300.0, 200.0, 100.0);
@@ -1032,8 +1032,8 @@ fn a_hover_position_read_follows_the_pointer() {
 /// the end: the hover changes, so the move runs a pass.
 #[trial]
 fn a_move_that_changes_the_nearest_part_needs_a_pass() {
-    use waraq_ui::runtime::pointer::move_needs_pass;
     use egui::ViewportId;
+    use waraq_ui::runtime::pointer::move_needs_pass;
     const LEFT: PartKey = PartKey::new("left");
     const RIGHT: PartKey = PartKey::new("right");
     let root = ProbeRoot::new("parts", rect(0.0, 0.0, 140.0, 100.0), Sense::empty())

@@ -2,8 +2,8 @@
 //! lights reserve. The groups are laid out once by [`CaptionPlan`], whose slots run flush with the window's edges.
 
 use crate::shell::{CaptionFamily, CaptionPlan, CaptionSlot, Frame};
-use waraq_behavior::Arrangement;
 use egui::{Pos2, Rect, Vec2, pos2, vec2};
+use waraq_behavior::Arrangement;
 
 /// One end of the bar: the room reserved before its buttons, then the buttons in reading order.
 #[derive(Clone, Debug, Default, PartialEq)]

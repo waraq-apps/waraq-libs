@@ -2,6 +2,10 @@
 //! scope that keys fired in their place, a read-only editor receives only inputs that change no text, and its visible
 //! lines become AccessKit run nodes.
 
+use egui::output::{IMESurroundingText, ImeChangeCause};
+use egui::{Event, Id, ImeEvent, Key, Modifiers, Pos2, Rect, Response};
+use std::cell::{Cell, RefCell};
+use std::sync::Arc;
 use waraq_behavior::{EditCommand, EditorInput, Granularity, PartKey, Sense, SurroundingUnit, TextPos};
 use waraq_host::target::ShellInfo;
 use waraq_ui::contract::{CommandSet, Common, Component, Cx, EditorHandle, EditorStep, PaintUi, PartsCx, Props as _, Role, Show as _};
@@ -17,10 +21,6 @@ use waraq_ui::testing::text::ImeSeen;
 use waraq_ui::testing::windows::FakeSystem;
 use waraq_ui::testing::{Frames, trial};
 use waraq_ui_test_kit::contract::{PlainStyle, Probe as Button, Seen};
-use egui::output::{IMESurroundingText, ImeChangeCause};
-use egui::{Event, Id, ImeEvent, Key, Modifiers, Pos2, Rect, Response};
-use std::cell::{Cell, RefCell};
-use std::sync::Arc;
 
 const AT: Rect = Rect { min: Pos2::new(10.0, 10.0), max: Pos2::new(210.0, 90.0) };
 /// Where the control after the probe sits, for the trials that Tab away from it.

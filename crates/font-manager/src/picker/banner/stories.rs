@@ -1,8 +1,8 @@
 //! Stories of `FontPreviewBanner`.
 
+use egui::Ui;
 use waraq_ui::contract::Show as _;
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
 
 use super::FontPreviewBanner;
 use crate::panel::faces::Owner;

@@ -4,13 +4,13 @@
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex, PoisonError};
 
+use skrifa::GlyphId;
+use skrifa::MetadataProvider as _;
+use skrifa::raw::{FontRef, TableProvider};
 use waraq_font_catalog::{Catalog, FaceInfo, LocalizedName, Outlines, is_private_family};
 use waraq_i18n::matcher::{Matcher, Rank};
 use waraq_i18n::{Collator, Folder};
 use waraq_ui::fonts::FaceBytes;
-use skrifa::GlyphId;
-use skrifa::MetadataProvider as _;
-use skrifa::raw::{FontRef, TableProvider};
 
 use super::{FamilyRow, FamilySet, FontClass, FontFilters, FontFormat, FontPickerSettings, FontScript, HostFontGroup, HostFontKind, SIMILAR_COUNT};
 

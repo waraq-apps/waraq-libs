@@ -2,8 +2,8 @@
 
 use super::{VersionHistoryPanel, VersionPreviewBanner};
 use crate::versions::{Branch, BranchId, BranchState, Version, VersionId};
-use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
 use egui::Ui;
+use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
 
 const NOW: i64 = 10_000;
 

@@ -2,6 +2,10 @@
 //! with the rows times the selected keys.
 
 use super::kit::{Dismissed, ROW_H, Row};
+use egui::{Modifiers, Pos2, Rect, Ui, Vec2};
+use std::cell::RefCell;
+use std::hash::{Hash, Hasher};
+use std::sync::atomic::{AtomicUsize, Ordering};
 use waraq_behavior::{DisplayOrder, ItemSource, Selection, SpanLayout};
 use waraq_ui::contract::{
     Bind, BindMut, Collection, CollectionProps, CollectionResponse, Common, Component, ContainerProps, Cx, Role, SelectMode, ShowCollection as _,
@@ -10,10 +14,6 @@ use waraq_ui::style::StyleCx;
 use waraq_ui::testing::layout::in_region;
 use waraq_ui::testing::{Frames, pointer, trial};
 use waraq_ui_test_kit::contract::PlainStyle;
-use egui::{Modifiers, Pos2, Rect, Ui, Vec2};
-use std::cell::RefCell;
-use std::hash::{Hash, Hasher};
-use std::sync::atomic::{AtomicUsize, Ordering};
 
 /// How many times two keys were compared.
 static COMPARED: AtomicUsize = AtomicUsize::new(0);

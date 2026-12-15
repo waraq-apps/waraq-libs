@@ -8,8 +8,8 @@
 
 use std::io::{Cursor, Read, Seek, Write};
 
-use waraq_zip::{Archive, Limits};
 use serde_json::Value;
+use waraq_zip::{Archive, Limits};
 
 const MAX_ENTRIES: u64 = 100_000;
 const JSON_LIMIT: u64 = 256 << 20;

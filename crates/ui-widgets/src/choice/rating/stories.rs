@@ -4,9 +4,9 @@ use super::Rating;
 use crate::contract::{Props as _, Show as _, Validity};
 use crate::runtime::env::Message;
 use crate::testing::{Drive, Fixture, StoryData, StoryOutput, story};
+use egui::Ui;
 use waraq_behavior::Mixed;
 use waraq_theme::ControlSize;
-use egui::Ui;
 
 fn pick_four(fixture: &mut Fixture) {
     if let Some(star) = fixture.by_label("4 stars") {

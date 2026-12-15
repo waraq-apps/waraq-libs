@@ -6,9 +6,9 @@ use crate::canvas::CanvasSpace;
 use crate::contract::{Cx, PaintUi};
 use crate::primitives::{Draw, PaintShape, StrokeWidth};
 use crate::style::DataColor;
+use egui::{CornerRadius, Pos2, Rect, Vec2};
 use waraq_behavior::geometry::{BoxPart, CropBox, turn_grid};
 use waraq_behavior::kurbo::{Point, Rect as DocRect};
-use egui::{CornerRadius, Pos2, Rect, Vec2};
 
 /// How many Grid guide steps apart the turn grid's lines are: production's 48 points.
 const TURN_GRID_STEPS: f64 = 3.0;

@@ -1,12 +1,12 @@
 //! Check boxes inside a field: the field's label names the control its body holds directly, and the check boxes of a
 //! row inside the field show their own labels.
 
+use egui::Vec2;
 use waraq_ui::choice::Checkbox;
 use waraq_ui::contract::{Bind, Props as _, Show as _, ShowContainer as _};
 use waraq_ui::form::Field;
 use waraq_ui::layout_components::Row;
 use waraq_ui::testing::{Fixture, trial};
-use egui::Vec2;
 
 const CREATE: &str = "Create";
 const FILLS: &str = "Fills";

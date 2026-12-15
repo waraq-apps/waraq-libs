@@ -9,9 +9,9 @@ use crate::list::{List, ListRow};
 use crate::primitives::TextKey;
 use crate::runtime::env::Label;
 use crate::style::TypeRole;
-use waraq_behavior::{DisplayOrder, ItemSource};
 use std::borrow::Cow;
 use std::hash::{DefaultHasher, Hash as _, Hasher as _};
+use waraq_behavior::{DisplayOrder, ItemSource};
 
 /// The labels of the candidates as a collection source, keyed by position.
 struct Candidates<'a> {

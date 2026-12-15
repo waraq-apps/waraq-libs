@@ -2,9 +2,9 @@
 //! bindings and entry points; every Rust shading function has its WGSL counterpart; and the GPU
 //! layouts write the bytes where the WGSL structs read them.
 
-use waraq_pbr::{GpuMaterial, GpuSh9, Limits, MAX_RADIANCE, Material, PbrError, SHADE_WGSL, sh_basis, try_sh9};
 use naga::valid::{Capabilities, ValidationFlags, Validator};
 use naga::{Block, Module, Statement, TypeInner};
+use waraq_pbr::{GpuMaterial, GpuSh9, Limits, MAX_RADIANCE, Material, PbrError, SHADE_WGSL, sh_basis, try_sh9};
 
 /// Each Rust shading function and its WGSL counterpart. The README's table lists the same pairs.
 const COUNTERPARTS: [(&str, &str); 12] = [

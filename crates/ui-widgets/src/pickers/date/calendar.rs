@@ -18,12 +18,12 @@ use crate::runtime::access::GridPlace;
 use crate::runtime::env::EnvView;
 use crate::runtime::focus::{KeepKeys, KeyUse};
 use crate::style::{ComponentStyle, Flags, FocusLook, Ink, StyleColor, StyleCx, TextLook, TypeRole, UiTokens};
+use egui::{CornerRadius, Rect, Response, Vec2, vec2};
+use std::sync::Arc;
 use waraq_behavior::{Flow, IconId, Metrics, NavMove, NavShape, PartKey, PartRef, Roving, Sense};
 use waraq_i18n::{CalendarDate, DateFormat, DateLength, DateStyle, DateTime, Format, LocalDate, NameLength, Weekday};
 use waraq_keymap::{Chord, Key, Mods};
 use waraq_theme::{Rgba, Stateful, States};
-use egui::{CornerRadius, Rect, Response, Vec2, vec2};
-use std::sync::Arc;
 
 /// Years on a Year page.
 const YEARS_PER_PAGE: i32 = 12;

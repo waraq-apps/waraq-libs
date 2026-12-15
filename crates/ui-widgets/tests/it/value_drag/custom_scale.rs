@@ -1,14 +1,14 @@
 //! Custom track projections are generic: model values and all non-pointer edits keep their units.
 
+use egui::{Id, Key, Modifiers, Pos2, Rect};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::MotionMode;
 use waraq_ui::contract::{Bind, Props as _, Role, Show as _};
 use waraq_ui::form::SliderField;
 use waraq_ui::testing::focus::AccessActionKind;
 use waraq_ui::testing::{Fixture, pointer, trial};
 use waraq_ui::value_drag::{Slider, SliderScale};
-use egui::{Id, Key, Modifiers, Pos2, Rect};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 const MIN: f64 = -20.0;
 const MAX: f64 = 180.0;

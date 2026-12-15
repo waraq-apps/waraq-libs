@@ -3,11 +3,11 @@
 
 use super::kit::{Dial, Field, Seen};
 use super::{ROW_A, START};
-use waraq_ui::contract::{LinkLabelUnderline, Props as _, Show as _, ShowContainer as _, SideLabel};
-use waraq_ui::testing::{Fixture, trial};
 use egui::{Pos2, Rect, Ui, Vec2, pos2};
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
+use waraq_ui::contract::{LinkLabelUnderline, Props as _, Show as _, ShowContainer as _, SideLabel};
+use waraq_ui::testing::{Fixture, trial};
 
 const ROW_B: Rect = Rect { min: pos2(10.0, 60.0), max: pos2(310.0, 90.0) };
 const DRAG: f32 = 40.0;

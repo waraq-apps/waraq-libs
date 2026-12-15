@@ -1,6 +1,11 @@
 //! Inspected regions: a region records its own components, hit areas and focus stops, names a node by its label, a
 //! reader shown before it gets the record of the same pass, and the inspector numbers every stop.
 
+use egui::{Id, Rect, Ui};
+use std::cell::RefCell;
+use std::collections::HashSet;
+use std::rc::Rc;
+use std::sync::Arc;
 use waraq_ui::buttons::Button;
 use waraq_ui::choice::{Checkbox, Radio, RadioGroup};
 use waraq_ui::contract::{Bind, CommandSet, MemoProps, MemoView, Props as _, Show as _, ShowContainer as _};
@@ -9,11 +14,6 @@ use waraq_ui::layout_components::Stack;
 use waraq_ui::runtime::commands::CommandRef;
 use waraq_ui::runtime::inspect::{self, Recorded};
 use waraq_ui::testing::{Fixture, MemoRun, last_frame_memo_runs, trial};
-use egui::{Id, Rect, Ui};
-use std::cell::RefCell;
-use std::collections::HashSet;
-use std::rc::Rc;
-use std::sync::Arc;
 
 /// What the latest real pass saw.
 struct Seen {
@@ -95,8 +95,8 @@ type Drawn = (Rect, Arc<Recorded>);
 /// moves in until it fits, and on an axis where it already fits it stays on its stop's leading top corner.
 #[trial]
 fn every_badge_shows_whole_inside_the_region() {
-    use waraq_ui::runtime::env::Direction;
     use egui::{Shape, vec2};
+    use waraq_ui::runtime::env::Direction;
 
     for direction in [Direction::Ltr, Direction::Rtl] {
         let key = Id::NULL.with("trial.inspect.badges");

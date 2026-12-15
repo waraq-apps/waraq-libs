@@ -2,6 +2,7 @@
 
 use std::sync::Arc;
 
+use kurbo::{Point, Vec2};
 use waraq_behavior::geometry::axis_or_diagonal;
 use waraq_behavior::{CancelReason, Cursor, CursorIcon, EditEvent, GestureId, Mixed};
 use waraq_keymap::{Key, Mods};
@@ -9,7 +10,6 @@ use waraq_ui::canvas::{CanvasTool, ToolAccess, ToolAction, ToolContext, ToolKey,
 use waraq_ui::canvas_controls::path_runs;
 use waraq_ui::primitives::{Draw, PaintShape, StrokeWidth};
 use waraq_ui::runtime::env::Label;
-use kurbo::{Point, Vec2};
 
 use super::words::ShapeDragWords;
 use super::{BoxConstraint, ShapeDragEvent, ShapeDragOptions, ShapeDragRules, ShapeFrame, ShapeKind};

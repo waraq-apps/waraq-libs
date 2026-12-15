@@ -1,13 +1,13 @@
 //! `LayersPanel` in a host's memoized view: what the panel derives from its tracked tree, and when.
 
+use egui::{Ui, Vec2};
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_layers::ui::filter::{FilterBy, LayerFilter};
 use waraq_layers::ui::mock::FakeLayers;
 use waraq_layers::ui::panel::{LayersEvent, LayersPanel};
 use waraq_ui::contract::{Bind, MemoProps, MemoView, Outbox, Tracked};
 use waraq_ui::testing::{Fixture, MemoRun, last_frame_derived_builds, last_frame_memo_runs, last_pass_memo_runs, pointer, trial};
-use egui::{Ui, Vec2};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 /// The panel's room: wide enough for a row's parts, tall enough for the sample tree and the footer.
 const PANEL: Vec2 = Vec2::new(420.0, 560.0);

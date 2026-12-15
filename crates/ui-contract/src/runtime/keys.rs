@@ -5,10 +5,10 @@
 use crate::runtime::commands::{ClipContent, FirePhase};
 use crate::runtime::egui::input::Action;
 use crate::runtime::frame::PerViewport;
-use waraq_behavior::EditCommand;
-use waraq_keymap::{Chord, Key, KeyInput, Layout, Mods};
 use egui::{Context, Event, Id, IdMap, Vec2, ViewportId};
 use std::collections::HashMap;
+use waraq_behavior::EditCommand;
+use waraq_keymap::{Chord, Key, KeyInput, Layout, Mods};
 
 mod claims;
 mod input;
@@ -30,8 +30,6 @@ pub use claims::take_claimed;
 #[doc(hidden)]
 pub use claims::{claim_alt_tap, take_alt_tap};
 pub(crate) use claims::{fire_claimed, hold_escape, take_first_claimed};
-/// The types `Intents` reads and returns, for an app that reads the window's intents (`with_window_intents`).
-pub use waraq_behavior::{AccessRequest, Intent, MoveMods, NavMove, PartRef};
 pub use input::held;
 #[doc(hidden)]
 pub use input::keyed;
@@ -56,6 +54,8 @@ pub(crate) use route::{
     activated_member, begin, focus_in_modal_dialog, layout_of, note_fired, owner_at, pasted, pasted_text, queue_edit, routed_to, take_shortcuts,
 };
 pub use route::{escape_mods, focus_holds, leftover_events};
+/// The types `Intents` reads and returns, for an app that reads the window's intents (`with_window_intents`).
+pub use waraq_behavior::{AccessRequest, Intent, MoveMods, NavMove, PartRef};
 
 /// A menu-bar key of an in-window bar (spec 9.7). F10 reaches the bar on every OS; Alt keys only off a Mac.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

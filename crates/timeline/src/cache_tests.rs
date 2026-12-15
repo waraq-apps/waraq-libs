@@ -1,7 +1,7 @@
 //! The frame cache.
 
-use waraq_ui::testing::trial;
 use std::sync::Arc;
+use waraq_ui::testing::trial;
 
 use crate::cache::{FrameCache, FrameCacheKey, FramePlayhead, FrameSize};
 

@@ -9,11 +9,11 @@ use crate::runtime::focus::{self, EditSet, EndKey, KeyUse};
 use crate::runtime::frame::{ChromeToggle, request_chrome_toggle};
 use crate::runtime::overlay;
 use crate::runtime::sampler;
+use egui::{Context, Event, Id, ViewportId};
+use std::sync::Arc;
 use waraq_behavior::{EditCommand, OwnerClass};
 use waraq_host::target::Os;
 use waraq_keymap::{Chord, Key, KeyInput, Layout, Mods};
-use egui::{Context, Event, Id, ViewportId};
-use std::sync::Arc;
 
 /// What the strip of one event decided.
 struct Strip<'a> {

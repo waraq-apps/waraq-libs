@@ -1,10 +1,10 @@
 //! A stack's header and footer are its first and last rows: the stack's gap separates them from the body.
 
+use egui::Rect;
 use waraq_ui::contract::{Gap, Show as _, ShowContainer as _};
 use waraq_ui::display::Text;
 use waraq_ui::layout_components::Stack;
 use waraq_ui::testing::{Fixture, trial};
-use egui::Rect;
 
 /// Half a pixel at the scales the box runs.
 const ROUNDING: f32 = 0.5;

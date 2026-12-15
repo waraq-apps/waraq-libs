@@ -4,6 +4,7 @@
 //! cropping the picture.
 
 use super::super::{CropBar, CropDocKey, CropDocument, CropEvent, CropInput, CropSettings, CropTool};
+use egui::{Color32, Ui};
 use waraq_behavior::CanvasView;
 use waraq_behavior::geometry::CropBox;
 use waraq_behavior::kurbo::{BezPath, Circle, Point, Rect, Size};
@@ -14,7 +15,6 @@ use waraq_ui::runtime::env::{Env, Units};
 use waraq_ui::runtime::frame;
 use waraq_ui::testing::canvas_story::{StoryDocument, StoryPicture, StoryShape, paint_shapes};
 use waraq_ui::testing::{Drive, StoryButton, StoryData, StoryHost, StoryOutput, ToolStory, story, story_tool, tool_story};
-use egui::{Color32, Ui};
 
 waraq_ui::words! {
     /// The status lines of the Crop tool stories.

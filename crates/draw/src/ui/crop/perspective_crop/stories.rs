@@ -3,6 +3,7 @@
 
 use super::super::{PerspectiveCropTool, PerspectiveInput};
 use super::{CORNER, PerspectiveCropQuad, PerspectiveQuad};
+use egui::{Color32, Ui};
 use waraq_behavior::CanvasView;
 use waraq_behavior::kurbo::{BezPath, Point, Rect as DocRect};
 use waraq_ui::canvas::{CropShield, RasterSource as _};
@@ -10,7 +11,6 @@ use waraq_ui::contract::{Show as _, Validity};
 use waraq_ui::runtime::env::Message;
 use waraq_ui::testing::canvas_story::{OUTLINE, StoryDocument, StoryPicture, StoryShape, on_picture, paint_shapes};
 use waraq_ui::testing::{Drive, Grip, StoryData, StoryHost, StoryOutput, ToolStory, story, tool_story};
-use egui::{Color32, Ui};
 
 /// A skewed page marked from corner to corner: a quad that can be committed.
 const PAGE: [Point; 4] = [Point::new(250.0, 110.0), Point::new(430.0, 130.0), Point::new(400.0, 290.0), Point::new(220.0, 250.0)];

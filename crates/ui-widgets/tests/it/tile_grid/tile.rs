@@ -1,12 +1,12 @@
 //! A tile's badge bar never draws one part over another: at every width the stars, the flag and the colour dot it
 //! shows are apart and inside the tile, and a part that does not fit is left out.
 
+use egui::{Color32, Rect, Shape, pos2, vec2};
 use waraq_theme::{Opacity, Srgba};
 use waraq_ui::contract::{Props as _, Show as _};
 use waraq_ui::testing::layout::in_region;
 use waraq_ui::testing::{Frames, trial};
 use waraq_ui::tile_grid::{BadgeVisibility, CardText, Tile, TileFlag};
-use egui::{Color32, Rect, Shape, pos2, vec2};
 
 /// The tile's rect and the bounds of the glyphs (stars and flag) and colour dots it paints in a region `width` wide.
 fn badges(width: f32) -> (Rect, Vec<Rect>, Vec<Rect>) {

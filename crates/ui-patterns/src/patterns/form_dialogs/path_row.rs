@@ -8,9 +8,9 @@ use crate::contract::{Bind, NoValue, Outcome, Props as _, Remember as _, Show as
 use crate::layout_components::Row;
 use crate::runtime::env::{Env, Label};
 use crate::text::TextField;
+use egui::{Response, Ui};
 use waraq_behavior::EditEvents;
 use waraq_host::{PickId, PickRequest};
-use egui::{Response, Ui};
 
 waraq_ui::words! {
     /// The words of the path row.

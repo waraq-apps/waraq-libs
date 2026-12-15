@@ -1,9 +1,9 @@
 //! Stories of the Comments panel and its card list.
 
+use egui::Ui;
 use waraq_behavior::Selection;
 use waraq_ui::contract::{Entry, SelectMode, ShowCollection as _};
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, show_as_only_item, story};
-use egui::Ui;
 
 use super::list::{CardKey, CommentList, RowEntry, Rows};
 use super::row::{CardActions, CommentRow};

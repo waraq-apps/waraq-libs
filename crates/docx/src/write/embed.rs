@@ -907,10 +907,10 @@ mod tests {
     fn charts_cut_to_the_limits_on_save_say_so_once() {
         // A model deserialised as is can hold more than a chart part keeps; the save left the rest
         // out without a word (review of #3872).
+        use std::sync::Arc;
         use waraq_wordmodel::chart::{ChartSeries, ChartSpec, ChartType, MAX_SERIES};
         use waraq_wordmodel::graphic::{Graphic, GraphicKind};
         use waraq_wordmodel::{CharProps, InlineObject, Pos};
-        use std::sync::Arc;
         let chart = |series: usize| {
             let spec = ChartSpec {
                 kind: ChartType::Column,

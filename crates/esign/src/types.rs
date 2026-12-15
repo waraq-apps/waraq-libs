@@ -4,8 +4,8 @@
 //! something to one product belongs in that provider's crate. Nothing here
 //! knows about PDF structure; a document is opaque bytes plus a content hash.
 
-use waraq_cloud::Identity;
 use serde::{Deserialize, Serialize};
+use waraq_cloud::Identity;
 
 /// What a signing service can do.
 ///

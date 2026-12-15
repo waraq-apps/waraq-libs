@@ -11,6 +11,8 @@ pub(crate) mod tests;
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex, PoisonError};
 
+use egui::{Context, Ui};
+use serde_json::{Value, json};
 use waraq_behavior::{IconId, Selection, SelectionChange, keyed};
 use waraq_browse::places::{Entries, Entry, FolderCache, StandardFolder, folder_within};
 use waraq_host::{FileFilter, PickKind, PickRequest};
@@ -28,8 +30,6 @@ use waraq_ui::runtime::env::Env;
 use waraq_ui::runtime::words::CommonWords;
 use waraq_ui::sections::{DialogRole, FooterButton};
 use waraq_ui::text::TextField;
-use egui::{Context, Ui};
-use serde_json::{Value, json};
 
 use self::accept::{Accept, accept, needs_home, typed_path};
 use super::UnavailableWords;

@@ -2,13 +2,13 @@
 
 use std::sync::Arc;
 
+use egui::{Context, Ui};
+use serde_json::{Value, json};
 use waraq_ui::canvas::RasterSource;
 use waraq_ui::contract::Bind;
 use waraq_ui::dialog::{DialogId, DialogResult, DialogStack, FieldRefusal, StackDialog, dialog_id, serde_fields, set_serde_field};
 use waraq_ui::patterns::form_dialogs::FormDialog;
 use waraq_ui::runtime::env::Label;
-use egui::{Context, Ui};
-use serde_json::{Value, json};
 
 use super::{ColorRangeDialog, ColorRangeSelect, ColorRangeValue, SampleTool};
 use crate::selection::PreviewMode;

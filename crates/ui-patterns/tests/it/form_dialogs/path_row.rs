@@ -1,9 +1,9 @@
 //! A path row keeps its Browse button whole: the text field takes only the room the button leaves.
 
+use egui::vec2;
 use waraq_ui::contract::Bind;
 use waraq_ui::patterns::form_dialogs::PathRow;
 use waraq_ui::testing::{Fixture, trial};
-use egui::vec2;
 
 /// The row alone in a column `width` wide, over a long path.
 fn row_in(width: f32) -> Fixture {

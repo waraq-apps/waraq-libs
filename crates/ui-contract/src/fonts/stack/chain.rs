@@ -1,9 +1,9 @@
 //! Building the chains: for each family, which faces come in which order.
 
+use egui::{FontData, FontDefinitions, FontFamily};
 use waraq_fonts_build::{EmbeddedFace, MONO_ROLE, SIGNATURE_ROLE, ServedFace, TAB_ROLE};
 use waraq_i18n::Han;
 use waraq_theme::InterfaceFont;
-use egui::{FontData, FontDefinitions, FontFamily};
 
 use super::{CjkRows, Family, SEMIBOLD, Stack, SystemFonts, TAB_TITLE, UiFonts, fit};
 use crate::fonts::defaults::SUITE_FACES;

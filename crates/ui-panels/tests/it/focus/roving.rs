@@ -1,12 +1,12 @@
 //! Roving groups, arena members and part stops: what Tab reaches and what a component reads as focused.
 
 use super::{control, focused, id, tap};
+use egui::{Key, Modifiers, Ui};
+use std::cell::{Cell, RefCell};
 use waraq_behavior::{Input, Intent, NavShape, Roving};
 use waraq_ui::runtime::focus::KeyUse;
 use waraq_ui::testing::focus::{Group, Stop, activated_member, intents_of, is_focused, register_group, register_stop, widget};
 use waraq_ui::testing::{Frames, trial};
-use egui::{Key, Modifiers, Ui};
-use std::cell::{Cell, RefCell};
 
 /// Skeleton `r8_member_focus::member_focus_moves_with_arrows_and_reads_through_the_focus_service`: a radio
 /// group is one Tab stop that arrives at the selected member; arrows move focus between members and leave the

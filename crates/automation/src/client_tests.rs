@@ -2,8 +2,8 @@
 // Unwrapping, expecting and panicking on failure is fine in tests, unlike in shipped code.
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 
-use waraq_ui::testing::trial;
 use serde_json::json;
+use waraq_ui::testing::trial;
 
 #[allow(clippy::wildcard_imports, reason = "tests use most of the module under test and its helpers")]
 use super::*;

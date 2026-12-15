@@ -1,8 +1,8 @@
 //! Hostile input: malformed, wrong-format, future-version, duplicate-id and
 //! dangling-membership files all fail or recover with a `DocError`, never a panic.
 
-use waraq_stencilwaraq_document::{DocError, Document, Operation, OperationKind, OperationSettings};
 use kurbo::BezPath;
+use waraq_stencilwaraq_document::{DocError, Document, Operation, OperationKind, OperationSettings};
 
 fn rect_path() -> BezPath {
     let mut p = BezPath::new();

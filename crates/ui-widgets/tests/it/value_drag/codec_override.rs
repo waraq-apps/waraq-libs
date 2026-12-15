@@ -1,14 +1,14 @@
 //! SliderField forwards an opt-in number codec without changing the default parser or numeric stepping.
 
+use egui::{Key, Modifiers};
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_behavior::{MotionMode, NumberCodec};
 use waraq_ui::contract::{Bind, Role, Show as _};
 use waraq_ui::form::SliderField;
 use waraq_ui::runtime::env::{LengthUnits, UnitKind};
 use waraq_ui::testing::focus::AccessActionKind;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Key, Modifiers};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 fn typed(codec: Option<NumberCodec>, text: &str, step: f64) -> (Fixture, Rc<RefCell<f64>>) {
     let value = Rc::new(RefCell::new(40.0));

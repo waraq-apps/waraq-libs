@@ -1,5 +1,7 @@
 //! What the derives write: registrations and probes, style keys per instantiation, setters and style accessors.
 
+use egui::Response;
+use std::marker::PhantomData;
 use waraq_behavior::{CancelReason, ItemSource, Selection, SpanLayout};
 use waraq_ui::canvas::{CanvasTool, ToolAction, ToolContext, ToolPath, ToolPointer};
 use waraq_ui::contract::{
@@ -9,8 +11,6 @@ use waraq_ui::primitives::Draw;
 use waraq_ui::style::StyleCx;
 use waraq_ui::testing::{Probe, trial};
 use waraq_ui_test_kit::contract::{PlainStyle, RowProbe};
-use egui::Response;
-use std::marker::PhantomData;
 
 /// Two codecs, as type arguments of a generic component.
 struct Plain;

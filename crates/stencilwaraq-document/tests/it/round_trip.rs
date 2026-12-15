@@ -1,7 +1,7 @@
 //! Round trip: a v2 document with N:M operation membership saves and reloads unchanged.
 
-use waraq_stencilwaraq_document::{Document, FORMAT_VERSION, Layer, Operation, OperationKind, OperationSettings};
 use kurbo::BezPath;
+use waraq_stencilwaraq_document::{Document, FORMAT_VERSION, Layer, Operation, OperationKind, OperationSettings};
 
 fn rect_path(x: f64, y: f64, w: f64, h: f64) -> BezPath {
     let mut p = BezPath::new();

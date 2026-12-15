@@ -1,8 +1,8 @@
 //! Substitution rules for declarative specs: what a template may name, and that the structure of
 //! a request can never come from the user's text.
 
-use waraq_ai_core::spec::template::{Values, render_text, render_value};
 use serde_json::json;
+use waraq_ai_core::spec::template::{Values, render_text, render_value};
 
 fn values() -> Values<'static> {
     Values { prompt: Some("a red door"), model: Some("img-1"), job_id: Some("job-7") }

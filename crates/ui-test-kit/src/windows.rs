@@ -5,6 +5,13 @@
 //! (a child as soon as its pass ends, the root after its run), and a change to a texture the store has not allocated
 //! panics, as egui-wgpu's renderer does.
 
+use egui::{
+    Context, Event, HoveredFile, Modifiers, Pos2, Rect, TextureId, TexturesDelta, Ui, Vec2, ViewportBuilder, ViewportCommand, ViewportId,
+    ViewportInfo,
+};
+use std::cell::{Cell, RefCell};
+use std::collections::HashSet;
+use std::sync::Arc;
 use waraq_host::target::ShellInfo;
 use waraq_ui::runtime::InstallSpec;
 use waraq_ui::runtime::commands::CommandInput;
@@ -14,13 +21,6 @@ use waraq_ui::testing::Frames;
 use waraq_ui::testing::access::{AccessTree, tree_of};
 use waraq_ui::testing::windows::FakeSystem;
 use waraq_ui::testing::windows::{FullOutput, RawInput};
-use egui::{
-    Context, Event, HoveredFile, Modifiers, Pos2, Rect, TextureId, TexturesDelta, Ui, Vec2, ViewportBuilder, ViewportCommand, ViewportId,
-    ViewportInfo,
-};
-use std::cell::{Cell, RefCell};
-use std::collections::HashSet;
-use std::sync::Arc;
 
 const ROOT_SIZE: Vec2 = Vec2::new(800.0, 600.0);
 const CHILD_SIZE: Vec2 = Vec2::new(400.0, 300.0);

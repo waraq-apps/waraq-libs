@@ -3,13 +3,13 @@
 use super::bar_words::CropBarWords;
 use super::size_cells::{self, SizeLimits};
 use super::{CropDocument, CropSizeFields};
+use egui::{Response, Ui};
 use waraq_ui::buttons::Button;
 use waraq_ui::choice::Checkbox;
 use waraq_ui::contract::{Bind, Gap, NoValue, Outcome, Props as _, Show as _, ShowContainer as _, clicked};
 use waraq_ui::display::Divider;
 use waraq_ui::layout_components::Row;
 use waraq_ui::runtime::env::Env;
-use egui::{Response, Ui};
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

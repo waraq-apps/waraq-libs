@@ -10,11 +10,11 @@ use crate::menu::Menu;
 use crate::pickers::Select;
 use crate::runtime::env::{Env, Label, UnitKind};
 use crate::text::NumberField;
-use waraq_behavior::geometry::Constraint;
-use waraq_behavior::{EditEvent, IconId, Mixed, NumberCodec, PixelSize};
 use egui::{Response, Ui};
 use std::ops::RangeInclusive;
 use std::sync::Arc;
+use waraq_behavior::geometry::Constraint;
+use waraq_behavior::{EditEvent, IconId, Mixed, NumberCodec, PixelSize};
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

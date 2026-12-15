@@ -7,11 +7,11 @@ use crate::patterns::form_dialogs::LinkedSize;
 use crate::patterns::presets::PresetId;
 use crate::runtime::env::{Label, UnitKind, Units};
 use crate::runtime::requests::{ColorRequest, HostAnswer};
-use waraq_behavior::PixelSize;
 use egui::Ui;
 use serde::Serialize;
 use serde::de::DeserializeOwned;
 use std::fmt::Debug;
+use waraq_behavior::PixelSize;
 
 /// What New Document needs of an app's settings: its cards, its details rows and how a card fills it. `fitted` runs
 /// after every edit and every `set_json_field`; `Memory` lives in the dialog's session.

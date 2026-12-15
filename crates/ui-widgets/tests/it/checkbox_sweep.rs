@@ -3,11 +3,11 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
+use egui::{Area, Id, LayerId, Order, Pos2, Rect, emath::TSTransform};
 use waraq_ui::choice::Checkbox;
 use waraq_ui::contract::{Bind, Props as _, Show as _, ShowContainer as _};
 use waraq_ui::layout_components::Stack;
 use waraq_ui::testing::{Fixture, pointer, trial};
-use egui::{Area, Id, LayerId, Order, Pos2, Rect, emath::TSTransform};
 
 #[trial]
 fn a_checkbox_sweep_keeps_its_group_and_skips_disabled_boxes() {

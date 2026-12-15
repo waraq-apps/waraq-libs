@@ -1,6 +1,9 @@
 //! A container's `ThemeScope`: the container, everything it shows and the layers opened from inside it resolve another
 //! theme definition, mode, contrast or density, and the root token cache resolves an unchanged definition once.
 
+use egui::{Response, Ui, Vec2};
+use std::cell::Cell;
+use std::sync::Arc;
 use waraq_theme::{Appearance, ColorToken, Contrast, Mode, ModeChoice, Rgba, Size, TextSize, ThemeDef, ThemeId, builtins, resolve};
 use waraq_ui::contract::{
     Bind, BindMut, Common, Component, Container, ContainerProps, Cx, Mount, NoValue, Outcome, Overlay, Props as _, Role, ShowContainer as _,
@@ -11,9 +14,6 @@ use waraq_ui::style::StyleCx;
 use waraq_ui::testing::style::root_token_resolves;
 use waraq_ui::testing::{Frames, trial};
 use waraq_ui_test_kit::contract::PlainStyle;
-use egui::{Response, Ui, Vec2};
-use std::cell::Cell;
-use std::sync::Arc;
 
 /// A container that records the mode its own `Cx` resolves in.
 #[derive(waraq_ui::contract::Component)]

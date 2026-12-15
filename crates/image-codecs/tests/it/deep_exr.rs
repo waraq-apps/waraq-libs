@@ -5,12 +5,12 @@
 //! each checked against its pinned SHA-256 before decoding) are checked against the ID
 //! manifests their sidecars list.
 
-use waraq_image_codecs::CodecError;
-use waraq_image_codecs::f16;
-use waraq_image_codecs::{Limits, decode, decode_deep_exr};
 use sha2::{Digest, Sha256};
 use std::io::Read as _;
 use std::io::Write as _;
+use waraq_image_codecs::CodecError;
+use waraq_image_codecs::f16;
+use waraq_image_codecs::{Limits, decode, decode_deep_exr};
 
 // ---------------------------------------------------------------------------------------------
 // A minimal deep-EXR writer, mirroring what the reference files show on disk:

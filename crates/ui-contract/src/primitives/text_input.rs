@@ -3,12 +3,12 @@
 use crate::primitives::{ColorRanges, TextLayout};
 use crate::runtime::env::{Label, Message};
 use crate::style::Ink;
-use waraq_behavior::{PartKey, TextPos};
-use waraq_theme::TypeRole;
 use egui::Rect;
 use std::marker::PhantomData;
 use std::ops::Range;
 use std::sync::Arc;
+use waraq_behavior::{PartKey, TextPos};
+use waraq_theme::TypeRole;
 
 /// A text part's key, typed by the value its codec gives.
 #[derive(Debug)]

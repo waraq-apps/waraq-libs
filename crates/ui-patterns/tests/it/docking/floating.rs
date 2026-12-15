@@ -1,6 +1,8 @@
 //! `FloatingGroup`: a window unit drag sees the drop targets under its own group, and a window shows within its
 //! panels' size limits whatever rect it is given.
 
+use egui::{Pos2, Rect, Response, Ui, Vec2};
+use std::cell::{Cell, RefCell};
 use waraq_behavior::dock::DockEdge;
 use waraq_ui::contract::SizeLimits;
 use waraq_ui::contract::{Common, Component, Cx, DropMark, DropOperation, DropTarget, MeasureCx, Pointer as _, Props as _, Role, Show as _, Sizing};
@@ -10,8 +12,6 @@ use waraq_ui::style::{ComponentStyle, StyleCx};
 use waraq_ui::testing::layout::allocate;
 use waraq_ui::testing::snapshot::layer_rects;
 use waraq_ui::testing::{Frames, pointer, trial};
-use egui::{Pos2, Rect, Response, Ui, Vec2};
-use std::cell::{Cell, RefCell};
 
 const START: Rect = Rect { min: Pos2::new(60.0, 70.0), max: Pos2::new(300.0, 250.0) };
 const BOUNDS: Rect = Rect { min: Pos2::ZERO, max: Pos2::new(400.0, 320.0) };

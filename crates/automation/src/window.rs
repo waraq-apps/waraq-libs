@@ -1,8 +1,8 @@
 //! `ui.window`: window commands through the framework's one window-command path.
 
-use waraq_ui::runtime::windows::{WindowAction, WindowHost};
 use egui::ViewportId;
 use serde_json::{Value, json};
+use waraq_ui::runtime::windows::{WindowAction, WindowHost};
 
 use crate::protocol::Params;
 

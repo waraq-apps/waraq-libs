@@ -2,6 +2,10 @@
 //! a bound zoom that keeps the tile under the pointer in place; a drag whose tiles leave; insert gaps by display
 //! position.
 
+use egui::{Key, Modifiers, Pos2, Rect, Vec2};
+use std::cell::{Cell, RefCell};
+use std::collections::HashMap;
+use std::rc::Rc;
 use waraq_behavior::keyed;
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{Bind, CollectionEvent, ReorderRule, Show as _, ShowCollection as _, ShowContainer as _};
@@ -13,10 +17,6 @@ use waraq_ui::testing::{Fixture, Target, pointer};
 use waraq_ui::tile_grid::{
     Around, ArrangeSpacing, GridEvent, GridZoom, GroupHeads, TailRow, Tile, TileGrid, TileGroup, TileZoom, Tiling, ZoomStep, arrange,
 };
-use egui::{Key, Modifiers, Pos2, Rect, Vec2};
-use std::cell::{Cell, RefCell};
-use std::collections::HashMap;
-use std::rc::Rc;
 
 const WIDTH: f32 = 400.0;
 const ROW: f32 = 100.0;

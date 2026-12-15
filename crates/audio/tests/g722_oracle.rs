@@ -2,8 +2,8 @@
 //!
 //! Skipped when FFmpeg is not found, unless `WARAQ_MEDIA_REQUIRE_ORACLES=1` is set.
 
-use waraq_audio::g722::{Decoder, Encoder, Error, decode, decode_interleaved, encode, encode_interleaved};
 use std::process::Command;
+use waraq_audio::g722::{Decoder, Encoder, Error, decode, decode_interleaved, encode, encode_interleaved};
 
 fn generate_signal(samples: usize, freq: f64) -> Vec<i16> {
     (0..samples)

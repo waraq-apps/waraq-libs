@@ -12,9 +12,9 @@ use crate::runtime::words::CommonWords;
 use crate::sections::{DialogRole, FooterButton};
 use crate::style::TypeRole;
 use crate::text::SelectableText;
-use waraq_theme::variant::Tone;
 use egui::{Response, Ui};
 use serde_json::{Value, json};
+use waraq_theme::variant::Tone;
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

@@ -1,6 +1,10 @@
 //! The update dialogs on the dialog host and the `Updater` that feeds them: defaults and keys, startup order,
 //! the check dialog's states, the install flow and the launcher's version choice.
 
+use std::cell::RefCell;
+use std::path::Path;
+use std::rc::Rc;
+use std::sync::Arc;
 use waraq_host::{AppInfo, Host};
 use waraq_ui::dialog::{DialogHost, dialog_id};
 use waraq_ui::testing::{Fixture, trial};
@@ -9,10 +13,6 @@ use waraq_update::release::Release;
 use waraq_update::stack_dialogs::{UpdateCheckDialog, UpdatePromptDialog, UpdateWords};
 use waraq_update::suite::PHOTOWARAQ;
 use waraq_update::updater::{Action, CheckSource, Status, Updater};
-use std::cell::RefCell;
-use std::path::Path;
-use std::rc::Rc;
-use std::sync::Arc;
 
 type Dialogs = Rc<RefCell<DialogHost>>;
 type Checked = Result<Option<Release>, waraq_update::CheckError>;

@@ -6,6 +6,7 @@
 
 use std::hash::Hash;
 
+use egui::{ColorImage, CornerRadius, Rect, Response, Ui, Vec2};
 use waraq_behavior::{DisplayOrder, Flow, IconId, Insets, ItemSource, Metrics, NavShape, PartKey, Roving, Selection, SelectionChange, Sense};
 use waraq_keymap::{Chord, CommandRef, Key};
 use waraq_ui::buttons::IconButton;
@@ -21,7 +22,6 @@ use waraq_ui::runtime::env::Label;
 use waraq_ui::runtime::focus::KeyUse;
 use waraq_ui::style::{ComponentStyle, Flags, FocusLook, GlyphRole, StyleColor, StyleCx, TypeRole};
 use waraq_ui::tile_grid::{CaptionPlace, Tile, TileGrid};
-use egui::{ColorImage, CornerRadius, Rect, Response, Ui, Vec2};
 
 use super::GroupLevel;
 

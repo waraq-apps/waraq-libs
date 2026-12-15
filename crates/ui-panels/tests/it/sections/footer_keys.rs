@@ -1,11 +1,11 @@
 //! A footer bar's buttons are Tab stops of their own: Tab moves between them and the arrows leave the focus where it is.
 
+use egui::{Key, Modifiers};
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{Show as _, ShowContainer as _};
 use waraq_ui::layout_components::Stack;
 use waraq_ui::sections::{DialogRole, FooterBar, FooterButton};
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Key, Modifiers};
 
 /// Which of `labels` holds the focus.
 fn focused<'a>(fixture: &Fixture, labels: &[&'a str]) -> Option<&'a str> {
@@ -37,11 +37,11 @@ fn each_footer_button_is_its_own_tab_stop() {
 
 #[trial]
 fn only_stateful_footer_actions_announce_a_pressed_state() {
+    use std::cell::Cell;
     use waraq_behavior::{IconId, Mixed};
     use waraq_ui::contract::PopupKind;
     use waraq_ui::sections::FooterAction;
     use waraq_ui::testing::focus::AccessActionKind;
-    use std::cell::Cell;
 
     let pressed = Cell::new(false);
     let mut fixture = Fixture::new(move |ui| {

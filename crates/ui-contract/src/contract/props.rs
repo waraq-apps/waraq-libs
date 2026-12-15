@@ -4,9 +4,9 @@ use super::{IdSource, Internal, Meta, Sizing};
 use crate::runtime::commands::{CommandRef, CommandScope};
 use crate::runtime::env::Label;
 use crate::style::GlyphRole;
+use egui::{AsIdSalt, Id, IdSalt};
 use waraq_behavior::DocKey;
 use waraq_theme::{ControlSize, Variant};
-use egui::{AsIdSalt, Id, IdSalt};
 
 /// What every component carries: the props the pipeline reads at step 1.
 #[derive(Clone, Debug, Default)]

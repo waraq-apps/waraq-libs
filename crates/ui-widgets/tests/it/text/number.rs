@@ -1,5 +1,9 @@
 //! The number field's own logic: stepping, the range on typed values, presets and the label scrub across a pointer warp.
 
+use egui::{Event, Key, Modifiers, Pos2, Rect, Ui, Vec2};
+use std::cell::{Cell, RefCell};
+use std::ops::RangeInclusive;
+use std::sync::Arc;
 use waraq_host::{AppInfo, Host};
 use waraq_ui::contract::{Bind, Entry, FieldLayout, GlyphLabel, InsideLabel, LabelKind, Props as _, Show as _, ShowContainer as _, SideLabel};
 use waraq_ui::form::Field;
@@ -8,10 +12,6 @@ use waraq_ui::testing::input::key_press;
 use waraq_ui::testing::pointer::{click, drag};
 use waraq_ui::testing::{Frames, trial};
 use waraq_ui::text::{NumberField, NumberPick};
-use egui::{Event, Key, Modifiers, Pos2, Rect, Ui, Vec2};
-use std::cell::{Cell, RefCell};
-use std::ops::RangeInclusive;
-use std::sync::Arc;
 
 const START: f64 = 10.0;
 
@@ -404,10 +404,10 @@ fn the_digits_sit_on_the_field_centre_line() {
 /// loss to another control's press; arrows, the wheel and a scrub that run into the end never report it.
 #[trial]
 fn a_typed_value_past_the_range_commits_the_end_and_reports_it_once() {
+    use std::rc::Rc;
     use waraq_ui::testing::Fixture;
     use waraq_ui::testing::pointer::{moved, wheel_lines};
     use waraq_ui::text::RangeAlert;
-    use std::rc::Rc;
     let value = Rc::new(Cell::new(Some(50.0)));
     let alerts: Rc<RefCell<Vec<RangeAlert>>> = Rc::default();
     let (held, seen) = (value.clone(), alerts.clone());
@@ -475,10 +475,10 @@ fn a_typed_value_past_the_range_commits_the_end_and_reports_it_once() {
 /// every case the field holds a value in its range.
 #[trial]
 fn a_draft_that_is_no_number_owes_no_range_alert() {
+    use std::rc::Rc;
     use waraq_ui::testing::Fixture;
     use waraq_ui::testing::input::text;
     use waraq_ui::text::RangeAlert;
-    use std::rc::Rc;
 
     /// A step run after the typing: it gets the fixture and a way to type text.
     type Step<'a> = &'a dyn Fn(&mut Fixture, &dyn Fn(&mut Fixture, &str));
@@ -570,10 +570,10 @@ fn step_name<V>(event: &waraq_behavior::EditEvent<V>) -> &'static str {
 /// nothing. A notch in the pass whose gap ends a run begins the next run.
 #[trial]
 fn a_wheel_run_on_a_field_is_one_edit_gesture() {
+    use std::rc::Rc;
     use waraq_behavior::GESTURE_GAP;
     use waraq_ui::testing::Fixture;
     use waraq_ui::testing::pointer::{moved, wheel_lines};
-    use std::rc::Rc;
     let value = Rc::new(RefCell::new(Some(START)));
     let steps: Rc<RefCell<Vec<&'static str>>> = Rc::default();
     let (held, seen) = (value.clone(), steps.clone());
@@ -633,8 +633,8 @@ fn a_wheel_run_on_a_field_is_one_edit_gesture() {
 /// An arrow over a typed sum applies the sum first and steps from it, and the field keeps focus.
 #[trial]
 fn arrow_keys_step_from_a_typed_sum() {
-    use waraq_ui::testing::Fixture;
     use std::rc::Rc;
+    use waraq_ui::testing::Fixture;
     let value = Rc::new(Cell::new(Some(100.0)));
     let id = Rc::new(Cell::new(egui::Id::NULL));
     let (held, seen) = (value.clone(), id.clone());
@@ -723,8 +723,8 @@ fn the_wheel_over_an_open_presets_list_scrolls_the_list_while_the_field_keeps_fo
 /// and Escape closes the list again with the draft and the focus left as they were.
 #[trial]
 fn alt_down_opens_the_presets_enter_picks_without_the_dialog_and_escape_returns() {
-    use waraq_ui::testing::Fixture;
     use std::rc::Rc;
+    use waraq_ui::testing::Fixture;
     let value = Rc::new(Cell::new(Some(START)));
     let picked: Rc<Cell<Option<NumberPick>>> = Rc::default();
     let id = Rc::new(Cell::new(egui::Id::NULL));
@@ -792,9 +792,9 @@ fn slider_number(fixture: &waraq_ui::testing::Fixture) -> (String, waraq_ui::tes
 /// With a step of 1 it shows "67", and a drag and a typed value land on whole steps.
 #[trial]
 fn a_slider_fields_step_decimals_win_over_the_percent_look_and_keep_the_snap() {
+    use std::rc::Rc;
     use waraq_ui::form::{FieldDecimals, SliderField};
     use waraq_ui::testing::Fixture;
-    use std::rc::Rc;
     let shown = |step: f64, decimals: FieldDecimals| {
         let value = Rc::new(Cell::new(66.7_f64));
         let held = Rc::clone(&value);
@@ -840,9 +840,9 @@ fn a_slider_fields_step_decimals_win_over_the_percent_look_and_keep_the_snap() {
 /// not by nothing.
 #[trial]
 fn a_slider_fields_scrub_keeps_the_steps_decimals_where_the_field_shows_fewer() {
+    use std::rc::Rc;
     use waraq_ui::form::{FieldDecimals, SliderField};
     use waraq_ui::testing::Fixture;
-    use std::rc::Rc;
     let value = Rc::new(Cell::new(50.0_f64));
     let held = Rc::clone(&value);
     let mut fixture = Fixture::new(move |ui| {
@@ -884,8 +884,8 @@ fn a_percent_field_shows_the_decimals_its_caller_commits() {
 
 #[trial]
 fn changing_a_number_fields_edit_target_clears_the_old_draft_with_equal_values() {
-    use waraq_ui::testing::Fixture;
     use std::rc::Rc;
+    use waraq_ui::testing::Fixture;
 
     for expression in ["10+", "9+9"] {
         let target = Rc::new(Cell::new(0));
@@ -924,8 +924,8 @@ fn changing_a_number_fields_edit_target_clears_the_old_draft_with_equal_values()
 /// The editor's Undo and Redo belong to the object being edited, even when the next object has the same value.
 #[trial]
 fn changing_a_number_fields_edit_target_discards_the_old_objects_undo_history() {
-    use waraq_ui::testing::Fixture;
     use std::rc::Rc;
+    use waraq_ui::testing::Fixture;
 
     let target = Rc::new(Cell::new(0));
     let values = Rc::new([Cell::new(Some(START)), Cell::new(Some(START))]);
@@ -962,8 +962,8 @@ fn changing_a_number_fields_edit_target_discards_the_old_objects_undo_history() 
 /// Reappearing after a hidden pass forgets the old object's editor history and composition, even for equal values.
 #[trial]
 fn a_hidden_number_field_discards_the_old_objects_history_when_switching_targets() {
-    use waraq_ui::testing::Fixture;
     use std::rc::Rc;
+    use waraq_ui::testing::Fixture;
 
     for composing in [false, true] {
         let visible = Rc::new(Cell::new(true));
@@ -1030,8 +1030,8 @@ fn a_hidden_number_field_discards_the_old_objects_history_when_switching_targets
 /// A composition begun for one object cannot commit into another object through the same field.
 #[trial]
 fn changing_a_number_fields_edit_target_discards_the_old_objects_composition() {
-    use waraq_ui::testing::Fixture;
     use std::rc::Rc;
+    use waraq_ui::testing::Fixture;
 
     for (leave, queued) in [(false, true), (false, false), (true, false)] {
         let target = Rc::new(Cell::new(0));

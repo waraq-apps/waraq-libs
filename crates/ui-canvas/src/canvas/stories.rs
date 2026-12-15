@@ -14,10 +14,10 @@ use crate::primitives::{Draw, EditorPurpose, EditorState};
 use crate::runtime::access::Role;
 use crate::runtime::env::Env;
 use crate::testing::{Drive, Fixture, StoryData, StoryOutput, pointer, stage, story};
+use egui::{Key, Modifiers, Rect, Ui, vec2};
 use waraq_behavior::geometry::CropBox;
 use waraq_behavior::kurbo::{Point, Rect as DocRect};
 use waraq_behavior::{CancelReason, EditorInput, TextPos};
-use egui::{Key, Modifiers, Rect, Ui, vec2};
 
 /// The zoomed story's zoom, in percent of one device pixel per document pixel.
 const ZOOMED: f64 = 200.0;

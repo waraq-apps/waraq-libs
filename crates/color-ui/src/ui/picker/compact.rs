@@ -1,6 +1,7 @@
 //! The picker's body: the Compact layout, and the parts both layouts show (the area and strip, the hex field and the
 //! screen-pick button). The Full layout is in `full.rs`.
 
+use egui::Ui;
 use waraq_theme::ColorModel;
 use waraq_ui::contract::{Bind, Entry, Gap, LabelScheme, Props as _, Show as _, ShowContainer as _, Sizing};
 use waraq_ui::form::{Field, FieldGroup};
@@ -10,7 +11,6 @@ use waraq_ui::pickers::Select;
 use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::runtime::focus::{self, FocusTarget};
 use waraq_ui::text::{HexField, TextField};
-use egui::Ui;
 
 use super::channel::{ChannelRow, ChannelRule, ChannelUnit, channel_name};
 use super::screen_pick::ScreenPickButton;

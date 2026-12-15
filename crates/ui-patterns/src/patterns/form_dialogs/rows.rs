@@ -35,13 +35,13 @@ use waraq_behavior::{CancelReason, EditEvent, EditEvents, GesturePhase, IconId, 
 use waraq_host::PickRequest;
 use waraq_keymap::{Chord, Key};
 
-use waraq_theme::Srgba;
 use egui::{Id, Response, Ui};
 use std::cell::Cell;
 use std::collections::BTreeMap;
 use std::ops::RangeInclusive;
 use std::path::PathBuf;
 use std::sync::Arc;
+use waraq_theme::Srgba;
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

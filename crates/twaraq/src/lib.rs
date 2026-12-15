@@ -9,9 +9,9 @@
 use std::collections::{BTreeMap, HashSet};
 use std::io::{self, Read, Write};
 
-use waraq_zip::Budget;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
+use waraq_zip::Budget;
 
 pub const TILE_SIDE: u32 = 64;
 pub const TILE_AREA: usize = 64 * 64;

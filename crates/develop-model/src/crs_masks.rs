@@ -13,8 +13,8 @@
 
 use std::collections::BTreeMap;
 
-use waraq_metadata::XmpValue;
 use serde_json::{Value, json};
+use waraq_metadata::XmpValue;
 
 /// Top-level properties keyed `prefix:name`, with structure.
 pub type Values = BTreeMap<String, XmpValue>;

@@ -10,11 +10,11 @@ use crate::contract::{
 use crate::primitives::IconSpec;
 use crate::runtime::focus::{ActivateKeys, KeyUse};
 use crate::style::{ComponentStyle, Flags, FocusLook, IconLook, Ink, StyleCx, SurfaceKind, SurfaceLook};
+use egui::{Rect, Vec2};
 use waraq_behavior::nav::{NavShape, StepResult, ValueAxes, ValueSteps, step_value};
 use waraq_behavior::{Flow, IconId, Metrics, PartKey, Roving, Sense};
 use waraq_keymap::{Chord, Key};
 use waraq_theme::{Rgba, Stateful, States, variant::Tone};
-use egui::{Rect, Vec2};
 
 const STAR: PartKey = PartKey::new("star");
 

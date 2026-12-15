@@ -10,11 +10,11 @@ use crate::runtime::frame::{PassStep, PerViewport, Stamped};
 use crate::runtime::pass_state;
 use crate::runtime::pointer;
 use crate::runtime::shift::Shift;
-use waraq_behavior::OwnerClass;
-use waraq_behavior::overlay::Side;
 use egui::emath::TSTransform;
 use egui::{Context, Id, IdMap, IdSet, Pos2, Rect, ViewportId};
 use smallvec::SmallVec;
+use waraq_behavior::OwnerClass;
+use waraq_behavior::overlay::Side;
 
 /// A modal's backdrop.
 #[derive(Clone, Copy, Debug, PartialEq)]

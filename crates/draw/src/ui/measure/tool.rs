@@ -4,14 +4,14 @@
 use super::model::{MIN_LINE, RulerLine, RulerPart};
 use super::overlay::{RulerOverlay, moved, reading_text, ruler_cursor, translated};
 use super::words::RulerWords;
+use egui::{Rect, Ui};
+use std::sync::Arc;
 use waraq_behavior::kurbo::Point;
 use waraq_behavior::{CancelReason, Cursor, EditEvent, GestureId, Mixed};
 use waraq_ui::canvas::{CanvasTool, NUDGE, NUDGE_FAR, ToolAccess, ToolAction, ToolClaims, ToolContext, ToolKey, ToolPath, ToolPointer};
 use waraq_ui::canvas_controls::StraightLinePreview;
 use waraq_ui::contract::{Bind, Props as _, Show as _};
 use waraq_ui::primitives::Draw;
-use egui::{Rect, Ui};
-use std::sync::Arc;
 
 /// A drag in progress: the part it moves and the line at the press.
 #[derive(Clone, Copy, Debug)]

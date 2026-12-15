@@ -23,13 +23,13 @@ use crate::runtime::env::{Env, EnvValue, Label, with_env};
 use crate::runtime::focus::KeyUse;
 use crate::style::{ComponentStyle, Corners, FocusLook, GlyphRole, RuleKind, StyleColor, StyleCx, SurfaceKind, SurfaceStyle};
 use crate::tabs::PanelTabLook;
+use egui::{Id, Pos2, Rect, Response, Ui, Vec2};
+use std::fmt::Debug;
+use std::hash::Hash;
 use waraq_behavior::dock::{Column, DockEdge, Group};
 use waraq_behavior::overlay::Side;
 use waraq_behavior::{Axis, CursorIcon, DockSide, Metrics, PartKey, PressPhase, Sense, Value};
 use waraq_theme::ControlSize;
-use egui::{Id, Pos2, Rect, Response, Ui, Vec2};
-use std::fmt::Debug;
-use std::hash::Hash;
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

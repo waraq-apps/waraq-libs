@@ -29,11 +29,11 @@ use waraq_ui::display::{Divider, Elide, Shade, Text};
 use waraq_ui::form::Field;
 
 use super::SampleSizeSelect;
+use egui::{Color32, Pos2, Response, Ui, Vec2, vec2};
 use waraq_ui::pickers::Select;
 use waraq_ui::primitives::{Draw, PaintShape, StrokeWidth};
 use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::style::DataColor;
-use egui::{Color32, Pos2, Response, Ui, Vec2, vec2};
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

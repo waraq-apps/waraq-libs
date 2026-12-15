@@ -1,7 +1,7 @@
 //! Tests of connector routes, ported from FigWaraq's engine tests (`board_route.rs`).
 
-use waraq_ui::testing::trial;
 use kurbo::{Point, Rect};
+use waraq_ui::testing::trial;
 
 use super::connector::{ConnectionSide, ConnectorPath, ROOM, RouteEnd, Routing, attached_sides, reshaped, route, route_along};
 

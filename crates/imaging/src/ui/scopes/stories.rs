@@ -13,12 +13,12 @@ use super::{
 use crate::scopes::{ChannelMask, ClippingMask, HUES, SATURATIONS, Vectorscope, hue_saturation};
 use crate::ui::histogram::ChannelColor;
 use crate::ui::mock_image::{MockImage, StoryView, story_canvas};
+use egui::{Ui, vec2};
 use waraq_behavior::Mixed;
 use waraq_ui::contract::{Bind, Show as _, Validity};
 use waraq_ui::primitives::Revision;
 use waraq_ui::runtime::env::{Label, Message};
 use waraq_ui::testing::{Drive, Grip, StoryData, StoryOutput, story};
-use egui::{Ui, vec2};
 
 /// A generator of repeatable noise in 0..1 (a linear congruential step).
 fn noise(state: &mut u32) -> f32 {

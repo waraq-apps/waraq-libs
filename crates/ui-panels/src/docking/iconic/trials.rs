@@ -22,12 +22,12 @@ use crate::tabs::PanelTabLook;
 use crate::testing::memory::global;
 use crate::testing::relations::{equals_token, grows_with};
 use crate::testing::{Fixture, trial};
-use waraq_behavior::DockSide;
-use waraq_behavior::dock::{Action, Column, DockEdge, Group, Layout, Node};
-use waraq_behavior::overlay::Side;
 use egui::{Id, Key, Modifiers, Pos2, Rect, UiBuilder, Vec2};
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
+use waraq_behavior::DockSide;
+use waraq_behavior::dock::{Action, Column, DockEdge, Group, Layout, Node};
+use waraq_behavior::overlay::Side;
 
 /// The float slack of the grip comparisons: paint positions are sums of token values.
 const EPS: f32 = 0.01;

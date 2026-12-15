@@ -19,10 +19,10 @@ use crate::runtime::windows::{self, WindowHost};
 use crate::runtime::words::CommonWords;
 use crate::sections::{DialogRole, FooterButton};
 use crate::style::{ComponentStyle, StyleCx};
+use egui::{Align2, Context, Id, Pos2, Rangef, Rect, Response, Ui, ViewportId};
 use waraq_behavior::{CancelRule, Metrics, Sense};
 use waraq_host::target::WindowState;
 use waraq_theme::variant::Tone;
-use egui::{Align2, Context, Id, Pos2, Rangef, Rect, Response, Ui, ViewportId};
 
 /// The style of a dialog: the surface and padding come from the container.
 #[derive(Clone, Debug, Default, PartialEq, ComponentStyle)]

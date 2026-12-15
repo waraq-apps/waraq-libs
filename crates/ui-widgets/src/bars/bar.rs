@@ -12,10 +12,10 @@ use crate::runtime::access::Name;
 use crate::runtime::commands::{CommandSet as _, Commands as _};
 use crate::runtime::env::Label;
 use crate::style::{ComponentStyle, GlyphRole, StyleCx, SurfaceKind};
-use waraq_behavior::{IconId, Metrics, NavShape, Roving, Sense};
-use waraq_theme::ControlSize;
 use egui::{Response, Ui};
 use std::num::NonZeroU8;
+use waraq_behavior::{IconId, Metrics, NavShape, Roving, Sense};
+use waraq_theme::ControlSize;
 
 /// The trailing group's content.
 type TrailingFn<'a> = Box<dyn FnMut(&mut Ui, &mut BodyCx<'_>) + 'a>;

@@ -1,5 +1,9 @@
 //! The divider every docking container shares: dragging and the layout write-back.
 
+use egui::{Key, Modifiers, Pos2, Rect, Vec2};
+use std::cell::RefCell;
+use std::collections::BTreeSet;
+use std::rc::Rc;
 use waraq_behavior::Axis;
 use waraq_behavior::dock::{Column, Group, Layout, Node, SplitSize};
 use waraq_ui::contract::{Role, Tracked};
@@ -9,10 +13,6 @@ use waraq_ui::docking::{DockColumn, HidePanels, PanelKey, PanelSpec};
 use waraq_ui::testing::memory::global;
 use waraq_ui::testing::pointer;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Key, Modifiers, Pos2, Rect, Vec2};
-use std::cell::RefCell;
-use std::collections::BTreeSet;
-use std::rc::Rc;
 
 fn spec(panel: &u8) -> PanelSpec {
     PanelSpec::new(format!("Panel {panel}"))

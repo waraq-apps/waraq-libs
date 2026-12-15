@@ -5,11 +5,11 @@ use crate::runtime::egui::{fixture, focus as egui_focus};
 use crate::runtime::focus::{self, FocusPolicy};
 use crate::runtime::keys;
 use crate::runtime::pointer;
+use egui::{Context, Event, Id, Key, Modifiers, Pos2, Rect, Ui};
+use std::sync::Arc;
 use waraq_behavior::focus::EscapeStep;
 use waraq_behavior::{CancelRule, DocKey, HitLevel, HitPriority, PartRef, Sense, Shape};
 use waraq_keymap::Chord;
-use egui::{Context, Event, Id, Key, Modifiers, Pos2, Rect, Ui};
-use std::sync::Arc;
 
 pub use crate::runtime::focus::registration::{Group, Stop};
 pub use crate::runtime::keys::Intents;

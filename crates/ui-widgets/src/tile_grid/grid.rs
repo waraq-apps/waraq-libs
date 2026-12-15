@@ -25,16 +25,16 @@ use crate::runtime::access::Name;
 use crate::runtime::commands::FireSource;
 use crate::runtime::env::Label;
 use crate::style::{ComponentStyle, Flags, FocusLook, RuleKind, StyleColor, StyleCx};
-use waraq_behavior::{
-    ColumnKey, ColumnWidth, EditEvent, HitLevel, HitPriority, Intent, ItemLayout as _, ItemSource, Metrics, Mixed, NavShape, PartKey, PointerButton,
-    PressPhase, Roving, Selection, Sense,
-};
-use waraq_keymap::{Chord, Key, Mods};
 use egui::{CornerRadius, Pos2, Rect, Response, Ui, Vec2, pos2, vec2};
 use std::borrow::Cow;
 use std::cell::RefCell;
 use std::hash::Hash;
 use std::sync::Arc;
+use waraq_behavior::{
+    ColumnKey, ColumnWidth, EditEvent, HitLevel, HitPriority, Intent, ItemLayout as _, ItemSource, Metrics, Mixed, NavShape, PartKey, PointerButton,
+    PressPhase, Roving, Selection, Sense,
+};
+use waraq_keymap::{Chord, Key, Mods};
 
 /// The heading level of a group header: the grid's groups are its top-level sections.
 const GROUP_LEVEL: usize = 1;

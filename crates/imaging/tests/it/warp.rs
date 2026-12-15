@@ -1,14 +1,14 @@
 //! The warp grid, its options-bar group and the mesh model.
 
+use egui::{Id, Modifiers, Pos2, Vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::kurbo::{Point, Rect as DocRect, Vec2 as DocVec};
 use waraq_behavior::{CanvasView, EditEvent};
 use waraq_imaging::ui::warp::{CylinderValues, CylinderWarp, WarpEdit, WarpGrid, WarpMesh, WarpSplit};
 use waraq_ui::canvas::Canvas;
 use waraq_ui::contract::{Bind, Show as _, ShowContainer as _};
 use waraq_ui::testing::{Fixture, pointer, trial};
-use egui::{Id, Modifiers, Pos2, Vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 /// A move of the pointer, in points.
 fn shift(dx: f32, dy: f32) -> Vec2 {

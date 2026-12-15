@@ -3,6 +3,7 @@
 #[cfg(feature = "suite")]
 pub(crate) mod stories;
 
+use egui::{Pos2, Rect, Response, Vec2};
 use waraq_behavior::kurbo::{Point, Vec2 as PathVec};
 use waraq_behavior::{
     CanvasView, Cursor, CursorPriority, HitLevel, HitPriority, HitShape, Metrics, NavShape, PaintedCursor, PartKey, PartRef, PointerButton,
@@ -17,7 +18,6 @@ use waraq_ui::primitives::{Handle, PaintShape, StrokeWidth};
 use waraq_ui::runtime::env::Label;
 use waraq_ui::runtime::focus::{FocusShape, KeyUse};
 use waraq_ui::style::{ComponentStyle, HandleLook, StyleColor, StyleCx};
-use egui::{Pos2, Rect, Response, Vec2};
 
 /// The part of the markers that is a mark: `MARK.at(0)` is the start, `MARK.at(1)` the end.
 const MARK: PartKey = PartKey::new("mark");

@@ -1,10 +1,10 @@
 //! Stories of the Columns dialog and the page preview.
 
 use super::{ColumnsApply, ColumnsPresetTile, ColumnsPreview, TextColumns, TextColumnsDialog};
+use egui::Ui;
 use waraq_ui::contract::Show as _;
 use waraq_ui::dialog::{DialogStack, StackDialog as _};
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
 
 /// The text width of the Word story, points: a 6.5 in text width.
 const TEXT_WIDTH: f32 = 468.0;

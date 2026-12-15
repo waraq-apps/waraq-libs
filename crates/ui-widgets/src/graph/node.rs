@@ -7,8 +7,8 @@ use crate::contract::{
 };
 use crate::primitives::{PaintShape, StrokeWidth, TextRun};
 use crate::style::{ComponentStyle, Flags, HandleLook, Stateful, StyleColor, StyleCx, SurfaceKind, SurfaceLook, TypeRole};
-use waraq_behavior::{CursorIcon, HitLevel, HitPriority, HitShape, Insets, Metrics, PartKey, PressPhase, Sense};
 use egui::{Pos2, Rect, Response, Vec2};
+use waraq_behavior::{CursorIcon, HitLevel, HitPriority, HitShape, Insets, Metrics, PartKey, PressPhase, Sense};
 
 pub(super) const PORT: PartKey = PartKey::new("port");
 

@@ -1,11 +1,11 @@
 //! `Snap`: a canvas's snapping of a coordinate the pointer sets.
 
 use crate::runtime::env::{AppValues, EnvValue, EnvView};
+use std::sync::Arc;
 use waraq_behavior::geometry::{SNAP_PX, SnapLine, SnapOptions, SnapSuspend, SnapTargets};
 use waraq_behavior::kurbo::{Point, Vec2};
 use waraq_behavior::{Axis, CanvasView};
 use waraq_keymap::{Mods, Platform};
-use std::sync::Arc;
 
 /// A canvas's snapping of a coordinate the pointer sets (View > Snap To), as data over the document's [`SnapTargets`]:
 /// the axis a guide at the coordinate would run along (an x coordinate is across `Axis::Y`), the document coordinate

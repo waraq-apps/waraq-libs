@@ -3,11 +3,11 @@
 //! ffmpeg's own, so the setups differ: different floors, residues, block sizes, channel counts and
 //! coupling. Both decoders must return the same samples.
 
+use std::path::Path;
+use std::process::Command;
 use waraq_audio::AudioBuffer;
 use waraq_audio::vorbis::decoder::{Decoder, decode_ogg};
 use waraq_audio::{OggVorbisOptions, encode_ogg_vorbis};
-use std::path::Path;
-use std::process::Command;
 
 fn xorshift(seed: &mut u32) -> u32 {
     *seed ^= *seed << 13;

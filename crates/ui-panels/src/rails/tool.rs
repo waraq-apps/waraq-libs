@@ -18,14 +18,14 @@ use crate::runtime::commands::{ResolvedCommand, resolver_in};
 use crate::runtime::env::{AppValues, EnvValue, Label};
 use crate::style::{ComponentStyle, GlyphRole, StyleCx, SurfaceKind, TypeRole, UiTokens};
 use crate::tabs::TornOff;
-use waraq_behavior::overlay::Side;
-use waraq_behavior::{IconId, Metrics, NavShape, Proposal, Roving, Sense, Value};
-use waraq_theme::ControlSize;
 use egui::{Id, Rect, Response, Ui, Vec2};
 use std::borrow::Cow;
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 use std::sync::Arc;
+use waraq_behavior::overlay::Side;
+use waraq_behavior::{IconId, Metrics, NavShape, Proposal, Roving, Sense, Value};
+use waraq_theme::ControlSize;
 
 mod data;
 mod drag;

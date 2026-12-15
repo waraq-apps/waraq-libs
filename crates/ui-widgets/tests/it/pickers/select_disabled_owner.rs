@@ -1,10 +1,10 @@
 //! A disabled implicit Select owner naturally retires its held popup before the pointer is released.
 
+use egui::{Key, Modifiers, Ui};
 use waraq_behavior::EditEvent;
 use waraq_ui::contract::{Bind, Entry, Props as _, Role, Show as _};
 use waraq_ui::pickers::Select;
 use waraq_ui::testing::{Fixture, Room, Story, StoryData, StoryOutput, trial};
-use egui::{Key, Modifiers, Ui};
 
 fn select(ui: &mut Ui, data: &mut StoryData) -> StoryOutput {
     let parent_enabled = *data.value("parent_enabled", true);

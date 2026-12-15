@@ -1,6 +1,8 @@
 //! One layer row: `LayerInfo` to `ListRow` (eye, thumbnails, kind icon, masks, brackets, trailing
 //! parts, sub-rows).
 
+use egui::emath::GuiRounding as _;
+use egui::{Color32, Rect, Stroke, StrokeKind, pos2, vec2};
 use waraq_behavior::{ColumnKey, Cursor, CursorBadge, CursorIcon, IconId, PaintedCursor};
 use waraq_keymap::Mods;
 use waraq_theme::{LabelColor, Rgba, Srgba};
@@ -10,8 +12,6 @@ use waraq_ui::primitives::textures::{Priority, ThumbPaint as PicturePaint, Thumb
 use waraq_ui::primitives::{ContentPainterCx, IconSpec, StrokeWidth};
 use waraq_ui::runtime::env::Label;
 use waraq_ui::style::{Corners, DataColor, SurfaceKind};
-use egui::emath::GuiRounding as _;
-use egui::{Color32, Rect, Stroke, StrokeKind, pos2, vec2};
 
 use super::body::thumb_click_replaces_select;
 use super::context::{PanelContext, ThumbHost};

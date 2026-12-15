@@ -6,8 +6,8 @@ use crate::contract::cx::Pointer as _;
 use crate::contract::{Collection, Cx};
 use crate::runtime::access::{self, Role};
 use crate::runtime::focus;
-use waraq_behavior::ColumnKey;
 use egui::{Context, Id, Rect};
+use waraq_behavior::ColumnKey;
 
 impl<C: Collection> ItemsHooks<'_, '_, C> {
     /// The access sub-node of each toggle cell of row `(at, key)`, named by its cell, else by its column's header, and carrying its state,

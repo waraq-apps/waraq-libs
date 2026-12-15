@@ -1,18 +1,18 @@
 //! About's Contributors tab (the grab bag of name links and the Table view and its order), the hosted dialog's `tab`
 //! field and the app's own tabs.
 
-use waraq_ui::contract::{Bind, Role};
-use waraq_ui::dialog::{DialogHost, StackDialog as _};
-use waraq_ui::patterns::form_dialogs::{
-    AboutAppTab, AboutDialog, AboutInfo, AboutLayout, AboutLicense, AboutLink, AboutTab, Contributor, Credits, HostedAbout, ModelCredit,
-};
-use waraq_ui::testing::{Fixture, access, trial};
 use egui::Vec2;
 use serde_json::json;
 use std::cell::RefCell;
 use std::rc::Rc;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, LazyLock};
+use waraq_ui::contract::{Bind, Role};
+use waraq_ui::dialog::{DialogHost, StackDialog as _};
+use waraq_ui::patterns::form_dialogs::{
+    AboutAppTab, AboutDialog, AboutInfo, AboutLayout, AboutLicense, AboutLink, AboutTab, Contributor, Credits, HostedAbout, ModelCredit,
+};
+use waraq_ui::testing::{Fixture, access, trial};
 
 static INFO: LazyLock<AboutInfo> = LazyLock::new(|| AboutInfo::new("PhotoWaraq", "An image editor.", "1.0"));
 static CREDITS: LazyLock<Credits> = LazyLock::new(|| {

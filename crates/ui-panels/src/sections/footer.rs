@@ -16,6 +16,10 @@ use crate::runtime::keys;
 use crate::runtime::memory::Remember as _;
 use crate::runtime::windows::WindowHost;
 use crate::style::{ComponentStyle, GlyphRole, RuleKind, StyleCx};
+use egui::{Context, Id, Pos2, Rect, Response, Ui};
+use std::any::Any;
+use std::fmt;
+use std::sync::Arc;
 use waraq_behavior::{Insets, Metrics, OwnerClass, Sense};
 use waraq_host::target::Os;
 use waraq_keymap::{Chord, Key, Mods};
@@ -23,10 +27,6 @@ use waraq_theme::{
     Variant,
     variant::{Emphasis, Tone},
 };
-use egui::{Context, Id, Pos2, Rect, Response, Ui};
-use std::any::Any;
-use std::fmt;
-use std::sync::Arc;
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

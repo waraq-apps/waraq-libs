@@ -1,11 +1,11 @@
 //! Pages for stories and tests: a document of US Letter pages with generated pictures.
 
 use super::view::{PageSource, PlacedPage};
+use egui::{Color32, Pos2, Rect, Vec2, pos2};
+use kurbo::Size;
 use waraq_behavior::CanvasView;
 use waraq_ui::primitives::textures::{FakeThumbSource, Revision, TextureState, ThumbRender, ThumbRequest, ThumbSource};
 use waraq_ui::style::DataColor;
-use egui::{Color32, Pos2, Rect, Vec2, pos2};
-use kurbo::Size;
 
 /// The width of a US Letter page, points.
 const LETTER_WIDTH: f64 = 612.0;

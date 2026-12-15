@@ -4,10 +4,10 @@ use crate::contract::{Outcome, Props, Show, measure_under};
 use crate::runtime::egui::{alloc, response};
 use crate::runtime::env::Env;
 use crate::runtime::memory::sub;
-use waraq_behavior::{Arrangement, Flow, Proposal};
 use egui::{Id, Rect, Response, Ui, Vec2};
 use std::fmt::Debug;
 use std::hash::Hash;
+use waraq_behavior::{Arrangement, Flow, Proposal};
 
 /// What `arrange` needs of a child: its size under an id, and a show at a rect under the same id. The contract's
 /// `Show` is not object safe, so each child sits behind this.

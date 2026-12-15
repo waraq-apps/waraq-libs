@@ -2,9 +2,9 @@
 //! nesting, column specs and labels are bounded and linear, the export carries no TeX commands
 //! from the document, and text survives a round trip.
 
+use std::time::{Duration, Instant};
 use waraq_latex::{export, import, linear_to_latex};
 use waraq_wordmodel::Document;
-use std::time::{Duration, Instant};
 
 fn text(tex: &str) -> String {
     import(tex.as_bytes()).plain_text(Default::default())

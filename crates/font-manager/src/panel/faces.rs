@@ -3,12 +3,12 @@
 
 use std::sync::Arc;
 
+use egui::{Color32, Pos2, Rect};
 use waraq_i18n::{Direction, base_direction};
 use waraq_theme::Srgba;
 use waraq_ui::fonts::{FaceBytes, FontRef};
 use waraq_ui::primitives::{ContentPainterCx, DocRun, DocText, FacesCx, TextLayout};
 use waraq_ui::style::DataColor;
-use egui::{Color32, Pos2, Rect};
 
 use crate::panel::subsets::SubsetFont;
 use crate::{Catalog, FaceInfo};

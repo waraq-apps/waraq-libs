@@ -12,8 +12,8 @@ use crate::runtime::focus::{FocusPolicy, Initial};
 use crate::runtime::overlay::{Backdrop, CloseReason, Rank};
 use crate::sections::{DialogRole, FooterButton};
 use crate::style::{ComponentStyle, StyleCx, SurfaceKind};
-use waraq_behavior::{CancelRule, CursorIcon, CursorPriority, Metrics, Sense};
 use egui::Ui;
+use waraq_behavior::{CancelRule, CursorIcon, CursorPriority, Metrics, Sense};
 
 /// The style of a blocking overlay: the card's surface and padding come from the container.
 #[derive(Clone, Debug, Default, PartialEq, ComponentStyle)]

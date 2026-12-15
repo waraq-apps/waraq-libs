@@ -2,6 +2,7 @@
 //! wraps to. In a field group the rows above the widest label read a narrower label column while the group measures
 //! them: a check box row with its label after it, and a row beside a shorter label, still show their whole help.
 
+use egui::{Rect, Vec2};
 use waraq_ui::buttons::Button;
 use waraq_ui::choice::Checkbox;
 use waraq_ui::contract::{Bind, FieldLayout, LabelKind, Props as _, Show as _, ShowContainer as _, SideLabel};
@@ -9,7 +10,6 @@ use waraq_ui::form::{Field, FieldGroup, Help};
 use waraq_ui::layout_components::Stack;
 use waraq_ui::runtime::env::Label;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Rect, Vec2};
 
 /// Half a pixel at the scales the box runs.
 const ROUNDING: f32 = 0.5;

@@ -19,11 +19,11 @@ use crate::runtime::memory::{MemoryStage, sub};
 use crate::runtime::overlay::CloseReason;
 use crate::runtime::reads::{self, BindKey};
 use crate::style::{Flags, StateSet, StyleCx, StyleView, UiTokens};
-use waraq_behavior::{EditEvent, Flow, Gesture, ItemSource, KeyRole, PartRef, Proposal, Roving, Sense};
-use waraq_theme::Variant;
 use egui::{Context, Id, Rect, Ui, Vec2};
 use std::collections::HashMap;
 use std::sync::Arc;
+use waraq_behavior::{EditEvent, Flow, Gesture, ItemSource, KeyRole, PartRef, Proposal, Roving, Sense};
+use waraq_theme::Variant;
 
 /// The component a `Typed` holds: the show's slot, which `finish` empties, or the caller's for a measure. The show
 /// keeps the slot in its own frame, so the component is on the stack once while its children run.

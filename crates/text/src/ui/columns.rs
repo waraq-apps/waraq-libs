@@ -3,6 +3,8 @@
 //! [`TextColumnsDialog`], and Word's Layout > Columns menu ([`columns_menu`]).
 
 use super::length::{DocUnit, length_field, shown};
+use egui::{Pos2, Rect, Ui, Vec2, pos2, vec2};
+use std::cell::Cell;
 use waraq_behavior::{EditEvent, EditEvents, Metrics, Mixed, NumberCodec};
 use waraq_ui::choice::Checkbox;
 use waraq_ui::contract::{
@@ -19,8 +21,6 @@ use waraq_ui::runtime::words::CommonWords;
 use waraq_ui::sections::{DialogRole, FooterButton, GroupBox};
 use waraq_ui::style::{ComponentStyle, FocusLook, StyleColor, StyleCx, SurfaceKind, TypeRole};
 use waraq_ui::text::{NumberField, NumberOutput};
-use egui::{Pos2, Rect, Ui, Vec2, pos2, vec2};
-use std::cell::Cell;
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

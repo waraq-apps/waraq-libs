@@ -4,9 +4,9 @@ use super::NumberField;
 use super::words::TextWords;
 use crate::contract::{Bind, NoValue, Outcome, Props as _, Show as _};
 use crate::runtime::env::{Env, Label, UnitKind};
+use egui::{Rect, Response, Ui};
 use waraq_behavior::kurbo::Size;
 use waraq_behavior::{CanvasView, EditEvents, ZoomScheme};
-use egui::{Rect, Response, Ui};
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

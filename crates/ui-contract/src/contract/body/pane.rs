@@ -7,8 +7,8 @@ use crate::contract::overlay::{PlacementChange, PlacementKind};
 use crate::contract::{Container, ContainerProps, Mount, PaneEdge, PartsCx};
 use crate::runtime::layout_memory;
 use crate::runtime::windows::ResizeEdge;
-use waraq_behavior::{CursorIcon, GesturePhase, HitLevel, HitPriority, PartKey, PressPhase};
 use egui::{Pos2, Rect, Vec2};
+use waraq_behavior::{CursorIcon, GesturePhase, HitLevel, HitPriority, PartKey, PressPhase};
 
 /// The grip on an edge pane's inner edge.
 const PANE_GRIP: PartKey = PartKey::new("pane_grip");

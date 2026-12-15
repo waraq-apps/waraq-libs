@@ -4,6 +4,8 @@
 //! does not run it.
 
 use crate::values::kit::{AT, INITIAL, Scrub, Seen};
+use egui::{Context, Id, Pos2, Rect, Ui, Vec2};
+use std::cell::{Cell, RefCell};
 use waraq_behavior::MotionMode;
 use waraq_theme::{Contrast, Mode, Size};
 use waraq_ui::buttons::Button;
@@ -20,8 +22,6 @@ use waraq_ui::runtime::{frame, inspect};
 use waraq_ui::testing::layout::in_region;
 use waraq_ui::testing::pointer::{moved, press, release, wheel};
 use waraq_ui::testing::{Fixture, Frames, MemoRun, last_frame_memo_runs, last_pass_measuring_runs, trial};
-use egui::{Context, Id, Pos2, Rect, Ui, Vec2};
-use std::cell::{Cell, RefCell};
 
 const ORIGIN: Pos2 = Pos2::new(10.0, 60.0);
 const ROOM: Vec2 = Vec2::new(300.0, 200.0);

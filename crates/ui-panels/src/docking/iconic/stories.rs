@@ -11,10 +11,10 @@ use crate::sections::Panel;
 use crate::tabs::PanelTabLook;
 use crate::testing::memory::global;
 use crate::testing::{Drive, Fixture, StoryData, StoryOutput, stage, story};
+use egui::{Rect, Ui};
 use waraq_behavior::Mixed;
 use waraq_behavior::dock::{Column, DockEdge, Group};
 use waraq_behavior::overlay::Side;
-use egui::{Rect, Ui};
 
 /// Panels without icons, so each cell shows the first letter of its panel's name.
 fn spec(panel: &u8) -> PanelSpec {

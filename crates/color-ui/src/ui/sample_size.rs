@@ -1,11 +1,11 @@
 //! [`SampleSizeSelect`]: the Sample Size cell and setting.
 
+use egui::Ui;
 use waraq_behavior::EditEvents;
 use waraq_ui::contract::{Bind, EditResponse, Entry, Outcome as _, Pattern, Show as _, ShowContainer as _};
 use waraq_ui::form::Field;
 use waraq_ui::pickers::Select;
 use waraq_ui::runtime::env::Env;
-use egui::Ui;
 
 use super::{EyedropperWords, SampleSize};
 

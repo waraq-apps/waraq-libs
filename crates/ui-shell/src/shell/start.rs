@@ -30,13 +30,13 @@ use crate::runtime::env::{AgeStyle, Env, Label, Overrides, with_env};
 use crate::sections::{HeaderStrength, Section};
 use crate::style::{Corners, DataColor, StyleCx, SurfaceKind, SurroundLook, TypeRole, rgba_color};
 use crate::tile_grid::{CaptionPlace, CardText, GridZoom, Tile, TileGrid};
-use waraq_behavior::{DisplayOrder, IconId, ItemSource, Proposal, SelectionChange, keyed};
-use waraq_theme::variant::{CustomVariant, Emphasis, RadiusStep, Tone, VariantLook};
-use waraq_theme::{PageSizes, Rgba, Tokens, Variant};
 use egui::{CornerRadius, Rect, Response, Ui, UiBuilder, Vec2, pos2, vec2};
 use std::borrow::Cow;
 use std::cell::RefCell;
 use std::path::{Path, PathBuf};
+use waraq_behavior::{DisplayOrder, IconId, ItemSource, Proposal, SelectionChange, keyed};
+use waraq_theme::variant::{CustomVariant, Emphasis, RadiusStep, Tone, VariantLook};
+use waraq_theme::{PageSizes, Rgba, Tokens, Variant};
 
 /// The cards of the home screen start at twice the card thumbnail wide and grow to fill their row: one or two to a
 /// row in a panel.

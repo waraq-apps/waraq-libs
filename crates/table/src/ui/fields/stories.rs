@@ -1,8 +1,8 @@
 //! Stories of `FieldListPane`: fields in every area and the Σ Values row.
 
 use super::{FieldArea, FieldListPane, PivotField, ValuesRow};
-use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
 use egui::Ui;
+use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
 
 fn fields() -> Vec<PivotField> {
     let names = [("Region", false), ("Product", false), ("Year", false), ("Sales", true), ("Units", true)];

@@ -2,10 +2,10 @@
 
 use std::time::Duration;
 
-use waraq_keymap::{Binding, CommandDef, CommandRef, DropReason, Keymap, Overrides, Platform, Policy, Problem, Profiles, Scope, Scopes};
-use waraq_settings::{Location, OpenOptions, Probe, Settings, SettingsStore};
 use serde::{Deserialize, Serialize};
 use serde_json::json;
+use waraq_keymap::{Binding, CommandDef, CommandRef, DropReason, Keymap, Overrides, Platform, Policy, Problem, Profiles, Scope, Scopes};
+use waraq_settings::{Location, OpenOptions, Probe, Settings, SettingsStore};
 
 #[derive(Serialize, Deserialize, Default, Clone, PartialEq, Debug)]
 #[serde(default)]

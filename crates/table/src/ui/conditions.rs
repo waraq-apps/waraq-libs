@@ -2,6 +2,7 @@
 
 use std::cell::{Cell, RefCell};
 
+use egui::{Response, Ui};
 use waraq_behavior::{ColumnWidth, IconId};
 use waraq_theme::variant::Tone;
 use waraq_ui::buttons::{Button, IconButton};
@@ -16,7 +17,6 @@ use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::runtime::pointer;
 use waraq_ui::style::SurfaceKind;
 use waraq_ui::text::{NumberField, TextField};
-use egui::{Response, Ui};
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

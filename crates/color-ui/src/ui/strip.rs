@@ -2,6 +2,7 @@
 
 use super::channels::{QUANTIZE_CELLS, channel_range, channel_step, quantized, settled, snapped};
 use crate::AreaMode;
+use egui::{CornerRadius, Mesh, Pos2, Rect, Vec2, pos2};
 use waraq_behavior::nav::{LARGE_STEPS, StepResult, ValueAxes, ValueSteps, step_until_changed, step_value};
 use waraq_behavior::{Axis, Insets, Metrics, NavMove, PartKey, Sense, ValueDrag};
 use waraq_theme::ModelValues;
@@ -13,7 +14,6 @@ use waraq_ui::primitives::{PaintShape, StrokeWidth};
 use waraq_ui::runtime::env::Label;
 use waraq_ui::runtime::focus::{ActivateKeys, KeepKeys, KeyUse};
 use waraq_ui::style::{ComponentStyle, DataColor, FocusLook, StyleColor, StyleCx};
-use egui::{CornerRadius, Mesh, Pos2, Rect, Vec2, pos2};
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

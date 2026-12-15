@@ -1,6 +1,12 @@
 //! The parameter model: the spec-string parser, kinds, defaults and fit rules, and the rows' predicates, read-only
 //! text and tooltips.
 
+use egui::{Key, Modifiers, Vec2};
+use serde_json::json;
+use std::cell::RefCell;
+use std::rc::Rc;
+use std::sync::Arc;
+use std::sync::atomic::{AtomicU8, Ordering};
 use waraq_behavior::{EditEvent, GesturePhase};
 use waraq_ui::contract::{Bind, LabelScheme, Role};
 use waraq_ui::dialog::DialogHost;
@@ -14,12 +20,6 @@ use waraq_ui::testing::relations::{above, left_of};
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui::text::NumberLook;
 use waraq_ui::value_drag::SliderScale;
-use egui::{Key, Modifiers, Vec2};
-use serde_json::json;
-use std::cell::RefCell;
-use std::rc::Rc;
-use std::sync::Arc;
-use std::sync::atomic::{AtomicU8, Ordering};
 
 const SPEC: &str = r#"{"radius":0.1..1000=1,"method":"spin|zoom"="zoom","monochromatic":bool,"seed":u32=0,"cellSize":px=4,"tint":color=#ff8000,"kernel":int[25],"layer":layer id,"curve":json,"note":text} -> {"x":1}"#;
 const KERNEL_CELLS: usize = 25;

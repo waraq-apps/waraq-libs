@@ -2,8 +2,8 @@
 //! offset applied, `render_thumbnail` draws exactly the output operations' members, and
 //! `shape_locked` honours locked layers and operations.
 
-use waraq_stencilwaraq_document::{Document, Layer, Operation, OperationKind, OperationSettings, Page, PageSetup};
 use kurbo::BezPath;
+use waraq_stencilwaraq_document::{Document, Layer, Operation, OperationKind, OperationSettings, Page, PageSetup};
 
 fn rect_path(x: f64, y: f64, w: f64, h: f64) -> BezPath {
     let mut p = BezPath::new();

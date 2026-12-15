@@ -2,8 +2,8 @@
 
 use crate::h264::decode::cavlc_tables::{COEFF_TOKEN, RUN_BEFORE, TOTAL_ZEROS_2X2, TOTAL_ZEROS_2X4, TOTAL_ZEROS_4X4};
 use crate::h264::decode::error::{Result, ensure};
-use waraq_media::bitstream::BitReader;
 use std::sync::OnceLock;
+use waraq_media::bitstream::BitReader;
 
 /// Prefix-code lookup keyed by (number of leading zeros, next 5 bits after the first one bit).
 pub(crate) struct VlcTable {

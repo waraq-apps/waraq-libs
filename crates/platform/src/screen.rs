@@ -587,9 +587,9 @@ mod backend {
 #[cfg(all(target_arch = "wasm32", feature = "browser"))]
 mod web {
     use super::{Arc, AtomicBool, Capture, CaptureHandle, Ordering, ScreenError, Wake};
-    use waraq_theme::Srgba;
     use js_sys::{Array, Function, Object, Promise, Reflect};
     use std::sync::mpsc::Sender;
+    use waraq_theme::Srgba;
     use wasm_bindgen::{JsCast, JsValue, closure::Closure};
 
     /// How often the page checks whether the capture was cancelled, in milliseconds.

@@ -1,0 +1,66 @@
+[package]
+name = "waraq-ui-shell"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+description = "The app shell and title bar of the waraq UI library, and its eframe entry point"
+
+[lib]
+# Every test lives in the `it` integration binary.
+test = false
+
+[lints]
+workspace = true
+
+[features]
+suite = ["testing", "waraq-ui-panels/suite"]
+default = []
+# `shell::app`: the eframe entry point.
+app = ["dep:eframe"]
+# `waraq_ui::testing`.
+testing = ["waraq-ui-panels/testing"]
+
+[dependencies]
+waraq-ui-panels = { workspace = true }
+waraq-behavior = { workspace = true }
+# `open::CAN_REVEAL`: whether the start screen offers Show in Folder.
+waraq-platform = { workspace = true }
+waraq-theme = { workspace = true }
+waraq-ui-macros = { workspace = true }
+egui = { workspace = true }
+eframe = { version = "0.37", default-features = false, features = ["wgpu", "x11", "default_fonts"], optional = true }
+waraq-host = { workspace = true }
+# `ui`: `desktop::fits`, for `embed::before_ui`'s first fit.
+waraq-window = { workspace = true, features = ["ui"] }
+waraq-i18n = { workspace = true, features = ["collate"] }
+# The saved forms of `ScreenMode`, `RecentView` and `RecentSort`.
+serde = { workspace = true }
+# The caption button icons.
+waraq-svg = { workspace = true, features = ["draw"] }
+# `std::time::Instant` on native; the browser clock on wasm, where `Instant::now` panics.
+web-time = "1.1"
+
+# `embed::before_ui` takes the root window's handle (eframe's `Frame`).
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+raw-window-handle = "0.6"
+
+# `AppSpec::new` installs `waraq_window::system::SystemWindows`, which reads AppKit without waraq-window's egui layer.
+[target.'cfg(target_os = "macos")'.dependencies]
+waraq-window = { workspace = true, features = ["appkit"] }
+
+[dev-dependencies]
+waraq-ui-shell = { path = ".", features = ["suite"] }
+waraq-behavior = { workspace = true }
+waraq-host = { workspace = true }
+waraq-theme = { workspace = true }
+waraq-ui-test-kit = { workspace = true, features = ["suite"] }
+waraq-window = { workspace = true }
+egui = { workspace = true }
+serde_json = { workspace = true }
+
+[[test]]
+name = "it"
+path = "tests/it/main.rs"
+harness = false

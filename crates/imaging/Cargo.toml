@@ -1,0 +1,47 @@
+[package]
+name = "waraq-imaging"
+description = "Raster image editing for Waraq apps: warps, adjustments, layer styles, selection tools and masks, the full-window editors, the Channels panel and the scopes."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+autotests = false
+
+[lib]
+# The lib's test target is the crate's one test executable: its trials and, with `screen-testing`, the
+# screen tests in tests/it.
+harness = false
+
+[lints]
+workspace = true
+
+[features]
+suite = ["screen-testing", "waraq-ui/suite"]
+default = []
+# The editing widgets (`waraq_imaging::ui`).
+ui = ["waraq-color-ui/ui", "dep:serde_json", "dep:waraq-behavior", "dep:waraq-keymap", "dep:waraq-ui", "dep:egui", "dep:kurbo"]
+# Stories and integration trials of the widgets.
+screen-testing = ["ui", "waraq-ui/testing"]
+
+[dependencies]
+waraq-behavior = { workspace = true, optional = true }
+waraq-color-ui = { workspace = true }
+waraq-host = { workspace = true }
+waraq-i18n = { workspace = true }
+waraq-keymap = { workspace = true, optional = true }
+waraq-theme = { workspace = true }
+waraq-ui = { workspace = true, optional = true }
+egui = { workspace = true, optional = true }
+kurbo = { workspace = true, optional = true }
+serde = { workspace = true }
+serde_json = { workspace = true, optional = true }
+
+[dev-dependencies]
+waraq-ui = { workspace = true, features = ["suite"] }
+waraq-ui-test-kit = { workspace = true }
+waraq-window = { workspace = true }
+egui = { workspace = true }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dev-dependencies]
+egui_kittest = { version = "0.37", features = ["wgpu"] }

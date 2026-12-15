@@ -1,0 +1,15 @@
+[package]
+name = "waraq-vector-pathops"
+description = "Vector pathops"
+version = "0.18.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[workspace]
+
+[dependencies]
+waraq-vector-geom = { path = "../vector-geom" }
+kurbo = { version = "0.13", features = ["serde"] }
+thiserror = "2"
+linesweeper = "0.5"

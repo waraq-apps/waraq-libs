@@ -1,0 +1,65 @@
+[package]
+name = "waraq-ui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+description = "Runtime, contract, components, patterns and shell of the waraq UI library, on egui"
+autotests = false
+
+[lib]
+# Every test lives in the `it` integration binary, so `cargo test` builds the library once.
+test = false
+
+[lints]
+workspace = true
+
+[features]
+suite = ["testing", "waraq-ui-contract/suite", "waraq-ui-widgets/suite", "waraq-ui-panels/suite", "waraq-ui-canvas/suite", "waraq-ui-patterns/suite", "waraq-ui-shell/suite"]
+default = []
+# `shell::app`: the eframe entry point.
+app = ["waraq-ui-shell/app"]
+# `waraq_ui::testing`: the fixture and suite runner, with every crate's test helpers.
+testing = [
+    "waraq-ui-contract/testing",
+    "waraq-ui-widgets/testing",
+    "waraq-ui-panels/testing",
+    "waraq-ui-canvas/testing",
+    "waraq-ui-patterns/testing",
+    "waraq-ui-shell/testing",
+]
+# `waraq_ui::testing::snapshot`: stories rendered to images offscreen (desktop only).
+snapshot = ["testing", "waraq-ui-contract/snapshot"]
+# Draw colour glyphs (COLR, sbix, CBDT), e.g. colour emoji.
+color_fonts = ["waraq-ui-contract/color_fonts"]
+# Find installed fonts for characters the app's faces lack (desktop only).
+system_fonts = ["waraq-ui-contract/system_fonts"]
+# `share`, `account`: the share dialog and the account menu (waraq-cloud-ui).
+share = ["waraq-cloud-ui/share"]
+# `cloud`: Open and Save against cloud storage (waraq-cloud-ui).
+cloud = ["share", "waraq-cloud-ui/cloud"]
+# `esign`: the request-signatures dialog (waraq-cloud-ui).
+esign = ["waraq-cloud-ui/esign"]
+
+[dependencies]
+waraq-ui-contract = { workspace = true }
+waraq-ui-widgets = { workspace = true }
+waraq-ui-panels = { workspace = true }
+waraq-ui-canvas = { workspace = true }
+waraq-ui-patterns = { workspace = true }
+waraq-ui-shell = { workspace = true }
+waraq-cloud-ui = { workspace = true }
+
+[dev-dependencies]
+waraq-ui = { path = ".", features = ["suite"] }
+waraq-behavior = { workspace = true }
+waraq-i18n = { workspace = true, features = ["collate"] }
+egui = { workspace = true }
+syn = { version = "2", features = ["full"] }
+toml = { version = "1.1", default-features = false, features = ["std", "parse", "serde"] }
+
+[[test]]
+name = "it"
+path = "tests/it/main.rs"
+harness = false

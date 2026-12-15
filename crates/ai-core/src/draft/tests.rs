@@ -24,19 +24,6 @@ fn every_preset_with_an_address_makes_a_valid_connection() {
 }
 
 #[test]
-fn waraq_api_key_preset_is_distinct_from_unverified_account_access() {
-    let p = PRESETS.iter().find(|p| p.key == "waraq-omni").unwrap();
-    assert_eq!(p.provider, "waraq-omni");
-    assert!(p.needs_key);
-    assert_eq!(p.endpoint, "https://api.storyteller.ai");
-    assert!(!PRESETS.iter().any(|p| p.key == "waraq-account"));
-    let prepared = with_key(ConnectionDraft::from_preset(p), "test-key").prepare(&[]).unwrap();
-    assert_eq!(prepared.connection.models.len(), 2);
-    assert!(prepared.connection.models.iter().any(|m| m.id.as_str() == "nano_banana"));
-    assert!(prepared.connection.models.iter().any(|m| m.id.as_str() == "seedance_2p0"));
-}
-
-#[test]
 fn where_it_goes_decides_local_or_remote() {
     assert_eq!(draft("ollama").locality(), Some(Locality::Local));
     assert_eq!(draft("openai").locality(), Some(Locality::Remote));

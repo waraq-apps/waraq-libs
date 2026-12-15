@@ -319,7 +319,7 @@ mod bar {
 
     fn harness(bar: UpdateBar, lang: Lang, out: Arc<Mutex<Vec<BarAction>>>) -> Harness<'static> {
         let bar = Mutex::new(bar);
-        Harness::builder().with_size(egui::vec2(900.0, 160.0)).build_ui(move |ui| {
+        Harness::builder().with_size(egui::vec2(900.0, 160.0)).with_context_setup(move |ctx| waraq_egui_kit::fonts::install(ctx, lang)).build_ui(move |ui| {
             let a = bar.lock().unwrap().show_inline(ui, lang);
             out.lock().unwrap().push(a);
         })

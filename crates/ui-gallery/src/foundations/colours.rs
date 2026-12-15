@@ -1,5 +1,6 @@
 //! `Colours`: every semantic colour role of a token set as a swatch row, by group.
 
+use egui::Ui;
 use waraq_behavior::ColumnWidth;
 use waraq_theme::{ColorToken, Rgba, Srgba, Tokens};
 use waraq_ui::choice::Swatch;
@@ -7,7 +8,6 @@ use waraq_ui::contract::{Gap, Pattern, Props, Show as _, ShowContainer as _};
 use waraq_ui::display::{Shade, Text};
 use waraq_ui::layout_components::{Grid, Stack};
 use waraq_ui::style::TypeRole;
-use egui::Ui;
 
 /// The swatch, the role's path and its value.
 const COLUMNS: &[ColumnWidth] = &[ColumnWidth::Content, ColumnWidth::fill(1.0), ColumnWidth::Content];

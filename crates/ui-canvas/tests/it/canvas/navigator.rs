@@ -1,5 +1,8 @@
 //! The Navigator's preview keys: Home centres the document. A zoom typed in the Navigator lands exactly on the canvas.
 
+use egui::{Key, Modifiers, Rect, pos2, vec2};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_behavior::CanvasView;
 use waraq_behavior::canvas::zoom;
 use waraq_behavior::kurbo::{Point, Size};
@@ -8,9 +11,6 @@ use waraq_ui::canvas::{AppPaint, Canvas, CanvasSpace, NavigationOptions, Navigat
 use waraq_ui::contract::{Bind, Show as _, ShowContainer as _};
 use waraq_ui::runtime::env::Env;
 use waraq_ui::testing::{Fixture, pointer, trial};
-use egui::{Key, Modifiers, Rect, pos2, vec2};
-use std::cell::Cell;
-use std::rc::Rc;
 
 const DOCUMENT: Size = Size::new(2000.0, 1500.0);
 

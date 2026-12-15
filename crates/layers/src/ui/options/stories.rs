@@ -1,11 +1,11 @@
 //! Stories of `LayersOptionsDialog`.
 
 use super::{LayersOptions, LayersOptionsDialog};
+use egui::Ui;
 use waraq_ui::contract::ShowContainer as _;
 use waraq_ui::dialog::{DialogStack, StackDialog as _};
 use waraq_ui::layout_components::Stack;
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
 
 #[story(LayersOptionsDialog, covers = [Open], drive = Drive::Never)]
 fn open(ui: &mut Ui, data: &mut StoryData) -> StoryOutput {

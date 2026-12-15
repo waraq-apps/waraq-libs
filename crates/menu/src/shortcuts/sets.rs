@@ -2,6 +2,7 @@
 //! and Summarize… as scoped commands in a bar that overflows into a menu. New Set… and Rename…
 //! open an inline form under the row.
 
+use egui::Ui;
 use waraq_keymap::profiles::{Profiles, set_name};
 use waraq_ui::bars::{BarItem, BarItems, ItemDisplay};
 use waraq_ui::buttons::Button;
@@ -13,7 +14,6 @@ use waraq_ui::pickers::Select;
 use waraq_ui::runtime::commands::{CommandState, Commands as _};
 use waraq_ui::runtime::focus::{self, FocusTarget};
 use waraq_ui::text::TextField;
-use egui::Ui;
 
 use super::state::{DialogState, Env, SetForm, SetFormKind};
 

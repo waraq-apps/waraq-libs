@@ -10,8 +10,8 @@
 
 use crate::common;
 use common::*;
-use waraq_image_codecs::*;
 use std::sync::LazyLock;
+use waraq_image_codecs::*;
 
 /// A file of `corpus/heif/`.
 fn corpus(rel: &str) -> Vec<u8> {

@@ -1,8 +1,8 @@
 //! The Channels panel in a host's memoized view: a pointer move beside it replays it (#2812).
 
+use egui::{Modifiers, Pos2, Rect, UiBuilder, Vec2};
 use waraq_ui::contract::{MemoProps, MemoView};
 use waraq_ui::testing::{Fixture, MemoRun, last_frame_memo_runs, pointer, trial};
-use egui::{Modifiers, Pos2, Rect, UiBuilder, Vec2};
 
 use crate::ui::channels::{ChannelKind, ChannelRow, ChannelsPanel};
 

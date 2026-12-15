@@ -8,6 +8,7 @@ use std::hash::{DefaultHasher, Hash as _, Hasher as _};
 
 use crate::geometry::fillet::fillet;
 use crate::ui::transform::TransformReach;
+use egui::{Color32, Ui, vec2};
 use waraq_behavior::kurbo::{BezPath, Point, Vec2};
 use waraq_ui::canvas::RasterSource as _;
 use waraq_ui::contract::Show as _;
@@ -15,7 +16,6 @@ use waraq_ui::runtime::env::Env;
 use waraq_ui::style::DataColor;
 use waraq_ui::testing::canvas_story::{OUTLINE, StoryDocument, StoryPicture, StoryShape, accent, on_picture, paint_shapes};
 use waraq_ui::testing::{Drive, EditKind, Grip, StoryData, StoryOutput, story};
-use egui::{Color32, Ui, vec2};
 
 waraq_ui::words! {
     /// The status line of the corner stories.

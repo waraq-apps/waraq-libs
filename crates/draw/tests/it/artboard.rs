@@ -1,14 +1,14 @@
 //! The Artboard tool's placing rule, driven through the canvas fixture's pointer input.
 
+use egui::Vec2;
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::kurbo::{Point, Size};
 use waraq_behavior::{CancelReason, CanvasView, EditEvent};
 use waraq_draw::ui::{ArtboardEvent, ArtboardTool};
 use waraq_ui::canvas::{CanvasTool, ToolAction, ToolContext, ToolKey, ToolPath, ToolPointer};
 use waraq_ui::primitives::Draw;
 use waraq_ui::testing::{ToolFixture, trial};
-use egui::Vec2;
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 /// The tool for the fixture: it sets the shared placing size before every call and keeps the events the tool reported,
 /// as the app would.

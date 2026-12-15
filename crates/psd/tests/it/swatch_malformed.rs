@@ -19,10 +19,10 @@
 //! The rule under test throughout: hostile input returns `Err`, never a panic and never an
 //! unbounded allocation.
 
+use std::panic::{RefUnwindSafe, UnwindSafe, catch_unwind};
 use waraq_psd::aco::{AcoColor, AcoSwatch};
 use waraq_psd::grd::{GrdColor, GrdGradient, GrdStop};
 use waraq_psd::{PsdError, aco, ase, grd};
-use std::panic::{RefUnwindSafe, UnwindSafe, catch_unwind};
 
 fn sample_ase() -> Vec<u8> {
     use waraq_psd::ase::{AseColor, AseEntry, AseFile, AseKind, AseSwatch as Sw, write};

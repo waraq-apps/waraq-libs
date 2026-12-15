@@ -1,5 +1,6 @@
 //! The `Layout::CommandLists` body: Word's Customize Keyboard.
 
+use egui::Ui;
 use waraq_behavior::{ColumnWidth, Selection, SelectionChange};
 use waraq_keymap::CommandRef;
 use waraq_ui::buttons::Button;
@@ -12,7 +13,6 @@ use waraq_ui::layout_components::{Grid, Row, Stack};
 use waraq_ui::list::{List, ListRow};
 use waraq_ui::runtime::motion::Animate as _;
 use waraq_ui::text::TextField;
-use egui::Ui;
 
 use super::Titles;
 use super::detail::{binding_text, label_of, new_shortcut};

@@ -4,6 +4,7 @@
 use std::collections::HashMap;
 use std::sync::Arc;
 
+use egui::{CornerRadius, Rect, Response, Ui, Vec2, vec2};
 use waraq_behavior::nav::NavShape;
 use waraq_behavior::{Metrics, PartKey, Roving, Sense};
 use waraq_keymap::{Binding, Chord, CommandRef, Holder, Key, Keymap, Mods, Overrides, Platform, Scope, Trigger};
@@ -17,7 +18,6 @@ use waraq_ui::display::Text;
 use waraq_ui::layout_components::{Row, Stack};
 use waraq_ui::primitives::{PaintShape, StrokeWidth, TextRun, Wrap};
 use waraq_ui::style::{ComponentStyle, FocusLook, StyleColor, StyleCx, TextLook, TypeRole};
-use egui::{CornerRadius, Rect, Response, Ui, Vec2, vec2};
 
 use super::state::{DialogState, Env};
 use super::words::Say;

@@ -43,10 +43,10 @@ use crate::runtime::words::CommonWords;
 use crate::sections::{DialogRole, FooterButton};
 
 use crate::contract::{CaptionColumn, LabelScheme};
-use waraq_theme::Srgba;
-use waraq_theme::variant::Tone;
 use egui::{Context, Pos2, Rect, Response, Ui};
 use serde_json::Value;
+use waraq_theme::Srgba;
+use waraq_theme::variant::Tone;
 
 use std::borrow::Cow;
 use std::sync::Arc;

@@ -2,6 +2,7 @@
 
 use super::GradientSwatch;
 use crate::ui::gradient::{FocusOutline, GradientStyle, GradientTile};
+use egui::Ui;
 use waraq_color_ui::ui::gradient::{ColorStop, GradientStops, OpacityStop, StopRows};
 use waraq_theme::Srgba;
 use waraq_ui::contract::{Props as _, Show as _, ShowContainer as _, Sizing};
@@ -9,7 +10,6 @@ use waraq_ui::display::{Shade, Text};
 use waraq_ui::layout_components::{Row, Stack};
 use waraq_ui::runtime::env::Env;
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
 
 waraq_ui::words! {
     /// The status line of the gradient swatch story.

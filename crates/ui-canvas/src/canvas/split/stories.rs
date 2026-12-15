@@ -8,10 +8,10 @@ use crate::contract::{Bind, ShowContainer as _, Validity};
 use crate::runtime::env::Message;
 use crate::tabs::{DocumentTab, DocumentTabs, DocumentTabsEvent};
 use crate::testing::{Drive, Fixture, StoryData, StoryOutput, story};
+use egui::{Pos2, Ui, Vec2};
 use waraq_behavior::canvas::zoom;
 use waraq_behavior::kurbo::Size;
 use waraq_behavior::{CanvasView, Mixed};
-use egui::{Pos2, Ui, Vec2};
 
 /// The widest the left views of the invalid story may be, as a fraction of the area.
 const MOST_LEFT: f32 = 0.8;

@@ -5,10 +5,10 @@ use super::common;
 #[path = "common/matroska.rs"]
 mod mkv;
 
-use waraq_media::matroska::*;
 use mkv::*;
 use serde_json::Value;
 use std::path::Path;
+use waraq_media::matroska::*;
 
 fn assert_streams_match(json: &Value, file: &MkvFile, name: &str) {
     let streams = json["streams"].as_array().unwrap();

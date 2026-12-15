@@ -31,9 +31,9 @@ pub use zoom_field::{InvalidZoom, ZoomField, ZoomFieldOutput, ZoomScale};
 use crate::contract::Bind;
 use crate::primitives::TextKey;
 use crate::style::{ComponentStyle, IconLook, Ink, StyleCx, SurfaceLook};
+use egui::Vec2;
 use waraq_behavior::{Insets, Metrics, PartKey};
 use waraq_theme::{ControlSize, Stateful, States};
-use egui::Vec2;
 
 /// The style of a text field: padding and minimum size from the control metrics, and the sizes of the adornments
 /// a field draws beside its text (`adorn::place`).

@@ -1,13 +1,13 @@
 //! The Tabs dialog: its focus (it opens on the default interval, Set moves into the new stop's row), staged edits, Set and
 //! Clear, and a held OK.
 
+use egui::{Key, Modifiers};
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_text::ui::ruler::{TabAlign, TabLeader, TabStop};
 use waraq_text::ui::tabs_dialog::{TabStopsDialog, TabStopsResult};
 use waraq_ui::dialog::{DialogResult, DialogStack, StackDialog as _};
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Key, Modifiers};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 /// Which of `labels` holds the focus.
 fn focused<'a>(fixture: &Fixture, labels: &[&'a str]) -> Option<&'a str> {

@@ -3,8 +3,8 @@
 use super::{ReportDialog, ReportGroup, ReportNote};
 use crate::runtime::env::Label;
 use crate::testing::{Drive, StoryData, StoryOutput, story};
-use waraq_theme::variant::Tone;
 use egui::Ui;
+use waraq_theme::variant::Tone;
 
 #[story(ReportDialog<'static>, covers = [], drive = Drive::Never)]
 fn report_dialog(ui: &mut Ui, data: &mut StoryData) -> StoryOutput {

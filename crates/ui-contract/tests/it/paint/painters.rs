@@ -1,7 +1,7 @@
 //! The pure painters: focus rings, scroll bars, handles and the face id.
 
-use waraq_ui::testing::trial;
 use egui::{pos2, vec2};
+use waraq_ui::testing::trial;
 
 const EPS: f32 = 1e-3;
 
@@ -62,9 +62,9 @@ fn a_concave_polygon_fills_its_area_once_in_either_winding() {
 
 #[trial]
 fn a_rounded_ramp_keeps_inside_its_corners_and_a_square_one_fills_its_rect() {
+    use egui::{Color32, CornerRadius, Rect, Shape};
     use waraq_behavior::Axis;
     use waraq_ui::style::DataColor;
-    use egui::{Color32, CornerRadius, Rect, Shape};
 
     let rect = Rect::from_min_size(pos2(10.0, 20.0), vec2(60.0, 20.0));
     let stops = [(0.0, DataColor::new(Color32::RED)), (0.5, DataColor::new(Color32::GREEN)), (1.0, DataColor::new(Color32::BLUE))];
@@ -99,9 +99,9 @@ fn a_rounded_ramp_keeps_inside_its_corners_and_a_square_one_fills_its_rect() {
 
 #[trial]
 fn an_edge_rule_lies_on_the_pixels_just_inside_its_side_at_any_scale() {
+    use egui::{Color32, Rect, Shape};
     use waraq_ui::primitives::{RectSide, Rule};
     use waraq_ui::style::{RuleLook, RuleWidth};
-    use egui::{Color32, Rect, Shape};
 
     for ppp in [1.0, 1.5, 2.0] {
         // Edges on physical pixel boundaries, as laid-out rows and cells have them.
@@ -133,8 +133,8 @@ fn an_edge_rule_lies_on_the_pixels_just_inside_its_side_at_any_scale() {
 /// A swath is painted in the theme's text-selection fill, line and dots alike.
 #[trial]
 fn a_swath_takes_the_text_selection_fill() {
-    use waraq_theme::{Contrast, Mode};
     use egui::Shape;
+    use waraq_theme::{Contrast, Mode};
 
     let tokens = waraq_ui::testing::style::tokens(Mode::Dark, Contrast::Standard);
     let want = waraq_ui::style::rgba_color(tokens.color.state.text_selection);
@@ -151,9 +151,9 @@ fn a_swath_takes_the_text_selection_fill() {
 
 #[trial]
 fn a_dotted_rule_is_whole_pixel_dots_at_one_pitch_between_its_ends() {
+    use egui::{Color32, Rect, Shape};
     use waraq_ui::primitives::Rule;
     use waraq_ui::style::{RuleLook, RuleWidth};
-    use egui::{Color32, Rect, Shape};
 
     let whole = |v: f32| (v - v.round()).abs() < EPS;
     for ppp in [1.0, 1.5, 2.0] {
@@ -190,9 +190,9 @@ fn a_dotted_rule_is_whole_pixel_dots_at_one_pitch_between_its_ends() {
 
 #[trial]
 fn ticks_stand_across_a_level_rule_and_lie_across_an_upright_one() {
+    use egui::{Color32, Rect, Shape};
     use waraq_ui::primitives::Rule;
     use waraq_ui::style::{RuleLook, RuleWidth};
-    use egui::{Color32, Rect, Shape};
 
     let whole = |v: f32| (v - v.round()).abs() < EPS;
     for ppp in [1.0, 1.25, 1.5, 2.0] {
@@ -219,9 +219,9 @@ fn ticks_stand_across_a_level_rule_and_lie_across_an_upright_one() {
 
 #[trial]
 fn a_dotted_rule_is_the_ticks_as_long_as_the_line_is_wide() {
+    use egui::Color32;
     use waraq_ui::primitives::Rule;
     use waraq_ui::style::{RuleLook, RuleWidth};
-    use egui::Color32;
 
     for ppp in [1.0, 1.5, 2.0] {
         let look = RuleLook { color: Color32::WHITE, width: RuleWidth::Points(1.0) };
@@ -233,9 +233,9 @@ fn a_dotted_rule_is_the_ticks_as_long_as_the_line_is_wide() {
 
 #[trial]
 fn ant_edges_are_whole_device_pixels_at_a_fractional_scale() {
-    use waraq_theme::{Contrast, Mode};
     use egui::{Rect, Shape};
     use std::collections::BTreeSet;
+    use waraq_theme::{Contrast, Mode};
 
     let tokens = waraq_ui::testing::style::tokens(Mode::Dark, Contrast::Standard);
     let ppp = 1.5;
@@ -290,11 +290,11 @@ fn ant_edges_are_whole_device_pixels_at_a_fractional_scale() {
 /// `surface.chrome` track.
 #[trial]
 fn a_docked_scroll_bar_keeps_its_width_at_rest_and_under_the_pointer() {
+    use egui::{Rect, Shape};
     use waraq_behavior::{Axis, ScrollSpan};
     use waraq_theme::{Contrast, ControlSize, Mode, Variant};
     use waraq_ui::primitives::ScrollBar;
     use waraq_ui::style::{Flags, ScrollBarKind, State, StateMix, StateSet};
-    use egui::{Rect, Shape};
 
     let tokens = waraq_ui::testing::style::tokens(Mode::Dark, Contrast::Standard);
     let look = waraq_ui::testing::style::with_cx(&egui::Context::default(), &tokens, Variant::SECONDARY, ControlSize::Md, |cx| {
@@ -334,11 +334,11 @@ fn a_docked_scroll_bar_keeps_its_width_at_rest_and_under_the_pointer() {
 /// the pointer, at the same place along the bar.
 #[trial]
 fn a_resting_scroll_bar_is_a_thin_line_at_its_outer_edge_that_widens_under_the_pointer() {
+    use egui::{Rect, Shape};
     use waraq_behavior::{Axis, ScrollSpan};
     use waraq_theme::{Contrast, ControlSize, Mode, Variant};
     use waraq_ui::primitives::ScrollBar;
     use waraq_ui::style::{Flags, State, StateMix, StateSet};
-    use egui::{Rect, Shape};
 
     let tokens = waraq_ui::testing::style::tokens(Mode::Dark, Contrast::Standard);
     let look = waraq_ui::testing::style::with_cx(&egui::Context::default(), &tokens, Variant::SECONDARY, ControlSize::Md, |cx| cx.scroll_bar());

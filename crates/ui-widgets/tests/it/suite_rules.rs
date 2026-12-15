@@ -1,5 +1,6 @@
 //! The suite's own rules: which states a type must show, and the runs a drag drive makes.
 
+use egui::{Ui, vec2};
 use waraq_behavior::Mixed;
 use waraq_ui::contract::{Props as _, Show as _};
 use waraq_ui::testing::story::{Story, StoryData, StoryOutput};
@@ -7,7 +8,6 @@ use waraq_ui::testing::suite::{measure_pure_case, required_states, values_case};
 use waraq_ui::testing::{Drive, Grip, Probe, Registration, Required, trial};
 use waraq_ui::text::TextField;
 use waraq_ui::value_drag::{Thumb, ThumbRow};
-use egui::{Ui, vec2};
 
 fn probe_of<T: 'static>() -> &'static Probe {
     let name = std::any::type_name::<T>();

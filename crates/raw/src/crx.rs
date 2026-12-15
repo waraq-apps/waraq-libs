@@ -20,9 +20,9 @@
 
 use crate::crx_wavelet::{self, Band as WaveletBand, TileEdges};
 use crate::{MAX_SAMPLES, RawError, Result};
-use waraq_metadata::cr3::Cr3Compression;
 use rayon::prelude::*;
 use std::ops::Range;
+use waraq_metadata::cr3::Cr3Compression;
 
 const MAX_TILES: usize = 1024;
 const MAX_HEADER_BYTES: usize = 1 << 20;

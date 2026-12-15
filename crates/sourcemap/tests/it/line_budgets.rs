@@ -1,6 +1,6 @@
+use serde_json::{Value, json};
 use waraq_sourcemap as sourcemap;
 use waraq_sourcemap::{Limits, SourceMapError};
-use serde_json::{Value, json};
 
 fn decode(value: Value, limits: Limits) -> Result<sourcemap::SourceMap, SourceMapError> {
     sourcemap::parse(&serde_json::to_vec(&value).unwrap(), limits)

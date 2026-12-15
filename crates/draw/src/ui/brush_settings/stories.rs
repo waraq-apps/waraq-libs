@@ -1,5 +1,6 @@
 //! Stories of the Brush Settings panel and its rows.
 
+use egui::{Color32, Ui};
 use waraq_behavior::Mixed;
 use waraq_ui::contract::{Bind, Show as _, ShowContainer as _, Validity};
 use waraq_ui::display::{Shade, Text};
@@ -8,7 +9,6 @@ use waraq_ui::primitives::Revision;
 use waraq_ui::runtime::env::{Env, Message};
 use waraq_ui::testing::pictures::stamped_stroke;
 use waraq_ui::testing::{Drive, Grip, StoryData, StoryOutput, story};
-use egui::{Color32, Ui};
 
 use super::{
     BrushSection, BrushSectionEvent, BrushSectionList, BrushSettingsPanel, BrushSizeField, BrushStrokeStrip, DynamicControl, DynamicControlRow,

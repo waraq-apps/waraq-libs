@@ -5,11 +5,11 @@ use crate::contract::{Access, Common, Component, Cx, MeasureCx, Name, PaintUi, P
 use crate::primitives::{Span, TextLayout, TextRun, Wrap};
 use crate::runtime::env::Label;
 use crate::style::{ComponentStyle, FocusLook, Stateful, StyleCx, TextLook, TypeRole};
+use egui::{Pos2, Rect, Vec2};
+use std::ops::Range;
 use waraq_behavior::{CursorIcon, Flow, Metrics, PartKey, PointerButton, PressPhase, Proposal, Sense};
 use waraq_theme::States;
 use waraq_theme::variant::Tone;
-use egui::{Pos2, Rect, Vec2};
-use std::ops::Range;
 
 /// The part a link in a sentence takes the pointer on, one per row the link's characters cover, and its `Link` node
 /// below the row's run.

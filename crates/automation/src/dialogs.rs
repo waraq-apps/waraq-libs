@@ -6,9 +6,9 @@
 //! running the command its answer is for stay the app's: an answer waits for the app's `DialogHost::take` as a
 //! click's would.
 
-use waraq_ui::dialog::{DialogHost, DialogId, HeldOk, StandardPrompt};
 use egui::Context;
 use serde_json::{Value, json};
+use waraq_ui::dialog::{DialogHost, DialogId, HeldOk, StandardPrompt};
 
 use crate::protocol::Params;
 

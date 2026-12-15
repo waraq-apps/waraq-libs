@@ -1,12 +1,12 @@
 //! Stories of the paint bar, one per tool and Eraser mode.
 
 use super::{EraserMode, MixerLoad, PaintBar, PaintTool, PaintValues};
+use egui::Ui;
 use waraq_ui::bars::{Bar, BarKind};
 use waraq_ui::choice::SwatchImage;
 use waraq_ui::contract::{Entry, ShowContainer as _};
 use waraq_ui::testing::pictures::sample_picture;
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
 
 /// The bar of `tool` in a bar strip, over values the story keeps, starting from `start`.
 fn show(ui: &mut Ui, data: &mut StoryData, tool: PaintTool, eraser: EraserMode) -> StoryOutput {

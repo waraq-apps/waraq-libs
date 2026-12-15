@@ -1,5 +1,8 @@
 //! Perspective Warp: the session and plane geometry, the planes on a canvas and the options bar.
 
+use egui::Pos2;
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::kurbo::{Point, Rect};
 use waraq_behavior::{CanvasView, EditEvent};
 use waraq_imaging::ui::warp::perspective::{
@@ -8,9 +11,6 @@ use waraq_imaging::ui::warp::perspective::{
 use waraq_ui::canvas::Canvas;
 use waraq_ui::contract::{Bind, Show as _, ShowContainer as _};
 use waraq_ui::testing::{Fixture, pointer, trial};
-use egui::Pos2;
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 fn quad(x0: f64, y0: f64, x1: f64, y1: f64) -> [Point; 4] {
     [Point::new(x0, y0), Point::new(x1, y0), Point::new(x1, y1), Point::new(x0, y1)]

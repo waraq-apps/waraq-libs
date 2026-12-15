@@ -1,6 +1,7 @@
 //! [`ColorWarning`] and [`ColorWarningChip`]: a warning about the colour shown beside a swatch (out of the printing
 //! gamut, not a web colour), with a chip of the nearest colour that passes.
 
+use egui::{Rect, Response, Vec2};
 use waraq_behavior::{IconId, Metrics, Sense};
 use waraq_theme::Srgba;
 use waraq_ui::choice::Swatch;
@@ -9,7 +10,6 @@ use waraq_ui::display::Icon;
 use waraq_ui::primitives::IconSpec;
 use waraq_ui::runtime::env::Label;
 use waraq_ui::style::{ComponentStyle, StyleCx};
-use egui::{Rect, Response, Vec2};
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

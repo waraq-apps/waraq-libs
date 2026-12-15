@@ -10,10 +10,10 @@ use crate::runtime::env::Env;
 use crate::sections::{DialogRole, FooterButton};
 use crate::testing::{Drive, StoryData, StoryOutput, story};
 use crate::text::NumberField;
-use waraq_quit::CloseScope;
-use waraq_theme::variant::Tone;
 use egui::Ui;
 use std::time::Duration;
+use waraq_quit::CloseScope;
+use waraq_theme::variant::Tone;
 
 /// How long before the recovery folder was listed the document was autosaved, from a few seconds to days.
 const AGES: [(&str, Duration); 4] = [

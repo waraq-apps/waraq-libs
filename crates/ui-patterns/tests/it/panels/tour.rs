@@ -1,12 +1,12 @@
 //! A tour blocks nothing: the window under its card and its mark stays usable. Its card steps and leaves.
 
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{Bind, Role, Show as _, clicked};
 use waraq_ui::display::TargetMark;
 use waraq_ui::patterns::panels::{Tour, TourEvent, TourStep};
 use waraq_ui::testing::{Fixture, Target, trial};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 #[trial]
 fn a_press_beside_the_tour_card_reaches_the_window_and_the_tour_stays() {

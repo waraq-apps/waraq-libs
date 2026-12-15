@@ -3,9 +3,9 @@
 //! skipped when ffmpeg is absent, a failure with `WARAQ_MEDIA_REQUIRE_ORACLES=1`); plus the
 //! round trip through our own encoder and decoder, and damaged input.
 
-use waraq_audio::adpcm::{ima, ms, swf, yamaha};
 use std::path::Path;
 use std::process::Command;
+use waraq_audio::adpcm::{ima, ms, swf, yamaha};
 
 const RATE: u32 = 22_050;
 

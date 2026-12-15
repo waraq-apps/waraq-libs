@@ -2,9 +2,9 @@
 //! ffmpeg as the reference (oracle; skipped when ffmpeg is absent, a failure with
 //! `WARAQ_MEDIA_REQUIRE_ORACLES=1`).
 
+use std::process::Command;
 use waraq_captions::time::FrameRate;
 use waraq_captions::{Cue, Document, Format, TICKS_PER_SECOND, Tick, WriteOptions, detect, parse, plain_text, write};
-use std::process::Command;
 
 const T: i64 = TICKS_PER_SECOND;
 const MS: i64 = T / 1000;

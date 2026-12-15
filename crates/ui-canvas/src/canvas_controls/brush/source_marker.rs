@@ -5,9 +5,9 @@ use crate::contract::{Access, Common, Component, Cx, MeasureCx, PaintUi, Props a
 use crate::primitives::{PaintShape, StrokeWidth};
 use crate::runtime::env::Label;
 use crate::style::{ComponentStyle, StyleColor, StyleCx};
+use egui::{Pos2, Response, Vec2};
 use waraq_behavior::kurbo::Point;
 use waraq_behavior::{Input, Metrics};
-use egui::{Pos2, Response, Vec2};
 
 /// The style of the source marker: the arms in a thin colour over a halo.
 #[derive(Clone, Debug, PartialEq, ComponentStyle)]

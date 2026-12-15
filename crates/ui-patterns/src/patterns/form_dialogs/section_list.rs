@@ -8,9 +8,9 @@ use crate::display::Divider;
 use crate::layout_components::{Row, Stack};
 use crate::list::{List, ListRow};
 use crate::runtime::env::Label;
-use waraq_behavior::{ItemSource, Selection, SelectionChange};
 use egui::Ui;
 use std::hash::Hash;
+use waraq_behavior::{ItemSource, Selection, SelectionChange};
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

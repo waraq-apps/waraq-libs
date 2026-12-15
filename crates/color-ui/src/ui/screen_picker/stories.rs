@@ -2,12 +2,12 @@
 
 use super::capture::{CaptureView, CaptureWindow};
 use super::{LOUPE_ZOOM, ScreenColorPicker, ScreenPick, Snapshot, StillCapture, capture};
+use egui::{Rect, Ui, pos2, vec2};
+use std::sync::{Arc, Mutex};
 use waraq_platform::screen::{Capture, ScreenImage};
 use waraq_ui::contract::{Show as _, ShowContainer as _};
 use waraq_ui::runtime::env::Label;
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::{Rect, Ui, pos2, vec2};
-use std::sync::{Arc, Mutex};
 
 /// A monitor of `size` pixels at `origin`, a gradient that tells its pixels apart.
 fn monitor(origin: [i32; 2], size: [u32; 2], tag: u8) -> ScreenImage {

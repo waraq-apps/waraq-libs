@@ -1,8 +1,8 @@
 //! Recording through the dialog: the recorder takes every key, the state decides what a chord means.
 
+use egui::{Key, Modifiers};
 use waraq_keymap::Platform;
 use waraq_ui::testing::trial;
-use egui::{Key, Modifiers};
 
 use super::fixture::Rig;
 

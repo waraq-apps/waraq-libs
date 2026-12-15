@@ -2,6 +2,7 @@
 
 use std::hash::Hash;
 
+use egui::{Id, Pos2, Rect, Ui, Vec2};
 use waraq_behavior::IconId;
 use waraq_keymap::CommandRef;
 use waraq_ui::buttons::{Arrangement, Button, ControlPlace, IconButton};
@@ -14,7 +15,6 @@ use waraq_ui::primitives::IconSpec;
 use waraq_ui::runtime::env::{Env, Label, with_env};
 use waraq_ui::runtime::memory::key_salt;
 use waraq_ui::style::TypeRole;
-use egui::{Id, Pos2, Rect, Ui, Vec2};
 
 use super::{GroupLevel, RibbonLook, RibbonRow};
 

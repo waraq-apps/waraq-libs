@@ -1,10 +1,10 @@
 //! The Add Anchor Point, Delete Anchor Point, Auto Add/Delete and Curvature tools of [`BezierOverlay`](super::BezierOverlay):
 //! which parts each tool takes a press on, what a click reports and what the hover mark shows.
 
+use egui::Vec2;
 use waraq_behavior::{Cursor, CursorBadge, CursorIcon, PaintedCursor};
 use waraq_keymap::Mods;
 use waraq_ui::primitives::ToolIcon;
-use egui::Vec2;
 
 use super::{AnchorDelete, BezierHit, BezierTool, PathSelection, Report};
 use crate::ui::pen::tool::ICON_BOX;

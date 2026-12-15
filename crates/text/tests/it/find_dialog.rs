@@ -3,12 +3,12 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
+use serde_json::json;
 use waraq_text::find::FindOptions;
 use waraq_text::ui::find::{FindCheck, FindReplaceDialog, FindRequest, FindTab, ReplaceButtons};
 use waraq_ui::contract::Role;
 use waraq_ui::dialog::{DialogStack, StackDialog as _};
 use waraq_ui::testing::{Fixture, trial};
-use serde_json::json;
 
 /// Presses the button named `name`.
 fn press(fixture: &mut Fixture, name: &str) {

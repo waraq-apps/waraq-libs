@@ -1,10 +1,10 @@
 //! Building `TextEdit` and its state: the one caller of egui's text editing.
 
-use waraq_theme::TypeRole;
 use egui::text::{CCursor, CCursorRange, LayoutJob, TextFormat};
 use egui::text_edit::TextEditState;
 use egui::{Color32, Context, EventFilter, FontId, Id, Rect, Ui};
 use std::ops::Range;
+use waraq_theme::TypeRole;
 
 /// One text editing widget.
 pub(crate) struct Edit<'a> {

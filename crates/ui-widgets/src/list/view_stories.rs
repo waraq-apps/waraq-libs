@@ -18,10 +18,10 @@ use crate::runtime::env::{Env, Label};
 use crate::style::{Corners, SurfaceKind};
 use crate::testing::{Drive, Fixture, StoryData, StoryOutput, ValueAt, story};
 use crate::tile_grid::GroupHeads;
-use waraq_behavior::{ColumnKey, ColumnWidth, DisplayOrder, EditEvent, IconId, ItemSource, Selection};
-use waraq_keymap::{Chord, Key, Mods};
 use egui::{Rect, Ui};
 use std::borrow::Cow;
+use waraq_behavior::{ColumnKey, ColumnWidth, DisplayOrder, EditEvent, IconId, ItemSource, Selection};
+use waraq_keymap::{Chord, Key, Mods};
 
 /// A list of names keyed by position.
 struct Names<'a>(&'a [String]);

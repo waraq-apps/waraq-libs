@@ -2,15 +2,15 @@
 //! takes that room only where the container is given the axis; on an axis the container sizes from its content,
 //! the child takes its measured size. A child of a wrapping row measures in a whole line.
 
+use egui::{Rect, Vec2};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{Bind, Show as _, ShowContainer as _};
 use waraq_ui::form::Field;
 use waraq_ui::layout_components::{Row, Stack};
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui::text::TextField;
-use egui::{Rect, Vec2};
-use std::cell::Cell;
-use std::rc::Rc;
 
 const ROOM: Vec2 = Vec2::new(800.0, 600.0);
 const SLACK: f32 = 0.5;

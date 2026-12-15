@@ -61,7 +61,6 @@ pub use crate::runtime::measure::{
     last_pass_memo_key_bytes, last_pass_memo_runs, last_pass_runs, last_pass_text_layouts, last_pass_tip_texts, least_runs as shrink_least_runs,
     row_builds, row_measures, run as measuring_run, take_effects, widest_runs,
 };
-pub use waraq_ui_macros::{story, trial};
 pub use fixture::{Fixture, Impure, Room, Target};
 pub use frames::Frames;
 #[cfg(feature = "suite")]
@@ -72,6 +71,7 @@ pub use story::{
     CollectionKind, Drive, EditKind, Grip, Required, Story, StoryData, StoryOutput, StoryRegistration, StorySnapshot, ValueAt, show_as_only_item,
     show_as_only_item_across,
 };
+pub use waraq_ui_macros::{story, trial};
 pub use windows::install_spec;
 
 /// One registered trial.

@@ -7,6 +7,7 @@
 use super::chip::pair;
 use super::subject::{Pick, ThemeSubject};
 use super::words::summary;
+use egui::Ui;
 use waraq_behavior::{Selection, SelectionChange};
 use waraq_theme::report::ContrastReport;
 use waraq_theme::{Appearance, ColorToken, Contrast, ContrastCheck, Explained, Mode, Variants};
@@ -16,7 +17,6 @@ use waraq_ui::layout_components::Stack;
 use waraq_ui::list::{Finding, Findings, FindingsList, FindingsSummary, FindingsWords, Severity, ThumbSize};
 use waraq_ui::runtime::memory::Remember as _;
 use waraq_ui::style::TypeRole;
-use egui::Ui;
 
 /// The row selected, by its pair so that it survives a new report.
 #[derive(Clone, Default)]

@@ -2,6 +2,9 @@
 //! layer closes before the command runs, so it blocks none of them. A palette without a `recents` binding still
 //! remembers what it ran.
 
+use egui::{Key, Modifiers, Pos2, Ui, Vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{Bind, CommandSet, Overlay, Role, Show as _, ShowContainer as _, clicked};
 use waraq_ui::menu::search::{HelpEntry, SearchIndex, SearchWords, Synonyms};
@@ -11,9 +14,6 @@ use waraq_ui::runtime::commands::{self, CommandRef, CommandState, EditCommands, 
 use waraq_ui::runtime::env::{Label, WordTemplate};
 use waraq_ui::runtime::frame::take_output;
 use waraq_ui::testing::{Fixture, Registry, trial};
-use egui::{Key, Modifiers, Pos2, Ui, Vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 /// App commands with the default modal rule: blocked while a dialog is open.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, CommandSet)]

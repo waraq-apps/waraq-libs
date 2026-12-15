@@ -2,6 +2,7 @@
 
 use std::borrow::Cow;
 
+use egui::{Rect, Response, Ui};
 use waraq_behavior::{DisplayOrder, ItemSource, Selection};
 use waraq_ui::contract::{
     ActivateOn, Bind, CollectionEvent, NoValue, Outcome, Props as _, SaveKey, SelectMode, ShowCollection as _, ShowContainer as _, Sizing,
@@ -13,7 +14,6 @@ use waraq_ui::primitives::textures::{Priority, ThumbFit, ThumbPaint, ThumbReques
 use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::sections::Section;
 use waraq_ui::tile_grid::{Tile, TileGrid};
-use egui::{Rect, Response, Ui};
 
 use super::catalog::{FilterCategory, FilterIndex, GalleryThumb};
 use super::words::FilterGalleryWords;

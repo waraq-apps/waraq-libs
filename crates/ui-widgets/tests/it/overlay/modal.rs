@@ -1,6 +1,8 @@
 //! Modals: blocked hits and commands below, focus return, and the popups opened from inside them.
 
 use super::kit::{Go, Leaf, Opened, Opener, PlainStyle, Seen};
+use egui::{Id, LayerId, Pos2, Rect, Response, Ui, Vec2};
+use std::cell::{Cell, RefCell};
 use waraq_behavior::Sense;
 use waraq_ui::contract::{Common, Component, Cx, MeasureCx, Overlay, OverlayUi, Overlays as _, Props as _, Role, Show as _, Trigger};
 use waraq_ui::runtime::commands::{FireSource, fire};
@@ -10,8 +12,6 @@ use waraq_ui::style::StyleCx;
 use waraq_ui::testing::focus::is_focused;
 use waraq_ui::testing::pointer::{moved, press, release};
 use waraq_ui::testing::{Frames, trial};
-use egui::{Id, LayerId, Pos2, Rect, Response, Ui, Vec2};
-use std::cell::{Cell, RefCell};
 
 const OPENER: Rect = Rect { min: Pos2::new(100.0, 100.0), max: Pos2::new(180.0, 120.0) };
 const BELOW: Rect = Rect { min: Pos2::new(600.0, 500.0), max: Pos2::new(660.0, 530.0) };

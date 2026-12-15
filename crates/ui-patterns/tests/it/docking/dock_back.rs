@@ -1,10 +1,10 @@
 //! Dock Panel with no docked place recorded: the floating unit joins the first docked group that takes it.
 
+use egui::{Pos2, Rect};
 use waraq_behavior::Axis;
 use waraq_behavior::dock::{Column, DockEdge, Floating, Group, Layout, Node, Permissions, SplitSize};
 use waraq_ui::docking::{DockScene, DockTo, DragUnit, FloatSpace, move_actions};
 use waraq_ui::testing::trial;
-use egui::{Pos2, Rect};
 
 const CANVAS: usize = 1;
 const TOOLBAR: usize = 2;

@@ -5,12 +5,12 @@ use super::super::options::{CropLength, CropRatio, CropSettings, CropSizeFields,
 use super::super::preset_list::CropPresetList;
 use super::super::session::{CropDocKey, CropDocument};
 use super::CropBar;
+use egui::Ui;
+use kurbo::Size;
 use waraq_ui::bars::{Bar, BarKind};
 use waraq_ui::contract::ShowContainer as _;
 use waraq_ui::runtime::env::{Label, UnitKind};
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
-use kurbo::Size;
 
 fn document() -> CropDocument {
     CropDocument::new(CropDocKey::new(1), Size::new(2400.0, 1500.0), 72.0)

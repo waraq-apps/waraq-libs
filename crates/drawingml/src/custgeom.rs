@@ -11,8 +11,8 @@ use std::collections::HashMap;
 use std::f64::consts::PI;
 use std::fmt::Write as _;
 
-use waraq_xml::{El, Local, Writer};
 use serde::{Deserialize, Serialize};
+use waraq_xml::{El, Local, Writer};
 
 use crate::preset::FillMode;
 

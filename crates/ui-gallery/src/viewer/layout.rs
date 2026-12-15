@@ -6,10 +6,10 @@
 
 use super::catalog::{Catalog, display_name};
 use super::state::Workspace;
-use waraq_behavior::Axis;
-use waraq_behavior::dock::{Column, DockEdge, Group, Layout, Node, Permissions, SplitSize, Workspace as Dock};
 use serde::{Deserialize, Serialize};
 use std::sync::Arc;
+use waraq_behavior::Axis;
+use waraq_behavior::dock::{Column, DockEdge, Group, Layout, Node, Permissions, SplitSize, Workspace as Dock};
 
 /// The name of a component tab: its component's registered type name, owned by the layout that holds the tab.
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, waraq_ui::contract::MemoProps)]

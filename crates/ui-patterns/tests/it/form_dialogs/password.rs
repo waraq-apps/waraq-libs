@@ -1,10 +1,10 @@
 //! The password dialog keeps the keyboard in its field and rates a new password as it is typed.
 
-use waraq_ui::patterns::form_dialogs::{PasswordDialog, PasswordPurpose};
-use waraq_ui::testing::{Fixture, trial};
 use egui::Modifiers;
 use std::cell::RefCell;
 use std::rc::Rc;
+use waraq_ui::patterns::form_dialogs::{PasswordDialog, PasswordPurpose};
+use waraq_ui::testing::{Fixture, trial};
 
 fn focused_on(fixture: &Fixture, label: &str) -> bool {
     let focused = waraq_ui::testing::access::focused_key(fixture.tree());

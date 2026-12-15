@@ -1,6 +1,7 @@
 //! The detail pane: the selected command's name and place, its current shortcuts with Remove, the New Shortcut
 //! field (recording, or typed entry), Context, the holders of the new chord, and Assign, Use Default and Clear.
 
+use egui::Ui;
 use waraq_keymap::command::CommandRef;
 use waraq_keymap::keymap::Binding;
 use waraq_keymap::scope::Scope;
@@ -14,7 +15,6 @@ use waraq_ui::primitives::IconSpec;
 use waraq_ui::runtime::focus::{self, FocusTarget};
 use waraq_ui::style::TypeRole;
 use waraq_ui::text::TextField;
-use egui::Ui;
 
 use crate::shortcuts::recorder::ChordRecorder;
 use crate::shortcuts::state::{DialogState, Env, Target};

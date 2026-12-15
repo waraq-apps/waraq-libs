@@ -3,8 +3,8 @@
 //! `LinkedSize` through `UnitSelect` rows, one per field.
 
 use crate::runtime::env::{ColumnSize, UnitKind};
-use waraq_behavior::PixelSize;
 use std::ops::RangeInclusive;
+use waraq_behavior::PixelSize;
 
 /// The engine's greatest document side, in pixels.
 pub const MAX_DOCUMENT_SIDE: f64 = 300_000.0;

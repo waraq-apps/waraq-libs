@@ -2,6 +2,8 @@
 //! ranges over the histogram.
 
 use super::words::ScopeWords;
+use egui::{CornerRadius, Rect, Vec2};
+use std::ops::RangeInclusive;
 use waraq_behavior::Mixed;
 use waraq_behavior::{AccessAction, CursorIcon, Metrics, NavMove, PartKey, PressPhase, Sense};
 use waraq_ui::contract::{
@@ -13,8 +15,6 @@ use waraq_ui::primitives::PaintShape;
 use waraq_ui::runtime::env::Label;
 use waraq_ui::runtime::focus::{ActivateKeys, KeyUse};
 use waraq_ui::style::{ComponentStyle, FocusLook, StyleColor, StyleCx};
-use egui::{CornerRadius, Rect, Vec2};
-use std::ops::RangeInclusive;
 
 /// One zone's slider node and part; the index names the zone.
 pub(super) const ZONE: PartKey = PartKey::new("zone");

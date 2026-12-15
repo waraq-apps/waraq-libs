@@ -1,13 +1,13 @@
 //! A popover closed from inside its body, by Escape or by a click outside opens again on the next click on its
 //! opener, also while its close fade still runs.
 
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{Bind, Show as _, ShowContainer as _};
 use waraq_ui::popover::Popover;
 use waraq_ui::testing::contract::clicked;
 use waraq_ui::testing::{Fixture, trial};
-use std::cell::Cell;
-use std::rc::Rc;
 
 const OPENER: &str = "Brush";
 const ITEM: &str = "Reset";

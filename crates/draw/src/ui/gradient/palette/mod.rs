@@ -2,13 +2,13 @@
 //! family's [`PresetBrowser`]: the browser owns the grid, the list, the roving focus, the keys and the accessible tree;
 //! the palette supplies the rows and paints each preset's thumbnail as a gradient ramp.
 
+use egui::{Rect, Response, Ui};
 use waraq_behavior::Selection;
 use waraq_theme::Srgba;
 use waraq_ui::contract::{Bind, NoValue, Outcome, Pattern};
 use waraq_ui::patterns::presets::{CellShape, PresetBrowser, PresetEvent, PresetFns, PresetRow, PresetSource, PresetState, PresetTiles, ThumbInfo};
 use waraq_ui::primitives::ContentPainterCx;
 use waraq_ui::runtime::env::{Env, Label};
-use egui::{Rect, Response, Ui};
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

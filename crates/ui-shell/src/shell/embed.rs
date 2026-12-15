@@ -89,9 +89,9 @@ fn fit_once(ctx: &Context) {
 #[cfg(not(target_arch = "wasm32"))]
 fn fit_first(ctx: &Context) -> bool {
     use crate::runtime::windows::{WindowAction, WindowHost};
+    use egui::ViewportId;
     use waraq_host::target::{Os, WindowState};
     use waraq_window::desktop::fits;
-    use egui::ViewportId;
     let host = WindowHost::of(ctx);
     let monitor = ctx.input(|input| input.viewport().monitor_size);
     let (Some(facts), Some(monitor)) = (host.facts(ViewportId::ROOT), monitor) else { return false };

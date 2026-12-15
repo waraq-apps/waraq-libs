@@ -8,10 +8,10 @@ use crate::primitives::{FakeThumbSource, ThumbnailOptions, Thumbnails};
 use crate::runtime::env::Label;
 use crate::shell::{RecentFile, RecentList, RecentSort, RecentView, ScreenModeCommands, Template, ThumbKey};
 use crate::testing::{Drive, StoryData, StoryOutput, story};
-use waraq_behavior::IconId;
-use waraq_theme::variant::Tone;
 use egui::Ui;
 use std::path::{Path, PathBuf};
+use waraq_behavior::IconId;
+use waraq_theme::variant::Tone;
 
 /// The time the age lines count from, in seconds since the Unix epoch.
 const NOW: i64 = 1_800_000_000;

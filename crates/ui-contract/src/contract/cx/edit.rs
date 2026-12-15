@@ -3,11 +3,11 @@
 use super::context::{Cx, CxCore};
 use crate::contract::{Component, EditResponse, Pointer as _, Validity, ValueOf};
 use crate::primitives::Adopted;
+use egui::Pos2;
+use std::sync::Arc;
 use waraq_behavior::{
     CancelReason, EditEvent, Gesture, GestureNote, GesturePhase, Mixed, PartRef, PointerButton, PressCancel, PressPhase, Sense, Value, WheelPhase,
 };
-use egui::Pos2;
-use std::sync::Arc;
 
 impl CxCore<'_> {
     /// The resolved label as the name an edit event carries.

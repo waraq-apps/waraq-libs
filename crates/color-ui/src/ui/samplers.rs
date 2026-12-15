@@ -31,8 +31,8 @@ use waraq_ui::runtime::toast::Toast;
 
 use super::eyedropper::HOTSPOT;
 use super::{InfoColor, SampleSize, SampleSizeSelect};
-use waraq_ui::style::{ComponentStyle, StyleColor, StyleCx};
 use egui::{Pos2, Response, Ui, Vec2, vec2};
+use waraq_ui::style::{ComponentStyle, StyleColor, StyleCx};
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

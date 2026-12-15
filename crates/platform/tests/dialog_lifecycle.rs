@@ -1,13 +1,13 @@
 //! Integration tests of waraq-platform: dialog lifecycle.
 
 #![cfg(not(target_arch = "wasm32"))]
-use waraq_platform::{dialog_outcome::Outcome, dialogs::NativeDialogs};
 use std::sync::{
     Arc,
     atomic::{AtomicUsize, Ordering},
     mpsc,
 };
 use std::time::{Duration, Instant};
+use waraq_platform::{dialog_outcome::Outcome, dialogs::NativeDialogs};
 fn pump_until<R, T: Send + 'static>(
     service: &mut NativeDialogs<R, T>,
     mut create: impl FnMut(R) -> waraq_platform::dialogs::DialogFuture<T>,

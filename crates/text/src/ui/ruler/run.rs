@@ -6,11 +6,11 @@ use super::{
     ColumnBorder, ColumnDrag, GapDrag, GapEdge, RulerDrag, RulerValues, SAME_POSITION, TabLeader, TabStop, TextRuler, dropped_off, snap_stop,
 };
 use crate::ui::length::{DocUnit, shown};
+use egui::Pos2;
 use waraq_behavior::{CancelReason, GesturePhase, Granularity, Intent, NavMove, PointerButton, PressPhase, RulerUnits, Ticks};
 use waraq_ui::canvas::{RulerText, Rulers, TickRule, readout};
 use waraq_ui::contract::{Cx, Edit as _, Focus as _, Pointer as _, Remember as _, WordSetCx as _};
 use waraq_ui::runtime::env::{Label, Units};
-use egui::Pos2;
 
 /// How many snap steps a Shift nudge moves.
 const LARGE_NUDGE: f32 = 10.0;

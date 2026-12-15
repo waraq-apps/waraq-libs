@@ -2,6 +2,8 @@
 //! picture) leaves the others theirs, and a grid whose columns do not fit even at their least lays its cells out one
 //! under another. A picture takes the width it is given; a check box with its label after it takes the two's width.
 
+use egui::{Rect, Ui, Vec2};
+use std::cell::Cell;
 use waraq_behavior::{ColumnWidth, Mixed};
 use waraq_ui::choice::Checkbox;
 use waraq_ui::contract::{Bind, Props as _, Show as _, ShowContainer as _};
@@ -9,8 +11,6 @@ use waraq_ui::display::Text;
 use waraq_ui::layout_components::{Grid, Stack};
 use waraq_ui::testing::{Frames, shrink_least_runs, trial};
 use waraq_ui::value_drag::PointPicker;
-use egui::{Rect, Ui, Vec2};
-use std::cell::Cell;
 
 const SNAP: f32 = 1.0;
 const LONG: &str = "A sentence that wraps at whatever width its column is offered, however wide that is";

@@ -1,6 +1,8 @@
 //! The key stage: what egui never sees, what components receive, claims and menu-bar keys.
 
 use super::{control, event_is_key, focus, focused, id, stop_with};
+use egui::{Event, Key, Modifiers};
+use std::cell::{Cell, RefCell};
 use waraq_behavior::{AccessRequest, EditCommand, Input, Intent, NavMove, PartKey};
 use waraq_keymap::Chord;
 use waraq_ui::contract::{Role, Show as _};
@@ -9,8 +11,6 @@ use waraq_ui::runtime::keys::{claim_alt_tap, escape_mods, take_alt_tap};
 use waraq_ui::testing::focus::{intents_of, take_claimed};
 use waraq_ui::testing::input::{key_press, key_repeat};
 use waraq_ui::testing::{Frames, trial};
-use egui::{Event, Key, Modifiers};
-use std::cell::{Cell, RefCell};
 
 /// Spec test row "the first arrow and Escape after a focus change act as intents, never as egui focus moves".
 #[trial]

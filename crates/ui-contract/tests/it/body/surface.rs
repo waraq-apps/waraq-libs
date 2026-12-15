@@ -1,13 +1,13 @@
 //! The click on a container's own surface: it reports in the pass of its primary release.
 
+use egui::{Key, Modifiers, Pos2, Rect, Ui, Vec2};
+use std::cell::{Cell, RefCell};
 use waraq_behavior::Sense;
 use waraq_ui::contract::{Show as _, ShowContainer as _};
 use waraq_ui::testing::input::key_press;
 use waraq_ui::testing::layout::Block;
 use waraq_ui::testing::{Frames, pointer, trial};
 use waraq_ui_test_kit::contract::{Panel, Probe, Seen};
-use egui::{Key, Modifiers, Pos2, Rect, Ui, Vec2};
-use std::cell::{Cell, RefCell};
 
 const PROBE: Vec2 = Vec2::new(40.0, 40.0);
 const BLOCK: Vec2 = Vec2::new(100.0, 60.0);

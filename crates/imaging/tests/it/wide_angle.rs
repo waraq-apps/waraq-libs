@@ -6,6 +6,7 @@ use std::rc::Rc;
 use std::sync::Arc;
 use std::time::Duration;
 
+use egui::{Color32, ColorImage, Event, Modifiers, PointerButton, Pos2, Vec2};
 use waraq_behavior::PixelSize;
 use waraq_behavior::kurbo::Point;
 use waraq_host::{AppInfo, Host, ManualJobs};
@@ -17,7 +18,6 @@ use waraq_ui::dialog::{DialogHost, HostedWorkspace};
 use waraq_ui::primitives::Revision;
 use waraq_ui::runtime::pending::Job;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Color32, ColorImage, Event, Modifiers, PointerButton, Pos2, Vec2};
 
 const IMAGE: [u32; 2] = [400, 200];
 

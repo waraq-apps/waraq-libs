@@ -4,12 +4,12 @@
 use super::*;
 use crate as spool;
 use crate::cups::{self as ipp, Server};
-use waraq_ui::testing::trial;
 use std::collections::VecDeque;
 use std::io::{Read, Write};
 use std::sync::Mutex;
 use std::sync::mpsc::{self, Receiver};
 use std::time::Duration;
+use waraq_ui::testing::trial;
 
 const TIMEOUT: Duration = Duration::from_secs(2);
 

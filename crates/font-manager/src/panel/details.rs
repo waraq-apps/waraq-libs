@@ -13,6 +13,7 @@ use std::collections::HashMap;
 use std::path::PathBuf;
 use std::sync::Arc;
 
+use egui::{Response, Ui};
 use waraq_behavior::ColumnWidth;
 use waraq_host::Host;
 use waraq_theme::variant::{Emphasis, Tone};
@@ -30,7 +31,6 @@ use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::runtime::focus::Initial;
 use waraq_ui::style::Variant;
 use waraq_ui::text::TextField;
-use egui::{Response, Ui};
 
 use self::rows::{Action, Lines, StyleLine, StyleList, StyleRow};
 use crate::axes::{AxisSliders, AxisValues, FontAxis, OpticalSize, read_axes, shown_axes};

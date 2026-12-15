@@ -8,9 +8,9 @@ use crate::contract::{Bind, NoValue, Outcome, Props as _, ShowContainer as _};
 use crate::form::Field;
 use crate::patterns::form_dialogs::PathRow;
 use crate::runtime::env::Label;
+use egui::{Response, Ui};
 use waraq_behavior::EditEvent;
 use waraq_host::{PickId, PickRequest};
-use egui::{Response, Ui};
 
 /// What a path setting reports.
 #[derive(Debug)]

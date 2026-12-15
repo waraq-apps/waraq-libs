@@ -2,6 +2,7 @@
 
 use std::sync::Arc;
 
+use egui::{Rect, Response, Vec2};
 use waraq_behavior::{Axis, CursorIcon, Flow, Metrics, PartKey, Sense};
 use waraq_theme::{Stateful, TypeRole};
 use waraq_ui::contract::{
@@ -13,7 +14,6 @@ use waraq_ui::primitives::TextRun;
 use waraq_ui::runtime::commands::{ClipItem, Commands as _};
 use waraq_ui::runtime::env::Label;
 use waraq_ui::style::{ComponentStyle, FocusLook, StyleCx, TextLook};
-use egui::{Rect, Response, Vec2};
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

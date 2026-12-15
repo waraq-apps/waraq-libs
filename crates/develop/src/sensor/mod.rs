@@ -10,10 +10,10 @@ pub mod gaintable;
 pub mod highlight;
 pub mod opcodes;
 
+pub use demosaic::{Method, demosaic};
 pub use waraq_color_transform::Mat3;
 pub use waraq_raw::opcodes::{Opcode, OpcodeLists};
 pub use waraq_raw::{BlackLevel, Cfa, ColorData, MAX_SAMPLES, RawData, RawError, RawFormat, RawImage, RawInfo, Rect, Result, stretched_height};
-pub use demosaic::{Method, demosaic};
 
 use crate::raster::resample::{Filter, resize};
 use crate::raster::{Rgb32f, par_rows};

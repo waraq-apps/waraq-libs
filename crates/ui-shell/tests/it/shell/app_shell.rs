@@ -2,6 +2,10 @@
 //! slot whose content is a memoized view runs only when its props change. A full-window page hides the slots and the
 //! body, and its band keeps the window's ends and moves the window. What the body opens stops above the bottom slots.
 
+use egui::{Event, Key, Modifiers, Rect, Ui, Vec2, ViewportId};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
+use std::sync::Arc;
 use waraq_host::target::{Os, ShellInfo};
 use waraq_theme::Size;
 use waraq_ui::bars::{Bar, BarKind};
@@ -25,10 +29,6 @@ use waraq_ui::testing::windows::NoWindows;
 use waraq_ui::testing::{Fixture, Frames, MemoRun, last_pass_memo_runs, trial};
 use waraq_ui_test_kit::windows::Windows;
 use waraq_window::policy::{Decision, Desktop, DesktopKind};
-use egui::{Event, Key, Modifiers, Rect, Ui, Vec2, ViewportId};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
-use std::sync::Arc;
 
 /// What the options-bar trial saw: the slot, the bar, a member of the bar and a member of a row nested in it.
 #[derive(Clone, Copy)]

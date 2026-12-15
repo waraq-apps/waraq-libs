@@ -1,9 +1,9 @@
 //! The Customize Keyboard layout: each change is applied at once and Escape closes without rolling back.
 
+use egui::{Key, Modifiers};
 use waraq_keymap::{Binding, CommandRef, Platform};
 use waraq_menu::shortcuts::{Layout, Outcome};
 use waraq_ui::testing::trial;
-use egui::{Key, Modifiers};
 
 use super::fixture::Rig;
 

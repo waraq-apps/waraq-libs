@@ -1,8 +1,8 @@
 //! [`MaskViewMode`], [`MaskViewState`] and the [`MaskViewRecipe`] an engine builds the view from
 //!.
 
-use waraq_theme::Srgba;
 use serde::{Deserialize, Serialize};
+use waraq_theme::Srgba;
 
 use super::{MaskViewKeys, MaskViewWords};
 use crate::selection::ColorIndicates;

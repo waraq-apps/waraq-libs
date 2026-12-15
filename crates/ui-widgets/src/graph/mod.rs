@@ -18,9 +18,9 @@ use crate::contract::{
 };
 use crate::primitives::{PaintShape, StrokeWidth};
 use crate::style::{ComponentStyle, Stateful, States, StyleColor, StyleCx, SurfaceKind};
-use waraq_behavior::{CanvasTransform, FreeLayout, HitLevel, HitPriority, HitShape, ItemSource, Metrics, PartKey, Selection};
 use egui::{Pos2, Rect, Vec2};
 use node::port_center;
+use waraq_behavior::{CanvasTransform, FreeLayout, HitLevel, HitPriority, HitShape, ItemSource, Metrics, PartKey, Selection};
 
 const WIRE: PartKey = PartKey::new("wire");
 

@@ -1,5 +1,6 @@
 //! The bin footer: the view switch, the zoom slider, Sort Icons, the host's actions and their drops.
 
+use egui::Ui;
 use waraq_behavior::{ColumnKey, IconId};
 use waraq_ui::choice::Segmented;
 use waraq_ui::contract::{Bind, ColumnSort, ColumnSpec, Entry, ListDrag, PopupKind, RowAlign, Show as _, ShowContainer as _, Trigger};
@@ -8,7 +9,6 @@ use waraq_ui::menu::Menu;
 use waraq_ui::primitives::textures::TextureKey;
 use waraq_ui::sections::{FooterAction, FooterBar};
 use waraq_ui::tile_grid::{ThumbnailSlider, TileZoom};
-use egui::Ui;
 
 use super::list::NAME;
 use super::{BinEvent, BinState, BinView, BinWords};

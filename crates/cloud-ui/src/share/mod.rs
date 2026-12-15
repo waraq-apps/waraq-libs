@@ -26,8 +26,8 @@ use std::collections::HashMap;
 use std::sync::mpsc::{Receiver, Sender};
 use std::time::Duration;
 
-use waraq_cloud::{Capability, Contact, Permission, Share, ShareTarget};
 use egui::{Align, Align2, Color32, Context, CornerRadius, FontId, Id, Layout, Response, RichText, Sense, Ui, UiBuilder, Vec2};
+use waraq_cloud::{Capability, Contact, Permission, Share, ShareTarget};
 
 mod backend;
 #[cfg(test)]

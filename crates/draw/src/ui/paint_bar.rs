@@ -3,6 +3,7 @@
 use std::cell::RefCell;
 use std::sync::Arc;
 
+use egui::{Response, Ui};
 use waraq_behavior::{EditEvent, EditEvents, IconId, Mixed, Value};
 use waraq_theme::Srgba;
 use waraq_ui::buttons::{IconButton, ToggleButton};
@@ -18,7 +19,6 @@ use waraq_ui::pickers::Select;
 use waraq_ui::popover::Popover;
 use waraq_ui::runtime::env::{Env, Label, UnitKind};
 use waraq_ui::text::{NumberField, RangeAlert};
-use egui::{Response, Ui};
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

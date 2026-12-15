@@ -3,10 +3,10 @@
 use super::TabStopsDialog;
 use crate::ui::length::DocUnit;
 use crate::ui::ruler::{TabAlign, TabLeader, TabStop};
+use egui::Ui;
 use waraq_ui::dialog::{DialogStack, StackDialog as _};
 use waraq_ui::runtime::env::UnitKind;
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
 
 #[story(TabStopsDialog, covers = [Default], drive = Drive::Never)]
 fn with_stops(ui: &mut Ui, _: &mut StoryData) -> StoryOutput {

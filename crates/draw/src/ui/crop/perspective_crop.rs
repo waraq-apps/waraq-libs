@@ -1,6 +1,7 @@
 //! [`PerspectiveCropQuad`]: the Perspective Crop tool's quad, a canvas control. Its corners and its inside are parts in
 //! the canvas's arena; the perspective grid shows while the quad can be committed.
 
+use egui::{CornerRadius, Pos2, Rect, Response, Vec2};
 use waraq_behavior::geometry::{Homography, screen_step};
 use waraq_behavior::kurbo::{Point, Rect as DocRect, Vec2 as DocVec};
 use waraq_behavior::{
@@ -18,7 +19,6 @@ use waraq_ui::primitives::{PaintShape, StrokeWidth};
 use waraq_ui::runtime::env::{EnvView, Label};
 use waraq_ui::runtime::focus::KeyUse;
 use waraq_ui::style::{ComponentStyle, DataColor, HandleLook, StyleColor, StyleCx};
-use egui::{CornerRadius, Pos2, Rect, Response, Vec2};
 
 use super::words::CropWords;
 

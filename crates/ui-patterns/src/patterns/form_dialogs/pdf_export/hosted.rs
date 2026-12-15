@@ -12,10 +12,10 @@ use crate::dialog::{
 use crate::patterns::presets::PresetError;
 use crate::runtime::env::{Label, UnitKind};
 use crate::runtime::overlay::CloseReason;
-use waraq_pdf::settings::{ColorMode, PdfPreset, PdfSettings, ProfileCatalog, Standard, builtin_presets, default_preset_name};
 use egui::{Context, Ui};
 use serde_json::Value;
 use std::sync::Arc;
+use waraq_pdf::settings::{ColorMode, PdfPreset, PdfSettings, ProfileCatalog, Standard, builtin_presets, default_preset_name};
 
 /// What a hosted Save PDF answers with at OK: the dialog's result and, in the preset editor, the name and description.
 #[derive(Clone, Debug, PartialEq)]

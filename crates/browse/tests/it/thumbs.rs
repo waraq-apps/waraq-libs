@@ -4,12 +4,12 @@ use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 
+use egui::Context;
 use waraq_browse::thumbs::{DecodeRequest, DecodedThumb, FileStat, FileThumbKey, FileThumbSource, ThumbDecoder, ThumbError};
 use waraq_host::ManualJobs;
 use waraq_host::queue::Cancel;
 use waraq_ui::primitives::textures::{Priority, TextureState, ThumbRequest, ThumbnailOptions, Thumbnails};
 use waraq_ui::testing::trial;
-use egui::Context;
 
 struct Decoder {
     /// Side of the full picture.

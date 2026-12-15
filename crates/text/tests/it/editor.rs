@@ -5,6 +5,7 @@ use std::ops::Range;
 use std::rc::Rc;
 use std::sync::Arc;
 
+use egui::{Event, FontId, ImeEvent, Key, Modifiers, Rect, pos2, vec2};
 use waraq_behavior::CancelReason;
 use waraq_behavior::CanvasView;
 use waraq_behavior::kurbo::Point;
@@ -19,7 +20,6 @@ use waraq_ui::runtime::focus::FocusRequest;
 use waraq_ui::testing::focus::key_release;
 use waraq_ui::testing::input::key_press;
 use waraq_ui::testing::{Fixture, pointer, trial};
-use egui::{Event, FontId, ImeEvent, Key, Modifiers, Rect, pos2, vec2};
 
 #[derive(Default)]
 struct Host {

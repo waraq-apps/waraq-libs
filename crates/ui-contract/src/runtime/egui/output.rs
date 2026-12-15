@@ -1,8 +1,8 @@
 //! What a pass asks the platform to do through `PlatformOutput`: the cursor icon, the cursor image and opening a URL.
 
 use crate::runtime::cursor::CursorBitmap;
-use waraq_behavior::CursorIcon;
 use egui::Context;
+use waraq_behavior::CursorIcon;
 
 /// Sets the system cursor of the running pass.
 pub(crate) fn set_cursor(ctx: &Context, icon: CursorIcon) {

@@ -1,8 +1,8 @@
 //! Select and Mask's session (what OK applies, with undo), its limits and its remembered settings
 //!.
 
-use waraq_theme::Srgba;
 use serde::{Deserialize, Serialize};
+use waraq_theme::Srgba;
 
 use crate::selection::ColorIndicates;
 use crate::ui::mask_view::{MaskViewMode, MaskViewState};

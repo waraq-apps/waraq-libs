@@ -11,15 +11,15 @@ use crate::runtime::env::{Env, Label};
 use crate::runtime::overlay::CloseReason;
 use crate::runtime::words::CommonWords;
 use crate::sections::DialogRole;
-use waraq_behavior::{IconId, Mixed};
-use waraq_host::Host;
-use waraq_i18n::{Count, Digits, Format, Region, Words};
-use waraq_theme::variant::Tone;
 use egui::{Context, Response, Ui};
 use serde_json::{Value, json};
 use std::any::Any;
 use std::fmt;
 use std::sync::Arc;
+use waraq_behavior::{IconId, Mixed};
+use waraq_host::Host;
+use waraq_i18n::{Count, Digits, Format, Region, Words};
+use waraq_theme::variant::Tone;
 
 /// Which question a `StandardPrompt` asks.
 #[derive(Clone, Debug, PartialEq)]

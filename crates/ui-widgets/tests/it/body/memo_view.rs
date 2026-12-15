@@ -2,6 +2,8 @@
 //! took part in a pass (`last_pass_memo_runs`), as relations.
 
 use crate::values::kit::Scrub;
+use egui::{Id, Key, Modifiers, Pos2, Rect, Response, Ui, Vec2};
+use std::cell::Cell;
 use waraq_ui::buttons::Button;
 use waraq_ui::choice::Checkbox;
 use waraq_ui::contract::{
@@ -29,8 +31,6 @@ use waraq_ui::testing::{
 };
 use waraq_ui::text::TextField;
 use waraq_ui_test_kit::contract::PlainStyle;
-use egui::{Id, Key, Modifiers, Pos2, Rect, Response, Ui, Vec2};
-use std::cell::Cell;
 
 thread_local! {
     /// The runs of `title` on this trial's thread, real and measuring: `last_pass_memo_runs` sees only the last pass.

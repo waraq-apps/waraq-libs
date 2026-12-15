@@ -26,11 +26,11 @@ use crate::runtime::motion;
 use crate::runtime::pass_state;
 use crate::runtime::{drag, frame, pointer};
 use crate::style::{ComponentStyle, Flags, StyleColor, StyleCx, SurfaceKind, SurfaceLook};
+use egui::{Rect, Ui, Vec2};
 use waraq_behavior::PartRef;
 use waraq_behavior::overlay::{Align, Side};
 use waraq_behavior::{Metrics, OwnerClass};
 use waraq_theme::Stateful;
-use egui::{Rect, Ui, Vec2};
 
 /// Seconds the pointer rests on a component before its tooltip shows.
 pub const DELAY: f64 = 0.6;

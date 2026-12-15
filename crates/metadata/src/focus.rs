@@ -32,8 +32,8 @@
 
 pub use crate::focus_read::{HEADER_PREFIX, HeaderRead, MAX_HEADER_BYTES, read_header};
 use crate::{Orientation, Rect};
-use waraq_tiff::{ByteOrder, Ifd, Tiff, makernote, tags as t};
 use serde::{Deserialize, Serialize};
+use waraq_tiff::{ByteOrder, Ifd, Tiff, makernote, tags as t};
 
 /// Where the camera focused, on the upright photo.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]

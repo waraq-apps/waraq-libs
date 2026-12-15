@@ -1,12 +1,12 @@
 //! The Word Paragraph dialog's pages: a check box whose paragraphs differ stays mixed across page switches until clicked;
 //! the contextual spacing box.
 
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_behavior::Mixed;
 use waraq_text::ui::character::{AsianTypography, LineBreakOptions, ParagraphDialog, ParagraphFormat, ParagraphTab};
 use waraq_ui::dialog::{DialogStack, StackDialog as _};
 use waraq_ui::testing::{Fixture, trial};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 fn toggled(fixture: &Fixture, label: &str) -> Option<Mixed<bool>> {
     let target = fixture.by_label(label).unwrap_or_else(|| panic!("{label} is shown"));

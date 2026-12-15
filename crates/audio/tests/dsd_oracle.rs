@@ -1,8 +1,8 @@
 //! DSD (DSF and DSDIFF) decoding and decimation tests, including oracle tests against FFmpeg
 //! (skipped when ffmpeg is absent, a failure with `WARAQ_MEDIA_REQUIRE_ORACLES=1`).
 
-use waraq_audio::dsd::{BitOrder, Format, decode, decode_with_factor, encode_dsdiff, encode_dsf, filter::SILENCE_LSBF, read_metadata, read_raw};
 use std::process::Command;
+use waraq_audio::dsd::{BitOrder, Format, decode, decode_with_factor, encode_dsdiff, encode_dsf, filter::SILENCE_LSBF, read_metadata, read_raw};
 
 /// Generates a test DSD 1-bit stream with various features (silence, alternating tones, noise).
 fn make_test_stream(num_bytes: usize, seed: u8) -> Vec<u8> {

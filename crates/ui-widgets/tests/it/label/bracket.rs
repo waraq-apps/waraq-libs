@@ -1,6 +1,7 @@
 //! A bracketed row and the row a check box starts: the chain halfway between its fields with the bracket drawn to
 //! their controls, and a check box that starts a row of a form in the form's control column.
 
+use egui::{Rect, Shape, Vec2};
 use waraq_ui::choice::Checkbox;
 use waraq_ui::contract::{Bind, Bracket, Entry, Props as _, Show as _, ShowContainer as _};
 use waraq_ui::display::Text;
@@ -10,7 +11,6 @@ use waraq_ui::pickers::{Select, UnitSelect};
 use waraq_ui::runtime::env::UnitKind;
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui::text::{NumberField, link_toggle};
-use egui::{Rect, Shape, Vec2};
 
 /// How far two edges may differ and still line up, in points.
 const SLACK: f32 = 0.5;

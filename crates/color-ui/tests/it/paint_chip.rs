@@ -1,12 +1,12 @@
 //! `PaintChip`'s menu mark, the arrow after the well that is part of the chip, and its swatch size.
 
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_color_ui::ui::{Paint, PaintChip, PaintChipSize};
 use waraq_theme::Srgba;
 use waraq_ui::buttons::PopupMark;
 use waraq_ui::contract::{Bind, Role, Show as _};
 use waraq_ui::testing::{Fixture, trial};
-use std::cell::Cell;
-use std::rc::Rc;
 
 /// A click on the menu mark, past the well, opens the chip's popover, as a click on the well does.
 #[trial]

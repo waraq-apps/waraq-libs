@@ -20,14 +20,7 @@
 //! Small on purpose (`serde`, `serde_json`, `dirs`), so every app can depend on it. Nothing here
 //! panics on a bad file: a list that can't be read counts as the switch being off.
 
-#![deny(
-    clippy::unwrap_used,
-    clippy::expect_used,
-    clippy::panic,
-    clippy::unimplemented,
-    clippy::todo,
-    clippy::unreachable
-)]
+#![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable)]
 
 use std::path::{Path, PathBuf};
 
@@ -111,23 +104,15 @@ pub fn agents_dir() -> Option<PathBuf> {
 
 /// An id agents can type: 1 to [`MAX_ID_LEN`] of `a-z`, `0-9` and `-`.
 pub fn valid_id(id: &str) -> bool {
-    !id.is_empty()
-        && id.len() <= MAX_ID_LEN
-        && id
-            .bytes()
-            .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-')
+    !id.is_empty() && id.len() <= MAX_ID_LEN && id.bytes().all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-')
 }
 
 /// Parse an app list. Entries with a bad id, a relative command, too many arguments or a repeated
 /// id are left out with a reason in the second value, so one bad row does not hide the others.
 pub fn parse(bytes: &[u8]) -> Result<Found, String> {
-    let file: AppsFile =
-        serde_json::from_slice(bytes).map_err(|e| format!("{APPS_FILE} does not parse: {e}"))?;
+    let file: AppsFile = serde_json::from_slice(bytes).map_err(|e| format!("{APPS_FILE} does not parse: {e}"))?;
     if file.version != APPS_VERSION {
-        return Err(format!(
-            "{APPS_FILE} has version {}, this reads version {APPS_VERSION}",
-            file.version
-        ));
+        return Err(format!("{APPS_FILE} has version {}, this reads version {APPS_VERSION}", file.version));
     }
     let mut apps: Vec<AppEntry> = Vec::new();
     let mut skipped = Vec::new();
@@ -153,17 +138,8 @@ pub fn parse(bytes: &[u8]) -> Result<Found, String> {
             skipped.push(format!("`{}`: more than {MAX_ARGS} arguments", raw.id));
             continue;
         }
-        let name = if raw.name.trim().is_empty() {
-            known_name(&raw.id).unwrap_or(&raw.id).to_string()
-        } else {
-            raw.name.trim().to_string()
-        };
-        apps.push(AppEntry {
-            id: raw.id,
-            name,
-            command: raw.command,
-            args,
-        });
+        let name = if raw.name.trim().is_empty() { known_name(&raw.id).unwrap_or(&raw.id).to_string() } else { raw.name.trim().to_string() };
+        apps.push(AppEntry { id: raw.id, name, command: raw.command, args });
     }
     Ok((apps, skipped))
 }
@@ -180,10 +156,7 @@ pub fn load(dir: &Path) -> Result<Option<Found>, String> {
         return Err(format!("{}: not a regular file", path.display()));
     }
     if meta.len() > MAX_APPS_BYTES {
-        return Err(format!(
-            "{}: larger than {MAX_APPS_BYTES} bytes",
-            path.display()
-        ));
+        return Err(format!("{}: larger than {MAX_APPS_BYTES} bytes", path.display()));
     }
     let bytes = std::fs::read(&path).map_err(|e| format!("{}: {e}", path.display()))?;
     parse(&bytes).map(Some)
@@ -206,8 +179,7 @@ pub fn write(dir: &Path, apps: &[AppEntry]) -> Result<(), String> {
     std::fs::create_dir_all(dir).map_err(|e| format!("couldn't create {} ({e})", dir.display()))?;
     let path = dir.join(APPS_FILE);
     let tmp = dir.join(format!("{APPS_FILE}.{}.tmp", std::process::id()));
-    std::fs::write(&tmp, to_json(apps))
-        .map_err(|e| format!("couldn't write {} ({e})", tmp.display()))?;
+    std::fs::write(&tmp, to_json(apps)).map_err(|e| format!("couldn't write {} ({e})", tmp.display()))?;
     std::fs::rename(&tmp, &path).map_err(|e| {
         let _ = std::fs::remove_file(&tmp);
         format!("couldn't replace {} ({e})", path.display())
@@ -273,21 +245,9 @@ mod tests {
         assert!(skipped.is_empty(), "{skipped:?}");
         assert_eq!(read, apps);
         write(&sub, &apps[..1]).unwrap();
-        assert_eq!(
-            load(&sub).unwrap().unwrap().0,
-            apps[..1],
-            "replaced, not appended"
-        );
-        let leftovers: Vec<_> = std::fs::read_dir(&sub)
-            .unwrap()
-            .flatten()
-            .map(|e| e.file_name())
-            .collect();
-        assert_eq!(
-            leftovers,
-            [std::ffi::OsString::from(APPS_FILE)],
-            "no temporary file is left"
-        );
+        assert_eq!(load(&sub).unwrap().unwrap().0, apps[..1], "replaced, not appended");
+        let leftovers: Vec<_> = std::fs::read_dir(&sub).unwrap().flatten().map(|e| e.file_name()).collect();
+        assert_eq!(leftovers, [std::ffi::OsString::from(APPS_FILE)], "no temporary file is left");
         remove(&sub).unwrap();
         assert!(!switched_on_in(&sub));
     }
@@ -302,16 +262,10 @@ mod tests {
         write(dir.path(), &[entry("filmwaraq"), entry("photowaraq")]).unwrap();
         assert!(allowed_in(dir.path(), "photowaraq"));
         std::fs::write(dir.path().join(APPS_FILE), b"not json").unwrap();
-        assert!(
-            !allowed_in(dir.path(), "photowaraq"),
-            "a broken list counts as off"
-        );
+        assert!(!allowed_in(dir.path(), "photowaraq"), "a broken list counts as off");
         std::fs::remove_file(dir.path().join(APPS_FILE)).unwrap();
         std::fs::create_dir(dir.path().join(APPS_FILE)).unwrap();
-        assert!(
-            !allowed_in(dir.path(), "photowaraq"),
-            "a folder in its place counts as off"
-        );
+        assert!(!allowed_in(dir.path(), "photowaraq"), "a folder in its place counts as off");
     }
 
     #[test]
@@ -323,23 +277,14 @@ mod tests {
         std::fs::write(&file, b"not json").unwrap();
         assert!(!switched_on_in(dir.path()), "a broken list counts as off");
         std::fs::write(&file, br#"{"version":999,"apps":[]}"#).unwrap();
-        assert!(
-            !switched_on_in(dir.path()),
-            "a list of another version counts as off"
-        );
+        assert!(!switched_on_in(dir.path()), "a list of another version counts as off");
         std::fs::remove_file(&file).unwrap();
         std::fs::create_dir(&file).unwrap();
-        assert!(
-            !switched_on_in(dir.path()),
-            "a folder in its place counts as off"
-        );
+        assert!(!switched_on_in(dir.path()), "a folder in its place counts as off");
     }
 
     fn abs(name: &str) -> String {
-        std::env::temp_dir()
-            .join(name)
-            .to_string_lossy()
-            .replace('\\', "/")
+        std::env::temp_dir().join(name).to_string_lossy().replace('\\', "/")
     }
 
     #[test]
@@ -357,10 +302,7 @@ mod tests {
 
     #[test]
     fn missing_args_default_to_mcp_and_missing_name_to_the_known_one() {
-        let json = format!(
-            r#"{{"version":1,"apps":[{{"id":"wordwaraq","command":"{}"}}]}}"#,
-            abs("wordwaraq-cli")
-        );
+        let json = format!(r#"{{"version":1,"apps":[{{"id":"wordwaraq","command":"{}"}}]}}"#, abs("wordwaraq-cli"));
         let (apps, _) = parse(json.as_bytes()).unwrap();
         assert_eq!(apps[0].args, vec!["mcp"]);
         assert_eq!(apps[0].name, "WordWaraq");
@@ -391,9 +333,7 @@ mod tests {
     #[test]
     fn the_list_is_capped() {
         let ok = abs("x-cli");
-        let rows: Vec<String> = (0..MAX_APPS + 5)
-            .map(|i| format!(r#"{{"id":"app{i}","command":"{ok}"}}"#))
-            .collect();
+        let rows: Vec<String> = (0..MAX_APPS + 5).map(|i| format!(r#"{{"id":"app{i}","command":"{ok}"}}"#)).collect();
         let json = format!(r#"{{"version":1,"apps":[{}]}}"#, rows.join(","));
         let (apps, skipped) = parse(json.as_bytes()).unwrap();
         assert_eq!(apps.len(), MAX_APPS);

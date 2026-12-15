@@ -13,10 +13,10 @@ use crate::pickers::Select;
 use crate::runtime::commands::EditCommands;
 use crate::testing::{Drive, Fixture, StoryData, StoryOutput, story};
 use crate::text::NumberField;
+use egui::{Key, Modifiers, Pos2, Rect, Ui};
 use waraq_behavior::kurbo::{Point, Size};
 use waraq_behavior::{CanvasView, IconId};
 use waraq_theme::variant::Tone;
-use egui::{Key, Modifiers, Pos2, Rect, Ui};
 
 /// A width that holds the first items of `items` and not the rest.
 const NARROW: f32 = 80.0;

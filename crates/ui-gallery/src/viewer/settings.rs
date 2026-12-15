@@ -4,10 +4,10 @@ use super::appearance::{CONTRASTS, DENSITIES, DIRECTIONS, MODES, MOTIONS, SCALES
 use super::catalog::Catalog;
 use super::layout;
 use super::state::{Preview, Viewer, Workspace};
-use waraq_settings::Settings;
-use waraq_ui::runtime::env::RootEnv;
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, HashMap};
+use waraq_settings::Settings;
+use waraq_ui::runtime::env::RootEnv;
 
 /// The viewer's saved state. Choices are saved by name; a name this build does not know falls back to the default
 /// of its field, and a layout it cannot read to the default layout, without costing the other fields.

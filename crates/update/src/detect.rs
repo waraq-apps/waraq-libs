@@ -343,7 +343,7 @@ pub mod linux {
         if let Some(list) = crate::process::capture_flatpak(&["list", "--app", &arch, "--columns=application,version,origin,installation"], t) {
             let mut flatpaks = packages::parse_flatpak_list_with_origin(&list);
             // Bundles built from a release tarball often list no version: ask Flatpak directly.
-            for (id, version, _, installation) in flatpaks.iter_mut().filter(|(id, v, _, _)| v.is_empty() && id.starts_with("ai.storyteller.")) {
+            for (id, version, _, installation) in flatpaks.iter_mut().filter(|(id, v, _, _)| v.is_empty() && id.starts_with("com.waraqapps.")) {
                 let custom_scope;
                 let scope_arg = match installation.as_deref() {
                     Some("user") => vec!["--user"],
@@ -548,7 +548,7 @@ mod linux_tests {
             })
         };
         assert!(ours("photowaraq"));
-        assert!(ours("ai.storyteller.photowaraq"));
+        assert!(ours("com.waraqapps.photowaraq"));
         assert!(!ours("unrelated-package"));
     }
 
@@ -825,7 +825,7 @@ mod tests {
         crate::packages::Package {
             manager,
             name: match manager {
-                InstallSource::Flatpak => "ai.storyteller.photowaraq".to_string(),
+                InstallSource::Flatpak => "com.waraqapps.photowaraq".to_string(),
                 _ => "photowaraq".to_string(),
             },
             version: "0.6.2".into(),
@@ -859,7 +859,7 @@ mod tests {
             let found = linux::detect(app, &snapshot).expect("the injected Flatpak is installed");
             assert_eq!(found.source, InstallSource::Flatpak);
             assert!(found.externally_managed, "{installation:?}");
-            assert_eq!(found.location, "ai.storyteller.photowaraq");
+            assert_eq!(found.location, "com.waraqapps.photowaraq");
             assert_eq!(found.origin.as_deref(), Some("flathub"));
             assert_eq!(found.installation.as_deref(), installation);
         }

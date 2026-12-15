@@ -407,7 +407,7 @@ fn can_pacman() -> bool {
 }
 
 /// Whether a pacman install is the release's own Arch package rather than an AUR build. The
-/// release names it by the bundle id (`ai.storyteller.<app>`), which no AUR package uses
+/// release names it by the bundle id (`com.waraqapps.<app>`), which no AUR package uses
 /// (they are `<app>`, `<app>-bin` and `<app>-git`), so an AUR helper never mistakes it
 /// for one of its own and rebuilds it from source.
 pub fn is_release_arch_package(app: &App, installed: &Installed) -> bool {
@@ -3101,7 +3101,7 @@ mod tests {
         let tree_style = dir.path().join("tree.tar.gz");
         tarball(
             &tree_style,
-            &["wordwaraq-0.3.0-freebsd-x86_64/bin/wordwaraq", "wordwaraq-0.3.0-freebsd-x86_64/share/applications/ai.storyteller.wordwaraq.desktop"],
+            &["wordwaraq-0.3.0-freebsd-x86_64/bin/wordwaraq", "wordwaraq-0.3.0-freebsd-x86_64/share/applications/com.waraqapps.wordwaraq.desktop"],
         );
         let flat_style = dir.path().join("flat.tar.gz");
         tarball(
@@ -3110,15 +3110,15 @@ mod tests {
                 "wordwaraq-0.3.0-freebsd-x86_64/wordwaraq",
                 "wordwaraq-0.3.0-freebsd-x86_64/wordwaraq-cli",
                 "wordwaraq-0.3.0-freebsd-x86_64/README.md",
-                "wordwaraq-0.3.0-freebsd-x86_64/ai.storyteller.wordwaraq.desktop",
-                "wordwaraq-0.3.0-freebsd-x86_64/ai.storyteller.wordwaraq.png",
+                "wordwaraq-0.3.0-freebsd-x86_64/com.waraqapps.wordwaraq.desktop",
+                "wordwaraq-0.3.0-freebsd-x86_64/com.waraqapps.wordwaraq.png",
             ],
         );
         for file in [tree_style, flat_style] {
             let root = tree::unpack(app, &file, &dir.path().join("staging")).unwrap();
             let files = tree::files(&root).unwrap();
             assert!(files.contains(&PathBuf::from("bin/wordwaraq")), "{files:?}");
-            assert!(files.contains(&PathBuf::from("share/applications/ai.storyteller.wordwaraq.desktop")), "{files:?}");
+            assert!(files.contains(&PathBuf::from("share/applications/com.waraqapps.wordwaraq.desktop")), "{files:?}");
             assert!(!files.iter().any(|f| f.ends_with("README.md")), "{files:?}");
         }
         let bad = dir.path().join("bad.tar.gz");
@@ -3201,7 +3201,7 @@ mod tests {
             &[
                 "wordwaraq-0.3.0-linux-x86_64/bin/wordwaraq",
                 "wordwaraq-0.3.0-linux-x86_64/bin/wordwaraq-cli",
-                "wordwaraq-0.3.0-linux-x86_64/share/applications/ai.storyteller.wordwaraq.desktop",
+                "wordwaraq-0.3.0-linux-x86_64/share/applications/com.waraqapps.wordwaraq.desktop",
             ],
         );
 
@@ -3209,7 +3209,7 @@ mod tests {
         let root = paths.apps().join("wordwaraq");
         assert_eq!(bin, root.join("bin").join("wordwaraq"));
         assert!(bin.is_file(), "the app's binary wasn't unpacked");
-        assert!(root.join("share/applications/ai.storyteller.wordwaraq.desktop").is_file(), "share/ wasn't unpacked");
+        assert!(root.join("share/applications/com.waraqapps.wordwaraq.desktop").is_file(), "share/ wasn't unpacked");
         assert!(!paths.cache.join("wordwaraq.new").exists(), "the staging folder was left behind");
 
         // The app's own home sits beside the tree, and an update keeps it.
@@ -3263,7 +3263,7 @@ mod tests {
         reg.set_size(2);
         reg.set_mode(0o644);
         reg.set_cksum();
-        b.append_data(&mut reg, "wordwaraq-0.3.0-linux-x86_64/share/applications/ai.storyteller.wordwaraq.desktop", &b"hi"[..]).unwrap();
+        b.append_data(&mut reg, "wordwaraq-0.3.0-linux-x86_64/share/applications/com.waraqapps.wordwaraq.desktop", &b"hi"[..]).unwrap();
         b.into_inner().unwrap().finish().unwrap();
         drop(std::io::stdout().flush());
 
@@ -3425,9 +3425,9 @@ mod tests {
     }
 
     #[cfg(target_os = "linux")]
-    const FLATPAK_ID: &str = "ai.storyteller.soundwaraq";
+    const FLATPAK_ID: &str = "com.waraqapps.soundwaraq";
     #[cfg(target_os = "linux")]
-    const ALREADY_THERE: &str = "ai.storyteller.soundwaraq already installed";
+    const ALREADY_THERE: &str = "com.waraqapps.soundwaraq already installed";
     #[cfg(target_os = "linux")]
     const INSTALL_CALL: &str = "install --user -y --noninteractive --reinstall --bundle /x.flatpak";
 
@@ -3531,7 +3531,7 @@ esac
         assert_eq!((result, calls), (Ok(()), vec![INSTALL_CALL.to_string()]));
 
         // Anything else is still a failure: a broken bundle, or one holding another app.
-        for why in ["Invalid checksum", "ai.storyteller.photowaraq already installed"] {
+        for why in ["Invalid checksum", "com.waraqapps.photowaraq already installed"] {
             let (result, calls) = with_fake_flatpak("1.14.6", 1, why, 0, |root| update_bundle(root, false));
             assert_eq!(result, Err(format!("Flatpak couldn't install the bundle: Failed to install bundle: {why}")));
             assert_eq!(calls, [INSTALL_CALL]);
@@ -3547,7 +3547,7 @@ esac
         // A bundle Flatpak can't use, or one for another app, keeps the installed copy.
         assert!(!linux::already_installed(&failed("Can't change remote during bundle install"), id));
         assert!(!linux::already_installed(&failed("Invalid checksum of length 0 expected 32"), id));
-        assert!(!linux::already_installed(&failed("ai.storyteller.photowaraq already installed"), id));
+        assert!(!linux::already_installed(&failed("com.waraqapps.photowaraq already installed"), id));
     }
 
     #[cfg(target_os = "linux")]
@@ -3569,8 +3569,8 @@ esac
         let app = &wordwaraq;
         let root = tempfile::tempdir().unwrap();
         let data = root.path().join("share");
-        let desktop = data.join("applications/ai.storyteller.wordwaraq.desktop");
-        let icon = data.join("icons/hicolor/128x128/apps/ai.storyteller.wordwaraq.png");
+        let desktop = data.join("applications/com.waraqapps.wordwaraq.desktop");
+        let icon = data.join("icons/hicolor/128x128/apps/com.waraqapps.wordwaraq.png");
         let old = root.path().join("My Apps/wordwaraq-0.2.0-linux-x86_64.AppImage");
         let new = root.path().join("My Apps/wordwaraq-0.3.0-linux-x86_64.AppImage");
         std::fs::create_dir_all(new.parent().unwrap()).unwrap();
@@ -3581,7 +3581,7 @@ esac
         assert_eq!(files, [icon.clone(), desktop.clone()]);
         let text = std::fs::read_to_string(&desktop).unwrap();
         assert!(text.contains("Exec=\"") && text.contains("My Apps/wordwaraq-0.3.0-linux-x86_64.AppImage\" %F\n"), "{text}");
-        assert!(text.contains("Icon=ai.storyteller.wordwaraq\n"));
+        assert!(text.contains("Icon=com.waraqapps.wordwaraq\n"));
         assert!(std::fs::read(&icon).unwrap().starts_with(b"\x89PNG"));
         let rec = record("0.3.0", PackageKind::AppImage, new.clone(), files, false);
 
@@ -3671,11 +3671,11 @@ esac
             installation: None,
         };
         let app = crate::App::by_id("wordwaraq").unwrap();
-        assert!(is_release_arch_package(app, &pacman("ai.storyteller.wordwaraq")));
+        assert!(is_release_arch_package(app, &pacman("com.waraqapps.wordwaraq")));
         for aur in ["wordwaraq", "wordwaraq-bin", "wordwaraq-git"] {
             assert!(!is_release_arch_package(app, &pacman(aur)), "{aur}");
         }
-        assert_eq!(managed_elsewhere_with(app, &pacman("ai.storyteller.wordwaraq"), false, |_| None), None);
+        assert_eq!(managed_elsewhere_with(app, &pacman("com.waraqapps.wordwaraq"), false, |_| None), None);
         assert_eq!(managed_elsewhere_with(app, &pacman("wordwaraq-bin"), true, |_| None), None);
     }
 
@@ -3725,7 +3725,7 @@ esac
             installation: None,
         };
         let app = crate::App::by_id("filmwaraq").unwrap();
-        let installed = pacman("ai.storyteller.filmwaraq");
+        let installed = pacman("com.waraqapps.filmwaraq");
         assert_eq!(managed_elsewhere_with(app, &installed, false, |_| None), None);
         assert_eq!(choose_kinds_with(app, Some(&installed), None, &[], &[], true), vec![PackageKind::ArchPkg]);
         assert_eq!(choose_kinds_with(app, Some(&installed), None, &[], &[PackageKind::ArchPkg], false), vec![PackageKind::ArchPkg]);
@@ -3737,8 +3737,8 @@ esac
         let flatpark_installed = Installed {
             version: version::parse("0.19.0"),
             source: InstallSource::Flatpak,
-            location: "ai.storyteller.photowaraq".into(),
-            package: Some("ai.storyteller.photowaraq".into()),
+            location: "com.waraqapps.photowaraq".into(),
+            package: Some("com.waraqapps.photowaraq".into()),
             externally_managed: true,
             origin: Some("flatpark".into()),
             installation: Some("user".into()),
@@ -3748,7 +3748,7 @@ esac
         let hint = managed_elsewhere_with(app, &flatpark_installed, false, |_| None);
         assert_eq!(
             hint.as_deref(),
-            Some("PhotoWaraq was installed from a Flatpak repository. Update it with flatpak update --user ai.storyteller.photowaraq")
+            Some("PhotoWaraq was installed from a Flatpak repository. Update it with flatpak update --user com.waraqapps.photowaraq")
         );
         // During uninstall, managed_elsewhere returns None so it can be removed
         assert_eq!(managed_elsewhere_with(app, &flatpark_installed, true, |_| None), None);
@@ -3757,8 +3757,8 @@ esac
         let former_installed = Installed {
             version: version::parse("0.19.0"),
             source: InstallSource::Flatpak,
-            location: "ai.storyteller.photowaraq-old".into(),
-            package: Some("ai.storyteller.photowaraq-old".into()),
+            location: "com.waraqapps.photowaraq-old".into(),
+            package: Some("com.waraqapps.photowaraq-old".into()),
             externally_managed: true,
             origin: Some("flatpark".into()),
             installation: Some("system".into()),
@@ -3766,14 +3766,14 @@ esac
         let hint_former = managed_elsewhere_with(app, &former_installed, false, |_| None);
         assert_eq!(
             hint_former.as_deref(),
-            Some("PhotoWaraq was installed from a Flatpak repository. Update it with flatpak update --system ai.storyteller.photowaraq-old")
+            Some("PhotoWaraq was installed from a Flatpak repository. Update it with flatpak update --system com.waraqapps.photowaraq-old")
         );
 
         let bundle_installed = Installed {
             version: version::parse("0.19.0"),
             source: InstallSource::Flatpak,
-            location: "ai.storyteller.photowaraq".into(),
-            package: Some("ai.storyteller.photowaraq".into()),
+            location: "com.waraqapps.photowaraq".into(),
+            package: Some("com.waraqapps.photowaraq".into()),
             externally_managed: false,
             origin: Some("photowaraq-origin".into()),
             installation: Some("user".into()),
@@ -3791,15 +3791,15 @@ esac
         let installed = Installed {
             version: version::parse("0.19.0"),
             source: InstallSource::Flatpak,
-            location: "ai.storyteller.photowaraq".into(),
-            package: Some("ai.storyteller.photowaraq".into()),
+            location: "com.waraqapps.photowaraq".into(),
+            package: Some("com.waraqapps.photowaraq".into()),
             externally_managed: true,
             origin: Some("flatpark".into()),
             installation: Some("work".into()),
         };
         assert_eq!(
             managed_elsewhere_with(app, &installed, false, |_| None).as_deref(),
-            Some("PhotoWaraq was installed from a Flatpak repository. Update it with flatpak update --installation=work ai.storyteller.photowaraq")
+            Some("PhotoWaraq was installed from a Flatpak repository. Update it with flatpak update --installation=work com.waraqapps.photowaraq")
         );
     }
 
@@ -3836,7 +3836,7 @@ esac
         let error = install(app, &release, &asset, PackageKind::Flatpak, Some(&installed), None, &mut job).unwrap_err();
         assert_eq!(
             error,
-            "PhotoWaraq was installed from a Flatpak repository. Update it with flatpak update --installation=work ai.storyteller.photowaraq"
+            "PhotoWaraq was installed from a Flatpak repository. Update it with flatpak update --installation=work com.waraqapps.photowaraq"
         );
         assert!(phases.is_empty(), "the bundle installer started for a Flatpak the user manages");
         assert!(!paths.cache.exists(), "the refusal must come before anything is downloaded");
@@ -3878,7 +3878,7 @@ exit 0
                     .env("PATH", &path)
                     .env_remove("FLATPAK_ID");
                 if sandboxed {
-                    cmd.env("FLATPAK_ID", "ai.storyteller.photowaraq");
+                    cmd.env("FLATPAK_ID", "com.waraqapps.photowaraq");
                 }
                 let status = cmd.status().unwrap();
                 assert!(status.success(), "the sandboxed={sandboxed} run failed");
@@ -3921,7 +3921,7 @@ exit 0
         let stop = Stop::default();
         stop.cancel();
         let mut phase = |_| ();
-        assert_eq!(linux::update_flatpak_app(app, "ai.storyteller.photowaraq", Some("user"), &stop, &mut phase), Err(CANCELLED.into()));
+        assert_eq!(linux::update_flatpak_app(app, "com.waraqapps.photowaraq", Some("user"), &stop, &mut phase), Err(CANCELLED.into()));
     }
 
     #[test]
@@ -3933,7 +3933,7 @@ exit 0
         let app = crate::App::by_id("photowaraq").unwrap();
         let mut phase = |_| ();
         // A paused job starts no further command.
-        assert_eq!(linux::update_flatpak_app(app, "ai.storyteller.photowaraq", Some("user"), &stop, &mut phase), Err(crate::protocol::PAUSED.into()));
+        assert_eq!(linux::update_flatpak_app(app, "com.waraqapps.photowaraq", Some("user"), &stop, &mut phase), Err(crate::protocol::PAUSED.into()));
         stop.cancel();
         assert_eq!(kill_on_cancel(&stop)(), Err(CANCELLED.into()));
     }
@@ -4329,7 +4329,7 @@ exit 0
                 contents.join("Info.plist"),
                 format!(
                     "<?xml version=\"1.0\" encoding=\"UTF-8\"?><plist version=\"1.0\"><dict>\
-                     <key>CFBundleIdentifier</key><string>ai.storyteller.photowaraq</string>\
+                     <key>CFBundleIdentifier</key><string>com.waraqapps.photowaraq</string>\
                      <key>CFBundleExecutable</key><string>PhotoWaraq</string>\
                      <key>CFBundleShortVersionString</key><string>{version}</string></dict></plist>"
                 ),
@@ -4415,7 +4415,7 @@ exit 0
             let dir = tempfile::tempdir().unwrap();
             let placed = bundle(dir.path(), "0.5.0");
             let plist = placed.join("Contents/Info.plist");
-            let unrelated = std::fs::read_to_string(&plist).unwrap().replace("ai.storyteller.photowaraq", "com.example.other");
+            let unrelated = std::fs::read_to_string(&plist).unwrap().replace("com.waraqapps.photowaraq", "com.example.other");
             std::fs::write(&plist, &unrelated).unwrap();
             let image = dmg(dir.path(), "0.6.0");
             let expect = Expect { team: None, version: None, quit_first: false };

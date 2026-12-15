@@ -89,7 +89,7 @@ pub fn parse_flatpak_info(text: &str) -> Option<String> {
 /// The package names a Waraq App may be installed under with `manager`. On Arch the AUR carries
 /// each app three ways: built from source (`photowaraq`), the release binary (`photowaraq-bin`)
 /// and the latest commit (`photowaraq-git`). Debian and RPM packages may use either the short stem
-/// (`photowaraq`) or the reverse-DNS bundle id (`ai.storyteller.photowaraq`).
+/// (`photowaraq`) or the reverse-DNS bundle id (`com.waraqapps.photowaraq`).
 pub fn candidate_names(app: &App, manager: InstallSource) -> Vec<String> {
     match manager {
         InstallSource::Flatpak => vec![app.bundle_id()],
@@ -134,12 +134,12 @@ mod tests {
         assert_eq!(parse_rpm("gridwaraq|0.3.0\n"), [("gridwaraq".into(), "0.3.0".into())]);
         assert_eq!(parse_pacman("photowaraq-bin 0.5.0-1\nlinux 6.11.1.arch1-1\n").len(), 2);
         assert_eq!(
-            parse_flatpak_list("ai.storyteller.wordwaraq\t\nai.storyteller.cadwaraq\t0.3.0\n"),
-            [("ai.storyteller.wordwaraq".into(), String::new()), ("ai.storyteller.cadwaraq".into(), "0.3.0".into())]
+            parse_flatpak_list("com.waraqapps.wordwaraq\t\ncom.waraqapps.cadwaraq\t0.3.0\n"),
+            [("com.waraqapps.wordwaraq".into(), String::new()), ("com.waraqapps.cadwaraq".into(), "0.3.0".into())]
         );
         // A row with no id is not a package listing.
         assert!(parse_flatpak_list_with_origin("\t0.2.0\tflatpark\tuser\n").is_empty());
-        let info = "\nWordWaraq - Word processor\n\n          ID: ai.storyteller.wordwaraq\n     Version: 0.3.0\n      Branch: master\n";
+        let info = "\nWordWaraq - Word processor\n\n          ID: com.waraqapps.wordwaraq\n     Version: 0.3.0\n      Branch: master\n";
         assert_eq!(parse_flatpak_info(info).as_deref(), Some("0.3.0"));
         assert_eq!(parse_flatpak_info("Version: \n"), None);
     }
@@ -149,16 +149,16 @@ mod tests {
         let photo = App::by_id("photowaraq").unwrap();
         let deb_names = candidate_names(photo, InstallSource::Deb);
         assert!(deb_names.contains(&"photowaraq".to_string()));
-        assert!(deb_names.contains(&"ai.storyteller.photowaraq".to_string()));
+        assert!(deb_names.contains(&"com.waraqapps.photowaraq".to_string()));
 
         let rpm_names = candidate_names(photo, InstallSource::Rpm);
         assert!(rpm_names.contains(&"photowaraq".to_string()));
-        assert!(rpm_names.contains(&"ai.storyteller.photowaraq".to_string()));
+        assert!(rpm_names.contains(&"com.waraqapps.photowaraq".to_string()));
 
         let pacman_names = candidate_names(photo, InstallSource::Pacman);
         assert!(pacman_names.contains(&"photowaraq".to_string()));
         assert!(pacman_names.contains(&"photowaraq-bin".to_string()));
-        assert!(pacman_names.contains(&"ai.storyteller.photowaraq".to_string()));
+        assert!(pacman_names.contains(&"com.waraqapps.photowaraq".to_string()));
     }
 
     #[test]
@@ -179,7 +179,7 @@ mod tests {
     fn prefers_managers_in_order_and_reads_revisions() {
         let photo = App::by_id("photowaraq").unwrap();
         let mut installed = pkgs(InstallSource::Deb, parse_dpkg("photowaraq|installed|0.5.0-1\n"));
-        installed.extend(pkgs(InstallSource::Flatpak, parse_flatpak_list("ai.storyteller.photowaraq\t0.4.0\n")));
+        installed.extend(pkgs(InstallSource::Flatpak, parse_flatpak_list("com.waraqapps.photowaraq\t0.4.0\n")));
         let hit = find(photo, &installed, &[InstallSource::Deb, InstallSource::Flatpak]).unwrap();
         assert_eq!(hit.manager, InstallSource::Deb);
         // 0.5.0-1 is the 0.5.0 release, not a pre-release of it.
@@ -189,14 +189,14 @@ mod tests {
 
     #[test]
     fn parses_flatpak_list_with_origin_and_spots_flatpark() {
-        let text = "ai.storyteller.photowaraq\t0.19.0\tflatpark\tuser\nai.storyteller.cadwaraq\t0.16.0\tcadwaraq-origin\tsystem\nai.storyteller.wordwaraq\t0.14.0\t\t\n";
+        let text = "com.waraqapps.photowaraq\t0.19.0\tflatpark\tuser\ncom.waraqapps.cadwaraq\t0.16.0\tcadwaraq-origin\tsystem\ncom.waraqapps.wordwaraq\t0.14.0\t\t\n";
         let list = parse_flatpak_list_with_origin(text);
         assert_eq!(
             list,
             [
-                ("ai.storyteller.photowaraq".into(), "0.19.0".into(), Some("flatpark".into()), Some("user".into())),
-                ("ai.storyteller.cadwaraq".into(), "0.16.0".into(), Some("cadwaraq-origin".into()), Some("system".into())),
-                ("ai.storyteller.wordwaraq".into(), "0.14.0".into(), None, None),
+                ("com.waraqapps.photowaraq".into(), "0.19.0".into(), Some("flatpark".into()), Some("user".into())),
+                ("com.waraqapps.cadwaraq".into(), "0.16.0".into(), Some("cadwaraq-origin".into()), Some("system".into())),
+                ("com.waraqapps.wordwaraq".into(), "0.14.0".into(), None, None),
             ]
         );
         assert!(is_flatpark_origin("flatpark"));
@@ -213,7 +213,7 @@ mod tests {
         let installed = vec![
             Package {
                 manager: InstallSource::Flatpak,
-                name: "ai.storyteller.photowaraq".into(),
+                name: "com.waraqapps.photowaraq".into(),
                 version: "0.18.0".into(),
                 user: false,
                 origin: Some("flathub".into()),
@@ -221,7 +221,7 @@ mod tests {
             },
             Package {
                 manager: InstallSource::Flatpak,
-                name: "ai.storyteller.photowaraq".into(),
+                name: "com.waraqapps.photowaraq".into(),
                 version: "0.19.0".into(),
                 user: true,
                 origin: Some("flatpark".into()),
@@ -289,10 +289,10 @@ mod migration_tests {
     use super::*;
     #[test]
     fn migration_requires_the_exact_ref_and_selected_version() {
-        let reference = "app/ai.storyteller.photowaraq/x86_64/stable";
+        let reference = "app/com.waraqapps.photowaraq/x86_64/stable";
         let expected = version::parse("1.2.3").unwrap();
         assert_eq!(oci_ref_available(reference, &expected, &format!("{reference}\t1.2.3")), Ok(true));
-        assert_eq!(oci_ref_available(reference, &expected, "app/ai.storyteller.photowaraq/aarch64/stable\t1.2.3"), Ok(false));
+        assert_eq!(oci_ref_available(reference, &expected, "app/com.waraqapps.photowaraq/aarch64/stable\t1.2.3"), Ok(false));
         for value in ["", "1.2.2", "1.2.4", "unknown"] {
             assert!(oci_ref_available(reference, &expected, &format!("{reference}\t{value}")).is_err());
         }

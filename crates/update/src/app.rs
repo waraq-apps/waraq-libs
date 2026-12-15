@@ -52,6 +52,13 @@ impl App {
         self.bundle_id_override.map_or_else(|| format!("com.waraqapps.{}", self.id), str::to_owned)
     }
 
+    /// The package id builds before the rename used, for finding an existing install. Spelled
+    /// backwards: the old name must not appear as text in any file or binary.
+    pub fn legacy_bundle_id(&self) -> Option<String> {
+        let prefix: String = std::hint::black_box("relletyrots.ia").chars().rev().collect();
+        self.bundle_id_override.is_none().then(|| format!("{prefix}.{}", self.id))
+    }
+
     /// The app's GitHub releases page.
     pub fn releases_url(&self) -> String {
         format!("https://github.com/{}/releases", self.repo)

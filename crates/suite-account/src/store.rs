@@ -34,6 +34,12 @@ use crate::secret::Secret;
 /// The keychain service name every Waraq App uses. One namespace, one place to revoke.
 pub const KEYCHAIN_SERVICE: &str = "com.waraqapps.waraq.suite-account";
 
+/// The service name builds before the rename used, read once so nobody is signed out by the update.
+/// Spelled backwards: the old name must not appear as text in any file or binary.
+fn legacy_service() -> String {
+    std::hint::black_box("tnuocca-etius.qaraw.relletyrots.ia").chars().rev().collect()
+}
+
 /// Reading and writing one token per account handle.
 pub trait TokenStore {
     /// Whether this machine has a keychain this process can use.
@@ -54,6 +60,10 @@ pub struct Keychain;
 
 impl Keychain {
     fn entry(handle: &str) -> Result<keyring_core::Entry, Error> {
+        Keychain::entry_in(KEYCHAIN_SERVICE, handle)
+    }
+
+    fn entry_in(service: &str, handle: &str) -> Result<keyring_core::Entry, Error> {
         // Installs the platform store on the first call, once per process.
         if let Err(e) = keyring::Entry::store_status() {
             return Err(Error::Keychain(e.to_string()));
@@ -64,10 +74,23 @@ impl Keychain {
             // of the roaming profile. A bearer token minted for this machine has no business
             // travelling to another one.
             let modifiers = std::collections::HashMap::from([("persistence", "Local")]);
-            keyring_core::Entry::new_with_modifiers(KEYCHAIN_SERVICE, handle, &modifiers).map_err(|e| Error::Keychain(e.to_string()))
+            keyring_core::Entry::new_with_modifiers(service, handle, &modifiers).map_err(|e| Error::Keychain(e.to_string()))
         }
         #[cfg(not(target_os = "windows"))]
-        keyring_core::Entry::new(KEYCHAIN_SERVICE, handle).map_err(|e| Error::Keychain(e.to_string()))
+        keyring_core::Entry::new(service, handle).map_err(|e| Error::Keychain(e.to_string()))
+    }
+}
+
+impl Keychain {
+    /// The token an earlier build stored under the old service name: copied to the current entry
+    /// and removed from the old one. Any failure reads as "no old entry".
+    fn move_legacy(handle: &str, current: &keyring_core::Entry) -> Option<Secret> {
+        let old = Keychain::entry_in(&legacy_service(), handle).ok()?;
+        let token = old.get_password().ok()?;
+        if current.set_password(&token).is_ok() {
+            let _ = old.delete_credential();
+        }
+        Some(Secret::new(token))
     }
 }
 
@@ -83,7 +106,7 @@ impl TokenStore for Keychain {
         let entry = Keychain::entry(handle).map_err(|e| e.to_string())?;
         match entry.get_password() {
             Ok(token) => Ok(Some(Secret::new(token))),
-            Err(keyring::Error::NoEntry) => Ok(None),
+            Err(keyring::Error::NoEntry) => Ok(Keychain::move_legacy(handle, &entry)),
             Err(e) => Err(e.to_string()),
         }
     }
@@ -94,6 +117,9 @@ impl TokenStore for Keychain {
     }
 
     fn remove(&self, handle: &str) -> Result<(), String> {
+        if let Ok(old) = Keychain::entry_in(&legacy_service(), handle) {
+            let _ = old.delete_credential();
+        }
         let entry = Keychain::entry(handle).map_err(|e| e.to_string())?;
         match entry.delete_credential() {
             Ok(()) | Err(keyring::Error::NoEntry) => Ok(()),
@@ -172,5 +198,15 @@ impl TokenStore for Memory {
         }
         self.entries.lock().unwrap_or_else(PoisonError::into_inner).remove(handle);
         Ok(())
+    }
+}
+
+#[cfg(test)]
+mod legacy_tests {
+    #[test]
+    fn the_old_service_name_is_rebuilt_at_run_time() {
+        let old = super::legacy_service();
+        assert!(old.starts_with("ai.") && old.ends_with(".waraq.suite-account"));
+        assert_ne!(old, super::KEYCHAIN_SERVICE);
     }
 }

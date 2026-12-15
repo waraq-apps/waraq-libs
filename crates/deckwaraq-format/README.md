@@ -2,7 +2,7 @@
 
 The DeckWaraq `.deckwaraq` package. A file is a ZIP that holds, in this order:
 
-- `mimetype`, stored: `application/vnd.storyteller.deckwaraq+zip`. Files from before the
+- `mimetype`, stored: `application/vnd.waraqapps.deckwaraq+zip`. Files from before the
   SlideWaraq rename carry the legacy type, and `sniff` accepts both.
 - `presentation.json`, deflated: `{"format":"deckwaraq","version":1,"generator":…,"presentation":…}`.
   It is compact JSON, and non-finite numbers are written as `0` (`Finite`).

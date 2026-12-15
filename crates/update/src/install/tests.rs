@@ -180,7 +180,7 @@ fn a_tarball_binary_that_is_a_symlink_out_of_the_tree_is_refused() {
     reg.set_size(2);
     reg.set_mode(0o644);
     reg.set_cksum();
-    b.append_data(&mut reg, "wordwaraq-0.3.0-linux-x86_64/share/applications/ai.storyteller.wordwaraq.desktop", &b"hi"[..]).unwrap();
+    b.append_data(&mut reg, "wordwaraq-0.3.0-linux-x86_64/share/applications/com.waraqapps.wordwaraq.desktop", &b"hi"[..]).unwrap();
     b.into_inner().unwrap().finish().unwrap();
 
     let result = linux::install_tree(app, &file, &paths);
@@ -195,9 +195,9 @@ fn a_tarball_binary_that_is_a_symlink_out_of_the_tree_is_refused() {
 }
 
 #[cfg(target_os = "linux")]
-const FLATPAK_ID: &str = "ai.storyteller.soundwaraq";
+const FLATPAK_ID: &str = "com.waraqapps.soundwaraq";
 #[cfg(target_os = "linux")]
-const ALREADY_THERE: &str = "ai.storyteller.soundwaraq already installed";
+const ALREADY_THERE: &str = "com.waraqapps.soundwaraq already installed";
 #[cfg(target_os = "linux")]
 const INSTALL_CALL: &str = "install --user -y --noninteractive --reinstall --bundle /x.flatpak";
 
@@ -257,7 +257,7 @@ fn a_self_update_never_uninstalls_the_app_it_runs_from() {
     assert_eq!((result, calls), (Ok(()), vec![INSTALL_CALL.to_string()]));
 
     // Anything else is still a failure: a broken bundle, or one holding another app.
-    for why in ["Invalid checksum", "ai.storyteller.photowaraq already installed"] {
+    for why in ["Invalid checksum", "com.waraqapps.photowaraq already installed"] {
         let (result, calls) = with_fake_flatpak("1.14.6", 1, why, 0, |root| update_bundle(root, false));
         assert_eq!(result, Err(format!("Flatpak couldn't install the bundle: Failed to install bundle: {why}")));
         assert_eq!(calls, [INSTALL_CALL]);
@@ -270,8 +270,8 @@ fn flatpark_flatpaks_are_externally_managed_and_not_updated_via_bundle() {
     let flatpark_installed = Installed {
         version: version::parse("0.19.0"),
         source: InstallSource::Flatpak,
-        location: "ai.storyteller.photowaraq".into(),
-        package: Some("ai.storyteller.photowaraq".into()),
+        location: "com.waraqapps.photowaraq".into(),
+        package: Some("com.waraqapps.photowaraq".into()),
         externally_managed: true,
         origin: Some("flatpark".into()),
         installation: Some("user".into()),
@@ -281,7 +281,7 @@ fn flatpark_flatpaks_are_externally_managed_and_not_updated_via_bundle() {
     let hint = managed_elsewhere_with(app, &flatpark_installed, false, |_| None);
     assert_eq!(
         hint.as_deref(),
-        Some("PhotoWaraq was installed from a Flatpak repository. Update it with flatpak update --user ai.storyteller.photowaraq")
+        Some("PhotoWaraq was installed from a Flatpak repository. Update it with flatpak update --user com.waraqapps.photowaraq")
     );
     // During uninstall, managed_elsewhere returns None so it can be removed
     assert_eq!(managed_elsewhere_with(app, &flatpark_installed, true, |_| None), None);
@@ -290,8 +290,8 @@ fn flatpark_flatpaks_are_externally_managed_and_not_updated_via_bundle() {
     let former_installed = Installed {
         version: version::parse("0.19.0"),
         source: InstallSource::Flatpak,
-        location: "ai.storyteller.photowaraq-old".into(),
-        package: Some("ai.storyteller.photowaraq-old".into()),
+        location: "com.waraqapps.photowaraq-old".into(),
+        package: Some("com.waraqapps.photowaraq-old".into()),
         externally_managed: true,
         origin: Some("flatpark".into()),
         installation: Some("system".into()),
@@ -299,14 +299,14 @@ fn flatpark_flatpaks_are_externally_managed_and_not_updated_via_bundle() {
     let hint_former = managed_elsewhere_with(app, &former_installed, false, |_| None);
     assert_eq!(
         hint_former.as_deref(),
-        Some("PhotoWaraq was installed from a Flatpak repository. Update it with flatpak update --system ai.storyteller.photowaraq-old")
+        Some("PhotoWaraq was installed from a Flatpak repository. Update it with flatpak update --system com.waraqapps.photowaraq-old")
     );
 
     let bundle_installed = Installed {
         version: version::parse("0.19.0"),
         source: InstallSource::Flatpak,
-        location: "ai.storyteller.photowaraq".into(),
-        package: Some("ai.storyteller.photowaraq".into()),
+        location: "com.waraqapps.photowaraq".into(),
+        package: Some("com.waraqapps.photowaraq".into()),
         externally_managed: false,
         origin: Some("photowaraq-origin".into()),
         installation: Some("user".into()),
@@ -324,15 +324,15 @@ fn a_named_flatpak_installation_is_addressed_by_name() {
     let installed = Installed {
         version: version::parse("0.19.0"),
         source: InstallSource::Flatpak,
-        location: "ai.storyteller.photowaraq".into(),
-        package: Some("ai.storyteller.photowaraq".into()),
+        location: "com.waraqapps.photowaraq".into(),
+        package: Some("com.waraqapps.photowaraq".into()),
         externally_managed: true,
         origin: Some("flatpark".into()),
         installation: Some("work".into()),
     };
     assert_eq!(
         managed_elsewhere_with(app, &installed, false, |_| None).as_deref(),
-        Some("PhotoWaraq was installed from a Flatpak repository. Update it with flatpak update --installation=work ai.storyteller.photowaraq")
+        Some("PhotoWaraq was installed from a Flatpak repository. Update it with flatpak update --installation=work com.waraqapps.photowaraq")
     );
 }
 
@@ -369,7 +369,7 @@ fn a_repository_flatpak_is_not_replaced_by_a_bundle_install() {
     let error = install(app, &release, &asset, PackageKind::Flatpak, Some(&installed), None, &mut job).unwrap_err();
     assert_eq!(
         error,
-        "PhotoWaraq was installed from a Flatpak repository. Update it with flatpak update --installation=work ai.storyteller.photowaraq"
+        "PhotoWaraq was installed from a Flatpak repository. Update it with flatpak update --installation=work com.waraqapps.photowaraq"
     );
     assert!(phases.is_empty(), "the bundle installer started for a Flatpak the user manages");
     assert!(!paths.cache.exists(), "the refusal must come before anything is downloaded");
@@ -411,7 +411,7 @@ exit 0
                 .env("PATH", &path)
                 .env_remove("FLATPAK_ID");
             if sandboxed {
-                cmd.env("FLATPAK_ID", "ai.storyteller.photowaraq");
+                cmd.env("FLATPAK_ID", "com.waraqapps.photowaraq");
             }
             let status = cmd.status().unwrap();
             assert!(status.success(), "the sandboxed={sandboxed} run failed");
@@ -454,7 +454,7 @@ fn update_flatpak_app_respects_cancellation() {
     let stop = Stop::default();
     stop.cancel();
     let mut phase = |_| ();
-    assert_eq!(linux::update_flatpak_app(app, "ai.storyteller.photowaraq", Some("user"), &stop, &mut phase), Err(CANCELLED.into()));
+    assert_eq!(linux::update_flatpak_app(app, "com.waraqapps.photowaraq", Some("user"), &stop, &mut phase), Err(CANCELLED.into()));
 }
 
 #[cfg(target_os = "linux")]
@@ -466,7 +466,7 @@ fn pause_lets_a_running_flatpak_command_finish_and_only_cancel_ends_it() {
     let app = crate::App::by_id("photowaraq").unwrap();
     let mut phase = |_| ();
     // A paused job starts no further command.
-    assert_eq!(linux::update_flatpak_app(app, "ai.storyteller.photowaraq", Some("user"), &stop, &mut phase), Err(crate::protocol::PAUSED.into()));
+    assert_eq!(linux::update_flatpak_app(app, "com.waraqapps.photowaraq", Some("user"), &stop, &mut phase), Err(crate::protocol::PAUSED.into()));
     stop.cancel();
     assert_eq!(kill_on_cancel(&stop)(), Err(CANCELLED.into()));
 }
@@ -794,7 +794,7 @@ pub(crate) mod macos_checks {
             contents.join("Info.plist"),
             format!(
                 "<?xml version=\"1.0\" encoding=\"UTF-8\"?><plist version=\"1.0\"><dict>\
-                 <key>CFBundleIdentifier</key><string>ai.storyteller.photowaraq</string>\
+                 <key>CFBundleIdentifier</key><string>com.waraqapps.photowaraq</string>\
                  <key>CFBundleExecutable</key><string>PhotoWaraq</string>\
                  <key>CFBundleShortVersionString</key><string>{version}</string></dict></plist>"
             ),

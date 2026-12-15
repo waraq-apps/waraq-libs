@@ -343,7 +343,7 @@ pub mod linux {
         if let Some(list) = crate::process::capture_flatpak(&["list", "--app", &arch, "--columns=application,version,origin,installation"], t) {
             let mut flatpaks = packages::parse_flatpak_list_with_origin(&list);
             // Bundles built from a release tarball often list no version: ask Flatpak directly.
-            for (id, version, _, installation) in flatpaks.iter_mut().filter(|(id, v, _, _)| v.is_empty() && id.starts_with("com.waraqapps.")) {
+            for (id, version, _, installation) in flatpaks.iter_mut().filter(|(id, v, _, _)| v.is_empty() && (id.starts_with("com.waraqapps.") || crate::suite::SUITE.iter().any(|a| a.legacy_bundle_id().as_deref() == Some(id.as_str())))) {
                 let custom_scope;
                 let scope_arg = match installation.as_deref() {
                     Some("user") => vec!["--user"],

@@ -26,7 +26,7 @@ that consume these libraries belong to their repository's migration.
 The first 14 applications were present in the earlier suite audit; Waraq Native and
 `waraq-ai-integrations/crates/ai-egui` must not be lost from the rollout. `waraq-fonts` and
 `waraq-i18n` are relevant data/API inputs, not egui rendering consumers in the inspected sources.
-The older `storyteller-bevy` studio and `bevy-mocap` examples use Bevy-specific integrations
+The older Bevy-based studio and `bevy-mocap` examples use Bevy-specific integrations
 (`bevy-inspector-egui` 0.23 and 0.22); they are outside this Waraq suite/fork migration. A
 future expansion to those projects needs their own Bevy compatibility plan, not a root egui override.
 

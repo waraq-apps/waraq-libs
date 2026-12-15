@@ -63,7 +63,7 @@ pub const INSTALL_CANCELLED: &str = "install cancelled";
 /// Where release information came from.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Source {
-    /// Waraq's release feed (storyteller-web), which polls GitHub for everyone.
+    /// Waraq's release feed, which polls GitHub for everyone.
     Feed,
     /// The GitHub REST API.
     GitHubApi,

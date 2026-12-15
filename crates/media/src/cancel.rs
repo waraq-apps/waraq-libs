@@ -20,8 +20,8 @@
 
 use std::cell::Cell;
 
-use waraq_media_source::cancel as shared;
 use filmwaraq_time::Tick;
+use waraq_media_source::cancel as shared;
 
 pub use shared::{cancelled, with_cancel};
 

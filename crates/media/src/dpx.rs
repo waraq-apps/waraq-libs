@@ -14,9 +14,9 @@
 //! Not decoded (an "unsupported" error): run-length encoded elements, signed, 1-bit and
 //! floating-point components, transposed orientations. Cineon files are not routed here.
 
-use waraq_dpx::{Error, Layout, Limits};
 use filmwaraq_color::{Matrix, Range, normalize_c, normalize_y, ycbcr_to_rgb};
 use image::metadata::Orientation;
+use waraq_dpx::{Error, Layout, Limits};
 
 use crate::{MediaError, Result, still::Raster};
 

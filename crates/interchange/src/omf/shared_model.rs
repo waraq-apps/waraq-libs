@@ -1,8 +1,8 @@
 //! Conversion between the project-facing composition and the shared OMF model.
 use crate::comp as local;
+use filmwaraq_time as lt;
 use waraq_aaf::model as shared;
 use waraq_aaf::time as st;
-use filmwaraq_time as lt;
 
 fn s_tick(t: lt::Tick) -> st::Tick {
     st::Tick(t.0)

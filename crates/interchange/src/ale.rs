@@ -4,10 +4,10 @@
 //! from [`waraq_timeline::ale`] in waraq-libs (waraq-libs #778); this module keeps FilmWaraq's
 //! mapping from project items to log rows.
 
-pub use waraq_timeline::ale::{AleDoc, fps_text, parse, row_range, write};
-use waraq_timeline::ale::{EXTRA_COLUMNS, STANDARD_COLUMNS, clean, standard_heading, tracks_text};
 use filmwaraq_project::{ItemId, MediaRef, Project};
 use filmwaraq_time::{FrameRate, Tick, format_timecode_frames};
+pub use waraq_timeline::ale::{AleDoc, fps_text, parse, row_range, write};
+use waraq_timeline::ale::{EXTRA_COLUMNS, STANDARD_COLUMNS, clean, standard_heading, tracks_text};
 
 /// Build the log of `items` (media clips and subclips; other items are skipped). The heading's
 /// frame rate is the first video item's (24 fps when there is none).
@@ -53,10 +53,10 @@ pub fn export_items(p: &Project, items: &[ItemId]) -> AleDoc {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use waraq_timeline::ale::video_format;
     use filmwaraq_media::{AudioStreamInfo, MediaInfo, MediaKind, VideoStreamInfo};
     use filmwaraq_project::{ItemKind, Label, MediaClip};
     use filmwaraq_time::TimeRange;
+    use waraq_timeline::ale::video_format;
 
     #[test]
     fn non_positive_or_non_finite_fps_is_rejected() {

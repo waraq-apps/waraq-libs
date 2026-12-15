@@ -1,8 +1,8 @@
 //! Conversion between FilmWaraq effect values and the shared timeline model.
 
-use waraq_timeline::model as shared;
 use filmwaraq_project as film;
 use filmwaraq_time::Tick;
+use waraq_timeline::model as shared;
 
 fn to_value(value: &film::ParamValue) -> Result<shared::ParamValue, serde_json::Error> {
     Ok(match value {

@@ -2,10 +2,10 @@
 //! retains its classic-TIFF compatibility and upright-image policy.
 use super::Raster;
 use crate::{MediaError, Result};
+use image::metadata::Orientation;
 use waraq_tiff::classic::{Tiff, Type, tags};
 use waraq_tiff::{Entry, Ifd, Value};
 use waraq_tiff_ycbcr as waraq_tiff;
-use image::metadata::Orientation;
 
 const MAX_PIXELS: u64 = 1 << 28;
 // Typed metadata expands every integer/float to eight bytes, independently of the

@@ -382,8 +382,8 @@ impl HevcDecoder {
         Self { hvcc: Vec::new(), dec: waraq_video::hevc::decode::Decoder::new(), length_size: 0, highest_tid: None }
     }
     fn convert(p: waraq_video::hevc::decode::Picture) -> DecodedFrame {
-        use waraq_video::hevc::decode::{ChromaFormat, Plane};
         use std::sync::Arc;
+        use waraq_video::hevc::decode::{ChromaFormat, Plane};
         let (w, h) = (p.width as usize, p.height as usize);
         let (cw, ch) = (p.chroma_width as usize, p.chroma_height as usize);
         let (ys, uvs) = (p.y_stride, p.uv_stride);
@@ -498,10 +498,10 @@ impl Vp9Decoder {
 
     /// `None` for a picture whose planes mix sample types (never produced by the decoder).
     fn convert(&self, p: waraq_video::vp9::decode::Picture) -> Option<DecodedFrame> {
-        use waraq_video::vp9::decode::Plane;
         use filmwaraq_color::Range;
         use filmwaraq_frame::{Chroma, PixelData};
         use std::sync::Arc;
+        use waraq_video::vp9::decode::Plane;
         let (w, h) = (p.width as usize, p.height as usize);
         let (cw, ch) = (p.chroma_width as usize, p.chroma_height as usize);
         // (shared with the hardware decoders: `hw_frame::vp9_color`)
@@ -1103,8 +1103,8 @@ mod disposable_tests {
 #[cfg(test)]
 mod hevc_convert_tests {
     use super::HevcDecoder;
-    use waraq_video::hevc::decode::{ChromaFormat, ColorInfo, Picture, Plane};
     use filmwaraq_frame::{Chroma, PixelData};
+    use waraq_video::hevc::decode::{ChromaFormat, ColorInfo, Picture, Plane};
 
     /// A 4x2 picture whose chroma planes are 2 samples wide and `chroma_height` rows high.
     fn picture(chroma: ChromaFormat, chroma_height: u32, wide: bool) -> Picture {

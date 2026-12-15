@@ -15,12 +15,12 @@ mod inflate;
 
 use std::sync::Arc;
 
-use waraq_exr::zlib::inflate_exact_without_checksum;
 use filmwaraq_color::{ColorInfo, Transfer};
 use filmwaraq_frame::VideoFrame;
 use filmwaraq_time::FrameRate;
 use image::metadata::Orientation;
 use rayon::prelude::*;
+use waraq_exr::zlib::inflate_exact_without_checksum;
 
 use super::{DEFAULT_STILL_DURATION, StillSource};
 use crate::{MediaError, MediaInfo, MediaKind, Result, VideoStreamInfo};

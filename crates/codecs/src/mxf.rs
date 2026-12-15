@@ -12,11 +12,11 @@
 
 use std::sync::Arc;
 
-use waraq_media::mxf::{Codec, MxfFile, Timecode, TrackKind};
 use filmwaraq_frame::{AudioBuffer, VideoFrame};
 use filmwaraq_isobmff::{FourCc, SampleEntry};
 use filmwaraq_media::{AudioStreamInfo, FrameRequest, MediaError, MediaInfo, MediaKind, MediaSource, SharedSource, VideoStreamInfo};
 use filmwaraq_time::{FrameRate, Tick};
+use waraq_media::mxf::{Codec, MxfFile, Timecode, TrackKind};
 
 use crate::gop::{GopCache, VideoSamples};
 use crate::video::VideoDecoder;
@@ -56,9 +56,9 @@ pub struct MxfSource {
 ///
 /// `heads` is consumed one access unit at a time, so a long stream need not hold every head at once.
 pub fn avc_presentation_order<H: AsRef<[u8]>>(heads: impl IntoIterator<Item = H>) -> Option<Vec<i64>> {
+    use filmwaraq_bitstream::{annexb_nals, unescape_rbsp};
     use waraq_video::h264::decode::params::{Pps, Sps};
     use waraq_video::h264::decode::slice::{NalHeader, SliceHeader};
-    use filmwaraq_bitstream::{annexb_nals, unescape_rbsp};
     let mut spss: Vec<Option<Sps>> = vec![None; 32];
     let mut ppss: Vec<Option<Pps>> = vec![None; 256];
     let (mut prev_msb, mut prev_lsb) = (0i64, 0i64);

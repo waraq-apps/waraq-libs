@@ -410,7 +410,7 @@ fn can_pacman() -> bool {
 }
 
 /// Whether a pacman install is the release's own Arch package rather than an AUR build. The
-/// release names it by the bundle id (`ai.storyteller.<app>`), which no AUR package uses
+/// release names it by the bundle id (`com.waraqapps.<app>`), which no AUR package uses
 /// (they are `<app>`, `<app>-bin` and `<app>-git`), so an AUR helper never mistakes it
 /// for one of its own and rebuilds it from source.
 pub fn is_release_arch_package(app: &App, installed: &Installed) -> bool {

@@ -751,7 +751,7 @@ fn unsigned_launcher_dmg(dir: &Path, version: &str) -> Vec<u8> {
         contents.join("Info.plist"),
         format!(
             "<?xml version=\"1.0\" encoding=\"UTF-8\"?><plist version=\"1.0\"><dict>\
-             <key>CFBundleIdentifier</key><string>ai.storyteller.waraq-launcher</string>\
+             <key>CFBundleIdentifier</key><string>com.waraqapps.waraq-launcher</string>\
              <key>CFBundleShortVersionString</key><string>{version}</string></dict></plist>"
         ),
     )
@@ -805,7 +805,7 @@ fn a_failed_self_update_keeps_its_download_for_the_next_try() {
     std::fs::write(
         current.join("Info.plist"),
         "<?xml version=\"1.0\" encoding=\"UTF-8\"?><plist version=\"1.0\"><dict>\
-         <key>CFBundleIdentifier</key><string>ai.storyteller.waraq-launcher</string>\
+         <key>CFBundleIdentifier</key><string>com.waraqapps.waraq-launcher</string>\
          <key>CFBundleShortVersionString</key><string>0.1.0</string></dict></plist>",
     )
     .unwrap();
@@ -1342,7 +1342,7 @@ fn a_custom_flatpak_identity_is_used_for_the_restart() {
     let cmd = flatpak_restart_command(&app, "exec \"$@\"", "123");
     let args: Vec<_> = cmd.get_args().map(|v| v.to_string_lossy().into_owned()).collect();
     assert_eq!(args.last().map(String::as_str), Some("ai.waraq.app"));
-    assert!(!args.iter().any(|arg| arg == "ai.storyteller.waraq"));
+    assert!(!args.iter().any(|arg| arg == "com.waraqapps.waraq"));
 }
 
 #[trial]

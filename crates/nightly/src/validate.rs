@@ -548,8 +548,11 @@ mod tests {
             validate_and_prepare_root_with(Path::new("relative/profile"), &spec, &env, None),
             Err(ProfileError::RelativeProfileRoot(_))
         ));
+        // Built as text: on a verbatim (`\\?\`) Windows path, `join("..")` quietly drops the previous name.
+        let sep = std::path::MAIN_SEPARATOR_STR;
+        let traversal = PathBuf::from(format!("{}{sep}a{sep}..{sep}b", tmp.path().display()));
         assert!(matches!(
-            validate_and_prepare_root_with(&tmp.path().join("a").join("..").join("b"), &spec, &env, None),
+            validate_and_prepare_root_with(&traversal, &spec, &env, None),
             Err(ProfileError::ParentTraversalInProfileRoot(_))
         ));
         #[cfg(unix)]

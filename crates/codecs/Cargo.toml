@@ -1,0 +1,36 @@
+[package]
+name = "filmwaraq-codecs"
+description = "Container + codec hub: MP4/MOV, Matroska, MXF, Ogg and MPEG TS/PS sources, image sequences, GOP-aware seeking, decoder registry, audio decoding"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+waraq-y4m = { workspace = true }
+waraq-audio = { workspace = true }
+waraq-video = { workspace = true }
+filmwaraq-time = { workspace = true }
+filmwaraq-color = { workspace = true }
+filmwaraq-frame = { workspace = true }
+filmwaraq-media = { workspace = true }
+filmwaraq-isobmff = { workspace = true }
+filmwaraq-matroska = { workspace = true }
+waraq-media = { workspace = true, features = ["avi", "mpegts", "mxf", "ogg"] }
+filmwaraq-bitstream = { workspace = true }
+waraq-jpeg = { git = "https://github.com/waraq-apps/waraq-libs", tag = "v1.0.2-effectwaraq-b" }
+rayon = { workspace = true }
+thiserror = { workspace = true }
+log = { workspace = true }
+# Decode timing counters (`gop_stats`); std's Instant panics on wasm32.
+web-time = "1"
+# Bootstrap audio decoding (MPL-2.0, used unmodified); replaced by own decoders over time.
+symphonia = { version = "0.5.5", default-features = false, features = ["aac", "mp1", "mp2", "mp3", "flac", "alac", "pcm", "wav", "aiff", "ogg", "vorbis", "isomp4"] }
+
+[dev-dependencies]
+filmwaraq-testkit = { workspace = true }
+serde_json = { workspace = true }
+image = { version = "0.25", default-features = false, features = ["jpeg"] }

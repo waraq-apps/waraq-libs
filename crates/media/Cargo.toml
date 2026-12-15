@@ -1,0 +1,36 @@
+[package]
+name = "filmwaraq-media"
+description = "Media sources: probing, decoding traits, frame cache, generators, stills"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+waraq-exr = { workspace = true, features = ["zlib-inflate"] }
+waraq-hdr = { workspace = true }
+waraq-psd = { workspace = true }
+waraq-tiff-ycbcr = { workspace = true }
+waraq-tga = { workspace = true }
+waraq-sniff = { workspace = true }
+filmwaraq-time = { workspace = true }
+filmwaraq-color = { workspace = true }
+filmwaraq-frame = { workspace = true }
+waraq-audio = { workspace = true, features = ["pcm-encode"] }
+waraq-media = { workspace = true }
+waraq-media-source = { workspace = true }
+filmwaraq-dng = { workspace = true }
+waraq-dpx = { workspace = true }
+rayon = { workspace = true }
+serde = { workspace = true }
+thiserror = { workspace = true }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp", "tiff", "bmp"] }
+
+[dev-dependencies]
+filmwaraq-testkit = { workspace = true }
+filmwaraq-dng = { workspace = true, features = ["writer"] }
+# APNG fixtures for the animated-image tests (the image crate does not encode APNG)
+png = "0.18"

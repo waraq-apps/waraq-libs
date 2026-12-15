@@ -1,0 +1,85 @@
+[workspace]
+resolver = "3"
+members = ["crates/time", "crates/geom", "crates/color", "crates/frame", "crates/media", "crates/codecs", "crates/project", "crates/interchange", "crates/bitstream", "crates/isobmff", "crates/matroska", "crates/cfb", "crates/dng", "crates/testkit"]
+
+[workspace.package]
+version = "0.20.1"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+rust-version = "1.95"
+repository = "https://github.com/waraq-apps/waraq-libs"
+
+[workspace.dependencies]
+waraq-psd = { version = "0.1.0", git = "https://github.com/waraq-apps/waraq-libs", tag = "v1.0.2-effectwaraq-b" }
+waraq-tiff = { version = "0.1.0", git = "https://github.com/waraq-apps/waraq-libs", tag = "v1.0.2-effectwaraq-b" }
+waraq-tiff-ycbcr = { package = "waraq-tiff", version = "0.1.0", git = "https://github.com/waraq-apps/waraq-libs", tag = "v1.0.2-effectwaraq-b" }
+filmwaraq-time = { path = "crates/time" }
+filmwaraq-geom = { path = "crates/geom" }
+filmwaraq-color = { path = "crates/color" }
+filmwaraq-bitstream = { path = "crates/bitstream" }
+filmwaraq-isobmff = { path = "crates/isobmff" }
+filmwaraq-matroska = { path = "crates/matroska" }
+filmwaraq-cfb = { path = "crates/cfb" }
+filmwaraq-dng = { path = "crates/dng" }
+filmwaraq-frame = { path = "crates/frame" }
+filmwaraq-media = { path = "crates/media" }
+filmwaraq-codecs = { path = "crates/codecs" }
+filmwaraq-project = { path = "crates/project" }
+filmwaraq-interchange = { path = "crates/interchange" }
+filmwaraq-testkit = { path = "crates/testkit" }
+thiserror = "2"
+serde = { version = "1", features = ["derive", "rc"] }
+serde_json = "1"
+url = "2.5.8"
+log = "0.4"
+chrono = { version = "0.4.45", default-features = false, features = ["std"] }
+rayon = "1"
+proptest = "1"
+roxmltree = "0.21"
+waraq-exr = { version = "0.1.0", git = "https://github.com/waraq-apps/waraq-libs", tag = "v1.0.2-effectwaraq-b" }
+waraq-dpx = { version = "0.1.0", git = "https://github.com/waraq-apps/waraq-libs", tag = "v1.0.2-effectwaraq-b" }
+waraq-y4m = { version = "0.1.0", git = "https://github.com/waraq-apps/waraq-libs", tag = "v1.0.2-effectwaraq-b" }
+waraq-raw = { version = "0.1.0", git = "https://github.com/waraq-apps/waraq-libs", tag = "v1.0.2-effectwaraq-b", default-features = false }
+waraq-hdr = { version = "0.1.0", git = "https://github.com/waraq-apps/waraq-libs", tag = "v1.0.2-effectwaraq-b" }
+waraq-tga = { version = "0.1.0", git = "https://github.com/waraq-apps/waraq-libs", tag = "v1.0.2-effectwaraq-b" }
+waraq-sniff = { version = "0.1.0", git = "https://github.com/waraq-apps/waraq-libs", tag = "v1.0.2-effectwaraq-b" }
+waraq-aaf = { version = "0.1.0", git = "https://github.com/waraq-apps/waraq-libs", tag = "v1.0.2-effectwaraq-b" }
+waraq-cfb = { version = "0.1.0", git = "https://github.com/waraq-apps/waraq-libs", tag = "v1.0.2-effectwaraq-b" }
+waraq-media = { version = "0.1.0", git = "https://github.com/waraq-apps/waraq-libs", tag = "v1.0.2-effectwaraq-b", default-features = false }
+waraq-media-source = { version = "0.1.0", git = "https://github.com/waraq-apps/waraq-libs", tag = "v1.0.2-effectwaraq-b" }
+waraq-audio = { version = "0.1.0", git = "https://github.com/waraq-apps/waraq-libs", tag = "v1.0.2-effectwaraq-b", default-features = false, features = ["aac-decode", "aac-encode", "rayon", "ac3-decode", "mpa-decode", "mp3-decode", "decode-native", "symphonia", "opus-decode", "flac-encode", "mp3-encode"] }
+waraq-video = { version = "0.1.0", git = "https://github.com/waraq-apps/waraq-libs", tag = "v1.0.2-effectwaraq-b", features = ["h264-decode", "h264-encode", "hevc-decode", "vp9-decode", "av1-decode", "vp8-decode", "mpeg2", "apv", "prores", "dnx", "threads"] }
+waraq-timeline = { version = "0.1.0", git = "https://github.com/waraq-apps/waraq-libs", tag = "v1.0.2-effectwaraq-b", features = ["serde"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+cognitive_complexity = "deny"
+too_many_arguments = "deny"
+wildcard_imports = "deny"
+dbg_macro = "warn"
+todo = "warn"
+needless_range_loop = "allow"
+type_complexity = "allow"
+
+[profile.dev.package."*"]
+opt-level = 2
+debug = false
+
+[profile.dev]
+opt-level = 1
+debug = "line-tables-only"
+
+[profile.dev.package.filmwaraq-dng]
+opt-level = 3
+
+[profile.dev.package.waraq-audio]
+opt-level = 3
+
+[profile.dev.package.waraq-video]
+opt-level = 3
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

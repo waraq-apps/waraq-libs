@@ -14,17 +14,17 @@ pub const PROFILE_ROOT_FLAG: &str = "--profile-root";
 pub const NIGHTLY_V1_CONTRACT: &str = "nightly-v1";
 
 /// Returns the reverse-DNS nightly package identifier for `app_id`,
-/// e.g. `ai.storyteller.photowaraq.nightly`.
+/// e.g. `com.waraqapps.photowaraq.nightly`.
 pub fn nightly_package_id(app_id: &str) -> String {
-    format!("ai.storyteller.{app_id}.nightly")
+    format!("com.waraqapps.{app_id}.nightly")
 }
 
 /// Returns the Flatpak application ID for the nightly build of `app_id`,
 /// replacing `-` with `_` in `app_id` before `.nightly`
-/// (e.g. `waraq-anything` -> `ai.storyteller.waraq_anything.nightly`).
+/// (e.g. `waraq-anything` -> `com.waraqapps.waraq_anything.nightly`).
 pub fn nightly_flatpak_id(app_id: &str) -> String {
     let normalized = app_id.replace('-', "_");
-    format!("ai.storyteller.{normalized}.nightly")
+    format!("com.waraqapps.{normalized}.nightly")
 }
 
 /// Resolves the deterministic per-OS canonical nightly profile root for `app_id`.
@@ -33,8 +33,8 @@ pub fn nightly_flatpak_id(app_id: &str) -> String {
 /// keep one consistent nightly profile regardless of how they opened the app:
 /// - Inside a Nightly Flatpak (`FLATPAK_ID == nightly_flatpak_id(app_id)`):
 ///   `${XDG_DATA_HOME:-$HOME/.local/share}/<nightly_package_id>`
-/// - Linux / BSD: `${XDG_DATA_HOME:-$HOME/.local/share}/ai.storyteller.<app_id>.nightly`
-/// - macOS: `$HOME/Library/Application Support/ai.storyteller.<app_id>.nightly`
+/// - Linux / BSD: `${XDG_DATA_HOME:-$HOME/.local/share}/com.waraqapps.<app_id>.nightly`
+/// - macOS: `$HOME/Library/Application Support/com.waraqapps.<app_id>.nightly`
 /// - Windows: `%LOCALAPPDATA%\Waraq\Nightly\<app_id>`
 ///   (falling back to `%USERPROFILE%\AppData\Local\Waraq\Nightly\<app_id>`)
 pub fn canonical_profile_root(app_id: &str) -> Result<PathBuf, ProfileError> {
@@ -143,10 +143,10 @@ mod tests {
 
     #[test]
     fn nightly_ids_format_correctly() {
-        assert_eq!(nightly_package_id("photowaraq"), "ai.storyteller.photowaraq.nightly");
-        assert_eq!(nightly_package_id("waraq-anything"), "ai.storyteller.waraq-anything.nightly");
-        assert_eq!(nightly_flatpak_id("waraq-anything"), "ai.storyteller.waraq_anything.nightly");
-        assert_eq!(nightly_flatpak_id("photowaraq"), "ai.storyteller.photowaraq.nightly");
+        assert_eq!(nightly_package_id("photowaraq"), "com.waraqapps.photowaraq.nightly");
+        assert_eq!(nightly_package_id("waraq-anything"), "com.waraqapps.waraq-anything.nightly");
+        assert_eq!(nightly_flatpak_id("waraq-anything"), "com.waraqapps.waraq_anything.nightly");
+        assert_eq!(nightly_flatpak_id("photowaraq"), "com.waraqapps.photowaraq.nightly");
     }
 
     #[test]
@@ -180,13 +180,13 @@ mod tests {
         let env_xdg = TestEnv::new().with_var("HOME", "/home/tester").with_var("XDG_DATA_HOME", "/custom/data");
         assert_eq!(
             canonical_profile_root_with_env("photowaraq", &env_xdg).expect("xdg root"),
-            PathBuf::from("/custom/data/ai.storyteller.photowaraq.nightly")
+            PathBuf::from("/custom/data/com.waraqapps.photowaraq.nightly")
         );
 
         let env_home = TestEnv::new().with_var("HOME", "/home/tester");
         assert_eq!(
             canonical_profile_root_with_env("photowaraq", &env_home).expect("home root"),
-            PathBuf::from("/home/tester/.local/share/ai.storyteller.photowaraq.nightly")
+            PathBuf::from("/home/tester/.local/share/com.waraqapps.photowaraq.nightly")
         );
     }
 
@@ -194,12 +194,12 @@ mod tests {
     #[test]
     fn canonical_root_inside_nightly_flatpak_uses_sandbox_xdg() {
         let env = TestEnv::new()
-            .with_var("FLATPAK_ID", "ai.storyteller.waraq_anything.nightly")
+            .with_var("FLATPAK_ID", "com.waraqapps.waraq_anything.nightly")
             .with_var("HOME", "/home/tester")
-            .with_var("XDG_DATA_HOME", "/home/tester/.var/app/ai.storyteller.waraq_anything.nightly/data");
+            .with_var("XDG_DATA_HOME", "/home/tester/.var/app/com.waraqapps.waraq_anything.nightly/data");
         assert_eq!(
             canonical_profile_root_with_env("waraq-anything", &env).expect("flatpak root"),
-            PathBuf::from("/home/tester/.var/app/ai.storyteller.waraq_anything.nightly/data/ai.storyteller.waraq-anything.nightly")
+            PathBuf::from("/home/tester/.var/app/com.waraqapps.waraq_anything.nightly/data/com.waraqapps.waraq-anything.nightly")
         );
     }
 
@@ -209,7 +209,7 @@ mod tests {
         let env = TestEnv::new().with_var("HOME", "/Users/tester");
         assert_eq!(
             canonical_profile_root_with_env("photowaraq", &env).expect("macos root"),
-            PathBuf::from("/Users/tester/Library/Application Support/ai.storyteller.photowaraq.nightly")
+            PathBuf::from("/Users/tester/Library/Application Support/com.waraqapps.photowaraq.nightly")
         );
     }
 

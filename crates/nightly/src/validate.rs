@@ -602,8 +602,8 @@ mod tests {
             app_id: "photowaraq",
             display_name: "PhotoWaraq",
             stable_dir_names: &["photowaraq", "PhotoWaraq"],
-            stable_package_id: "ai.storyteller.photowaraq",
-            nightly_package_id: "ai.storyteller.photowaraq.nightly",
+            stable_package_id: "com.waraqapps.photowaraq",
+            nightly_package_id: "com.waraqapps.photowaraq.nightly",
             profile_root_env: Some("PHOTOWARAQ_PROFILE_ROOT"),
             forbidden_env_vars: &["PHOTOWARAQ_CONFIG_DIR"],
             portable_markers: &["portable.marker"],
@@ -722,10 +722,10 @@ mod tests {
         let profile = tmp.path().join("profile");
         let spec = test_spec(Vec::new());
 
-        let bad_env = test_env_with_home(&home).with_var("FLATPAK_ID", "ai.storyteller.photowaraq");
+        let bad_env = test_env_with_home(&home).with_var("FLATPAK_ID", "com.waraqapps.photowaraq");
         assert!(matches!(validate_and_prepare_root_with(&profile, &spec, &bad_env, None), Err(ProfileError::MismatchedFlatpakId { .. })));
 
-        let good_env = test_env_with_home(&home).with_var("FLATPAK_ID", "ai.storyteller.photowaraq.nightly");
+        let good_env = test_env_with_home(&home).with_var("FLATPAK_ID", "com.waraqapps.photowaraq.nightly");
         assert!(validate_and_prepare_root_with(&profile, &spec, &good_env, None).is_ok());
     }
 

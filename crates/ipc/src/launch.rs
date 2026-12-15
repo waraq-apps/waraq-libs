@@ -192,7 +192,7 @@ fn manifest_path(env: &BTreeMap<String, String>, home: Option<&Path>, exe_dir: O
     if let Some(dir) = exe_dir
         && dir.join("portable.txt").is_file()
     {
-        return Some(dir.join("WaraqLauncherData").join("data").join("installed.json"));
+        return Some(dir.join("WaraqHubData").join("data").join("installed.json"));
     }
     Some(data_dir(env, home)?.join(launcher_dir_name()).join("installed.json"))
 }
@@ -610,7 +610,7 @@ mod tests {
         std::fs::write(exe.join("portable.txt"), b"1").unwrap();
         let bin = root.path().join("portable-bin");
         touch(&bin);
-        write_manifest(&exe.join("WaraqLauncherData").join("data").join("installed.json"), "effectwaraq", &bin);
+        write_manifest(&exe.join("WaraqHubData").join("data").join("installed.json"), "effectwaraq", &bin);
         let xdg = root.path().join("xdg");
         let decoy = root.path().join("decoy-bin");
         touch(&decoy);

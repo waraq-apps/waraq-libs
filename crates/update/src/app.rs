@@ -24,7 +24,7 @@ pub struct App {
     /// Who makes it, shown as "by `<developer>`" in the update prompt. [`DEVELOPER`] unless the app
     /// says otherwise.
     pub developer: &'static str,
-    /// Existing package identity when it differs from the suite's `ai.storyteller.<id>` convention.
+    /// Existing package identity when it differs from the suite's `com.waraqapps.<id>` convention.
     pub bundle_id_override: Option<&'static str>,
 }
 
@@ -48,9 +48,9 @@ impl App {
         }
     }
 
-    /// macOS bundle id, Flatpak id and Linux desktop-file id; defaults to `ai.storyteller.<id>`.
+    /// macOS bundle id, Flatpak id and Linux desktop-file id; defaults to `com.waraqapps.<id>`.
     pub fn bundle_id(&self) -> String {
-        self.bundle_id_override.map_or_else(|| format!("ai.storyteller.{}", self.id), str::to_owned)
+        self.bundle_id_override.map_or_else(|| format!("com.waraqapps.{}", self.id), str::to_owned)
     }
 
     /// The app's GitHub releases page.
@@ -94,6 +94,6 @@ pub(crate) mod tests {
         let app = App { bundle_id_override: Some("ai.waraq.app"), ..App::new("waraq", "Waraq", "Create", "waraq-apps/waraq") };
         assert_eq!(app.bundle_id(), "ai.waraq.app");
         assert_eq!(app.stems().collect::<Vec<_>>(), ["waraq"]);
-        assert_eq!(App::new("photowaraq", "PhotoWaraq", "Photos", "waraq-apps/photowaraq").bundle_id(), "ai.storyteller.photowaraq");
+        assert_eq!(App::new("photowaraq", "PhotoWaraq", "Photos", "waraq-apps/photowaraq").bundle_id(), "com.waraqapps.photowaraq");
     }
 }

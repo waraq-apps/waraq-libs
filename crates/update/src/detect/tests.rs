@@ -184,7 +184,7 @@ fn injected(manager: InstallSource, installation: Option<&str>, origin: Option<&
     crate::packages::Package {
         manager,
         name: match manager {
-            InstallSource::Flatpak => "ai.storyteller.photowaraq".to_string(),
+            InstallSource::Flatpak => "com.waraqapps.photowaraq".to_string(),
             _ => "photowaraq".to_string(),
         },
         version: "0.6.2".into(),
@@ -218,7 +218,7 @@ fn a_flatpak_from_a_repository_remote_is_externally_managed() {
         let found = linux::detect(app, &snapshot).expect("the injected Flatpak is installed");
         assert_eq!(found.source, InstallSource::Flatpak);
         assert!(found.externally_managed, "{installation:?}");
-        assert_eq!(found.location, "ai.storyteller.photowaraq");
+        assert_eq!(found.location, "com.waraqapps.photowaraq");
         assert_eq!(found.origin.as_deref(), Some("flathub"));
         assert_eq!(found.installation.as_deref(), installation);
     }

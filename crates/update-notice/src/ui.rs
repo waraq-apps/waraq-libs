@@ -10,9 +10,9 @@
 
 use std::sync::{Arc, Mutex};
 
-use egui::{Align, Frame, Margin, RichText, Ui};
+use egui::{Align, Button, Color32, Frame, Margin, RichText, Stroke, Ui, Vec2};
 pub use waraq_egui_kit::Lang;
-use waraq_egui_kit::{Tokens, widgets};
+use waraq_egui_kit::Tokens;
 
 use crate::{Config, Notice};
 
@@ -115,10 +115,10 @@ impl UpdateBar {
         ui.with_layout(lang.row_layout(Align::Center), |ui| {
             ui.label(RichText::new(label).color(t.color.ink));
             ui.add_space(4.0);
-            if widgets::primary_button(ui, update).clicked() {
+            if button(ui, update, t.color.blue, t.color.blue_ink).clicked() {
                 act = BarAction::UpdateNow;
             }
-            if widgets::quiet_button(ui, later).clicked() {
+            if button(ui, later, Color32::TRANSPARENT, t.color.ink).clicked() {
                 act = BarAction::Later;
             }
         });
@@ -135,4 +135,18 @@ impl UpdateBar {
         }
         act
     }
+}
+
+/// A Waraq button in the program's own text font. The kit's `widgets` buttons use the kit's named font
+/// families, which a program that installs its own fonts (WriteWaraq) does not have; like the licence screens,
+/// the bar takes the colours and sizes from the kit tokens and the font from the program.
+fn button(ui: &mut Ui, s: &str, fill: Color32, ink: Color32) -> egui::Response {
+    let t = Tokens::of(ui);
+    let size = t.data.text_style.get("Button").map(|x| x.size).unwrap_or(14.0);
+    let b = Button::new(RichText::new(s).size(size).color(ink))
+        .fill(fill)
+        .stroke(Stroke::new(1.0, fill))
+        .corner_radius(t.corner("r-sm"))
+        .min_size(Vec2::new(0.0, t.data.button.height));
+    ui.add(b)
 }

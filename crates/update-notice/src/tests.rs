@@ -325,6 +325,19 @@ mod bar {
         })
     }
 
+    /// A program with only its own (here: egui's) fonts: the bar must not need the kit's named font families.
+    #[test]
+    fn draws_with_the_programs_own_fonts() {
+        let d = temp_dir("bar-ownfonts");
+        let bar = UpdateBar::with_notice(cfg(&d, DEFAULT_BASE, "write", "0.20.3"), Some(Notice { version: "0.20.4".into() })).with_opener(no_open);
+        let bar = Mutex::new(bar);
+        let mut h = Harness::builder().with_size(egui::vec2(900.0, 160.0)).build_ui(move |ui| {
+            let _ = bar.lock().unwrap().show_inline(ui, Lang::En);
+        });
+        h.run();
+        assert!(h.query_by_label("Update now").is_some());
+    }
+
     #[test]
     fn nothing_without_a_notice() {
         let d = temp_dir("bar-none");

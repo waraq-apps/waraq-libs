@@ -1,10 +1,10 @@
 //! `DateCodec`: the text form of an optional [`PickedDate`].
 
 use super::{DatePrecision, PickedDate};
-use waraq_behavior::{Codec, NotAValue};
-use waraq_i18n::{DateFormat, DateLength, DateStyle, DateTime};
 use std::borrow::Cow;
 use std::sync::Arc;
+use waraq_behavior::{Codec, NotAValue};
+use waraq_i18n::{DateFormat, DateLength, DateStyle, DateTime};
 
 /// The sample the field is sized by: a date with the widest day and month numbers.
 const SAMPLE: (i32, u8, u8) = (2026, 12, 28);

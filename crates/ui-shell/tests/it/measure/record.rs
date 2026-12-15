@@ -3,6 +3,8 @@
 //! kept measurement; the trials that count the runs of a measuring pass drop the kept measurements first
 //! (`forget_measurements`).
 
+use egui::{Rect, Ui, Vec2};
+use std::cell::{Cell, RefCell};
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{Bind, Props as _, Show as _, ShowContainer as _};
 use waraq_ui::display::Text;
@@ -10,8 +12,6 @@ use waraq_ui::layout_components::{Row, Stack};
 use waraq_ui::sections::Section;
 use waraq_ui::testing::{Frames, forget_measurements, last_pass_measuring_runs, measuring_runs, trial};
 use waraq_ui::text::TextField;
-use egui::{Rect, Ui, Vec2};
-use std::cell::{Cell, RefCell};
 
 const SLACK: f32 = 0.5;
 

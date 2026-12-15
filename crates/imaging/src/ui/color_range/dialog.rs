@@ -3,6 +3,8 @@
 use std::ops::RangeInclusive;
 use std::sync::Arc;
 
+use egui::load::SizedTexture;
+use egui::{Color32, ColorImage, Response, Ui, Vec2};
 use waraq_behavior::{CursorBadge, EditEvent, EditEvents, IconId, Mixed};
 use waraq_ui::buttons::Button;
 use waraq_ui::canvas::{PixelRect, RasterSource};
@@ -19,8 +21,6 @@ use waraq_ui::primitives::{IconSpec, TextureCache};
 use waraq_ui::runtime::env::{Env, Label, UnitKind};
 use waraq_ui::runtime::pointer;
 use waraq_ui::style::TypeRole;
-use egui::load::SizedTexture;
-use egui::{Color32, ColorImage, Response, Ui, Vec2};
 
 use super::{ColorRangeSelect, ColorRangeValue, ColorRangeWords, SampleTool};
 use crate::selection::PreviewMode;

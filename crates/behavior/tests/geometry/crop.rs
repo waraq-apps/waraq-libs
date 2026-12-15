@@ -1,8 +1,8 @@
 //! The crop frame's geometry: resizing, fitting into the canvas, keeping a turned frame inside, the guides and the
 //! turn grid.
 
-use waraq_behavior::geometry::{AspectHold, BoxPart, CropBox, CropGuide, turn_grid};
 use kurbo::{Point, Rect, Size, Vec2};
+use waraq_behavior::geometry::{AspectHold, BoxPart, CropBox, CropGuide, turn_grid};
 
 #[test]
 fn handles_resize_with_shift_alt_and_a_ratio() {

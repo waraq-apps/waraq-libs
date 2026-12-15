@@ -1,6 +1,9 @@
 //! SG-32: Alt+numpad codes, folded into typed text by the raw-input step of every viewport, so a focused text field
 //! takes the character as typing.
 
+use egui::{Event, Key, Modifiers, Pos2, Rect, Response};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::{EditorInput, PartKey, Sense, TextPos};
 use waraq_host::target::Os;
 use waraq_ui::contract::{Common, Component, Cx, Input, PaintUi, PartsCx, Props as _, Role, Show as _};
@@ -14,9 +17,6 @@ use waraq_ui::testing::input::{key_press, key_repeat, text};
 use waraq_ui::testing::pointer::click;
 use waraq_ui::testing::{Frames, trial};
 use waraq_ui_test_kit::contract::PlainStyle;
-use egui::{Event, Key, Modifiers, Pos2, Rect, Response};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 const AT: Rect = Rect { min: Pos2::new(10.0, 10.0), max: Pos2::new(210.0, 90.0) };
 const SHOWN: &str = "abc";

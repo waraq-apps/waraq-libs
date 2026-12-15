@@ -9,11 +9,11 @@ use crate::patterns::form_dialogs::{LinkedSize, MAX_DOCUMENT_SIDE, Resample, res
 use crate::runtime::env::Label;
 use crate::runtime::env::UnitKind;
 use crate::runtime::memory::SaveKey;
-use waraq_behavior::{PixelSize, Selection, SelectionChange, SelectionModel};
 use egui::Context;
 use egui::load::SizedTexture;
 use serde::{Deserialize, Serialize};
 use std::path::PathBuf;
+use waraq_behavior::{PixelSize, Selection, SelectionChange, SelectionModel};
 
 /// Loads both sides in pixels without changing the unit shown in the fields.
 pub(super) fn set_pixels(link: &mut LinkedSize, size: PixelSize) {

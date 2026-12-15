@@ -4,6 +4,8 @@ use std::borrow::Cow;
 use std::path::PathBuf;
 use std::sync::Arc;
 
+use egui::load::SizedTexture;
+use egui::{Context, Ui};
 use waraq_behavior::{ColumnKey, ColumnWidth, DisplayOrder, IconId, ItemSource, Selection};
 use waraq_docpath::links::{
     Candidate, CandidateProblem, Link, LinkFiles, LinkSearch, MatchCriteria, SearchEnd, SearchHit, SearchUpdate, check_candidate, derive_remap, rank,
@@ -31,8 +33,6 @@ use waraq_ui::runtime::words::CommonWords;
 use waraq_ui::sections::{DialogRole, FooterButton};
 use waraq_ui::table::{Table, sort_rows};
 use waraq_ui::text::TextField;
-use egui::load::SizedTexture;
-use egui::{Context, Ui};
 
 use crate::links::SearchRun;
 use crate::thumbs::{FileThumbKey, FileThumbSource};

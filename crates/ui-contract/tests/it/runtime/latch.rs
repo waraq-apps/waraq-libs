@@ -1,5 +1,7 @@
 //! Latched modifiers (`FrameInput::latched`): the app holds them down for every press, and only for pointer work.
 
+use egui::{Id, Key, Modifiers, Pos2, Response, Ui};
+use std::cell::{Cell, RefCell};
 use waraq_behavior::Sense;
 use waraq_keymap::{Chord, Key as ChordKey, Mods};
 use waraq_ui::contract::{Common, Component, Cx, Focus as _, Pointer as _, Props as _, Role, Show as _};
@@ -9,8 +11,6 @@ use waraq_ui::testing::input::key_press;
 use waraq_ui::testing::pointer::{moved, press, release};
 use waraq_ui::testing::{Frames, trial};
 use waraq_ui_test_kit::contract::PlainStyle;
-use egui::{Id, Key, Modifiers, Pos2, Response, Ui};
-use std::cell::{Cell, RefCell};
 
 /// The probe claims K plain and with Shift: which one a press of K takes tells the modifiers key routing read.
 const CLAIMS: &[Chord] = &[Chord::plain(ChordKey::K), Chord::new(Mods::SHIFT, ChordKey::K)];

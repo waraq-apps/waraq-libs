@@ -1,4 +1,6 @@
 use super::kit::{AppCommand, Dock, DockCommand, PaneCommand, Silent, Tap};
+use egui::{Key, Modifiers, Pos2, Ui};
+use std::cell::Cell;
 use waraq_ui::contract::{Props as _, Show as _, ShowContainer as _, Tracked};
 use waraq_ui::runtime::commands::{
     CommandGate, CommandInput, CommandRef, CommandState, CommandStates, Commands as _, EditCommands, FirePhase, FireSource, Fired, chord_text_builds,
@@ -11,8 +13,6 @@ use waraq_ui::testing::focus::key_release;
 use waraq_ui::testing::input::key_press;
 use waraq_ui::testing::pointer::{moved, press, release};
 use waraq_ui::testing::{Frames, trial};
-use egui::{Key, Modifiers, Pos2, Ui};
-use std::cell::Cell;
 
 fn ids(fired: &[Fired]) -> Vec<&str> {
     fired.iter().map(|f| f.command.id.as_str()).collect()

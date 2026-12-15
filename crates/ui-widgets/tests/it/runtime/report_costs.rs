@@ -2,6 +2,8 @@
 //! role, a role picked from alternatives), and its tooltip text only for a tooltip the pointer or keyboard wants or
 //! one still shown.
 
+use egui::{Rect, Ui, Vec2, pos2, vec2};
+use std::cell::RefCell;
 use waraq_behavior::{IconId, keyed};
 use waraq_ui::buttons::IconButton;
 use waraq_ui::contract::tooltip::DELAY;
@@ -12,8 +14,6 @@ use waraq_ui::tabs::{Tab, TabStrip};
 use waraq_ui::testing::pointer::moved;
 use waraq_ui::testing::{Frames, last_pass_access_builds, last_pass_tip_texts, trial};
 use waraq_ui::text::NumberField;
-use egui::{Rect, Ui, Vec2, pos2, vec2};
-use std::cell::RefCell;
 
 /// The rows of each scene.
 const ROWS: usize = 40;

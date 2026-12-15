@@ -3,10 +3,10 @@
 
 use std::collections::HashMap;
 
+use kurbo::{Affine, BezPath, PathEl, Point, Rect, Vec2};
 use waraq_pdf::interpret::color::{CmykSimulation, ColorSpace};
 use waraq_pdf::interpret::pattern::ShadingPattern;
 use waraq_pdf::interpret::shading::{ShadingFunction, ShadingType, Triangle};
-use kurbo::{Affine, BezPath, PathEl, Point, Rect, Vec2};
 
 use super::{FillRule, GradientGeometry, ImageItem, ImageSpace, Item, Paint};
 use crate::ink::{InkColor, InkId, InkSet, Overprint, Process};

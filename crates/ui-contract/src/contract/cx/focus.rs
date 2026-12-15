@@ -5,9 +5,9 @@ use crate::contract::Component;
 use crate::runtime::focus::{self};
 use crate::runtime::keys::{Intents, MenuKey};
 use crate::runtime::measure;
+use egui::{Rect, Vec2};
 use waraq_behavior::{MoveMods, NavMove, PartRef};
 use waraq_keymap::Chord;
-use egui::{Rect, Vec2};
 
 /// Focus and keys (chapter 9).
 pub trait Focus {

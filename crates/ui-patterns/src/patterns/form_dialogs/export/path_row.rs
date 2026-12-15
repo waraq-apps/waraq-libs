@@ -10,9 +10,9 @@ use crate::runtime::env::{Env, Label};
 use crate::runtime::focus::{self, FocusTarget};
 use crate::runtime::requests::{PathKind, PathRequest};
 use crate::text::TextField;
-use waraq_behavior::{EditEvent, EditEvents, Mixed};
 use egui::{Response, Ui};
 use std::sync::Arc;
+use waraq_behavior::{EditEvent, EditEvents, Mixed};
 
 waraq_ui::words! {
     /// The words of the output path row.

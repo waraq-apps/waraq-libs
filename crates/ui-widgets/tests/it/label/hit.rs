@@ -1,14 +1,14 @@
 //! A control that draws only its mark (a check box, a radio button) takes its label into its own hit target: a
 //! press on the label is a press on the control, in the same pass.
 
+use egui::{Rect, Shape, Ui, pos2, vec2};
+use std::cell::Cell;
 use waraq_ui::choice::{Checkbox, Radio, RadioGroup};
 use waraq_ui::contract::{Bind, Props as _, Show as _, ShowContainer as _};
 use waraq_ui::layout_components::Stack;
 use waraq_ui::testing::layout::in_region;
 use waraq_ui::testing::pointer::{moved, press, release};
 use waraq_ui::testing::{Frames, trial};
-use egui::{Rect, Shape, Ui, pos2, vec2};
-use std::cell::Cell;
 
 const REGION: Rect = Rect { min: pos2(0.0, 0.0), max: pos2(300.0, 200.0) };
 
@@ -145,8 +145,8 @@ fn the_pointer_over_a_check_box_or_its_label_is_a_pointing_hand_unless_it_is_dis
 
 #[trial]
 fn arrows_move_through_a_radio_group_without_picking_and_enter_picks() {
-    use waraq_ui::testing::input::key_press;
     use egui::{Key, Modifiers};
+    use waraq_ui::testing::input::key_press;
     let mut frames = Frames::new();
     let picked = Cell::new(1u8);
     let mut show = |ui: &mut Ui| {
@@ -194,6 +194,7 @@ fn a_quiet_check_box_is_smaller_than_the_standard_one() {
 /// label scope must still see the number field. Before that, the scope saw no control and the click did nothing.
 #[trial]
 fn a_click_on_a_label_focuses_its_control_inside_an_unlabelled_row() {
+    use std::rc::Rc;
     use waraq_ui::display::Text;
     use waraq_ui::form::Field;
     use waraq_ui::layout_components::Row;
@@ -201,7 +202,6 @@ fn a_click_on_a_label_focuses_its_control_inside_an_unlabelled_row() {
     use waraq_ui::testing::access::NodeKey;
     use waraq_ui::testing::focus::AccessActionKind;
     use waraq_ui::text::{NumberField, UnitPlacement};
-    use std::rc::Rc;
 
     let field = Rc::new(Cell::new(egui::Id::NULL));
     let seen = field.clone();

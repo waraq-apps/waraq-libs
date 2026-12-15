@@ -1,6 +1,9 @@
 //! Selection parts: read-only text the user focuses with a press to select and copy, which Tab passes over
 //! (`SelectableText`, a notice's title and message, a toast's text, a metadata table's values).
 
+use egui::{Event, Id, Key, Modifiers, Rect, Sense, Vec2, ViewportId};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_theme::variant::Tone;
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{Bind, CollectionEvent, Props as _, Show as _};
@@ -12,9 +15,6 @@ use waraq_ui::runtime::toast;
 use waraq_ui::table::{MetadataGroup, MetadataRow, MetadataTable};
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui::text::{SelectableText, TextField};
-use egui::{Event, Id, Key, Modifiers, Rect, Sense, Vec2, ViewportId};
-use std::cell::Cell;
-use std::rc::Rc;
 
 fn stop(fixture: &Fixture) -> Option<Id> {
     fixture.focused_stop().map(|(id, _)| id)

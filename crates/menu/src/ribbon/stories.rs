@@ -1,5 +1,6 @@
 //! Stories of the ribbon over a small model: three tabs of four groups each.
 
+use egui::{Event, Modifiers, PointerButton, Ui};
 use waraq_behavior::IconId;
 use waraq_keymap::CommandRef;
 use waraq_ui::buttons::{Arrangement, Button};
@@ -8,7 +9,6 @@ use waraq_ui::menu::MenuItem;
 use waraq_ui::runtime::env::{Direction, Env, with_env};
 use waraq_ui::tabs::StripEnd;
 use waraq_ui::testing::{Drive, Fixture, StoryData, StoryOutput, story};
-use egui::{Event, Modifiers, PointerButton, Ui};
 
 use super::{Ribbon, RibbonGroup, RibbonLook, RibbonMenuRequest, RibbonRow, RibbonTab};
 

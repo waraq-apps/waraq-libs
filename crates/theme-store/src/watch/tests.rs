@@ -1,6 +1,5 @@
 #![cfg(not(target_arch = "wasm32"))]
 
-use waraq_ui::testing::trial;
 use std::{
     fs,
     path::Path,
@@ -10,6 +9,7 @@ use std::{
     },
     time::{Duration, Instant},
 };
+use waraq_ui::testing::trial;
 
 use waraq_theme::{ComponentSet, ContrastChoice, ModeChoice, MotionChoice, Selection, Size, TextSize, ThemeId, ThemePair};
 

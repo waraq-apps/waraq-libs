@@ -8,8 +8,8 @@
 //! rotates about the reference point. [`BoxRules`] picks Edit › Transform's mode, the legacy (or
 //! DesignWaraq and VectorWaraq) scaling rule and what the box's content refuses.
 
-use waraq_keymap::Mods;
 use kurbo::{Affine, Point, Rect, Vec2};
+use waraq_keymap::Mods;
 
 use super::lock::{Directions, lock_direction};
 use crate::anchor::Anchor9;

@@ -1,6 +1,9 @@
 //! `EditPolicy`: a slider and a text field bound to one of two documents under an edit policy, their edit events in a
 //! log, and undo and document switches that interrupt a running gesture.
 
+use egui::Ui;
+use std::collections::VecDeque;
+use std::fmt::Debug;
 use waraq_behavior::{CancelReason, EditEvent, EditEvents, EditPolicy as Policy, GestureId};
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{Bind, Gap, Pad, Pattern, Props, Show as _, ShowContainer as _, clicked};
@@ -11,9 +14,6 @@ use waraq_ui::runtime::memory::Remember as _;
 use waraq_ui::style::{SurfaceKind, TypeRole};
 use waraq_ui::text::TextField;
 use waraq_ui::value_drag::Slider;
-use egui::Ui;
-use std::collections::VecDeque;
-use std::fmt::Debug;
 
 /// Events kept in the log.
 const LOG_LEN: usize = 20;

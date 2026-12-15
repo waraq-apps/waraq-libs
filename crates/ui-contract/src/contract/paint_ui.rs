@@ -14,13 +14,13 @@ use crate::runtime::env::{Env, Label};
 use crate::runtime::layout_memory;
 use crate::runtime::memory::sub;
 use crate::style::{Flags, Ink, Stateful, StyleColor, StyleCx};
-use waraq_behavior::PartRef;
-use waraq_theme::{ControlSize, Variant};
 use egui::{Id, Rect, Response, Ui};
 use std::cell::RefCell;
 use std::fmt::Debug;
 use std::hash::Hash;
 use std::sync::Arc;
+use waraq_behavior::PartRef;
+use waraq_theme::{ControlSize, Variant};
 
 /// What `paint` and `paint_over` get instead of a `Ui`.
 pub struct PaintUi<'a> {

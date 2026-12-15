@@ -10,6 +10,7 @@ pub(crate) mod stories;
 
 use std::sync::Arc;
 
+use egui::{Color32, Pos2, Rect, Response, Vec2, vec2};
 use waraq_behavior::kurbo::Point;
 use waraq_behavior::{EditEvent, Metrics, Mixed};
 use waraq_keymap::{Chord, Key, Mods};
@@ -22,12 +23,11 @@ use waraq_ui::primitives::{Dashes, Marker, MarkerSize, PaintShape, StrokeWidth};
 use waraq_ui::runtime::env::Label;
 use waraq_ui::runtime::focus::KeyUse;
 use waraq_ui::style::{ComponentStyle, HandleLook, MarkerLook, StyleColor, StyleCx};
-use egui::{Color32, Pos2, Rect, Response, Vec2, vec2};
 
 use super::gradient_line::{at_screen, midpoint_location};
 use super::{GradientStyle, LineGradient, LinePart};
-use waraq_color_ui::ui::gradient::{GradientWords, Sampler, StopColor, StopRef, StopRow, StopRows, StopRules, marker_texts};
 use parts::{END, LINE, MIDPOINT, START, STOP, line_part};
+use waraq_color_ui::ui::gradient::{GradientWords, Sampler, StopColor, StopRef, StopRow, StopRows, StopRules, marker_texts};
 
 waraq_ui::words! {
     /// The names a screen reader reads for the overlay's group and parts.

@@ -2,6 +2,7 @@
 //! and Cell Styles panels and Word's Borders dialog show it: top, bottom, left, right, inside horizontal and inside
 //! vertical, each line on or off; and Word's border presets (All, None, Outside, Inside, one edge) as menu items.
 
+use egui::{Color32, CornerRadius, Pos2, Rect, Vec2, pos2};
 use waraq_behavior::{Metrics, NavShape, PartKey, PartRef, PressPhase, Roving, Sense};
 use waraq_ui::contract::{
     Access, Bind, BindMut, Common, Component, Cx, Edit as _, EditResponse, Input, MeasureCx, Name, PaintUi, PartsCx, Pointer as _, Props as _,
@@ -12,7 +13,6 @@ use waraq_ui::runtime::env::Label;
 use waraq_ui::runtime::focus::{ActivateKeys, KeyUse};
 use waraq_ui::style::DataColor;
 use waraq_ui::style::{ComponentStyle, Flags, FocusLook, Stateful, StyleColor, StyleCx, SurfaceKind, SurfaceLook};
-use egui::{Color32, CornerRadius, Pos2, Rect, Vec2, pos2};
 
 const EDGE: PartKey = PartKey::new("edge");
 const SQUARE: PartKey = PartKey::new("square");

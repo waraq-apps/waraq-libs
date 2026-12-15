@@ -3,6 +3,7 @@
 
 use std::ops::Range;
 
+use egui::{Pos2, Rect, Response, Ui, Vec2};
 use waraq_behavior::kurbo::Point;
 use waraq_behavior::{CanvasView, Metrics, Mixed, Sense};
 use waraq_ui::canvas::{Canvas, canvas_space};
@@ -12,7 +13,6 @@ use waraq_ui::primitives::{DocRun, DocText};
 use waraq_ui::runtime::env::Message;
 use waraq_ui::style::{ComponentStyle, DataColor, StyleColor, StyleCx};
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, stage_fitting, story};
-use egui::{Pos2, Rect, Response, Ui, Vec2};
 
 use super::{CaretLine, EditKind, EditorMode, HostLine, HostRun, TextEditor, TextEditorHost, TextSelection};
 

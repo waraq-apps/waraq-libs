@@ -2,11 +2,11 @@
 
 use std::ops::Range;
 
+use egui::{Pos2, Ui};
 use waraq_behavior::kurbo::{Point, Rect};
 use waraq_ui::canvas::Canvas;
 use waraq_ui::contract::{Show as _, ShowContainer as _};
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::{Pos2, Ui};
 
 use super::{MarkArea, MarkKind, PageTextSource, PageTexts, TextMark, TextMarks, TextSelection, TextSpan};
 use crate::ui::fixtures::demo_placed;

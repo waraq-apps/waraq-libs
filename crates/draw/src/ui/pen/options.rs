@@ -4,6 +4,7 @@
 use std::ops::RangeInclusive;
 use std::sync::Arc;
 
+use egui::{Response, Ui};
 use waraq_behavior::{EditEvent, IconId, Mixed};
 use waraq_theme::Srgba;
 use waraq_ui::buttons::IconButton;
@@ -14,7 +15,6 @@ use waraq_ui::popover::Popover;
 use waraq_ui::runtime::env::{Env, Label, UnitKind};
 use waraq_ui::runtime::requests::ColorRequest;
 use waraq_ui::text::NumberField;
-use egui::{Response, Ui};
 
 waraq_ui::words! {
     /// The words of [`PathOptionsPopover`], English by default (Photoshop's Pen gear popover).

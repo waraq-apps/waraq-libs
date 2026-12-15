@@ -1,12 +1,12 @@
 //! The suite's text-size case lets a scroll region's view cut its rows, and no other part.
 
+use egui::Ui;
 use waraq_ui::contract::{Scroll, Show as _, ShowContainer as _};
 use waraq_ui::display::Text;
 use waraq_ui::layout_components::Stack;
 use waraq_ui::testing::story::{Story, StoryData, StoryOutput};
 use waraq_ui::testing::suite::text_size_case;
 use waraq_ui::testing::trial;
-use egui::Ui;
 
 /// More rows than the fixture's room holds, so one of them crosses the room's bottom edge.
 const ROWS: usize = 40;

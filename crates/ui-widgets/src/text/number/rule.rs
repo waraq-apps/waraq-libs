@@ -2,11 +2,11 @@
 
 use super::value::NumberValue;
 use super::{DEFAULT_STEP, ON_GRID};
-use waraq_behavior::nav::{LARGE_STEPS, snap_to_step};
-use waraq_behavior::{Codec, MoveMods, NotAValue, NumberCodec, ParseNote, decimals_for_step};
 use std::borrow::Cow;
 use std::marker::PhantomData;
 use std::ops::RangeInclusive;
+use waraq_behavior::nav::{LARGE_STEPS, snap_to_step};
+use waraq_behavior::{Codec, MoveMods, NotAValue, NumberCodec, ParseNote, decimals_for_step};
 
 /// The value one step from a value in a direction: the up arrow, the wheel and the Page keys of a field whose values
 /// lie on a ladder instead of a grid (`NumberField::stepper`). The direction is `1` up and `-1` down.

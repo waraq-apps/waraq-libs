@@ -5,12 +5,12 @@ use super::key::{EnvKey, StyleKey};
 use super::look::ComponentStyle;
 use super::replacements::Frozen;
 use crate::runtime::pass_state;
-use waraq_theme::{ControlSize, Variant};
 use std::any::{Any, TypeId};
 use std::collections::HashMap;
 use std::collections::HashSet;
 use std::hash::{Hash, Hasher};
 use std::sync::Arc;
+use waraq_theme::{ControlSize, Variant};
 
 /// The variant a component takes for a requested one.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

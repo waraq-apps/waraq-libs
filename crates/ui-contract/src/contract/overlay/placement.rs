@@ -8,9 +8,9 @@ use crate::runtime::egui::areas::{self};
 use crate::runtime::env::Env;
 use crate::runtime::memory::MemoryStage;
 use crate::runtime::overlay::{self};
+use egui::{Context, Id, Pos2, Rect};
 use waraq_behavior::OwnerClass;
 use waraq_behavior::overlay::{PlaceRequest, Side};
-use egui::{Context, Id, Pos2, Rect};
 
 /// The anchor of `overlay` in screen space: the opener's rect through the opener's own layer, else `own` (the
 /// owner's rect) or the given rect or point, in the space `own_to_screen` maps.

@@ -3,6 +3,7 @@
 
 use std::ops::RangeInclusive;
 
+use egui::{Color32, CornerRadius, Ui, Vec2};
 use waraq_behavior::{Axis, Sense};
 use waraq_theme::{Channel, ColorModel, Srgba};
 use waraq_ui::contract::{
@@ -13,7 +14,6 @@ use waraq_ui::primitives::{PaintShape, StrokeWidth};
 use waraq_ui::runtime::env::{Label, UnitKind};
 use waraq_ui::style::{ComponentStyle, DataColor, StyleColor, StyleCx};
 use waraq_ui::value_drag::{SliderThumb, TrackFace};
-use egui::{Color32, CornerRadius, Ui, Vec2};
 
 /// How a channel's value steps and settles: a channel's or the alpha's.
 #[derive(Clone, Debug, PartialEq)]

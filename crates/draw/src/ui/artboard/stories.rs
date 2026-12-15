@@ -5,6 +5,7 @@ use super::{
     ArtboardBackground, ArtboardBar, ArtboardEvent, ArtboardItem, ArtboardOverlay, ArtboardPreset, ArtboardProperties, ArtboardRules, ArtboardTool,
 };
 use crate::ui::add_beside::{AddBesideHandles, AddSide};
+use egui::{Color32, Ui};
 use waraq_behavior::kurbo::{Point, Rect, Size, Vec2};
 use waraq_behavior::{CanvasView, EditEvent};
 use waraq_theme::Srgba;
@@ -15,7 +16,6 @@ use waraq_ui::runtime::env::Env;
 use waraq_ui::style::DataColor;
 use waraq_ui::testing::canvas_story::StoryPicture;
 use waraq_ui::testing::{Drive, EditKind, StoryData, StoryHost, StoryOutput, ToolStory, story, tool_story};
-use egui::{Color32, Ui};
 
 waraq_ui::words! {
     /// The board names and the status line of the Artboard tool story.

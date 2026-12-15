@@ -1,5 +1,8 @@
 //! Date values and the calendar maths: parsing at a precision, and moves across month and year edges.
 
+use egui::{Key, Modifiers, Ui};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::NavMove;
 use waraq_i18n::{DateFormat, Weekday};
 use waraq_ui::buttons::Button;
@@ -7,9 +10,6 @@ use waraq_ui::contract::{Bind, Show as _, ShowContainer as _};
 use waraq_ui::pickers::{CalendarPopover, CalendarView, DatePicker, DatePrecision, PickedDate};
 use waraq_ui::runtime::env::Env;
 use waraq_ui::testing::Fixture;
-use egui::{Key, Modifiers, Ui};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 const YEAR: i32 = 2026;
 const JANUARY: u8 = 1;

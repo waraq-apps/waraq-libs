@@ -7,6 +7,7 @@ use std::borrow::Cow;
 use std::cell::RefCell;
 use std::time::Duration;
 
+use egui::{Response, Ui};
 use waraq_behavior::{DisplayOrder, EditEvent, ItemSource, Selection, SelectionChange};
 use waraq_theme::{ControlSize, Variant};
 use waraq_ui::buttons::{Button, ButtonOutput};
@@ -18,7 +19,6 @@ use waraq_ui::display::{Shade, Text};
 use waraq_ui::layout_components::{Row, Stack};
 use waraq_ui::list::{List, ListRow};
 use waraq_ui::runtime::env::{Env, Label};
-use egui::{Response, Ui};
 
 waraq_ui::words! {
     /// The queue's words, English by default (FilmWaraq's).

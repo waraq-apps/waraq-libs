@@ -1,11 +1,11 @@
 //! A Select steps over its stepped entries only. A value on an entry that is not stepped has no place among them: it
 //! offers both steps, and a step forward lands on the first stop and a step back on the last.
 
+use egui::{Key, Modifiers, Ui};
 use waraq_ui::contract::{Bind, Entry, Role, Show as _};
 use waraq_ui::pickers::Select;
 use waraq_ui::testing::access::Declared;
 use waraq_ui::testing::{Fixture, Story, StoryData, StoryOutput, trial};
-use egui::{Key, Modifiers, Ui};
 
 /// Entries 1 to 4; 2 and 4 are reached from the open list only.
 fn select(ui: &mut Ui, data: &mut StoryData) -> StoryOutput {

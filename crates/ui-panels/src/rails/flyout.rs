@@ -15,9 +15,9 @@ use crate::primitives::{IconSpec, PaintShape, StrokeWidth};
 use crate::runtime::commands::{CommandRef, FireSource, ResolvedCommand};
 use crate::runtime::env::Label;
 use crate::style::{ComponentStyle, GlyphRole, StyleColor, StyleCx};
+use egui::{Pos2, Rect, Response, Vec2};
 use waraq_behavior::overlay::{Align, Side};
 use waraq_behavior::{CursorIcon, HitLevel, HitPriority, IconId, Metrics, PartKey, PointerButton, PressPhase, Sense, Value};
-use egui::{Pos2, Rect, Response, Vec2};
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

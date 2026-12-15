@@ -5,9 +5,9 @@ use crate::runtime::egui::access::{self as adapter, NodeAction, NodeRole, NodeSp
 use crate::runtime::env::Label;
 use crate::runtime::inspect::{self, Finding};
 use crate::runtime::{keys, memory::sub};
+use egui::{Context, Id, Rect};
 use waraq_behavior::{PartRef, RoleRule, is_checkable, is_selectable, role_violations};
 use waraq_theme::Flags;
-use egui::{Context, Id, Rect};
 
 /// What step 16 knows about a component's own node.
 pub(crate) struct Own<'a> {

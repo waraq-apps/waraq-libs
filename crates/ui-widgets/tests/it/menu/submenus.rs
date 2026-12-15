@@ -1,11 +1,11 @@
 //! Submenus: a row opens its submenu as soon as the pointer is on it, in one pass that runs nothing outside the menu,
 //! and an open submenu stays open while the pointer heads for it across other rows.
 
+use std::time::Duration;
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{MemoProps, MemoView, Show as _, ShowContainer as _, Trigger};
 use waraq_ui::menu::{Menu, MenuItem};
 use waraq_ui::testing::{Fixture, MemoRun, last_frame_memo_runs, pointer, trial};
-use std::time::Duration;
 
 /// A menu with two submenu rows, Recent and Templates, the first with a submenu taller than the rows below it.
 fn open_menu() -> Fixture {

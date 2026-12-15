@@ -7,9 +7,9 @@ use super::thumb::ThumbTarget;
 use super::trailing::TrailingPart;
 use crate::contract::{ItemOutput, NoValue, OpenChange, Outcome};
 use crate::runtime::commands::FireSource;
+use egui::{Rect, Response};
 use waraq_behavior::ColumnKey;
 use waraq_keymap::Mods;
-use egui::{Rect, Response};
 
 /// What a row reports besides what the collection reads from its pointer input.
 #[derive(Clone, Debug, PartialEq, Eq)]

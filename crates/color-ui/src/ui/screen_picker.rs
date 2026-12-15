@@ -18,6 +18,7 @@
 use std::hash::{Hash, Hasher};
 use std::sync::{Arc, Mutex};
 
+use egui::{Color32, Context, Pos2, Rect, Ui, pos2, vec2};
 use waraq_cms::{Builtin, Intent, Profile, Transform};
 use waraq_host::Wake;
 use waraq_host::target::Caps;
@@ -28,7 +29,6 @@ use waraq_ui::bars::StatusMessage;
 use waraq_ui::contract::{Pattern, Props as _, Show as _, ShowContainer as _};
 use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::runtime::windows::{ScreenshotSlot, WindowHost};
-use egui::{Color32, Context, Pos2, Rect, Ui, pos2, vec2};
 
 use super::ScreenPickGesture;
 

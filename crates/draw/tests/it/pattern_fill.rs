@@ -1,10 +1,10 @@
 //! The Pattern Fill dialog's automation: its fields, set and confirmed through the host.
 
+use serde_json::{Value, json};
 use waraq_draw::ui::pattern::{PatternColors, PatternFillDialog, PatternFillOptions, PatternSwatch};
 use waraq_theme::Srgba;
 use waraq_ui::dialog::{DialogHost, DialogId, DialogResult};
 use waraq_ui::testing::trial;
-use serde_json::{Value, json};
 
 fn swatches() -> Vec<PatternSwatch> {
     vec![PatternSwatch::new("bubbles", "Bubbles"), PatternSwatch::new("dots", "Dots")]

@@ -7,13 +7,13 @@
 
 use std::ops::{Range, RangeInclusive};
 
+use egui::{CornerRadius, Pos2, Response, Vec2, pos2};
 use waraq_behavior::kurbo::{Point, Rect};
 use waraq_behavior::{CancelReason, Cursor, CursorIcon, Metrics, Sense};
 use waraq_ui::canvas::{CanvasTool, ToolAction, ToolContext, ToolKey, ToolPath, ToolPointer};
 use waraq_ui::contract::{Common, Component, Cx, MeasureCx, PaintUi, Role};
 use waraq_ui::primitives::{Draw, PaintShape, StrokeWidth};
 use waraq_ui::style::{ComponentStyle, StyleColor, StyleCx};
-use egui::{CornerRadius, Pos2, Response, Vec2, pos2};
 
 use super::view::PlacedPage;
 

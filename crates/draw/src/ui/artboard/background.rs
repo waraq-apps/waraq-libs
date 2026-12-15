@@ -2,13 +2,13 @@
 //! Other… with its colour request.
 
 use super::{ArtboardBackground, ArtboardWords};
+use egui::Ui;
 use waraq_theme::Srgba;
 use waraq_ui::choice::Swatch;
 use waraq_ui::contract::{Bind, Entry, Show as _, ShowContainer as _};
 use waraq_ui::layout_components::Row;
 use waraq_ui::pickers::Select;
 use waraq_ui::runtime::requests::ColorRequest;
-use egui::Ui;
 
 /// The key of the [`ColorRequest`] Other… files; the bar and the section share one handler in the app.
 const BACKGROUND_KEY: &str = "artboard.background";

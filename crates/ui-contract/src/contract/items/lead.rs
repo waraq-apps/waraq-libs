@@ -5,10 +5,10 @@ use crate::contract::collection::{CollectionEvent, HoverLead, LeadOnOpen, LeadSo
 use crate::contract::{Collection, Cx};
 use crate::runtime::memory::sub;
 use crate::runtime::{drag, pointer};
-use waraq_behavior::{Flow, ItemLayout, PointerEvent, SelectionChange, SelectionModel, Sense};
-use waraq_keymap::Mods;
 use egui::{Context, Id, Pos2, Rect, Vec2};
 use std::any::TypeId;
+use waraq_behavior::{Flow, ItemLayout, PointerEvent, SelectionChange, SelectionModel, Sense};
+use waraq_keymap::Mods;
 
 /// What made a selection change, reported with it (`CollectionEvent::Selection`): a key, or a pointer pick with the
 /// modifiers it was made with.

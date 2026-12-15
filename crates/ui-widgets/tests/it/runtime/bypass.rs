@@ -1,9 +1,9 @@
 //! Bypass detection: a raw egui widget fails the pass-end walk, a component's own widgets pass it.
 
+use egui::{Rect, pos2};
 use waraq_ui::choice::Checkbox;
 use waraq_ui::contract::{Bind, Props as _, Show as _};
 use waraq_ui::testing::{Fixture, bypass, trial};
-use egui::{Rect, pos2};
 
 #[trial]
 fn a_raw_egui_widget_next_to_a_component_is_a_finding() {

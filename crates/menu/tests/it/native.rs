@@ -6,6 +6,7 @@ use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 use std::sync::{Arc, Mutex};
 
+use egui::{Key, Modifiers};
 use waraq_keymap::Mods;
 use waraq_menu::{
     Alternate, Backend, Builtin, Chord, ClipboardKeys, CommandRef, Dispatch, Event, Gate, ItemState, LayoutOptions, MenuBar, NativeMenu, apply_state,
@@ -17,7 +18,6 @@ use waraq_ui::testing::input::key_press;
 use waraq_ui::testing::pointer::click;
 use waraq_ui::testing::{Frames, trial};
 use waraq_ui::text::SelectableText;
-use egui::{Key, Modifiers};
 
 use crate::sample::{chord, cmd, held, sample, typing};
 

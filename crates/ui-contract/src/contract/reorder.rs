@@ -5,8 +5,8 @@ use crate::runtime::drag::DropMark;
 use crate::runtime::egui::pass;
 use crate::runtime::frame::{PerViewport, Stamped};
 use crate::runtime::keys::Intents;
-use waraq_behavior::{Axis, Intent, NavOutline, keys};
 use egui::{Context, Pos2, Rect};
+use waraq_behavior::{Axis, Intent, NavOutline, keys};
 
 /// Rows per second the view scrolls at when the pointer is a full edge band beyond the view's edge.
 pub(crate) const EDGE_ROWS_PER_SECOND: f32 = 4.0;

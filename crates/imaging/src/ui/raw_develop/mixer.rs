@@ -1,11 +1,11 @@
 //! The Color Mixer and Color Grading sections of the control column.
 
+use egui::{Color32, Ui};
 use waraq_ui::choice::Segmented;
 use waraq_ui::contract::{Bind, Entry, Show as _, ShowContainer as _};
 use waraq_ui::runtime::env::Label;
 use waraq_ui::sections::{HeaderStrength, Section};
 use waraq_ui::style::DataColor;
-use egui::{Color32, Ui};
 
 use super::controls::{GRADING_TAIL, Rows, section};
 use super::words::RawDevelopWords;

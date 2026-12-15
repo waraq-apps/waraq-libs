@@ -9,10 +9,10 @@ use crate::runtime::commands::CommandRef;
 use crate::runtime::env::Label;
 use crate::runtime::focus::KeyUse;
 use crate::style::{ComponentStyle, FocusLook, IconLook, StyleCx, SurfaceLook, TextLook, TypeRole};
+use egui::Vec2;
 use waraq_behavior::{Metrics, Sense};
 use waraq_keymap::{Chord, Key};
 use waraq_theme::{Flags, Variant};
-use egui::Vec2;
 
 /// The chords an armed button keeps.
 const ESCAPE: &[Chord] = &[Chord::plain(Key::Escape)];

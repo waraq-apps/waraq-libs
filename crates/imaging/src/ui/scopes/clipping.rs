@@ -1,6 +1,8 @@
 //! The clipping warning buttons ([`ClipWarning`]) and the [`ClippingOverlay`] over a preview: one nearest-sampled
 //! texture the size of the mask.
 
+use egui::epaint::Vertex;
+use egui::{Color32, ColorImage, Mesh, Response, Shape, TextureOptions, Vec2, pos2};
 use waraq_behavior::kurbo::Rect as DocRect;
 use waraq_behavior::{Metrics, Sense};
 use waraq_ui::canvas::canvas_space;
@@ -10,8 +12,6 @@ use waraq_ui::contract::{
 use waraq_ui::primitives::{PaintShape, Revision, StrokeWidth, TextureStore, TextureStoreOptions};
 use waraq_ui::runtime::env::Label;
 use waraq_ui::style::{ComponentStyle, DataColor, FocusLook, StyleColor, StyleCx};
-use egui::epaint::Vertex;
-use egui::{Color32, ColorImage, Mesh, Response, Shape, TextureOptions, Vec2, pos2};
 
 use crate::scopes::{ChannelMask, ClippingMask};
 

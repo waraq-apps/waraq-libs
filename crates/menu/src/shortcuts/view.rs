@@ -14,6 +14,7 @@ pub(crate) mod table;
 
 use std::borrow::Cow;
 
+use egui::Ui;
 use waraq_behavior::IconId;
 use waraq_behavior::{ColumnWidth, DisplayOrder, ItemSource, SelectionChange};
 use waraq_keymap::chord::Platform;
@@ -25,7 +26,6 @@ use waraq_ui::layout_components::{Grid, Row, Stack};
 use waraq_ui::primitives::IconSpec;
 use waraq_ui::runtime::motion::Animate as _;
 use waraq_ui::tabs::{Tab, TabKind, TabStrip};
-use egui::Ui;
 
 use crate::shortcuts::rows::AreaId;
 use crate::shortcuts::state::{DialogState, Env};

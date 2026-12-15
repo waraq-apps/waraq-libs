@@ -1,12 +1,12 @@
 //! `ChannelRow` and `ChannelKind`: the rows the app passes in, and what the panel reports
 //! (`ChannelsEvent`, `ChannelsOutput`).
 
+use egui::Response;
 use waraq_behavior::EditEvent;
 use waraq_behavior::geometry::selection_op::SelectionOperation;
 use waraq_keymap::Mods;
 use waraq_theme::Srgba;
 use waraq_ui::contract::{NoValue, Outcome, ReorderMove, SweepStep};
-use egui::Response;
 
 use super::footer::ChannelsFooterButton;
 use super::menu::ChannelsCommands;

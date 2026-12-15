@@ -1,6 +1,7 @@
 //! [`SliceBar`]: the members the Slice tools add to the app's options `Bar`.
 
 use super::{SliceCommand, SliceMode, SliceToolSettings, SliceToolWords, SliceWords};
+use egui::{Response, Ui};
 use waraq_behavior::PixelSize;
 use waraq_ui::bars::{BarItem, BarItems, ConstraintFields, ItemDisplay};
 use waraq_ui::choice::Checkbox;
@@ -8,7 +9,6 @@ use waraq_ui::contract::{Bind, Entry, NoValue, Outcome, Props as _, Show as _};
 use waraq_ui::display::{Divider, Elide, Shade, Text};
 use waraq_ui::runtime::env::{Env, UnitKind};
 use waraq_ui::style::TypeRole;
-use egui::{Response, Ui};
 
 /// The Fixed Size unit, the units menu's list, the document's resolution and its size.
 #[derive(Clone, Copy)]

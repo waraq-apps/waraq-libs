@@ -1,6 +1,9 @@
 //! The Crop tool and its session through the public API: the pass, the keys the overlay leaves to the tool, the
 //! session's box history, drags through the overlay on a canvas, and the snapping of a Straighten line's ends.
 
+use egui::{Key, Modifiers, Pos2, Vec2};
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_behavior::CanvasView;
 use waraq_behavior::geometry::CropBox;
 use waraq_behavior::kurbo::{Point, Rect, Size};
@@ -10,9 +13,6 @@ use waraq_ui::contract::ShowContainer as _;
 use waraq_ui::runtime::access::Role;
 use waraq_ui::runtime::env::{Env, Units};
 use waraq_ui::testing::{Fixture, Frames, pointer, trial};
-use egui::{Key, Modifiers, Pos2, Vec2};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 const SIZE: Size = Size::new(400.0, 300.0);
 
@@ -247,8 +247,8 @@ impl Rig {
 /// autoscroll of a drag past the canvas edge.
 #[trial]
 fn a_frame_drag_hands_its_snap_lines_and_autoscroll_to_the_host_in_the_pass_that_moved_it() {
-    use waraq_behavior::geometry::{SnapKind, SnapOptions, SnapTarget, SnapTargets};
     use std::sync::Arc;
+    use waraq_behavior::geometry::{SnapKind, SnapOptions, SnapTarget, SnapTargets};
 
     let mut rig = Rig::new(classic());
     rig.drag((100.0, 80.0), (300.0, 220.0));
@@ -603,8 +603,8 @@ fn a_straighten_line_fits_when_armed_turns_in_place_when_held_and_always_spends_
 /// land 3 units from the guide at x = 300.
 #[trial]
 fn a_straighten_line_inside_the_frame_snaps_its_ends_as_points_not_as_a_frame_move() {
-    use waraq_behavior::geometry::{SnapKind, SnapOptions, SnapTarget, SnapTargets};
     use std::sync::Arc;
+    use waraq_behavior::geometry::{SnapKind, SnapOptions, SnapTarget, SnapTargets};
 
     let angle_of = |from: (f64, f64), to: (f64, f64)| {
         let mut rig = Rig::new(classic());
@@ -744,8 +744,8 @@ fn image_mode_moves_and_turns_the_view_and_classic_mode_the_frame() {
 /// the image under an upright frame takes the frame past the canvas, where the crop grows the canvas.
 #[trial]
 fn a_move_takes_an_upright_frame_past_the_canvas_with_delete_cropped_pixels_on() {
-    use waraq_behavior::geometry::{SnapKind, SnapOptions, SnapTargets};
     use std::sync::Arc;
+    use waraq_behavior::geometry::{SnapKind, SnapOptions, SnapTargets};
     // With and without snapping to the document's edges, as View > Snap To > Document Bounds sets it.
     for snapping in [false, true] {
         let start = upright(20.0, 50.0, 120.0, 150.0);

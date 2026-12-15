@@ -5,9 +5,9 @@ use crate::contract::{CollectionEvent, Entry, ReorderRule, ShowCollection as _};
 use crate::runtime::commands::{CommandRef, EditCommands};
 use crate::tabs::{PanelTabLook, Tab, TabRole};
 use crate::testing::{Drive, Fixture, StoryData, StoryOutput, story};
-use waraq_behavior::{DisplayOrder, IconId, ItemSource, SelectionChange};
 use egui::{Key, Modifiers, Ui};
 use std::borrow::Cow;
+use waraq_behavior::{DisplayOrder, IconId, ItemSource, SelectionChange};
 
 const TITLES: [&str; 12] = [
     "Untitled-1",

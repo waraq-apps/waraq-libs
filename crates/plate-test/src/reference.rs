@@ -8,9 +8,6 @@ use std::collections::BTreeMap;
 use std::path::PathBuf;
 use std::sync::Arc;
 
-use waraq_pdf::write::backend as krilla;
-use waraq_pdf::write::print::{self, PrintColor};
-use waraq_pdf::write::{self, Metadata, Writer};
 use krilla::blend::{BlendMode, GroupOptions, Overprint};
 use krilla::color::device_n::{self, Colorant, DeviceNSpace, Process};
 use krilla::color::separation::{SeparationColorant, SeparationSpace};
@@ -24,6 +21,9 @@ use krilla::paint::{Fill, LinearGradient, MeshGradient, MeshPatch, Paint as Kril
 use krilla::pdf::{Pdf, PdfDocument};
 use krilla::surface::Surface;
 use krilla::text::{Font, TextDirection};
+use waraq_pdf::write::backend as krilla;
+use waraq_pdf::write::print::{self, PrintColor};
+use waraq_pdf::write::{self, Metadata, Writer};
 
 use crate::Error;
 use crate::scene::{Blend, GroupCs, ImageSource, Kind, MAX_IMAGE_PX, MAX_NESTING, MaskKind, Named, Object, Paint, Scene, Stroke};

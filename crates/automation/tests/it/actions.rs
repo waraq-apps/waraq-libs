@@ -3,13 +3,13 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
+use egui::{Key, Modifiers, Pos2, Ui, Vec2};
 use waraq_automation::actions::ActionList;
 use waraq_automation::ui::actions::mock::{FakeActionsHost, action, list_of};
 use waraq_automation::ui::actions::{
     ActionMove, ActionPlace, ActionSelection, ActionsEvent, ActionsPanel, ActionsPanelState, INCLUDE_COLUMN, StepCells,
 };
 use waraq_ui::testing::{Fixture, Target, pointer, trial};
-use egui::{Key, Modifiers, Pos2, Ui, Vec2};
 
 /// The app around the panel: what it holds and what the panel reported.
 struct App {

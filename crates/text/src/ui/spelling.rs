@@ -20,6 +20,9 @@
 use std::cell::Cell;
 use std::ops::Range;
 
+use egui::{Context, Response, Ui};
+use serde::{Deserialize, Serialize};
+use serde_json::{Value, json};
 use waraq_behavior::{Selection, SelectionChange, keyed};
 use waraq_host::Section;
 use waraq_theme::variant::Tone;
@@ -37,9 +40,6 @@ use waraq_ui::runtime::overlay::CloseReason;
 use waraq_ui::sections::{DialogRole, FooterButton};
 use waraq_ui::style::SurfaceKind;
 use waraq_ui::text::TextField;
-use egui::{Context, Response, Ui};
-use serde::{Deserialize, Serialize};
-use serde_json::{Value, json};
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

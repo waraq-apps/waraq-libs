@@ -2,8 +2,8 @@
 //! Prints timing information to stderr. `H264_BENCH_ITERS=n` (with `H264_THREADS=t`, and
 //! `H264_DRAFT=1` for draft mode) turns it into a benchmark.
 
-use waraq_video::h264::decode::Decoder;
 use std::io::Write;
+use waraq_video::h264::decode::Decoder;
 
 fn main() {
     let args: Vec<String> = std::env::args().collect();

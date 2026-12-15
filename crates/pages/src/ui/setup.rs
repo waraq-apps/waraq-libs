@@ -13,6 +13,7 @@ pub(crate) mod stories;
 
 use std::ops::RangeInclusive;
 
+use egui::{Response, Ui};
 use waraq_behavior::{ColumnWidth, EditEvent, NumberCodec};
 use waraq_theme::variant::Tone;
 use waraq_ui::choice::{Checkbox, Radio, RadioGroup};
@@ -28,7 +29,6 @@ use waraq_ui::runtime::env::{Env, Label, UnitKind, Units};
 use waraq_ui::runtime::words::CommonWords;
 use waraq_ui::sections::{GroupBox, HeaderStrength, TitleRow};
 use waraq_ui::text::NumberField;
-use egui::{Response, Ui};
 
 use crate::setup::{
     DocumentGrid, GridKind, MARGIN_PRESETS, MAX_GRID_COUNT, MAX_PAGE_SIDE, MIN_PAGE_SIDE, MarginPreset, Orientation, PAPER_SIZES, PageSetup,

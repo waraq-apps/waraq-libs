@@ -3,8 +3,8 @@
 
 use std::ops::RangeInclusive;
 
-use waraq_color_ui::ui::Paint;
 use serde::{Deserialize, Serialize};
+use waraq_color_ui::ui::Paint;
 
 use crate::stroke::StrokeStyle;
 

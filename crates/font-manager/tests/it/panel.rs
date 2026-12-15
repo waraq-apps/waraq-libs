@@ -6,14 +6,14 @@ use std::path::{Path, PathBuf};
 use std::rc::Rc;
 use std::sync::{Arc, Mutex, PoisonError};
 
-use waraq_font_manager::waraq_font_catalog::Os;
+use egui::{Key, Modifiers, Pos2};
 use waraq_font_manager::index::Index;
 use waraq_font_manager::store::{Call, Conflict, FakeStore, Installer as _};
+use waraq_font_manager::waraq_font_catalog::Os;
 use waraq_font_manager::{Catalog, FontEnv, FontsPanel, FontsPanelView, Options};
 use waraq_host::{AppInfo, Host, InlineJobs, Jobs, MemorySections};
 use waraq_ui::contract::Role;
 use waraq_ui::testing::{Fixture, Room, Target, trial};
-use egui::{Key, Modifiers, Pos2};
 
 const HACK: &str = "ofl/hack/Hack-Regular.ttf";
 const UBUNTU: &str = "ufl/ubuntu/Ubuntu-Light.ttf";

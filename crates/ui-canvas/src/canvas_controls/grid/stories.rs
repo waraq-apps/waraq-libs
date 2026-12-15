@@ -5,8 +5,8 @@ use crate::canvas::testing::canvas_story::{StoryDocument, StoryPicture, on_canva
 use crate::canvas::{Canvas, RasterDisplay, RasterSource as _};
 use crate::contract::Show as _;
 use crate::testing::{Drive, StoryData, StoryOutput, stage, story};
-use waraq_behavior::kurbo::Point;
 use egui::{Color32, Ui};
+use waraq_behavior::kurbo::Point;
 
 const MAJOR: f64 = 100.0;
 const SUBDIVISIONS: u32 = 4;

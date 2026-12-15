@@ -2,6 +2,8 @@
 
 use super::kit::{Count, Dismissed, Row};
 use super::table::Table;
+use egui::{Key, Modifiers, Pos2, Rect, Ui, Vec2};
+use std::cell::RefCell;
 use waraq_behavior::{CanvasTransform, ColumnKey, ColumnWidth, ItemSource, keyed};
 use waraq_ui::contract::{
     CollectionEvent, CollectionProps, CollectionResponse, ColumnEvent, ColumnKind, ColumnSpec, Props as _, ShowCollection as _, ToggleColumn,
@@ -9,8 +11,6 @@ use waraq_ui::contract::{
 use waraq_ui::runtime::drag::{self, DropMark};
 use waraq_ui::testing::layout::in_region;
 use waraq_ui::testing::{Frames, input, pointer, trial};
-use egui::{Key, Modifiers, Pos2, Rect, Ui, Vec2};
-use std::cell::RefCell;
 
 const ORIGIN: Pos2 = Pos2::new(10.0, 10.0);
 const VIEW: Vec2 = Vec2::new(400.0, 240.0);

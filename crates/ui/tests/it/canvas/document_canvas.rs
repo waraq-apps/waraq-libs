@@ -1,15 +1,15 @@
 //! A document canvas owns its view in a pass: this pass's rect inside the rulers, the first fit, the wheel, a
 //! middle-button pan, the Overscroll clamp and the zoom ease. The app only copies the view it reports.
 
+use egui::{Pos2, Rect, Vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::CanvasView;
 use waraq_behavior::kurbo::{Point, Size};
 use waraq_ui::canvas::{Canvas, HandTool, NavigationOptions, Rulers, ToolHost, canvas_space, tool_pass};
 use waraq_ui::contract::{Bind, ShowContainer as _};
 use waraq_ui::patterns::canvas::NavigatorPanel;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Pos2, Rect, Vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 const DOC: Size = Size::new(2000.0, 1500.0);
 

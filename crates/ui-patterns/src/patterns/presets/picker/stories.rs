@@ -10,9 +10,9 @@ use crate::primitives::FacePaint;
 use crate::runtime::env::Env;
 use crate::runtime::env::Message;
 use crate::testing::{Drive, Fixture, StoryData, StoryOutput, story};
+use egui::Ui;
 use waraq_behavior::Mixed;
 use waraq_theme::Srgba;
-use egui::Ui;
 
 const AMBER: u32 = 11;
 const CORAL: u32 = 12;

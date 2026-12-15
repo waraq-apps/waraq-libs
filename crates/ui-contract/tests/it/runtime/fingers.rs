@@ -1,5 +1,8 @@
 //! Touch fingers: the multi-finger tap, the modal gate, the second finger that ends a press and the two-finger pan.
 
+use egui::{Event, Id, Pos2, Rect, Response, TouchPhase, Ui, Vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::press::MULTI_TAP_SLOP;
 use waraq_behavior::{PressCancel, PressPhase, Sense, WheelTaker};
 use waraq_ui::contract::{Common, Component, Container, ContainerProps, Cx, Mount, Overlay, Props as _, Role, ShowContainer as _};
@@ -9,9 +12,6 @@ use waraq_ui::testing::sensing::{ProbeRoot, show};
 use waraq_ui::testing::wheel::{register, take_share};
 use waraq_ui::testing::{Frames, trial};
 use waraq_ui_test_kit::contract::PlainStyle;
-use egui::{Event, Id, Pos2, Rect, Response, TouchPhase, Ui, Vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 const CENTER: Pos2 = Pos2::new(20.0, 20.0);
 

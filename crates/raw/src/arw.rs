@@ -51,10 +51,10 @@ use crate::{
     BlackLevel, Camera, Cfa, ColorData, LensMetadata, Limits, Mode, OpcodeLists, Orientation, RawData, RawError, RawFormat, RawImage, Rect, Result,
     ljpeg,
 };
+use rayon::prelude::*;
 use waraq_tiff::image::{Chunk, ImageInfo, Layout, chunk_bytes};
 use waraq_tiff::tags::{self as t, photometric};
 use waraq_tiff::{Ifd, Tiff, makernote};
-use rayon::prelude::*;
 
 const TONE_CURVE: u16 = 0x7010;
 const BLACK_LEVEL: u16 = 0x7310;

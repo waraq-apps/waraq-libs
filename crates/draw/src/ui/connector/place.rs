@@ -2,9 +2,9 @@
 //! of a connector through its targets, the bends that can be grabbed and the next object an arrow
 //! key moves an end to.
 
+use kurbo::Point;
 use waraq_behavior::CanvasView;
 use waraq_keymap::Mods;
-use kurbo::Point;
 
 use super::{ConnectionTarget, ConnectorEnd, ConnectorEndKind, ConnectorItem};
 use crate::geometry::connector::{ConnectionSide, RouteEnd, Routing, path_handles, route_along};

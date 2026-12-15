@@ -11,10 +11,10 @@ use crate::menu::{MenuItem, entry_rows};
 use crate::runtime::commands::{CommandSet as _, CommandState, Commands as _};
 use crate::runtime::env::{Env, Label};
 use crate::style::TypeRole;
-use waraq_behavior::{EditEvent, IconId, Mixed};
 use egui::{Response, Ui};
 use std::cell::RefCell;
 use std::sync::Arc;
+use waraq_behavior::{EditEvent, IconId, Mixed};
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

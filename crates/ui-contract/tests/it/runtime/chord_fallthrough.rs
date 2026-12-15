@@ -3,6 +3,8 @@
 //! word processor's Alt+F7 (next misspelling) against the framework's `window.move` default, pressed inside a
 //! floating window.
 
+use egui::{Event, Key, Modifiers, Pos2, Rect, Response, Ui, Vec2};
+use std::cell::RefCell;
 use waraq_behavior::Input;
 use waraq_behavior::{GesturePhase, Sense};
 use waraq_ui::contract::overlay::{PlacementChange, PlacementKind};
@@ -21,8 +23,6 @@ use waraq_ui::testing::input::key_press;
 use waraq_ui::testing::layout::allocate;
 use waraq_ui::testing::{Frames, trial};
 use waraq_ui_test_kit::contract::{PlainStyle, Probe, Seen};
-use egui::{Event, Key, Modifiers, Pos2, Rect, Response, Ui, Vec2};
-use std::cell::RefCell;
 
 /// The app's command on Alt+F7.
 const SPELLING: &str = "chordTrial.spelling";

@@ -7,9 +7,9 @@ use crate::primitives::TextEnv;
 use crate::primitives::{TextRun, Wrap};
 use crate::runtime::env::{Env, Label};
 use crate::style::{ComponentStyle, Insets, StyleCx, TextLook, TypeRole, UiTokens, control_metrics, ink_color};
+use egui::{Id, Rect, Response, Ui, Vec2};
 use waraq_behavior::{Metrics, Sense};
 use waraq_theme::Stateful;
-use egui::{Id, Rect, Response, Ui, Vec2};
 
 /// The style of the empty-state text.
 #[derive(Clone, Debug, PartialEq, ComponentStyle)]

@@ -4,8 +4,8 @@ use super::{ReferencePoint, ReferencePointKind, ReferencePointLook};
 use crate::contract::{Show as _, Validity};
 use crate::runtime::env::Message;
 use crate::testing::{Drive, Fixture, StoryData, StoryOutput, story};
-use waraq_behavior::{Anchor9, Mixed};
 use egui::Ui;
+use waraq_behavior::{Anchor9, Mixed};
 
 fn pick_top_left(fixture: &mut Fixture) {
     if let Some(corner) = fixture.by_label("Top left") {

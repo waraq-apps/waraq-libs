@@ -1,12 +1,12 @@
 //! What a collection takes from drags that did not start in it: one drop kind per payload type and place (17.4); and
 //! the press on the line between two rows it takes (`EdgePress`).
 
-use waraq_behavior::Cursor;
-use waraq_keymap::Mods;
 use std::any::{Any, TypeId};
 use std::fmt;
 use std::rc::Rc;
 use std::sync::Arc;
+use waraq_behavior::Cursor;
+use waraq_keymap::Mods;
 
 /// Where a drop kind takes its drops.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

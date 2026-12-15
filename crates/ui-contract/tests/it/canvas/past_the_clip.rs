@@ -2,14 +2,14 @@
 //! that shows inside the clip takes it, as a tool takes an agent's press anywhere on the document; a part the clip hides
 //! wholly (a handle past the window's edge) does not.
 
+use egui::{Pos2, Rect, Response, Vec2};
+use std::cell::Cell;
 use waraq_behavior::{HitShape, PartKey, PressPhase, Sense};
 use waraq_ui::contract::{Common, Component, Cx, PartsCx, Pointer as _, Role, Show as _};
 use waraq_ui::style::StyleCx;
 use waraq_ui::testing::pointer::{moved, press};
 use waraq_ui::testing::{Frames, trial};
 use waraq_ui_test_kit::contract::PlainStyle;
-use egui::{Pos2, Rect, Response, Vec2};
-use std::cell::Cell;
 
 const HANDLE: PartKey = PartKey::new("handle");
 

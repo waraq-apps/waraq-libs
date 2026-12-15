@@ -1,8 +1,8 @@
 //! The paste probe: asks a second clipboard handle on a worker thread what it offers.
 
-use waraq_host::Wake;
 use std::sync::mpsc::{Receiver, RecvTimeoutError, Sender, TryRecvError};
 use std::time::{Duration, Instant};
+use waraq_host::Wake;
 
 use super::backend::ClipboardBackend;
 

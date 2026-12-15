@@ -4,11 +4,11 @@
 use crate::primitives::{AppIcons, DataMode, Draw, DrawEnv, IconSpec, Layer, Mirror, PaintRecord, SvgIcon, icon_names, register_app_icons};
 use crate::style::{Ink, StyleColor, UiTokens, ink_color, rgba_color};
 use crate::testing::{Frames, style, trial};
+use egui::{Color32, ColorImage, Rect, Shape, TextureId, pos2, vec2};
+use std::cell::RefCell;
 use waraq_behavior::IconId;
 use waraq_i18n::Direction;
 use waraq_theme::{AppSizes, Appearance, Contrast, IconPackId, Mode, Size, TextSize, builtins};
-use egui::{Color32, ColorImage, Rect, Shape, TextureId, pos2, vec2};
-use std::cell::RefCell;
 
 // Built from parts so the workspace scan of icon-id literals does not read them.
 const FIRST_NAME: &str = concat!("zz_t10_", "first");

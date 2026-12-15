@@ -3,6 +3,7 @@
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
+use egui::Rect;
 use waraq_menu::{Gallery, GalleryFace, GalleryItem, GroupLevel};
 use waraq_ui::contract::Show as _;
 use waraq_ui::list::{ThumbAspect, ThumbSize};
@@ -10,7 +11,6 @@ use waraq_ui::primitives::ContentPainterCx;
 use waraq_ui::runtime::env::{Label, with_env};
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui::tile_grid::CaptionPlace;
-use egui::Rect;
 
 /// The tiles of a gallery over `items`, six at the full level and three at the compact one: which of the first
 /// `of` tiles show, by their labels.
@@ -142,8 +142,8 @@ fn a_wide_captioned_gallery_names_its_tiles_under_wide_pictures() {
 /// A framed gallery paints a sunken well fill over its bounds, and a panel fill over its stepper button track.
 #[trial]
 fn a_framed_gallery_paints_sunken_well_and_stepper_track() {
-    use waraq_ui::runtime::env::Env;
     use egui::Color32;
+    use waraq_ui::runtime::env::Env;
 
     fn fills(shapes: &[egui::Shape], out: &mut Vec<(egui::Rect, egui::Color32)>) {
         for shape in shapes {

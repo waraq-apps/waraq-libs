@@ -2,6 +2,8 @@
 //! and resizes as `PlacementChange`s, within the overlay's bounds and size limits; a viewport mount hands the move
 //! and resize to the OS window.
 
+use egui::{Align2, Key, Modifiers, Pos2, Rect, Response, Ui, Vec2};
+use std::cell::{Cell, RefCell};
 use waraq_behavior::overlay::{Align, Side};
 use waraq_behavior::{GesturePhase, Sense};
 use waraq_ui::contract::overlay::{Anchor, FloatPlace, Place, PlacementChange, PlacementKind};
@@ -16,8 +18,6 @@ use waraq_ui::testing::input::key_press;
 use waraq_ui::testing::layout::allocate;
 use waraq_ui::testing::{Frames, pointer, trial};
 use waraq_ui_test_kit::contract::{PlainStyle, Probe, Seen};
-use egui::{Align2, Key, Modifiers, Pos2, Rect, Response, Ui, Vec2};
-use std::cell::{Cell, RefCell};
 
 const SLACK: f32 = 1.5;
 const MOVE: Vec2 = Vec2::new(40.0, 30.0);

@@ -1,6 +1,9 @@
 //! The shape cells: the arrowhead rows behind the popover and the Shape panel, the panel's rows by shape, and the
 //! Rectangle's gear.
 
+use egui::{Key, Modifiers, vec2};
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_behavior::EditEvent;
 use waraq_color_ui::ui::Paint;
 use waraq_draw::ui::{
@@ -11,9 +14,6 @@ use waraq_ui::bars::{Bar, BarKind};
 use waraq_ui::contract::{Bind, ShowContainer as _};
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui::text::RangeAlert;
-use egui::{Key, Modifiers, vec2};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 fn start_value() -> Arrowheads {
     let mut arrows = Arrowheads::new();

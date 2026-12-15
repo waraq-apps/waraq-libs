@@ -1,10 +1,10 @@
 //! The Window › Arrange commands and how they place the document windows.
 
 use crate::runtime::commands::CommandState;
-use waraq_behavior::dock::{Arrangement, DocumentWindows};
-use waraq_behavior::placement::cascade_rects;
 use egui::{Rect, Vec2};
 use std::hash::Hash;
+use waraq_behavior::dock::{Arrangement, DocumentWindows};
+use waraq_behavior::placement::cascade_rects;
 
 /// The Window › Arrange commands.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, waraq_ui_macros::CommandSet)]

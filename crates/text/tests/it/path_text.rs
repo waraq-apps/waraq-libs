@@ -1,16 +1,16 @@
 //! `PathTextMarkers`: which mark a press grabs, what a body drag does at the end of an open path, and the flip of the
 //! text when the pointer crosses the path.
 
+use egui::{Pos2, Vec2};
+use std::cell::{Cell, RefCell};
+use std::f64::consts::TAU;
+use std::rc::Rc;
 use waraq_behavior::kurbo::{Point, Vec2 as PathVec};
 use waraq_behavior::{CanvasView, EditEvent};
 use waraq_text::ui::path_text::{PathGrab, PathRange, PathTextMarkers, PathTrack};
 use waraq_ui::canvas::Canvas;
 use waraq_ui::contract::{Bind, Show as _, ShowContainer as _};
 use waraq_ui::testing::{Fixture, pointer, trial};
-use egui::{Pos2, Vec2};
-use std::cell::{Cell, RefCell};
-use std::f64::consts::TAU;
-use std::rc::Rc;
 
 /// The radius of the test circle.
 const RADIUS: f64 = 40.0;

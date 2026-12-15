@@ -1,15 +1,15 @@
 //! A picture that failed to load is asked for again only when its revision changes.
 
+use egui::Context;
+use std::cell::Cell;
+use std::sync::Arc;
+use std::sync::atomic::{AtomicUsize, Ordering};
 use waraq_host::ManualJobs;
 use waraq_host::queue::Cancel;
 use waraq_ui::primitives::{
     LoadFailure, LoadResult, LoaderOptions, Priority, Revision, TextureBudget, TextureLoader, TextureState, TextureStoreOptions,
 };
 use waraq_ui::testing::{Frames, trial};
-use egui::Context;
-use std::cell::Cell;
-use std::sync::Arc;
-use std::sync::atomic::{AtomicUsize, Ordering};
 
 /// The frames the failed revision is asked for after its failure is stored.
 const ASKED_AGAIN: usize = 4;

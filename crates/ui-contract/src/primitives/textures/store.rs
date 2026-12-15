@@ -5,7 +5,6 @@ use super::loader::LoadFailure;
 use crate::runtime::egui::memory;
 use crate::runtime::egui::pass;
 use crate::runtime::egui::textures;
-use waraq_behavior::PixelSize;
 use egui::load::SizedTexture;
 use egui::{ColorImage, Context, Rect, TextureHandle, TextureId, TextureOptions, Vec2};
 use std::collections::HashMap;
@@ -14,6 +13,7 @@ use std::fmt::Debug;
 use std::hash::{Hash, Hasher};
 use std::marker::PhantomData;
 use std::sync::Arc;
+use waraq_behavior::PixelSize;
 
 /// What can key a stored texture: a layer id, a path, a `(document, page)` pair. Every type with these bounds is
 /// one.

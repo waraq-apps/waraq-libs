@@ -2,6 +2,10 @@
 //! group's header controls and its tabs add none. The dock's chrome (each group's tab row, each column's bar) and the
 //! host's memoized bodies are memoized views: at rest they replay, and a change runs only the views it reaches.
 
+use egui::{Pos2, Rect, Ui, Vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
+use std::sync::Arc;
 use waraq_behavior::Axis;
 use waraq_behavior::dock::{Action, Floating, Layout, Node, Permissions, SplitSize, Workspace};
 use waraq_behavior::dock::{Column, DockEdge, Group};
@@ -16,10 +20,6 @@ use waraq_ui::testing::pointer::{moved, press};
 use waraq_ui::testing::{
     Fixture, MemoRun, last_frame_memo_runs, last_pass_derived_builds, last_pass_memo_key_bytes, last_pass_memo_runs, last_pass_runs, trial,
 };
-use egui::{Pos2, Rect, Ui, Vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
-use std::sync::Arc;
 
 /// Panels named by their number, which count the specs the dock reads.
 #[derive(PlainData)]

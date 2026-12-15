@@ -17,16 +17,16 @@ use waraq_ui::canvas::{
 use waraq_ui::contract::{Bind, Role, Show as _};
 use waraq_ui::primitives::textures::{Revision, TextureState, ThumbRender, ThumbRequest, ThumbSource};
 
+use egui::{Key, Modifiers, pos2, vec2};
+use std::cell::{Cell, RefCell};
+use std::ops::Range;
+use std::rc::Rc;
 use waraq_ui::primitives::textures::TextureStoreOptions;
 use waraq_ui::primitives::{Draw, EditorPurpose};
 use waraq_ui::runtime::commands::{CommandState, EditCommands, resolve};
 use waraq_ui::runtime::env::Env;
 use waraq_ui::runtime::focus::EditSet;
 use waraq_ui::testing::{Fixture, pointer, trial};
-use egui::{Key, Modifiers, pos2, vec2};
-use std::cell::{Cell, RefCell};
-use std::ops::Range;
-use std::rc::Rc;
 
 /// The default state with `change` applied.
 fn state_with(change: impl FnOnce(&mut PageViewState)) -> PageViewState {

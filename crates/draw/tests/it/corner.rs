@@ -1,6 +1,9 @@
 //! The corner widgets' drag reports its edit on the pass that commits it.
 
 use super::presses::Presses;
+use egui::vec2;
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::CanvasView;
 use waraq_behavior::kurbo::Point;
 use waraq_draw::ui::corner::{CornerPoint, CornerTarget};
@@ -9,9 +12,6 @@ use waraq_draw::ui::{CornerEdit, CornerKind, CornerWidgets};
 use waraq_ui::canvas::Canvas;
 use waraq_ui::contract::{Bind, Show as _, ShowContainer as _};
 use waraq_ui::testing::{EditKind, Fixture, ToolFixture, trial};
-use egui::vec2;
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 const START_RADIUS: f64 = 4.0;
 

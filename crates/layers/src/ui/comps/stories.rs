@@ -1,7 +1,7 @@
 //! Stories of `LayerCompsPanel`: no comps, two comps with one applied, a comp with a warning.
 
-use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
 use egui::Ui;
+use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
 
 use super::{LayerCompRow, LayerCompsPanel};
 

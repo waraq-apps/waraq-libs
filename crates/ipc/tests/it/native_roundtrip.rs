@@ -5,10 +5,10 @@ use std::path::PathBuf;
 use std::sync::{Arc, mpsc};
 use std::time::{Duration, Instant};
 
+use serde_json::{Value, json};
 use waraq_ipc::client::{Client, HelloClient};
 use waraq_ipc::server::{Activate, Activation, ControlSink, FrameOpen, Frames, Server, ServerConfig};
 use waraq_ipc::{LinkError, RuntimeDir};
-use serde_json::{Value, json};
 
 struct Cleanup(PathBuf);
 impl Drop for Cleanup {

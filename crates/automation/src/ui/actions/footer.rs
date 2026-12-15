@@ -1,11 +1,11 @@
 //! The Actions footer: Stop, Record, Play, New Set, New Action, Delete and the Button Mode toggle.
 
+use egui::Ui;
 use waraq_behavior::IconId;
 use waraq_theme::variant::Tone;
 use waraq_ui::contract::ListDrag;
 use waraq_ui::primitives::IconSpec;
 use waraq_ui::sections::{FooterAction, FooterBar};
-use egui::Ui;
 
 use super::body::{Body, delete_event};
 use super::panel::{ActionSelection, ActionsEvent, ActionsPanelState};

@@ -1,8 +1,8 @@
 //! 3×3 matrices, chromaticities, RGB spaces and Bradford chromatic adaptation.
 
+use serde::{Deserialize, Serialize};
 use waraq_cms::math;
 use waraq_color::Primaries;
-use serde::{Deserialize, Serialize};
 
 /// A row-major 3×3 matrix.
 #[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]

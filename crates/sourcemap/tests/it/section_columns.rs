@@ -1,5 +1,5 @@
-use waraq_sourcemap::{Limits, parse};
 use serde_json::json;
+use waraq_sourcemap::{Limits, parse};
 
 #[test]
 fn indexed_lookup_reports_columns_in_the_generated_file() {

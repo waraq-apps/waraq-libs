@@ -1,7 +1,7 @@
 //! Malformed-input robustness: decoding random or corrupted files must never panic.
 
-use waraq_raw::{BlackLevel, Cfa, ColorData, DngCompression, DngWriteOptions, Limits, OpcodeLists, Orientation, RawData, RawFormat, RawImage, Rect};
 use proptest::prelude::*;
+use waraq_raw::{BlackLevel, Cfa, ColorData, DngCompression, DngWriteOptions, Limits, OpcodeLists, Orientation, RawData, RawFormat, RawImage, Rect};
 
 fn sample(comp: DngCompression) -> Vec<u8> {
     let (w, h) = (24usize, 16usize);

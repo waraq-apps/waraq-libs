@@ -4,11 +4,11 @@ use super::{
     ANCHOR, AnchorsShown, BezierOutput, BezierOverlay, BezierTool, EditPath, EditSubpath, HandleStyle, HandlesShown, Knot, KnotRef,
     PathOptionsSettings, PathSelection, SEGMENT, index,
 };
+use egui::{Ui, Vec2};
 use waraq_behavior::kurbo::Point;
 use waraq_theme::Srgba;
 use waraq_ui::contract::Show as _;
 use waraq_ui::testing::{Drive, Grip, StoryData, StoryOutput, story};
-use egui::{Ui, Vec2};
 
 /// An open subpath of three anchors, the last smooth with handles, and a closed triangle.
 fn paths() -> Vec<EditPath> {

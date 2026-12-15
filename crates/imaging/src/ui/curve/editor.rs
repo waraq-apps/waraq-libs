@@ -5,6 +5,7 @@ use super::graph::{CurveChannel, CurveGraph, CurveGraphOutput, CurveSampler};
 use super::model::{Curve, CurveRules};
 use super::words::CurveWords;
 use crate::ui::histogram::HistogramData;
+use egui::Ui;
 use waraq_behavior::{EditEvent, EditEvents, Mixed};
 use waraq_ui::choice::Checkbox;
 use waraq_ui::contract::{Bind, BodyCx, EditResponse, Outcome, Pattern, Props, Remember as _, Show as _, ShowContainer as _, Sizing};
@@ -14,7 +15,6 @@ use waraq_ui::layout_components::{Row, Stack};
 use waraq_ui::runtime::env::Label;
 use waraq_ui::style::TypeRole;
 use waraq_ui::text::NumberField;
-use egui::Ui;
 
 type CurveRowsFn<'a> = Box<dyn FnMut(&mut Ui, &mut BodyCx<'_>) + 'a>;
 

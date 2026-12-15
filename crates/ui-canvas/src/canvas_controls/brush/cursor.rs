@@ -6,9 +6,9 @@ use crate::canvas::canvas_space;
 use crate::contract::{Access, Common, Component, Cx, PaintUi, Role};
 use crate::primitives::{PaintShape, ellipse};
 use crate::style::{ComponentStyle, StyleCx};
+use egui::{CornerRadius, Pos2, Rect, Response, Vec2};
 use waraq_behavior::kurbo::Rect as DocRect;
 use waraq_behavior::{CanvasView, Cursor, CursorBadge, CursorIcon, IconId, Input, Metrics, PaintedCursor};
-use egui::{CornerRadius, Pos2, Rect, Response, Vec2};
 
 /// The side of the box a tool icon is drawn on; an icon's hotspot is in these units.
 const ICON_BOX: f32 = 24.0;

@@ -5,13 +5,13 @@ use super::words::TextureWords;
 use crate::runtime::egui::{memory, pass, repaint};
 use crate::runtime::env::Env;
 use crate::runtime::replay;
-use waraq_host::queue::{Cancel, JobQueue, QueueOptions};
-use waraq_host::{Jobs, Wake};
 use egui::{Color32, ColorImage, Context};
 use std::collections::HashMap;
 use std::fmt::Debug;
 use std::hash::Hash;
 use std::sync::Arc;
+use waraq_host::queue::{Cancel, JobQueue, QueueOptions};
+use waraq_host::{Jobs, Wake};
 
 pub use waraq_host::queue::Priority;
 

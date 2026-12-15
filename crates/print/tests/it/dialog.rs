@@ -4,6 +4,8 @@ use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 use std::sync::mpsc::channel;
 
+use egui::load::SizedTexture;
+use egui::{Color32, ColorImage, Pos2, Rect, Shape, TextureId, Ui, Vec2, pos2, vec2};
 use waraq_behavior::EditEvent;
 use waraq_print::ui::{
     Destination, DriverControls, HostedPrint, PrintDialog, PrintFinish, PrintLayout, PrintSection, PrintSheet, Printer, Settings, SheetPage, State,
@@ -15,8 +17,6 @@ use waraq_ui::patterns::presets::{NamedPresetEvent, PresetRow};
 use waraq_ui::primitives::TextureCache;
 use waraq_ui::runtime::env::{Label, Scale};
 use waraq_ui::testing::{Fixture, trial};
-use egui::load::SizedTexture;
-use egui::{Color32, ColorImage, Pos2, Rect, Shape, TextureId, Ui, Vec2, pos2, vec2};
 
 /// The image box's size in paper points.
 const IMAGE_SIZE: Vec2 = Vec2::new(200.0, 300.0);

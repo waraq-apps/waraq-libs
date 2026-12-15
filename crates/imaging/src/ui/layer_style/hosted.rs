@@ -3,6 +3,7 @@
 use std::collections::HashMap;
 use std::sync::{Arc, LazyLock};
 
+use egui::{Context, Rect, Response, Ui, Vec2};
 use waraq_behavior::{Metrics, Sense};
 use waraq_color_ui::gradient::GradientStops;
 use waraq_theme::Srgba;
@@ -18,7 +19,6 @@ use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::runtime::requests::ColorRequest;
 use waraq_ui::sections::{DialogRole, FooterButton};
 use waraq_ui::style::{ComponentStyle, StyleCx};
-use egui::{Context, Rect, Response, Ui, Vec2};
 
 use super::contour::ContourSampler;
 use super::labels::LayerStyleWords;

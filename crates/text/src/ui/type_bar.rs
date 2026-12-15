@@ -1,6 +1,7 @@
 //! `TypeBar`: the type tool's options bar, the family, style, size, alignment, colour and panels buttons in one
 //! strip.
 
+use egui::{Response, Ui};
 use waraq_behavior::{EditEvent, IconId, Preview};
 use waraq_theme::Srgba;
 use waraq_ui::buttons::{IconButton, ToggleButton};
@@ -14,7 +15,6 @@ use waraq_ui::layout_components::Row;
 use waraq_ui::patterns::form_dialogs::HostRequests;
 use waraq_ui::pickers::Select;
 use waraq_ui::runtime::env::Env;
-use egui::{Response, Ui};
 
 use crate::ui::character::paragraph::{align_toggles, direction_toggles};
 use crate::ui::character::rows::{

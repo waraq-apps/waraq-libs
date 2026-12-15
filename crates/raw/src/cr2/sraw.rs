@@ -28,9 +28,9 @@
 
 use super::{COLOR_BALANCE, CR2_SLICE, SENSOR_INFO, words};
 use crate::{BlackLevel, Camera, ColorData, Limits, Mode, OpcodeLists, Orientation, RawData, RawError, RawFormat, RawImage, Rect, Result, ljpeg};
+use rayon::prelude::*;
 use waraq_tiff::image::{Chunk, chunk_bytes};
 use waraq_tiff::{ByteOrder, Ifd, Tiff, makernote, tags as t};
-use rayon::prelude::*;
 
 /// Chroma samples are centred on this value.
 const CHROMA_CENTRE: f64 = 16384.0;

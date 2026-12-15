@@ -1,9 +1,9 @@
 //! Window › Arrange over the document windows.
 
+use egui::{Pos2, Rect, Vec2};
 use waraq_behavior::dock::{Arrangement, DocumentGroup, DocumentWindows, arrange_rects};
 use waraq_ui::docking::{ArrangeCommands, ArrangeSpace, Arranged, arrange};
 use waraq_ui::testing::trial;
-use egui::{Pos2, Rect, Vec2};
 
 const AREA: Rect = Rect { min: Pos2::new(0.0, 40.0), max: Pos2::new(900.0, 640.0) };
 

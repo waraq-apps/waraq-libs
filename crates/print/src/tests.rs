@@ -212,9 +212,9 @@ fn macos_offers_auto_select_where_the_driver_would_pick_its_default_tray() {
 #[cfg(all(unix, not(target_arch = "wasm32")))]
 pub(crate) mod lpstat_limits {
     use super::*;
-    use waraq_ui::testing::trial;
     use std::process::Command;
     use std::time::{Duration, Instant};
+    use waraq_ui::testing::trial;
 
     fn sh(script: &str) -> Command {
         let mut c = Command::new("sh");

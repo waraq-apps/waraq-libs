@@ -2,14 +2,14 @@
 
 use super::editor::ANGLE_RANGE;
 use super::{PatternColors, PatternFillEditor, PatternFillOptions, PatternSwatch, PatternWords};
+use egui::Ui;
+use serde_json::{Value, json};
 use waraq_theme::Srgba;
 use waraq_ui::contract::{Bind, CanvasGesture, Sampler as _, ShowContainer as _};
 use waraq_ui::dialog::{DialogId, DialogResult, DialogStack, FieldRefusal, StackDialog, dialog_id};
 use waraq_ui::layout_components::Stack;
 use waraq_ui::patterns::form_dialogs::FormDialog;
 use waraq_ui::runtime::env::Env;
-use egui::Ui;
-use serde_json::{Value, json};
 
 /// Photoshop's Pattern Fill dialog (Layer, New Fill Layer, Pattern...; a Pattern Fill layer's thumbnail; Layer Content
 /// Options): [`PatternFillEditor`] in bitmap mode with OK and Cancel. No Preview check box: the app previews live

@@ -1,6 +1,9 @@
 //! The Slice tools: the pixel rules of a new slice, the origin rules of the overlay's moves and resizes, and the keys
 //! of the Select tool.
 
+use egui::{Key, Modifiers, Pos2, Vec2};
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_behavior::geometry::Constraint;
 use waraq_behavior::kurbo::{Point, Rect};
 use waraq_behavior::{CanvasView, EditEvent};
@@ -9,9 +12,6 @@ use waraq_ui::contract::{CommandSet, Show as _};
 use waraq_ui::runtime::commands::CommandRef;
 use waraq_ui::runtime::frame::take_output;
 use waraq_ui::testing::{ToolFixture, trial};
-use egui::{Key, Modifiers, Pos2, Vec2};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 /// A canvas at 100 % whose document origin is the room's top left corner, so a document point is the room's corner
 /// plus the point.

@@ -4,11 +4,11 @@ use super::geometry::glyph;
 use super::items::{RulerItem, SELECTOR};
 use super::run::{Held, ruler_text};
 use super::{TextRuler, TextRulerStyle};
+use egui::{CornerRadius, Pos2, Rect, pos2, vec2};
 use waraq_ui::canvas::{RulerTick, Rulers, TickRule};
 use waraq_ui::contract::{Cx, Edit as _, PaintUi, Remember as _, Styled as _};
 use waraq_ui::primitives::{PaintShape, RulerFace, StrokeWidth, TextRun, Tick, TickEdge, TickRank};
 use waraq_ui::style::StyleColor;
-use egui::{CornerRadius, Pos2, Rect, pos2, vec2};
 
 impl TextRuler<'_> {
     pub(super) fn paint_ruler(&self, ui: &mut PaintUi<'_>, cx: &Cx<'_, Self>) {

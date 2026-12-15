@@ -7,8 +7,8 @@
 //! frame's events, so each one is folded once.
 
 use crate::runtime::env::AltCodePages;
-use waraq_host::target::Os;
 use egui::{Event, Key, Modifiers};
+use waraq_host::target::Os;
 
 /// A code past seven significant digits names nothing (U+10FFFF is 1114111): the entry stops growing there.
 const MAX_DIGITS: usize = 8;

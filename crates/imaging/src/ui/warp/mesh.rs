@@ -1,12 +1,12 @@
 //! [`MeshLines`] and [`paint_mesh_lines`]: the one painter of a deformed mesh's lines.
 
+use egui::{Response, Vec2};
 use waraq_behavior::kurbo::Point;
 use waraq_behavior::{CanvasView, Metrics, Sense};
 use waraq_ui::canvas::canvas_space;
 use waraq_ui::contract::{Common, Component, Cx, MeasureCx, PaintUi, Role};
 use waraq_ui::primitives::{Draw, PaintShape, StrokeWidth};
 use waraq_ui::style::{ComponentStyle, StyleColor, StyleCx};
-use egui::{Response, Vec2};
 
 /// The look of a deformed mesh's lines: `overlay.line` at `stroke.thin`.
 #[derive(Clone, Debug, PartialEq, ComponentStyle)]

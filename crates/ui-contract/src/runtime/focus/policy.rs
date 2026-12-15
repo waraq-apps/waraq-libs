@@ -1,8 +1,8 @@
 //! Focus scopes, key use and the programmatic focus target (spec 9.3, 9.4).
 
+use egui::Id;
 use waraq_behavior::{CancelRule, DocKey, EditCommand, Input, OwnerClass, PartRef, ScopeKind};
 use waraq_keymap::{Chord, Mods};
-use egui::Id;
 
 /// Where focus goes the first time a scope is pushed.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

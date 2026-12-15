@@ -5,10 +5,10 @@ use super::nav::declared_canvas;
 use super::{Act, State, StopKey};
 use crate::runtime::egui::focus as egui_focus;
 use crate::runtime::{pointer, sampler};
+use egui::{Context, Id};
 use waraq_behavior::PartRef;
 use waraq_behavior::Winner;
 use waraq_behavior::focus::{PressFocus, classify_press};
-use egui::{Context, Id};
 
 /// What won a primary press at the begin hook.
 pub(crate) struct PressAt {

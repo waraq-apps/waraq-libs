@@ -4,11 +4,11 @@ use std::cell::RefCell;
 use std::collections::BTreeMap;
 use std::rc::Rc;
 
+use egui::Rect;
 use waraq_table::ui::outline::{OutlineAxis, OutlineBand, OutlineGroup, bands};
 use waraq_table::ui::{GridLayout, LineIndex, SheetGeometry, SheetMetrics};
 use waraq_ui::contract::Show as _;
 use waraq_ui::testing::{Fixture, trial};
-use egui::Rect;
 
 const LANE: f32 = 16.0;
 const SLACK: f32 = 4.0;

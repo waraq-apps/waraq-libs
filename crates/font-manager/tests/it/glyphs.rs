@@ -4,10 +4,10 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
+use egui::{ColorImage, Event};
 use waraq_font_manager::glyphs::{CellInfo, GlyphCell, GlyphSource, GlyphsPanel, GlyphsPanelSettings};
 use waraq_ui::contract::Bind;
 use waraq_ui::testing::{Fixture, Room, trial};
-use egui::{ColorImage, Event};
 
 /// The first cell, which has alternates.
 const FIRST: char = 'Ā';

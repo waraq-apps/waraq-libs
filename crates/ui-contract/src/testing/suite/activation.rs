@@ -9,11 +9,11 @@ use crate::runtime::egui::fixture::AccessActionKind;
 use crate::testing::fixture::Fixture;
 use crate::testing::pointer;
 use crate::testing::story::{EditKind, Required, StoryData, StoryOutput};
-use waraq_behavior::{Input, PartRef};
 use egui::{Id, Key, Modifiers};
 use std::cell::{Cell, RefCell};
 use std::collections::HashMap;
 use std::rc::Rc;
+use waraq_behavior::{Input, PartRef};
 
 pub(super) const CASES: &[Case] = &[
     Case::new("activate-once", ANY, each_activation_clicks_once),

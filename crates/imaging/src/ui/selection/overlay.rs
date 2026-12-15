@@ -2,6 +2,7 @@
 
 use std::sync::Arc;
 
+use egui::{Color32, ColorImage, Rect, Response, Ui, Vec2};
 use waraq_behavior::kurbo::Point;
 use waraq_behavior::{Input, Metrics, PixelSize};
 use waraq_ui::canvas::{PixelRect, RasterDisplay, RasterSource, canvas_space};
@@ -10,7 +11,6 @@ use waraq_ui::contract::{Access, Component, Cx, MeasureCx, NoValue, Outcome, Pat
 use waraq_ui::primitives::Revision;
 use waraq_ui::runtime::env::{Env, Label, UnitKind};
 use waraq_ui::style::{ComponentStyle, StyleCx};
-use egui::{Color32, ColorImage, Rect, Response, Ui, Vec2};
 
 use crate::selection::{PreviewMode, QuickMaskLook};
 use crate::trace::{MaskRect, MaskSource, Segment, bounded_step, outline, quantised_region, trace_step};

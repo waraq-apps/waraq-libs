@@ -20,7 +20,6 @@ mod resources;
 mod spread;
 mod story;
 
-use waraq_xml::{El, Local, Node};
 pub use document::{
     CellStyleValues, ConditionValues, CrossReferenceBuildingBlock, CrossReferenceFormatValues, EpubSplitValues, KinsokuTableValues, LayerColorValue,
     LayerValues, ModelDocument, MojikumiTableValues, NumberingListValues, SectionValues, TableStyleValues, TextDateKind, TextVariableKind,
@@ -56,6 +55,7 @@ pub use story::{
     SavedCrossReferencePart, Story, StoryAnchor, StoryPreference, Table, TableChild, TableColumn, TableLayout, TableRow, TextNode, TrackedChangeKind,
     stories, text_variable_instance_el, tracked_change_el,
 };
+use waraq_xml::{El, Local, Node};
 
 use crate::value::{matrix, nums};
 

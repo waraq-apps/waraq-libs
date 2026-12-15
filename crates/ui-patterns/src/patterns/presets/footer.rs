@@ -6,10 +6,10 @@ use crate::display::{Elide, Text};
 use crate::runtime::env::Env;
 use crate::sections::{FooterAction, FooterBar};
 use crate::tile_grid::{ThumbnailSlider, TileZoom};
-use waraq_behavior::IconId;
 use egui::{Response, Ui};
 use std::marker::PhantomData;
 use std::sync::Arc;
+use waraq_behavior::IconId;
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

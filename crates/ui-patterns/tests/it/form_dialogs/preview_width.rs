@@ -1,6 +1,7 @@
 //! A picture in a dialog sized from its content needs no width of its own: the dialog does not follow the window,
 //! and the picture spans the width a wider sibling sets.
 
+use egui::{Rect, Vec2, vec2};
 use waraq_ui::contract::{Show as _, ShowContainer as _};
 use waraq_ui::dialog::Dialog;
 use waraq_ui::display::Text;
@@ -8,7 +9,6 @@ use waraq_ui::layout_components::Stack;
 use waraq_ui::patterns::form_dialogs::{PreviewPane, PreviewState, PreviewView};
 use waraq_ui::testing::snapshot::layer_rects;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Rect, Vec2, vec2};
 
 /// The dialog's rect and the preview's, in a window of `room`; `wide` puts a field wider than the preview's least
 /// width above it.

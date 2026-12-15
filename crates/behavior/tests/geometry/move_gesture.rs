@@ -1,8 +1,8 @@
 //! The direction lock of the move gesture.
 
+use kurbo::{Point, Vec2};
 use waraq_behavior::geometry::{ConstrainStyle, Directions, MoveGesture, lock_direction};
 use waraq_keymap::Mods;
-use kurbo::{Point, Vec2};
 
 fn polar(deg: f64, len: f64) -> Vec2 {
     let a = deg.to_radians();

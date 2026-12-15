@@ -9,10 +9,10 @@ use super::overlay::OutlineTrace;
 use crate::selection::PreviewMode;
 use crate::trace::{MaskRect, MaskSource};
 use crate::ui::mock_image::{MockImage, MockSubject, StoryView, story_canvas};
+use egui::Ui;
 use waraq_behavior::kurbo::Point;
 use waraq_ui::contract::Show as _;
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
 
 /// The large case: a document of this size (document data, not a UI size) ...
 const HUGE_SIZE: [u32; 2] = [40_000, 30_000];

@@ -21,9 +21,9 @@ use std::io::{Cursor, Read};
 pub use finite::Finite;
 pub use manifest::parse_manifest;
 
-pub const MIMETYPE: &str = "application/vnd.storyteller.slideswaraq+zip";
+pub const MIMETYPE: &str = "application/vnd.waraqapps.slideswaraq+zip";
 /// Files written before the SlideWaraq → SlidesWaraq rename (`.slidewaraq`) are still read.
-pub const LEGACY_MIMETYPE: &str = concat!("application/vnd.storyteller.", "slide", "waraq+zip");
+pub const LEGACY_MIMETYPE: &str = concat!("application/vnd.waraqapps.", "slide", "waraq+zip");
 pub const EXTENSION: &str = "slideswaraq";
 /// The manifest's `format`.
 pub const FORMAT: &str = "slideswaraq";

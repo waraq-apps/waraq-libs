@@ -11,13 +11,13 @@
 //! and removable in one place.
 //!
 //! ```text
-//! service  ai.storyteller.waraq.suite-account
+//! service  com.waraqapps.waraq.suite-account
 //! user     the account handle (crate::accounts::handle: a digest of the deployment and the subject)
 //! secret   a bearer token for that account, minted by whatever deployment the handle names
 //! ```
 //!
 //! On Windows that is a generic credential whose target name is
-//! `<handle>.ai.storyteller.waraq.suite-account`, with machine-local persistence. A bearer token
+//! `<handle>.com.waraqapps.waraq.suite-account`, with machine-local persistence. A bearer token
 //! minted for this machine therefore stays on it. On macOS it is a generic password in the user's
 //! login keychain. On Linux and the BSDs it is a Secret Service item in the user's default
 //! collection. That collection is locked with the login session.
@@ -32,7 +32,7 @@ use crate::error::Error;
 use crate::secret::Secret;
 
 /// The keychain service name every Waraq App uses. One namespace, one place to revoke.
-pub const KEYCHAIN_SERVICE: &str = "ai.storyteller.waraq.suite-account";
+pub const KEYCHAIN_SERVICE: &str = "com.waraqapps.waraq.suite-account";
 
 /// Reading and writing one token per account handle.
 pub trait TokenStore {

@@ -3387,7 +3387,7 @@ mod tests {
         let cmd = flatpak_restart_command(&app, "exec \"$@\"", "123");
         let args: Vec<_> = cmd.get_args().map(|v| v.to_string_lossy().into_owned()).collect();
         assert_eq!(args.last().map(String::as_str), Some("ai.waraq.app"));
-        assert!(!args.iter().any(|arg| arg == "ai.storyteller.waraq"));
+        assert!(!args.iter().any(|arg| arg == "com.waraqapps.waraq"));
     }
 
     #[cfg(target_os = "linux")]
@@ -3516,7 +3516,7 @@ mod tests {
                 contents.join("Info.plist"),
                 format!(
                     "<?xml version=\"1.0\" encoding=\"UTF-8\"?><plist version=\"1.0\"><dict>\
-                     <key>CFBundleIdentifier</key><string>ai.storyteller.waraq-launcher</string>\
+                     <key>CFBundleIdentifier</key><string>com.waraqapps.waraq-launcher</string>\
                      <key>CFBundleShortVersionString</key><string>{version}</string></dict></plist>"
                 ),
             )
@@ -3575,7 +3575,7 @@ mod tests {
             contents.join("Info.plist"),
             format!(
                 "<?xml version=\"1.0\" encoding=\"UTF-8\"?><plist version=\"1.0\"><dict>\
-                 <key>CFBundleIdentifier</key><string>ai.storyteller.waraq-launcher</string>\
+                 <key>CFBundleIdentifier</key><string>com.waraqapps.waraq-launcher</string>\
                  <key>CFBundleShortVersionString</key><string>{version}</string></dict></plist>"
             ),
         )
@@ -3629,7 +3629,7 @@ mod tests {
         std::fs::write(
             current.join("Info.plist"),
             "<?xml version=\"1.0\" encoding=\"UTF-8\"?><plist version=\"1.0\"><dict>\
-             <key>CFBundleIdentifier</key><string>ai.storyteller.waraq-launcher</string>\
+             <key>CFBundleIdentifier</key><string>com.waraqapps.waraq-launcher</string>\
              <key>CFBundleShortVersionString</key><string>0.1.0</string></dict></plist>",
         )
         .unwrap();
@@ -4510,11 +4510,11 @@ mod tests {
     #[cfg(target_os = "linux")]
     #[test]
     fn parses_flatpak_metadata_for_restart() {
-        let info = "[Application]\nname=ai.storyteller.waraq-launcher\n\n[Instance]\ninstance-id=155661136\n";
+        let info = "[Application]\nname=com.waraqapps.waraq-launcher\n\n[Instance]\ninstance-id=155661136\n";
         assert_eq!(parse_flatpak_instance_id(info), Some("155661136".to_string()));
         assert_eq!(parse_flatpak_instance_id("no instance id here"), None);
 
-        let ps = "Instance   PID    Application\n155661136  842791 ai.storyteller.waraq-launcher\n";
+        let ps = "Instance   PID    Application\n155661136  842791 com.waraqapps.waraq-launcher\n";
         assert_eq!(parse_flatpak_host_pid(ps, "155661136"), Some(842791));
         assert_eq!(parse_flatpak_host_pid(ps, "999999999"), None);
     }
@@ -4524,17 +4524,17 @@ mod tests {
     #[cfg(target_os = "linux")]
     #[test]
     fn a_flatpak_copy_is_updated_on_the_installation_it_runs_from() {
-        let info = |path: &str| format!("[Application]\nname=ai.storyteller.waraq-launcher\n\n[Instance]\ninstance-id=1\napp-path={path}\n");
+        let info = |path: &str| format!("[Application]\nname=com.waraqapps.waraq-launcher\n\n[Instance]\ninstance-id=1\napp-path={path}\n");
         assert_eq!(
-            parse_flatpak_level(&info("/home/alice/.local/share/flatpak/app/ai.storyteller.waraq-launcher/x86_64/stable/0a3de1c/files")),
+            parse_flatpak_level(&info("/home/alice/.local/share/flatpak/app/com.waraqapps.waraq-launcher/x86_64/stable/0a3de1c/files")),
             Some(FlatpakLevel::User)
         );
         assert_eq!(
-            parse_flatpak_level(&info("/var/lib/flatpak/app/ai.storyteller.waraq-launcher/x86_64/stable/0a3de1c/files")),
+            parse_flatpak_level(&info("/var/lib/flatpak/app/com.waraqapps.waraq-launcher/x86_64/stable/0a3de1c/files")),
             Some(FlatpakLevel::System)
         );
         assert_eq!(parse_flatpak_level(&info("")), None);
-        assert_eq!(parse_flatpak_level(&info("/opt/flatpak/app/ai.storyteller.waraq-launcher/files")), None);
+        assert_eq!(parse_flatpak_level(&info("/opt/flatpak/app/com.waraqapps.waraq-launcher/files")), None);
         // The key belongs to [Instance] only.
         assert_eq!(parse_flatpak_level("[Application]\napp-path=/home/alice/.local/share/flatpak/app/x/files\n"), None);
         assert_eq!(parse_flatpak_level("[Instance]\ninstance-id=123\n"), None);
@@ -4607,7 +4607,7 @@ mod tests {
                 ("bin/pdfwaraq-cli", b"new cli"),
                 ("share/pdfwaraq/models/a.rten", b"new model"),
                 ("share/pdfwaraq/models/b.rten", b"added model"),
-                ("share/applications/ai.storyteller.pdfwaraq.desktop", b"desktop"),
+                ("share/applications/com.waraqapps.pdfwaraq.desktop", b"desktop"),
             ],
         );
         let paths = Paths::under(&dir.path().join("data"));
@@ -4618,7 +4618,7 @@ mod tests {
         assert_eq!(read("bin/unrelated"), b"mine", "files the release doesn't ship are left alone");
         assert_eq!(read("share/pdfwaraq/models/a.rten"), b"new model");
         assert_eq!(read("share/pdfwaraq/models/b.rten"), b"added model");
-        assert_eq!(read("share/applications/ai.storyteller.pdfwaraq.desktop"), b"desktop");
+        assert_eq!(read("share/applications/com.waraqapps.pdfwaraq.desktop"), b"desktop");
         let leftovers: Vec<_> = walk(&prefix).into_iter().filter(|p| p.to_string_lossy().contains(".update")).collect();
         assert!(leftovers.is_empty(), "no staged files left behind: {leftovers:?}");
         use std::os::unix::fs::PermissionsExt;

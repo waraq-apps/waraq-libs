@@ -2,7 +2,7 @@
 //!
 //! An AppImage installs nothing by itself, so without an entry the app is missing from the
 //! desktop's menu and, on Wayland, the dock can't match the window's app id to an icon. The
-//! launcher writes `<data>/applications/ai.storyteller.<app>.desktop` (the id each app's window
+//! launcher writes `<data>/applications/com.waraqapps.<app>.desktop` (the id each app's window
 //! reports) and marks it as its own, so it only ever replaces or removes entries it wrote.
 //!
 //! The text is built by pure functions, tested on every platform; only Linux writes the files.
@@ -147,7 +147,7 @@ mod tests {
         let expected = format!(
             "[Desktop Entry]\nType=Application\nName=PhotoWaraq\nComment={}\n\
              Exec=\"/home/ana/Applications/photowaraq-0.6.0-linux-x86_64.AppImage\" %F\n\
-             Icon=ai.storyteller.photowaraq\nTerminal=false\nCategories=Graphics;2DGraphics;RasterGraphics;Photography;\n\
+             Icon=com.waraqapps.photowaraq\nTerminal=false\nCategories=Graphics;2DGraphics;RasterGraphics;Photography;\n\
              StartupWMClass=photowaraq\nX-Waraq-Launcher=true\n",
             app("photowaraq").tagline
         );
@@ -155,7 +155,7 @@ mod tests {
         assert!(is_ours(&text));
         let no_icon = render(app("wordwaraq"), Path::new("/x/w.AppImage"), false).unwrap();
         assert!(!no_icon.contains("Icon="));
-        assert!(no_icon.contains("StartupWMClass=ai.storyteller.wordwaraq\n"));
+        assert!(no_icon.contains("StartupWMClass=com.waraqapps.wordwaraq\n"));
         assert!(no_icon.contains("Categories=Office;WordProcessor;\n"));
     }
 

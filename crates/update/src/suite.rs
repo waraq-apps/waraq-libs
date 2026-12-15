@@ -24,7 +24,7 @@ pub const CADWARAQ: App = App::new("cadwaraq", "CADWaraq", "Computer-aided desig
 pub const GRIDWARAQ: App = App::new("gridwaraq", "GridWaraq", "Spreadsheets and data", "waraq-apps/gridwaraq");
 
 /// Waraq Hub, described like a Waraq App so it updates itself with the same machinery
-/// (asset names `waraq-launcher-<ver>-…`, bundle id `ai.storyteller.waraq-launcher`,
+/// (asset names `waraq-launcher-<ver>-…`, bundle id `com.waraqapps.waraq-launcher`,
 /// `Waraq Hub.app`). Not part of [`SUITE`].
 pub const LAUNCHER: App = App::new("waraq-launcher", "Waraq Hub", "Installs and updates the Waraq App Suite", "waraq-apps/waraq-launcher");
 

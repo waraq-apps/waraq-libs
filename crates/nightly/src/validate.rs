@@ -84,6 +84,11 @@ fn validate_lexical_path(root: &Path) -> Result<(), ProfileError> {
     for component in root.components() {
         match component {
             Component::ParentDir => return Err(ProfileError::ParentTraversalInProfileRoot(root.to_path_buf())),
+            // A verbatim path (`\\?\C:\...`, what canonicalize returns on Windows) is not normalised by
+            // `components()`: there `..` arrives as an ordinary name, so test for it here too.
+            Component::Normal(name) if name == ".." => {
+                return Err(ProfileError::ParentTraversalInProfileRoot(root.to_path_buf()));
+            }
             Component::Normal(_) => has_normal = true,
             Component::Prefix(_) | Component::RootDir | Component::CurDir => {}
         }

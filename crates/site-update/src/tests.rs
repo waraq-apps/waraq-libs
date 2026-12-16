@@ -5,7 +5,6 @@ use std::{
     net::TcpListener,
 };
 
-use base64::Engine as _;
 use p256::ecdsa::{Signature, SigningKey, signature::Signer as _};
 
 use super::*;

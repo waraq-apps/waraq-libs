@@ -105,6 +105,9 @@ fn set(slot: &Mutex<Status>, ctx: &Context, status: Status) {
 fn look(cfg: &Config, slot: &Mutex<Status>, ctx: &Context) {
     // Nothing competes with the start of the program.
     std::thread::sleep(Duration::from_secs(3));
+    if let Some(dir) = std::env::current_exe().ok().and_then(|e| e.parent().map(PathBuf::from)) {
+        crate::cleanup(&dir);
+    }
     if !cfg.hub_installed() {
         if let Ok(Some(update)) = crate::check_site(cfg)
             && !crate::dismissed(cfg, &update.version)
@@ -157,9 +160,6 @@ fn install_and_start(cfg: &Config, package: &Package) -> Result<(), String> {
 impl Updater {
     /// Removes what an earlier update set aside and starts looking in the background.
     pub fn start(cfg: Config, ctx: &Context) -> Updater {
-        if let Some(dir) = std::env::current_exe().ok().and_then(|e| e.parent().map(PathBuf::from)) {
-            crate::cleanup(&dir);
-        }
         let updater = Updater::with_status(cfg, ctx, Status::Idle);
         // Programs are published for Windows; elsewhere nothing is asked.
         if cfg!(windows) {

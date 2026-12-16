@@ -12527,6 +12527,23 @@ dependencies = [
 ]
 
 [[package]]
+name = "waraq-site-update"
+version = "0.1.0"
+dependencies = [
+ "base64 0.22.1",
+ "egui",
+ "flate2",
+ "p256 0.13.2",
+ "serde_json",
+ "sha2 0.10.9",
+ "tempfile",
+ "ureq",
+ "waraq-egui-kit",
+ "waraq-update-notice",
+ "zip",
+]
+
+[[package]]
 name = "waraq-sketch"
 version = "0.1.0"
 dependencies = [
@@ -13176,6 +13193,15 @@ dependencies = [
  "winreg",
  "winsafe",
  "zip",
+]
+
+[[package]]
+name = "waraq-update-notice"
+version = "0.1.0"
+source = "git+https://github.com/waraq-apps/waraq-libs?tag=v1.0.6-update-notice#39dfbb75899469185778a8dfc9a93a44913f6694"
+dependencies = [
+ "serde_json",
+ "ureq",
 ]
 
 [[package]]

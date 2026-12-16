@@ -12495,6 +12495,10 @@ name = "waraq-sheet"
 version = "0.1.0"
 
 [[package]]
+name = "waraq-shortcuts"
+version = "0.1.0"
+
+[[package]]
 name = "waraq-shx"
 version = "0.1.0"
 

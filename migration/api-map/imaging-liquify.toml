@@ -1,0 +1,116 @@
+# API map of the "imaging: Liquify" family: the Liquify workspace, its panel, canvas tool, keys and words.
+
+family = "imaging: Liquify"
+new_module = "waraq_imaging::ui::liquify"
+
+[[type]]
+name = "LiquifyWorkspace"
+old = "waraq_imaging::ui::liquify::LiquifyWorkspace"
+new = "waraq_imaging::ui::liquify::LiquifyWorkspace"
+status = "replaced"
+note = "A pattern the app holds: `show(ui, source)` takes a `Ui` (was a `Context`) and reports `closed: Option<DialogRole>` (was `outcome`), `response` (was `rect`) and `cursor`; `zoom(FullWindowZoomKeys)` queues the app's fired zoom command; `step(waraq_behavior::Step)` is the app's Undo and Redo. The view, the strip's memory and the stroke in progress live in the dialog body."
+
+[[type]]
+name = "LiquifyPanel"
+old = "waraq_imaging::ui::liquify::LiquifyPanel"
+new = "waraq_imaging::ui::liquify::LiquifyPanel"
+status = "replaced"
+note = "A pattern over `Bind<LiquifySettings>`: `LiquifyPanel::new(Bind::bound(&mut settings)).layers(&layers).show(ui)`; it takes no id salt and no labels."
+
+[[type]]
+name = "LiquifyPanelOutput"
+old = "waraq_imaging::ui::liquify::LiquifyPanelOutput"
+new = "waraq_imaging::ui::liquify::LiquifyPanelOutput"
+status = "replaced"
+note = "Gains an `Outcome` impl; `edit` is an `waraq_behavior::EditEvent<LiquifySettings>`."
+
+[[type]]
+name = "LiquifyKeys"
+old = "waraq_imaging::ui::liquify::LiquifyKeys"
+new = ""
+status = "removed"
+note = "Replaced by the command set `LiquifyCommands`, taken in the dialog's scope."
+
+[[type]]
+name = "LiquifyLabels"
+old = "waraq_imaging::ui::liquify::LiquifyLabels"
+new = ""
+status = "removed"
+
+[[type]]
+name = "LiquifyWords"
+old = ""
+new = "waraq_imaging::ui::liquify::LiquifyWords"
+status = "replaced"
+note = "`words!` rows under the same `liquify.*` ids; the tool names are the labels of `LiquifyCommands`, and OK and Cancel are the footer's shared words."
+
+[[type]]
+name = "LiquifyStyle"
+old = "waraq_imaging::ui::liquify::LiquifyStyle"
+new = ""
+status = "removed"
+note = "The lasso colours come from `LassoLine`'s style; the mask tint is the data constant `FREEZE_MASK_TINT`."
+
+[[type]]
+name = "LiquifyCanvas"
+old = "waraq_imaging::ui::liquify::LiquifyCanvas"
+new = ""
+status = "removed"
+note = "The tool state lives in the dialog body's session slot; `LiquifyCanvas::tool` still builds the tool for a pass."
+
+[[type]]
+name = "LiquifyCanvasTool"
+old = "waraq_imaging::ui::liquify::LiquifyCanvasTool"
+new = "waraq_imaging::ui::liquify::LiquifyCanvasTool"
+status = "replaced"
+note = "Implements the new `CanvasTool` (screen `ToolPointer` with `Mods`, `ToolContext::space`, `command_form`); it paints nothing itself."
+
+[[type]]
+name = "LiquifyEvent"
+old = "waraq_imaging::ui::liquify::LiquifyEvent"
+new = "waraq_imaging::ui::liquify::LiquifyEvent"
+status = "replaced"
+note = "`Stroke` carries a `StrokeEvent` (`Begin`, `Update`, `Commit` with the stroke, `Cancel` with the reason) in place of `EditEvent<LiquifyStroke>`."
+
+[[type]]
+name = "LiquifyOutput"
+old = "waraq_imaging::ui::liquify::LiquifyOutput"
+new = ""
+status = "removed"
+note = "Removed: a pass returns `WorkspacePass`; its `events`, `response` and `result` replace the output's fields, and `LiquifyWorkspace::cursor` and `timing` give the cursor and the stroke timing."
+
+[[type]]
+name = "LiquifyOpen"
+old = "waraq_imaging::ui::liquify::LiquifyOpen"
+new = "waraq_imaging::ui::liquify::LiquifyOpen"
+status = "replaced"
+note = "`checkerboard` is a `primitives::Checker` and `cursor_options` a `BrushCursorOptions`."
+
+[[type]]
+name = "LiquifyMesh"
+old = "waraq_imaging::ui::liquify::LiquifyMesh"
+new = "waraq_imaging::ui::liquify::LiquifyMesh"
+status = "replaced"
+note = "`edges()` returns document-space `[Point; 2]` pairs for `MeshLines`; it takes no view."
+
+[[type]]
+name = "BackdropLayering"
+old = "waraq_imaging::ui::liquify::BackdropLayering"
+new = "waraq_imaging::ui::liquify::BackdropLayering"
+status = "replaced"
+note = "The tints are opacities (`u8`) in place of `Color32`."
+
+[[type]]
+name = "StrokeRecorder"
+old = "waraq_imaging::ui::liquify::StrokeRecorder"
+new = "waraq_imaging::ui::liquify::StrokeRecorder"
+status = "replaced"
+note = "Returns `StrokeEvent`s and takes `alt: bool` in place of egui `Modifiers`."
+
+[[type]]
+name = "LiquifySource"
+old = "waraq_imaging::ui::liquify::LiquifySource"
+new = "waraq_imaging::ui::liquify::LiquifySource"
+status = "replaced"
+note = "`image()` is `picture()` (a structure lint rejects a method named `image`); the images are `RasterSource`s of the new contract."
+

@@ -1,0 +1,15 @@
+[package]
+name = "waraq-i18n-build"
+description = "Embeds the optional waraq-i18n translation catalogs from an app's build.rs as the table waraq-i18n reads."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[dev-dependencies]
+waraq-i18n = { workspace = true }
+waraq-i18n-build-consumer = { path = "tests/consumer" }
+
+[lints]
+workspace = true

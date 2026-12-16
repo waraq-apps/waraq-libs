@@ -1,0 +1,51 @@
+[package]
+name = "story-render"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish = false
+description = "Renders a component's stories to PNG files, offscreen, linking only the crates its features name"
+autotests = false
+
+[[bin]]
+name = "story-render"
+path = "src/main.rs"
+test = false
+
+[lints]
+workspace = true
+
+[features]
+default = []
+# One feature per domain crate whose stories can be rendered: each links that crate (through the viewer's feature of
+# the same name) and nothing else above the framework. `apps` links them all, like the gallery.
+apps = ["waraq-ui-gallery/apps"]
+automation = ["waraq-ui-gallery/automation"]
+browse = ["waraq-ui-gallery/browse"]
+color-ui = ["waraq-ui-gallery/color-ui"]
+draw = ["waraq-ui-gallery/draw"]
+imaging = ["waraq-ui-gallery/imaging"]
+layers = ["waraq-ui-gallery/layers"]
+menu = ["waraq-ui-gallery/menu"]
+pages = ["waraq-ui-gallery/pages"]
+print = ["waraq-ui-gallery/print"]
+review = ["waraq-ui-gallery/review"]
+table = ["waraq-ui-gallery/table"]
+text = ["waraq-ui-gallery/text"]
+theme-editor = ["waraq-ui-gallery/theme-editor"]
+theme-store = ["waraq-ui-gallery/theme-store"]
+timeline = ["waraq-ui-gallery/timeline"]
+dialogs = ["waraq-ui-gallery/dialogs"]
+font-manager = ["waraq-ui-gallery/font-manager"]
+update = ["waraq-ui-gallery/update"]
+
+[dependencies]
+# The same framework features as the gallery (the gallery's `suite` brings the snapshot renderer), so the framework
+# builds once for the gallery, the tests and this bin.
+waraq-behavior = { workspace = true }
+waraq-ui = { workspace = true, features = ["app", "testing"] }
+waraq-ui-gallery = { path = "../ui-gallery", default-features = false }
+egui = { workspace = true }
+image = { version = "0.25", default-features = false, features = ["png"] }

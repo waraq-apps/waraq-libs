@@ -1,0 +1,35 @@
+name: RTL check (temporary)
+
+on:
+  push:
+    branches: ["rtl-*"]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: ${{ matrix.what }}
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        what: [patched, before]
+    steps:
+      - run: git config --global core.longpaths true
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - if: matrix.what == 'before'
+        run: git checkout -q HEAD~1
+      - uses: Swatinem/rust-cache@v2
+      - shell: bash
+        run: |
+          if [ -f waraq-i18n.rev ]; then
+            dir="$RUNNER_TEMP/waraq-i18n"
+            git clone -q https://github.com/waraq-apps/waraq-i18n "$dir"
+            git -C "$dir" checkout -q "$(tr -d '[:space:]' < waraq-i18n.rev)"
+            echo "WARAQ_I18N_DIR=$(cygpath -m "$dir")" >> "$GITHUB_ENV"
+          fi
+      - shell: bash
+        run: cargo test --locked --no-fail-fast -p waraq-ui-contract -p waraq-ui-widgets -p waraq-ui-patterns

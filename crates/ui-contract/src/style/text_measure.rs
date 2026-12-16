@@ -31,9 +31,18 @@ pub(crate) fn span_format(tokens: &UiTokens, fonts: StackFacts, role: TypeRole, 
 /// An empty job for a paragraph of `direction`. Every row stays at the left edge: egui's own alignment trims the first
 /// glyph's offset from an aligned row only, so a run would measure differently by direction.
 pub(crate) fn paragraph_job(direction: Direction, ltr: bool, wrap: TextWrapping) -> LayoutJob {
-    let rtl = !ltr && direction == Direction::Rtl;
+    // Text kept left to right (a path, code) says so with `ltr`. In a right-to-left interface every other line is
+    // right to left. Elsewhere a line takes the direction of its first strong letter, so an Arabic line with a
+    // number or a Latin name reads in order even where the program declares no interface direction.
+    let direction = if ltr {
+        TextDirection::LeftToRight
+    } else if direction == Direction::Rtl {
+        TextDirection::RightToLeft
+    } else {
+        TextDirection::Auto
+    };
     LayoutJob {
-        direction: if rtl { TextDirection::RightToLeft } else { TextDirection::LeftToRight },
+        direction,
         halign: Align::LEFT,
         halign_min_is_start: false,
         wrap,
@@ -47,4 +56,34 @@ pub(crate) fn line_width(ctx: &Context, tokens: &UiTokens, fonts: StackFacts, di
     let mut job = paragraph_job(direction, false, wrap);
     job.append(text, 0.0, span_format(tokens, fonts, role, &Span::new(""), Color32::PLACEHOLDER, Color32::TRANSPARENT));
     text_layout::layout(ctx, job).size().x
+}
+
+#[cfg(test)]
+mod direction_tests {
+    use super::*;
+
+    /// The x of the first glyph of `wanted` in `text`, laid out as interface text.
+    fn x_of(text: &str, direction: Direction, ltr: bool, wanted: char) -> f32 {
+        let ctx = Context::default();
+        let mut x = None;
+        let mut out = ctx.run_ui(egui::RawInput::default(), |ui| {
+            let mut job = paragraph_job(direction, ltr, TextWrapping::default());
+            job.append(text, 0.0, TextFormat::default());
+            let galley = text_layout::layout(ui.ctx(), job);
+            x = galley.rows.iter().flat_map(|row| row.glyphs.iter()).find(|g| g.chr == wanted).map(|g| g.pos.x);
+        });
+        out.textures_delta.clear();
+        x.unwrap_or(f32::NAN)
+    }
+
+    #[test]
+    fn an_arabic_line_with_a_number_reads_right_to_left_in_any_interface() {
+        // "Version 0.25" in Arabic: the word is read first, so it stands to the right of the number.
+        let line = "\u{627}\u{644}\u{625}\u{635}\u{62f}\u{627}\u{631} \u{2068}0.25\u{2069}";
+        for direction in [Direction::Ltr, Direction::Rtl] {
+            assert!(x_of(line, direction, false, '\u{627}') > x_of(line, direction, false, '5'), "{direction:?}");
+        }
+        assert!(x_of(line, Direction::Ltr, true, '\u{627}') < x_of(line, Direction::Ltr, true, '5'), "ltr runs stay");
+        assert!(x_of("Version 0.25", Direction::Ltr, false, 'V') < x_of("Version 0.25", Direction::Ltr, false, '5'));
+    }
 }

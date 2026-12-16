@@ -74,8 +74,9 @@ fn latin_word_inside_arabic_text() {
 
 #[test]
 fn arabic_indic_digits_keep_their_order() {
-    let g = layout("السعر ١٢٣ ريال");
-    assert_eq!(on_screen(&g, 0), format!("{} ١٢٣ {}", rev("ريال"), rev("السعر")));
+    // Not "ريال": Arial draws that word as one ligature (the rial sign).
+    let g = layout("السعر ١٢٣ دينار");
+    assert_eq!(on_screen(&g, 0), format!("{} ١٢٣ {}", rev("دينار"), rev("السعر")));
     let g = layout("Total: ١٢٣");
     assert_eq!(on_screen(&g, 0), "Total: ١٢٣");
 }

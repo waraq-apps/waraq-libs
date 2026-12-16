@@ -31,9 +31,18 @@ pub(crate) fn span_format(tokens: &UiTokens, fonts: StackFacts, role: TypeRole, 
 /// An empty job for a paragraph of `direction`. Every row stays at the left edge: egui's own alignment trims the first
 /// glyph's offset from an aligned row only, so a run would measure differently by direction.
 pub(crate) fn paragraph_job(direction: Direction, ltr: bool, wrap: TextWrapping) -> LayoutJob {
-    let rtl = !ltr && direction == Direction::Rtl;
+    // Text kept left to right (a path, code) says so with `ltr`. In a right-to-left interface every other line is
+    // right to left. Elsewhere a line takes the direction of its first strong letter, so an Arabic line with a
+    // number or a Latin name reads in order even where the program declares no interface direction.
+    let direction = if ltr {
+        TextDirection::LeftToRight
+    } else if direction == Direction::Rtl {
+        TextDirection::RightToLeft
+    } else {
+        TextDirection::Auto
+    };
     LayoutJob {
-        direction: if rtl { TextDirection::RightToLeft } else { TextDirection::LeftToRight },
+        direction,
         halign: Align::LEFT,
         halign_min_is_start: false,
         wrap,

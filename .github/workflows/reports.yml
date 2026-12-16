@@ -53,3 +53,13 @@ jobs:
       - uses: actions/checkout@v4
       - shell: bash
         run: bash tools/crate-check/run.sh reports ${{ matrix.rev }}
+
+  csharp:
+    name: the C# twin compiles
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile with the .NET Framework compiler
+        shell: pwsh
+        run: |
+          & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /warnaserror /target:library /out:"$env:RUNNER_TEMP\r.dll" /r:System.Web.Extensions.dll crates\reports\csharp\WaraqReports.cs

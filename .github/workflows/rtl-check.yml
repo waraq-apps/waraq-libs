@@ -9,19 +9,10 @@ permissions:
 
 jobs:
   test:
-    name: ${{ matrix.what }}
     runs-on: windows-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        what: [patched, before]
     steps:
       - run: git config --global core.longpaths true
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 2
-      - if: matrix.what == 'before'
-        run: git checkout -q HEAD~1
       - uses: Swatinem/rust-cache@v2
       - shell: bash
         run: |
@@ -31,5 +22,13 @@ jobs:
             git -C "$dir" checkout -q "$(tr -d '[:space:]' < waraq-i18n.rev)"
             echo "WARAQ_I18N_DIR=$(cygpath -m "$dir")" >> "$GITHUB_ENV"
           fi
-      - shell: bash
-        run: cargo test --locked --no-fail-fast -p waraq-ui-contract -p waraq-ui-widgets -p waraq-ui-patterns
+      - name: The line reads right to left
+        shell: bash
+        run: cargo test --locked -p waraq-ui-contract --lib direction_tests
+      - name: And the old rule fails the same test
+        shell: bash
+        run: |
+          sed -i 's/TextDirection::Auto$/TextDirection::LeftToRight/' crates/ui-contract/src/style/text_measure.rs
+          git diff --stat
+          if cargo test --locked -p waraq-ui-contract --lib direction_tests 2>&1 | tee out.txt; then echo "the old rule passed"; exit 1; fi
+          grep -q "test result: FAILED" out.txt

@@ -19,7 +19,7 @@ fn layout(text: &str) -> Arc<Galley> {
     ctx.begin_pass(RawInput::default());
     let job = LayoutJob::simple(text.to_owned(), FontId::proportional(20.0), Color32::WHITE, 600.0);
     let galley = ctx.fonts_mut(|f| f.layout_job(job));
-    let _ = ctx.end_pass();
+    ctx.end_pass().textures_delta.clear();
     galley
 }
 

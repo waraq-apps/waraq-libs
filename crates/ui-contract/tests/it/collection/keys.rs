@@ -2,6 +2,8 @@
 //! flag, the lead's source and the first sort order.
 
 use super::kit::{Count, Dismissed, ROW_H, Row, Words};
+use egui::{Id, Key, Modifiers, Pos2, Rect, Ui, Vec2};
+use std::cell::{Cell, RefCell};
 use waraq_behavior::{ItemLayout, ItemSource, NavShape, ScrollPos, Selection};
 use waraq_ui::contract::{
     Collection, CollectionEvent, CollectionProps, CollectionResponse, Common, Component, ContainerProps, Cx, Focus as _, LeadSource, Props as _,
@@ -12,8 +14,6 @@ use waraq_ui::style::StyleCx;
 use waraq_ui::testing::layout::in_region;
 use waraq_ui::testing::{Frames, input, trial};
 use waraq_ui_test_kit::contract::PlainStyle;
-use egui::{Id, Key, Modifiers, Pos2, Rect, Ui, Vec2};
-use std::cell::{Cell, RefCell};
 
 const ORIGIN: Pos2 = Pos2::new(10.0, 10.0);
 const VIEW: Vec2 = Vec2::new(400.0, 240.0);

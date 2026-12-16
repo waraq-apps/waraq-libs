@@ -3,12 +3,12 @@
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
+use egui::{Key, Modifiers, vec2};
 use waraq_behavior::Mixed;
 use waraq_color_ui::ui::{InfoPanel, InfoReadings};
 use waraq_ui::contract::Role;
 use waraq_ui::runtime::env::UnitKind;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Key, Modifiers, vec2};
 
 const MENU: &str = "Ruler Units";
 const UNITS: [UnitKind; 7] =

@@ -1,9 +1,9 @@
 //! A picture's hyperlink (#5267): Word keeps it on the drawing (`wp:docPr/a:hlinkClick`,
 //! ECMA-376 Part 1 §20.4.2.5) rather than in a `w:hyperlink` around the run. Original
 //! synthetic packages; the 2×2 picture is generated in code.
-use waraq_wordmodel::{CharProps, Document, InlineObject, Pos};
 use std::io::{Read, Write};
 use std::sync::Arc;
+use waraq_wordmodel::{CharProps, Document, InlineObject, Pos};
 
 fn png() -> Vec<u8> {
     let mut out = Vec::new();

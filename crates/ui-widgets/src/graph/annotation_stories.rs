@@ -8,8 +8,8 @@ use super::{Node, NodeGraph, NodeId, NodeKind, PortRef, Wire};
 use crate::contract::{Bind, Props as _, ShowCollection as _};
 use crate::style::DataColor;
 use crate::testing::{Drive, Fixture, StoryData, StoryOutput, story};
-use waraq_behavior::keyed;
 use egui::{Color32, Pos2, Rect, Ui, Vec2};
+use waraq_behavior::keyed;
 
 /// A node with an input on the left and an output on the right.
 struct Step;

@@ -1,12 +1,12 @@
 //! Stories of `SwatchPalette`.
 
 use super::SwatchPalette;
+use egui::Ui;
 use waraq_behavior::Mixed;
 use waraq_theme::Srgba;
 use waraq_ui::choice::SwatchSpacing;
 use waraq_ui::runtime::env::Label;
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
 
 /// The twelve colours of the palette story.
 const PALETTE: [(&str, Srgba); 12] = [

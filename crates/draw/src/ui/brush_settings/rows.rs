@@ -1,5 +1,6 @@
 //! The "Control:" row of a brush dynamic ([`DynamicControlRow`]).
 
+use egui::{Response, Ui};
 use waraq_behavior::{EditEvents, IconId, Mixed, Value};
 use waraq_ui::buttons::ToggleButton;
 use waraq_ui::contract::{Bind, Entry, Outcome, Show as _, ShowContainer as _};
@@ -9,7 +10,6 @@ use waraq_ui::pickers::Select;
 use waraq_ui::primitives::IconSpec;
 use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::text::NumberField;
-use egui::{Response, Ui};
 
 use super::words::BrushSettingsWords;
 

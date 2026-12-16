@@ -1,15 +1,15 @@
 //! A text part's resting text is drawn while the part is idle; an edit made to an idle part (the host replacing its
 //! selection) is made to the value's own text.
 
+use egui::{Id, Rect, Vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::{PartKey, PlainText, Sense};
 use waraq_ui::contract::{Bind, BindMut, Common, Component, Edit as _, EditResponse, Input, MeasureCx, PartsCx, Role, Show as _};
 use waraq_ui::primitives::{TextKey, TextOptions};
 use waraq_ui::style::StyleCx;
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui_test_kit::contract::PlainStyle;
-use egui::{Id, Rect, Vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 const TEXT: PartKey = PartKey::new("text");
 

@@ -1,14 +1,14 @@
 //! Selected text in a field: the fill behind it stands apart from the field's own fill, and the selected text reads on
 //! that fill.
 
+use egui::{Color32, Key, Modifiers, Shape};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_theme::{Contrast, Mode, Rgba, ThemeId, contrast_ratio, text_contrast_min};
 use waraq_ui::contract::{Bind, Show as _};
 use waraq_ui::runtime::env::Env;
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui::text::TextField;
-use egui::{Color32, Key, Modifiers, Shape};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 /// The least contrast between the selection, as it shows over the field, and the field's fill. A fill that misses it
 /// looks like the unselected field: 1.06:1 in the light gray theme before the fix.

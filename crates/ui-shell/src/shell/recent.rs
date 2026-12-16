@@ -1,8 +1,8 @@
 //! The start screen's data: recent files, templates, the view and sort the recent files show in, and the sort.
 
-use waraq_i18n::Collator;
 use std::cmp::Ordering;
 use std::path::PathBuf;
+use waraq_i18n::Collator;
 
 /// The key a start screen's thumbnail has. The screen asks `Thumbnails::state` for the key at the painted cell, and
 /// the app's `ThumbSource` answers its revision and renders the picture.

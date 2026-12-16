@@ -2,6 +2,7 @@
 
 use std::cell::Cell;
 
+use egui::Ui;
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{Bind, BodyCx, Entry, Show as _, ShowContainer as _, clicked};
 use waraq_ui::dialog::{ButtonPlace, DialogId, DialogResult, DialogStack, StackDialog, dialog_id};
@@ -13,7 +14,6 @@ use waraq_ui::runtime::env::Env;
 use waraq_ui::runtime::focus::{self, FocusTarget};
 use waraq_ui::sections::{DialogRole, FooterButton};
 use waraq_ui::text::TextField;
-use egui::Ui;
 
 use super::{ContourAction, ContourRequest, ContourSampler, ContourWords, from_curve, to_curve};
 use crate::layer_style::Contour;

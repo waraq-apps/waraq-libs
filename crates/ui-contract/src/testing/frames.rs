@@ -5,10 +5,10 @@ use crate::runtime::egui::access::AccessTree;
 use crate::runtime::egui::{areas, fixture, plugin};
 use crate::runtime::env::RootEnv;
 use crate::runtime::frame::{FrameInput, announce, set_input};
-use waraq_host::Host;
 use egui::{Context, Event, Ui, Vec2};
 use std::sync::Arc;
 use std::time::Duration;
+use waraq_host::Host;
 
 const DT: f64 = 1.0 / 60.0;
 

@@ -4,6 +4,7 @@ use super::model::Document;
 use super::panels::show_layers;
 use super::tools::MoveTool;
 use super::{EditorMock, MockState};
+use egui::Ui;
 use waraq_behavior::CanvasView;
 use waraq_behavior::geometry::Directions;
 use waraq_ui::contract::Bind;
@@ -11,7 +12,6 @@ use waraq_ui::runtime::env::Env;
 use waraq_ui::shell::ScreenMode;
 use waraq_ui::testing::canvas_story::StoryDocument;
 use waraq_ui::testing::{Drive, StoryData, StoryHost, StoryOutput, ToolStory, room_height, stage_fitting, story, tool_story};
-use egui::Ui;
 
 waraq_ui::words! {
     /// The readout of the Move tool's story.

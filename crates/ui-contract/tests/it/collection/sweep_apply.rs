@@ -3,6 +3,8 @@
 
 use super::kit::Row;
 use super::table::Table;
+use egui::{Key, Modifiers, Pos2, Rect, Ui, Vec2};
+use std::cell::{Cell, RefCell};
 use waraq_behavior::{ColumnKey, ColumnWidth, DisplayOrder, ItemSource};
 use waraq_keymap::Mods;
 use waraq_ui::contract::{
@@ -10,8 +12,6 @@ use waraq_ui::contract::{
 };
 use waraq_ui::testing::layout::in_region;
 use waraq_ui::testing::{Frames, input, pointer, trial};
-use egui::{Key, Modifiers, Pos2, Rect, Ui, Vec2};
-use std::cell::{Cell, RefCell};
 
 const ORIGIN: Pos2 = Pos2::new(10.0, 10.0);
 const VIEW: Vec2 = Vec2::new(400.0, 240.0);

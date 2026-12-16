@@ -3,6 +3,7 @@
 //! corner-only and side-only handle sets, sides grabbed along an edge band, and the rotate knob.
 
 use super::{BOX, BoxLook, EDGE, LINE_END, LineEnd, LineEnds, LineLook, ROTATE_HANDLE, RotateZone, TransformBox, TransformBoxOutput, TransformReach};
+use egui::{Color32, Ui, vec2};
 use waraq_behavior::GesturePhase;
 use waraq_behavior::geometry::quad::{BoxAllow, BoxHandles, BoxPart, BoxRules, BoxState, ScaleRule, TransformMode};
 use waraq_behavior::kurbo::{Point, Rect as DocRect, Vec2 as DocVec};
@@ -14,7 +15,6 @@ use waraq_ui::sections::{DialogRole, FooterButton};
 use waraq_ui::style::DataColor;
 use waraq_ui::testing::canvas_story::{OUTLINE, StoryDocument, StoryPicture, StoryShape, accent, paint_shapes, show_document, show_quad};
 use waraq_ui::testing::{Drive, Grip, StoryData, StoryOutput, story};
-use egui::{Color32, Ui, vec2};
 
 #[story(TransformBox<'static>, covers = [Default], drive = Drive::Never)]
 fn locked(ui: &mut Ui, data: &mut StoryData) -> StoryOutput {

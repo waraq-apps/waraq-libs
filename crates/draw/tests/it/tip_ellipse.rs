@@ -1,11 +1,11 @@
 //! The tip ellipse's least roundness: a dot drag and Alt+arrow steps stop at it.
 
-use waraq_draw::ui::brush_settings::{TipAngle, TipEllipse};
-use waraq_ui::contract::{Bind, Role, Show as _};
-use waraq_ui::testing::{Fixture, trial};
 use egui::{Key, Modifiers, Vec2};
 use std::cell::RefCell;
 use std::rc::Rc;
+use waraq_draw::ui::brush_settings::{TipAngle, TipEllipse};
+use waraq_ui::contract::{Bind, Role, Show as _};
+use waraq_ui::testing::{Fixture, trial};
 
 /// A fixture over a tip of roundness `start`, with the least roundness `least` or the widget's default.
 fn shown(start: f64, least: Option<f64>) -> (Fixture, Rc<RefCell<TipAngle>>) {

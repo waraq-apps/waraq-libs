@@ -2,9 +2,9 @@
 //! comparison helpers.
 #![allow(dead_code)]
 
-use waraq_video::hevc::decode::{ChromaFormat, Decoder, Picture};
 use std::path::{Path, PathBuf};
 use std::process::Command;
+use waraq_video::hevc::decode::{ChromaFormat, Decoder, Picture};
 
 /// One encoder configuration of the fixture matrix.
 pub struct Fixture {

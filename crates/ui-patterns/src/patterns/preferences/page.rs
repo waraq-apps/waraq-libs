@@ -21,11 +21,11 @@ use crate::runtime::requests::ColorRequest;
 use crate::sections::{GroupBox, Section};
 use crate::style::{SurfaceKind, TypeRole};
 use crate::text::TextField;
+use egui::{Response, Ui};
+use std::sync::Arc;
 use waraq_behavior::{DisplayOrder, EditEvent, ItemSource, Mixed};
 use waraq_i18n::matcher::Matcher;
 use waraq_theme::variant::Tone;
-use egui::{Response, Ui};
-use std::sync::Arc;
 
 /// How a [`PreferencesPage`] lays out the host's pages. Both keep the same search, rows, edits and Reset Section.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]

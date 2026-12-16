@@ -2,12 +2,12 @@
 
 use std::collections::BTreeMap;
 
+use egui::{Key, Modifiers};
 use waraq_keymap::import::kys;
 use waraq_keymap::{CommandRef, ForeignEntry, ForeignKey, ForeignSet, ImportOptions, Overrides, Platform};
 use waraq_menu::shortcuts::Outcome;
 use waraq_ui::contract::Role;
 use waraq_ui::testing::trial;
-use egui::{Key, Modifiers};
 
 use super::fixture::{Rig, keymap, options};
 

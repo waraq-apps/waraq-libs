@@ -4,11 +4,11 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
+use egui::{Key, Modifiers};
 use waraq_imaging::ui::adjust::{BrightnessContrast, BrightnessContrastEditor};
 use waraq_ui::contract::{Bind, Role};
 use waraq_ui::testing::access::name;
 use waraq_ui::testing::{Fixture, Target, trial};
-use egui::{Key, Modifiers};
 
 /// An editor over `start`, and the value it holds.
 fn editor(start: BrightnessContrast) -> (Fixture, Rc<RefCell<BrightnessContrast>>) {

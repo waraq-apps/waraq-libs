@@ -3,11 +3,11 @@
 
 use std::cell::RefCell;
 
+use egui::{Color32, Mesh, Pos2, Rect, Ui, Vec2, pos2};
 use waraq_imaging::ui::histogram::paint::{rgb_heights, rgb_mesh, tone_heights};
 use waraq_imaging::ui::histogram::{Blend, ChannelColor, Histogram, HistogramData, HistogramScale, LevelRange};
 use waraq_ui::contract::{Bind, Show as _};
 use waraq_ui::testing::{Frames, pointer, trial};
-use egui::{Color32, Mesh, Pos2, Rect, Ui, Vec2, pos2};
 
 const PLOT: Vec2 = Vec2::new(256.0, 100.0);
 const TOLERANCE: f32 = 1e-5;

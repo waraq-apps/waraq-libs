@@ -4,6 +4,7 @@ use std::borrow::Cow;
 use std::cell::Cell;
 use std::collections::HashSet;
 
+use egui::{Pos2, Rect, Response, Ui};
 use waraq_behavior::{DisplayOrder, IconId, ItemSource, Selection};
 use waraq_theme::variant::Variant;
 use waraq_ui::buttons::{Button, ButtonOutput, IconButton, Link};
@@ -21,7 +22,6 @@ use waraq_ui::primitives::{ContentPainterCx, IconSpec, PaintShape, StrokeWidth};
 use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::style::TypeRole;
 use waraq_ui::text::TextField;
-use egui::{Pos2, Rect, Response, Ui};
 
 use super::comments::age_text;
 use crate::versions::{Branch, BranchId, BranchState, HistoryRow, Version, VersionId, history_rows};

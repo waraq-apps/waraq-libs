@@ -1,11 +1,11 @@
 //! `PageList`: with a document, a rename left open and the scroll position do not carry over to another document.
 
-use waraq_behavior::Selection;
-use waraq_pages::ui::{PageList, PageListEvent, PageListRow};
-use waraq_ui::testing::{Fixture, trial};
 use egui::{Key, Modifiers, Vec2};
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
+use waraq_behavior::Selection;
+use waraq_pages::ui::{PageList, PageListEvent, PageListRow};
+use waraq_ui::testing::{Fixture, trial};
 
 /// The room of the list: wide enough for the names, tall enough for a few rows and the footer.
 const PANEL: Vec2 = Vec2::new(320.0, 300.0);

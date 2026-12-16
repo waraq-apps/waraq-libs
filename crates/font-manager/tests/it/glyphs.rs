@@ -6,12 +6,12 @@ use std::rc::Rc;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 
+use egui::{ColorImage, Event};
 use waraq_font_manager::glyphs::{CellInfo, GlyphCell, GlyphSource, GlyphsPanel, GlyphsPanelSettings};
 use waraq_ui::contract::{Bind, Role, Show as _, ShowContainer as _};
 use waraq_ui::menu::{Menu, MenuItem};
 use waraq_ui::testing::pointer;
 use waraq_ui::testing::{Fixture, Room, trial};
-use egui::{ColorImage, Event};
 
 /// The first cell, which has alternates.
 const FIRST: char = 'Ā';

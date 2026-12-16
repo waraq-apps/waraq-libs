@@ -1,6 +1,7 @@
 //! The straight-line preview: the Shift-click line and the smoothing string over a halo, and the brush leash in the
 //! app's colour with no halo.
 
+use egui::{Color32, Pos2, Vec2};
 use waraq_behavior::CanvasView;
 use waraq_behavior::kurbo::Point;
 use waraq_ui::canvas::Canvas;
@@ -8,7 +9,6 @@ use waraq_ui::canvas_controls::StraightLinePreview;
 use waraq_ui::contract::{Show as _, ShowContainer as _};
 use waraq_ui::style::DataColor;
 use waraq_ui::testing::{Frames, layout, trial};
-use egui::{Color32, Pos2, Vec2};
 
 const ROOM: Vec2 = Vec2::new(400.0, 300.0);
 const LEASH: Color32 = Color32::from_rgb(255, 74, 255);

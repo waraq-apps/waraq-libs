@@ -2,16 +2,16 @@
 //! last is on top, so a dialog the app opens over a floating panel shows above it.
 
 use super::Numbered;
+use egui::{Pos2, Rect, Ui, Vec2};
+use std::cell::Cell;
+use std::rc::Rc;
+use std::sync::Arc;
 use waraq_behavior::dock::{Floating, Layout, Node, Workspace};
 use waraq_ui::contract::{Bind, BodyCx, Tracked};
 use waraq_ui::docking::{DockConfig, DockPanels};
 use waraq_ui::patterns::dock::DockArea;
 use waraq_ui::testing::pointer::{moved, press, release};
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Pos2, Rect, Ui, Vec2};
-use std::cell::Cell;
-use std::rc::Rc;
-use std::sync::Arc;
 
 const WINDOW_AT: Rect = Rect { min: Pos2::new(130.0, 90.0), max: Pos2::new(330.0, 210.0) };
 /// The app's dialog: it covers the floating window's right part.

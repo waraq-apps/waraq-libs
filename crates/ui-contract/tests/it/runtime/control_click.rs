@@ -1,10 +1,10 @@
 //! macOS Control-click: the raw-input step turns a Control press into a secondary press until its release.
 
-use waraq_host::target::Os;
-use waraq_ui::testing::{Fixture, trial};
 use egui::{Event, Modifiers, PointerButton, Pos2, Rect, Vec2};
 use std::cell::Cell;
 use std::rc::Rc;
+use waraq_host::target::Os;
+use waraq_ui::testing::{Fixture, trial};
 
 fn button(pressed: bool, modifiers: Modifiers) -> Event {
     Event::PointerButton { pos: Pos2::new(50.0, 50.0), button: PointerButton::Primary, pressed, modifiers }

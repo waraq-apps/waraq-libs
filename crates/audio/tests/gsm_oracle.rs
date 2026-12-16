@@ -2,9 +2,9 @@
 //! failure with `WARAQ_MEDIA_REQUIRE_ORACLES=1`): ffmpeg decodes what our encoder writes, in both
 //! packings, to exactly the samples our decoder returns, and so does arbitrary frame data.
 
-use waraq_audio::gsm::{Packing, decode, encode};
 use std::path::Path;
 use std::process::Command;
+use waraq_audio::gsm::{Packing, decode, encode};
 
 fn xorshift(seed: &mut u32) -> u32 {
     *seed ^= *seed << 13;

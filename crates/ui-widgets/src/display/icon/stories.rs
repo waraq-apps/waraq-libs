@@ -6,10 +6,10 @@ use crate::layout_components::Grid;
 use crate::primitives::IconSpec;
 use crate::style::Ink;
 use crate::testing::{Drive, StoryData, StoryOutput, story};
+use egui::Ui;
 use waraq_behavior::{ColumnWidth, IconId};
 use waraq_theme::ControlSize;
 use waraq_theme::variant::Tone;
-use egui::Ui;
 
 #[story(Icon<'static>, covers = [Default], drive = Drive::Never)]
 fn icon(ui: &mut Ui, _: &mut StoryData) -> StoryOutput {

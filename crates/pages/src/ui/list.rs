@@ -23,6 +23,10 @@
 #[cfg(feature = "suite")]
 pub(crate) mod stories;
 
+use egui::{Id, Response, Ui};
+use std::borrow::Cow;
+use std::cell::{Cell, RefCell};
+use std::sync::Arc;
 use waraq_behavior::{ColumnKey, ColumnWidth, EditEvent, IconId, Mixed, Selection, SelectionChange, keyed};
 use waraq_ui::contract::{
     Bind, CollectionEvent, ColumnSpec, ContextMenuRequest, ListDrag, NoValue, Outcome, Props as _, ReorderMove, ReorderRule, SelectMode,
@@ -33,10 +37,6 @@ use waraq_ui::primitives::IconSpec;
 use waraq_ui::runtime::env::{Env, Label, WordTemplate};
 use waraq_ui::sections::{FooterAction, FooterBar, Panel};
 use waraq_ui::table::Table;
-use egui::{Id, Response, Ui};
-use std::borrow::Cow;
-use std::cell::{Cell, RefCell};
-use std::sync::Arc;
 
 waraq_ui::words! {
     /// The list's words (VectorWaraq's strings).

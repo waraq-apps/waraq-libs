@@ -2,9 +2,9 @@
 //! (oracle; skipped when ffmpeg is absent, a failure with `WARAQ_MEDIA_REQUIRE_ORACLES=1`), and on
 //! hostile packets.
 
-use waraq_video::mjpeg::{ChromaSubsampling, Decoder, Encoder, EncoderConfig, Error, Frame, PixelFormat, Samples, is_packet, picture_size};
 use std::path::Path;
 use std::process::Command;
+use waraq_video::mjpeg::{ChromaSubsampling, Decoder, Encoder, EncoderConfig, Error, Frame, PixelFormat, Samples, is_packet, picture_size};
 
 /// A smooth picture with a diagonal edge, `channels` samples per pixel.
 fn picture(w: usize, h: usize, channels: usize) -> Vec<u8> {

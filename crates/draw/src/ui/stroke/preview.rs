@@ -1,8 +1,8 @@
 //! [`StrokePreview`]: a stroke style drawn as a line sample with the content painter.
 
-use waraq_ui::primitives::{ContentPainterCx, PaintShape, StrokeWidth};
 use egui::{Pos2, Rect, Shape, Stroke, Vec2};
 use kurbo::{BezPath, PathEl, Point};
+use waraq_ui::primitives::{ContentPainterCx, PaintShape, StrokeWidth};
 
 use super::StrokeStyle;
 use crate::stroke::LineCap;

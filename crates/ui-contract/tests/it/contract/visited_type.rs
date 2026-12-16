@@ -2,11 +2,11 @@
 //! the cases about the type as a whole (its required states) stay with the package that registers it. The type's own
 //! stories list before the visitor's.
 
+use egui::{Ui, Vec2};
 use waraq_ui::contract::{Common, Component, Cx, MeasureCx, Props as _, Role, Show as _};
 use waraq_ui::style::StyleCx;
 use waraq_ui::testing::{Required, Story, StoryData, StoryOutput, StoryRegistration, trial};
 use waraq_ui_test_kit::contract::PlainStyle;
-use egui::{Ui, Vec2};
 
 /// The package that declares a story of [`Visited`] without registering it.
 const VISITOR: &str = "waraq-ui-visitor";

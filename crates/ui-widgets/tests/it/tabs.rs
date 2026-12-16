@@ -1,6 +1,9 @@
 //! The tab strip's keys, drags and drops, and a tab's close button, which the tab declares as a part while it is a
 //! member of the strip's run.
 
+use egui::{Key, Modifiers, Pos2, Rect, Ui};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::{SelectionChange, keyed};
 use waraq_ui::contract::{CollectionEvent, Role, ShowCollection as _};
 use waraq_ui::runtime::egui::access::AccessTree;
@@ -8,9 +11,6 @@ use waraq_ui::tabs::{DocumentTabLook, Tab, TabKind, TabRole, TabStrip};
 use waraq_ui::testing::focus::AccessActionKind;
 use waraq_ui::testing::pointer::{moved, press, release, secondary};
 use waraq_ui::testing::{Fixture, Frames, trial};
-use egui::{Key, Modifiers, Pos2, Rect, Ui};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 const TITLES: [&str; 3] = ["One", "Two", "Three"];
 
@@ -1508,9 +1508,9 @@ fn a_hidden_strip_keeps_the_keyboard_lead_when_it_returns() {
 /// A disabled tab the host shows takes the keyboard and accessibility focus once it is enabled; Space keeps it shown.
 #[trial]
 fn a_disabled_tab_the_host_shows_takes_the_keyboard_once_enabled() {
+    use std::borrow::Cow;
     use waraq_behavior::{DisplayOrder, ItemSource};
     use waraq_ui::testing::access::focused_key;
-    use std::borrow::Cow;
     struct Source(Rc<Cell<bool>>);
     impl DisplayOrder<usize> for Source {
         fn len(&self) -> usize {
@@ -1559,9 +1559,9 @@ fn a_disabled_tab_the_host_shows_takes_the_keyboard_once_enabled() {
 /// A section header the host shows takes the keyboard and accessibility focus once it is a tab; Space keeps it shown.
 #[trial]
 fn a_section_header_the_host_shows_takes_the_keyboard_once_it_is_a_tab() {
+    use std::borrow::Cow;
     use waraq_behavior::{DisplayOrder, ItemSource};
     use waraq_ui::testing::access::focused_key;
-    use std::borrow::Cow;
     struct Source(Rc<Cell<bool>>);
     impl DisplayOrder<usize> for Source {
         fn len(&self) -> usize {

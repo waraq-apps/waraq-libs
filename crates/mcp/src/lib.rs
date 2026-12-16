@@ -9,8 +9,8 @@
 
 use std::collections::BTreeMap;
 
-use waraq_jsonrpc::{Limits, Request, RpcError};
 use serde_json::{Value, json};
+use waraq_jsonrpc::{Limits, Request, RpcError};
 
 pub mod roots;
 

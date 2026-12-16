@@ -2,8 +2,8 @@
 
 use super::{ItemsHooks, ROW};
 use crate::contract::{Collection, Cx, PartsCx};
-use waraq_behavior::{Flow, HitLevel, HitPriority, ItemLayout, ScrollPos, SelectionModel};
 use egui::{Context, Id, Pos2, Rect, Vec2};
+use waraq_behavior::{Flow, HitLevel, HitPriority, ItemLayout, ScrollPos, SelectionModel};
 
 impl<'s, 'r, C: Collection> ItemsHooks<'s, 'r, C> {
     /// The rect of the rows: the content rect below the header row.

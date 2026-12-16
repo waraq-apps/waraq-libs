@@ -7,6 +7,7 @@
 
 use std::borrow::Cow;
 
+use egui::{Pos2, Rect, Response, Ui, Vec2};
 use waraq_behavior::{
     ColumnKey, ColumnWidth, DisplayOrder, Flow, Insets, ItemSource, Metrics, PartKey, Proposal, Selection, SelectionChange, Sense, SpanLayout,
 };
@@ -25,7 +26,6 @@ use waraq_ui::primitives::{IconSpec, Span, TextRun};
 use waraq_ui::runtime::env::Label;
 use waraq_ui::style::FocusLook;
 use waraq_ui::style::{ComponentStyle, Ink, Stateful, StyleCx, TextLook, TypeRole};
-use egui::{Pos2, Rect, Response, Ui, Vec2};
 
 use crate::shortcuts::recorder::{ChordRecorder, RecorderOutput};
 use crate::shortcuts::rows::{AreaId, Chip, FixedLine, Line, Row};

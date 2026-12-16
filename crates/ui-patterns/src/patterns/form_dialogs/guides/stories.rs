@@ -5,9 +5,9 @@ use crate::canvas_data::{Guide, GuideColor, GuideKey};
 use crate::contract::Bind;
 use crate::runtime::env::UnitKind;
 use crate::testing::{Drive, StoryData, StoryOutput, story};
+use egui::Ui;
 use waraq_behavior::Axis;
 use waraq_theme::Rgba;
-use egui::Ui;
 
 /// A 3000 by 2000 pixel document at 300 pixels per inch.
 const WIDTH: f64 = 3000.0;

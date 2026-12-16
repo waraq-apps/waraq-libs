@@ -6,6 +6,7 @@ use super::ShapeWords;
 use super::panel::NumberCell;
 use crate::ui::pen::PathOptionsWords;
 use crate::ui::shape_drag::BoxConstraints;
+use egui::{Response, Ui};
 use waraq_behavior::{EditEvent, IconId, Mixed};
 use waraq_ui::buttons::IconButton;
 use waraq_ui::choice::{Radio, RadioGroup};
@@ -16,7 +17,6 @@ use waraq_ui::layout_components::Stack;
 use waraq_ui::popover::Popover;
 use waraq_ui::runtime::env::{Env, UnitKind};
 use waraq_ui::text::{NumberField, RangeAlert};
-use egui::{Response, Ui};
 
 /// A Star gear's stored choices. Empty radii stay empty even when Fixed Size is selected.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]

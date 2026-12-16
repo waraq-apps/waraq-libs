@@ -1,6 +1,8 @@
 //! A windowless root: the root is a logical one that is never shown, every document is a child window, closing one
 //! document window leaves the others, the last one ends the app, and what is asked of the root reaches a document.
 
+use egui::{ViewportCommand, ViewportId, ViewportInfo};
+use std::sync::Arc;
 use waraq_host::target::ShellInfo;
 use waraq_ui::contract::{Props as _, ShowContainer as _};
 use waraq_ui::runtime::InstallSpec;
@@ -11,8 +13,6 @@ use waraq_ui::shell::{DocumentWindow, ViewportWindow};
 use waraq_ui::testing::trial;
 use waraq_ui::testing::windows::FakeSystem;
 use waraq_ui_test_kit::windows::{Out, Windows};
-use egui::{ViewportCommand, ViewportId, ViewportInfo};
-use std::sync::Arc;
 
 /// A windowless root with no window of its own: its facts say it never has the focus.
 fn windowless() -> Windows {
@@ -193,11 +193,11 @@ fn the_native_options_of_a_windowless_app_have_no_root_window() {
 /// document window's pass commits the text, so the app's close decision sees it.
 #[trial]
 fn a_windowless_quit_commits_the_document_windows_draft_first() {
+    use std::cell::{Cell, RefCell};
     use waraq_behavior::EditPolicy;
     use waraq_ui::contract::{Bind, Show as _};
     use waraq_ui::testing::pointer;
     use waraq_ui::text::TextField;
-    use std::cell::{Cell, RefCell};
 
     let windows = windowless();
     let text = RefCell::new(String::new());
@@ -246,11 +246,11 @@ fn draft_in_a_document_window<'a>(
     text: &'a std::cell::RefCell<String>,
     decisions: &'a std::cell::RefCell<Vec<String>>,
 ) -> (impl Fn() -> Out + 'a, ViewportId) {
+    use std::cell::Cell;
     use waraq_behavior::EditPolicy;
     use waraq_ui::contract::{Bind, Show as _};
     use waraq_ui::testing::pointer;
     use waraq_ui::text::TextField;
-    use std::cell::Cell;
 
     let field = std::rc::Rc::new(Cell::new(None::<egui::Rect>));
     let run = {
@@ -338,11 +338,11 @@ fn a_windowless_quit_restores_a_minimized_document_window_that_holds_a_draft() {
 /// draft without the focus, and the close still commits it before the app decides.
 #[trial]
 fn a_windowless_quit_commits_the_draft_an_inactive_document_window_kept() {
+    use std::cell::{Cell, RefCell};
     use waraq_behavior::EditPolicy;
     use waraq_ui::contract::{Bind, Show as _};
     use waraq_ui::testing::pointer;
     use waraq_ui::text::TextField;
-    use std::cell::{Cell, RefCell};
 
     let windows = windowless();
     let texts = [RefCell::new(String::new()), RefCell::new(String::new())];

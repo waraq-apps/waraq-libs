@@ -1,6 +1,6 @@
+use kurbo::{Point, Rect};
 use waraq_geom::hit::fill_contains;
 use waraq_geom::{Anchor, FillRule, PathData, SubPath, shapes};
-use kurbo::{Point, Rect};
 
 use super::*;
 

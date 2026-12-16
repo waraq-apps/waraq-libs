@@ -1,6 +1,9 @@
 //! The transform fields and the transform bar: the box maths behind each field, typed values, gestures and the bar's
 //! members.
 
+use egui::{Key, Modifiers};
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_behavior::geometry::quad::BoxState;
 use waraq_behavior::kurbo::{Point, Rect, Size};
 use waraq_behavior::{CancelReason, EditEvent, Mixed, RulerUnits};
@@ -9,9 +12,6 @@ use waraq_ui::canvas::{CanvasRulers, RulerText};
 use waraq_ui::contract::Bind;
 use waraq_ui::runtime::env::UnitKind;
 use waraq_ui::testing::{Fixture, Target, trial};
-use egui::{Key, Modifiers};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 /// The box before the transform, in document units.
 const START: Rect = Rect::new(0.0, 0.0, 200.0, 100.0);

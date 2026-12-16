@@ -1,12 +1,12 @@
 //! `FakeLayers`: a `LayerTree` for stories and tests.
 
+use egui::Color32;
 use waraq_theme::LabelColor;
 use waraq_ui::contract::{Entry, PlainData};
 use waraq_ui::list::LabelUnderline;
 use waraq_ui::patterns::blend_keys::{BlendKeyEntry, BlendShortcut as S, blend_entries};
 use waraq_ui::runtime::env::Label;
 use waraq_ui::style::DataColor;
-use egui::Color32;
 
 use super::filter::{EffectKind, FilterBy, LayerAttribute, LayerFilter, SmartKind, SmartSource};
 use super::tree::LayerRowKey;

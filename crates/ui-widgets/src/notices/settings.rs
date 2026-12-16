@@ -7,8 +7,8 @@ use super::words::NoticeWords;
 use crate::contract::{NoValue, Outcome, Politeness, Props as _, Show as _};
 use crate::runtime::env::{Env, Label};
 use crate::runtime::frame;
-use waraq_theme::variant::Tone;
 use egui::{Context, Response, Ui};
+use waraq_theme::variant::Tone;
 
 /// Failed saves in a row before the "can't be saved" notice shows beside the status line.
 pub const SAVE_NOTICE_AFTER: u32 = 3;

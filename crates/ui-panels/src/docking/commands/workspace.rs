@@ -1,8 +1,8 @@
 //! The Window › Workspace commands and how they change the workspace set.
 
 use crate::runtime::commands::CommandState;
-use waraq_behavior::dock::{Workspace, WorkspaceSet};
 use std::hash::Hash;
+use waraq_behavior::dock::{Workspace, WorkspaceSet};
 
 /// The Window › Workspace commands over the workspace set.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, waraq_ui_macros::CommandSet)]

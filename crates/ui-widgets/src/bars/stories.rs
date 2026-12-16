@@ -17,11 +17,11 @@ use crate::pickers::Select;
 use crate::runtime::commands::EditCommands;
 use crate::testing::{Drive, Fixture, StoryData, StoryOutput, story};
 use crate::text::NumberField;
+use egui::{Key, Modifiers, Ui};
 use waraq_behavior::IconId;
 use waraq_behavior::kurbo::Size;
 use waraq_theme::ControlSize;
 use waraq_theme::variant::Tone;
-use egui::{Key, Modifiers, Ui};
 
 /// A width that holds the first items of `items` and not the rest.
 const NARROW: f32 = 80.0;

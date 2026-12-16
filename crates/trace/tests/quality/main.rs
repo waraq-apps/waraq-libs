@@ -24,9 +24,9 @@ mod raster;
 use std::fmt::Write as _;
 use std::time::Instant;
 
-use waraq_trace::{Raster, TraceParams, TraceResult, TracedPath, presets, trace_within};
 use inputs::{CLASSES, Class, Input, VARIANTS, Variant, inputs};
 use measure::{Metrics, measure};
+use waraq_trace::{Raster, TraceParams, TraceResult, TracedPath, presets, trace_within};
 
 /// The engine's limit (`MAX_TRACE_ANCHORS`): a trace past it is refused.
 const MAX_ANCHORS: usize = 8_000_000;

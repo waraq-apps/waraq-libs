@@ -2,8 +2,8 @@
 
 use crate::contract::cx::Decls;
 use crate::runtime::inspect;
-use waraq_behavior::{PartKey, PartRef, Roving, Sense};
 use egui::Context;
+use waraq_behavior::{PartKey, PartRef, Roving, Sense};
 
 /// What step 7 gathers.
 pub(crate) struct PartsStep {

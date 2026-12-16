@@ -1,12 +1,12 @@
 //! Stories of adjustment handles.
 
 use super::AdjustHandles;
+use egui::{Color32, Ui};
 use waraq_behavior::kurbo::{Affine, Point, Rect as DocRect};
 use waraq_ui::canvas::Canvas;
 use waraq_ui::contract::{Show as _, ShowContainer as _};
 use waraq_ui::testing::canvas_story::{OUTLINE, StoryDocument, StoryPicture, StoryShape, paint_shapes, show_document, show_quad};
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::{Color32, Ui};
 
 const BOX: [Point; 4] = [Point::new(220.0, 130.0), Point::new(420.0, 130.0), Point::new(420.0, 270.0), Point::new(220.0, 270.0)];
 

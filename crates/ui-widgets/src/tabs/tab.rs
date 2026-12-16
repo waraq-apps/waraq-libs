@@ -21,9 +21,9 @@ use crate::display::Progress;
 use crate::primitives::{IconSpec, PaintShape, RectSide, StrokeWidth, TextRun, Wrap};
 use crate::runtime::env::Label;
 use crate::style::{ComponentStyle, Flags, IconLook, RuleKind, Span, StyleColor, StyleCx, SurfaceLook, TextLook, UiTokens};
+use egui::{Pos2, Rect, Response, Vec2};
 use waraq_behavior::{Flow, IconId, Insets, Metrics, PartKey, Proposal, Sense};
 use waraq_theme::{Contrast, Rgba, Stateful, States, TypeRole};
-use egui::{Pos2, Rect, Response, Vec2};
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

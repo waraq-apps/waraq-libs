@@ -4,9 +4,9 @@ use super::{ZoomField, ZoomScale};
 use crate::contract::{GlyphLabel, LabelKind, Props as _, ShowContainer as _, SideLabel, Sizing};
 use crate::form::Field;
 use crate::testing::{Drive, StoryData, StoryOutput, story};
+use egui::{Pos2, Rect, Ui};
 use waraq_behavior::kurbo::{Point, Size};
 use waraq_behavior::{CanvasView, IconId};
-use egui::{Pos2, Rect, Ui};
 
 /// The document the field zooms, in document units.
 const DOCUMENT: Size = Size::new(2000.0, 1500.0);

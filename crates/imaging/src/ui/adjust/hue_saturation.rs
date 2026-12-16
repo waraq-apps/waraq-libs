@@ -4,6 +4,7 @@
 #[cfg(feature = "suite")]
 pub(crate) mod stories;
 
+use egui::{Color32, Response, Ui, Vec2};
 use waraq_behavior::{Metrics, Mixed, Sense};
 use waraq_theme::{Hsb, Srgba};
 use waraq_ui::choice::{Checkbox, RadioGroup, Swatch, SwatchFill, SwatchMetrics, SwatchShape};
@@ -18,7 +19,6 @@ use waraq_ui::primitives::PaintShape;
 use waraq_ui::runtime::env::{Env, Label, UnitKind};
 use waraq_ui::style::{ComponentStyle, DataColor, StyleColor, StyleCx, TypeRole};
 use waraq_ui::value_drag::{Anchor, OffThumbs, SpanInk, Thumb, ThumbRow, ThumbSpan, TrackFace};
-use egui::{Color32, Response, Ui, Vec2};
 
 use super::sliders::{Run, editor_group, lifted, read, words};
 use super::style::tones;

@@ -1,12 +1,12 @@
 //! A label that follows its control and wraps in a narrow room: the row takes the wrapped label's height.
 
+use egui::{Ui, Vec2};
 use waraq_theme::Size;
 use waraq_ui::choice::{Checkbox, Switch};
 use waraq_ui::contract::{Bind, FieldLayout, Props as _, Show as _, ShowContainer as _};
 use waraq_ui::form::{Field, FieldGroup};
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui::text::NumberField;
-use egui::{Ui, Vec2};
 
 /// How far two edges may differ and still line up, in points.
 const SLACK: f32 = 0.5;

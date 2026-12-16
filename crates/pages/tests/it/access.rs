@@ -1,14 +1,14 @@
 //! The accessibility bridge: what a describer adds reaches the page view's tree.
 
+use egui::{Rect, vec2};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_pages::layout::LayoutOptions;
 use waraq_pages::ui::fixtures::{DemoPages, PAPER};
 use waraq_pages::ui::view::PlacedPage;
 use waraq_pages::ui::{AccessBuilder, AccessDescriber, AccessPosition, BlockRole, PageView, PageViewState};
 use waraq_ui::contract::Role;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Rect, vec2};
-use std::cell::Cell;
-use std::rc::Rc;
 
 const ALT: &str = "The harbour at dusk";
 

@@ -15,10 +15,10 @@ use crate::runtime::memory::sub;
 use crate::runtime::windows::{self, ResizeEdge, WindowAction, WindowHit};
 use crate::runtime::{keys, pointer};
 use crate::style::UiTokens;
+use egui::{Context, Id, Pos2, Rect, Vec2, ViewportId};
 use waraq_behavior::{CursorIcon, GesturePhase, HitLevel, HitPriority, PartKey, PointerEvent, PressPhase};
 use waraq_host::target::{Caps, WindowChrome, WindowState};
 use waraq_keymap::{Chord, Key, Mods};
-use egui::{Context, Id, Pos2, Rect, Vec2, ViewportId};
 
 pub(crate) use crate::runtime::pointer::MOVE_BAND;
 

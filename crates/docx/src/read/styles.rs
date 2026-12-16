@@ -3,8 +3,8 @@ use super::{
     TableStyleParts, VAlign, flag, int, props, tw, u32_of,
 };
 use crate::units::tw_i16;
-use waraq_wordmodel::props::PropChange;
 use std::sync::Arc;
+use waraq_wordmodel::props::PropChange;
 
 fn numbering_level_index(value: Option<&str>) -> Option<usize> {
     match value {

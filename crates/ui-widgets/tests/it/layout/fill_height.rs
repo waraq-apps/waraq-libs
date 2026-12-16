@@ -2,13 +2,13 @@
 //! menu beside a page is as tall as the page with its footer at the bottom, and the page beside it takes the rest of
 //! the width (the File page's menu, as tall as the window, About at its foot).
 
+use egui::{Rect, Vec2};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{Props as _, Show as _, ShowContainer as _, Sizing};
 use waraq_ui::layout_components::{Row, Stack};
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Rect, Vec2};
-use std::cell::Cell;
-use std::rc::Rc;
 
 const SNAP: f32 = 1.0;
 

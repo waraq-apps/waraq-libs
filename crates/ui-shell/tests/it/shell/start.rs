@@ -1,6 +1,11 @@
 //! `StartScreen`: which part of the page takes a double click, what a recent file's menu offers, where host sections
 //! sit, and how a pinned folder lists its files.
 
+use egui::{Key, Modifiers};
+use std::cell::RefCell;
+use std::path::PathBuf;
+use std::rc::Rc;
+use std::sync::Arc;
 use waraq_theme::{AppSizes, SizeValue};
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{Bind, Role, Show as _};
@@ -12,11 +17,6 @@ use waraq_ui::shell::{
 };
 use waraq_ui::testing::pointer::{moved, secondary};
 use waraq_ui::testing::{Fixture, Target, trial};
-use egui::{Key, Modifiers};
-use std::cell::RefCell;
-use std::path::PathBuf;
-use std::rc::Rc;
-use std::sync::Arc;
 
 type Log = Rc<RefCell<Vec<StartAction>>>;
 
@@ -925,9 +925,9 @@ fn desktop_home_recent_cards_give_the_picture_and_caption_room() {
 /// The Home surround can have the same colour as ordinary separators. The title and drop card still need visible ink.
 #[trial]
 fn the_home_title_and_drop_card_keep_their_outlines_visible() {
+    use egui::{Color32, Shape, vec2};
     use waraq_ui::runtime::env::{Env, RootEnv};
     use waraq_ui::testing::Frames;
-    use egui::{Color32, Shape, vec2};
 
     let ppp = 1.25;
     for mode in [waraq_theme::Mode::Light, waraq_theme::Mode::Dark] {
@@ -1228,8 +1228,8 @@ fn a_column_call_to_action_is_a_pill_that_opens_its_url() {
 /// The fill under `link` in the painted frame of a start page in `layout` and a `room`, under `root`: the last filled
 /// rectangle that holds the link. Returns that fill, the panel's colour, and `accent.text` with the text minimum.
 fn ground_under_link(root: RootEnv, layout: StartLayout, room: egui::Vec2, link: &str) -> (egui::Color32, egui::Color32, f64, f64) {
-    use waraq_ui::testing::Frames;
     use egui::Color32;
+    use waraq_ui::testing::Frames;
 
     let color = |c: waraq_theme::Rgba| Color32::from(waraq_theme::Srgba::from(c));
     let links = vec![

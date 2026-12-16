@@ -1,9 +1,9 @@
 //! Stories of the chord recorder.
 
 use super::ChordRecorder;
+use egui::Ui;
 use waraq_ui::contract::{Props as _, Show as _};
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
 
 #[story(ChordRecorder, covers = [Default], drive = Drive::Never)]
 fn chord_recorder(ui: &mut Ui, _: &mut StoryData) -> StoryOutput {

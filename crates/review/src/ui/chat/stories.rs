@@ -1,8 +1,8 @@
 //! Stories of the cursor chat box.
 
 use super::CursorChatBox;
-use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
 use egui::{Ui, pos2};
+use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
 
 #[story(CursorChatBox<'static>, covers = [Default], drive = Drive::Never)]
 fn cursor_chat_open(ui: &mut Ui, data: &mut StoryData) -> StoryOutput {

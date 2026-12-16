@@ -23,6 +23,8 @@ pub use read::MAX_TAG_BYTES;
 
 use std::sync::Arc;
 
+pub use kurbo::{Rect, Size};
+use serde::{Deserialize, Serialize};
 pub use waraq_drawingml::color::{ColorScheme, ColorTransform, Rgba, SchemeSlot};
 pub use waraq_drawingml::custgeom::CustomPath;
 pub use waraq_drawingml::diagram::{Diagram, DiagramNode};
@@ -31,8 +33,6 @@ pub use waraq_drawingml::table::{self, Cell, Table};
 pub use waraq_drawingml::text::{self, Paragraph, Run, RunProps, TextBody};
 pub use waraq_drawingml::theme::{self, Theme};
 pub use waraq_drawingml::{MediaId, SlideId, Xfrm, chart, chart::Chart};
-pub use kurbo::{Rect, Size};
-use serde::{Deserialize, Serialize};
 
 pub use anim::{AnimClass, AnimStart, Animation, Transition};
 

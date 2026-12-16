@@ -11,10 +11,10 @@ use crate::pickers::Select;
 use crate::runtime::commands::{CommandState, Commands as _};
 use crate::runtime::env::{Env, Label};
 use crate::style::TypeRole;
-use waraq_behavior::{EditEvent, IconId, Mixed};
-use waraq_theme::ControlSize;
 use egui::{Response, Ui};
 use std::sync::Arc;
+use waraq_behavior::{EditEvent, IconId, Mixed};
+use waraq_theme::ControlSize;
 
 /// The select's value for Fit in View.
 const FIT: i64 = 0;

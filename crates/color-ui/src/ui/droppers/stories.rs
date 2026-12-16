@@ -1,12 +1,12 @@
 //! Stories of the dialog dropper button and the canvas pick tool.
 
 use super::{DropperButton, DropperKind, DropperMode, DropperTool};
+use egui::{Color32, Ui};
 use waraq_behavior::kurbo::{Point, Rect as DocRect};
 use waraq_theme::Srgba;
 use waraq_ui::runtime::access::Role;
 use waraq_ui::testing::canvas_story::{StoryPicture, StoryShape, paint_shapes};
 use waraq_ui::testing::{Drive, Fixture, StoryData, StoryOutput, ToolStory, pointer, story, tool_story};
-use egui::{Color32, Ui};
 
 fn button(ui: &mut Ui, data: &mut StoryData, kind: DropperKind, armed: bool) -> StoryOutput {
     let (armed, armed_at) = data.value_at("armed", armed);

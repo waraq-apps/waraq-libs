@@ -12,12 +12,12 @@ pub(crate) mod value;
 
 use std::sync::Arc;
 
+use egui::{Pos2, Response, Ui};
 use waraq_behavior::{EditEvent, EditEvents, GestureId, Mixed, Value};
 use waraq_theme::{ColorModel, ModelValues, Srgba, builtin_models};
 use waraq_ui::contract::{Bind, BindMut, BodyCx, EditResponse, Outcome, Props as _, Remember as _, ShowContainer};
 use waraq_ui::layout_components::Stack;
 use waraq_ui::runtime::env::Label;
-use egui::{Pos2, Response, Ui};
 
 use super::{AreaMode, ColorWarning};
 pub(crate) use channel::channel_name;

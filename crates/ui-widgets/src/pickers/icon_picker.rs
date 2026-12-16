@@ -17,13 +17,13 @@ use crate::runtime::env::{Env, Label};
 use crate::tabs::{Tab, TabKind, TabStrip};
 use crate::text::TextField;
 use crate::tile_grid::{CaptionPlace, GlyphLayout, GridEvent, PictureEdge, Tile, TileGrid, TileGroup};
-use waraq_behavior::{DisplayOrder, EditEvent, ItemSource, Mixed, Selection, SelectionChange, keyed};
-use waraq_i18n::matcher::Matcher;
 use egui::{Response, Ui};
 use std::borrow::Cow;
 use std::collections::HashSet;
 use std::hash::Hash;
 use std::sync::Arc;
+use waraq_behavior::{DisplayOrder, EditEvent, ItemSource, Mixed, Selection, SelectionChange, keyed};
+use waraq_i18n::matcher::Matcher;
 
 /// One cell: what it picks, its name (tooltip, accessible name, search) and more words it is found by.
 #[derive(Clone, Debug, PartialEq, Props)]

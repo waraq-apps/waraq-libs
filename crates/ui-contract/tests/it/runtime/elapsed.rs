@@ -1,13 +1,13 @@
 //! The pass's elapsed time: a frame's later passes share its pass clock, so time-driven work steps once a frame
 //! however many passes the frame runs.
 
+use egui::{Pos2, Rect, Ui, Vec2};
+use std::cell::{Cell, RefCell};
 use waraq_ui::contract::{ContainerProps, Props as _, Scroll, Show as _, ShowContainer as _};
 use waraq_ui::runtime::frame::{discard_pass, running};
 use waraq_ui::testing::layout::{Block, in_region};
 use waraq_ui::testing::{Frames, pointer, trial};
 use waraq_ui_test_kit::body::Slab;
-use egui::{Pos2, Rect, Ui, Vec2};
-use std::cell::{Cell, RefCell};
 
 const VIEW: Vec2 = Vec2::new(300.0, 200.0);
 const ORIGIN: Pos2 = Pos2::new(10.0, 10.0);

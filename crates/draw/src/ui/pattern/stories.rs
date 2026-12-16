@@ -2,12 +2,12 @@
 //! dialog. Each tile shows a texture the story makes, as a host hands in its patterns' pictures.
 
 use super::{PatternColors, PatternFillEditor, PatternFillOptions, PatternSwatch};
+use egui::{Color32, ColorImage, Ui};
 use waraq_theme::Srgba;
 use waraq_ui::contract::Bind;
 use waraq_ui::patterns::form_dialogs::FormDialog;
 use waraq_ui::primitives::textures::TextureCache;
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::{Color32, ColorImage, Ui};
 
 /// The library, each tile a checker texture: the stand-in for the host's pattern bitmaps.
 fn swatches(ctx: &egui::Context) -> Vec<PatternSwatch> {

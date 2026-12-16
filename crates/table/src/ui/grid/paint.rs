@@ -1,6 +1,7 @@
 //! The grid's style, its own parts, and the paint over the rows: headers, the range outline, the fill handle, the copy
 //! marks, the in-cell editor and the chrome that sits on the sheet.
 
+use egui::{CornerRadius, Pos2, Rect, Vec2};
 use waraq_behavior::{
     CursorIcon, HitLevel, HitPriority, Metrics, PartKey, Positions, Proposal, RowAt, ScrollPos, SelectionModel as _, Sense, TextPos,
 };
@@ -12,7 +13,6 @@ use waraq_ui::primitives::{
 use waraq_ui::runtime::env::Label;
 use waraq_ui::runtime::motion::Animate as _;
 use waraq_ui::style::{Flags, State, StateMix, StateSet, Stateful, StyleColor, StyleCx, TypeRole};
-use egui::{CornerRadius, Pos2, Rect, Vec2};
 
 use super::editor::{EditState, Mode};
 use super::row::CellPaint;

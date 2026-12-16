@@ -1,13 +1,13 @@
 //! The overlay's pointer: the press on a part, the drag of an end, the line, a stop or a midpoint, the click that adds a
 //! stop, double-clicks and secondary clicks.
 
+use egui::Pos2;
 use waraq_behavior::geometry::turn_to_45;
 use waraq_behavior::kurbo::Point;
 use waraq_behavior::{Axis, CanvasView, PointerButton, PressPhase};
 use waraq_keymap::Mods;
 use waraq_ui::canvas::{CanvasSpace, Snap, context_click};
 use waraq_ui::contract::{Cx, Edit as _, Focus as _, Pointer as _, Remember as _};
-use egui::Pos2;
 
 use super::GradientOverlay;
 use super::parts::{keyboard_order, part_ref, selection_of};

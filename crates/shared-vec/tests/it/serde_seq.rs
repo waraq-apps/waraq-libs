@@ -1,7 +1,7 @@
 //! A list reads and writes as a plain sequence.
 
-use waraq_shared_vec::SharedVec;
 use serde::{Deserialize, Serialize};
+use waraq_shared_vec::SharedVec;
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 struct Item {

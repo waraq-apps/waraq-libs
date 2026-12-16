@@ -3,8 +3,8 @@
 use super::{DeleteWorkspaceDialog, NewWorkspaceDialog};
 use crate::contract::Bind;
 use crate::testing::{Drive, StoryData, StoryOutput, story};
-use waraq_behavior::dock::{NamedWorkspace, Workspace, WorkspaceChrome, WorkspaceKeeps, WorkspaceSet};
 use egui::Ui;
+use waraq_behavior::dock::{NamedWorkspace, Workspace, WorkspaceChrome, WorkspaceKeeps, WorkspaceSet};
 
 /// Essentials and Painting built in, Mine and Review saved, Review current.
 fn workspaces() -> WorkspaceSet<u32> {

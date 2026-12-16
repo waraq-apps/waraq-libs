@@ -2,9 +2,9 @@
 
 use std::sync::Arc;
 
+use egui::Ui;
 use waraq_host::{AppInfo, Host, ManualJobs};
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
 
 use super::FontSources;
 use crate::panel::fixtures::{SharedPanel, story_panel};

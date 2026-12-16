@@ -1,14 +1,14 @@
 //! Inherited locks are dimmed indicators, while a layer's own lock keeps its action.
 
+use egui::{Color32, Rect, Vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_layers::ui::mock::FakeLayers;
 use waraq_layers::ui::panel::{LayerColumn, LayersEvent, LayersPanel};
 use waraq_layers::ui::tree::{LayerInfo, LayerKind};
 use waraq_ui::contract::Tracked;
 use waraq_ui::runtime::env::Env;
 use waraq_ui::testing::{Fixture, Target, trial};
-use egui::{Color32, Rect, Vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 type Tree = Rc<RefCell<Tracked<FakeLayers>>>;
 type Events = Rc<RefCell<Vec<LayersEvent<u32>>>>;

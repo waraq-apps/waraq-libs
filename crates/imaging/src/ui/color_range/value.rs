@@ -1,8 +1,8 @@
 //! The Color Range value and its sampling rules.
 
+use serde::{Deserialize, Serialize};
 use waraq_behavior::CursorBadge;
 use waraq_keymap::Mods;
-use serde::{Deserialize, Serialize};
 
 /// What the Select menu's Color Range picks colours by: a sampled colour, a colour family or a tonal range.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]

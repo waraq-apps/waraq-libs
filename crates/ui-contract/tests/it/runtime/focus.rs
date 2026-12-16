@@ -1,13 +1,13 @@
 //! Focus after the focused stop goes away.
 
+use egui::{Pos2, Rect, Ui, Vec2};
+use std::cell::{Cell, RefCell};
 use waraq_ui::contract::{ContainerProps, Props as _, Scroll, Show as _, ShowContainer as _};
 use waraq_ui::runtime::focus::{FocusTarget, request};
 use waraq_ui::testing::layout::{Block, in_region};
 use waraq_ui::testing::{Frames, trial};
 use waraq_ui_test_kit::body::Slab;
 use waraq_ui_test_kit::contract::{Probe, Seen};
-use egui::{Pos2, Rect, Ui, Vec2};
-use std::cell::{Cell, RefCell};
 
 const ORIGIN: Pos2 = Pos2::new(10.0, 10.0);
 const VIEW: Vec2 = Vec2::new(200.0, 100.0);

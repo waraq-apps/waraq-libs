@@ -1,13 +1,13 @@
 //! A select's width: the field width by default, its widest entry when it is sized to its content, a number cell when
 //! it asks for one.
 
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_theme::ControlSize;
 use waraq_ui::contract::{Bind, Entry, Props as _, Show as _, Sizing};
 use waraq_ui::pickers::{Select, SelectLook};
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui::text::NumberField;
-use std::cell::Cell;
-use std::rc::Rc;
 
 /// The widths of a number field and of number-cell selects over `entries` at control size `size`: a plain one, one
 /// sized to its content and a quiet one, and the default select's width.

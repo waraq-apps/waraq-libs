@@ -1,11 +1,11 @@
 //! Number and text fields with side labels, at rest with AccessKit off, draw their text without running egui's text
 //! widget.
 
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_ui::contract::{Bind, Props as _, Show as _};
 use waraq_ui::testing::{Fixture, last_pass_text_edit_runs, trial};
 use waraq_ui::text::{NumberField, TextField};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 /// An inspector's rows at rest run no text widget, and each row still paints its value.
 #[trial]

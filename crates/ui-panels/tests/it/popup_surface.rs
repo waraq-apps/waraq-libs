@@ -2,8 +2,8 @@
 //! a layer or a component shows it from its `overlay` hook, and whatever its body paints itself. Its content sits
 //! inside the popup padding, and a popup beside its owner does not cover it.
 
-use waraq_ui::testing::{Drive, Fixture, Registry, trial};
 use egui::{Rect, Shape};
+use waraq_ui::testing::{Drive, Fixture, Registry, trial};
 
 /// Each story, opened by its drive, with a text only its popup shows.
 const OPEN: [(&str, &str); 4] = [

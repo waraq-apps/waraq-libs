@@ -1,6 +1,7 @@
 //! The caption record: exclusive parts tagged with their window role read back through
 //! `WindowHost::caption_regions`.
 
+use egui::{Rect, Response, Vec2, ViewportId, pos2, vec2};
 use waraq_behavior::{PartKey, Sense};
 use waraq_ui::contract::{Common, Component, Cx, MeasureCx, MemoView, PartsCx, Props as _, Role, Show as _};
 use waraq_ui::runtime::windows::{ResizeEdge, WindowHit, WindowHost};
@@ -8,7 +9,6 @@ use waraq_ui::shell::Caption;
 use waraq_ui::testing::{MemoRun, last_pass_memo_runs, trial};
 use waraq_ui_test_kit::contract::PlainStyle;
 use waraq_ui_test_kit::windows::Windows;
-use egui::{Rect, Response, Vec2, ViewportId, pos2, vec2};
 
 const MOVE: PartKey = PartKey::new("move");
 const CLOSE: PartKey = PartKey::new("close");
@@ -177,6 +177,9 @@ fn the_hit_sink_reports_the_windows_background_from_each_pass() {
 /// sends no resize of the app's.
 #[trial]
 fn with_the_hit_sink_the_window_region_answers_the_platforms_hit_test() {
+    use egui::ViewportCommand;
+    use std::cell::Cell;
+    use std::sync::Arc;
     use waraq_host::target::{Caps, Os, ShellInfo, WindowChrome, WindowInfo, WindowKind};
     use waraq_ui::contract::ShowContainer as _;
     use waraq_ui::runtime::InstallSpec;
@@ -184,9 +187,6 @@ fn with_the_hit_sink_the_window_region_answers_the_platforms_hit_test() {
     use waraq_ui::testing::pointer::{moved, press, release};
     use waraq_ui::testing::windows::NoWindows;
     use waraq_window::policy::{Decision, Desktop, DesktopKind};
-    use egui::ViewportCommand;
-    use std::cell::Cell;
-    use std::sync::Arc;
 
     let shell = ShellInfo::default()
         .os(Os::Windows)

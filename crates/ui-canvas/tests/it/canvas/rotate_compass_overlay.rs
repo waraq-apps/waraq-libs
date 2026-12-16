@@ -1,5 +1,8 @@
 //! The Rotate View drag's compass stays at the view centre and points to the image's top (#18742).
 
+use egui::{Event, Key, Modifiers, Pos2, Shape};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::CanvasView;
 use waraq_behavior::kurbo::{Point, Size};
 use waraq_ui::canvas::{
@@ -8,9 +11,6 @@ use waraq_ui::canvas::{
 use waraq_ui::contract::ShowContainer as _;
 use waraq_ui::runtime::commands::FirePhase;
 use waraq_ui::testing::{Fixture, pointer, trial};
-use egui::{Event, Key, Modifiers, Pos2, Shape};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 struct Rig {
     fixture: Fixture,

@@ -1,12 +1,12 @@
 //! The synced pair: the caption band over each half and the room left to its view.
 
+use egui::{Rect, vec2};
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_i18n::Direction;
 use waraq_pages::ui::fixtures::{DemoPages, PAPER};
 use waraq_pages::ui::{Lead, PageView, PageViewState, SyncedViews, SyncedViewsState};
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Rect, vec2};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 /// The view rects each half's closure got, left then right.
 type Views = Rc<RefCell<[Option<Rect>; 2]>>;

@@ -25,11 +25,11 @@ use crate::runtime::windows::os_of;
 use crate::sections::DropAction;
 use crate::style::TypeRole;
 use crate::text::TextField;
-use waraq_behavior::overlay::{Align, Side};
-use waraq_behavior::{DisplayOrder, IconId, ItemSource, Value};
 use egui::{Rect, Response, Ui};
 use std::borrow::Cow;
 use std::cell::Cell;
+use waraq_behavior::overlay::{Align, Side};
+use waraq_behavior::{DisplayOrder, IconId, ItemSource, Value};
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

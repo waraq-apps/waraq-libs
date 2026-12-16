@@ -1,10 +1,10 @@
 //! Stories of the warp grid, its options-bar group and the mesh lines.
 
+use egui::{Ui, vec2};
 use waraq_behavior::kurbo::{Point, Rect as DocRect};
 use waraq_ui::bars::{Bar, BarKind};
 use waraq_ui::contract::{Show as _, ShowContainer as _};
 use waraq_ui::testing::{Drive, Fixture, Grip, StoryData, StoryOutput, pointer, story};
-use egui::{Ui, vec2};
 
 use crate::ui::transform_preview::PreviewMap;
 use crate::ui::transform_preview::stories::{Document, Zoom, draw};

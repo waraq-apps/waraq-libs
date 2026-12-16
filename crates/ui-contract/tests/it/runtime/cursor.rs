@@ -1,6 +1,8 @@
 //! The cursor service's images (8.5): a painted pointer reaches the window as its cursor image where the window takes
 //! one at its size, and is painted at the pointer otherwise.
 
+use egui::{CustomCursorImage, Pos2, Rect, Vec2, ViewportId};
+use std::sync::Arc;
 use waraq_behavior::{CountMark, Cursor, CursorBadge, CursorIcon, CursorPriority, IconId, OutlineWeight, PaintedCursor, PointerGlyph, RingTone};
 use waraq_host::target::{Backend, Caps, Os, Runtime, ShellInfo};
 use waraq_theme::{Appearance, ColorToken, Contrast, Mode, ModeChoice, Rgba, Size, TextSize, ThemeDef, format, resolve};
@@ -8,8 +10,6 @@ use waraq_ui::runtime::cursor;
 use waraq_ui::runtime::env::{RootEnv, Scale};
 use waraq_ui::testing::pointer::moved;
 use waraq_ui::testing::{Frames, install_spec, trial};
-use egui::{CustomCursorImage, Pos2, Rect, Vec2, ViewportId};
-use std::sync::Arc;
 
 const AT: Pos2 = Pos2::new(300.0, 300.0);
 

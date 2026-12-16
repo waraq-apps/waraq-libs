@@ -1,8 +1,8 @@
 //! What one paint pass records for later steps: text elision, the first baseline and the faces painted.
 
 use crate::runtime::memory::sub;
-use waraq_behavior::{EditEvent, PartRef};
 use egui::Id;
+use waraq_behavior::{EditEvent, PartRef};
 
 /// What `Draw` calls record. Step 16 reads the elided text and step 17 the baseline.
 #[derive(Debug, Default)]

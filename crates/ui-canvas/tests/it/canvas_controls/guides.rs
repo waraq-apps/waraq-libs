@@ -1,5 +1,9 @@
 //! `Guides` on a `Canvas`: which presses take a guide, and where a dragged guide lands or goes.
 
+use egui::{Id, Key, Modifiers, Pos2, Rect, Vec2, pos2, vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
+use std::sync::Arc;
 use waraq_behavior::geometry::{SnapKind, SnapOptions, SnapTarget, SnapTargets};
 use waraq_behavior::kurbo::{Point, Rect as DocRect};
 use waraq_behavior::{Axis, CancelReason, CanvasView};
@@ -10,10 +14,6 @@ use waraq_ui::contract::{Bind, BodyCx, Props as _, Show as _, ShowContainer as _
 use waraq_ui::primitives::{Draw, StrokeWidth};
 use waraq_ui::style::{DataColor, StyleColor};
 use waraq_ui::testing::{ToolFixture, pointer, tool_fixture, trial};
-use egui::{Id, Key, Modifiers, Pos2, Rect, Vec2, pos2, vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
-use std::sync::Arc;
 
 /// A tool that counts the presses that reach it.
 #[derive(Default)]

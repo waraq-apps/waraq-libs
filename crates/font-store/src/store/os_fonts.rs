@@ -27,8 +27,8 @@ use std::path::{Component, Path, PathBuf};
 use std::sync::{Arc, Mutex, PoisonError};
 use std::time::SystemTime;
 
-use waraq_font_catalog::{Catalog, FaceInfo, FontEnv, Os, Source, read_faces};
 use serde::{Deserialize, Serialize};
+use waraq_font_catalog::{Catalog, FaceInfo, FontEnv, Os, Source, read_faces};
 
 use super::{Caller, Error, FontStore, InstalledFamily, io};
 use crate::Conflict;

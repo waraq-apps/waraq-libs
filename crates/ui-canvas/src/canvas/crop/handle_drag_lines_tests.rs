@@ -1,9 +1,9 @@
 //! Real pointer drags through the Crop overlay, seen through its public geometry and guide output.
 
+use egui::Vec2;
 use waraq_behavior::Axis;
 use waraq_behavior::geometry::CropBox;
 use waraq_ui::testing::trial;
-use egui::Vec2;
 
 use super::{RECT, Rig, Setup};
 

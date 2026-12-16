@@ -1,15 +1,15 @@
 //! A stack's header and footer are its first and last rows: the stack's gap separates them from the body, and a
 //! fill-width row in them spans their band.
 
+use egui::{Rect, Ui};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{Bind, BodyCx, Gap, Pad, Props as _, RowAlign, Show as _, ShowContainer as _};
 use waraq_ui::display::Text;
 use waraq_ui::layout_components::{Row, Stack};
 use waraq_ui::popover::Popover;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Rect, Ui};
-use std::cell::Cell;
-use std::rc::Rc;
 
 /// Half a pixel at the scales the box runs.
 const ROUNDING: f32 = 0.5;

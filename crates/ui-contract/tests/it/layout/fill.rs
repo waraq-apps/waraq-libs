@@ -3,6 +3,9 @@
 //! that fills a bounded room never takes less than its least; in an unbounded one it keeps its ideal.
 
 use crate::collection::kit::{Count, List, Row as ListRow};
+use egui::{Pos2, Rect, Response, Vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::{Proposal, Sense};
 use waraq_ui::contract::{
     Common, Component, ContainerProps, Cx, MeasureCx, MemoProps, MemoView, Props as _, Role, Scroll, SelectMode, Show as _, ShowCollection as _,
@@ -14,9 +17,6 @@ use waraq_ui::testing::layout::Block;
 use waraq_ui::testing::{Fixture, Frames, MemoRun, is_measuring, last_frame_memo_runs, pointer, trial};
 use waraq_ui_test_kit::body::Slab;
 use waraq_ui_test_kit::contract::{Panel, PlainStyle, Probe, Seen};
-use egui::{Pos2, Rect, Response, Vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 /// The region, the first probe's rect and the second's, in a full-width row whose first member has `sizing`.
 fn row(sizing: Sizing) -> (Rect, Rect, Rect) {

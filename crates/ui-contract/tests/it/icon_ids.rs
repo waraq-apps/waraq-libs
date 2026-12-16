@@ -2,10 +2,10 @@
 //! a literal in the sources of a crate that uses icon ids must name a catalog icon. Ids built in match arms,
 //! tuple tables and struct fields are not scanned.
 
+use std::path::{Path, PathBuf};
 use waraq_behavior::IconId;
 use waraq_ui::primitives::has_icon;
 use waraq_ui::testing::trial;
-use std::path::{Path, PathBuf};
 
 /// The ways a source file writes an icon id as a string literal; a `const NAME_ICON: &str = ".."` is read by
 /// `const_icon`.

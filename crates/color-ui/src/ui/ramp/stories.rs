@@ -1,11 +1,11 @@
 //! Stories of `ColorRamp`: the spectrum, a grey ramp, a ramp between two colours and a web-safe one.
 
 use super::{ColorRamp, RampKind, RampPick};
+use egui::Ui;
 use waraq_theme::Srgba;
 use waraq_ui::contract::{Props as _, Show as _, Validity};
 use waraq_ui::runtime::env::Message;
 use waraq_ui::testing::{Drive, Grip, StoryData, StoryOutput, story};
-use egui::Ui;
 
 fn pick() -> RampPick {
     RampPick::new(Srgba::rgb(0.2, 0.5, 0.8), false)

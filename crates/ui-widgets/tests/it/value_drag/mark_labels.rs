@@ -1,12 +1,12 @@
 //! Labelled marks: the captions under a slider's marks sit apart and inside the slider, however long they are.
 
+use egui::{Pos2, Rect, Vec2};
 use waraq_behavior::Mixed;
 use waraq_i18n::Direction;
 use waraq_ui::contract::{Bind, Props as _, Role, Show as _, ShowContainer as _};
 use waraq_ui::layout_components::Row;
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui::value_drag::{RangeSlider, Slider};
-use egui::{Pos2, Rect, Vec2};
 
 const SLACK: f32 = 0.5;
 

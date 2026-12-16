@@ -12,9 +12,9 @@ use crate::primitives::{Draw, PaintShape, StrokeWidth};
 use crate::runtime::env::{Env, Label};
 use crate::runtime::focus::KeyUse;
 use crate::style::{ComponentStyle, DataColor, StyleColor, StyleCx};
+use egui::{Align2, Pos2, Rect, Response, Ui, Vec2};
 use waraq_behavior::geometry::crop::{normalized_angle, snap_angle};
 use waraq_behavior::{CancelReason, CanvasView, CursorIcon, HitLevel, HitPriority, HitShape, Metrics, PartKey, PressPhase, Sense};
-use egui::{Align2, Pos2, Rect, Response, Ui, Vec2};
 
 pub(super) const RIM: PartKey = PartKey::new("rim");
 

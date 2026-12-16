@@ -3,6 +3,9 @@
 //! cancel, Dots that move from their body and wire from just outside it, and the port names, tooltip and footer
 //! description a node's kind gives.
 
+use egui::{Key, Modifiers, Pos2, Rect, Vec2};
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_behavior::{CanvasTransform, EditEvent, IconId, Selection, keyed};
 use waraq_ui::contract::tooltip::DELAY;
 use waraq_ui::contract::{Bind, CollectionEvent, Props as _, ShowCollection as _, SpaceAction};
@@ -15,9 +18,6 @@ use waraq_ui::runtime::commands::{AppCatalog, Binding, CommandDef, CommandInput,
 use waraq_ui::runtime::frame::take_output;
 use waraq_ui::style::{DataColor, StyleCx};
 use waraq_ui::testing::{Fixture, pointer, trial};
-use egui::{Key, Modifiers, Pos2, Rect, Vec2};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 /// A card's size, in document units.
 const CARD: Vec2 = Vec2::new(100.0, 60.0);

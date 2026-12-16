@@ -8,9 +8,9 @@ use crate::contract::{
 };
 use crate::runtime::focus::KeyUse;
 use crate::style::{ComponentStyle, FocusLook, StyleCx};
+use egui::{Rect, Response};
 use waraq_behavior::divider::{self as push, Segment};
 use waraq_behavior::{Axis, Metrics, PartKey, Sense};
-use egui::{Rect, Response};
 
 const DIVIDER: PartKey = PartKey::new("divider");
 

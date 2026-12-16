@@ -1,6 +1,9 @@
 //! The curve editor: pointer and key editing of the points, the fields, the pencil, the corners and the AccessKit
 //! nodes, driven through the editor as a host would show it.
 
+use egui::{Pos2, Vec2, pos2, vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::EditEvent;
 use waraq_imaging::ui::ChannelColor;
 use waraq_imaging::ui::curve::{Curve, CurveChannel, CurveEditor};
@@ -8,9 +11,6 @@ use waraq_theme::{Contrast, Mode};
 use waraq_ui::contract::Bind;
 use waraq_ui::testing::pointer::{moved, press, release, secondary};
 use waraq_ui::testing::{Fixture, Room, style, trial};
-use egui::{Pos2, Vec2, pos2, vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 pub(crate) struct Rig {
     pub(crate) fixture: Fixture,

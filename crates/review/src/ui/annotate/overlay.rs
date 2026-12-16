@@ -2,6 +2,8 @@
 
 use std::borrow::Cow;
 
+use egui::{CornerRadius, Pos2, Response};
+use kurbo::{Point, Rect};
 use waraq_behavior::{IconId, Input, Metrics};
 use waraq_ui::canvas::canvas_space;
 use waraq_ui::contract::{Common, Component, Cx, MeasureCx, PaintUi, Props as _, Role};
@@ -9,8 +11,6 @@ use waraq_ui::fonts::FontRef;
 use waraq_ui::primitives::{DataWidth, DocRun, DocText, Draw, FlagMark, Handle, HandleShape, IconSpec, PaintShape, StrokeWidth};
 use waraq_ui::runtime::env::Label;
 use waraq_ui::style::{ComponentStyle, DataColor, HandleLook, StateSet, StyleColor, StyleCx};
-use egui::{CornerRadius, Pos2, Response};
-use kurbo::{Point, Rect};
 
 use super::tool::{color32, corners};
 use crate::annotate::{Annotation, AnnotationEdit, AnnotationId, AnnotationKind, callout_leader, handles, marker_rect};

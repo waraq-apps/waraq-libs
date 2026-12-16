@@ -1,5 +1,5 @@
-use waraq_geom::{PathData, SubPath, shapes};
 use kurbo::{Affine, CubicBez, Point, Rect};
+use waraq_geom::{PathData, SubPath, shapes};
 
 use super::*;
 

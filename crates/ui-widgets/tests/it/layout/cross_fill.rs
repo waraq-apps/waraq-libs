@@ -1,13 +1,13 @@
 //! Cross fill in a row: a row that takes its height from its content holds a child that fills its height at the
 //! child's measured height, and shows it across the line the row settles on, so the child never sets the line.
 
+use egui::Rect;
+use std::cell::Cell;
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{Show as _, ShowContainer as _};
 use waraq_ui::display::Divider;
 use waraq_ui::layout_components::{Row, Stack};
 use waraq_ui::testing::{Frames, last_pass_measuring_runs, trial};
-use egui::Rect;
-use std::cell::Cell;
 
 const SNAP: f32 = 1.0;
 

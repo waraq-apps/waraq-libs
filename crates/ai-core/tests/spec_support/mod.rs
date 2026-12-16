@@ -1,8 +1,8 @@
 //! Fixtures for the spec tests: the two documented shapes and small edit helpers.
 #![allow(dead_code)]
 
-use waraq_ai_core::spec::{Spec, SpecError};
 use serde_json::{Value, json};
+use waraq_ai_core::spec::{Spec, SpecError};
 
 pub fn queue() -> Value {
     json!({

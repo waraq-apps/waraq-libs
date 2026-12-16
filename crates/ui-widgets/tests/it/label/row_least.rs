@@ -1,6 +1,7 @@
 //! A field whose control is a row of several controls (a path field and its Browse button) puts the row under its
 //! label when the label beside it would leave the row less than its least width.
 
+use egui::{Rect, Vec2};
 use waraq_theme::Size;
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{Bind, Props as _, Show as _, ShowContainer as _, Sizing};
@@ -8,7 +9,6 @@ use waraq_ui::form::Field;
 use waraq_ui::layout_components::Row;
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui::text::TextField;
-use egui::{Rect, Vec2};
 
 /// How far two edges may differ and still line up, in points.
 const SLACK: f32 = 0.5;

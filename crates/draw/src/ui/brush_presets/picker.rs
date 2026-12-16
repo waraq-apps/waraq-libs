@@ -4,6 +4,7 @@
 use std::cell::{Cell, RefCell};
 use std::hash::Hash;
 
+use egui::{Pos2, Response, Ui};
 use waraq_behavior::{Codec as _, EditEvent, EditEvents, IconId, Mixed, NumberCodec, Selection, Value};
 use waraq_ui::buttons::IconButton;
 use waraq_ui::contract::{
@@ -22,7 +23,6 @@ use waraq_ui::primitives::{FacePaint, IconSpec};
 use waraq_ui::runtime::env::{Env, Label, UnitKind};
 use waraq_ui::runtime::overlay::CloseReason;
 use waraq_ui::text::RangeAlert;
-use egui::{Pos2, Response, Ui};
 
 use super::panel::{BRUSH_THUMBS, picks_of};
 use super::settings::{BrushCardPart, BrushCardParts, BrushPickerSettings};

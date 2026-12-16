@@ -8,9 +8,9 @@ use crate::contract::{
 };
 use crate::runtime::env::Label;
 use crate::style::{ComponentStyle, StyleCx};
+use egui::{Pos2, Rect, Response, Ui, Vec2};
 use waraq_behavior::{DisplayOrder, IconId, ItemLayout, ItemSource, Metrics, NavShape, Preview, ScrollPos, Selection, TileLayout};
 use waraq_theme::Srgba;
-use egui::{Pos2, Rect, Response, Ui, Vec2};
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

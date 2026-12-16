@@ -2,11 +2,11 @@
 
 use std::hash::Hash;
 
-use waraq_behavior::dock::{Action, Workspace};
-use waraq_ui::docking::PanelSpecs;
 use serde::Serialize;
 use serde::de::DeserializeOwned;
 use serde_json::{Value, json};
+use waraq_behavior::dock::{Action, Workspace};
+use waraq_ui::docking::PanelSpecs;
 
 use crate::protocol::Params;
 

@@ -1,14 +1,14 @@
 //! Text tabs under `TextTabLook::Accent`: the underline takes another colour than the plain look's, and selecting a
 //! tab leaves every tab where it was, though the selected label is heavier.
 
-use waraq_behavior::keyed;
-use waraq_ui::contract::ShowCollection as _;
-use waraq_ui::tabs::{Tab, TabKind, TabStrip, TextTabLook};
-use waraq_ui::testing::{Fixture, trial};
 use egui::epaint::ColorMode;
 use egui::{Color32, Rect};
 use std::cell::Cell;
 use std::rc::Rc;
+use waraq_behavior::keyed;
+use waraq_ui::contract::ShowCollection as _;
+use waraq_ui::tabs::{Tab, TabKind, TabStrip, TextTabLook};
+use waraq_ui::testing::{Fixture, trial};
 
 const MODES: [&str; 3] = ["Read", "Edit", "Convert"];
 

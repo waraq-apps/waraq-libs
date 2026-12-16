@@ -5,6 +5,7 @@
 use std::cell::OnceCell;
 use std::cmp::Reverse;
 
+use egui::Ui;
 use waraq_i18n::matcher::Matcher;
 use waraq_keymap::chord::foreign::{ForeignError, ReadNote};
 use waraq_keymap::import::{FailedChange, NoChangeReason, Planned, SkipReason, Start, Suggestion, UnmatchedReason};
@@ -20,7 +21,6 @@ use waraq_ui::pickers::Select;
 use waraq_ui::runtime::commands::{ClipItem, Commands as _};
 use waraq_ui::runtime::env::Env as UiEnv;
 use waraq_ui::text::TextField;
-use egui::Ui;
 
 use super::recorder::ChordRecorder;
 use super::state::{DialogState, Env, Target};

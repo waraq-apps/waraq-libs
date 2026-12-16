@@ -1,13 +1,13 @@
 //! `NamedPresetRow`: F2 on the picker renames a user preset and nothing else; New… opens the name prompt.
 
+use egui::{Key, Modifiers};
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_ui::contract::{Bind, Role};
 use waraq_ui::patterns::presets::{
     NamedPresetEvent, NamedPresetRow, NamedPresetStyle, PresetFns, PresetPicker, PresetRow, PresetSource, PresetState,
 };
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Key, Modifiers};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 const LINEAR: u32 = 1;
 const MINE: u32 = 2;

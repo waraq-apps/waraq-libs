@@ -2,9 +2,9 @@
 
 use super::data::SlotId;
 use crate::contract::{DropMark, DropTarget};
-use waraq_behavior::DropOperation;
 use egui::{Pos2, Rect};
 use std::cell::Cell;
+use waraq_behavior::DropOperation;
 
 /// The payload of the drag session between the Edit Toolbar drawer and the rail. Positions, not tools: each side
 /// resolves them against the slots it was given.

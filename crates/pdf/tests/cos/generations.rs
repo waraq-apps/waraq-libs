@@ -2,8 +2,8 @@
 
 use std::sync::Arc;
 
-use waraq_pdf::cos::{Document, ObjRef, Object, SaveOptions, XrefEntry, write_full, write_incremental};
 use hayro_syntax::object::{Dict as HayroDict, ObjectIdentifier};
+use waraq_pdf::cos::{Document, ObjRef, Object, SaveOptions, XrefEntry, write_full, write_incremental};
 
 /// Object 3 was reused: only 3 1 R refers to the current value, never 3 0 R.
 fn reused_object() -> Arc<Vec<u8>> {

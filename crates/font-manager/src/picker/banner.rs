@@ -1,13 +1,13 @@
 //! `FontPreviewBanner`: the family the picker previews, named and set in its own face, on a well at the top of the
 //! list.
 
+use egui::{Color32, Pos2, Rect, Vec2};
 use waraq_behavior::Sense;
 use waraq_theme::TypeRole;
 use waraq_ui::contract::{Common, Component, Cx, MeasureCx, PaintUi, Props as _, Role};
 use waraq_ui::primitives::TextRun;
 use waraq_ui::runtime::env::Label;
 use waraq_ui::style::{ComponentStyle, Corners, DataColor, Metrics, StyleColor, StyleCx, SurfaceKind};
-use egui::{Color32, Pos2, Rect, Vec2};
 
 use crate::panel::faces::{self, Sample};
 use crate::panel::specimen::SampleFace;

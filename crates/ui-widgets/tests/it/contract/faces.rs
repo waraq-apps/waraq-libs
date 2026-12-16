@@ -1,5 +1,7 @@
 //! Faces take their ink from the composite that paints them: its text colour, or the ink it names for one face.
 
+use egui::{Color32, Rect, Response, Shape, pos2, vec2};
+use std::cell::Cell;
 use waraq_behavior::{Metrics, PartKey, Sense};
 use waraq_theme::{ControlSize, TypeRole};
 use waraq_ui::choice::{Rating, Segmented};
@@ -7,8 +9,6 @@ use waraq_ui::contract::{Bind, Common, Component, Cx, Entry, PaintUi, PartsCx, P
 use waraq_ui::style::{ComponentStyle, Stateful, StyleColor, StyleCx, TextLook};
 use waraq_ui::testing::layout::in_region;
 use waraq_ui::testing::{Fixture, Frames, trial};
-use egui::{Color32, Rect, Response, Shape, pos2, vec2};
-use std::cell::Cell;
 
 const HOSTED: PartKey = PartKey::new("hosted");
 const GIVEN: PartKey = PartKey::new("given");

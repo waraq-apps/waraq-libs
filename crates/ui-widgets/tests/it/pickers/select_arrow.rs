@@ -1,10 +1,10 @@
 //! The arrow of a select: the stroked chevron by default, the filled down triangle under `DropdownArrow::Triangle`.
 
+use egui::Shape;
 use waraq_ui::contract::{Bind, Entry, Show as _};
 use waraq_ui::controls::disclosure::DropdownArrow;
 use waraq_ui::pickers::Select;
 use waraq_ui::testing::{Fixture, trial};
-use egui::Shape;
 
 /// Whether a select shown under `arrow` (`None`: the app sets none) paints a filled triangle, and whether it paints a
 /// stroked chevron (an open three-point line), inside its rect.

@@ -4,10 +4,10 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
+use egui::vec2;
 use waraq_timeline::ui::{TransportBar, TransportBarSettings, TransportButton};
 use waraq_ui::contract::{Bind, Role};
 use waraq_ui::testing::{Fixture, trial};
-use egui::vec2;
 
 #[derive(Default)]
 struct Seen {

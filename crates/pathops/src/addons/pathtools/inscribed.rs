@@ -12,9 +12,9 @@
 use std::cmp::Ordering;
 use std::collections::BinaryHeap;
 
+use kurbo::{ParamCurveNearest, Point, Rect, Shape};
 use waraq_geom::hit::fill_contains;
 use waraq_geom::{FillRule, PathData, PathEl};
-use kurbo::{ParamCurveNearest, Point, Rect, Shape};
 
 use crate::boolean::{Tidy, fill_bezpath, normalize_bez};
 

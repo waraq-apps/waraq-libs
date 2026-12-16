@@ -1,12 +1,12 @@
 //! The timecode field: a drag scrubs a field that is not in edit, and the arrows on the selected text start from its
 //! end. The Timecode panel: each row's menu opens from that row and acts on it.
 
+use egui::{Key, Modifiers, Ui, Vec2};
 use waraq_keymap::Platform;
 use waraq_timeline::ui::{TimecodeField, TimecodePanel, TimecodePanelSettings, TimecodeRow, TimecodeRowKind, TimecodeSource, TimecodeText};
 use waraq_timeline::{FrameRate, Tick, TimeFormat};
 use waraq_ui::contract::{Role, Show as _};
 use waraq_ui::testing::{Fixture, Story, StoryData, StoryOutput, pointer, trial};
-use egui::{Key, Modifiers, Ui, Vec2};
 
 /// One and a half seconds: "00:00:01:15" at 30 frames per second.
 fn start() -> Tick {

@@ -3,6 +3,7 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
+use egui::{Key, Modifiers, Rect, vec2};
 use waraq_behavior::Mixed;
 use waraq_color_ui::ui::{
     ChannelRow, ChannelRowOutput, ChannelRule, ColorPicker, ColorPickerDialog, ColorPickerDialogLayout, ColorPickerLayout, ColorPickerTab,
@@ -16,7 +17,6 @@ use waraq_ui::layout::RowAlign;
 use waraq_ui::layout_components::Row;
 use waraq_ui::runtime::env::{Label, Scale};
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Key, Modifiers, Rect, vec2};
 
 fn type_into(fixture: &mut Fixture, label: &str, text: &str) {
     let field = fixture.by_label(label).unwrap_or_else(|| panic!("the picker shows a {label} field"));

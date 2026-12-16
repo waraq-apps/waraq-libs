@@ -6,6 +6,7 @@
 
 use std::sync::Arc;
 
+use egui::{Pos2, Rect, Ui};
 use waraq_behavior::geometry::crop::normalized_angle;
 use waraq_behavior::geometry::{CropBox, SnapLine, crop_view};
 use waraq_behavior::kurbo::Size;
@@ -17,7 +18,6 @@ use waraq_ui::patterns::form_dialogs::{Param, ParamDialog, ParamKind};
 use waraq_ui::primitives::{Draw, ToolIcon};
 use waraq_ui::runtime::env::{Env, Units};
 use waraq_ui::runtime::pointer;
-use egui::{Pos2, Rect, Ui};
 
 use super::options::{CropFill, CropRatio, CropSettings, CropTarget};
 use super::session::{CropDocKey, CropDocument, CropKept, CropSession, LeaveFrame, default_box, fitted_ratio};

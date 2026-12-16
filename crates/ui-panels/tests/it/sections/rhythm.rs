@@ -1,12 +1,12 @@
 //! `SectionRhythm`: the room around the rule above a section's header.
 
+use egui::{Rect, Ui};
 use waraq_ui::contract::{SectionRhythm, Show as _, ShowContainer as _};
 use waraq_ui::display::Text;
 use waraq_ui::layout_components::Stack;
 use waraq_ui::runtime::env::{Env, RootEnv};
 use waraq_ui::sections::Section;
 use waraq_ui::testing::{Frames, trial};
-use egui::{Rect, Ui};
 
 /// What a stack of a row and a fixed section shows under `rhythm`: the room from the row to the section's rule, the room
 /// from the rule to the section's body, and `space.gap.section`.

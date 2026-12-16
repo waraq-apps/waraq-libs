@@ -6,13 +6,13 @@ use super::{
     StarGearOptions, StarGearPopover, StrokeCells, VectorMode, VectorModeSelect,
 };
 use crate::ui::shape_drag::{BoxConstraints, ShapeKind};
+use egui::Ui;
 use waraq_behavior::EditEvent;
 use waraq_color_ui::ui::Paint;
 use waraq_theme::Srgba;
 use waraq_ui::bars::{Bar, BarKind};
 use waraq_ui::contract::{Bind, ShowContainer as _};
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
 
 fn look() -> ShapeAppearance {
     ShapeAppearance::new(Paint::Solid(Srgba::rgb(0.9, 0.2, 0.2)), Paint::None, 2.0)

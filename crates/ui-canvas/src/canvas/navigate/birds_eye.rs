@@ -1,7 +1,7 @@
 //! Captured geometry of the Hand tool's temporary H overview.
+use egui::Pos2;
 use waraq_behavior::CanvasView;
 use waraq_behavior::kurbo::Vec2 as DocVec;
-use egui::Pos2;
 
 /// A temporary fitted view and the frame representing the zoom restored on mouse release.
 /// This is view state only. The frame follows the pointer in screen points without image clamping.

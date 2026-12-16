@@ -2,12 +2,12 @@
 
 use crate::primitives::{COLORED_TEXT_LIMIT, ColorRange, ColorRanges, RangeInk};
 use crate::runtime::env::Env;
-use waraq_behavior::{Cursor, CursorIcon, CursorPriority};
-use waraq_theme::TypeRole;
 use egui::text::{CCursor, CCursorRange, LayoutJob, TextFormat};
 use egui::text_edit::TextEditState;
 use egui::{Color32, Context, EventFilter, FontId, Id, Rect, Ui};
 use std::ops::Range;
+use waraq_behavior::{Cursor, CursorIcon, CursorPriority};
+use waraq_theme::TypeRole;
 
 /// One text editing widget.
 pub(crate) struct Edit<'a> {

@@ -6,10 +6,10 @@ use crate::canvas::testing::canvas_story::{self, StoryDocument, StoryPicture, St
 use crate::contract::{Show as _, Validity};
 use crate::runtime::env::Message;
 use crate::testing::{Drive, Fixture, StoryData, StoryOutput, story};
+use egui::{Color32, Rect, Ui, Vec2};
 use waraq_behavior::Mixed;
 use waraq_behavior::geometry::{BoxPart, CropBox, CropGuide, GuideShow};
 use waraq_behavior::kurbo::{BezPath, Circle, Point, Rect as DocRect};
-use egui::{Color32, Rect, Ui, Vec2};
 
 /// How far the straighten story's horizon leans, in degrees.
 const STRAIGHTEN_TILT: f64 = 6.0;

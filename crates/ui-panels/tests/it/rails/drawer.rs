@@ -1,12 +1,12 @@
 //! The drawer's own logic: how an edit changes the toolbar and what a drop on the rail asks for, and which of its tools
 //! drag, where the rail leaves group gaps and which side the drawer opens on.
 
+use egui::Vec2;
 use waraq_ui::contract::Tracked;
 use waraq_ui::rails::{DropAt, RailTool, ToolSlot, ToolbarEdit, apply_toolbar_edit};
 use waraq_ui::runtime::commands::EditCommands;
 use waraq_ui::runtime::drag;
 use waraq_ui::testing::{Fixture, Registry, trial};
-use egui::Vec2;
 
 const UNDO: u8 = 1;
 const REDO: u8 = 2;
@@ -41,11 +41,11 @@ fn a_tool_moved_down_its_own_slot_lands_at_the_index_after_it_leaves() {
 // The drawer opened from the rail's Edit Toolbar button gives the focus back to that button when it closes.
 #[trial]
 fn closing_the_drawer_returns_the_focus_to_the_rails_edit_toolbar_button() {
-    use waraq_ui::rails::{DrawerGroup, LastUsed, ToolRail, ToolbarDrawer};
-    use waraq_ui::testing::Fixture;
     use egui::{Key, Modifiers};
     use std::cell::Cell;
     use std::rc::Rc;
+    use waraq_ui::rails::{DrawerGroup, LastUsed, ToolRail, ToolbarDrawer};
+    use waraq_ui::testing::Fixture;
 
     let open = Rc::new(Cell::new(false));
     let shown = open.clone();
@@ -128,9 +128,9 @@ fn adding_a_grouped_tool_keeps_the_group_entry() {
 /// hold a selection.
 #[trial]
 fn a_click_on_a_tool_selects_it_and_no_row_stays_selected() {
-    use waraq_ui::rails::{DrawerGroup, ToolbarDrawer};
     use std::cell::Cell;
     use std::rc::Rc;
+    use waraq_ui::rails::{DrawerGroup, ToolbarDrawer};
     let picked = Rc::new(Cell::new(None::<u8>));
     let seen = picked.clone();
     let mut fixture = Fixture::new(move |ui| {
@@ -168,9 +168,9 @@ fn a_slot_that_ends_a_group_leaves_a_wider_gap_than_slots_within_a_group() {
 /// The drawer opens on the side of the rail it is told to, for either side.
 #[trial]
 fn the_drawer_opens_on_the_side_it_is_given() {
+    use egui::{Pos2, Rect};
     use waraq_behavior::overlay::Side;
     use waraq_ui::rails::{DrawerGroup, ToolbarDrawer};
-    use egui::{Pos2, Rect};
     const ROOM: Vec2 = Vec2::new(480.0, 320.0);
     for opens in [Side::End, Side::Start] {
         let x = if opens == Side::Start { ROOM.x - 48.0 } else { 0.0 };
@@ -191,12 +191,12 @@ fn the_drawer_opens_on_the_side_it_is_given() {
 /// revealed tool far down the list scrolls into the drawer's room, and only a marked tool wears the mark.
 #[trial]
 fn a_revealed_tool_scrolls_into_view_and_wears_the_mark() {
-    use waraq_ui::contract::Role;
-    use waraq_ui::display::TargetMark;
-    use waraq_ui::rails::{DrawerGroup, ToolbarDrawer};
     use egui::{Pos2, Rect};
     use std::cell::Cell;
     use std::rc::Rc;
+    use waraq_ui::contract::Role;
+    use waraq_ui::display::TargetMark;
+    use waraq_ui::rails::{DrawerGroup, ToolbarDrawer};
     const ROOM: Vec2 = Vec2::new(480.0, 240.0);
     let shown = |marked: bool| {
         let pending = Rc::new(Cell::new(true));
@@ -255,9 +255,9 @@ struct SearchableDrawer {
 
 /// A searchable drawer opened from its real rail button. Reveal is a request of one pass, not held state.
 fn searchable_drawer(no_matches: Option<&'static str>) -> SearchableDrawer {
-    use waraq_ui::rails::{DrawerGroup, DrawerKind, LastUsed, ToolRail, ToolbarDrawer};
     use std::cell::Cell;
     use std::rc::Rc;
+    use waraq_ui::rails::{DrawerGroup, DrawerKind, LastUsed, ToolRail, ToolbarDrawer};
 
     let open = Rc::new(Cell::new(false));
     let reveal = Rc::new(Cell::new(None));
@@ -295,8 +295,8 @@ fn searchable_drawer(no_matches: Option<&'static str>) -> SearchableDrawer {
 
 #[trial]
 fn searchable_drawer_keeps_native_escape_clear_then_close_and_opener_focus() {
-    use waraq_ui::contract::Role;
     use egui::{Key, Modifiers};
+    use waraq_ui::contract::Role;
 
     let SearchableDrawer { mut fixture, open, .. } = searchable_drawer(None);
     let search = fixture.by_role(Role::TEXT_INPUT).first().cloned().expect("the drawer's own editable search");
@@ -315,8 +315,8 @@ fn searchable_drawer_keeps_native_escape_clear_then_close_and_opener_focus() {
 
 #[trial]
 fn revealing_a_filtered_tool_clears_search_once_and_keeps_later_typing() {
-    use waraq_ui::contract::Role;
     use egui::{Key, Modifiers};
+    use waraq_ui::contract::Role;
 
     let SearchableDrawer { mut fixture, open, reveal } = searchable_drawer(None);
     fixture.room(Vec2::new(960.0, 720.0)).settle();
@@ -425,12 +425,12 @@ fn a_rule_parts_the_rails_footer_from_its_tools() {
 /// The drawer `menu`d with one row beside a 48-point rail, listing the Edit tools and then `more` copies of Copy, with
 /// "Below" drawn above Restore Defaults.
 fn drawer_fixture(more: u8) -> Fixture {
+    use egui::{Pos2, Rect};
     use waraq_ui::contract::Show as _;
     use waraq_ui::display::Text;
     use waraq_ui::menu::PanelRow;
     use waraq_ui::rails::{DrawerGroup, ToolbarDrawer};
     use waraq_ui::runtime::commands::CommandRef;
-    use egui::{Pos2, Rect};
     Fixture::new(move |ui| {
         let mut tools = vec![tool(UNDO), tool(REDO), tool(CUT)];
         tools.extend((10..10 + more).map(tool));

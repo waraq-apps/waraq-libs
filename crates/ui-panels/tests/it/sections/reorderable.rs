@@ -2,13 +2,13 @@
 //! arrangement with the registered sections writes nothing until the user changes it, headers show counts and buttons,
 //! and Reset restores the usual arrangement.
 
+use egui::{Key, Modifiers};
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_behavior::IconId;
 use waraq_ui::contract::{Bind, Role};
 use waraq_ui::sections::{ReorderableSections, SectionButton, SectionEvent, SectionKey, SectionLayout, SectionSpec};
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Key, Modifiers};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 const IDS: [&str; 3] = ["albums", "folders", "keywords"];
 

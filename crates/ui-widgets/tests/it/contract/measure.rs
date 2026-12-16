@@ -1,12 +1,12 @@
 //! A container's measure: its body's children measured under its layout, plus its pad, from this pass's content.
 
+use egui::{Rect, Ui, Vec2};
+use std::cell::Cell;
 use waraq_behavior::Proposal;
 use waraq_ui::contract::{Gap, Pad, Props as _, Show, ShowContainer};
 use waraq_ui::layout_components::Stack;
 use waraq_ui::testing::layout::Block;
 use waraq_ui::testing::{Frames, trial};
-use egui::{Rect, Ui, Vec2};
-use std::cell::Cell;
 
 const BLOCK: Vec2 = Vec2::new(40.0, 20.0);
 

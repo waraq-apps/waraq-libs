@@ -13,8 +13,8 @@ use std::path::{Path, PathBuf};
 use rusqlite::{Connection, TransactionBehavior};
 use serde::{Deserialize, Serialize};
 
-pub use waraq_audio::BwfUmid;
 pub use scan::{ScanMode, ScanReport};
+pub use waraq_audio::BwfUmid;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Identity {

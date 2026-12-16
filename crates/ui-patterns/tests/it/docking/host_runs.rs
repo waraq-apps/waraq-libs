@@ -2,6 +2,10 @@
 //! once per pass, in the real run: a measuring run takes the size its last real run took. egui then sees each of the
 //! app's widgets once per pass, so it reports no id clash.
 
+use egui::{Id, Sense, Shape, Ui, Vec2};
+use std::cell::RefCell;
+use std::rc::Rc;
+use std::sync::Arc;
 use waraq_behavior::Axis;
 use waraq_behavior::dock::{Layout, Node, SplitSize, Workspace};
 use waraq_ui::contract::{Bind, BodyCx, PlainData, Tracked};
@@ -9,10 +13,6 @@ use waraq_ui::docking::{DockConfig, DockPanels, GroupAt, PanelSpec, PanelSpecs};
 use waraq_ui::patterns::dock::DockArea;
 use waraq_ui::runtime::measure;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Id, Sense, Shape, Ui, Vec2};
-use std::cell::RefCell;
-use std::rc::Rc;
-use std::sync::Arc;
 
 /// The app's egui panel, its canvas (a view that takes its group) and a framework panel.
 const HOSTED: usize = 0;

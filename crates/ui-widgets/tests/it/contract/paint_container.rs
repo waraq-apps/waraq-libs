@@ -1,15 +1,15 @@
 //! A container shown from `paint` through `PaintUi::container` lays its body out as the same container shown in an
 //! egui `Ui`, so one body function serves a composite that paints and a host with a `Ui`.
 
+use egui::{Rect, Response, Ui, pos2, vec2};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_behavior::{Metrics, Sense};
 use waraq_ui::contract::{Bind, BodyCx, Common, Component, Cx, PaintUi, Props as _, Role, Show as _, ShowContainer as _};
 use waraq_ui::form::{Field, FieldGroup};
 use waraq_ui::style::{ComponentStyle, StyleCx};
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui::text::NumberField;
-use egui::{Rect, Response, Ui, pos2, vec2};
-use std::cell::Cell;
-use std::rc::Rc;
 
 /// Where both forms show the group.
 const AT: Rect = Rect { min: pos2(20.0, 20.0), max: pos2(220.0, 140.0) };

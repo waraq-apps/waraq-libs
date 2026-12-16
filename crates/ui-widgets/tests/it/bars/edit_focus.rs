@@ -2,6 +2,9 @@
 //! app's command, whose state then enables the button; the press keeps the focus in the field either way. A menu's
 //! edit commands act in the focused field too.
 
+use egui::{Id, Key, Modifiers, Vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_ui::bars::{BarItem, BarItems};
 use waraq_ui::contract::{Bind, Props as _, Show as _};
 use waraq_ui::display::Text;
@@ -9,9 +12,6 @@ use waraq_ui::runtime::commands::{self, CommandRef, CommandSet as _, CommandStat
 use waraq_ui::runtime::frame;
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui::text::TextField;
-use egui::{Id, Key, Modifiers, Vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 /// The label the command's definition gives its toolbar button.
 fn label_of(command: EditCommands) -> String {

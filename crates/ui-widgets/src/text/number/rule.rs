@@ -2,11 +2,11 @@
 
 use super::value::NumberValue;
 use super::{DEFAULT_STEP, ON_GRID};
-use waraq_behavior::nav::{LARGE_STEPS, snap_to_step};
-use waraq_behavior::{Codec, MoveMods, NotAValue, NumberCodec, ParseNote, decimals_for_step};
 use std::borrow::Cow;
 use std::marker::PhantomData;
 use std::ops::RangeInclusive;
+use waraq_behavior::nav::{LARGE_STEPS, snap_to_step};
+use waraq_behavior::{Codec, MoveMods, NotAValue, NumberCodec, ParseNote, decimals_for_step};
 
 /// A custom step for a number field or slider whose values lie on a ladder instead of a grid.
 pub struct NumberStepper<'a>(Box<dyn Fn(f64, i32, f64) -> f64 + 'a>);

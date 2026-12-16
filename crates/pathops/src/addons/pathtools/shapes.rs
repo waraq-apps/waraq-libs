@@ -7,10 +7,10 @@
 
 use std::f64::consts::{PI, TAU};
 
+use kurbo::{Affine, Line, ParamCurve, PathSeg, Point, Vec2};
 use waraq_geom::corners::cut_corners;
 use waraq_geom::shapes::KAPPA;
 use waraq_geom::{Anchor, AnchorKind, PathData, SubPath};
-use kurbo::{Affine, Line, ParamCurve, PathSeg, Point, Vec2};
 
 /// The fewest sides, points or teeth.
 pub const MIN_COUNT: u32 = 3;

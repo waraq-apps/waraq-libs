@@ -1,5 +1,8 @@
 //! `Icon`'s inks: the muted ink paints a glyph dimmer than the panel's ink.
 
+use egui::{Color32, Rect, Vec2};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_behavior::IconId;
 use waraq_ui::contract::{Props as _, Show as _};
 use waraq_ui::display::Icon;
@@ -7,9 +10,6 @@ use waraq_ui::primitives::IconSpec;
 use waraq_ui::runtime::env::Env;
 use waraq_ui::style::Ink;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Color32, Rect, Vec2};
-use std::cell::Cell;
-use std::rc::Rc;
 
 /// Regression: an icon asked for the muted ink painted in the panel's text colour, so a glyph meant to sit back beside
 /// its subject (a sampler's eyedropper beside its swatch) drew the eye as much as the subject.

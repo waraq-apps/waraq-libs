@@ -6,11 +6,11 @@
 //! with no ease.
 
 use super::{NavigationOptions, WheelScheme};
+use egui::{Pos2, Vec2};
 use waraq_behavior::canvas::zoom;
 use waraq_behavior::kurbo::Size;
 use waraq_behavior::{CanvasView, GESTURE_GAP, Wheel, WheelNotch, WheelUnit, ZoomScheme};
 use waraq_keymap::{Mods, Platform};
-use egui::{Pos2, Vec2};
 
 /// What the wheel or a pinch does to the view this pass.
 #[derive(Clone, Copy, Debug, PartialEq)]

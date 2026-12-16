@@ -3,10 +3,10 @@
 //! image, so the develop pipeline builds those on top of this writer. The raw image is stored in IFD0 (allowed by DNG 1.7 §"File Structure").
 
 use crate::{Matrix3, RawData, RawError, RawImage, Result, ljpeg, opcodes};
+use rayon::prelude::*;
 use waraq_tiff::tags::{self as t, compression, photometric};
 use waraq_tiff::writer::{rational, srational};
 use waraq_tiff::{ByteOrder, IfdBuilder, ImageData, TiffWriter, Value};
-use rayon::prelude::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum DngCompression {

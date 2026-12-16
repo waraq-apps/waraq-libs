@@ -9,12 +9,12 @@ use super::PasteboardColor;
 use crate::contract::{Component, Cx, Focus as _, Pointer as _};
 use crate::primitives::PaintSlot;
 use crate::runtime::env::{AppValues, EnvValue, EnvView, UnitKind, Units};
+use egui::{Pos2, Vec2};
+use std::ops::RangeInclusive;
 use waraq_behavior::canvas::zoom;
 use waraq_behavior::kurbo::{Point, Size};
 use waraq_behavior::{Axis, CanvasView, Intent, MoveMods, NavMove, PartRef, PointerButton, PressPhase, PressState, RulerUnits, Ticks, ZoomScheme};
 use waraq_keymap::Mods;
-use egui::{Pos2, Vec2};
-use std::ops::RangeInclusive;
 
 /// How a canvas shows its document, as its body and its tool see it: the view, and the interface scale it is
 /// shown at.

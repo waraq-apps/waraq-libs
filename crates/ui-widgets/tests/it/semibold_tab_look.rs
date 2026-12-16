@@ -1,10 +1,10 @@
 //! Document tabs under `DocumentTabLook::Semibold` (VectorWaraq's): an inactive tab under the pointer takes a fill apart
 //! from the selected tab's, and the selected tab carries the accent bar in the standard contrast.
 
+use egui::{Color32, Rect, Shape};
 use waraq_theme::{Contrast, Mode};
 use waraq_ui::tabs::{DocumentTab, DocumentTabLook, DocumentTabs};
 use waraq_ui::testing::{Fixture, pointer, trial};
-use egui::{Color32, Rect, Shape};
 
 /// Two Semibold document tabs, the first selected, settled in the standard contrast.
 fn strip() -> Fixture {

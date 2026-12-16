@@ -5,8 +5,8 @@ use crate::buttons::Button;
 use crate::contract::{Show as _, clicked};
 use crate::dialog::stories::hosted_with;
 use crate::testing::{Drive, StoryData, StoryOutput, story};
-use waraq_pdf::settings::{PdfSettings, builtin_preset};
 use egui::Ui;
+use waraq_pdf::settings::{PdfSettings, builtin_preset};
 
 /// The artboards of the story's document.
 const ARTBOARDS: usize = 5;

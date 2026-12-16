@@ -23,13 +23,13 @@ use crate::runtime::words::common::CommonWords;
 use crate::style::{FieldLook, TypeRole};
 use crate::text::TextField;
 use callout::Pointed;
-use waraq_behavior::overlay::MinWidth;
-use waraq_behavior::{DisplayOrder, EditEvent, IconId, ItemSource, Mixed, Selection};
 use egui::{Id, Rect, Response, Ui};
 use std::borrow::Cow;
 use std::cell::RefCell;
 use std::hash::{Hash, Hasher};
 use std::sync::Arc;
+use waraq_behavior::overlay::MinWidth;
+use waraq_behavior::{DisplayOrder, EditEvent, IconId, ItemSource, Mixed, Selection};
 
 mod callout;
 #[cfg(feature = "suite")]

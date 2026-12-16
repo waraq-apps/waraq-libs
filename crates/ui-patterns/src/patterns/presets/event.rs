@@ -2,9 +2,9 @@
 
 use super::footer::PresetFooterEvent;
 use crate::contract::{DropAt, DropPayload, ListDrag, NoValue, OpenChange, Outcome, ReorderMove};
+use egui::{Pos2, Response};
 use waraq_behavior::{DropOperation, EditEvent, SelectionChange};
 use waraq_keymap::Mods;
-use egui::{Pos2, Response};
 
 /// What a preset browser reports, in the order it happened. The host performs every command; the browser changes
 /// only its `PresetState`.

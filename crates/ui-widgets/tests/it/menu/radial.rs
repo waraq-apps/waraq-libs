@@ -1,6 +1,9 @@
 //! `RadialMenu`: a ring opened around a point picks an item by a click, by Enter on the highlight the arrows and Tab
 //! move, and closes without a pick on Escape, the close button or a press outside.
 
+use egui::{Key, Modifiers, Pos2, Vec2, pos2, vec2};
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_keymap::Key as KeymapKey;
 use waraq_ui::contract::{Bind, Props as _, Role, Show as _};
 use waraq_ui::menu::{RadialItem, RadialMenu};
@@ -9,9 +12,6 @@ use waraq_ui::runtime::overlay::CloseReason;
 use waraq_ui::testing::focus::key_release;
 use waraq_ui::testing::input::{key_press, key_repeat};
 use waraq_ui::testing::{Fixture, pointer, trial};
-use egui::{Key, Modifiers, Pos2, Vec2, pos2, vec2};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 const MIDDLE: Pos2 = pos2(400.0, 300.0);
 
@@ -752,14 +752,14 @@ impl waraq_ui::contract::Container for RadialPalette {}
 
 #[trial]
 fn a_blurred_palette_tears_down_the_ring_popup_and_returns_os_focus() {
+    use egui::{ViewportCommand, ViewportId, ViewportInfo};
+    use std::sync::Arc;
     use waraq_host::target::{Backend, ShellInfo};
     use waraq_ui::contract::{Common, ContainerProps, Mount, Overlay, ShowContainer as _};
     use waraq_ui::runtime::InstallSpec;
     use waraq_ui::runtime::windows::WindowSpec;
     use waraq_ui::testing::windows::FakeSystem;
     use waraq_ui_test_kit::windows::Windows;
-    use egui::{ViewportCommand, ViewportId, ViewportInfo};
-    use std::sync::Arc;
 
     let windows = Windows::with(InstallSpec::new(ShellInfo::default().backend(Backend::X11), Arc::new(FakeSystem::new())));
     windows.root_env(waraq_ui::runtime::env::RootEnv::default().motion(waraq_behavior::MotionMode::Off));
@@ -1423,10 +1423,10 @@ fn a_press_held_while_its_item_is_disabled_and_enabled_again_picks_nothing() {
 
 #[trial]
 fn focus_returns_to_the_opener_after_the_ring_closes() {
-    use waraq_ui::buttons::Button;
-    use waraq_ui::testing::contract::clicked;
     use egui::Id;
     use std::cell::Cell;
+    use waraq_ui::buttons::Button;
+    use waraq_ui::testing::contract::clicked;
 
     let open = Rc::new(Cell::new(None));
     let picks = Rc::new(RefCell::new(Vec::new()));

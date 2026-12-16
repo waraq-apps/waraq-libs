@@ -2,9 +2,9 @@
 
 use super::NavigatorPanel;
 use crate::testing::{Drive, StoryData, StoryOutput, story};
+use egui::{Pos2, Rect, Ui};
 use waraq_behavior::CanvasView;
 use waraq_behavior::kurbo::{Point, Size};
-use egui::{Pos2, Rect, Ui};
 
 /// The document the panel shows, in document units.
 const DOCUMENT: Size = Size::new(2000.0, 1500.0);

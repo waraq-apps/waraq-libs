@@ -3,6 +3,8 @@
 //! a catalog generation it has not built.
 // The catalog is given through `Frames::commands`, which keeps it for every later frame.
 
+use egui::{Id, Key, Modifiers, Rect, Ui};
+use std::cell::{Cell, RefCell};
 use waraq_ui::contract::{Bind, Props as _, Show as _, Tracked};
 use waraq_ui::runtime::commands::{
     AppCatalog, Binding, CommandDef, CommandDefError, CommandInput, CommandKind, CommandRef, CommandState, CommandStates, Dispatch, EditCommands,
@@ -16,8 +18,6 @@ use waraq_ui::testing::input::{key_press, text};
 use waraq_ui::testing::pointer::{moved, press, release};
 use waraq_ui::testing::{Frames, Registry, trial};
 use waraq_ui::text::TextField;
-use egui::{Id, Key, Modifiers, Rect, Ui};
-use std::cell::{Cell, RefCell};
 
 const EXPORT: &str = "trialCatalog.export";
 const PEEK: &str = "trialCatalog.peek";

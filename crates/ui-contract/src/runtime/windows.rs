@@ -10,6 +10,8 @@ use crate::runtime::frame::PerViewport;
 use crate::runtime::ime;
 use crate::runtime::overlay;
 use crate::runtime::pass_state;
+use egui::{Context, Id, Pos2, Rect, Vec2, ViewportId};
+use std::sync::{Arc, Mutex};
 use waraq_behavior::{Cursor, CursorIcon, CursorPriority};
 use waraq_host::target::{Backend, Caps, EdgeInsets, Os, ShellInfo, WindowChrome, WindowKind, WindowState};
 use waraq_window::desktop::Desktop;
@@ -17,8 +19,6 @@ use waraq_window::native::NativeWindow;
 use waraq_window::policy::{Captions, Decision, Frame, LayoutWatch};
 use waraq_window::restore::Store;
 use waraq_window::system::{HeldButtons, WindowSystem};
-use egui::{Context, Id, Pos2, Rect, Vec2, ViewportId};
-use std::sync::{Arc, Mutex};
 
 pub use crate::runtime::egui::injected::{InjectedPointer, Released};
 pub use crate::runtime::egui::screenshot::{ScreenshotError, ScreenshotFacts, ScreenshotSlot};

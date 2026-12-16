@@ -36,14 +36,14 @@ use crate::runtime::overlay::CloseReason;
 use crate::runtime::pass_state;
 use crate::runtime::{keys, layout_memory, pointer, wheel, windows};
 use crate::style::{StyleCx, SurfaceKind, band_color, scroll_bar_look, surface_style};
-use waraq_behavior::layout_memory::measure_tolerance;
-use waraq_behavior::{CancelRule, CursorIcon, EditEvent, KeyRole, Mixed, ReorderKeys, Roving, ScrollPos, ScrollSpan, WheelRoom, WheelTaker};
-use waraq_theme::variant::Tone;
 use egui::emath::GuiRounding as _;
 use egui::layers::ShapeIdx;
 use egui::{Context, CornerRadius, Id, Pos2, Rect, Shape, Ui, UiBuilder, Vec2};
 use std::any::Any;
 use std::sync::Arc;
+use waraq_behavior::layout_memory::measure_tolerance;
+use waraq_behavior::{CancelRule, CursorIcon, EditEvent, KeyRole, Mixed, ReorderKeys, Roving, ScrollPos, ScrollSpan, WheelRoom, WheelTaker};
+use waraq_theme::variant::Tone;
 
 /// The layout inputs and measured regions of a settled end-region footer.
 #[derive(Clone, PartialEq)]

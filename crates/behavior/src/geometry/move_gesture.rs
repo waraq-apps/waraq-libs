@@ -31,8 +31,8 @@
 //! `CanvasTool::cancel` drops the gesture and restores the tool's mark, which also takes back a
 //! copy.
 
-use waraq_keymap::Mods;
 use kurbo::{Point, Vec2};
+use waraq_keymap::Mods;
 
 use super::lock::{Directions, lock_direction};
 

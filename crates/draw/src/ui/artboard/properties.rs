@@ -3,6 +3,8 @@
 use super::background::background_cells;
 use super::bar::SIDE;
 use super::{ArtboardBackground, ArtboardItem, ArtboardPreset, ArtboardWords};
+use egui::{Response, Ui};
+use std::ops::RangeInclusive;
 use waraq_behavior::EditEvents;
 use waraq_behavior::kurbo::Rect;
 use waraq_ui::contract::{Bind, Entry, GlyphLabel, LabelKind, LabelScheme, NoValue, Outcome, Show as _, ShowContainer as _, SideLabel};
@@ -13,8 +15,6 @@ use waraq_ui::runtime::env::{Env, Label, UnitKind};
 use waraq_ui::runtime::requests::ColorRequest;
 use waraq_ui::sections::Section;
 use waraq_ui::text::NumberField;
-use egui::{Response, Ui};
-use std::ops::RangeInclusive;
 
 /// The range of X and Y, in pixels.
 const OFFSET: RangeInclusive<f64> = -300_000.0..=300_000.0;

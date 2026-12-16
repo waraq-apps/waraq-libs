@@ -1,5 +1,6 @@
 //! The effect page: one field per entry of the effect's [`EffectSpec`], drawn by kind.
 
+use egui::Ui;
 use waraq_behavior::{EditEvent, EditEvents, Mixed, NumberCodec};
 use waraq_color_ui::gradient::GradientStops;
 use waraq_color_ui::ui::gradient::GradientEditor;
@@ -18,7 +19,6 @@ use waraq_ui::runtime::env::{Env, Label, UnitKind, Units};
 use waraq_ui::runtime::requests::ColorRequest;
 use waraq_ui::text::NumberField;
 use waraq_ui::value_drag::AngleDial;
-use egui::Ui;
 
 use super::blending::BlendingOp;
 use super::contour::{ContourAction, ContourField, ContourKey, ContourRequest, ContourSampler, contour_source};

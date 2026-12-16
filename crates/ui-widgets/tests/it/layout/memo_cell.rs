@@ -1,5 +1,6 @@
 //! A memoized view in a `Grid` cell or a `Row` lands where the same content shown directly there does.
 
+use egui::{Pos2, Rect, Ui, Vec2};
 use waraq_behavior::ColumnWidth;
 use waraq_ui::contract::{LeastWidth, MemoView, Scroll, Show as _, ShowContainer as _, WrapWidth};
 use waraq_ui::display::Text;
@@ -8,7 +9,6 @@ use waraq_ui::layout_components::{Grid, Row, Stack};
 use waraq_ui::runtime::env::{Direction, Env, with_env};
 use waraq_ui::testing::layout::{Block, in_region};
 use waraq_ui::testing::{Frames, pointer, trial};
-use egui::{Pos2, Rect, Ui, Vec2};
 
 static HALVES: [ColumnWidth; 2] = [ColumnWidth::fill(0.5), ColumnWidth::fill(0.5)];
 static CONTENT_FIRST: [ColumnWidth; 2] = [ColumnWidth::Content, ColumnWidth::fill(1.0)];

@@ -1,13 +1,13 @@
 //! A host that stores a proposal at the field's precision has not changed the document under the gesture.
 
 use crate::label::kit::Field;
+use egui::{Pos2, Rect, Ui, Vec2};
+use std::cell::RefCell;
 use waraq_behavior::{CancelReason, EditEvent, NumberCodec, Reader};
 use waraq_ui::contract::{Bind, Props as _, Show as _, ShowContainer as _, SideLabel};
 use waraq_ui::testing::pointer::{moved, press, release};
 use waraq_ui::testing::{Frames, trial};
 use waraq_ui::text::NumberField;
-use egui::{Pos2, Rect, Ui, Vec2};
-use std::cell::RefCell;
 
 const ROW: Rect = Rect { min: Pos2::new(10.0, 10.0), max: Pos2::new(310.0, 40.0) };
 
@@ -74,10 +74,10 @@ fn a_write_back_at_the_codecs_precision_is_the_gestures_own() {
 /// rounded to it: the drag runs on and ends with one commit, with no host-change cancel.
 #[trial]
 fn a_slider_fields_drag_survives_a_float32_write_back() {
+    use std::rc::Rc;
     use waraq_ui::form::SliderField;
     use waraq_ui::runtime::access::Role;
     use waraq_ui::testing::Fixture;
-    use std::rc::Rc;
     let doc = Rc::new(RefCell::new(0.5_f32));
     let events = Rc::new(RefCell::new(Vec::new()));
     let (held, seen) = (Rc::clone(&doc), Rc::clone(&events));
@@ -103,11 +103,11 @@ fn a_slider_fields_drag_survives_a_float32_write_back() {
 
 #[trial]
 fn typed_slider_value_keeps_precision_independent_of_step() {
-    use waraq_ui::form::SliderField;
-    use waraq_ui::testing::Fixture;
     use egui::{Key, Modifiers};
     use std::cell::Cell;
     use std::rc::Rc;
+    use waraq_ui::form::SliderField;
+    use waraq_ui::testing::Fixture;
     let value = Rc::new(Cell::new(20.0));
     let held = Rc::clone(&value);
     let mut fixture = Fixture::new(move |ui| {
@@ -125,12 +125,12 @@ fn typed_slider_value_keeps_precision_independent_of_step() {
 
 #[trial]
 fn exact_slider_fields_keep_distinct_sub_epsilon_float_edits() {
-    use waraq_ui::form::SliderField;
-    use waraq_ui::runtime::access::Role;
-    use waraq_ui::testing::Fixture;
     use egui::{Key, Modifiers};
     use std::cell::Cell;
     use std::rc::Rc;
+    use waraq_ui::form::SliderField;
+    use waraq_ui::runtime::access::Role;
+    use waraq_ui::testing::Fixture;
     let value = Rc::new(Cell::new(0.1234567_f32));
     let held = Rc::clone(&value);
     let mut fixture = Fixture::new(move |ui| {

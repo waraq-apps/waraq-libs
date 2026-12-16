@@ -1,9 +1,9 @@
 //! The Place in This Document list: a place answers its index among the places, not its row.
 
-use waraq_text::ui::hyperlink::{CurrentLink, Hyperlink, HyperlinkAnswer, HyperlinkDialog, LinkPlace, LinkPlaceGroup, LinkTarget};
-use waraq_ui::testing::{Fixture, trial};
 use std::cell::RefCell;
 use std::rc::Rc;
+use waraq_text::ui::hyperlink::{CurrentLink, Hyperlink, HyperlinkAnswer, HyperlinkDialog, LinkPlace, LinkPlaceGroup, LinkTarget};
+use waraq_ui::testing::{Fixture, trial};
 
 #[trial]
 fn a_grouped_place_answers_its_flat_index() {

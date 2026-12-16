@@ -3,12 +3,12 @@
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
+use egui::{Key, Modifiers};
+use serde_json::json;
 use waraq_text::ui::spelling::{CheckSpellingDialog, SpellingAction, SpellingItem, SpellingScope};
 use waraq_ui::contract::Role;
 use waraq_ui::dialog::StackDialog as _;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Key, Modifiers};
-use serde_json::json;
 
 fn items() -> Vec<SpellingItem> {
     vec![

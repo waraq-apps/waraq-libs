@@ -1,6 +1,6 @@
 use super::*;
-use waraq_geom::{Rect, shapes};
 use proptest::prelude::*;
+use waraq_geom::{Rect, shapes};
 
 /// Sparse crossings add, compare and read like the dense counts they stand for.
 #[test]

@@ -3,6 +3,7 @@
 #[cfg(feature = "suite")]
 pub(crate) mod stories;
 
+use egui::{Response, Ui};
 use waraq_behavior::{Metrics, NavShape, Roving, Sense};
 use waraq_ui::buttons::IconButton;
 use waraq_ui::contract::{
@@ -11,7 +12,6 @@ use waraq_ui::contract::{
 };
 use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::style::{ComponentStyle, StyleCx};
-use egui::{Response, Ui};
 
 use super::{AdjustWords, AdjustmentKind};
 

@@ -15,10 +15,10 @@ use crate::primitives::{IconSpec, Span, TextRun};
 use crate::runtime::commands::CommandRef;
 use crate::runtime::env::{EnvValue, Label};
 use crate::style::{ComponentStyle, FocusLook, IconLook, Ink, StyleCx, TextLook, TypeRole};
+use egui::{Id, Rect, Response, Ui, Vec2};
 use waraq_behavior::{CursorIcon, Flow, IconId, Metrics, Mixed, NavShape, PartKey, Roving, Sense};
 use waraq_theme::variant::Tone;
 use waraq_theme::{ControlSize, Stateful, States, Variant};
-use egui::{Id, Rect, Response, Ui, Vec2};
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

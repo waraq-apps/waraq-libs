@@ -1,5 +1,6 @@
 //! Comment pins on a canvas: clustering, the pin bubble and [`CommentPins`].
 
+use egui::{Color32, CornerRadius, Pos2, Rect, Response, Ui, Vec2};
 use waraq_behavior::{IconId, Metrics, PressPhase, Proposal, Sense};
 use waraq_ui::contract::{
     Common, Component, Cx, MeasureCx, NoValue, Outcome, PaintUi, Pattern, Pointer as _, Props as _, Role, Show as _, ShowContainer as _, Trigger,
@@ -9,7 +10,6 @@ use waraq_ui::menu::{Menu, MenuItem};
 use waraq_ui::primitives::{HAlign, IconSpec, PaintShape, StrokeWidth, TextRun};
 use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::style::{ComponentStyle, DataColor, StyleColor, StyleCx, TypeRole};
-use egui::{Color32, CornerRadius, Pos2, Rect, Response, Ui, Vec2};
 
 use crate::comments::ThreadId;
 use crate::ui::avatar::{paint_avatar, paint_face};

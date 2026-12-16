@@ -13,9 +13,9 @@ use crate::popover::Popover;
 use crate::primitives::{FakeThumbSource, ThumbnailOptions, Thumbnails};
 use crate::runtime::env::with_env;
 use crate::testing::{Drive, StoryData, StoryOutput, story};
-use waraq_behavior::PixelSize;
 use egui::Ui;
 use serde::{Deserialize, Serialize};
+use waraq_behavior::PixelSize;
 
 #[story(NewDocumentDialog<'static>, covers = [], drive = Drive::Never)]
 fn new_document_dialog(ui: &mut Ui, data: &mut StoryData) -> StoryOutput {

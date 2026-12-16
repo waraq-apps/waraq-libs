@@ -1,13 +1,13 @@
 //! A native-owned Menu text press keeps draft Escape precedence; the separate SDK-arena Checkbox oracle is unchanged.
+use egui::{Event, Id, Key, Modifiers, Rect};
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_behavior::MotionMode;
 use waraq_ui::contract::{Bind, Props as _, Show as _, ShowContainer as _};
 use waraq_ui::menu::Menu;
 use waraq_ui::testing::input::key_press;
 use waraq_ui::testing::{Fixture, pointer, trial};
 use waraq_ui::text::TextField;
-use egui::{Event, Id, Key, Modifiers, Rect};
-use std::cell::RefCell;
-use std::rc::Rc;
 struct State {
     header: Option<Rect>,
     field: Option<Rect>,

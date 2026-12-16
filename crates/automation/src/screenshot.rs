@@ -22,9 +22,9 @@ use std::sync::mpsc::Sender;
 use std::time::Duration;
 
 use base64::Engine as _;
-use waraq_ui::runtime::windows::{ScreenshotFacts, ScreenshotSlot, WindowHost};
 use egui::{ColorImage, Rect, ViewportId};
 use serde_json::Value;
+use waraq_ui::runtime::windows::{ScreenshotFacts, ScreenshotSlot, WindowHost};
 use web_time::Instant;
 
 use crate::control::ControlResponse;

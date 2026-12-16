@@ -6,6 +6,7 @@ pub(crate) mod stories;
 use std::fmt::Debug;
 use std::hash::Hash;
 
+use egui::{Id, Response, Ui, UiBuilder};
 use waraq_behavior::{Metrics, NavShape, Roving};
 use waraq_ui::buttons::{Button, ControlPlace};
 use waraq_ui::contract::{
@@ -20,7 +21,6 @@ use waraq_ui::runtime::env::{Env, Label, with_env};
 use waraq_ui::runtime::focus::FocusRequest;
 use waraq_ui::runtime::{focus, keys, measure};
 use waraq_ui::style::{ComponentStyle, StyleCx, SurfaceKind, TypeRole, Variant};
-use egui::{Id, Response, Ui, UiBuilder};
 
 waraq_ui::words! {
     /// Words used by the File view's frame and navigation.

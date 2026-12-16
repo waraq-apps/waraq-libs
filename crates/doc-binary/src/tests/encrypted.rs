@@ -3,8 +3,8 @@
 
 use std::io::Read;
 
-use waraq_offcrypto::rc4::{Rc4, md5};
 use sha1::{Digest, Sha1};
+use waraq_offcrypto::rc4::{Rc4, md5};
 
 use super::{Piece, body_texts, cfb_file, text_doc};
 use crate::DocbinError;

@@ -1,6 +1,9 @@
 //! A text part's laid-out text for the component that shows it: set at a size of the caller's own, and placed on screen
 //! where its rows are drawn, so an editor paints gutters beside them.
 
+use egui::{Key, Modifiers, Pos2, Rect, Vec2};
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_behavior::{Metrics, PartKey, PlainText, Sense};
 use waraq_ui::contract::{
     Bind, BindMut, Common, Component, Cx, Edit as _, EditResponse, Input, MeasureCx, PaintUi, PartsCx, Props as _, Role, Show as _,
@@ -8,9 +11,6 @@ use waraq_ui::contract::{
 use waraq_ui::primitives::{TextKey, TextOptions};
 use waraq_ui::style::{ComponentStyle, StyleCx};
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Key, Modifiers, Pos2, Rect, Vec2};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 const TEXT: PartKey = PartKey::new("text");
 

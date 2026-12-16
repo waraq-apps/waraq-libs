@@ -364,6 +364,37 @@ mod bar {
         assert_eq!(load_state(&c).dismissed.as_deref(), Some("0.20.4"));
     }
 
+    /// WriteWaraq's shell draws a slot twice a frame: once in a sizing pass to measure it, then where it shows. The
+    /// two runs must not clash (egui would paint its "🔥" warning, a glyph the program's fonts lack), and only the run
+    /// that shows takes the press.
+    #[test]
+    fn measured_then_drawn_in_one_frame() {
+        let d = temp_dir("bar-measured");
+        let c = cfg(&d, DEFAULT_BASE, "write", "0.20.3");
+        let bar = UpdateBar::with_notice(c.clone(), Some(Notice { version: "0.20.4".into() })).with_opener(no_open);
+        let bar = Mutex::new(bar);
+        let out: Arc<Mutex<Vec<BarAction>>> = Arc::default();
+        let seen = out.clone();
+        let lang = Lang::Ar;
+        let mut h = Harness::builder()
+            .with_size(egui::vec2(900.0, 200.0))
+            .with_context_setup(move |ctx| waraq_egui_kit::fonts::install(ctx, lang))
+            .build_ui(move |ui| {
+                let room = egui::Rect::from_min_size(egui::pos2(0.0, 100.0), egui::vec2(700.0, 80.0));
+                let mut measure = ui.new_child(egui::UiBuilder::new().max_rect(room).sizing_pass().invisible());
+                let a = bar.lock().unwrap().show_inline(&mut measure, lang);
+                assert_eq!(a, BarAction::None, "the measuring run takes no press");
+                let a = bar.lock().unwrap().show_inline(ui, lang);
+                seen.lock().unwrap().push(a);
+            });
+        h.run();
+        let later = h.query_all_by_label("لاحقاً").last().expect("the bar shows");
+        later.click();
+        h.run();
+        assert!(out.lock().unwrap().contains(&BarAction::Later));
+        assert_eq!(load_state(&c).dismissed.as_deref(), Some("0.20.4"));
+    }
+
     #[test]
     fn update_now_opens_the_hub_once() {
         static OPENED: Mutex<u32> = Mutex::new(0);

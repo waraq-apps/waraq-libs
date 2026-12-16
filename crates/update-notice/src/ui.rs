@@ -112,15 +112,20 @@ impl UpdateBar {
         let t = Tokens::of(ui);
         let (label, update, later) = text(lang, &n.version);
         let mut act = BarAction::None;
-        ui.with_layout(lang.row_layout(Align::Center), |ui| {
-            ui.label(RichText::new(label).color(t.color.ink));
-            ui.add_space(4.0);
-            if button(ui, update, t.color.blue, t.color.blue_ink).clicked() {
-                act = BarAction::UpdateNow;
-            }
-            if button(ui, later, Color32::TRANSPARENT, t.color.ink).clicked() {
-                act = BarAction::Later;
-            }
+        // A program may draw the bar twice in one frame: first to measure it (a sizing pass), then to show it. The
+        // measuring run gets ids of its own and buttons that take no press, so egui sees no clash between the two.
+        let measuring = ui.is_sizing_pass();
+        ui.push_id(("waraq-update-notice-row", measuring), |ui| {
+            ui.with_layout(lang.row_layout(Align::Center), |ui| {
+                ui.label(RichText::new(label).color(t.color.ink));
+                ui.add_space(4.0);
+                if button(ui, update, t.color.blue, t.color.blue_ink).clicked() && !measuring {
+                    act = BarAction::UpdateNow;
+                }
+                if button(ui, later, Color32::TRANSPARENT, t.color.ink).clicked() && !measuring {
+                    act = BarAction::Later;
+                }
+            });
         });
         match act {
             BarAction::UpdateNow => {
@@ -148,5 +153,6 @@ fn button(ui: &mut Ui, s: &str, fill: Color32, ink: Color32) -> egui::Response {
         .stroke(Stroke::new(1.0, fill))
         .corner_radius(t.corner("r-sm"))
         .min_size(Vec2::new(0.0, t.data.button.height));
+    let b = if ui.is_sizing_pass() { b.sense(egui::Sense::hover()) } else { b };
     ui.add(b)
 }

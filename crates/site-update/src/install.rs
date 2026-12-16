@@ -22,8 +22,8 @@ pub struct Installed {
 }
 
 /// Installs `package` (a portable zip, or the program's exe itself) over the program whose exe is `exe`.
-/// Only files the package brings are touched. `version` is written to an existing `waraq-package.json`
-/// when the package brings none.
+/// Only files the package brings are touched. When the package brings no `waraq-package.json`, `version` is
+/// written to the one beside the exe (made if missing), so the installed version is not offered again.
 pub fn install(package: &Path, exe: &Path, version: &str) -> Result<Installed, String> {
     let dir = exe.parent().ok_or("the program's folder is unknown")?;
     let name = exe.file_name().and_then(|n| n.to_str()).ok_or("the program's name is unknown")?;
@@ -147,7 +147,7 @@ fn swap(from: &Path, dir: &Path, files: &[PathBuf]) -> Result<(), String> {
 
 fn set_package_version(dir: &Path, version: &str) {
     let path = dir.join("waraq-package.json");
-    let Ok(text) = fs::read_to_string(&path) else { return };
+    let text = fs::read_to_string(&path).unwrap_or_else(|_| "{}".to_string());
     let Ok(mut v) = serde_json::from_str::<serde_json::Value>(text.trim_start_matches('\u{feff}')) else { return };
     if let Some(o) = v.as_object_mut() {
         o.insert("version".to_string(), version.into());

@@ -161,6 +161,9 @@ fn a_zip_replaces_only_what_it_brings() {
     assert_eq!(fs::read_to_string(app.join("lang/ar.txt")).unwrap(), "نص");
     assert_eq!(fs::read_to_string(app.join("mine.txt")).unwrap(), "the person's own");
     assert!(fs::read_to_string(app.join("waraq-package.json")).unwrap().contains(r#""version":"2.0""#));
+    fs::remove_file(app.join("waraq-package.json")).unwrap();
+    install(&package, &app.join("PhotoWaraq.exe"), "2.1").unwrap();
+    assert!(fs::read_to_string(app.join("waraq-package.json")).unwrap().contains(r#""version":"2.1""#), "made when missing");
     cleanup(&app);
     assert!(!app.join("PhotoWaraq.exe.waraq-old").exists());
     assert!(!app.join("waraq-update.waraq-new").exists());

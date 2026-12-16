@@ -12413,6 +12413,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "waraq-reports"
+version = "0.1.0"
+dependencies = [
+ "base64 0.22.1",
+ "egui",
+ "egui_kittest",
+ "image",
+ "png 0.17.16",
+ "serde_json",
+ "ureq",
+ "waraq-egui-kit",
+ "waraq-update-notice",
+]
+
+[[package]]
 name = "waraq-review"
 version = "0.1.0"
 dependencies = [

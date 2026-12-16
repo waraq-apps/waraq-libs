@@ -20,17 +20,29 @@ use crate::{Config, Notice};
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum BarAction {
     None,
-    /// «حدّث الآن»: the Hub was opened (or the download page, without the Hub).
+    /// «حدّث الآن» (no Hub): the program's download page was opened.
     UpdateNow,
+    /// «أعد التشغيل الآن» (the Hub is installed). Nothing has happened yet: the PROGRAM now saves its open work,
+    /// then calls [`crate::hand_to_hub`] and, when that returns `true`, closes its window. If the person cancels
+    /// the save, the program does nothing and the bar stays.
+    Restart,
     /// «لاحقاً»: hidden until a later version.
     Later,
 }
 
-/// The bar's words.
+/// The bar's words without the Hub: the message, «حدّث الآن», «لاحقاً».
 pub fn text(lang: Lang, version: &str) -> (String, &'static str, &'static str) {
-    match lang {
-        Lang::Ar => (format!("يتوفر إصدار جديد {version}"), "حدّث الآن", "لاحقاً"),
-        Lang::En => (format!("A new version {version} is available"), "Update now", "Later"),
+    words(lang, version, false)
+}
+
+/// The bar's words: with the Hub (`hub`), «التحديث جاهز — أعد تشغيل البرنامج لتثبيته» · «أعد التشغيل الآن»;
+/// without it, «يتوفر إصدار جديد X» · «حدّث الآن». The third is «لاحقاً».
+pub fn words(lang: Lang, version: &str, hub: bool) -> (String, &'static str, &'static str) {
+    match (lang, hub) {
+        (Lang::Ar, true) => ("التحديث جاهز — أعد تشغيل البرنامج لتثبيته".to_string(), "أعد التشغيل الآن", "لاحقاً"),
+        (Lang::En, true) => ("The update is ready — restart the program to install it".to_string(), "Restart now", "Later"),
+        (Lang::Ar, false) => (format!("يتوفر إصدار جديد {version}"), "حدّث الآن", "لاحقاً"),
+        (Lang::En, false) => (format!("A new version {version} is available"), "Update now", "Later"),
     }
 }
 
@@ -39,6 +51,7 @@ pub struct UpdateBar {
     cfg: Config,
     slot: Arc<Mutex<Option<Notice>>>,
     hidden: bool,
+    hub: bool,
     open: fn(&Config),
 }
 
@@ -77,7 +90,8 @@ impl UpdateBar {
                 ctx.request_repaint();
             }
         });
-        UpdateBar { cfg, slot, hidden: false, open: crate::open_hub }
+        let hub = cfg.hub_installed();
+        UpdateBar { cfg, slot, hidden: false, hub, open: crate::open_hub }
     }
 
     /// [`UpdateBar::start`] with [`Config::new`].
@@ -87,7 +101,36 @@ impl UpdateBar {
 
     /// A bar that already knows the answer (pictures and tests); nothing is asked.
     pub fn with_notice(cfg: Config, notice: Option<Notice>) -> UpdateBar {
-        UpdateBar { cfg, slot: Arc::new(Mutex::new(notice)), hidden: false, open: crate::open_hub }
+        let hub = cfg.hub_installed();
+        UpdateBar { cfg, slot: Arc::new(Mutex::new(notice)), hidden: false, hub, open: crate::open_hub }
+    }
+
+    /// Sets whether the bar offers the Hub's restart (pictures and tests; [`UpdateBar::start`] looks for the Hub).
+    #[must_use]
+    pub fn with_hub(mut self, hub: bool) -> UpdateBar {
+        self.hub = hub;
+        self
+    }
+
+    /// True when the bar offers «أعد التشغيل الآن» (the Hub is installed).
+    pub fn hub(&self) -> bool {
+        self.hub
+    }
+
+    /// The bar's words now ([`words`]), for a program that draws it with its own widgets; the first button gives
+    /// [`UpdateBar::primary_action`].
+    pub fn words(&self, lang: Lang, n: &Notice) -> (String, &'static str, &'static str) {
+        words(lang, &n.version, self.hub)
+    }
+
+    /// What the first button means: [`BarAction::Restart`] with the Hub, [`BarAction::UpdateNow`] without it.
+    pub fn primary_action(&self) -> BarAction {
+        if self.hub { BarAction::Restart } else { BarAction::UpdateNow }
+    }
+
+    /// Hides the bar for this run (after a restart was handed to the Hub, for instance).
+    pub fn hide(&mut self) {
+        self.hidden = true;
     }
 
     /// Replaces what «حدّث الآن» does (tests).
@@ -136,7 +179,8 @@ impl UpdateBar {
 
     fn row(&mut self, ui: &mut Ui, lang: Lang, n: &Notice) -> BarAction {
         let t = Tokens::of(ui);
-        let (label, update, later) = text(lang, &n.version);
+        let (label, update, later) = self.words(lang, n);
+        let primary = self.primary_action();
         let mut act = BarAction::None;
         // A program may draw the bar twice in one frame: first to measure it (a sizing pass), then to show it. The
         // measuring run gets ids of its own and buttons that take no press, so egui sees no clash between the two.
@@ -146,7 +190,7 @@ impl UpdateBar {
                 ui.label(RichText::new(label).color(t.color.ink));
                 ui.add_space(4.0);
                 if button(ui, update, t.color.blue, t.color.blue_ink).clicked() && !measuring {
-                    act = BarAction::UpdateNow;
+                    act = primary;
                 }
                 if button(ui, later, Color32::TRANSPARENT, t.color.ink).clicked() && !measuring {
                     act = BarAction::Later;
@@ -158,8 +202,9 @@ impl UpdateBar {
     }
 
     /// Does what a press on the bar does, for a program that draws the bar with its own widgets (its words are
-    /// [`text`]): [`BarAction::UpdateNow`] opens the Hub, [`BarAction::Later`] remembers «لاحقاً» for this version;
-    /// either hides the bar.
+    /// [`UpdateBar::words`]): [`BarAction::UpdateNow`] opens the download page (or the Hub) and hides the bar,
+    /// [`BarAction::Later`] remembers «لاحقاً» for this version and hides it. [`BarAction::Restart`] does nothing
+    /// here: the program saves, calls [`crate::hand_to_hub`] and closes.
     pub fn act(&mut self, act: BarAction) {
         let Some(n) = self.notice() else { return };
         match act {
@@ -171,7 +216,7 @@ impl UpdateBar {
                 crate::dismiss(&self.cfg, &n.version);
                 self.hidden = true;
             }
-            BarAction::None => {}
+            BarAction::Restart | BarAction::None => {}
         }
     }
 }

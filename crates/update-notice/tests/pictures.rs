@@ -13,12 +13,12 @@ use waraq_update_notice::{
     ui::{Lang, UpdateBar},
 };
 
-fn render(name: &str, dark: bool, lang: Lang) {
+fn render(name: &str, dark: bool, lang: Lang, hub: bool) {
     let dir = std::env::var_os("WARAQ_SNAPSHOT_DIR").map(PathBuf::from).unwrap_or_else(|| PathBuf::from("target/snapshots"));
     std::fs::create_dir_all(&dir).unwrap();
     let mut cfg = Config::new("write", "0.20.3");
     cfg.data_dir = std::env::temp_dir().join("waraq-update-notice-pictures");
-    let mut bar = UpdateBar::with_notice(cfg, Some(Notice { version: "0.20.4".into() }));
+    let mut bar = UpdateBar::with_notice(cfg, Some(Notice { version: "0.20.4".into() })).with_hub(hub);
     let mut h = Harness::builder()
         .with_size(vec2(960.0, 220.0))
         .with_pixels_per_point(1.0)
@@ -46,7 +46,10 @@ fn render(name: &str, dark: bool, lang: Lang) {
 #[test]
 #[ignore = "writes pictures for review"]
 fn bar_pictures() {
-    render("update-bar-ar-light", false, Lang::Ar);
-    render("update-bar-ar-dark", true, Lang::Ar);
-    render("update-bar-en-light", false, Lang::En);
+    render("update-bar-ar-light", false, Lang::Ar, false);
+    render("update-bar-ar-dark", true, Lang::Ar, false);
+    render("update-bar-en-light", false, Lang::En, false);
+    render("update-bar-hub-ar-light", false, Lang::Ar, true);
+    render("update-bar-hub-ar-dark", true, Lang::Ar, true);
+    render("update-bar-hub-en-light", false, Lang::En, true);
 }

@@ -2,9 +2,14 @@
 //!
 //! At start-up a program calls [`ui::UpdateBar::start`] once. In the background, at most once a day, it asks
 //! `<site>/api/update?product=<id>&platform=windows&version=<current>`, the same question the Waraq Hub asks.
-//! When the site names a newer version, the program shows a small bar: «يتوفر إصدار جديد X» with
-//! «حدّث الآن» (opens `waraq://hub`; the Hub installs the update while the program is closed) and «لاحقاً»
-//! (hides the bar until the next version). The program never downloads or installs anything itself.
+//! When the site names a newer version, the program shows a small bar:
+//! - with the Waraq Hub installed: «التحديث جاهز — أعد تشغيل البرنامج لتثبيته» · «أعد التشغيل الآن». The program
+//!   saves its open work, calls [`hand_to_hub`] (`Waraq Hub.exe --update <id>`) and closes; the Hub installs the
+//!   update and opens the program again. No web page.
+//! - without the Hub: «يتوفر إصدار جديد X» · «حدّث الآن», which opens the program's own download page
+//!   ([`download_page`], `<site>/apps/<id>`).
+//!
+//! «لاحقاً» hides the bar until the next version. The program never downloads or installs anything itself.
 //!
 //! Silent by design: offline, a timeout, a bad answer, an unknown product or `update: null` all mean
 //! "no bar", never an error on screen and never a panic.
@@ -32,6 +37,10 @@ pub const DEFAULT_BASE: &str = "https://waraqapps.com";
 pub const DEFAULT_INTERVAL: Duration = Duration::from_secs(24 * 60 * 60);
 /// A check gives up after this long.
 pub const DEFAULT_TIMEOUT: Duration = Duration::from_secs(5);
+/// The Hub's exe, in `%LOCALAPPDATA%\Programs\Waraq\Hub`.
+pub const HUB_EXE: &str = "Waraq Hub.exe";
+/// The Hub's switch that installs one program's update (as PDFWaraq uses it): `Waraq Hub.exe --update <id>`.
+pub const HUB_UPDATE_SWITCH: &str = "--update";
 
 /// What a check needs. [`Config::new`] fills it the way the other Waraq programs do.
 #[derive(Clone, Debug)]
@@ -45,7 +54,7 @@ pub struct Config {
     /// The shared Waraq data folder: `account.json`, `licence-<id>.json`, and this crate's
     /// `update-notice-<id>.json` (when it last asked, the newest version, the version set aside with «لاحقاً»).
     pub data_dir: PathBuf,
-    /// `%LOCALAPPDATA%\Programs\Waraq`: where the Hub is installed (`Hub\hub.json`, `Hub\Waraq Hub.exe`).
+    /// `%LOCALAPPDATA%\Programs\Waraq`: where the Hub is installed (`Hub\Waraq Hub.exe`).
     pub programs_dir: Option<PathBuf>,
     pub interval: Duration,
     pub timeout: Duration,
@@ -74,12 +83,15 @@ impl Config {
         self.data_dir.join(format!("update-notice-{}.json", self.product))
     }
 
-    /// True when the Waraq Hub is installed for this user.
+    /// `%LOCALAPPDATA%\Programs\Waraq\Hub\Waraq Hub.exe`, when it is there.
+    pub fn hub_exe(&self) -> Option<PathBuf> {
+        let exe = self.programs_dir.as_ref()?.join("Hub").join(HUB_EXE);
+        exe.is_file().then_some(exe)
+    }
+
+    /// True when the Waraq Hub is installed for this user (its exe is there; nothing else is required).
     pub fn hub_installed(&self) -> bool {
-        self.programs_dir.as_ref().is_some_and(|p| {
-            let hub = p.join("Hub");
-            hub.join("hub.json").is_file() && hub.join("Waraq Hub.exe").is_file()
-        })
+        self.hub_exe().is_some()
     }
 }
 
@@ -409,6 +421,44 @@ pub fn open_update(cfg: &Config, url: &str) -> bool {
     true
 }
 
+/// The program's own page on the site, where it is downloaded: `<site>/apps/<id>`.
+pub fn download_page(cfg: &Config) -> String {
+    format!("{}/apps/{}", cfg.api_base, cfg.product)
+}
+
+/// The arguments [`hand_to_hub`] gives the Hub.
+pub fn hub_args(cfg: &Config) -> Vec<String> {
+    vec![HUB_UPDATE_SWITCH.to_string(), cfg.product.clone()]
+}
+
+/// «أعد التشغيل الآن», once the program has saved its open work: starts the Hub with
+/// `--update <id>` (detached) and returns `true`; the program then closes at once, and the Hub installs the update
+/// and opens the program again. `false` when the Hub is not there or did not start: the program stays open, and
+/// its download page has been opened instead.
+pub fn hand_to_hub(cfg: &Config) -> bool {
+    let product_ok = !cfg.product.is_empty() && cfg.product.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'-');
+    let started = product_ok
+        && cfg.hub_exe().is_some_and(|exe| {
+            let mut cmd = std::process::Command::new(&exe);
+            cmd.args(hub_args(cfg));
+            if let Some(dir) = exe.parent() {
+                cmd.current_dir(dir);
+            }
+            #[cfg(windows)]
+            {
+                use std::os::windows::process::CommandExt;
+                // DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP: the Hub outlives the program that started it.
+                cmd.creation_flags(0x0000_0008 | 0x0000_0200);
+            }
+            cmd.stdin(std::process::Stdio::null()).stdout(std::process::Stdio::null()).stderr(std::process::Stdio::null());
+            cmd.spawn().is_ok()
+        });
+    if !started {
+        open_target(&download_page(cfg));
+    }
+    started
+}
+
 /// One check, at `now` (unix seconds). Asks the site when the last good answer is older than the interval
 /// (or from the future), else uses the remembered one. Never fails: anything wrong means `None`.
 pub fn check_at(cfg: &Config, now: i64) -> Option<Notice> {
@@ -448,13 +498,13 @@ pub fn dismiss(cfg: &Config, version: &str) {
     save_state(cfg, &s);
 }
 
-/// «حدّث الآن»: opens the Hub (`waraq://hub`), which shows the update and installs it while the program is
-/// closed. Without the Hub, the site's download page opens instead.
+/// «حدّث الآن» without a save-and-close (Help ▸ Check for Updates ▸ Download): opens the Hub (`waraq://hub`),
+/// which installs the update while the program is closed. Without the Hub, the program's download page.
 pub fn open_hub(cfg: &Config) {
     if cfg.hub_installed() {
         open_target("waraq://hub");
     } else {
-        open_target(&update_page(cfg));
+        open_target(&download_page(cfg));
     }
 }
 

@@ -352,6 +352,36 @@ fn base_rules() {
     assert!(!base_allowed("file:///c:/x"));
 }
 
+/// The Hub counts as installed when its exe is there (no `hub.json` needed); the restart hands `--update <id>` to it.
+#[test]
+fn the_hub_is_found_by_its_exe_and_gets_the_update_switch() {
+    let d = temp_dir("hub-exe");
+    let mut c = cfg(&d, DEFAULT_BASE, "sheets", "0.20.5");
+    assert!(!c.hub_installed(), "no programs folder");
+    c.programs_dir = Some(d.join("Programs"));
+    assert!(!c.hub_installed(), "no exe yet");
+    fs::create_dir_all(d.join("Programs").join("Hub")).unwrap();
+    fs::write(d.join("Programs").join("Hub").join(HUB_EXE), b"").unwrap();
+    assert!(c.hub_installed());
+    assert_eq!(c.hub_exe(), Some(d.join("Programs").join("Hub").join("Waraq Hub.exe")));
+    assert_eq!(hub_args(&c), vec!["--update".to_string(), "sheets".to_string()]);
+    assert_eq!(download_page(&c), format!("{DEFAULT_BASE}/apps/sheets"));
+}
+
+/// The hand-off starts the Hub's exe (here a stand-in that exits at once) and reports it, so the program closes.
+#[cfg(windows)]
+#[test]
+fn hand_to_hub_starts_the_hub() {
+    let d = temp_dir("hub-hand");
+    let mut c = cfg(&d, DEFAULT_BASE, "sheets", "0.20.5");
+    let hub = d.join("Programs").join("Hub");
+    fs::create_dir_all(&hub).unwrap();
+    let windir = std::env::var_os("SystemRoot").map(PathBuf::from).unwrap_or_else(|| PathBuf::from(r"C:\Windows"));
+    fs::copy(windir.join("System32").join("whoami.exe"), hub.join(HUB_EXE)).unwrap();
+    c.programs_dir = Some(d.join("Programs"));
+    assert!(hand_to_hub(&c));
+}
+
 // ---------- the bar ----------
 
 #[cfg(feature = "ui")]
@@ -452,6 +482,29 @@ mod bar {
         bar.act(BarAction::Later);
         assert_eq!(bar.notice(), None);
         assert_eq!(load_state(&c).dismissed.as_deref(), Some("0.20.4"));
+    }
+
+    /// With the Hub: the restart words, and the press is the program's to act on (save, hand to the Hub, close).
+    #[test]
+    fn with_the_hub_the_bar_asks_for_a_restart() {
+        static OPENED: Mutex<u32> = Mutex::new(0);
+        fn count(_: &Config) {
+            *OPENED.lock().unwrap() += 1;
+        }
+        let d = temp_dir("bar-restart");
+        let c = cfg(&d, DEFAULT_BASE, "sheets", "0.20.5");
+        let bar = UpdateBar::with_notice(c.clone(), Some(Notice { version: "0.20.7".into() })).with_hub(true).with_opener(count);
+        assert_eq!(bar.primary_action(), BarAction::Restart);
+        let out: Arc<Mutex<Vec<BarAction>>> = Arc::default();
+        let mut h = harness(bar, Lang::Ar, out.clone());
+        h.run();
+        assert!(h.query_by_label("التحديث جاهز — أعد تشغيل البرنامج لتثبيته").is_some());
+        h.get_by_label("أعد التشغيل الآن").click();
+        h.run();
+        assert!(out.lock().unwrap().contains(&BarAction::Restart));
+        assert_eq!(*OPENED.lock().unwrap(), 0, "no web page, no Hub window: the program saves and hands over");
+        assert!(h.query_by_label("لاحقاً").is_some(), "the bar stays until the program closes");
+        assert_eq!(load_state(&c).dismissed, None);
     }
 
     #[test]

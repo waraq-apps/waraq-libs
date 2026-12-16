@@ -26,11 +26,35 @@ Product ids are the site's: `write`, `sheets`, `slides`, `pdf`, …
   (the owner token when `account.json` marks the owner, else the newest token in `account.json` and the
   `licence-<id>.json` files). So the owner sees updates of owner-only products and licensed users see theirs.
   The token is passed through only: never logged, shown or written. Signed out (no `account.json`): no header.
-- Newer version: a thin bar at the top of the window, Waraq tokens (`info_bg`, kit buttons):
-  «يتوفر إصدار جديد X» · **«حدّث الآن»** · «لاحقاً» (English: "A new version X is available" · Update now · Later).
-  - «حدّث الآن» opens `waraq://hub`; the Hub shows the update and installs it when the program closes.
-    Without the Hub, the site opens instead.
+- Newer version: a thin bar at the top of the window, Waraq tokens (`info_bg`, kit buttons).
+  - **Hub installed** (`%LOCALAPPDATA%\Programs\Waraq\Hub\Waraq Hub.exe` exists):
+    «التحديث جاهز — أعد تشغيل البرنامج لتثبيته» · **«أعد التشغيل الآن»** · «لاحقاً»
+    ("The update is ready — restart the program to install it" · Restart now · Later). No web page.
+    The button gives `BarAction::Restart`, and the **program** then:
+    1. saves its open work (its own save / "save changes?" flow; if the person cancels, stop: the bar stays);
+    2. calls `waraq_update_notice::hand_to_hub(bar.config())`, which starts `Waraq Hub.exe --update <id>` detached;
+    3. if that returned `true`, closes its window at once (`ctx.send_viewport_cmd(egui::ViewportCommand::Close)`,
+       skipping its own "save changes?" prompt since the work is saved). The Hub installs the update and opens
+       the program again. If it returned `false`, the Hub did not start; the download page has been opened, and
+       the program stays open.
+  - **No Hub:** «يتوفر إصدار جديد X» · **«حدّث الآن»** · «لاحقاً»; «حدّث الآن» opens the program's own download
+    page, `<site>/apps/<id>` (`download_page`).
   - «لاحقاً» hides the bar until a later version.
+
+```rust
+match bar.show(ui, lang) {
+    BarAction::Restart => {
+        if app.save_all_open_work() && waraq_update_notice::hand_to_hub(bar.config()) {
+            bar.hide();
+            ui.ctx().send_viewport_cmd(egui::ViewportCommand::Close);
+        }
+    }
+    _ => {}
+}
+```
+
+A program that draws the bar with its own widgets uses `bar.words(lang, &notice)` for the words,
+`bar.primary_action()` for the first button, and `bar.act(..)` for UpdateNow / Later.
 - The check runs on its own thread, only after the window drew its first frame (+1.5 s). Offline, a timeout (5 s), an HTTP error, a bad answer or `update: null`: nothing is shown, nothing fails.
 - Base: `WARAQ_API_BASE`, or `base` in `%APPDATA%\Waraq\config.json`, else `https://waraqapps.com`
   (https only, or a test server on 127.0.0.1/localhost).
@@ -60,6 +84,6 @@ GitHub. Now:
   the `SiteUpdate` into a `Release` (tag `v<version>`, `html_url = update_page(cfg)`, no assets: the program
   never downloads the site's files itself; the Hub installs them).
 - **Download / Update now in that dialog** gives `Action::OpenUrl(update_page)`: the app passes the URL to
-  `open_update(cfg, &url)` first, which opens `waraq://hub` (or the site without the Hub).
+  `open_update(cfg, &url)` first, which opens `waraq://hub` (or the program's download page without the Hub).
 
 One source (waraqapps.com with the Hub's identity), one installer (the Hub), no GitHub calls and no rate limit.

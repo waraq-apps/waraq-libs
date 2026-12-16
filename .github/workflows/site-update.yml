@@ -1,0 +1,46 @@
+name: Site updater
+
+on:
+  push:
+    paths: ["crates/site-update/**", "tools/crate-check/**", ".github/workflows/site-update.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Swatinem/rust-cache@v2
+      - name: Tests
+        run: cargo test -p waraq-site-update
+      - name: Lockfile with the new crate
+        if: always()
+        run: git diff -- Cargo.lock > lock.patch
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lock
+          path: lock.patch
+          retention-days: 7
+
+  revs:
+    name: egui ${{ matrix.rev }}
+    needs: test
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        rev:
+          # The test job covers 6efc317 (Photo, Vector); these are the other apps' revisions.
+          - b9770908e0f304896f9658d239a7b29cf8af1564
+          - 079906a4e03f06680c1e971808416a25827c6685
+          - 6d518fc799681571963842f95b55a6b68431b15a
+          - 14c39fed181756be6f357c284354e0ab55b64443
+    steps:
+      - uses: actions/checkout@v4
+      - shell: bash
+        run: bash tools/crate-check/run.sh site-update ${{ matrix.rev }}

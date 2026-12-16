@@ -10205,6 +10205,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "waraq-about"
+version = "0.1.0"
+dependencies = [
+ "egui",
+ "egui_kittest",
+ "image",
+ "waraq-egui-kit",
+]
+
+[[package]]
 name = "waraq-aep"
 version = "0.1.0"
 
@@ -10875,6 +10885,16 @@ dependencies = [
  "serde",
  "serde_json",
  "thiserror 2.0.21",
+]
+
+[[package]]
+name = "waraq-egui-kit"
+version = "0.1.0"
+source = "git+https://github.com/waraq-apps/waraq-egui-kit?rev=ee46aaace97a0520428c9b96bcc2a8e6d7c18556#ee46aaace97a0520428c9b96bcc2a8e6d7c18556"
+dependencies = [
+ "egui",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]

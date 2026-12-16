@@ -115,6 +115,10 @@ impl AboutDialog {
                 .inner_margin(Margin::same(t.data.about.padding as i8))
                 .shadow(ui.style().visuals.window_shadow)
                 .show(ui, |ui| {
+                    // Fixed before the direction is set: the right-to-left column would otherwise take
+                    // all the room there is and push its centred content to one side.
+                    let wide = if self.licences_page { 560.0 } else { t.data.about.width - 2.0 * t.data.about.padding };
+                    ui.set_width(f32::min(wide, screen.width() - 80.0));
                     waraq_egui_kit::lang::root(ui, lang, |ui| {
                         action = if self.licences_page { licences_page(ui, info, lang) } else { front_page(ui, info, lang) };
                     });
@@ -137,7 +141,6 @@ fn front_page(ui: &mut Ui, info: &AboutInfo<'_>, lang: Lang) -> Action {
     let a = &t.data.about;
     let w = words(lang);
     let mut action = Action::None;
-    ui.set_width(a.width - 2.0 * a.padding);
     ui.spacing_mut().item_spacing.y = a.gap;
     // One thing per line, so Arabic and Latin text never run into each other.
     ui.with_layout(Layout::top_down(Align::Center), |ui| {
@@ -172,7 +175,6 @@ fn licences_page(ui: &mut Ui, info: &AboutInfo<'_>, lang: Lang) -> Action {
     let w = words(lang);
     let mut action = Action::None;
     let height = (ui.ctx().content_rect().height() - 220.0).clamp(160.0, 420.0);
-    ui.set_width(560.0_f32.min(ui.ctx().content_rect().width() - 80.0));
     ui.with_layout(Layout::top_down(Align::Center), |ui| {
         ui.label(rich(w.licences, 16.0, Weight::SemiBold, t.color.ink));
     });

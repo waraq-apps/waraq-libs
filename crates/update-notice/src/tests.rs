@@ -441,6 +441,19 @@ mod bar {
         assert_eq!(load_state(&c).dismissed.as_deref(), Some("0.20.4"));
     }
 
+    /// A program with its own widgets: `act` does what the bar's buttons do.
+    #[test]
+    fn act_does_what_the_buttons_do() {
+        let d = temp_dir("bar-act");
+        let c = cfg(&d, DEFAULT_BASE, "write", "0.20.3");
+        let mut bar = UpdateBar::with_notice(c.clone(), Some(Notice { version: "0.20.4".into() })).with_opener(no_open);
+        bar.act(BarAction::None);
+        assert!(bar.notice().is_some());
+        bar.act(BarAction::Later);
+        assert_eq!(bar.notice(), None);
+        assert_eq!(load_state(&c).dismissed.as_deref(), Some("0.20.4"));
+    }
+
     #[test]
     fn update_now_opens_the_hub_once() {
         static OPENED: Mutex<u32> = Mutex::new(0);

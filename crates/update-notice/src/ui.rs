@@ -153,6 +153,15 @@ impl UpdateBar {
                 }
             });
         });
+        self.act(act);
+        act
+    }
+
+    /// Does what a press on the bar does, for a program that draws the bar with its own widgets (its words are
+    /// [`text`]): [`BarAction::UpdateNow`] opens the Hub, [`BarAction::Later`] remembers «لاحقاً» for this version;
+    /// either hides the bar.
+    pub fn act(&mut self, act: BarAction) {
+        let Some(n) = self.notice() else { return };
         match act {
             BarAction::UpdateNow => {
                 (self.open)(&self.cfg);
@@ -164,7 +173,6 @@ impl UpdateBar {
             }
             BarAction::None => {}
         }
-        act
     }
 }
 

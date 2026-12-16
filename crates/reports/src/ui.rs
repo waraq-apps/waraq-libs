@@ -3,8 +3,8 @@
 use std::sync::{Arc, Mutex, PoisonError};
 
 use egui::{
-    Align, Align2, Area, Color32, ColorImage, Context, CornerRadius, Event, Frame, Id, Layout, Margin, Order, Rect, Response,
-    ScrollArea, Sense, Stroke, TextEdit, TextureHandle, Ui, UserData, Vec2, ViewportCommand,
+    Align, Align2, Area, Color32, ColorImage, Context, CornerRadius, Frame, Id, Layout, Margin, Order, Rect, Response, ScrollArea,
+    Sense, Stroke, TextEdit, TextureHandle, Ui, Vec2,
 };
 use waraq_egui_kit::{
     Tokens,
@@ -138,6 +138,7 @@ struct Shared {
     unsure: bool,
     mine: Load<Mine>,
     fixes: Load<Vec<Release>>,
+    picture: Option<Arc<ColorImage>>,
 }
 
 struct Shot {
@@ -348,7 +349,12 @@ impl Reports {
         match self.capture {
             Capture::No | Capture::Failed => {}
             Capture::Hiding(0) => {
-                ctx.send_viewport_cmd(ViewportCommand::Screenshot(UserData::default()));
+                let (slot, again) = (self.shared.clone(), ctx.clone());
+                lock(&slot).picture = None;
+                ctx.request_screenshot(move |image| {
+                    lock(&slot).picture = Some(image);
+                    again.request_repaint();
+                });
                 self.capture = Capture::Waiting(GIVE_UP);
                 ctx.request_repaint();
             }
@@ -357,12 +363,7 @@ impl Reports {
                 ctx.request_repaint();
             }
             Capture::Waiting(left) => {
-                let image: Option<Arc<ColorImage>> = ctx.input(|input| {
-                    input.events.iter().find_map(|event| match event {
-                        Event::Screenshot { image, .. } => Some(image.clone()),
-                        _ => None,
-                    })
-                });
+                let image = lock(&self.shared).picture.take();
                 match image {
                     Some(image) => {
                         self.attach(ctx, &image);

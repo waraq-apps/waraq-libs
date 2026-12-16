@@ -352,20 +352,85 @@ fn base_rules() {
     assert!(!base_allowed("file:///c:/x"));
 }
 
-/// The Hub counts as installed when its exe is there (no `hub.json` needed); the restart hands `--update <id>` to it.
+/// A Hub folder in `d`: its exe (empty), and the program installed at `installed`.
+fn hub_setup(d: &Path, product: &str, installed: &str) -> PathBuf {
+    let programs = d.join("Programs");
+    fs::create_dir_all(programs.join("Hub")).unwrap();
+    fs::write(programs.join("Hub").join(HUB_EXE), b"").unwrap();
+    let app = programs.join("Apps").join(product);
+    fs::create_dir_all(&app).unwrap();
+    write(&app, "waraq-package.json", json!({ "version": installed }));
+    programs
+}
+
+fn stage(programs: &Path, product: &str, version: &str) {
+    let dir = programs.join("Staged").join(product);
+    fs::create_dir_all(&dir).unwrap();
+    write(&dir, "stage.json", json!({ "product": product, "version": version, "zip": format!("{product}-{version}.zip"), "sha256": "00", "sig": "00" }));
+}
+
+/// The Hub counts as installed when its exe is there; the hand-off is `--background --restart <id>`; without the
+/// Hub the page is `<site>/hub`.
 #[test]
-fn the_hub_is_found_by_its_exe_and_gets_the_update_switch() {
+fn the_hub_is_found_by_its_exe_and_gets_the_restart_switch() {
     let d = temp_dir("hub-exe");
     let mut c = cfg(&d, DEFAULT_BASE, "sheets", "0.20.5");
     assert!(!c.hub_installed(), "no programs folder");
     c.programs_dir = Some(d.join("Programs"));
     assert!(!c.hub_installed(), "no exe yet");
-    fs::create_dir_all(d.join("Programs").join("Hub")).unwrap();
-    fs::write(d.join("Programs").join("Hub").join(HUB_EXE), b"").unwrap();
+    hub_setup(&d, "sheets", "0.20.5");
     assert!(c.hub_installed());
     assert_eq!(c.hub_exe(), Some(d.join("Programs").join("Hub").join("Waraq Hub.exe")));
-    assert_eq!(hub_args(&c), vec!["--update".to_string(), "sheets".to_string()]);
-    assert_eq!(download_page(&c), format!("{DEFAULT_BASE}/apps/sheets"));
+    assert_eq!(hub_args(&c), vec!["--background".to_string(), "--restart".to_string(), "sheets".to_string()]);
+    assert_eq!(download_page(&c), format!("{DEFAULT_BASE}/hub"));
+}
+
+/// «التحديث جاهز» only once the Hub has staged a newer version than the installed one; the site is never asked.
+#[test]
+fn with_the_hub_the_notice_is_the_staged_update_only() {
+    let site = site(vec![("sheets", upd("0.20.9"))], &[], false);
+    let d = temp_dir("hub-staged");
+    let mut c = cfg(&d, &site.base, "sheets", "0.20.5");
+    c.programs_dir = Some(hub_setup(&d, "sheets", "0.20.5"));
+    assert_eq!(check(&c), None, "nothing staged: no bar, though the site has 0.20.9");
+    stage(c.programs_dir.as_ref().unwrap(), "sheets", "0.20.5");
+    assert_eq!(check(&c), None, "staged = installed");
+    stage(c.programs_dir.as_ref().unwrap(), "sheets", "0.20.7");
+    assert_eq!(check(&c), Some(Notice { version: "0.20.7".into() }));
+    assert!(site.seen.lock().unwrap().is_empty(), "the site is not asked while the Hub is installed");
+    dismiss(&c, "0.20.7");
+    assert_eq!(check(&c), None, "«لاحقاً»");
+    stage(c.programs_dir.as_ref().unwrap(), "sheets", "0.20.8");
+    assert_eq!(check(&c), Some(Notice { version: "0.20.8".into() }));
+    // Another program's stage file in this folder does not count.
+    let dir = c.programs_dir.as_ref().unwrap().join("Staged").join("sheets");
+    write(&dir, "stage.json", json!({ "product": "write", "version": "0.30.0" }));
+    assert_eq!(staged_update(&c), None);
+}
+
+static STARTS: Mutex<u32> = Mutex::new(0);
+fn fake_start(_: &Config) -> bool {
+    *STARTS.lock().unwrap() += 1;
+    true
+}
+
+/// At start, with an update staged: hand off to the Hub and exit; the same version not again within the guard.
+#[test]
+fn at_start_a_staged_update_is_handed_to_the_hub_once() {
+    let d = temp_dir("hub-start");
+    let mut c = cfg(&d, DEFAULT_BASE, "slides", "0.20.2");
+    assert!(!restart_into_staged_update_at(&c, 1_000, fake_start), "no Hub");
+    let programs = hub_setup(&d, "slides", "0.20.2");
+    c.programs_dir = Some(programs.clone());
+    let before = *STARTS.lock().unwrap();
+    assert!(!restart_into_staged_update_at(&c, 1_000, fake_start), "nothing staged");
+    stage(&programs, "slides", "0.20.3");
+    assert!(restart_into_staged_update_at(&c, 1_000, fake_start), "staged: hand off and exit");
+    assert!(!restart_into_staged_update_at(&c, 1_100, fake_start), "the old version reopened: no loop");
+    assert!(restart_into_staged_update_at(&c, 1_000 + START_HANDOFF_GUARD.as_secs() as i64 + 1, fake_start), "after the guard");
+    stage(&programs, "slides", "0.20.4");
+    assert!(restart_into_staged_update_at(&c, 1_200, fake_start), "a newer staged version");
+    assert_eq!(*STARTS.lock().unwrap() - before, 3);
 }
 
 /// The hand-off starts the Hub's exe (here a stand-in that exits at once) and reports it, so the program closes.
@@ -374,11 +439,10 @@ fn the_hub_is_found_by_its_exe_and_gets_the_update_switch() {
 fn hand_to_hub_starts_the_hub() {
     let d = temp_dir("hub-hand");
     let mut c = cfg(&d, DEFAULT_BASE, "sheets", "0.20.5");
-    let hub = d.join("Programs").join("Hub");
-    fs::create_dir_all(&hub).unwrap();
-    let windir = std::env::var_os("SystemRoot").map(PathBuf::from).unwrap_or_else(|| PathBuf::from(r"C:\Windows"));
-    fs::copy(windir.join("System32").join("whoami.exe"), hub.join(HUB_EXE)).unwrap();
-    c.programs_dir = Some(d.join("Programs"));
+    let programs = hub_setup(&d, "sheets", "0.20.5");
+    let windir = std::env::var_os("SystemRoot").map(PathBuf::from).unwrap_or_else(|| PathBuf::from("C:\\Windows"));
+    fs::copy(windir.join("System32").join("whoami.exe"), programs.join("Hub").join(HUB_EXE)).unwrap();
+    c.programs_dir = Some(programs);
     assert!(hand_to_hub(&c));
 }
 
@@ -505,6 +569,20 @@ mod bar {
         assert_eq!(*OPENED.lock().unwrap(), 0, "no web page, no Hub window: the program saves and hands over");
         assert!(h.query_by_label("لاحقاً").is_some(), "the bar stays until the program closes");
         assert_eq!(load_state(&c).dismissed, None);
+    }
+
+    /// With the Hub, a program that still sends UpdateNow does not open the Hub or the site.
+    #[test]
+    fn with_the_hub_update_now_opens_nothing() {
+        static OPENED: Mutex<u32> = Mutex::new(0);
+        fn count(_: &Config) {
+            *OPENED.lock().unwrap() += 1;
+        }
+        let d = temp_dir("bar-hub-nothing");
+        let mut bar = UpdateBar::with_notice(cfg(&d, DEFAULT_BASE, "write", "0.20.5"), Some(Notice { version: "0.20.6".into() })).with_hub(true).with_opener(count);
+        bar.act(BarAction::UpdateNow);
+        assert_eq!(*OPENED.lock().unwrap(), 0);
+        assert!(bar.notice().is_some());
     }
 
     #[test]

@@ -20,7 +20,7 @@ use crate::{Config, Notice};
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum BarAction {
     None,
-    /// «حدّث الآن» (no Hub): the program's download page was opened.
+    /// «حدّث الآن» (no Hub): the download page (`<site>/hub`) was opened.
     UpdateNow,
     /// «أعد التشغيل الآن» (the Hub is installed). Nothing has happened yet: the PROGRAM now saves its open work,
     /// then calls [`crate::hand_to_hub`] and, when that returns `true`, closes its window. If the person cancels
@@ -55,6 +55,9 @@ pub struct UpdateBar {
     open: fn(&Config),
 }
 
+/// With the Hub, how often the bar looks for a newly staged update while the program is open.
+pub const HUB_STAGE_POLL: std::time::Duration = std::time::Duration::from_secs(5 * 60);
+
 /// How long the check waits after the window's first frame before it asks the site.
 pub const AFTER_FIRST_FRAME: std::time::Duration = std::time::Duration::from_millis(1500);
 
@@ -83,11 +86,20 @@ impl UpdateBar {
                 return;
             }
             std::thread::sleep(AFTER_FIRST_FRAME);
-            if let Some(n) = crate::check(&c) {
-                if let Ok(mut g) = s.lock() {
-                    *g = Some(n);
+            loop {
+                if let Some(n) = crate::check(&c) {
+                    if let Ok(mut g) = s.lock() {
+                        *g = Some(n);
+                    }
+                    ctx.request_repaint();
+                    return;
                 }
-                ctx.request_repaint();
+                // With the Hub nothing goes on the network: the bar waits for the Hub to stage the update while
+                // the program is open, looking at Staged\<id>\stage.json every few minutes.
+                if !c.hub_installed() {
+                    return;
+                }
+                std::thread::sleep(HUB_STAGE_POLL);
             }
         });
         let hub = cfg.hub_installed();
@@ -209,8 +221,11 @@ impl UpdateBar {
         let Some(n) = self.notice() else { return };
         match act {
             BarAction::UpdateNow => {
-                (self.open)(&self.cfg);
-                self.hidden = true;
+                // With the Hub the person is never sent to the Hub or the site: the bar offers the restart instead.
+                if !self.hub {
+                    (self.open)(&self.cfg);
+                    self.hidden = true;
+                }
             }
             BarAction::Later => {
                 crate::dismiss(&self.cfg, &n.version);

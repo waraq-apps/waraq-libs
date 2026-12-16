@@ -2,12 +2,15 @@
 //!
 //! At start-up a program calls [`ui::UpdateBar::start`] once. In the background, at most once a day, it asks
 //! `<site>/api/update?product=<id>&platform=windows&version=<current>`, the same question the Waraq Hub asks.
-//! When the site names a newer version, the program shows a small bar:
-//! - with the Waraq Hub installed: «التحديث جاهز — أعد تشغيل البرنامج لتثبيته» · «أعد التشغيل الآن». The program
-//!   saves its open work, calls [`hand_to_hub`] (`Waraq Hub.exe --update <id>`) and closes; the Hub installs the
-//!   update and opens the program again. No web page.
-//! - without the Hub: «يتوفر إصدار جديد X» · «حدّث الآن», which opens the program's own download page
-//!   ([`download_page`], `<site>/apps/<id>`).
+//! Two cases:
+//! - **The Waraq Hub is installed** (`%LOCALAPPDATA%\Programs\Waraq\Hub\Waraq Hub.exe`): the site is not asked.
+//!   The bar shows only once the Hub has staged a newer version (`Staged\<id>\stage.json`, see [`staged_update`]):
+//!   «التحديث جاهز — أعد تشغيل البرنامج لتثبيته» · «أعد التشغيل الآن». The program saves its open work, calls
+//!   [`hand_to_hub`] (`Waraq Hub.exe --background --restart <id>`, Hub 0.1.28+) and exits; the Hub installs the
+//!   update and opens the program again. At start, before the window, [`restart_into_staged_update`] does the same
+//!   when an update is already staged. Never a web page, never the Hub's window.
+//! - **No Hub:** the site is asked (below) and the bar says «يتوفر إصدار جديد X» · «حدّث الآن», which opens
+//!   [`download_page`] (`<site>/hub`, where the Hub and the programs are downloaded).
 //!
 //! «لاحقاً» hides the bar until the next version. The program never downloads or installs anything itself.
 //!
@@ -39,8 +42,14 @@ pub const DEFAULT_INTERVAL: Duration = Duration::from_secs(24 * 60 * 60);
 pub const DEFAULT_TIMEOUT: Duration = Duration::from_secs(5);
 /// The Hub's exe, in `%LOCALAPPDATA%\Programs\Waraq\Hub`.
 pub const HUB_EXE: &str = "Waraq Hub.exe";
-/// The Hub's switch that installs one program's update (as PDFWaraq uses it): `Waraq Hub.exe --update <id>`.
-pub const HUB_UPDATE_SWITCH: &str = "--update";
+/// The Hub's hand-off (Hub 0.1.28+): `Waraq Hub.exe --background --restart <id>`. The Hub waits for the program's
+/// exe in `Apps\<id>` to exit (checks every 5 s, valid 10 minutes), verifies and installs the staged update (or
+/// just restarts when nothing is staged) and opens the program again. Older Hubs ignore `--restart`: they still
+/// install a staged update once the program is closed, but do not reopen it.
+pub const HUB_RESTART_ARGS: [&str; 2] = ["--background", "--restart"];
+/// After a hand-off at start, the same staged version is not handed off again for this long (a failed install
+/// reopens the old version; this keeps that from becoming a loop).
+pub const START_HANDOFF_GUARD: Duration = Duration::from_secs(30 * 60);
 
 /// What a check needs. [`Config::new`] fills it the way the other Waraq programs do.
 #[derive(Clone, Debug)]
@@ -306,16 +315,24 @@ struct State {
     checked: i64,
     latest: Option<String>,
     dismissed: Option<String>,
+    handed: Option<String>,
+    handed_at: i64,
 }
 
 fn load_state(cfg: &Config) -> State {
     let Some(v) = read_json(&cfg.state_path()) else { return State::default() };
     let s = |k: &str| v.get(k).and_then(Value::as_str).filter(|s| parse_version(s).is_some()).map(str::to_string);
-    State { checked: v.get("checked").and_then(Value::as_i64).unwrap_or(0), latest: s("latest"), dismissed: s("dismissed") }
+    State {
+        checked: v.get("checked").and_then(Value::as_i64).unwrap_or(0),
+        latest: s("latest"),
+        dismissed: s("dismissed"),
+        handed: s("handed"),
+        handed_at: v.get("handed_at").and_then(Value::as_i64).unwrap_or(0),
+    }
 }
 
 fn save_state(cfg: &Config, s: &State) {
-    let v = json!({ "v": 1, "checked": s.checked, "latest": s.latest, "dismissed": s.dismissed });
+    let v = json!({ "v": 1, "checked": s.checked, "latest": s.latest, "dismissed": s.dismissed, "handed": s.handed, "handed_at": s.handed_at });
     if fs::create_dir_all(&cfg.data_dir).is_err() {
         return;
     }
@@ -421,21 +438,83 @@ pub fn open_update(cfg: &Config, url: &str) -> bool {
     true
 }
 
-/// The program's own page on the site, where it is downloaded: `<site>/apps/<id>`.
+/// Where a program without the Hub is downloaded: `<site>/hub` (the Hub installs and updates the programs).
 pub fn download_page(cfg: &Config) -> String {
-    format!("{}/apps/{}", cfg.api_base, cfg.product)
+    format!("{}/hub", cfg.api_base)
 }
 
-/// The arguments [`hand_to_hub`] gives the Hub.
+/// The arguments [`hand_to_hub`] gives the Hub: `--background --restart <id>`.
 pub fn hub_args(cfg: &Config) -> Vec<String> {
-    vec![HUB_UPDATE_SWITCH.to_string(), cfg.product.clone()]
+    let mut a: Vec<String> = HUB_RESTART_ARGS.iter().map(|s| s.to_string()).collect();
+    a.push(cfg.product.clone());
+    a
 }
 
-/// «أعد التشغيل الآن», once the program has saved its open work: starts the Hub with
-/// `--update <id>` (detached) and returns `true`; the program then closes at once, and the Hub installs the update
-/// and opens the program again. `false` when the Hub is not there or did not start: the program stays open, and
-/// its download page has been opened instead.
+/// `Programs\Waraq\Apps\<id>`, where the Hub installs the program.
+pub fn hub_app_dir(cfg: &Config) -> Option<PathBuf> {
+    Some(cfg.programs_dir.as_ref()?.join("Apps").join(&cfg.product))
+}
+
+/// The version the Hub has staged (downloaded and checked) for this program, when it is newer than the installed
+/// one: `version` in `Programs\Waraq\Staged\<id>\stage.json` (written last, so it is complete when it is there)
+/// against `version` in `Apps\<id>\waraq-package.json` (or the running version when that file is missing).
+pub fn staged_update(cfg: &Config) -> Option<String> {
+    let programs = cfg.programs_dir.as_ref()?;
+    let stage = read_json(&programs.join("Staged").join(&cfg.product).join("stage.json"))?;
+    if let Some(p) = stage.get("product").and_then(Value::as_str)
+        && p != cfg.product
+    {
+        return None;
+    }
+    let staged = stage.get("version")?.as_str()?.trim().to_string();
+    parse_version(&staged)?;
+    let installed = hub_app_dir(cfg).as_deref().and_then(package_version).unwrap_or_else(|| cfg.current.clone());
+    (is_newer(&staged, &installed) && is_newer(&staged, &cfg.current)).then_some(staged)
+}
+
+/// At program start, before the window is made: when the Hub is installed and has staged a newer version, hands the
+/// program to the Hub ([`hand_to_hub`]) and returns `true`: the program then exits at once (it has no work open
+/// yet), and the Hub installs the update and opens the new version (about 5 s, Hub 0.1.28+). `false`: start
+/// normally. The same staged version is handed off at most once per [`START_HANDOFF_GUARD`], so a failed install
+/// (the Hub reopens the old version) never loops.
+pub fn restart_into_staged_update(cfg: &Config) -> bool {
+    restart_into_staged_update_at(cfg, unix_now(), spawn_hub)
+}
+
+/// [`restart_into_staged_update`] at `now`, with the Hub started by `start` (tests).
+pub fn restart_into_staged_update_at(cfg: &Config, now: i64, start: fn(&Config) -> bool) -> bool {
+    if !cfg.hub_installed() {
+        return false;
+    }
+    let Some(staged) = staged_update(cfg) else { return false };
+    let mut s = load_state(cfg);
+    if s.handed.as_deref() == Some(staged.as_str()) && (0..START_HANDOFF_GUARD.as_secs() as i64).contains(&(now - s.handed_at)) {
+        return false;
+    }
+    if !start(cfg) {
+        return false;
+    }
+    s.handed = Some(staged);
+    s.handed_at = now;
+    save_state(cfg, &s);
+    true
+}
+
+/// «أعد التشغيل الآن», once the program has saved its open work: starts `Waraq Hub.exe --background --restart <id>`
+/// (detached, not waited on) and returns `true`; the program then exits at once, and the Hub installs the update
+/// and opens the program again. `false` when the Hub is not there or did not start: the program stays open (without
+/// the Hub, [`download_page`] has been opened).
 pub fn hand_to_hub(cfg: &Config) -> bool {
+    if spawn_hub(cfg) {
+        return true;
+    }
+    if !cfg.hub_installed() {
+        open_target(&download_page(cfg));
+    }
+    false
+}
+
+fn spawn_hub(cfg: &Config) -> bool {
     let product_ok = !cfg.product.is_empty() && cfg.product.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'-');
     let started = product_ok
         && cfg.hub_exe().is_some_and(|exe| {
@@ -453,15 +532,15 @@ pub fn hand_to_hub(cfg: &Config) -> bool {
             cmd.stdin(std::process::Stdio::null()).stdout(std::process::Stdio::null()).stderr(std::process::Stdio::null());
             cmd.spawn().is_ok()
         });
-    if !started {
-        open_target(&download_page(cfg));
-    }
     started
 }
 
 /// One check, at `now` (unix seconds). Asks the site when the last good answer is older than the interval
 /// (or from the future), else uses the remembered one. Never fails: anything wrong means `None`.
 pub fn check_at(cfg: &Config, now: i64) -> Option<Notice> {
+    if cfg.hub_installed() {
+        return staged_notice(cfg);
+    }
     let mut s = load_state(cfg);
     let age = now - s.checked;
     if s.checked == 0 || age < 0 || age >= cfg.interval.as_secs() as i64 {
@@ -483,6 +562,17 @@ pub fn check_at(cfg: &Config, now: i64) -> Option<Notice> {
     Some(Notice { version: latest })
 }
 
+/// With the Hub: the staged version, unless «لاحقاً» was said to it. No network.
+pub fn staged_notice(cfg: &Config) -> Option<Notice> {
+    let staged = staged_update(cfg)?;
+    if let Some(d) = &load_state(cfg).dismissed
+        && !is_newer(&staged, d)
+    {
+        return None;
+    }
+    Some(Notice { version: staged })
+}
+
 /// [`check_at`] now.
 pub fn check(cfg: &Config) -> Option<Notice> {
     check_at(cfg, unix_now())
@@ -498,8 +588,8 @@ pub fn dismiss(cfg: &Config, version: &str) {
     save_state(cfg, &s);
 }
 
-/// «حدّث الآن» without a save-and-close (Help ▸ Check for Updates ▸ Download): opens the Hub (`waraq://hub`),
-/// which installs the update while the program is closed. Without the Hub, the program's download page.
+/// «حدّث الآن» without a save-and-close (Help ▸ Check for Updates ▸ Download): with the Hub, opens it
+/// (`waraq://hub`); without it, [`download_page`]. The bar itself never calls this while the Hub is installed.
 pub fn open_hub(cfg: &Config) {
     if cfg.hub_installed() {
         open_target("waraq://hub");

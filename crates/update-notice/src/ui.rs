@@ -76,6 +76,11 @@ impl UpdateBar {
         self
     }
 
+    /// The settings the bar checks with: the same ones serve [`crate::ask_now`] and [`crate::open_update`].
+    pub fn config(&self) -> &Config {
+        &self.cfg
+    }
+
     /// The newer version, while the bar is to be shown.
     pub fn notice(&self) -> Option<Notice> {
         if self.hidden {

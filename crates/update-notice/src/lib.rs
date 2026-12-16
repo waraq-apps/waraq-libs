@@ -330,9 +330,9 @@ fn platform() -> &'static str {
     }
 }
 
-/// The site's answer for this program: `Ok(Some(version))`, `Ok(None)` for `update: null`, `Err` for
+/// The site's answer for this program: `Ok(Some(update))`, `Ok(None)` for `update: null`, `Err` for
 /// anything that is not an answer (offline, timeout, HTTP error, not JSON, `ok` not true).
-fn ask_site(cfg: &Config) -> Result<Option<String>, ()> {
+fn ask_site(cfg: &Config) -> Result<Option<SiteUpdate>, ()> {
     if !valid_product(&cfg.product) || !base_allowed(&cfg.api_base) {
         return Err(());
     }
@@ -364,8 +364,49 @@ fn ask_site(cfg: &Config) -> Result<Option<String>, ()> {
     }
     match v.get("update") {
         None | Some(Value::Null) => Ok(None),
-        Some(u) => u.get("version").and_then(Value::as_str).map(str::trim).filter(|s| parse_version(s).is_some()).map(|s| Some(s.to_string())).ok_or(()),
+        Some(u) => {
+            let version = u.get("version").and_then(Value::as_str).map(str::trim).filter(|s| parse_version(s).is_some()).ok_or(())?;
+            let notes: String = u.get("notes").and_then(Value::as_str).unwrap_or("").chars().take(4000).collect();
+            Ok(Some(SiteUpdate { version: version.to_string(), notes }))
+        }
     }
+}
+
+/// A newer version the site offers, for a check the user asked for.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct SiteUpdate {
+    /// The version, as the site writes it (`0.20.4`).
+    pub version: String,
+    /// The release notes the site gave, capped; may be empty.
+    pub notes: String,
+}
+
+/// A check the user asked for (Help ▸ Check for Updates): asks the site now, whatever the daily rule says,
+/// and remembers the answer for the bar. `Ok(Some)` only for a version newer than the running one; `Err`
+/// with an English reason when the site gave no answer.
+pub fn ask_now(cfg: &Config) -> Result<Option<SiteUpdate>, String> {
+    let found = ask_site(cfg).map_err(|()| "waraqapps.com could not be reached".to_string())?;
+    let mut s = load_state(cfg);
+    s.latest = found.as_ref().map(|u| u.version.clone());
+    s.checked = unix_now();
+    save_state(cfg, &s);
+    Ok(found.filter(|u| is_newer(&u.version, &cfg.current)))
+}
+
+/// The page a found update points to (the site's home). An app hands it to [`open_update`] rather than to the
+/// browser, so the Hub opens when it is installed.
+pub fn update_page(cfg: &Config) -> String {
+    format!("{}/", cfg.api_base)
+}
+
+/// Opens `url` the way an update should: [`open_hub`] for [`update_page`], else nothing (`false`), so the
+/// app opens any other link itself.
+pub fn open_update(cfg: &Config, url: &str) -> bool {
+    if url != update_page(cfg) {
+        return false;
+    }
+    open_hub(cfg);
+    true
 }
 
 /// One check, at `now` (unix seconds). Asks the site when the last good answer is older than the interval
@@ -375,7 +416,7 @@ pub fn check_at(cfg: &Config, now: i64) -> Option<Notice> {
     let age = now - s.checked;
     if s.checked == 0 || age < 0 || age >= cfg.interval.as_secs() as i64 {
         if let Ok(latest) = ask_site(cfg) {
-            s.latest = latest;
+            s.latest = latest.map(|u| u.version);
             s.checked = now;
             save_state(cfg, &s);
         }
@@ -413,7 +454,7 @@ pub fn open_hub(cfg: &Config) {
     if cfg.hub_installed() {
         open_target("waraq://hub");
     } else {
-        open_target(&format!("{}/", cfg.api_base));
+        open_target(&update_page(cfg));
     }
 }
 

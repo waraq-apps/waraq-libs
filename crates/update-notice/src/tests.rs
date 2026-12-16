@@ -202,6 +202,31 @@ fn newer_version_gives_a_notice_and_sends_the_version() {
 }
 
 #[test]
+fn a_check_the_user_asks_for_asks_now_and_feeds_the_bar() {
+    let d = temp_dir("ask-now");
+    let s = site(vec![("write", upd("0.20.4"))], &[], false);
+    let c = cfg(&d, &s.base, "write", "0.20.3");
+    // Asked twice in a row: the daily rule does not hold back a check the user asked for.
+    assert_eq!(ask_now(&c).unwrap().map(|u| u.version), Some("0.20.4".into()));
+    assert_eq!(ask_now(&c).unwrap().map(|u| u.version), Some("0.20.4".into()));
+    assert_eq!(s.seen.lock().unwrap().len(), 2);
+    // The bar now knows the answer without asking again.
+    assert_eq!(check_at(&c, unix_now()), Some(Notice { version: "0.20.4".into() }));
+    assert_eq!(s.seen.lock().unwrap().len(), 2);
+    // Up to date: no update; offline: a reason.
+    assert_eq!(ask_now(&cfg(&d, &s.base, "write", "0.20.4")).unwrap(), None);
+    let port = TcpListener::bind("127.0.0.1:0").unwrap().local_addr().unwrap().port();
+    assert!(ask_now(&cfg(&temp_dir("ask-now-off"), &format!("http://127.0.0.1:{port}"), "write", "0.20.3")).is_err());
+}
+
+#[test]
+fn the_update_page_opens_through_open_update_only() {
+    let c = cfg(&temp_dir("page"), DEFAULT_BASE, "write", "0.20.3");
+    assert_eq!(update_page(&c), format!("{DEFAULT_BASE}/"));
+    assert!(!open_update(&c, "https://example.com/"), "any other link is the app's to open");
+}
+
+#[test]
 fn same_version_gives_nothing() {
     let d = temp_dir("same");
     let s = site(vec![("write", upd("0.20.4"))], &[], false);

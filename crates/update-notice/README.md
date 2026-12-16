@@ -47,3 +47,19 @@ The Rust programs use this bar instead: same words, inside the window, no native
 `cargo test -p waraq-update-notice`: version order, the token choice, a mock site on 127.0.0.1 (update,
 `null`, owner-only, offline, timeout, bad answer, once a day, «لاحقاً») and the bar's buttons.
 Pictures: `cargo test -p waraq-update-notice --test pictures -- --ignored` with `WARAQ_SNAPSHOT_DIR`.
+
+## With `waraq_update::updater::Updater` (WriteWaraq, SheetsWaraq, SlidesWaraq)
+
+These apps already have the suite's `Updater` (Help ▸ Check for Updates, the self-update worker). It used to ask
+GitHub. Now:
+
+- **Start-up:** the app does not call `Updater::check_at_start`; the `UpdateBar` checks in the background
+  (once a day) and shows the bar.
+- **Help ▸ Check for Updates:** the `Updater` keeps its dialog, but its source is the site:
+  `Updater::with_source(..)` with a closure that calls `waraq_update_notice::ask_now(bar.config())` and turns
+  the `SiteUpdate` into a `Release` (tag `v<version>`, `html_url = update_page(cfg)`, no assets: the program
+  never downloads the site's files itself; the Hub installs them).
+- **Download / Update now in that dialog** gives `Action::OpenUrl(update_page)`: the app passes the URL to
+  `open_update(cfg, &url)` first, which opens `waraq://hub` (or the site without the Hub).
+
+One source (waraqapps.com with the Hub's identity), one installer (the Hub), no GitHub calls and no rate limit.

@@ -113,8 +113,9 @@ pub fn is_newer(latest: &Version, installed: &Version) -> bool {
 }
 
 /// The pre-release labels the suite publishes, which sort against releases as semver says
-/// (`0.17.0-rc.2` is before `0.17.0`).
-const RELEASE_CHANNELS: [&str; 4] = ["alpha", "beta", "rc", "nightly"];
+/// (`0.17.0-rc.2` is before `0.17.0`). `waraq` numbers Waraq's own releases of one upstream version
+/// (`0.19.0-waraq.6`, then `0.19.0-waraq.7`).
+const RELEASE_CHANNELS: [&str; 5] = ["alpha", "beta", "rc", "nightly", "waraq"];
 
 /// Whether `v` is a build made from source rather than a published release: it has a pre-release
 /// label the suite never publishes (`0.17.0-integration.20261029.f5b3f123`, `0.18.0-dev`).

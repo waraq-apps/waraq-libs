@@ -213,6 +213,21 @@ mod offer_tests {
         assert_eq!(offered_from(PRERELEASES, "0.1.0-integration.20261120.a20dfd16"), None);
     }
 
+    #[trial]
+    fn a_waraq_release_is_offered_the_next_one() {
+        let list = |tags: &[&str]| {
+            let releases: Vec<String> =
+                tags.iter().map(|tag| format!(r#"{{"tag_name":"{tag}","prerelease":true,"draft":false,"assets":[]}}"#)).collect();
+            format!("[{}]", releases.join(","))
+        };
+        let next = list(&["v0.19.0-waraq.7", "v0.19.0-waraq.6"]);
+        assert_eq!(offered_from(&next, "0.19.0-waraq.6"), Some("v0.19.0-waraq.7".into()));
+        assert_eq!(offered_from(&next, "0.19.0-waraq.7"), None);
+        // The number is compared as a number: 10 comes after 9.
+        let tenth = list(&["v0.19.0-waraq.10", "v0.19.0-waraq.9"]);
+        assert_eq!(offered_from(&tenth, "0.19.0-waraq.9"), Some("v0.19.0-waraq.10".into()));
+    }
+
     /// The pre-release precedence examples of Semantic Versioning 2.0.0, section 11
     /// (<https://semver.org/#spec-item-11>):
     /// `1.0.0-alpha < 1.0.0-alpha.1 < 1.0.0-alpha.beta < 1.0.0-beta < 1.0.0-beta.2 < 1.0.0-beta.11 < 1.0.0-rc.1 < 1.0.0`.

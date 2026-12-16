@@ -453,6 +453,8 @@ fn the_hubs_check_answer_is_read_from_its_files() {
     assert_eq!(hub_check_result(&c, 1_000), Some(HubCheck::Current));
     write(&dir, "check.json", json!({ "product": "write", "finished": 1_002, "result": "error", "message": "offline" }));
     assert_eq!(hub_check_result(&c, 1_000), Some(HubCheck::Failed));
+    write(&dir, "check.json", json!({ "product": "write", "finished": 1_002, "result": "installed", "version": "0.20.6" }));
+    assert_eq!(hub_check_result(&c, 1_000), Some(HubCheck::Current));
     write(&dir, "check.json", json!({ "product": "sheets", "finished": 1_002, "result": "current" }));
     assert_eq!(hub_check_result(&c, 1_000), None, "another program's answer");
     stage(&programs, "write", "0.20.6");

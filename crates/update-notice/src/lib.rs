@@ -572,8 +572,9 @@ pub fn hub_check_result(cfg: &Config, since: i64) -> Option<HubCheck> {
     }
     Some(match c.get("result").and_then(Value::as_str) {
         Some("current") => HubCheck::Current,
-        // "staged" without a newer stage.json (it was installed meanwhile): nothing newer to install.
-        Some("staged") => HubCheck::Current,
+        // "staged" without a newer stage.json, or "installed" (the program had closed and the Hub installed the
+        // update directly): nothing newer to install.
+        Some("staged" | "installed") => HubCheck::Current,
         _ => HubCheck::Failed,
     })
 }

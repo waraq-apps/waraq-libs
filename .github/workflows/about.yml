@@ -1,0 +1,36 @@
+name: About dialog
+
+on:
+  push:
+    paths: ["crates/about-dialog/**", ".github/workflows/about.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Swatinem/rust-cache@v2
+      - name: Tests and pictures
+        env:
+          WARAQ_SNAPSHOT_DIR: ${{ github.workspace }}/about-pictures
+        run: cargo test -p waraq-about
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: about-pictures
+          path: about-pictures
+          retention-days: 7
+      - name: Lockfile with the new crate
+        if: always()
+        run: git diff -- Cargo.lock > lock.patch
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lock
+          path: lock.patch
+          retention-days: 7

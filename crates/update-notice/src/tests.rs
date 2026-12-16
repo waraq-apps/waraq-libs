@@ -237,7 +237,7 @@ fn the_bar_asks_nothing_before_the_first_frame() {
     thread::sleep(crate::ui::AFTER_FIRST_FRAME + Duration::from_millis(1000));
     assert!(s.seen.lock().unwrap().is_empty(), "no request before the first frame");
     assert_eq!(bar.notice(), None);
-    let _ = ctx.run_ui(egui::RawInput::default(), |_| {});
+    ctx.run_ui(egui::RawInput::default(), |_| {}).textures_delta.clear();
     let t0 = std::time::Instant::now();
     while bar.notice().is_none() && t0.elapsed() < Duration::from_secs(10) {
         thread::sleep(Duration::from_millis(50));

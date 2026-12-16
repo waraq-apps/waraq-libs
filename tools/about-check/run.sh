@@ -16,7 +16,8 @@ sed -e 's/^version.workspace.*/version = "0.0.0"/' -e 's/^edition.workspace.*/ed
   echo
   echo '[patch.crates-io]'
   # The app's forks: every egui-family and winit entry of this repository, egui moved to <rev>.
-  grep -E '^(ecolor|emath|epaint|epaint_default_fonts|egui|egui-winit|egui-wgpu|egui_glow|egui_kittest|eframe|winit) *=' "$root/Cargo.toml" |
+  sed -n '/^\[patch\.crates-io\]/,/^\[profile/p' "$root/Cargo.toml" |
+    grep -E '^(ecolor|emath|epaint|epaint_default_fonts|egui|egui-winit|egui-wgpu|egui_glow|egui_kittest|eframe|winit) *=' |
     sed -E "/storytold\/egui/s/rev = \"[0-9a-f]+\"/rev = \"$rev\"/"
 } >>"$work/Cargo.toml"
 cp "$root/Cargo.lock" "$work/Cargo.lock"

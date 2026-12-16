@@ -44,6 +44,14 @@ Product ids are the site's: `write`, `sheets`, `slides`, `pdf`, …
 - **No Hub:** the site is asked once a day: «يتوفر إصدار جديد X» · **«حدّث الآن»** · «لاحقاً»; «حدّث الآن» opens
   `https://waraqapps.com/hub` (`download_page`).
 - «لاحقاً» hides the bar until a later version.
+- **Help ▸ Check for Updates with the Hub** (Hub 0.1.29+): call `bar.check_now(ctx)`. It returns `true` and runs
+  `Waraq Hub.exe --background --check <id>` in the background. The Hub asks the site now and stages a newer version.
+  The bar shows «جارٍ البحث عن تحديث…», then the «التحديث جاهز» bar (a newer `stage.json`) or «لديك أحدث نسخة» with
+  «حسناً» (`Staged\<id>\check.json`, result `current`/`installed`). «تعذّر البحث عن تحديث الآن» covers an error or
+  3 minutes without an answer. A Hub older than 0.1.29 gives «حدّث مركز ورق ليبحث عن التحديثات». Without the Hub,
+  `check_now` returns `false` and the app runs its own check (`Updater` + `ask_now`) as before.
+  A program drawing the bar itself reads `bar.status()` and `status_words(lang, &status)`, and sends
+  `bar.act(BarAction::Dismiss)` for «حسناً».
 
 ```rust
 // main, before the window:

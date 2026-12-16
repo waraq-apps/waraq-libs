@@ -429,7 +429,7 @@ impl Reports {
         ui.with_layout(Layout::top_down(Align::Center), |ui| {
             ui.label(rich(w.entry, 16.0, Weight::SemiBold, t.color.ink));
         });
-        ui.with_layout(lang.row_layout(Align::Center), |ui| {
+        row(ui, lang, |ui| {
             for (tab, name) in [Tab::Send, Tab::Mine, Tab::Fixes].into_iter().zip(w.tabs) {
                 let ink = if self.tab == tab { t.color.blue } else { t.color.mute };
                 if ui.selectable_label(self.tab == tab, rich(name, 13.0, Weight::SemiBold, ink)).clicked() {
@@ -472,13 +472,13 @@ impl Reports {
         }
         let busy = sending == Sending::Busy;
         ui.add_enabled_ui(!busy, |ui| {
-            ui.with_layout(lang.row_layout(Align::Center), |ui| {
+            row(ui, lang, |ui| {
                 for (kind, name) in Kind::ALL.into_iter().zip(w.kinds) {
                     ui.radio_value(&mut self.kind, kind, name);
                 }
             });
             ui.add(TextEdit::multiline(&mut self.text).hint_text(w.hint).desired_rows(6).desired_width(f32::INFINITY).char_limit(LONGEST));
-            ui.with_layout(lang.row_layout(Align::Center), |ui| match &self.shot {
+            row(ui, lang, |ui| match &self.shot {
                 None => {
                     if widgets::quiet_button(ui, w.attach).clicked() {
                         self.capture = Capture::Hiding(HIDE_FRAMES);
@@ -532,7 +532,7 @@ impl Reports {
         for report in &mine.items {
             card(ui, |ui| {
                 let t = Tokens::of(ui);
-                ui.with_layout(lang.row_layout(Align::Center), |ui| {
+                row(ui, lang, |ui| {
                     chip(ui, &status_line(lang, report), report.status);
                     let kind = w.kinds[Kind::ALL.iter().position(|k| *k == report.kind).unwrap_or(1)];
                     let line = format!("{} · {kind} · {}", ltr(&format!("#{}", report.id)), ltr(&report.date));
@@ -605,6 +605,13 @@ fn message(lang: Lang, error: &Error) -> &'static str {
         Error::Offline => w.offline,
         Error::Refused(_) => w.refused,
     }
+}
+
+/// One line in the reading direction, as tall as its content. (`with_layout` with a centred row takes all the
+/// height there is.)
+fn row(ui: &mut Ui, lang: Lang, add: impl FnOnce(&mut Ui)) {
+    let size = Vec2::new(ui.available_width(), ui.spacing().interact_size.y);
+    ui.allocate_ui_with_layout(size, lang.row_layout(Align::Center), add);
 }
 
 fn note(ui: &mut Ui, text: &str) {

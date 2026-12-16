@@ -87,6 +87,10 @@ fn the_button_opens_three_tabs() {
             h.get_by_label(w.entry).click();
             h.run_steps(4);
             assert!(h.state().panel.as_ref().unwrap().is_open());
+            // Everything is on the screen: rows are as tall as their content.
+            let close = h.get_by_label(w.close).rect();
+            let title = h.get_by_label(w.tabs[0]).rect();
+            assert!(title.top() > 0.0 && close.bottom() < 640.0 && title.height() < 60.0, "{title:?} {close:?}");
             h.get_by_label(w.send);
             save(&mut h, &format!("reports-{tag}-{theme}-send"));
             h.get_by_label(w.tabs[1]).click();
@@ -119,6 +123,7 @@ fn the_number_is_shown_after_sending_and_close_clears_it() {
     h.run_steps(4);
     h.get_by_label(words(Lang::Ar).entry).click();
     h.run_steps(4);
+    assert!(h.state().panel.as_ref().unwrap().is_open());
     h.get_by_label(words(Lang::Ar).send);
 }
 

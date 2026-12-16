@@ -11,7 +11,7 @@ use waraq_egui_kit::theme;
 const INFO: AboutInfo<'static> = AboutInfo {
     name_ar: "مستندات ورق",
     name_en: "WriteWaraq",
-    version: "0.20.5",
+    version: "0.19.0-waraq.7",
     line_ar: "معالج النصوص",
     line_en: "Word processor",
     mark: None,

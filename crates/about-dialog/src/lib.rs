@@ -156,7 +156,7 @@ fn front_page(ui: &mut Ui, info: &AboutInfo<'_>, lang: Lang) -> Action {
         }
         let name = lang.pick(info.name_en, info.name_ar);
         ui.label(rich(name, t.data.text_style["Heading"].size, Weight::SemiBold, t.color.ink));
-        ui.label(rich(format!("{} {}", w.version, info.version), 12.0, Weight::Regular, t.color.mute));
+        ui.label(rich(version_line(w.version, info.version), 12.0, Weight::Regular, t.color.mute));
         ui.label(rich(lang.pick(info.line_en, info.line_ar), 14.0, Weight::Regular, t.color.ink));
         ui.hyperlink_to(rich("waraqapps.com", 13.0, Weight::Regular, t.color.blue), SITE_URL);
         if widgets::quiet_button(ui, w.licences).clicked() {
@@ -190,4 +190,37 @@ fn licences_page(ui: &mut Ui, info: &AboutInfo<'_>, lang: Lang) -> Action {
         }
     });
     action
+}
+
+/// «الإصدار 0.20.5»: the version goes in as its own left-to-right isolate, so one such as
+/// `0.19.0-waraq.7` stays in one piece after an Arabic word.
+fn version_line(word: &str, version: &str) -> String {
+    format!("{word} \u{2066}{version}\u{2069}")
+}
+
+#[cfg(test)]
+mod version_line_tests {
+    /// The characters of `text` as they stand on screen, left to right.
+    fn on_screen(text: &str) -> String {
+        let ctx = egui::Context::default();
+        let mut shown = String::new();
+        let mut out = ctx.run_ui(egui::RawInput::default(), |ui| {
+            let galley = ui.painter().layout_no_wrap(text.to_string(), egui::FontId::proportional(14.0), egui::Color32::WHITE);
+            let mut glyphs: Vec<_> = galley.rows.iter().flat_map(|row| row.glyphs.iter()).collect();
+            glyphs.sort_by(|a, b| a.pos.x.total_cmp(&b.pos.x));
+            shown = glyphs.iter().map(|g| g.chr).filter(|c| !matches!(c, '\u{2066}' | '\u{2069}')).collect();
+        });
+        out.textures_delta.clear();
+        shown
+    }
+
+    #[test]
+    fn a_waraq_version_stays_whole_after_the_arabic_word() {
+        for version in ["0.20.5", "0.19.0-waraq.7", "0.25.4 (a1b2c3d)"] {
+            let shown = on_screen(&super::version_line("الإصدار", version));
+            // Read right to left: the word first (rightmost), then the version, itself left to right.
+            assert!(shown.starts_with(version), "{version}: {shown:?}");
+            assert!(on_screen(&super::version_line("Version", version)).starts_with("Version "), "{version}");
+        }
+    }
 }

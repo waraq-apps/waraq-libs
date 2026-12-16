@@ -47,6 +47,13 @@ pub const HUB_EXE: &str = "Waraq Hub.exe";
 /// just restarts when nothing is staged) and opens the program again. Older Hubs ignore `--restart`: they still
 /// install a staged update once the program is closed, but do not reopen it.
 pub const HUB_RESTART_ARGS: [&str; 2] = ["--background", "--restart"];
+/// Help ▸ Check for Updates with the Hub (Hub 0.1.29+): `Waraq Hub.exe --background --check <id>`. The Hub asks the
+/// site now, stages a newer version, and writes `Staged\<id>\check.json` with the result.
+pub const HUB_CHECK_ARGS: [&str; 2] = ["--background", "--check"];
+/// The first Hub with `--check`.
+pub const HUB_CHECK_SINCE: &str = "0.1.29";
+/// How long a Help check waits for the Hub's answer.
+pub const HUB_CHECK_TIMEOUT: Duration = Duration::from_secs(3 * 60);
 /// After a hand-off at start, the same staged version is not handed off again for this long (a failed install
 /// reopens the old version; this keeps that from becoming a loop).
 pub const START_HANDOFF_GUARD: Duration = Duration::from_secs(30 * 60);
@@ -514,12 +521,92 @@ pub fn hand_to_hub(cfg: &Config) -> bool {
     false
 }
 
+/// The Hub's version: `version` in `Hub\waraq-package.json`.
+pub fn hub_version(cfg: &Config) -> Option<String> {
+    cfg.hub_exe()?.parent().and_then(package_version)
+}
+
+/// What the Hub found for a Help check.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum HubCheck {
+    /// A newer version is staged: the «التحديث جاهز» bar.
+    Staged(String),
+    /// «لديك أحدث نسخة».
+    Current,
+    /// The Hub could not check (offline, a failed download) or did not answer in time.
+    Failed,
+    /// The Hub is older than [`HUB_CHECK_SINCE`] and cannot check on request.
+    OldHub,
+    /// No Hub: the app uses its own check ([`ask_now`]).
+    NoHub,
+}
+
+/// Help ▸ Check for Updates with the Hub: starts `Waraq Hub.exe --background --check <id>` and returns the time it
+/// was started (unix seconds) to hand to [`hub_check_result`]; `Err` with what to say when it cannot start.
+pub fn start_hub_check(cfg: &Config) -> Result<i64, HubCheck> {
+    if !cfg.hub_installed() {
+        return Err(HubCheck::NoHub);
+    }
+    if hub_version(cfg).is_some_and(|v| is_newer(HUB_CHECK_SINCE, &v)) {
+        return Err(HubCheck::OldHub);
+    }
+    let mut args: Vec<String> = HUB_CHECK_ARGS.iter().map(|s| s.to_string()).collect();
+    args.push(cfg.product.clone());
+    let now = unix_now();
+    if spawn_hub_with(cfg, &args) { Ok(now) } else { Err(HubCheck::Failed) }
+}
+
+/// The Hub's answer to a check started at `since`, once there is one: a newer staged version, or
+/// `Staged\<id>\check.json` written at or after `since` (less 5 s of clock slack).
+pub fn hub_check_result(cfg: &Config, since: i64) -> Option<HubCheck> {
+    if let Some(v) = staged_update(cfg) {
+        return Some(HubCheck::Staged(v));
+    }
+    let dir = cfg.programs_dir.as_ref()?.join("Staged").join(&cfg.product);
+    let c = read_json(&dir.join("check.json"))?;
+    if c.get("product").and_then(Value::as_str).is_some_and(|p| p != cfg.product) {
+        return None;
+    }
+    if c.get("finished").and_then(Value::as_i64).unwrap_or(0) < since - 5 {
+        return None;
+    }
+    Some(match c.get("result").and_then(Value::as_str) {
+        Some("current") => HubCheck::Current,
+        // "staged" without a newer stage.json (it was installed meanwhile): nothing newer to install.
+        Some("staged") => HubCheck::Current,
+        _ => HubCheck::Failed,
+    })
+}
+
+/// [`start_hub_check`], then waits (on the caller's thread; never the window's) up to `timeout` for
+/// [`hub_check_result`], looking every second.
+pub fn check_with_hub(cfg: &Config, timeout: Duration) -> HubCheck {
+    let since = match start_hub_check(cfg) {
+        Ok(t) => t,
+        Err(e) => return e,
+    };
+    let end = std::time::Instant::now() + timeout;
+    loop {
+        if let Some(r) = hub_check_result(cfg, since) {
+            return r;
+        }
+        if std::time::Instant::now() >= end {
+            return HubCheck::Failed;
+        }
+        std::thread::sleep(Duration::from_secs(1));
+    }
+}
+
 fn spawn_hub(cfg: &Config) -> bool {
+    spawn_hub_with(cfg, &hub_args(cfg))
+}
+
+fn spawn_hub_with(cfg: &Config, args: &[String]) -> bool {
     let product_ok = !cfg.product.is_empty() && cfg.product.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'-');
     let started = product_ok
         && cfg.hub_exe().is_some_and(|exe| {
             let mut cmd = std::process::Command::new(&exe);
-            cmd.args(hub_args(cfg));
+            cmd.args(args);
             if let Some(dir) = exe.parent() {
                 cmd.current_dir(dir);
             }

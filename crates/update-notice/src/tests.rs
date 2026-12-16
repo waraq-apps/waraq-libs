@@ -433,6 +433,32 @@ fn at_start_a_staged_update_is_handed_to_the_hub_once() {
     assert_eq!(*STARTS.lock().unwrap() - before, 3);
 }
 
+/// Help ▸ Check for Updates through the Hub: its answer is a newer stage.json, or a fresh check.json.
+#[test]
+fn the_hubs_check_answer_is_read_from_its_files() {
+    let d = temp_dir("hub-check");
+    let mut c = cfg(&d, DEFAULT_BASE, "write", "0.20.5");
+    assert_eq!(start_hub_check(&c), Err(HubCheck::NoHub));
+    let programs = hub_setup(&d, "write", "0.20.5");
+    c.programs_dir = Some(programs.clone());
+    write(&programs.join("Hub"), "waraq-package.json", json!({ "version": "0.1.28" }));
+    assert_eq!(hub_version(&c).as_deref(), Some("0.1.28"));
+    assert_eq!(start_hub_check(&c), Err(HubCheck::OldHub), "--check arrives in 0.1.29");
+    let dir = programs.join("Staged").join("write");
+    fs::create_dir_all(&dir).unwrap();
+    assert_eq!(hub_check_result(&c, 1_000), None, "no answer yet");
+    write(&dir, "check.json", json!({ "product": "write", "requested": 900, "finished": 900, "result": "current", "version": null }));
+    assert_eq!(hub_check_result(&c, 1_000), None, "an answer to an earlier check");
+    write(&dir, "check.json", json!({ "product": "write", "requested": 1_000, "finished": 1_002, "result": "current", "version": null }));
+    assert_eq!(hub_check_result(&c, 1_000), Some(HubCheck::Current));
+    write(&dir, "check.json", json!({ "product": "write", "finished": 1_002, "result": "error", "message": "offline" }));
+    assert_eq!(hub_check_result(&c, 1_000), Some(HubCheck::Failed));
+    write(&dir, "check.json", json!({ "product": "sheets", "finished": 1_002, "result": "current" }));
+    assert_eq!(hub_check_result(&c, 1_000), None, "another program's answer");
+    stage(&programs, "write", "0.20.6");
+    assert_eq!(hub_check_result(&c, 1_000), Some(HubCheck::Staged("0.20.6".into())));
+}
+
 /// The hand-off starts the Hub's exe (here a stand-in that exits at once) and reports it, so the program closes.
 #[cfg(windows)]
 #[test]
@@ -569,6 +595,42 @@ mod bar {
         assert_eq!(*OPENED.lock().unwrap(), 0, "no web page, no Hub window: the program saves and hands over");
         assert!(h.query_by_label("لاحقاً").is_some(), "the bar stays until the program closes");
         assert_eq!(load_state(&c).dismissed, None);
+    }
+
+    /// The Help check's messages: «جارٍ البحث عن تحديث…» has no button; «لديك أحدث نسخة» goes with «حسناً».
+    #[test]
+    fn help_check_messages_show_and_go() {
+        let d = temp_dir("bar-status");
+        let mut bar = UpdateBar::with_notice(cfg(&d, DEFAULT_BASE, "write", "0.20.5"), None).with_hub(true);
+        assert!(!bar.visible());
+        bar.set_status(crate::ui::CheckStatus::Checking);
+        let shared = Arc::new(Mutex::new(bar));
+        let b2 = shared.clone();
+        let out: Arc<Mutex<Vec<BarAction>>> = Arc::default();
+        let o2 = out.clone();
+        let mut h = Harness::builder().with_size(egui::vec2(900.0, 160.0)).with_context_setup(|ctx| waraq_egui_kit::fonts::install(ctx, Lang::Ar)).build_ui(move |ui| {
+            let a = b2.lock().unwrap().show_inline(ui, Lang::Ar);
+            o2.lock().unwrap().push(a);
+        });
+        h.run();
+        assert!(h.query_by_label("جارٍ البحث عن تحديث…").is_some());
+        assert!(h.query_by_label("حسناً").is_none());
+        shared.lock().unwrap().set_status(crate::ui::CheckStatus::UpToDate);
+        h.run();
+        assert!(h.query_by_label("لديك أحدث نسخة").is_some());
+        h.get_by_label("حسناً").click();
+        h.run();
+        assert!(out.lock().unwrap().contains(&BarAction::Dismiss));
+        assert!(!shared.lock().unwrap().visible());
+    }
+
+    /// Without the Hub, Help's check is the app's own.
+    #[test]
+    fn without_the_hub_check_now_is_the_apps() {
+        let d = temp_dir("bar-nohub-check");
+        let mut bar = UpdateBar::with_notice(cfg(&d, DEFAULT_BASE, "write", "0.20.5"), None).with_hub(false);
+        assert!(!bar.check_now(&egui::Context::default()));
+        assert_eq!(bar.status(), crate::ui::CheckStatus::Idle);
     }
 
     /// With the Hub, a program that still sends UpdateNow does not open the Hub or the site.

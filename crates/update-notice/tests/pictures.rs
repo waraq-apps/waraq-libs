@@ -10,15 +10,21 @@ use egui_kittest::Harness;
 use waraq_egui_kit::theme;
 use waraq_update_notice::{
     Config, Notice,
-    ui::{Lang, UpdateBar},
+    ui::{CheckStatus, Lang, UpdateBar},
 };
 
 fn render(name: &str, dark: bool, lang: Lang, hub: bool) {
+    render_with(name, dark, lang, hub, CheckStatus::Idle);
+}
+
+fn render_with(name: &str, dark: bool, lang: Lang, hub: bool, status: CheckStatus) {
     let dir = std::env::var_os("WARAQ_SNAPSHOT_DIR").map(PathBuf::from).unwrap_or_else(|| PathBuf::from("target/snapshots"));
     std::fs::create_dir_all(&dir).unwrap();
     let mut cfg = Config::new("write", "0.20.3");
     cfg.data_dir = std::env::temp_dir().join("waraq-update-notice-pictures");
-    let mut bar = UpdateBar::with_notice(cfg, Some(Notice { version: "0.20.4".into() })).with_hub(hub);
+    let notice = (status == CheckStatus::Idle).then(|| Notice { version: "0.20.4".into() });
+    let mut bar = UpdateBar::with_notice(cfg, notice).with_hub(hub);
+    bar.set_status(status);
     let mut h = Harness::builder()
         .with_size(vec2(960.0, 220.0))
         .with_pixels_per_point(1.0)
@@ -52,4 +58,7 @@ fn bar_pictures() {
     render("update-bar-hub-ar-light", false, Lang::Ar, true);
     render("update-bar-hub-ar-dark", true, Lang::Ar, true);
     render("update-bar-hub-en-light", false, Lang::En, true);
+    render_with("update-bar-checking-ar-light", false, Lang::Ar, true, CheckStatus::Checking);
+    render_with("update-bar-latest-ar-light", false, Lang::Ar, true, CheckStatus::UpToDate);
+    render_with("update-bar-latest-ar-dark", true, Lang::Ar, true, CheckStatus::UpToDate);
 }

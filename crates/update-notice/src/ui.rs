@@ -28,6 +28,35 @@ pub enum BarAction {
     Restart,
     /// «لاحقاً»: hidden until a later version.
     Later,
+    /// «حسناً» under a Help-check message («لديك أحدث نسخة» …): the message goes.
+    Dismiss,
+}
+
+/// Where a Help ▸ Check for Updates through the Hub stands ([`UpdateBar::check_now`]).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum CheckStatus {
+    /// No message.
+    Idle,
+    /// «جارٍ البحث عن تحديث…»
+    Checking,
+    /// «لديك أحدث نسخة»
+    UpToDate,
+    /// «تعذّر البحث عن تحديث الآن»
+    Failed,
+    /// «حدّث مركز ورق ليبحث عن التحديثات» (a Hub older than 0.1.29)
+    OldHub,
+}
+
+/// The words of a Help-check message, and its «حسناً» (none while it is searching).
+pub fn status_words(lang: Lang, status: &CheckStatus) -> Option<(&'static str, Option<&'static str>)> {
+    let ok = Some(lang.pick("OK", "حسناً"));
+    match status {
+        CheckStatus::Idle => None,
+        CheckStatus::Checking => Some((lang.pick("Checking for an update…", "جارٍ البحث عن تحديث…"), None)),
+        CheckStatus::UpToDate => Some((lang.pick("You have the latest version", "لديك أحدث نسخة"), ok)),
+        CheckStatus::Failed => Some((lang.pick("Could not check for an update now", "تعذّر البحث عن تحديث الآن"), ok)),
+        CheckStatus::OldHub => Some((lang.pick("Update Waraq Hub to check for updates", "حدّث مركز ورق ليبحث عن التحديثات"), ok)),
+    }
 }
 
 /// The bar's words without the Hub: the message, «حدّث الآن», «لاحقاً».
@@ -53,6 +82,7 @@ pub struct UpdateBar {
     hidden: bool,
     hub: bool,
     open: fn(&Config),
+    status: Arc<Mutex<CheckStatus>>,
 }
 
 /// With the Hub, how often the bar looks for a newly staged update while the program is open.
@@ -103,7 +133,7 @@ impl UpdateBar {
             }
         });
         let hub = cfg.hub_installed();
-        UpdateBar { cfg, slot, hidden: false, hub, open: crate::open_hub }
+        UpdateBar { cfg, slot, hidden: false, hub, open: crate::open_hub, status: Arc::new(Mutex::new(CheckStatus::Idle)) }
     }
 
     /// [`UpdateBar::start`] with [`Config::new`].
@@ -114,7 +144,7 @@ impl UpdateBar {
     /// A bar that already knows the answer (pictures and tests); nothing is asked.
     pub fn with_notice(cfg: Config, notice: Option<Notice>) -> UpdateBar {
         let hub = cfg.hub_installed();
-        UpdateBar { cfg, slot: Arc::new(Mutex::new(notice)), hidden: false, hub, open: crate::open_hub }
+        UpdateBar { cfg, slot: Arc::new(Mutex::new(notice)), hidden: false, hub, open: crate::open_hub, status: Arc::new(Mutex::new(CheckStatus::Idle)) }
     }
 
     /// Sets whether the bar offers the Hub's restart (pictures and tests; [`UpdateBar::start`] looks for the Hub).
@@ -138,6 +168,52 @@ impl UpdateBar {
     /// What the first button means: [`BarAction::Restart`] with the Hub, [`BarAction::UpdateNow`] without it.
     pub fn primary_action(&self) -> BarAction {
         if self.hub { BarAction::Restart } else { BarAction::UpdateNow }
+    }
+
+    /// Help ▸ Check for Updates. With the Hub: returns `true`, asks the Hub to check now (in the background, never
+    /// blocking the window) and shows «جارٍ البحث عن تحديث…», then the «التحديث جاهز» bar or «لديك أحدث نسخة».
+    /// Without the Hub: returns `false` and does nothing; the app runs its own check ([`crate::ask_now`]).
+    pub fn check_now(&mut self, ctx: &egui::Context) -> bool {
+        if !self.hub {
+            return false;
+        }
+        if self.status() == CheckStatus::Checking {
+            return true;
+        }
+        self.set_status(CheckStatus::Checking);
+        self.hidden = false;
+        let (c, slot, status, ctx) = (self.cfg.clone(), self.slot.clone(), self.status.clone(), ctx.clone());
+        let _ = std::thread::Builder::new().name("waraq-update-hub-check".into()).spawn(move || {
+            let found = crate::check_with_hub(&c, crate::HUB_CHECK_TIMEOUT);
+            let next = match found {
+                crate::HubCheck::Staged(version) => {
+                    if let Ok(mut g) = slot.lock() {
+                        *g = Some(Notice { version });
+                    }
+                    CheckStatus::Idle
+                }
+                crate::HubCheck::Current => CheckStatus::UpToDate,
+                crate::HubCheck::OldHub => CheckStatus::OldHub,
+                crate::HubCheck::Failed | crate::HubCheck::NoHub => CheckStatus::Failed,
+            };
+            if let Ok(mut g) = status.lock() {
+                *g = next;
+            }
+            ctx.request_repaint();
+        });
+        true
+    }
+
+    /// Where a Help check stands.
+    pub fn status(&self) -> CheckStatus {
+        self.status.lock().map(|g| g.clone()).unwrap_or(CheckStatus::Idle)
+    }
+
+    /// Sets the Help-check message (pictures and tests).
+    pub fn set_status(&mut self, s: CheckStatus) {
+        if let Ok(mut g) = self.status.lock() {
+            *g = s;
+        }
     }
 
     /// Hides the bar for this run (after a restart was handed to the Hub, for instance).
@@ -168,23 +244,56 @@ impl UpdateBar {
     /// Draws the bar as a thin panel at the top of `ui`, when there is a newer version. Call it before the
     /// central panel.
     pub fn show(&mut self, ui: &mut Ui, lang: Lang) -> BarAction {
-        let Some(n) = self.notice() else { return BarAction::None };
+        if !self.visible() {
+            return BarAction::None;
+        }
         let fill = Tokens::of(ui).color.info_bg;
         let mut act = BarAction::None;
         egui::Panel::top("waraq-update-notice")
             .frame(Frame::new().fill(fill).inner_margin(Margin::symmetric(12, 6)))
-            .show(ui, |ui| act = self.row(ui, lang, &n));
+            .show(ui, |ui| act = self.body(ui, lang));
+        act
+    }
+
+    /// True when the bar has something to show (a newer version, or a Help-check message).
+    pub fn visible(&self) -> bool {
+        self.notice().is_some() || self.status() != CheckStatus::Idle
+    }
+
+    fn body(&mut self, ui: &mut Ui, lang: Lang) -> BarAction {
+        if let Some(n) = self.notice() {
+            return self.row(ui, lang, &n);
+        }
+        let status = self.status();
+        let Some((label, ok)) = status_words(lang, &status) else { return BarAction::None };
+        let t = Tokens::of(ui);
+        let mut act = BarAction::None;
+        let measuring = ui.is_sizing_pass();
+        ui.push_id(("waraq-update-notice-status", measuring), |ui| {
+            ui.with_layout(lang.row_layout(Align::Center), |ui| {
+                ui.label(RichText::new(label).color(t.color.ink));
+                if let Some(ok) = ok {
+                    ui.add_space(4.0);
+                    if button(ui, ok, Color32::TRANSPARENT, t.color.ink).clicked() && !measuring {
+                        act = BarAction::Dismiss;
+                    }
+                }
+            });
+        });
+        self.act(act);
         act
     }
 
     /// Draws the bar in place, for a program that lays out its own top area.
     pub fn show_inline(&mut self, ui: &mut Ui, lang: Lang) -> BarAction {
-        let Some(n) = self.notice() else { return BarAction::None };
+        if !self.visible() {
+            return BarAction::None;
+        }
         let fill = Tokens::of(ui).color.info_bg;
         let mut act = BarAction::None;
         Frame::new().fill(fill).inner_margin(Margin::symmetric(12, 6)).show(ui, |ui| {
             ui.set_width(ui.available_width());
-            act = self.row(ui, lang, &n);
+            act = self.body(ui, lang);
         });
         act
     }
@@ -218,6 +327,10 @@ impl UpdateBar {
     /// [`BarAction::Later`] remembers «لاحقاً» for this version and hides it. [`BarAction::Restart`] does nothing
     /// here: the program saves, calls [`crate::hand_to_hub`] and closes.
     pub fn act(&mut self, act: BarAction) {
+        if act == BarAction::Dismiss {
+            self.set_status(CheckStatus::Idle);
+            return;
+        }
         let Some(n) = self.notice() else { return };
         match act {
             BarAction::UpdateNow => {
@@ -231,7 +344,7 @@ impl UpdateBar {
                 crate::dismiss(&self.cfg, &n.version);
                 self.hidden = true;
             }
-            BarAction::Restart | BarAction::None => {}
+            BarAction::Restart | BarAction::None | BarAction::Dismiss => {}
         }
     }
 }

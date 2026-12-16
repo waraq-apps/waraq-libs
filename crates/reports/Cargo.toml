@@ -1,0 +1,27 @@
+[package]
+name = "waraq-reports"
+description = "«البلاغات والإصلاحات» in every Waraq program: send a report, follow your reports, see what was fixed"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+# The product's settings and the account token.
+waraq-update-notice = { git = "https://github.com/waraq-apps/waraq-libs", tag = "v1.0.6-update-notice", default-features = false }
+serde_json = "1"
+ureq = { version = "3", default-features = false, features = ["rustls", "platform-verifier"] }
+base64 = "0.22"
+png = "0.17"
+# The version from crates.io on purpose: each app's [patch.crates-io] puts its own egui revision here.
+egui = { version = "0.37", default-features = false }
+waraq-egui-kit = { git = "https://github.com/waraq-apps/waraq-egui-kit", rev = "ee46aaace97a0520428c9b96bcc2a8e6d7c18556" }
+
+[dev-dependencies]
+egui = { version = "0.37", default-features = false, features = ["default_fonts"] }
+egui_kittest = { version = "0.37", features = ["wgpu"] }
+image = { version = "0.25", default-features = false, features = ["png"] }

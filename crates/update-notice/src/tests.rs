@@ -226,6 +226,27 @@ fn the_update_page_opens_through_open_update_only() {
     assert!(!open_update(&c, "https://example.com/"), "any other link is the app's to open");
 }
 
+/// The program's start comes first: the bar asks the site only after the window drew its first frame.
+#[cfg(feature = "ui")]
+#[test]
+fn the_bar_asks_nothing_before_the_first_frame() {
+    let d = temp_dir("first-frame");
+    let s = site(vec![("write", upd("0.20.4"))], &[], false);
+    let ctx = egui::Context::default();
+    let bar = crate::ui::UpdateBar::start(cfg(&d, &s.base, "write", "0.20.3"), &ctx);
+    thread::sleep(crate::ui::AFTER_FIRST_FRAME + Duration::from_millis(1000));
+    assert!(s.seen.lock().unwrap().is_empty(), "no request before the first frame");
+    assert_eq!(bar.notice(), None);
+    let _ = ctx.run_ui(egui::RawInput::default(), |_| {});
+    let t0 = std::time::Instant::now();
+    while bar.notice().is_none() && t0.elapsed() < Duration::from_secs(10) {
+        thread::sleep(Duration::from_millis(50));
+    }
+    assert!(t0.elapsed() >= crate::ui::AFTER_FIRST_FRAME, "it waits after the first frame too");
+    assert_eq!(bar.notice(), Some(Notice { version: "0.20.4".into() }));
+    assert_eq!(s.seen.lock().unwrap().len(), 1);
+}
+
 #[test]
 fn same_version_gives_nothing() {
     let d = temp_dir("same");

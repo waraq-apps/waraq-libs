@@ -42,13 +42,34 @@ pub struct UpdateBar {
     open: fn(&Config),
 }
 
+/// How long the check waits after the window's first frame before it asks the site.
+pub const AFTER_FIRST_FRAME: std::time::Duration = std::time::Duration::from_millis(1500);
+
+/// Waits (on the check's thread) until the window has drawn its first frame. `false` when it never does
+/// within an hour (a program started without a window): then nothing is asked.
+fn wait_for_first_frame(ctx: &egui::Context) -> bool {
+    let step = std::time::Duration::from_millis(100);
+    for _ in 0..36_000 {
+        if ctx.cumulative_frame_nr_for(egui::ViewportId::ROOT) >= 1 {
+            return true;
+        }
+        std::thread::sleep(step);
+    }
+    false
+}
+
 impl UpdateBar {
     /// Starts the check in the background (it never blocks the window) and returns the bar to draw.
-    /// The window repaints when the answer arrives.
+    /// The check waits for the window's first frame, then [`AFTER_FIRST_FRAME`] more, so nothing on the
+    /// network competes with the start of the program. The window repaints when the answer arrives.
     pub fn start(cfg: Config, ctx: &egui::Context) -> UpdateBar {
         let slot = Arc::new(Mutex::new(None));
         let (c, s, ctx) = (cfg.clone(), slot.clone(), ctx.clone());
         let _ = std::thread::Builder::new().name("waraq-update-notice".into()).spawn(move || {
+            if !wait_for_first_frame(&ctx) {
+                return;
+            }
+            std::thread::sleep(AFTER_FIRST_FRAME);
             if let Some(n) = crate::check(&c) {
                 if let Ok(mut g) = s.lock() {
                     *g = Some(n);

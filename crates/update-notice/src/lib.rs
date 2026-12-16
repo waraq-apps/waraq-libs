@@ -31,7 +31,7 @@ pub const DEFAULT_BASE: &str = "https://waraqapps.com";
 /// One check a day.
 pub const DEFAULT_INTERVAL: Duration = Duration::from_secs(24 * 60 * 60);
 /// A check gives up after this long.
-pub const DEFAULT_TIMEOUT: Duration = Duration::from_secs(8);
+pub const DEFAULT_TIMEOUT: Duration = Duration::from_secs(5);
 
 /// What a check needs. [`Config::new`] fills it the way the other Waraq programs do.
 #[derive(Clone, Debug)]

@@ -31,7 +31,7 @@ Product ids are the site's: `write`, `sheets`, `slides`, `pdf`, …
   - «حدّث الآن» opens `waraq://hub`; the Hub shows the update and installs it when the program closes.
     Without the Hub, the site opens instead.
   - «لاحقاً» hides the bar until a later version.
-- Offline, a timeout (8 s), an HTTP error, a bad answer or `update: null`: nothing is shown, nothing fails.
+- The check runs on its own thread, only after the window drew its first frame (+1.5 s). Offline, a timeout (5 s), an HTTP error, a bad answer or `update: null`: nothing is shown, nothing fails.
 - Base: `WARAQ_API_BASE`, or `base` in `%APPDATA%\Waraq\config.json`, else `https://waraqapps.com`
   (https only, or a test server on 127.0.0.1/localhost).
 

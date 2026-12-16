@@ -75,7 +75,8 @@ fn unpack(package: fs::File, to: &Path) -> Result<Vec<PathBuf>, String> {
     for i in 0..zip.len() {
         let entry = zip.by_index(i).map_err(|e| e.to_string())?;
         if !entry.is_dir() {
-            names.push((i, entry.name().replace('\\', "/")));
+            let name = entry.name().map_err(|e| e.to_string())?.replace('\\', "/");
+            names.push((i, name));
         }
     }
     let top = names

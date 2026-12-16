@@ -93,11 +93,15 @@ pub fn parse_flatpak_info(text: &str) -> Option<String> {
 /// (`photowaraq`) or the reverse-DNS bundle id (`com.waraqapps.photowaraq`).
 pub fn candidate_names(app: &App, manager: InstallSource) -> Vec<String> {
     match manager {
-        InstallSource::Flatpak => vec![app.bundle_id()],
+        InstallSource::Flatpak => std::iter::once(app.bundle_id()).chain(app.legacy_bundle_id()).collect(),
         InstallSource::Pacman => {
-            app.stems().flat_map(|s| [s.to_string(), format!("{s}-bin"), format!("{s}-git")]).chain(std::iter::once(app.bundle_id())).collect()
+            app.stems()
+                .flat_map(|s| [s.to_string(), format!("{s}-bin"), format!("{s}-git")])
+                .chain(std::iter::once(app.bundle_id()))
+                .chain(app.legacy_bundle_id())
+                .collect()
         }
-        InstallSource::Deb | InstallSource::Rpm => app.stems().map(str::to_string).chain(std::iter::once(app.bundle_id())).collect(),
+        InstallSource::Deb | InstallSource::Rpm => app.stems().map(str::to_string).chain(std::iter::once(app.bundle_id())).chain(app.legacy_bundle_id()).collect(),
         _ => app.stems().map(str::to_string).collect(),
     }
 }

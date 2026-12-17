@@ -23,7 +23,7 @@ jobs:
             for mode in light dark; do
               for scale in 1 1.5; do
                 flag=""; [ "$rtl" = ar ] && flag="--rtl"
-                out="dialog-shots/$rtl-$mode-$(echo "$scale * 100 / 1" | bc)"
+                out="dialog-shots/$rtl-$mode-${scale//.5/50}"
                 ./target/release/story-render --only Dialog,DialogFrame,StandardPrompt,UnsavedChangesDialog,RecoveryDialog,FormDialog --mode $mode --scale $scale $flag --out "$out" || exit 1
               done
             done

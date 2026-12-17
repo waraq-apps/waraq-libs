@@ -15,7 +15,7 @@
   var APPS = { pdf: ['Waraq PDF', 'وثائق ورق'], write: ['Waraq Write', 'مستندات ورق'], sheets: ['Waraq Sheets', 'جداول ورق'], slides: ['Waraq Slides', 'عروض ورق'], mail: ['Waraq Mail', 'بريد ورق'], meet: ['Waraq Meet', 'اجتماعات ورق'] };
   var T = {
     en: { plan: 'Plan for', pro: 'Pro', reader: 'Reader', owner: 'Owner', trial: '1-week trial', gift: '3-month gift', tq: '1-week trial', after: 'After the week, rate the app and get 3 extra months', today: 'Ends today', left1: '1 day left', leftN: ' days left', until: 'until', all: 'Signed in on all Waraq programs', manage: 'Manage account', out: 'Sign out', inn: 'Sign in', sub: 'Sign in once and every Waraq program opens signed in.', ca: 'Cancel', cfs: ' and all Waraq programs will stop on this device until you sign in again.', label: 'Account', dleft: 'Days left', unl: 'Unlimited' },
-    ar: { plan: 'الخطة في', pro: 'Pro', reader: 'Reader', owner: 'المالك', trial: 'أسبوع تجربة', gift: 'هدية 3 أشهر', tq: 'أسبوع تجربة', after: 'بعد الأسبوع قيّم البرنامج وتحصل على 3 أشهر إضافية', today: 'ينتهي اليوم', left1: 'بقي يوم', left2: 'بقي يومان', until: 'حتى', all: 'داخل في كل برامج ورق', manage: 'إدارة الحساب', out: 'تسجيل الخروج', inn: 'تسجيل الدخول', sub: 'سجّل دخولك مرة واحدة وتفتح كل برامج ورق مسجَّلة.', ca: 'إلغاء', cfs: ' وكل برامج ورق على هذا الجهاز حتى تدخل مرة أخرى.', label: 'الحساب', dleft: 'الأيام المتبقية', unl: 'غير محدود' }
+    ar: { plan: 'الخطة في', pro: 'احترافية', reader: 'Reader', owner: 'المالك', trial: 'أسبوع تجربة', gift: 'هدية 3 أشهر', tq: 'أسبوع تجربة', after: 'بعد الأسبوع قيّم البرنامج وتحصل على 3 أشهر إضافية', today: 'ينتهي اليوم', left1: 'بقي يوم', left2: 'بقي يومان', until: 'حتى', all: 'داخل في كل برامج ورق', manage: 'إدارة الحساب', out: 'تسجيل الخروج', inn: 'تسجيل الدخول', sub: 'سجّل دخولك مرة واحدة وتفتح كل برامج ورق مسجَّلة.', ca: 'إلغاء', cfs: ' وكل برامج ورق على هذا الجهاز حتى تدخل مرة أخرى.', label: 'الحساب', dleft: 'الأيام المتبقية', unl: 'غير محدود' }
   };
   var ar = (document.documentElement.lang || navigator.language || '').toLowerCase().indexOf('ar') === 0; if (opt.lang) ar = opt.lang === 'ar';
   var L = ar ? T.ar : T.en, info = null, open = false, confirming = false;
@@ -26,7 +26,7 @@
   function fmt(d) { try { return new Date(d + 'T00:00:00Z').toLocaleDateString(ar ? 'ar-u-ca-gregory-nu-latn' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }); } catch (e) { return d; } }
   var TOTAL = { trial: 7, gift: 91, '6m': 183, '1y': 365 };
   function leftTxt(d) { if (d <= 0) return L.today; if (d === 1) return L.left1; if (!ar) return d + L.leftN; if (d === 2) return L.left2; return 'بقي ' + d + (d <= 10 ? ' أيام' : ' يومًا'); }
-  var host = document.createElement('div'); host.id = 'waraq-account-host'; host.style.cssText = 'all:initial;position:fixed;z-index:' + (opt.z != null ? opt.z : 40) + ';font:14px "IBM Plex Sans Arabic","IBM Plex Sans","Segoe UI",Tahoma,sans-serif;top:' + (opt.top != null ? opt.top : 5) + 'px;' + (ar ? 'left' : 'right') + ':' + (opt.end != null ? opt.end : 10) + 'px';
+  var host = document.createElement('div'); host.id = 'waraq-account-host'; host.style.cssText = 'all:initial;position:fixed;z-index:' + (opt.z != null ? opt.z : 'var(--waraq-account-z,40)') + ';font:14px "IBM Plex Sans Arabic","IBM Plex Sans","Segoe UI",Tahoma,sans-serif;top:' + (opt.top != null ? opt.top : 5) + 'px;' + (ar ? 'left' : 'right') + ':' + (opt.end != null ? opt.end : 10) + 'px';
   var root = host.attachShadow({ mode: 'open' });
   function render() {
     if (!info) { root.innerHTML = ''; return; }

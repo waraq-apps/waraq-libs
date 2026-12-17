@@ -24,7 +24,7 @@ jobs:
               for scale in 1 1.5; do
                 flag=""; [ "$rtl" = ar ] && flag="--rtl"
                 out="dialog-shots/$rtl-$mode-${scale//.5/50}"
-                ./target/release/story-render --only Dialog,DialogFrame,StandardPrompt,UnsavedChangesDialog,RecoveryDialog,FormDialog --mode $mode --scale $scale $flag --out "$out" || exit 1
+                ./target/release/story-render --only Dialog,DialogFrame,StandardPrompt,UnsavedChangesDialog,RecoveryDialog,FormDialog --mode $mode --scale $scale --threads 1 $flag --out "$out" || exit 1
               done
             done
           done

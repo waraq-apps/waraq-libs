@@ -15,11 +15,19 @@
 //! }
 //! ```
 //!
+//! The small shared controls are in [`controls`] (settings gear, update icon, theme toggle, account card). With the
+//! `kit` feature (tests only) [`shots`] writes the standard screenshots and [`gate`] checks them.
+//!
 //! [`hand`] holds the rule every program follows: a clickable control shows the hand cursor on hover.
 
+pub mod controls;
+#[cfg(feature = "kit")]
+pub mod gate;
 pub mod hand;
 mod icon;
 mod prompt;
+#[cfg(feature = "kit")]
+pub mod shots;
 
 pub use icon::load_icon;
 pub use prompt::{Answer, SavePrompt, Words, question, words};

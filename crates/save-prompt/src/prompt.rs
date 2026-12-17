@@ -209,13 +209,13 @@ fn keys(ctx: &Context) -> Option<Answer> {
 }
 
 #[derive(Clone, Copy, PartialEq, Eq)]
-enum Style {
+pub(crate) enum Style {
     Primary,
     Plain,
 }
 
 /// A button of the card: the label with one underlined letter (the Alt key), the hand cursor.
-fn button(ui: &mut Ui, t: &Tokens, label: &str, mnemonic: Option<usize>, style: Style) -> Response {
+pub(crate) fn button(ui: &mut Ui, t: &Tokens, label: &str, mnemonic: Option<usize>, style: Style) -> Response {
     let (fill, hover, stroke, ink) = match style {
         Style::Primary => (t.color.blue, t.color.blue_hover, t.color.blue, t.color.blue_ink),
         Style::Plain => (t.color.panel, t.color.hover, t.color.line_strong, t.color.ink),

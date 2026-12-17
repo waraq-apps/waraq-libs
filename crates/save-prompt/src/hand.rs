@@ -31,3 +31,10 @@ impl Hand for Response {
 pub fn hand(response: Response) -> Response {
     response.hand()
 }
+
+/// Turns the rule on for the whole program: egui then shows the hand over every control that takes a click or a
+/// drag (text boxes keep their text cursor). Call it once after the theme is applied, and again after each
+/// `theme::apply`, because applying a theme replaces the style.
+pub fn enable(ctx: &egui::Context) {
+    ctx.all_styles_mut(|style| style.visuals.interact_cursor = Some(CursorIcon::PointingHand));
+}

@@ -4,7 +4,7 @@
      POST /signout/<token>         -> signs out of every Waraq program on this PC (account.json + every licence-*.json except owner copies)
      POST /manageaccount/<token>   -> opens Waraq Hub, or waraqapps.com/account when the Hub is not installed
      POST /activate/<token>        -> the native sign-in screen
-   Placement: a fixed round avatar in the inline-end corner of the title bar. A program can move it with window.waraqAccount = { top, end, size } before this runs, or hide it with { hidden: true }; { quiet: false } removes the small trial line (programs that already show their own edition pill, like Waraq PDF). */
+   Placement: a fixed round avatar in the inline-end corner of the title bar. A program can move it with window.waraqAccount = { top, end, size } before this runs, or hide it with { hidden: true }; { quiet: false } removes the small trial line (programs that already show their own edition pill, like PDFWaraq). */
 (function () {
   if (window.__waraqAccount) return; window.__waraqAccount = true;
   /* Shells inject this before the page exists (document.documentElement and body are still null): nothing below runs until the document is parsed. */

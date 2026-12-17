@@ -1,0 +1,36 @@
+name: Design kit
+
+on:
+  push:
+    paths: ["crates/save-prompt/**", ".github/workflows/save-prompt.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Swatinem/rust-cache@v2
+      - name: Tests and pictures
+        env:
+          WARAQ_DESIGN_SHOTS: ${{ github.workspace }}/design-shots
+        run: cargo test -p waraq-save-prompt --features kit
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: design-shots
+          path: design-shots
+          retention-days: 7
+      - name: Lockfile with the new crate
+        if: always()
+        run: git diff -- Cargo.lock > lock.patch
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lock
+          path: lock.patch
+          retention-days: 7

@@ -383,7 +383,7 @@ fn chevrons(ui: &mut Ui, owner: Id, view: Rect, groups: &[Rect], width: f32) {
     let edges = view;
     let size = Vec2::new(width, view.height());
     // The icons mirror in right-to-left, so each edge asks for the opposite arrow there to point at its hidden groups.
-    let rtl = Env::of(ui).direction().is_rtl();
+    let rtl = Env::of(ui).direction.is_rtl();
     let (to_left, to_right) = if rtl { ("chevron_right", "chevron_left") } else { ("chevron_left", "chevron_right") };
     for (on, right_side, icon, name) in [(left, false, to_left, words.scroll_left.clone()), (right, true, to_right, words.scroll_right.clone())] {
         if !on {

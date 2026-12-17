@@ -810,7 +810,7 @@ impl FooterBar {
                 let os = crate::runtime::windows::os_of(&ctx);
                 // A mirrored row runs OK then Cancel from the start edge on every platform: right to left the OK
                 // button stands at the right, as Windows reads its dialogs.
-                let rtl_row = Env::of(&*ui).direction().is_rtl();
+                let rtl_row = Env::of(&*ui).direction.is_rtl();
                 // Initial focus lands on the first enabled Accept button on every OS.
                 let armed_for = Env::of(&*ui).get::<ArmedFor>().0;
                 let default_at = buttons.iter().position(|button| button.role == DialogRole::Accept && button.live(armed_for));

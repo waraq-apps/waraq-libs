@@ -10890,7 +10890,7 @@ dependencies = [
 [[package]]
 name = "waraq-egui-kit"
 version = "0.1.0"
-source = "git+https://github.com/waraq-apps/waraq-egui-kit?rev=ee46aaace97a0520428c9b96bcc2a8e6d7c18556#ee46aaace97a0520428c9b96bcc2a8e6d7c18556"
+source = "git+https://github.com/waraq-apps/waraq-egui-kit?rev=fe1395d277924f547645a684bf6e339e0a69ff33#fe1395d277924f547645a684bf6e339e0a69ff33"
 dependencies = [
  "egui",
  "serde",
@@ -12458,6 +12458,17 @@ dependencies = [
  "waraq-metafile",
  "waraq-mime",
  "waraq-wordmodel",
+]
+
+[[package]]
+name = "waraq-save-prompt"
+version = "0.1.0"
+dependencies = [
+ "egui",
+ "egui_kittest",
+ "image",
+ "png 0.17.16",
+ "waraq-egui-kit",
 ]
 
 [[package]]

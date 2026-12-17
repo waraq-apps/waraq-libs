@@ -23,4 +23,4 @@ sed -e 's/^version.workspace.*/version = "0.0.0"/' -e 's/^edition.workspace.*/ed
     sed -E "/storytold\/egui/s/rev = \"[0-9a-f]+\"/rev = \"$rev\"/"
 } >>"$work/Cargo.toml"
 cp "$root/Cargo.lock" "$work/Cargo.lock"
-cargo test --manifest-path "$work/Cargo.toml"
+cargo test --manifest-path "$work/Cargo.toml" ${CRATE_CHECK_ARGS:-}

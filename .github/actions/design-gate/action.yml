@@ -1,0 +1,28 @@
+name: Waraq design gate
+description: >
+  Runs a program's tests/design_gate.rs (the standard screenshots and the gate checks of waraq-save-prompt) and uploads
+  the pictures as the artifact design-shots. A failed check fails the build, after the pictures are saved.
+
+inputs:
+  test:
+    description: The integration test that calls waraq_save_prompt::shots::run
+    default: design_gate
+  folder:
+    description: Where the pictures go, relative to the workspace
+    default: design-shots
+
+runs:
+  using: composite
+  steps:
+    - name: Design gate
+      shell: bash
+      env:
+        WARAQ_DESIGN_SHOTS: ${{ github.workspace }}/${{ inputs.folder }}
+      run: cargo test --locked --test ${{ inputs.test }} --features waraq-save-prompt/kit
+    - name: Upload the screenshots
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: design-shots
+        path: ${{ inputs.folder }}
+        retention-days: 14

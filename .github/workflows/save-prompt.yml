@@ -1,4 +1,4 @@
-name: Save prompt
+name: Design kit
 
 on:
   push:
@@ -16,13 +16,13 @@ jobs:
       - uses: Swatinem/rust-cache@v2
       - name: Tests and pictures
         env:
-          WARAQ_SNAPSHOT_DIR: ${{ github.workspace }}/save-prompt-pictures
-        run: cargo test -p waraq-save-prompt
+          WARAQ_DESIGN_SHOTS: ${{ github.workspace }}/design-shots
+        run: cargo test -p waraq-save-prompt --features kit
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: save-prompt-pictures
-          path: save-prompt-pictures
+          name: design-shots
+          path: design-shots
           retention-days: 7
       - name: Lockfile with the new crate
         if: always()
@@ -52,5 +52,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - shell: bash
+        env:
+          CRATE_CHECK_ARGS: --features kit
         run: bash tools/crate-check/run.sh save-prompt ${{ matrix.rev }}
 

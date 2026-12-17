@@ -126,7 +126,7 @@ impl SavePrompt {
                 offset: [0, 12],
                 blur: 40,
                 spread: 0,
-                color: Color32::from_black_alpha(if ctx.global_style().visuals.dark_mode { 170 } else { 60 }),
+                color: Color32::from_black_alpha(if ctx.global_style().visuals.dark_mode { 170 } else { 90 }),
             };
             let card = Frame::new()
                 .fill(t.color.panel)
@@ -156,8 +156,8 @@ impl SavePrompt {
                 ui.add_space(16.0);
             }
             // Room at the end for the ✕ of the card.
-            ui.set_max_width(ui.available_width() - CLOSE);
-            ui.with_layout(lang.column_layout(), |ui| {
+            let text_width = (ui.available_width() - CLOSE).max(60.0);
+            ui.allocate_ui_with_layout(vec2(text_width, 0.0), lang.column_layout(), |ui| {
                 ui.spacing_mut().item_spacing.y = 6.0;
                 ui.add(egui::Label::new(rich(question(lang, &self.name), 16.0, Weight::Bold, t.color.ink)).wrap());
                 ui.add(egui::Label::new(rich(w.detail, 13.0, Weight::Regular, t.color.mute)).wrap());
@@ -218,7 +218,7 @@ pub(crate) enum Style {
 pub(crate) fn button(ui: &mut Ui, t: &Tokens, label: &str, mnemonic: Option<usize>, style: Style) -> Response {
     let (fill, hover, stroke, ink) = match style {
         Style::Primary => (t.color.blue, t.color.blue_hover, t.color.blue, t.color.blue_ink),
-        Style::Plain => (t.color.panel, t.color.hover, t.color.line_strong, t.color.ink),
+        Style::Plain => (t.color.panel, t.color.hover, t.color.line, t.color.ink),
     };
     let radius = t.corner("r-sm");
     let size = 13.5;

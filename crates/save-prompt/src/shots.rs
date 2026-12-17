@@ -84,7 +84,18 @@ pub fn harness<S: 'static>(size: Vec2, variant: Variant, state: S, ui: impl FnMu
             crate::hand::enable(ctx);
         })
         .wgpu()
-        .build_ui_state(ui, state)
+        .build_ui_state(
+            {
+                let mut ui_fn = ui;
+                move |ui: &mut Ui, state: &mut S| {
+                    // The window's own background: a picture without it shows black where nothing is drawn.
+                    let bg = waraq_egui_kit::Tokens::of(ui).color.bg;
+                    ui.painter().rect_filled(ui.ctx().content_rect(), 0.0, bg);
+                    ui_fn(ui, state);
+                }
+            },
+            state,
+        )
 }
 
 /// Writes the picture of the screen the harness shows now.

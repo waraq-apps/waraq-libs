@@ -476,7 +476,8 @@ impl Component for GalleryTile<'_> {
         match self.caption {
             Some(_) => {
                 let line = cx.layout(&TextRun::new("Ag").role(CAPTION)).size().y;
-                Vec2::new(picture.x, picture.y + cx.style.gap + line)
+                // Two lines: a name wider than the picture wraps once instead of cutting to a few letters.
+                Vec2::new(picture.x, picture.y + cx.style.gap + 2.0 * line)
             }
             None => picture,
         }
@@ -513,7 +514,7 @@ impl Component for GalleryTile<'_> {
                 .role(CAPTION)
                 .color(if self.selected { cx.style.caption_current } else { cx.style.caption })
                 .align(HAlign::Center)
-                .elide();
+                .wrap(waraq_ui::primitives::Wrap::Wrap);
             let _ = ui.draw().text(rect, &run);
         }
     }

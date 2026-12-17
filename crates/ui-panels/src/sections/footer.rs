@@ -881,8 +881,10 @@ impl FooterBar {
                 // A text part does not own modified chords, so a focused field does not stop a button's chord.
                 let chorded = crate::runtime::overlay::drawing_top_modal(&ctx);
                 let os = crate::runtime::windows::os_of(&ctx);
-                // Initial focus lands on the first enabled Accept button on every OS, which Enter activates, unless a
-                // button takes the focus without Enter (Cancel of the revert question): then Enter activates none.
+                // A mirrored row runs OK then Cancel from the start edge on every platform: right to left the OK
+                // button stands at the right, as Windows reads its dialogs.
+                let rtl_row = Env::of(&*ui).direction().is_rtl();
+                // Initial focus lands on the first enabled Accept button on every OS.
                 let armed_for = Env::of(&*ui).get::<ArmedFor>().0;
                 let (default_at, focus_at) = enter_and_focus(buttons, armed_for);
                 let holds_enter = buttons.iter().any(|button| button.focus_without_enter);
@@ -892,10 +894,7 @@ impl FooterBar {
                 // Shows the buttons. With `base`, each takes its id from it (`member_id`); `measured` shows them only to
                 // measure the line, so no chord is held or taken.
                 let place = |ui: &mut Ui, shown: &mut Shown, base: Option<Id>, measured: bool| {
-                    let mut order = button_order(buttons, &roles, true, column);
-                    // Stable: the buttons that stand last keep their order after the rest.
-                    order.sort_by_key(|&at| column && buttons[at].last);
-                    for at in order {
+                    for at in display_order(&roles, os == Os::Windows || rtl_row, column) {
                         let button = &buttons[at];
                         let variant = match button.role {
                             DialogRole::Accept => Variant::PRIMARY,

@@ -1046,7 +1046,7 @@ impl FooterBar {
                 // Shows the buttons. With `base`, each takes its id from it (`member_id`); `measured` shows them only to
                 // measure the line, so no chord is held or taken.
                 let place = |ui: &mut Ui, shown: &mut Shown, base: Option<Id>, measured: bool| {
-                    let mut order = button_order(buttons, &roles, os == Os::Windows, column, footer_look);
+                    let mut order = button_order(buttons, &roles, true, column, footer_look);
                     // Stable: the buttons that stand last keep their order after the rest.
                     order.sort_by_key(|&at| column && buttons[at].last);
                     for at in order {

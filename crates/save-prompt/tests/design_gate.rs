@@ -67,7 +67,11 @@ fn draw(ctx: &Context, ui: &mut Ui, lang: Lang, state: &mut Demo) {
             header(ui, lang, state, UpdateState::None);
             ui.add_space(12.0);
             let action = lang.pick("Sign out", "تسجيل الخروج");
-            account_card(ui, lang, &Account { name: lang.pick("Aaref Mohammed Abdulrahman Aburowais", "عارف محمد عبدالرحمن أبو رويس"), email: "aaref.aburowais.long.address@example-company.com" }, action);
+            // A narrow column: the long name and e-mail are cut off with an ellipsis, the button stays in place.
+            ui.scope(|ui| {
+                ui.set_max_width(330.0);
+                account_card(ui, lang, &Account { name: lang.pick("Aaref Mohammed Abdulrahman Aburowais", "عارف محمد عبدالرحمن أبو رويس"), email: "aaref.aburowais.long.address@example-company.com" }, action);
+            });
             ui.add_space(8.0);
             account_card(ui, lang, &Account { name: lang.pick("Sara", "سارة"), email: "sara@example.com" }, action);
         }

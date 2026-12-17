@@ -71,21 +71,21 @@ pub fn control_words(lang: Lang) -> ControlWords {
 pub fn gear_button(ui: &mut Ui, lang: Lang) -> Response {
     let t = &Tokens::of(ui);
     let (rect, response, ink) = slot(ui, t, control_words(lang).settings);
-    paint_gear(ui, rect.center(), 9.5, ink);
+    paint_gear(ui, rect.center(), 11.0, ink);
     response
 }
 
 fn paint_gear(ui: &Ui, c: Pos2, r: f32, ink: Color32) {
     let painter = ui.painter();
     // The ring.
-    painter.circle_stroke(c, r * 0.62, Stroke::new(r * 0.36, ink));
+    painter.circle_stroke(c, r * 0.5, Stroke::new(r * 0.3, ink));
     // The teeth: eight small blocks round the ring.
     for i in 0..8 {
         let angle = i as f32 * std::f32::consts::TAU / 8.0;
         let (sin, cos) = angle.sin_cos();
         let out = vec2(cos, sin);
         let side = vec2(-sin, cos);
-        let (inner, outer, half) = (r * 0.62, r, r * 0.17);
+        let (inner, outer, half) = (r * 0.55, r, r * 0.2);
         let points = vec![c + out * inner - side * half, c + out * outer - side * half, c + out * outer + side * half, c + out * inner + side * half];
         painter.add(Shape::convex_polygon(points, ink, Stroke::NONE));
     }
@@ -199,9 +199,9 @@ pub fn update_icon(ui: &mut Ui, lang: Lang, state: UpdateState) -> Response {
             // The count on the corner at the end.
             let badge = if lang.is_rtl() { c + vec2(-8.0, -8.0) } else { c + vec2(8.0, -8.0) };
             let text = if n > 9 { "9+".to_string() } else { n.to_string() };
-            ui.painter().circle_filled(badge, 6.5, t.color.danger);
-            ui.painter().circle_stroke(badge, 6.5, Stroke::new(1.0, t.color.panel));
-            ui.painter().text(badge, Align2::CENTER_CENTER, text, font(9.0, Weight::Bold), Color32::WHITE);
+            ui.painter().circle_filled(badge, 6.5, Color32::WHITE);
+            ui.painter().circle_stroke(badge, 6.5, Stroke::new(1.5, t.color.blue));
+            ui.painter().text(badge, Align2::CENTER_CENTER, text, font(9.0, Weight::Bold), t.color.blue);
         }
         UpdateState::Checking => {
             let time = ui.input(|i| i.time) as f32;

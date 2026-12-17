@@ -99,6 +99,16 @@ pub(crate) fn band_color(tokens: &UiTokens, fill: BandFill) -> Color32 {
     }
 }
 
+/// The corner radius of the Waraq dialog card.
+const DIALOG_RADIUS: f32 = 14.0;
+
+/// The shadow of the Waraq dialog card: 12 points down with a 40 point blur, darker than a popup's (alpha 90/255 in light
+/// mode, 170/255 in dark), taken from the theme's popup shadow so a theme that pins its shadow alpha still moves it.
+fn dialog_elevation(popup: Elevation) -> Elevation {
+    let alpha = (0.353 + (popup.alpha - 0.196) * 0.8).clamp(0.2, 0.8);
+    Elevation { offset: [0.0, 12.0], blur: 40.0, spread: 0.0, alpha }
+}
+
 /// The look of `kind` in `tokens`.
 pub(crate) fn surface_style(tokens: &UiTokens, kind: SurfaceKind) -> SurfaceStyle {
     use SurfaceKind as K;
@@ -121,11 +131,14 @@ pub(crate) fn surface_style(tokens: &UiTokens, kind: SurfaceKind) -> SurfaceStyl
         K::Background | K::Canvas | K::Chrome | K::Scrim | K::Brand | K::ToolPalette => 0.0,
         K::Panel | K::Frame => r.panel,
         K::Raised | K::Pressed | K::Sunken | K::Well | K::Knob => r.control,
-        K::Popup | K::Dialog => r.surface,
+        K::Popup => r.surface,
+        // The Waraq card: rounded 14, whatever the theme's surface radius.
+        K::Dialog => DIALOG_RADIUS,
         K::Floating => r.window,
     };
     let shadow = match kind {
-        K::Popup | K::Dialog => shadow(tokens.elevation.popup),
+        K::Popup => shadow(tokens.elevation.popup),
+        K::Dialog => shadow(dialog_elevation(tokens.elevation.popup)),
         K::Floating => shadow(tokens.elevation.floating),
         K::ToolPalette => shadow(Elevation::level(1)),
         K::Knob => shadow(tokens.elevation.knob),

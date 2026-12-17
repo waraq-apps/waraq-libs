@@ -53,7 +53,8 @@ pub fn pad_of(tokens: &UiTokens, pad: Pad) -> f32 {
         Pad::Tight => tokens.tokens().space.gap.tight,
         Pad::Control => pads.control,
         Pad::Regular => pads.regular,
-        Pad::Dialog => pads.dialog,
+        // The Waraq card is padded 24 across and 20 down: 22 all round at least.
+        Pad::Dialog => pads.dialog.max(22.0),
         Pad::Roomy => pads.roomy,
         Pad::Page => pads.roomy * 2.5,
         _ => 0.0,

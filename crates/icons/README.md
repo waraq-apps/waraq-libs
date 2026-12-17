@@ -86,6 +86,9 @@ Gradient ids inside each SVG come from the icon id; do not inline two themes of 
 | `textbox` | مربع نص | Text box |  |
 | `home` | الرئيسية | Home |  |
 | `refresh` | تحديث | Refresh |  |
+| `update` | تحديث البرنامج | Update |  |
+| `update_ready` | تحديث جاهز | Update ready |  |
+| `update_checking` | جارٍ التحقق من التحديث | Checking for updates |  |
 | `edit` | تحرير | Edit |  |
 | `eye` | عرض | View |  |
 | `align_center` | توسيط | Align center |  |
@@ -98,3 +101,9 @@ Gradient ids inside each SVG come from the icon id; do not inline two themes of 
 | `new_folder` | مجلد جديد | New folder |  |
 | `history` | السجل | History |  |
 | `page_setup` | إعداد الصفحة | Page setup |  |
+
+## The update control
+
+`update` (grey: nothing to do), `update_ready` (blue: an update is ready; draw a small count badge in the corner of the control
+when there is more than one) and `update_checking` (a three-quarter ring; the app turns it while checking). The same three states
+for egui programs are drawn by `waraq-save-prompt::controls::update_icon`; for web pages and C# shells use `web/waraq-update.js`.

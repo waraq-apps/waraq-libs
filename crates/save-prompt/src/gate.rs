@@ -136,7 +136,12 @@ fn without_allowed(text: &str, allow: &[String]) -> String {
             _ => {}
         }
     }
-    let mut kept = kept;
+    // E-mail addresses, web addresses, paths and file names or versions with a dot inside are code, not UI text.
+    let is_code = |token: &str| {
+        let chars: Vec<char> = token.chars().collect();
+        token.contains('@') || token.contains('/') || chars.windows(3).any(|w| w[1] == '.' && w[0].is_alphanumeric() && w[2].is_alphanumeric())
+    };
+    let mut kept = kept.split_whitespace().filter(|token| !is_code(token)).collect::<Vec<_>>().join(" ");
     for word in DEFAULT_LATIN.iter().copied().chain(allow.iter().map(String::as_str)) {
         kept = kept.replace(word, " ");
     }

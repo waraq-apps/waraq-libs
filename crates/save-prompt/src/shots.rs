@@ -20,7 +20,7 @@
 
 use std::path::PathBuf;
 
-use egui::{Ui, Vec2};
+use egui::{Ui, Vec2, vec2};
 use egui_kittest::Harness;
 use waraq_egui_kit::theme;
 
@@ -120,7 +120,13 @@ pub fn run<S>(program: &str, options: &Options, make: impl Fn(&str, Variant) -> 
         for variant in variants() {
             let mut h = make(screen, variant);
             h.run_steps(4);
-            for violation in gate::check(&mut h, variant.lang, options) {
+            let mut options = options.clone();
+            if options.region.is_none() && matches!(screen, "about" | "save-prompt") {
+                // A dialog dims the window: the bar above it is covered, so its controls are not tried.
+                let window = h.ctx.content_rect();
+                options.region = Some(egui::Rect::from_min_max(window.min + vec2(0.0, 64.0), window.max));
+            }
+            for violation in gate::check(&mut h, variant.lang, &options) {
                 report.push(format!("{program} / {screen} / {}: {violation}", variant.tag()));
             }
             save(&mut h, program, screen, variant);

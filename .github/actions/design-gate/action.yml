@@ -18,7 +18,7 @@ runs:
       shell: bash
       env:
         WARAQ_DESIGN_SHOTS: ${{ github.workspace }}/${{ inputs.folder }}
-      run: cargo test --locked --test ${{ inputs.test }} --features waraq-save-prompt/kit
+      run: cargo test --locked --test ${{ inputs.test }}
     - name: Upload the screenshots
       if: always()
       uses: actions/upload-artifact@v4

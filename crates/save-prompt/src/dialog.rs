@@ -8,8 +8,8 @@
 //! // every frame, after the rest of the window:
 //! if let Some(dialog) = &mut self.dialog {
 //!     let outcome = dialog.show(ctx, lang, |ui| {
-//!         form_row(ui, lang, "Name", |ui| { ui.text_edit_singleline(&mut self.name); });
-//!         form_row(ui, lang, "Format", |ui| { /* a combo box */ });
+//!         form_row(ui, lang, "Name", |ui| ui.text_edit_singleline(&mut self.name));
+//!         form_row(ui, lang, "Format", |ui| { /* a combo box: return its response */ });
 //!     });
 //!     match outcome {
 //!         Some(Outcome::Button(0)) => { self.dialog = None; self.export(); }
@@ -26,7 +26,7 @@
 
 use std::hash::Hash;
 
-use egui::{Align, Align2, Area, Color32, Context, CornerRadius, Frame, Id, Key, Layout, Order, Sense, Shadow, Stroke, Ui, Vec2, vec2};
+use egui::{Align, Align2, Area, Color32, Context, CornerRadius, Frame, Id, Key, Layout, Order, Response, Sense, Shadow, Stroke, Ui, Vec2, vec2};
 use waraq_egui_kit::{
     Tokens,
     fonts::{Weight, rich},
@@ -217,13 +217,19 @@ impl Dialog {
 const LABEL_W: f32 = 132.0;
 
 /// A form row: the label at the start edge in a fixed column, the control after it (so in Arabic the label is on the
-/// right and the control to its left). `add` draws the control; give it `ui.add_sized` or `ui.text_edit_singleline`.
-pub fn form_row(ui: &mut Ui, lang: Lang, label: &str, add: impl FnOnce(&mut Ui)) {
+/// right and the control to its left). `add` draws the control and returns its response; the control is named by the
+/// label for screen readers (an empty label names nothing: the control carries its own text, like a check box).
+pub fn form_row(ui: &mut Ui, lang: Lang, label: &str, add: impl FnOnce(&mut Ui) -> Response) {
     let t = Tokens::of(ui);
     ui.with_layout(lang.row_layout(Align::Center), |ui| {
-        ui.allocate_ui_with_layout(vec2(LABEL_W, 28.0), lang.row_layout(Align::Center), |ui| {
-            ui.add(egui::Label::new(rich(label, 13.5, Weight::Medium, t.color.ink)).truncate());
-        });
-        ui.allocate_ui_with_layout(vec2(ui.available_width(), 28.0), lang.row_layout(Align::Center), add);
+        let label_id = ui
+            .allocate_ui_with_layout(vec2(LABEL_W, 28.0), lang.row_layout(Align::Center), |ui| {
+                ui.add(egui::Label::new(rich(label, 13.5, Weight::Medium, t.color.ink)).truncate()).id
+            })
+            .inner;
+        let control = ui.allocate_ui_with_layout(vec2(ui.available_width(), 28.0), lang.row_layout(Align::Center), add).inner;
+        if !label.is_empty() {
+            control.labelled_by(label_id);
+        }
     });
 }

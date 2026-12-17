@@ -53,12 +53,8 @@ fn harness(dark: bool, lang: Lang, scale: f32) -> Harness<'static, App> {
                 if let Some(dialog) = &mut app.dialog {
                     let (n, k) = (&mut app.name, &mut app.keep);
                     let outcome = dialog.show(ui.ctx(), lang, |ui| {
-                        form_row(ui, lang, name, |ui| {
-                            ui.add(egui::TextEdit::singleline(n).desired_width(f32::INFINITY));
-                        });
-                        form_row(ui, lang, "", |ui| {
-                            ui.checkbox(k, keep);
-                        });
+                        form_row(ui, lang, name, |ui| ui.add(egui::TextEdit::singleline(n).desired_width(f32::INFINITY)));
+                        form_row(ui, lang, "", |ui| ui.checkbox(k, keep));
                     });
                     app.cursor = ui.ctx().output(|o| o.cursor_icon);
                     if outcome.is_some() {

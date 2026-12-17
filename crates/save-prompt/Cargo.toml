@@ -34,3 +34,7 @@ required-features = ["kit"]
 [[test]]
 name = "design_gate"
 required-features = ["kit"]
+
+[[test]]
+name = "dialog"
+required-features = ["kit"]

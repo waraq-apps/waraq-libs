@@ -52,6 +52,9 @@ fn front_page_and_licences_page() {
             h.get_by_label(shown);
             assert!(h.query_by_label(other).is_none(), "the name of the other language is shown");
             h.get_by_label("waraqapps.com");
+            // The company line: Waraq Software / ورق للبرمجيات (not the old name).
+            h.get_by_label_contains(lang.pick("Waraq Software", "ورق للبرمجيات"));
+            assert!(h.query_by_label_contains("Smart Solutions").is_none() && h.query_by_label_contains("للحلول الذكية").is_none());
             save(&mut h, &format!("about-{tag}-{theme}"));
             h.get_by_label(words(lang).licences).click();
             h.run_steps(4);

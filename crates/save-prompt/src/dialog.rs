@@ -97,7 +97,7 @@ pub struct Dialog {
 impl Dialog {
     /// `id_source` tells two dialogs apart; `title` is the bold line at the top.
     #[must_use]
-    pub fn new(id_source: impl Hash, title: impl Into<String>) -> Self {
+    pub fn new(id_source: impl Hash + std::fmt::Debug, title: impl Into<String>) -> Self {
         Dialog { id: Id::new(("waraq-dialog", id_source)), title: title.into(), buttons: Vec::new(), wide: false, enter_default: true }
     }
 

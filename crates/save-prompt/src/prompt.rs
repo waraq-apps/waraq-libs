@@ -78,10 +78,10 @@ pub fn question(lang: Lang, name: &str) -> String {
 }
 
 const CARD_WIDTH: f32 = 460.0;
-const PADDING: Margin = Margin { left: 24, right: 24, top: 20, bottom: 20 };
+pub(crate) const PADDING: Margin = Margin { left: 24, right: 24, top: 20, bottom: 20 };
 const ICON: f32 = 40.0;
 const CLOSE: f32 = 28.0;
-const BUTTON_H: f32 = 32.0;
+pub(crate) const BUTTON_H: f32 = 32.0;
 
 /// The prompt of one document. Make one when the user closes a document with unsaved changes, call
 /// [`SavePrompt::show`] every frame, and drop it with the answer.
@@ -208,7 +208,7 @@ fn keys(ctx: &Context) -> Option<Answer> {
     })
 }
 
-#[derive(Clone, Copy, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum Style {
     Primary,
     Plain,
@@ -257,11 +257,11 @@ pub(crate) fn button(ui: &mut Ui, t: &Tokens, label: &str, mnemonic: Option<usiz
 
 /// The ✕ in the corner at the end of the card (right in English, left in Arabic): no box, a soft disc on hover.
 /// It answers Cancel.
-fn close_button(ui: &mut Ui, t: &Tokens, card: Rect, lang: Lang, name: &str) -> Response {
+pub(crate) fn close_button(ui: &mut Ui, t: &Tokens, card: Rect, lang: Lang, name: &str) -> Response {
     let inset = 12.0;
     let x = if lang.is_rtl() { card.left() + inset } else { card.right() - inset - CLOSE };
     let rect = Rect::from_min_size(pos2(x, card.top() + inset), vec2(CLOSE, CLOSE));
-    let response = ui.interact(rect, Id::new("waraq-save-prompt-close"), Sense::click()).hand();
+    let response = ui.interact(rect, ui.id().with("waraq-close"), Sense::click()).hand();
     response.widget_info(|| WidgetInfo::labeled(WidgetType::Button, true, name));
     let painter = ui.painter();
     if response.hovered() || response.has_focus() {

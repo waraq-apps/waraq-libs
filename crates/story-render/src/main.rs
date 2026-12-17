@@ -73,6 +73,8 @@ struct Options {
     /// The theme id and the mode the stories are shown in.
     theme: String,
     mode: String,
+    /// Lay the stories out right to left (Arabic).
+    rtl: bool,
     /// The density preset, `compact` or `comfortable`; empty keeps the gallery's default.
     density: String,
     /// The contrast, `standard` or `high`; empty keeps the gallery's default.
@@ -93,6 +95,7 @@ fn options() -> Result<Options, String> {
         card: false,
         theme: String::new(),
         mode: "dark".to_owned(),
+        rtl: false,
         density: String::new(),
         contrast: String::new(),
     };
@@ -107,6 +110,7 @@ fn options() -> Result<Options, String> {
             "--room" => options.room = value()?.parse().map_err(|_| "--room takes points".to_owned())?,
             "--scale" => options.scale = value()?.parse().map_err(|_| "--scale takes pixels per point".to_owned())?,
             "--card" => options.card = true,
+            "--rtl" => options.rtl = true,
             "--theme" => options.theme = value()?,
             "--mode" => options.mode = value()?,
             "--density" => options.density = value()?,
@@ -229,6 +233,9 @@ fn root_env(options: &Options) -> RootEnv {
         settings.contrast.clone_from(&options.contrast);
     }
     settings.restore_env(&mut env);
+    if options.rtl {
+        env.direction = waraq_ui::runtime::env::Direction::Rtl;
+    }
     env
 }
 

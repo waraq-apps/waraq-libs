@@ -1,0 +1,36 @@
+name: Dialog pictures
+
+on:
+  push:
+    paths: [".github/workflows/dialog-shots.yml", "crates/story-render/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  shots:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Swatinem/rust-cache@v2
+      - name: Build the renderer
+        run: cargo build --release --locked -p story-render
+      - name: Dialogs, Arabic and English, light and dark, 100% and 150%
+        shell: bash
+        run: |
+          for rtl in en ar; do
+            for mode in light dark; do
+              for scale in 1 1.5; do
+                flag=""; [ "$rtl" = ar ] && flag="--rtl"
+                out="dialog-shots/$rtl-$mode-$(echo "$scale * 100 / 1" | bc)"
+                ./target/release/story-render --only Dialog,DialogFrame,StandardPrompt,UnsavedChangesDialog,RecoveryDialog,FormDialog --mode $mode --scale $scale $flag --out "$out" || exit 1
+              done
+            done
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dialog-shots
+          path: dialog-shots
+          retention-days: 7

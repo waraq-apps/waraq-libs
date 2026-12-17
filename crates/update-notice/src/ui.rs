@@ -250,7 +250,7 @@ impl UpdateBar {
         let fill = Tokens::of(ui).color.info_bg;
         let mut act = BarAction::None;
         egui::Panel::top("waraq-update-notice")
-            .frame(Frame::new().fill(fill).inner_margin(Margin::symmetric(12, 6)))
+            .frame(Frame::new().fill(fill).inner_margin(Margin::symmetric(16, 8)))
             .show(ui, |ui| act = self.body(ui, lang));
         act
     }
@@ -271,7 +271,7 @@ impl UpdateBar {
         let measuring = ui.is_sizing_pass();
         ui.push_id(("waraq-update-notice-status", measuring), |ui| {
             ui.with_layout(lang.row_layout(Align::Center), |ui| {
-                ui.label(RichText::new(label).color(t.color.ink));
+                bar_label(ui, &label, ok.as_slice());
                 if let Some(ok) = ok {
                     ui.add_space(4.0);
                     if button(ui, ok, Color32::TRANSPARENT, t.color.ink).clicked() && !measuring {
@@ -291,7 +291,7 @@ impl UpdateBar {
         }
         let fill = Tokens::of(ui).color.info_bg;
         let mut act = BarAction::None;
-        Frame::new().fill(fill).inner_margin(Margin::symmetric(12, 6)).show(ui, |ui| {
+        Frame::new().fill(fill).inner_margin(Margin::symmetric(16, 8)).show(ui, |ui| {
             ui.set_width(ui.available_width());
             act = self.body(ui, lang);
         });
@@ -308,7 +308,7 @@ impl UpdateBar {
         let measuring = ui.is_sizing_pass();
         ui.push_id(("waraq-update-notice-row", measuring), |ui| {
             ui.with_layout(lang.row_layout(Align::Center), |ui| {
-                ui.label(RichText::new(label).color(t.color.ink));
+                bar_label(ui, &label, &[update, later]);
                 ui.add_space(4.0);
                 if button(ui, update, t.color.blue, t.color.blue_ink).clicked() && !measuring {
                     act = primary;
@@ -362,4 +362,21 @@ fn button(ui: &mut Ui, s: &str, fill: Color32, ink: Color32) -> egui::Response {
         .min_size(Vec2::new(0.0, t.data.button.height));
     let b = if ui.is_sizing_pass() { b.sense(egui::Sense::hover()) } else { b };
     ui.add(b)
+}
+
+/// The bar's message, given only the room the buttons leave: a long message is cut with an ellipsis (the whole text
+/// shows on hover) instead of pushing «لاحقاً» out of the window.
+fn bar_label(ui: &mut Ui, text: &str, buttons: &[&str]) {
+    let t = Tokens::of(ui);
+    let size = t.data.text_style.get("Button").map_or(14.0, |x| x.size);
+    let pad = ui.spacing().button_padding.x * 2.0 + ui.spacing().item_spacing.x;
+    let reserve: f32 = buttons
+        .iter()
+        .map(|b| ui.painter().layout_no_wrap((*b).to_string(), egui::FontId::proportional(size), Color32::WHITE).size().x + pad)
+        .sum();
+    let room = (ui.available_width() - reserve - 8.0).max(40.0);
+    ui.scope(|ui| {
+        ui.set_max_width(room);
+        ui.add(egui::Label::new(RichText::new(text).color(t.color.ink)).truncate()).on_hover_text(text);
+    });
 }

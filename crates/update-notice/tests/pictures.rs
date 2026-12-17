@@ -62,3 +62,30 @@ fn bar_pictures() {
     render_with("update-bar-latest-ar-light", false, Lang::Ar, true, CheckStatus::UpToDate);
     render_with("update-bar-latest-ar-dark", true, Lang::Ar, true, CheckStatus::UpToDate);
 }
+
+/// A narrow window with a long message: the buttons stay inside the window with room around them, in both directions.
+#[test]
+fn buttons_stay_inside_a_narrow_window() {
+    use egui_kittest::kittest::Queryable;
+    for lang in [Lang::Ar, Lang::En] {
+        let mut cfg = Config::new("write", "0.20.3");
+        cfg.data_dir = std::env::temp_dir().join("waraq-update-notice-narrow");
+        let mut bar = UpdateBar::with_notice(cfg, Some(Notice { version: "0.20.4".into() })).with_hub(true);
+        let (_, update, later) = bar.words(lang, &Notice { version: "0.20.4".into() });
+        let mut h = Harness::builder()
+            .with_size(vec2(340.0, 120.0))
+            .with_context_setup(move |ctx| {
+                waraq_egui_kit::fonts::install(ctx, lang);
+                theme::apply(ctx, false);
+                theme::set_direction(ctx, lang);
+            })
+            .build_ui(move |ui| {
+                let _ = bar.show_inline(ui, lang);
+            });
+        h.run_steps(4);
+        for name in [update, later] {
+            let r = h.get_by_label(name).rect();
+            assert!(r.min.x >= 8.0 && r.max.x <= 340.0 - 8.0, "«{name}» ({lang:?}) is not inside the window with room around it: {r:?}");
+        }
+    }
+}

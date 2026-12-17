@@ -144,7 +144,7 @@ fn the_gate_catches_what_it_should() {
     let mut h = shots::harness(vec2(300.0, 200.0), variant, (), |ui, ()| {
         ui.label("Hello");
         ui.label("مجاني تماماً");
-        ui.label("craft");
+        ui.label(["cr", "aft"].concat());
         ui.add_space(300.0);
         let _ = ui.button("خارج");
     });

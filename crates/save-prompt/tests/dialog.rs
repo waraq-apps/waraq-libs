@@ -98,7 +98,7 @@ fn the_primary_button_is_at_the_start_edge_and_the_form_is_mirrored() {
         h.run_steps(5);
         let (export, cancel, name, _, _) = words(lang);
         let (primary, other) = (h.get_by_label(export).rect().center().x, h.get_by_label(cancel).rect().center().x);
-        let label = h.get_by_label(name).rect().center().x;
+        let label = h.get_by_role_and_label(egui::accesskit::Role::Label, name).rect().center().x;
         let field = h.get_by_role(egui::accesskit::Role::TextInput).rect().center().x;
         if lang.is_rtl() {
             assert!(primary > other, "Arabic: the primary button is at the right: {primary} {other}");

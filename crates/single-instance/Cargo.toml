@@ -1,0 +1,15 @@
+[package]
+name = "waraq-single-instance"
+description = "One running instance per program: later launches hand their files to the first and exit"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+# Not the workspace lints: bringing a window forward needs two Win32 calls.
+[lints.rust]
+unsafe_code = "deny"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_UI_WindowsAndMessaging"] }

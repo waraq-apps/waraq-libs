@@ -1,0 +1,18 @@
+name: Single instance
+
+on:
+  push:
+    paths: ["crates/single-instance/**", ".github/workflows/single-instance.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Swatinem/rust-cache@v2
+      - name: Launch three at once, same file and different files, and a hung first instance
+        run: cargo test --locked -p waraq-single-instance

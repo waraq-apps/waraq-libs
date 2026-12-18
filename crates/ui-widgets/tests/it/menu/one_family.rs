@@ -5,8 +5,9 @@ use std::rc::Rc;
 
 use egui::{Key, Modifiers, Pos2};
 use waraq_ui::buttons::Button;
-use waraq_ui::contract::{Bind, Props as _, Show as _, ShowContainer as _, Trigger};
+use waraq_ui::contract::{Bind, Entry, Props as _, Show as _, ShowContainer as _, Trigger};
 use waraq_ui::menu::{Menu, MenuItem};
+use waraq_ui::pickers::Select;
 use waraq_ui::popover::Popover;
 use waraq_ui::testing::{Fixture, pointer, trial};
 
@@ -119,4 +120,32 @@ fn a_click_on_a_button_outside_a_picker_closes_it_and_does_not_press_the_button(
     assert_eq!(clicks.get(), 0, "the click did not reach the button");
     fixture.click_at(at).settle();
     assert_eq!(clicks.get(), 1, "the next click does");
+}
+
+/// Size, then Columns: one click on the second opener closes the first dropdown and opens the second.
+#[trial]
+fn one_click_moves_from_one_dropdown_to_another() {
+    let size = Rc::new(Cell::new(1u8));
+    let shown = size.clone();
+    let mut fixture = Fixture::new(move |ui| {
+        let entries = [Entry::new(1u8, "Letter"), Entry::new(2u8, "Legal")];
+        let mut now = shown.get();
+        Select::new("Size", Bind::bound(&mut now), &entries).show(ui);
+        shown.set(now);
+        // Room below, so the first list does not cover the second opener.
+        ui.add_space(160.0);
+        Menu::new("Columns").show(ui, |ui, _| {
+            MenuItem::new("Two").show(ui);
+        });
+    });
+    fixture.settle();
+    let first = fixture.by_label("Size").expect("the dropdown has a node").center();
+    fixture.click_at(first).settle();
+    assert!(fixture.by_label("Legal").is_some(), "the first list is open");
+    let second = fixture.by_label("Columns").expect("the menu button has a node").center();
+    fixture.click_at(second).settle();
+    assert!(fixture.by_label("Two").is_some(), "one click opened the second");
+    assert!(fixture.by_label("Legal").is_none(), "and closed the first");
+    fixture.click_at(first).settle();
+    assert!(fixture.by_label("Legal").is_some() && fixture.by_label("Two").is_none(), "and back again");
 }

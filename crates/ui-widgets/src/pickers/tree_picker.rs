@@ -11,7 +11,7 @@ use super::SelectFace;
 use super::face::toggle_on_key;
 use super::search;
 use super::words::PickerWords;
-use crate::contract::overlay::{Dismiss, Popup};
+use crate::contract::overlay::{Dismiss, Outside, Popup};
 use crate::contract::{
     Access, Bind, BindMut, CollectionEvent, Common, Component, Cx, Edit as _, EditResponse, MeasureCx, Overlay, OverlayUi, Overlays as _, PaintUi,
     PartsCx, Props as _, Remember as _, Role, ShowCollection as _, WordSetCx as _,
@@ -358,7 +358,7 @@ impl<K: Value + Eq + Hash + 'static> Component for TreePicker<'_, K> {
         };
         // Folders open and close inside the popup, so activating one must not close it: a pick closes it below.
         let list_id = cx.id.with("tree");
-        let overlay = Overlay::dropdown().dismiss(Dismiss::new()).list(list_id);
+        let overlay = Overlay::dropdown().dismiss(Dismiss::new().outside(Outside::Absorb)).list(list_id);
         let events = ui.show(popup, overlay, |ui, body| {
             let fresh = Popup::opening(popup, cx);
             let query = search::show(ui, body, popup, cx, &name, list_id);

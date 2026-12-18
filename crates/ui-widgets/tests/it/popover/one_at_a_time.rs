@@ -1,4 +1,4 @@
-//! One popover at a time: opening a second closes the first.
+//! One popover at a time. The press that closes a popover does nothing else, so the next press opens another.
 
 use std::cell::Cell;
 use std::rc::Rc;
@@ -9,7 +9,7 @@ use waraq_ui::popover::Popover;
 use waraq_ui::testing::{Fixture, trial};
 
 #[trial]
-fn opening_a_second_popover_closes_the_first() {
+fn a_press_on_another_opener_closes_the_popover_and_the_next_opens_its_own() {
     let open = Rc::new([Cell::new(false), Cell::new(false)]);
     let shown = open.clone();
     let mut fixture = Fixture::new(move |ui| {
@@ -31,5 +31,8 @@ fn opening_a_second_popover_closes_the_first() {
     assert!(fixture.by_label("Grid snap").is_some(), "the open popover's body is in the access tree");
     let guides = fixture.by_label("Guides").expect("the second opener is shown");
     fixture.click(&guides).idle(6);
-    assert!(open[1].get() && !open[0].get(), "the second popover opened and the first closed");
+    assert!(!open[0].get() && !open[1].get(), "the first popover closed and the press did nothing else");
+    let guides = fixture.by_label("Guides").expect("the second opener is shown");
+    fixture.click(&guides).idle(6);
+    assert!(open[1].get() && !open[0].get(), "the second popover opened");
 }

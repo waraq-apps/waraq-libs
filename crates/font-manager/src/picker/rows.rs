@@ -13,7 +13,7 @@ use waraq_font_catalog::{Catalog, FaceInfo};
 use waraq_theme::variant::Variant;
 use waraq_ui::buttons::{Button, IconButton, ToggleButton};
 use waraq_ui::choice::{Radio, RadioGroup};
-use waraq_ui::contract::overlay::Dismiss;
+use waraq_ui::contract::overlay::{Dismiss, Outside};
 use waraq_ui::contract::{
     Bind, CollectionEvent, ColumnSpec, Cx, Edit as _, Entry, LeadSource, Overlay, OverlayUi, Overlays as _, Props as _, Remember as _, Show as _,
     ShowCollection as _, ShowContainer as _, Sizing, ToggleColumn, WordSetCx as _, clicked,
@@ -810,7 +810,7 @@ pub(super) fn popup<'a>(picker: &mut FontPicker<'a>, ui: &mut OverlayUi<'_>, cx:
     let mut under_pointer: Option<SlotKey> = None;
     // The field's list keys go to the family list, not to the class column beside it.
     let families = cx.id.with("families");
-    let overlay = Overlay::dropdown().dismiss(Dismiss::new().focus_left(true)).list(families);
+    let overlay = Overlay::dropdown().dismiss(Dismiss::new().outside(Outside::Absorb).focus_left(true)).list(families);
     let faces_at = &*cx;
     let events = ui.show(popup, overlay, |ui, _| {
         let mut events = Vec::new();

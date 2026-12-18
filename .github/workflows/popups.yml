@@ -1,0 +1,22 @@
+name: Popups
+
+on:
+  push:
+    paths: ["crates/ui-contract/src/**", "crates/ui-widgets/**", ".github/workflows/popups.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - run: |
+          git config --global core.longpaths true
+          git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+      - uses: Swatinem/rust-cache@v2
+      - name: One popup family at a time, and the widget tests
+        run: |
+          cargo test --locked -p waraq-ui-widgets --test it --no-fail-fast

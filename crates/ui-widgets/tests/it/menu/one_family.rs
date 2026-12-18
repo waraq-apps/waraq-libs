@@ -134,7 +134,8 @@ fn one_click_moves_from_one_dropdown_to_another() {
         shown.set(now);
         // Room below, so the first list does not cover the second opener.
         ui.add_space(160.0);
-        Menu::new("Columns").show(ui, |ui, _| {
+        let columns = Button::new("Columns").show(ui);
+        Menu::new("Columns").opened_by(&columns, Trigger::Press).show(ui, |ui, _| {
             MenuItem::new("Two").show(ui);
         });
     });

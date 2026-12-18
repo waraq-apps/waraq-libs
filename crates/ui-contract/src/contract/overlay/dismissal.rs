@@ -37,8 +37,9 @@ pub(super) fn dismissal(
     let under_modal = !dismiss.modal && overlay::modal_above(ctx, layer.id);
     // A popup does not stay up once the window is resized or the program loses focus.
     if layer.overlay.rank == Rank::Popup && dismiss.outside != Outside::Keep && dismiss.commands && !under_modal {
-        let size = ctx.content_rect().size();
-        let resized = memory.window.replace(size).is_some_and(|was| was != size);
+        // A change of display scale changes the size in points too, and is no resize.
+        let (size, scale) = (ctx.content_rect().size(), ctx.pixels_per_point());
+        let resized = memory.window.replace((size, scale)).is_some_and(|(was, at)| at == scale && was != size);
         if resized || (crate::runtime::windows::app_away(ctx) && !overlay::opening(ctx, layer.id)) {
             return Some(CloseReason::Outside);
         }

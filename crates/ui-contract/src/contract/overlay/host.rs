@@ -61,8 +61,8 @@ pub(super) struct LayerMemory {
     pub(super) focus_inside: bool,
     /// The layers opened from inside this one have been asked to close.
     family_closed: bool,
-    /// The window's size last time the layer's dismissal was decided: a popup closes when it changes.
-    pub(super) window: Option<Vec2>,
+    /// The window's size and scale last time the layer's dismissal was decided: a popup closes when the size changes.
+    pub(super) window: Option<(Vec2, f32)>,
     /// The layer's focus scope has run in a pass that showed it: the scope takes its initial focus once per appearance.
     scope_entered: bool,
 }

@@ -1,6 +1,7 @@
 //! The completion list of a text control (18.2): the popup shows the candidates the text adapter holds, and a click
 //! on a row hands the pick back to the adapter, which accepts it in its next run.
 
+use crate::contract::overlay::Dismiss;
 use crate::contract::{
     CollectionEvent, Component, Cx, Overlay, OverlayUi, Overlays as _, Props as _, Show as _, ShowCollection as _, WordSetCx as _, lead_position,
 };
@@ -61,7 +62,8 @@ pub(crate) fn show<C: Component, V: 'static>(ui: &mut OverlayUi<'_>, cx: &mut Cx
     };
     let list_id = cx.id.with("completions");
     let focus = Overlay::dropdown().focus.list_enter(enter).list(list_id);
-    let overlay = Overlay::dropdown().focus(focus);
+    // Suggestions under a field being typed in: a press elsewhere still lands where it was made.
+    let overlay = Overlay::dropdown().focus(focus).dismiss(Dismiss::new().on_activate(true).focus_left(true));
     let events = ui.show(popup, overlay, |ui, _| {
         let list = List::options(name.clone()).id(list_id).rows_stamp(stamp).show_items(ui, &Candidates { labels: &labels }, &mut |at, _| {
             let row = ListRow::new(labels[*at].clone()).option().role(TypeRole::Mono).lead_role(TypeRole::Mono);

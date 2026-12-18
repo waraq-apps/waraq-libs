@@ -57,6 +57,7 @@ pub enum Launch {
 }
 
 struct Request {
+    id: u64,
     files: Vec<PathBuf>,
     taken: Sender<()>,
 }
@@ -64,6 +65,7 @@ struct Request {
 #[derive(Default)]
 struct Shared {
     queue: Vec<Request>,
+    next: u64,
     polled: bool,
     waker: Option<Box<dyn Fn() + Send>>,
 }
@@ -190,9 +192,12 @@ fn answer(mut stream: TcpStream, shared: &Mutex<Shared>, token: &str) {
     if writeln!(stream, "{}", if polled { "running" } else { "starting" }).is_err() {
         return;
     }
+    let id;
     {
         let mut shared = locked(shared);
-        shared.queue.push(Request { files: files.clone(), taken });
+        shared.next += 1;
+        id = shared.next;
+        shared.queue.push(Request { id, files, taken });
         if let Some(wake) = &shared.waker {
             wake();
         }
@@ -200,7 +205,7 @@ fn answer(mut stream: TcpStream, shared: &Mutex<Shared>, token: &str) {
     if wait.recv_timeout(if polled { TAKE } else { TAKE_STARTING }).is_err() {
         // Take the request back, unless a poll has it already: exactly one side opens the files.
         let mut shared = locked(shared);
-        if let Some(at) = shared.queue.iter().position(|request| request.files == files) {
+        if let Some(at) = shared.queue.iter().position(|request| request.id == id) {
             shared.queue.remove(at);
             let _ = writeln!(stream, "busy");
             return;

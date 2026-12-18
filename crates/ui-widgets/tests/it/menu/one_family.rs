@@ -31,6 +31,8 @@ fn two_context_menus() -> Fixture {
     Fixture::new(|ui| {
         for (name, row) in [("Left", "Alpha"), ("Right", "Beta")] {
             let opener = Button::new(name).show(ui);
+            // Room below, so the first menu does not cover the second button.
+            ui.add_space(160.0);
             Menu::new(name).opened_by(&opener, Trigger::Context).id_salt(name).show(ui, |ui, _| {
                 MenuItem::new(row).show(ui);
             });

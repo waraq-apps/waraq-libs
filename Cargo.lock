@@ -11482,7 +11482,7 @@ dependencies = [
 [[package]]
 name = "waraq-egui-kit"
 version = "0.1.0"
-source = "git+https://github.com/waraq-apps/waraq-egui-kit?rev=c8e6188be54ce12b427668b6e450d6016642507c#c8e6188be54ce12b427668b6e450d6016642507c"
+source = "git+https://github.com/waraq-apps/waraq-egui-kit?rev=00b749485be5b823c8f0beb9193ba52daf0d714f#00b749485be5b823c8f0beb9193ba52daf0d714f"
 dependencies = [
  "egui",
  "serde",

@@ -18,6 +18,7 @@ pub(crate) mod icon_row;
 
 pub(crate) mod native;
 
+pub(crate) mod one_family;
 pub(crate) mod openers;
 
 pub(crate) mod overflow;

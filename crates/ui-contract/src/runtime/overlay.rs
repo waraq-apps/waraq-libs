@@ -272,6 +272,8 @@ pub(crate) struct Pass {
     claimed: Vec<Id>,
     /// The layers a primary press landed outside of, this pass, while their dismissal keeps them open.
     pressed_outside: Vec<Id>,
+    /// The screen rects of the controls that open a popup, shown this pass, each with its egui layer (`note_openers`).
+    openers: Vec<(Rect, Layer)>,
     /// The popup a press that opened it ended on, and where, this pass.
     dragged_release: Option<(Id, Pos2)>,
     /// The layers asked to come to the front this pass (`raise`).
@@ -305,6 +307,8 @@ pub(crate) struct Persist {
     /// The screen rects a press may land in without closing the top menu family: the family and its anchors. `None`
     /// when the top layer does not absorb outside presses.
     absorb_zone: Option<Vec<Rect>>,
+    /// The controls that open a popup: a press on one is not absorbed, so it closes the open popup and opens its own.
+    openers: Vec<(Rect, Layer)>,
     /// An outside press the input hook removed for the running pass.
     outside_press: Option<Pos2>,
     /// The top live modal layer of the last finished pass in this viewport.
@@ -345,6 +349,7 @@ fn with_pass<R>(ctx: &Context, f: impl FnOnce(&mut Pass) -> R) -> R {
             pass.activated.clear();
             pass.claimed.clear();
             pass.pressed_outside.clear();
+            pass.openers.clear();
             pass.dragged_release = None;
             pass.raise.clear();
             pass.place = None;
@@ -737,12 +742,18 @@ pub(crate) fn closed_by_activation(ctx: &Context, id: Id) -> bool {
 /// so nothing below the menu sees them (`Outside::Absorb`), and keeps the first one for the layers' dismissal.
 /// Returns whether it removed one.
 pub(crate) fn absorb_presses(ctx: &Context, input: &mut crate::runtime::egui::input::RawInput) -> bool {
-    let zone = with_persist(ctx, input.viewport_id, |persist| persist.absorb_zone.clone());
+    let (zone, openers) = with_persist(ctx, input.viewport_id, |persist| (persist.absorb_zone.clone(), persist.openers.clone()));
     let Some(zone) = zone else { return false };
+    // An opener under another layer (a dialog over it) is not what the press lands on.
+    let opener_at = |pos: Pos2| {
+        openers.iter().any(|(rect, layer)| {
+            rect.contains(pos) && areas::layer_at(ctx, pos).is_none_or(|at| at == *layer || at.order == egui::Order::Background)
+        })
+    };
     let before = input.events.len();
     let mut first = None;
     input.events.retain(|event| match event {
-        egui::Event::PointerButton { pos, pressed: true, .. } if !zone.iter().any(|rect| rect.contains(*pos)) => {
+        egui::Event::PointerButton { pos, pressed: true, .. } if !zone.iter().any(|rect| rect.contains(*pos)) && !opener_at(*pos) => {
             first.get_or_insert(*pos);
             false
         }
@@ -769,6 +780,27 @@ pub(crate) fn absorbed_press_raw(ctx: &Context) -> Option<Pos2> {
 /// that showed one of them runs while it waits.
 pub(crate) fn close_queued(ctx: &Context, ids: &[Id]) -> bool {
     !ids.is_empty() && pass_state::with::<Closes, _>(ctx, |closes| closes.0.iter().any(|(closed, ..)| ids.contains(closed)))
+}
+
+/// The journal's note of [`note_openers`]: the layer stays, the rects move with the record.
+#[derive(Debug, PartialEq)]
+struct OpenerNote(Layer, Vec<Rect>);
+
+impl Shift for OpenerNote {
+    fn shifted(&self, by: &egui::RecordShift) -> Self {
+        OpenerNote(self.0, self.1.shifted(by))
+    }
+
+    fn snapped(&self, to: &Self, within: f32) -> Self {
+        OpenerNote(self.0, self.1.snapped(&to.1, within))
+    }
+}
+
+/// Records controls of this pass that open a popup, by their screen rects on the egui layer `layer`. A replay of the
+/// run that showed them records them again.
+pub(crate) fn note_openers(ctx: &Context, layer: Layer, rects: Vec<Rect>) {
+    crate::runtime::replay::journal(ctx, || OpenerNote(layer, rects.clone()), |ctx, note| note_openers(ctx, note.0, note.1.clone()));
+    with_pass(ctx, |pass| pass.openers.extend(rects.into_iter().map(|rect| (rect, layer))));
 }
 
 /// Records the toggling parts that sit beside the anchor of the layer `id` shown in this pass. A replay of the run
@@ -977,6 +1009,7 @@ pub(crate) fn end_pass(ctx: &Context) {
             false
         });
         persist.outside_press = None;
+        persist.openers = with_pass(ctx, |pass| pass.openers.clone());
         persist.absorb_zone = families
             .iter()
             .rev()

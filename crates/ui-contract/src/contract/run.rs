@@ -1242,10 +1242,30 @@ fn state_steps(p: &mut Pass<'_, '_, '_>, ui: &mut Ui, env: &Env, h: &HostStep) {
     p.trace.mark(Step::State);
     let open = facts.overlays && overlay::popup_shown(&h.ctx, h.id);
     let expanded = e.expanded() == Some(true);
+    if facts.overlays && p.resolved.enabled {
+        note_own_openers(h, ui, e.core_ref(), e.expanded().is_some());
+    }
     steps::state(e, style, open, expanded, env.ink);
     if e.core_ref().state.flags.contains(crate::style::Flags::FOCUSED) {
         commands::note_focus(&h.ctx, h.id, &env.commands);
     }
+}
+
+/// The parts of the component that open its popups: those that toggle one (a split button's arrow, not its action), or
+/// the whole control when the popup is its own (a select).
+fn note_own_openers(h: &HostStep, ui: &Ui, core: &super::cx::CxCore<'_>, expands: bool) {
+    let rects: Vec<Rect> = if !core.toggles.is_empty() {
+        core.toggles.iter().filter_map(|toggle| core.results.get(&(toggle.part.key, toggle.part.index)).map(|result| result.rect)).collect()
+    } else if expands && overlay::owns_popup(&h.ctx, h.id) {
+        vec![core.rect]
+    } else {
+        return;
+    };
+    let layer = ui.layer_id();
+    let to_screen = h.ctx.layer_transform_to_global(layer);
+    let rects = rects.into_iter().map(|rect| rect.intersect(ui.clip_rect())).filter(Rect::is_positive);
+    let rects = rects.map(|rect| to_screen.map_or(rect, |map| map * rect)).collect();
+    crate::runtime::overlay::note_openers(&h.ctx, layer, rects);
 }
 
 /// Step 13, paint: a composite's `paint` shows its children here. Leaves the clip inside the component's rect for

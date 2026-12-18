@@ -2,7 +2,7 @@ name: Popups
 
 on:
   push:
-    paths: ["crates/ui-contract/src/**", "crates/ui-widgets/tests/it/menu/**", ".github/workflows/popups.yml"]
+    paths: ["crates/ui-contract/src/**", "crates/ui-widgets/**", ".github/workflows/popups.yml"]
   workflow_dispatch:
 
 permissions:
@@ -17,6 +17,6 @@ jobs:
           git config --global core.autocrlf false
       - uses: actions/checkout@v4
       - uses: Swatinem/rust-cache@v2
-      - name: One popup family at a time, and the menu tests
+      - name: One popup family at a time, and the widget tests
         run: |
-          cargo test --locked -p waraq-ui-widgets --test it -- menu::
+          cargo test --locked -p waraq-ui-widgets --test it --no-fail-fast

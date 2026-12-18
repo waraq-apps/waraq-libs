@@ -300,10 +300,10 @@ impl Overlay {
     }
 
     /// A popover: a popup anchored below, from its content, at least as wide as its anchor and capped by the window,
-    /// taking focus in. It closes when the focus moves out of it. Its content stands `POPOVER_PAD` in from the edges.
+    /// taking focus in. It closes when the focus moves out of it or a press lands outside it, and that press goes no further. Its content stands `POPOVER_PAD` in from the edges.
     pub fn popover() -> Overlay {
         let mut overlay = Overlay::base(Rank::Popup, Overlay::below(), OverlayFit::Content, OwnerClass::Popup, FocusPolicy::POPUP);
-        overlay.dismiss = Dismiss::new().focus_left(true);
+        overlay.dismiss = Dismiss::new().outside(Outside::Absorb).focus_left(true);
         overlay.min_width = MinWidth::Anchor;
         overlay.pad = POPOVER_PAD;
         overlay
@@ -311,11 +311,11 @@ impl Overlay {
 
     /// A dropdown list: from its content, at least as wide as its anchor and capped, focus stays on the anchor, and
     /// `space.pad.regular` off the window's edges ([`Overlay::off_edge`]). It closes when a row is activated or the
-    /// focus leaves the anchor. The opener's list keys go to the collection [`Overlay::list`] names.
+    /// focus leaves the anchor; a press outside closes it and goes no further. The opener's list keys go to the collection [`Overlay::list`] names.
     pub fn dropdown() -> Overlay {
         let focus = FocusPolicy::POPUP.trap(false).restore(false).initial(Initial::KeepAnchor);
         let mut overlay = Overlay::base(Rank::Popup, Overlay::below(), OverlayFit::ContentCapped(DROPDOWN_SHARE), OwnerClass::PassivePopup, focus);
-        overlay.dismiss = Dismiss::new().on_activate(true).focus_left(true);
+        overlay.dismiss = Dismiss::new().outside(Outside::Absorb).on_activate(true).focus_left(true);
         overlay.min_width = MinWidth::Anchor;
         overlay.popup = PopupKind::Listbox;
         overlay.off_edge = true;

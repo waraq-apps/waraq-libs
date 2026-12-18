@@ -71,6 +71,11 @@ impl Opener {
             crate::runtime::egui::access::offer_context_menu(&anchor.ctx, anchor.id);
         }
         let request = keys::context_request(&anchor.ctx, anchor.id);
+        if anchor.enabled() && matches!(trigger, Trigger::Click | Trigger::Press | Trigger::Hold | Trigger::Manual) {
+            let rect = anchor.interact_rect;
+            let screen = anchor.ctx.layer_transform_to_global(anchor.layer_id).map_or(rect, |map| map * rect);
+            crate::runtime::overlay::note_openers(&anchor.ctx, anchor.layer_id, vec![screen]);
+        }
         let (fired, opening, pressed, clicked) = pointer::with_pass_raw(&anchor.ctx, |pass| {
             let Some(frame) = pass.frame.as_ref() else { return (false, Opening::Plain, false, false) };
             let inside = frame

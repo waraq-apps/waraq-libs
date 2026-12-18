@@ -766,7 +766,7 @@ impl FooterBar {
                 let least = if column { LeastWidth::DialogSideButton } else { LeastWidth::DialogButton };
                 let look = Env::of(ui).get::<DialogButtonLook>();
                 let place = |ui: &mut Ui, shown: &mut Shown| {
-                    for at in display_order(&roles, os == Os::Windows, column) {
+                    for at in display_order(&roles, true, column) {
                         let button = &buttons[at];
                         let variant = match button.role {
                             DialogRole::Accept => Variant::PRIMARY,

@@ -96,7 +96,7 @@ impl Role {
     /// or flips a value on a click (a check box, radio button, switch or colour well); none for the rest.
     pub const fn hover_cursor(self) -> Option<waraq_behavior::CursorIcon> {
         match self {
-            Role::LINK | Role::CHECK_BOX | Role::RADIO_BUTTON | Role::SWITCH | Role::COLOR_WELL => Some(waraq_behavior::CursorIcon::PointingHand),
+            Role::LINK | Role::BUTTON | Role::CHECK_BOX | Role::RADIO_BUTTON | Role::SWITCH | Role::COLOR_WELL => Some(waraq_behavior::CursorIcon::PointingHand),
             _ => None,
         }
     }

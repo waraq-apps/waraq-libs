@@ -188,15 +188,15 @@ impl Question {
             .collect()
     }
 
-    /// Where `answer` stands in the row, from the start edge, on every OS: Don't Save, Cancel, Save; reverting, Cancel,
-    /// Revert.
+    /// Where `answer` stands in the row, from the start edge, on every OS, as Windows orders it: Save, Don't Save,
+    /// Cancel; reverting, Revert, Cancel.
     fn place(&self, answer: CloseAnswer) -> u8 {
         match (self.scope, answer) {
-            (CloseScope::Revert, CloseAnswer::Cancel) => 0,
-            (CloseScope::Revert, _) => 1,
-            (_, CloseAnswer::DontSave) => 0,
-            (_, CloseAnswer::Cancel) => 1,
-            (_, CloseAnswer::Save) => 2,
+            (CloseScope::Revert, CloseAnswer::Cancel) => 1,
+            (CloseScope::Revert, _) => 0,
+            (_, CloseAnswer::Save) => 0,
+            (_, CloseAnswer::DontSave) => 1,
+            (_, CloseAnswer::Cancel) => 2,
         }
     }
 

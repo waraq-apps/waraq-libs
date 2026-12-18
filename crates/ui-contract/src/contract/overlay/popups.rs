@@ -177,6 +177,11 @@ fn register(ctx: &Context, owner: Id, popup: Id) {
     });
 }
 
+/// Whether `owner` registered a popup of its own this pass.
+pub(crate) fn owns_popup(ctx: &Context, owner: Id) -> bool {
+    !registered_by(ctx, owner).is_empty()
+}
+
 /// The popups `owner` registered this pass, in the order it registered them.
 fn registered_by(ctx: &Context, owner: Id) -> Vec<Id> {
     with_popups(ctx, |popups| {

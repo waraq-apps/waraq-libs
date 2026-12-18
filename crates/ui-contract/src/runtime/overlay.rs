@@ -864,10 +864,24 @@ pub(crate) fn close_queued(ctx: &Context, ids: &[Id]) -> bool {
     !ids.is_empty() && pass_state::with::<Closes, _>(ctx, |closes| closes.0.iter().any(|(closed, ..)| ids.contains(closed)))
 }
 
+/// The journal's note of [`note_openers`]: the layer stays, the rects move with the record.
+#[derive(Debug, PartialEq)]
+struct OpenerNote(Layer, Vec<Rect>);
+
+impl Shift for OpenerNote {
+    fn shifted(&self, by: &egui::RecordShift) -> Self {
+        OpenerNote(self.0, self.1.shifted(by))
+    }
+
+    fn snapped(&self, to: &Self, within: f32) -> Self {
+        OpenerNote(self.0, self.1.snapped(&to.1, within))
+    }
+}
+
 /// Records controls of this pass that open a popup, by their screen rects on the egui layer `layer`. A replay of the
 /// run that showed them records them again.
 pub(crate) fn note_openers(ctx: &Context, layer: Layer, rects: Vec<Rect>) {
-    crate::runtime::replay::journal(ctx, || (layer.id, rects.clone()), move |ctx, (_, rects)| note_openers(ctx, layer, rects.clone()));
+    crate::runtime::replay::journal(ctx, || OpenerNote(layer, rects.clone()), |ctx, note| note_openers(ctx, note.0, note.1.clone()));
     with_pass(ctx, |pass| pass.openers.extend(rects.into_iter().map(|rect| (rect, layer))));
 }
 

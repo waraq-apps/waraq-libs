@@ -3,7 +3,7 @@ name: Dialog pictures
 
 on:
   push:
-    paths: [".github/workflows/dialog-shots.yml", "crates/story-render/**"]
+    paths: [".github/workflows/dialog-shots.yml", "crates/story-render/**", "crates/ui-panels/src/**", "crates/text/src/**"]
   workflow_dispatch:
 
 permissions:

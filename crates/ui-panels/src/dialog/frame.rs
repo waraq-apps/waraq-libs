@@ -7,6 +7,7 @@ use crate::contract::{
     Show as _, ShowContainer as _, WordSetCx as _, WrapWidth,
 };
 use crate::contract::{NoValue, Outcome};
+use crate::layout_components::Row;
 use crate::primitives::IconSpec;
 use crate::runtime::env::Label;
 use crate::runtime::overlay::CloseReason;
@@ -219,10 +220,13 @@ pub(crate) fn footer_in(
             bar.column().show_footer(ui).picked
         } else if content.is_some() && !across {
             // The content stands at the start of the buttons' line.
-            bar.show_footer_leading(ui, |ui, bar| {
-                if let Some(content) = content.as_mut() {
-                    content(ui, &mut FooterCx { bar, dialog: cx, close: &mut close });
-                }
+            // One unit at the start edge, the buttons at the end edge, as in "Tabs…   OK  Cancel".
+            bar.spread().show_footer_leading(ui, |ui, bar| {
+                Row::new().show(ui, |ui, _| {
+                    if let Some(content) = content.as_mut() {
+                        content(ui, &mut FooterCx { bar, dialog: cx, close: &mut close });
+                    }
+                });
             })
             .0
             .picked

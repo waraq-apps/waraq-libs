@@ -754,6 +754,12 @@ impl FooterBar {
         }
     }
 
+    #[must_use]
+    pub(crate) fn spread(mut self) -> Self {
+        self.props.layout = self.props.layout.clone().align(RowAlign::SpaceBetween);
+        self
+    }
+
     /// The members stay on one line in the bar and do not continue on a new line when they do not fit: a dialog's side
     /// buttons standing in a row in a short window, which measures the row at its one-line width to decide whether the
     /// row fits beside the body.

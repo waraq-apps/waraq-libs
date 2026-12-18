@@ -54,10 +54,10 @@ fn press_outside(make: fn() -> Overlay) -> (bool, u32) {
 }
 
 #[trial]
-fn an_outside_press_closes_a_dropdown_and_reaches_the_widget_below() {
+fn an_outside_press_closes_a_dropdown_and_goes_no_further() {
     let (open, presses) = press_outside(Overlay::dropdown);
     assert!(!open, "an outside press closes the popup");
-    assert!(presses > 0, "the press reaches the widget below");
+    assert_eq!(presses, 0, "the press does not reach the widget below");
 }
 
 #[trial]

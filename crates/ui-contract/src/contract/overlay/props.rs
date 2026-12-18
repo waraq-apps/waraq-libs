@@ -234,7 +234,7 @@ impl Overlay {
     /// taking focus in. It closes when the focus moves out of it.
     pub fn popover() -> Overlay {
         let mut overlay = Overlay::base(Rank::Popup, Overlay::below(), OverlayFit::Content, OwnerClass::Popup, FocusPolicy::POPUP);
-        overlay.dismiss = Dismiss::new().focus_left(true);
+        overlay.dismiss = Dismiss::new().outside(Outside::Absorb).focus_left(true);
         overlay.min_width = MinWidth::Anchor;
         overlay
     }
@@ -245,7 +245,7 @@ impl Overlay {
     pub fn dropdown() -> Overlay {
         let focus = FocusPolicy::POPUP.trap(false).restore(false).initial(Initial::KeepAnchor);
         let mut overlay = Overlay::base(Rank::Popup, Overlay::below(), OverlayFit::ContentCapped(DROPDOWN_SHARE), OwnerClass::PassivePopup, focus);
-        overlay.dismiss = Dismiss::new().on_activate(true).focus_left(true);
+        overlay.dismiss = Dismiss::new().outside(Outside::Absorb).on_activate(true).focus_left(true);
         overlay.min_width = MinWidth::Anchor;
         overlay.popup = PopupKind::Listbox;
         overlay

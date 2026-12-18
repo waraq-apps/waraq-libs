@@ -1050,8 +1050,14 @@ pub(crate) fn end_pass(ctx: &Context) {
             .rev()
             .find_map(|members| members.iter().rev().find(|entry| !entry.exiting && entry.takes_keys()).map(|top| (top, members)))
             .filter(|(top, _)| top.absorbs)
-            .map(|(_, members)| {
-                members.iter().flat_map(|member| std::iter::once(member.rect).chain(member.anchor).chain(member.peers.iter().copied())).collect()
+            .map(|(top, members)| {
+                // What a popup opened from stands outside it: a press on the dialog, window or panel under a list only
+                // closes the list. A parent menu or popover is part of the popup and stays inside.
+                members
+                    .iter()
+                    .filter(|member| top.rank != Rank::Popup || member.rank == Rank::Popup)
+                    .flat_map(|member| std::iter::once(member.rect).chain(member.anchor).chain(member.peers.iter().copied()))
+                    .collect()
             });
         (order, to_top, floats, asked)
     });

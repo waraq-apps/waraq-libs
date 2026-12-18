@@ -61,8 +61,20 @@ pub(super) struct LayerMemory {
     pub(super) focus_inside: bool,
     /// The layers opened from inside this one have been asked to close.
     family_closed: bool,
+    /// The window's size and scale last time the layer's dismissal was decided: a popup closes when the size changes.
+    pub(super) window: Option<(Vec2, f32)>,
     /// The layer's focus scope has run in a pass that showed it: the scope takes its initial focus once per appearance.
     scope_entered: bool,
+}
+
+/// One popup family at a time: a popup that takes focus, shown for the first time, closes every popup outside the
+/// layers it was opened from, as a second menu or picker does in an office program.
+fn close_other_families(ctx: &Context, overlay: &Overlay, id: Id, parent: Option<Id>, appears: bool) {
+    if appears && overlay.rank == Rank::Popup && overlay.dismiss.outside != Outside::Keep && overlay.focus != FocusPolicy::NONE {
+        let mut family = vec![id];
+        family.extend(parent);
+        overlay::close_popups_outside(ctx, &family);
+    }
 }
 
 pub(super) fn memory_slot(id: Id) -> Id {
@@ -224,6 +236,7 @@ pub(crate) fn host(ctx: &Context, layer: &Layer<'_>, body: &mut dyn FnMut(&mut U
     if overlay.rank.is_modal() && appears {
         overlay::close_popups_under_modal(ctx, layer.id);
     }
+    close_other_families(ctx, overlay, layer.id, parent, appears && !layer.exiting);
     overlay::begin_layer(ctx, layer.id, tier, layer.exiting, placed.side);
     let shown = areas::show_layer(ctx, &spec, |ui| {
         if let Some(region) = layer.region {
@@ -329,6 +342,7 @@ fn host_in_popup(ctx: &Context, layer: &Layer<'_>, popup: PopupRoom, body: &mut 
     if overlay.rank.is_modal() && appears {
         overlay::close_popups_under_modal(ctx, layer.id);
     }
+    close_other_families(ctx, overlay, layer.id, parent, appears && !layer.exiting);
     // The body reports in its parent's space: the popup's points are the opener's screen less the layer's place.
     let to_parent = overlay::parent_space(ctx, layer.id);
     let tooltip = overlay.rank == Rank::Tooltip;

@@ -34,6 +34,16 @@ pub(super) fn dismissal(
     // A layer that stays open under a modal (an alert its own field raised) leaves the modal's presses and focus to it,
     // and its opener, blocked by the modal, is still there.
     let under_modal = !dismiss.modal && overlay::modal_above(ctx, layer.id);
+    // A popup does not stay up once the window is resized or the program loses focus.
+    if layer.overlay.rank == Rank::Popup && dismiss.outside != Outside::Keep && dismiss.commands && !under_modal {
+        // A change of display scale changes the size in points too, and is no resize.
+        // The OS window's own size: a headless pass has none.
+        let now = ctx.input(|input| input.viewport().inner_rect.map(|rect| rect.size())).map(|size| (size, ctx.pixels_per_point()));
+        let resized = std::mem::replace(&mut memory.window, now).zip(now).is_some_and(|((was, at), (size, scale))| at == scale && was != size);
+        if resized || (crate::runtime::windows::app_away(ctx) && !overlay::opening(ctx, layer.id)) {
+            return Some(CloseReason::Outside);
+        }
+    }
     if dismiss.anchor_gone && !under_modal && layer.overlay.opener.as_ref().is_some_and(|first| !first.active(ctx, None).0.enabled) {
         return Some(CloseReason::AnchorGone);
     }

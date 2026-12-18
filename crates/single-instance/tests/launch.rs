@@ -21,8 +21,8 @@ fn launch() {
             let mut open = files;
             // A slow start, so the other launches arrive before the first poll.
             sleep(Duration::from_millis(600));
-            instance.poll();
             if hung {
+                instance.poll();
                 std::fs::write(result.with_extension("ready"), "").unwrap();
                 sleep(Duration::from_secs(8));
             } else {

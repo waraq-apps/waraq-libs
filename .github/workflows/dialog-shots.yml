@@ -1,4 +1,5 @@
 name: Dialog pictures
+# Renders the dialogs offscreen; see the dialog-shots artifact.
 
 on:
   push:

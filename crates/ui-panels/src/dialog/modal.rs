@@ -348,6 +348,8 @@ impl<'a> Dialog<'a> {
     /// Where the buttons and the footer content stand; across the foot by default.
     #[must_use]
     pub fn button_place(mut self, place: ButtonPlace) -> Self {
+        // Waraq dialogs keep their buttons in a row at the foot, as Word does: a column beside the body is not drawn.
+        let place = if place == ButtonPlace::Side { ButtonPlace::Foot } else { place };
         self.place = place;
         self.props.end = (place == ButtonPlace::Side).then_some(SIDE_BUTTONS);
         if self.props.footer.is_some() {

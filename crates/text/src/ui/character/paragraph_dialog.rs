@@ -20,22 +20,24 @@ use egui::{Rect, Response, Ui, Vec2, pos2, vec2};
 use waraq_behavior::{Axis, EditEvent, Metrics, Mixed, NumberCodec, SelectionChange, keyed};
 use waraq_theme::variant::Tone;
 use waraq_ui::choice::{Checkbox, Radio, RadioGroup};
+use waraq_ui::buttons::{Button, IconButton};
 use waraq_ui::contract::{
-    Bind, CollectionEvent, Common, Component, Cx, Entry, FieldLayout, MeasureCx, PaintUi, Props as _, Role, Show as _, ShowCollection as _,
+    Bind, CollectionEvent, IconId, Common, Component, Cx, Entry, FieldLayout, MeasureCx, PaintUi, Props as _, Role, Show as _, ShowCollection as _,
     ShowContainer as _, SideLabel,
 };
 use waraq_ui::dialog::{
-    ButtonPlace, Dialog, DialogId, DialogResult, DialogStack, HeldAnswer, HeldOk, StackDialog, dialog_id, serde_fields, set_serde_field,
+    Dialog, DialogId, DialogResult, DialogStack, HeldAnswer, HeldOk, StackDialog, dialog_id, serde_fields, set_serde_field,
 };
 use waraq_ui::display::Text;
 use waraq_ui::form::{Field, FieldGroup, Help};
-use waraq_ui::layout_components::Stack;
+use waraq_ui::layout_components::{Row as Line, Stack};
 use waraq_ui::pickers::Select;
-use waraq_ui::primitives::TextRun;
+use waraq_ui::primitives::PaintShape;
+use waraq_ui::runtime::overlay::CloseReason;
 use waraq_ui::runtime::env::{Env, Label, UnitKind, Units};
 use waraq_ui::runtime::words::CommonWords;
 use waraq_ui::sections::{DialogRole, FooterButton, GroupBox};
-use waraq_ui::style::{ComponentStyle, Corners, StyleColor, StyleCx, SurfaceKind, TypeRole};
+use waraq_ui::style::{ComponentStyle, Corners, StyleColor, StyleCx, SurfaceKind};
 use waraq_ui::tabs::{Tab, TabKind, TabStrip};
 use waraq_ui::text::NumberField;
 
@@ -101,6 +103,12 @@ waraq_ui::words! {
         top_line_punct: "paragraphDialog.topLinePunct" = "Compress punctuation at the start of a line";
         auto_space_de: "paragraphDialog.autoSpaceDe" = "Add space between Asian and Latin text";
         auto_space_dn: "paragraphDialog.autoSpaceDn" = "Add space between Asian text and numbers";
+        set_as_default: "paragraphDialog.setAsDefault" = "Set As Default";
+        outline_level: "paragraphDialog.outlineLevel" = "Outline level";
+        body_text: "paragraphDialog.bodyText" = "Body Text";
+        level: template "paragraphDialog.level" = "Level {n}";
+        increase: template "paragraphDialog.increase" = "Increase {field}";
+        decrease: template "paragraphDialog.decrease" = "Decrease {field}";
     }
 }
 
@@ -214,6 +222,9 @@ pub struct ParagraphFormat {
     pub space_after_kind: SpacingKind,
     /// The line spacing rule and its value.
     pub line_spacing: Option<LineSpacing>,
+    /// The outline level: 0 is body text, 1 to 9 the heading levels. The outer `None` hides the row; `Some(None)` is mixed.
+    #[serde(default, skip_serializing_if = "Option::is_none", with = "shown_or_hidden")]
+    pub outline_level: Option<Option<u8>>,
     /// The paragraph's direction. The outer `None` hides the row; `Some(None)` shows it empty, for paragraphs that
     /// differ.
     #[serde(default, skip_serializing_if = "Option::is_none", with = "shown_or_hidden")]
@@ -288,6 +299,8 @@ pub struct ParagraphAnswer {
     pub format: ParagraphFormat,
     /// Whether Tabs… was pressed.
     pub open_tabs: bool,
+    /// Whether Set As Default was pressed: the app applies the format and keeps it as the default.
+    pub set_default: bool,
 }
 
 /// The Paragraph dialog.
@@ -317,6 +330,10 @@ pub struct ParagraphDialog {
     /// Whether OK files its answer for the app to judge instead of closing.
     hold: bool,
     held: HeldAnswer<ParagraphAnswer>,
+    /// Whether the dialog offers Set As Default.
+    offer_default: bool,
+    /// Whether the Asian Typography page is offered.
+    asian_page_on: bool,
 }
 
 impl ParagraphDialog {
@@ -338,6 +355,8 @@ impl ParagraphDialog {
             tab: ParagraphTab::default(),
             hold: false,
             held: HeldAnswer::new(),
+            offer_default: false,
+            asian_page_on: false,
         }
     }
 
@@ -359,6 +378,20 @@ impl ParagraphDialog {
     #[must_use]
     pub fn word(mut self, word: bool) -> Self {
         self.word = word;
+        self
+    }
+
+    /// Offers Set As Default at the start of the button row; the answer's `set_default` says it was pressed.
+    #[must_use]
+    pub fn set_as_default(mut self, on: bool) -> Self {
+        self.offer_default = on;
+        self
+    }
+
+    /// Shows the Asian Typography page (off by default).
+    #[must_use]
+    pub fn asian_typography(mut self, on: bool) -> Self {
+        self.asian_page_on = on;
         self
     }
 
@@ -388,12 +421,14 @@ const MAX_SPACING_LINES: f32 = 10.0;
 const AT_DECIMALS: usize = 2;
 /// Lines in each sample paragraph of the preview.
 const SAMPLE_LINES: usize = 3;
-/// How many samples wide the preview is when its room is not known.
-const PREVIEW_SAMPLES: f32 = 6.0;
+/// The preview's page, at most this wide.
+const PAGE_WIDTH: f32 = 260.0;
+/// A line of the sketch before scaling, the scale, and the height of its bar.
+const SKETCH_ROW: f32 = 10.0;
+const SKETCH_SCALE: f32 = 0.5;
+const BAR: f32 = 2.5;
 /// The index of the OK button among the dialog's buttons.
 const OK: usize = 0;
-/// The index of the Tabs… button among the dialog's buttons.
-const TABS: usize = 2;
 /// The index of the Cancel button among the dialog's buttons.
 const CANCEL: usize = 1;
 
@@ -643,7 +678,7 @@ impl ParagraphDialog {
 
     /// Whether the dialog shows Word's three pages.
     fn paged(&self) -> bool {
-        self.word && self.format.breaks.is_some() && self.format.asian.is_some()
+        self.word && self.format.breaks.is_some()
     }
 
     fn body(&mut self, ui: &mut Ui, scope: &Scope<'_>, valid: &Cell<bool>) {
@@ -655,7 +690,7 @@ impl ParagraphDialog {
         }
         match self.tab {
             ParagraphTab::LineAndPageBreaks if paged => self.breaks_page(ui, words),
-            ParagraphTab::AsianTypography if paged => self.asian_page(ui, words),
+            ParagraphTab::AsianTypography if paged && self.asian_page_on => self.asian_page(ui, words),
             _ => self.indents_page(ui, scope, valid),
         }
         if !self.out_of_range().is_empty() {
@@ -668,7 +703,10 @@ impl ParagraphDialog {
         FieldGroup::new(words.title.clone()).show(ui, |ui, _| {
             GroupBox::new(words.general.clone(), None).show(ui, |ui, _| {
                 self.direction(ui, words);
-                self.alignment(ui, words);
+                Line::new().show(ui, |ui, _| {
+                    Stack::new().show(ui, |ui, _| self.alignment(ui, words));
+                    Stack::new().show(ui, |ui, _| self.outline(ui, words));
+                });
             });
             GroupBox::new(words.indentation.clone(), None).show(ui, |ui, _| {
                 self.indentation(ui, scope, valid);
@@ -682,11 +720,13 @@ impl ParagraphDialog {
     }
 
     fn tab_strip(&mut self, ui: &mut Ui, words: &ParagraphDialogWords) {
-        let tabs = [
+        let mut tabs = vec![
             (ParagraphTab::IndentsAndSpacing, words.indents_and_spacing.as_str().to_owned()),
             (ParagraphTab::LineAndPageBreaks, words.line_and_page_breaks.as_str().to_owned()),
-            (ParagraphTab::AsianTypography, words.asian_typography.as_str().to_owned()),
         ];
+        if self.asian_page_on && self.format.asian.is_some() {
+            tabs.push((ParagraphTab::AsianTypography, words.asian_typography.as_str().to_owned()));
+        }
         let source = keyed(&tabs[..], |tab: &(ParagraphTab, String)| tab.0).with_text(|tab| Cow::Borrowed(tab.1.as_str()));
         let strip = TabStrip::new(words.title.clone()).kind(TabKind::Text).shown(self.tab).natural_height(true);
         let out = strip
@@ -789,11 +829,22 @@ impl ParagraphDialog {
         // Mirrored indents are measured from the inside and outside edges.
         let mirrored = self.format.mirror_indents == Some(Some(true));
         let before = if mirrored { &words.inside } else { &words.before_text };
-        self.field(ui, scope, Row::BeforeText, before, valid);
-        if self.format.after_text.is_some() {
-            let after = if mirrored { &words.outside } else { &words.after_text };
-            self.field(ui, scope, Row::AfterText, after, valid);
-        }
+        Line::new().show(ui, |ui, _| {
+            Stack::new().show(ui, |ui, _| {
+                self.spin(ui, scope, Row::BeforeText, before, valid);
+                if self.format.after_text.is_some() {
+                    let after = if mirrored { &words.outside } else { &words.after_text };
+                    self.spin(ui, scope, Row::AfterText, after, valid);
+                }
+            });
+            Stack::new().show(ui, |ui, _| {
+                self.special(ui, words);
+                self.spin(ui, scope, Row::By, &words.by, valid);
+            });
+        });
+    }
+
+    fn special(&mut self, ui: &mut Ui, words: &ParagraphDialogWords) {
         let entries = [
             Entry::new(SpecialIndent::None, words.special_none.clone()),
             Entry::new(SpecialIndent::FirstLine, words.first_line.clone()),
@@ -810,14 +861,80 @@ impl ParagraphDialog {
                 self.format.by = Some(DEFAULT_BY);
             }
         }
-        self.field(ui, scope, Row::By, &words.by, valid);
+    }
+
+    fn outline(&mut self, ui: &mut Ui, words: &ParagraphDialogWords) {
+        let Some(current) = self.format.outline_level else { return };
+        let entries: Vec<Entry<u8>> = (0..=9_u8)
+            .map(|level| {
+                let text = if level == 0 { words.body_text.clone() } else { words.level.fill(&[("n", &level.to_string())]).into() };
+                Entry::new(level, text)
+            })
+            .collect();
+        let shown = current.map_or(Mixed::Mixed, Mixed::Same);
+        let picked = Field::new(words.outline_level.clone())
+            .show(ui, |ui, _| Select::new(words.outline_level.clone(), Bind::given(shown), &entries).show(ui).value().copied())
+            .inner
+            .flatten();
+        if let Some(level) = picked {
+            self.format.outline_level = Some(Some(level));
+        }
+    }
+
+    /// A number field with its ▲▼ buttons.
+    fn spin(&mut self, ui: &mut Ui, scope: &Scope<'_>, row: Row, caption: &Label, valid: &Cell<bool>) {
+        let words = scope.words;
+        Line::new().show(ui, |ui, _| {
+            self.field(ui, scope, row, caption, valid);
+            let step = match row {
+                Row::BeforeText | Row::AfterText | Row::By => 7.2,
+                Row::SpaceBefore | Row::SpaceAfter if self.count_is_lines(row) => 0.5,
+                Row::SpaceBefore | Row::SpaceAfter => 6.0,
+                Row::At if self.count_is_lines(row) => 0.5,
+                Row::At => 1.0,
+            };
+            let enabled = self.enabled(row);
+            let up = words.increase.fill(&[("field", caption.as_str())]);
+            let down = words.decrease.fill(&[("field", caption.as_str())]);
+            let mut by = 0.0;
+            if waraq_ui::contract::clicked(&IconButton::new(IconId::new("chevron_up")).label(up).enabled(enabled).show(ui)) {
+                by = step;
+            }
+            if waraq_ui::contract::clicked(&IconButton::new(IconId::new("chevron_down")).label(down).enabled(enabled).show(ui)) {
+                by = -step;
+            }
+            if by != 0.0 {
+                let (low, high) = self.bounds(row);
+                let next = (self.value(row).unwrap_or(0.0) + by).clamp(low, high);
+                self.set_value(row, Some(next));
+            }
+        });
+    }
+
+    fn count_is_lines(&self, row: Row) -> bool {
+        matches!(self.count(row), Count::Lines)
     }
 
     fn spacing(&mut self, ui: &mut Ui, scope: &Scope<'_>, valid: &Cell<bool>) {
         let words = scope.words;
-        self.field(ui, scope, Row::SpaceBefore, &words.spacing_before, valid);
-        self.field(ui, scope, Row::SpaceAfter, &words.spacing_after, valid);
+        Line::new().show(ui, |ui, _| {
+            Stack::new().show(ui, |ui, _| {
+                self.spin(ui, scope, Row::SpaceBefore, &words.spacing_before, valid);
+                self.spin(ui, scope, Row::SpaceAfter, &words.spacing_after, valid);
+            });
+            Stack::new().show(ui, |ui, _| {
+                self.line_spacing(ui, words);
+                self.spin(ui, scope, Row::At, &words.at, valid);
+            });
+        });
+        if let Some(current) = self.format.contextual_spacing
+            && let Some(on) = check(ui, &words.contextual_spacing, current)
+        {
+            self.format.contextual_spacing = Some(Some(on));
+        }
+    }
 
+    fn line_spacing(&mut self, ui: &mut Ui, words: &ParagraphDialogWords) {
         let current = self.format.line_spacing.map(LinePreset::of);
         let mut entries = Vec::new();
         // Auto is the text's own spacing: offered only to a format that opened with it, so it can be chosen back.
@@ -843,17 +960,10 @@ impl ParagraphDialog {
         if let Some(chosen) = picked.filter(|chosen| Some(*chosen) != current) {
             self.format.line_spacing = Some(chosen.choose(self.format.line_spacing));
         }
-
-        self.field(ui, scope, Row::At, &words.at, valid);
-        if let Some(current) = self.format.contextual_spacing
-            && let Some(on) = check(ui, &words.contextual_spacing, current)
-        {
-            self.format.contextual_spacing = Some(Some(on));
-        }
     }
 
-    fn answer(&self, open_tabs: bool) -> ParagraphAnswer {
-        ParagraphAnswer { format: self.format.clone(), open_tabs }
+    fn answer(&self, open_tabs: bool, set_default: bool) -> ParagraphAnswer {
+        ParagraphAnswer { format: self.format.clone(), open_tabs, set_default }
     }
 }
 
@@ -936,11 +1046,31 @@ impl StackDialog for ParagraphDialog {
         let buttons = [
             FooterButton::new(common.ok.clone(), DialogRole::Accept).stays_open(self.hold),
             FooterButton::new(common.cancel.clone(), DialogRole::Cancel),
-            FooterButton::new(words.tabs.clone(), DialogRole::Other).stays_open(self.hold),
         ];
+        // Tabs… and Set As Default stand at the start of the button row.
+        let tabs_picked = Cell::new(false);
+        let default_picked = Cell::new(false);
+        let (tabs_label, default_label) = (words.tabs.clone(), words.set_as_default.clone());
+        let offer_default = self.offer_default;
+        let self_holds = self.hold;
         let shown = Dialog::new(words.title.clone())
-            .button_place(ButtonPlace::Side)
             .buttons(buttons)
+            .footer(|ui, footer| {
+                let ready = valid.get() && !waiting;
+                let mut pick = None;
+                if waraq_ui::contract::clicked(&Button::new(tabs_label.clone()).enabled(ready).show(ui)) {
+                    pick = Some(&tabs_picked);
+                }
+                if offer_default && waraq_ui::contract::clicked(&Button::new(default_label.clone()).enabled(ready).show(ui)) {
+                    pick = Some(&default_picked);
+                }
+                if let Some(pick) = pick {
+                    pick.set(true);
+                    if !self_holds {
+                        footer.request_close_as(CloseReason::Activated);
+                    }
+                }
+            })
             .settle_buttons(|_, buttons| {
                 for (at, button) in buttons.iter_mut().enumerate() {
                     if at != CANCEL {
@@ -958,18 +1088,18 @@ impl StackDialog for ParagraphDialog {
         if refused.is_some() && !unchanged.get() {
             self.held.clear_refusal();
         }
-        let tabs = shown.output.picked == Some(TABS);
-        // A held OK (or Tabs…) stays open: its pick files the answer, and only Cancel closes.
-        if self.hold && matches!(shown.output.picked, Some(OK | TABS)) {
+        let (tabs, default) = (tabs_picked.get(), default_picked.get());
+        // A held OK (or Tabs…, or Set As Default) stays open: its pick files the answer, and only Cancel closes.
+        if self.hold && (shown.output.picked == Some(OK) || tabs || default) {
             if !valid.get() {
                 return None;
             }
-            let answer = self.answer(tabs);
+            let answer = self.answer(tabs, default);
             return self.settle(answer).map(DialogResult::Ok);
         }
-        match shown.output.result(|| tabs) {
-            Some(DialogResult::Ok(open_tabs)) if valid.get() => {
-                let answer = self.answer(open_tabs);
+        match shown.output.result(|| ()) {
+            Some(DialogResult::Ok(())) if valid.get() => {
+                let answer = self.answer(tabs, default);
                 self.settle(answer).map(DialogResult::Ok)
             }
             Some(DialogResult::Cancel) => Some(DialogResult::Cancel),
@@ -984,7 +1114,7 @@ impl StackDialog for ParagraphDialog {
         if !self.out_of_range().is_empty() {
             return None;
         }
-        let answer = self.answer(false);
+        let answer = self.answer(false, false);
         self.settle(answer)
     }
 
@@ -1004,6 +1134,11 @@ impl StackDialog for ParagraphDialog {
         self.held.clear_refusal();
         Ok(())
     }
+}
+
+/// The width the sample plan is laid out in for a preview `room` wide with `pad` round the page.
+fn sketch_width(room: f32, pad: f32) -> f32 {
+    ((room.min(PAGE_WIDTH) - 2.0 * pad) / SKETCH_SCALE).max(0.0)
 }
 
 /// The preview's style: a sunken well holding the sample lines, the paragraph being edited in the text colour and the
@@ -1059,34 +1194,36 @@ impl Component for ParagraphPreview {
     }
 
     fn measure(&mut self, cx: &MeasureCx<'_, Self>) -> Vec2 {
-        let one = cx.layout(&TextRun::new(self.sample.as_str()).role(TypeRole::Body)).size();
-        let pad = cx.style.pad;
-        let width = cx.room.filter(|room| room.is_finite()).unwrap_or(one.x * PREVIEW_SAMPLES);
-        let plan = sample_plan(&self.format, (width - 2.0 * pad).max(0.0), one.y);
-        Vec2::new(width, plan.height + 2.0 * pad)
+        // The sketch draws bars, so the sample words only name the component.
+        let _ = &self.sample;
+        let width = cx.room.filter(|room| room.is_finite()).unwrap_or(PAGE_WIDTH);
+        let plan = sample_plan(&self.format, sketch_width(width, cx.style.pad), SKETCH_ROW);
+        Vec2::new(width, plan.height * SKETCH_SCALE + 4.0 * cx.style.pad)
     }
 
     fn paint(&mut self, ui: &mut PaintUi<'_>, cx: &Cx<'_, Self>) {
         let style = cx.style;
         let draw = ui.draw();
         draw.surface(cx.rect, SurfaceKind::Sunken, Corners::All);
-        let inner = cx.rect.shrink(style.pad);
-        let run = |text: String, color: StyleColor| TextRun::new(text).role(TypeRole::Body).color(color);
-        let one = draw.layout(&run(self.sample.clone(), style.subject), f32::INFINITY).size();
-        let plan = sample_plan(&self.format, inner.width(), one.y);
+        // A small page in the middle of the well, its text drawn as bars.
+        let width = cx.rect.width().min(PAGE_WIDTH);
+        let page = Rect::from_center_size(cx.rect.center(), vec2(width, cx.rect.height() - 2.0 * style.pad));
+        draw.surface(page, SurfaceKind::Raised, Corners::All);
+        let inner = page.shrink(style.pad);
+        let plan = sample_plan(&self.format, sketch_width(cx.rect.width(), style.pad), SKETCH_ROW);
         for row in &plan.rows {
-            let slot = row.rect.translate(inner.min.to_vec2());
+            let slot = Rect::from_min_max((row.rect.min.to_vec2() * SKETCH_SCALE).to_pos2(), (row.rect.max.to_vec2() * SKETCH_SCALE).to_pos2())
+                .translate(inner.min.to_vec2());
             let color = if row.subject { style.subject } else { style.context };
-            let text =
-                if row.full { format!("{} ", self.sample).repeat((slot.width() / one.x.max(1.0)).ceil() as usize + 1) } else { self.sample.clone() };
+            let width = if row.full { slot.width() } else { slot.width() * 0.55 };
             let x = match row.last_align {
-                ParagraphAlign::Center if !row.full => slot.center().x - one.x / 2.0,
-                ParagraphAlign::Right if !row.full => slot.right() - one.x,
+                ParagraphAlign::Center => slot.center().x - width / 2.0,
+                ParagraphAlign::Right => slot.right() - width,
                 _ => slot.left(),
             };
-            let at = Rect::from_min_size(pos2(x, slot.top()), vec2((slot.right() - x).max(one.x), slot.height()));
-            draw.clipped(slot.intersect(inner), |draw| {
-                draw.text(at, &run(text, color));
+            let bar = Rect::from_min_size(pos2(x, slot.top()), vec2(width, BAR));
+            draw.clipped(inner, |draw| {
+                draw.fill(&PaintShape::Rect(bar, egui::CornerRadius::same(1)), color);
             });
         }
     }

@@ -1468,18 +1468,17 @@ fn closing_the_popups_closes_a_replaying_popover() {
     assert!(!scene.open, "the close reached the popover");
 }
 
-/// A window resize runs a view that shows a popover once, and the popover stays inside the new window; then it replays.
+/// A window resize closes a popover a view shows, as it closes a menu; the view settles and replays with no layer open.
 #[trial]
-fn a_window_resize_runs_a_popover_view_once() {
+fn a_window_resize_closes_a_replaying_popover() {
     let mut frames = still_frames();
     let mut scene = HintScene { open: true, row: None };
     scene.settle(&mut frames);
     frames.screen(Vec2::new(1000.0, 700.0));
-    let resized: Vec<Vec<&str>> = (0..WARM).map(|_| scene.frame(&mut frames, vec![])).collect();
-    assert_eq!(resized.iter().filter(|ran| !ran.is_empty()).count(), 1, "the resize runs the view once: {resized:?}");
-    assert!(resized[0] == ["Hint"], "it runs in the resize frame: {resized:?}");
-    let row = scene.row.expect("the popover shows its row");
-    assert!(frames.ctx.content_rect().contains_rect(row), "the popover stays inside the window");
+    let resized: Vec<Vec<&str>> = (0..WARM * 2).map(|_| scene.frame(&mut frames, vec![])).collect();
+    assert!(!scene.open, "the resize closed the popover: {resized:?}");
+    assert!(resized.last().is_some_and(Vec::is_empty), "the view replays again: {resized:?}");
+    assert!(!any_open(&frames), "no layer is open");
 }
 
 /// A popover the view shows with a text field in it, which takes the focus when it opens.

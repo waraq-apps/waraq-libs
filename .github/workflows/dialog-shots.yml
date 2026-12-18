@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: Swatinem/rust-cache@v2
       - name: Build the renderer
-        run: cargo build --release --locked -p story-render
+        run: cargo build --release --locked -p story-render --features text
       - name: Dialogs, Arabic and English, light and dark, 100% and 150%
         shell: bash
         run: |
@@ -24,7 +24,7 @@ jobs:
               for scale in 1 1.5; do
                 flag=""; [ "$rtl" = ar ] && flag="--rtl"
                 out="dialog-shots/$rtl-$mode-${scale//.5/50}"
-                ./target/release/story-render --only Dialog,DialogFrame,StandardPrompt,UnsavedChangesDialog,RecoveryDialog,FormDialog --mode $mode --scale $scale --threads 1 $flag --out "$out" || exit 1
+                ./target/release/story-render --only ParagraphDialog,FindReplaceDialog,HyperlinkDialog,CheckSpellingDialog,PreferencesPage,PreferencesWindow,UnsavedChangesDialog,FormDialog --mode $mode --scale $scale --threads 1 $flag --out "$out" || exit 1
               done
             done
           done

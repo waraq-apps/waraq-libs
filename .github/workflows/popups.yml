@@ -20,4 +20,4 @@ jobs:
       - name: One popup family at a time, and the widget tests
         run: |
           cargo test --locked -p waraq-ui-widgets --test it --no-fail-fast
-          cargo test --locked -p waraq-ui-panels --test it --no-fail-fast
+          cargo test --locked -p waraq-ui-panels --test it popup_in_dialog

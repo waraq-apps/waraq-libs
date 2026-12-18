@@ -127,6 +127,11 @@ fn register(ctx: &Context, owner: Id, popup: Id) {
     });
 }
 
+/// Whether `owner` registered a popup of its own this pass.
+pub(crate) fn owns_popup(ctx: &Context, owner: Id) -> bool {
+    with_popups(ctx, |popups| popups.registered.iter().any(|(registered, _)| *registered == owner))
+}
+
 pub(super) fn queue(ctx: &Context, popup: Id, op: OpenOp) {
     with_popups(ctx, |popups| popups.pending.push((popup, op)));
 }

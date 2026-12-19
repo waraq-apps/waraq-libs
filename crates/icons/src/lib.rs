@@ -42,6 +42,8 @@ pub(crate) struct Entry {
     pub en: &'static str,
     pub directional: bool,
     pub svgs: &'static [(u16, Theme, &'static str)],
+    /// Right-to-left drawings for icons with digits or letters, which must not be flipped.
+    pub rtl: &'static [(u16, Theme, &'static str)],
 }
 
 include!("table.rs");
@@ -74,6 +76,7 @@ pub fn native_size(id: &str, size: u16) -> Option<u16> {
 /// The SVG text of an icon at `size` px (square), in `theme`.
 ///
 /// When `rtl` is true and the icon is direction-sensitive, it is mirrored left to right.
+/// Icons with digits or letters have their own drawing instead, so the text still reads.
 /// Returns `None` for an unknown id or a size of 0.
 pub fn svg(id: &str, size: u16, theme: Theme, rtl: bool) -> Option<String> {
     if size == 0 {
@@ -81,12 +84,17 @@ pub fn svg(id: &str, size: u16, theme: Theme, rtl: bool) -> Option<String> {
     }
     let e = entry(id)?;
     let native = native_size(id, size)?;
-    let (_, _, text) = e.svgs.iter().find(|(s, t, _)| *s == native && *t == theme)?;
-    let mut out = set_size(text.trim_end(), native, size);
-    if rtl && e.directional {
-        out = mirror(&out);
-    }
-    Some(out)
+    let pick = |set: &'static [(u16, Theme, &'static str)]| {
+        set.iter().find(|(s, t, _)| *s == native && *t == theme).map(|(_, _, text)| *text)
+    };
+    let flip = rtl && e.directional;
+    let drawn = if flip { pick(e.rtl) } else { None };
+    let text = match drawn {
+        Some(text) => text,
+        None => pick(e.svgs)?,
+    };
+    let out = set_size(text.trim_end(), native, size);
+    Some(if flip && drawn.is_none() { mirror(&out) } else { out })
 }
 
 /// Rewrites the width and height of the root element; the view box keeps the drawing scaled.
@@ -124,7 +132,7 @@ mod tests {
 
     #[test]
     fn every_icon_has_all_themes_at_24_and_16() {
-        assert!(all().count() >= 60);
+        assert!(all().count() >= 114);
         for i in all() {
             for t in [Theme::Light, Theme::Dark] {
                 for s in [16u16, 20, 24, 32, 48] {
@@ -149,6 +157,19 @@ mod tests {
         assert_eq!(s, svg("save", 24, Theme::Light, false).unwrap());
         assert!(info("undo").unwrap().directional);
         assert!(!info("save").unwrap().directional);
+    }
+
+    #[test]
+    fn rtl_never_flips_digits_or_letters() {
+        for id in ["numbering", "sort", "line_numbers"] {
+            for size in [16u16, 20, 24, 32] {
+                let plain = svg(id, size, Theme::Light, false).unwrap();
+                let arabic = svg(id, size, Theme::Light, true).unwrap();
+                assert_ne!(plain, arabic, "{id} {size}");
+                let entry = entry(id).unwrap();
+                assert!(entry.rtl.iter().any(|(s, _, _)| Some(*s) == native_size(id, size)), "{id} {size}");
+            }
+        }
     }
 
     #[test]

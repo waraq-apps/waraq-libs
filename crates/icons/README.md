@@ -2,7 +2,7 @@
 
 The shared icon set for all Waraq apps: one drawing per command, the same everywhere.
 Coloured office-style icons with soft top-left light, hand-drawn at 16, 20 and 24 px
-(the large ribbon buttons paste, table, picture, chart, shape and comment also at 32 px).
+(the large ribbon buttons, and every icon added in v1.2.0, also at 32 px).
 Light and dark themes are separate files with the colours already resolved.
 No dependencies, no `unsafe`.
 
@@ -98,3 +98,56 @@ Gradient ids inside each SVG come from the icon id; do not inline two themes of 
 | `new_folder` | مجلد جديد | New folder |  |
 | `history` | السجل | History |  |
 | `page_setup` | إعداد الصفحة | Page setup |  |
+| `painter` | نسخ التنسيق | Format painter |  |
+| `grow` | تكبير الخط | Increase font size |  |
+| `shrink` | تصغير الخط | Decrease font size |  |
+| `case` | تغيير حالة الأحرف | Change case |  |
+| `phonetic` | دليل لفظي | Phonetic guide |  |
+| `strike` | يتوسطه خط | Strikethrough |  |
+| `subscript` | منخفض | Subscript |  |
+| `superscript` | مرتفع | Superscript |  |
+| `charborder` | حد الأحرف | Character border |  |
+| `enclose` | إحاطة الأحرف | Enclose characters |  |
+| `effects` | تأثيرات النص | Text effects |  |
+| `outline` | عرض المخطط التفصيلي | Outline view | yes |
+| `multilevel` | قائمة متعددة المستويات | Multilevel list | yes |
+| `pilcrow` | إظهار علامات الفقرات | Show paragraph marks |  |
+| `text_ltr` | اتجاه من اليسار | Left-to-right text |  |
+| `text_rtl` | اتجاه من اليمين | Right-to-left text |  |
+| `line_spacing` | تباعد الأسطر | Line spacing | yes |
+| `borders` | الحدود | Borders |  |
+| `styles` | الأنماط | Styles |  |
+| `replace` | استبدال | Replace |  |
+| `select` | تحديد | Select |  |
+| `size` | حجم الصفحة | Page size |  |
+| `cover_page` | صفحة الغلاف | Cover page |  |
+| `page_break` | فاصل صفحات | Page break |  |
+| `canvas` | لوحة الرسم | Drawing canvas |  |
+| `icons` | إدراج أيقونات | Insert icons |  |
+| `smart_art` | رسم SmartArt | SmartArt |  |
+| `cross_ref` | إحالة مرجعية | Cross-reference | yes |
+| `quick_parts` | الأجزاء السريعة | Quick parts |  |
+| `word_art` | نص مزخرف | WordArt |  |
+| `drop_cap` | حرف استهلالي | Drop cap | yes |
+| `signature` | سطر التوقيع | Signature line |  |
+| `date_time` | التاريخ والوقت | Date and time |  |
+| `object` | إدراج كائن | Insert object |  |
+| `symbol` | رمز | Symbol |  |
+| `position` | موضع الكائن | Object position | yes |
+| `header` | الرأس | Header |  |
+| `footer` | التذييل | Footer |  |
+| `page_number` | رقم الصفحة | Page number |  |
+| `align` | محاذاة الكائنات | Align objects | yes |
+| `text_direction` | اتجاه النص | Text direction |  |
+| `margins` | الهوامش | Margins |  |
+| `orientation` | اتجاه الصفحة | Orientation |  |
+| `breaks` | الفواصل | Breaks |  |
+| `line_numbers` | أرقام الأسطر | Line numbers | yes |
+| `hyphenation` | تقسيم الكلمات | Hyphenation |  |
+| `fit_one_page` | ملاءمة صفحة واحدة | Fit one page |  |
+| `bring_forward` | إحضار للأمام | Bring forward |  |
+| `send_backward` | إرسال للخلف | Send backward |  |
+| `selection_pane` | جزء التحديد | Selection pane | yes |
+| `wrap_text` | التفاف النص | Wrap text |  |
+| `rotate` | تدوير | Rotate |  |
+| `group` | تجميع | Group objects |  |

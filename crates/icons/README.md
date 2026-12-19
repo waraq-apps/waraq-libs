@@ -211,3 +211,157 @@ Gradient ids inside each SVG come from the icon id; do not inline two themes of 
 | `last` | السجل الأخير | Last record | yes |
 | `check_errors` | البحث عن أخطاء | Check for errors |  |
 | `finish` | إنهاء ودمج | Finish and merge |  |
+| `add_pen` | إضافة قلم | Add pen |  |
+| `add_shape` | إضافة شكل إلى الرسم | Add shape to graphic |  |
+| `align_text` | محاذاة النص | Align text |  |
+| `alt_text` | نص بديل | Alt text |  |
+| `arrange_all` | ترتيب الكل | Arrange all |  |
+| `autofit` | احتواء تلقائي | AutoFit |  |
+| `border_painter` | رسام الحدود | Border painter |  |
+| `cell_align` | محاذاة الخلية | Cell alignment |  |
+| `cell_margins` | هوامش الخلية | Cell margins |  |
+| `change_chart_type` | تغيير نوع المخطط | Change chart type |  |
+| `chart_data` | تحرير بيانات المخطط | Edit chart data |  |
+| `chart_title` | عنوان المخطط | Chart title |  |
+| `chevron_left` | السابق | Previous | yes |
+| `chevron_right` | التالي | Next | yes |
+| `colors` | ألوان السمة | Theme colors |  |
+| `combine` | دمج المستندات | Combine documents | yes |
+| `crop` | اقتصاص | Crop |  |
+| `dark_mode` | الوضع الداكن | Dark mode |  |
+| `data_labels` | تسميات البيانات | Data labels |  |
+| `delete_table` | حذف من الجدول | Delete table parts |  |
+| `demote` | خفض المستوى | Demote | yes |
+| `design_mode` | وضع التصميم | Design mode |  |
+| `distribute_cols` | توزيع الأعمدة | Distribute columns |  |
+| `distribute_rows` | توزيع الصفوف | Distribute rows | yes |
+| `document_template` | قالب المستند | Document template |  |
+| `draft` | عرض المسودة | Draft view | yes |
+| `draw` | رسم | Draw |  |
+| `draw_table` | رسم جدول | Draw table |  |
+| `effects_design` | تأثيرات السمة | Theme effects |  |
+| `equation` | معادلة | Equation |  |
+| `eraser` | ممحاة | Eraser |  |
+| `export` | تصدير PDF | Export PDF | yes |
+| `file` | ملف | File |  |
+| `focus` | وضع التركيز | Focus mode |  |
+| `folder` | مجلد | Folder |  |
+| `fontdialog` | نافذة الخط / الاحتفاظ بالنص فقط | Font dialog / Keep text only |  |
+| `fonts` | خطوط السمة | Theme fonts |  |
+| `formula` | صيغة | Formula |  |
+| `full_screen` | ملء الشاشة | Full screen |  |
+| `gridlines` | عرض خطوط الشبكة | View gridlines |  |
+| `help` | مساعدة | Help |  |
+| `highlight_no_color` | بلا تمييز | No highlight |  |
+| `immersive` | القارئ الغامر | Immersive reader |  |
+| `indent_left` | المسافة البادئة قبل | Indent before | yes |
+| `indent_right` | المسافة البادئة بعد | Indent after | yes |
+| `ink_to_math` | الحبر إلى معادلة | Ink to math |  |
+| `ink_to_shape` | الحبر إلى شكل | Ink to shape |  |
+| `insert_above` | إدراج صف أعلى | Insert row above |  |
+| `insert_below` | إدراج صف أسفل | Insert row below |  |
+| `insert_left` | إدراج عمود يسارًا | Insert column left |  |
+| `insert_right` | إدراج عمود يمينًا | Insert column right |  |
+| `interface_theme` | سمة الواجهة | Interface theme |  |
+| `lasso` | تحديد بالحبل | Lasso select |  |
+| `launcher` | مشغّل مربع الحوار | Dialog launcher | yes |
+| `legend` | وسيلة الإيضاح | Chart legend | yes |
+| `macros` | وحدات الماكرو | Macros / agents |  |
+| `markdown_source` | مصدر Markdown | Markdown source |  |
+| `merge` | دمج الخلايا | Merge cells |  |
+| `more` | المزيد | More / customize |  |
+| `multiple_pages` | صفحات متعددة | Multiple pages |  |
+| `new_window` | نافذة جديدة | New window |  |
+| `one_page` | صفحة واحدة | One page |  |
+| `outline_body` | خفض إلى نص أساسي | Demote to body text | yes |
+| `outline_collapse` | طي | Collapse | yes |
+| `outline_demote` | خفض المستوى | Outline demote | yes |
+| `outline_down` | نقل لأسفل | Move down | yes |
+| `outline_expand` | توسيع | Expand | yes |
+| `outline_promote` | رفع المستوى | Outline promote | yes |
+| `outline_top` | رفع إلى عنوان 1 | Promote to heading 1 | yes |
+| `outline_up` | نقل لأعلى | Move up | yes |
+| `page_borders` | حدود الصفحة | Page borders |  |
+| `page_color` | لون الصفحة | Page color |  |
+| `page_width` | بعرض الصفحة | Page width |  |
+| `para_spacing` | تباعد الفقرات | Paragraph spacing | yes |
+| `pen` | حد الشكل | Shape outline |  |
+| `pencil` | قلم رصاص | Pencil |  |
+| `print_layout` | تخطيط الطباعة | Print layout | yes |
+| `promote` | رفع المستوى | Promote |  |
+| `properties` | خصائص | Properties |  |
+| `protect` | حماية المستند | Protect document |  |
+| `read_mode` | وضع القراءة | Read mode |  |
+| `recover` | استرداد المستند | Recover document |  |
+| `repeat_header` | تكرار صف العنوان | Repeat header rows |  |
+| `replay` | إعادة تشغيل الحبر | Ink replay |  |
+| `replay_forward` | خطوة للأمام | Step forward |  |
+| `replay_pause` | إيقاف مؤقت | Pause |  |
+| `replay_play` | تشغيل | Play |  |
+| `replay_rewind` | ترجيع | Rewind |  |
+| `reset_graphic` | إعادة تعيين الرسم | Reset graphic |  |
+| `row_height` | ارتفاع الصف | Row height |  |
+| `ruler` | المسطرة | Ruler |  |
+| `save_as` | حفظ باسم | Save as |  |
+| `screenshot` | لقطة شاشة | Screenshot |  |
+| `select_table` | تحديد في الجدول | Select table parts |  |
+| `set_default` | تعيين كافتراضي | Set as default |  |
+| `shading` | تظليل | Shading |  |
+| `shape_effects` | تأثيرات الشكل | Shape effects |  |
+| `side_by_side` | عرض جنبًا إلى جنب | Side by side |  |
+| `side_to_side` | تنقل جانبي | Side to side paging |  |
+| `smart_art_colors` | ألوان الرسم التخطيطي | Diagram colors |  |
+| `smart_art_layouts` | تخطيطات الرسم | Diagram layouts |  |
+| `space_after` | المسافة بعد | Space after | yes |
+| `space_before` | المسافة قبل | Space before | yes |
+| `split` | تقسيم النافذة | Split window |  |
+| `split_cells` | تقسيم الخلايا | Split cells |  |
+| `split_table` | تقسيم الجدول | Split table |  |
+| `square` | إيقاف | Stop |  |
+| `step_back` | الجملة السابقة | Previous sentence |  |
+| `step_forward` | الجملة التالية | Next sentence |  |
+| `styles_pane` | جزء الأنماط | Styles pane | yes |
+| `switch_windows` | تبديل النوافذ | Switch windows |  |
+| `sync_scroll` | تمرير متزامن | Synchronous scrolling |  |
+| `table_style_options` | خيارات نمط الجدول | Table style options |  |
+| `table_styles` | أنماط الجدول | Table styles |  |
+| `text_box_link` | ربط مربعات النص | Link text boxes |  |
+| `text_box_unlink` | قطع ربط مربعات النص | Unlink text boxes |  |
+| `text_fill` | تعبئة النص | Text fill |  |
+| `text_outline` | حد النص | Text outline |  |
+| `text_pane` | جزء النص | Text pane | yes |
+| `themes` | السمات | Themes |  |
+| `thickness` | سماكة القلم | Ink thickness |  |
+| `to_text` | تحويل الجدول إلى نص | Table to text | yes |
+| `transform` | تحويل شكل النص | Text transform |  |
+| `user` | الحساب | Account |  |
+| `vertical` | تنقل رأسي | Vertical paging |  |
+| `video` | فيديو | Online video |  |
+| `watermark` | علامة مائية | Watermark |  |
+| `web_layout` | تخطيط ويب | Web layout |  |
+| `zoom` | تكبير/تصغير | Zoom |  |
+| `zoom100` | تكبير 100% | Zoom 100% |  |
+| `cc_rich_text` | عنصر نص منسق | Rich text control |  |
+| `cc_plain_text` | عنصر نص عادي | Plain text control | yes |
+| `cc_picture` | عنصر صورة | Picture control |  |
+| `cc_gallery` | عنصر معرض الأجزاء | Building block control |  |
+| `cc_check_box` | عنصر خانة اختيار | Check box control |  |
+| `cc_combo_box` | عنصر مربع تحرير وسرد | Combo box control |  |
+| `cc_drop_down` | عنصر قائمة منسدلة | Drop-down list control | yes |
+| `cc_date` | عنصر منتقي التاريخ | Date picker control | yes |
+| `cc_repeat` | عنصر مقطع متكرر | Repeating section control |  |
+| `shape_line` | خط | Line |  |
+| `shape_arrow` | سهم | Arrow |  |
+| `shape_rectangle` | مستطيل | Rectangle |  |
+| `shape_rounded_rectangle` | مستطيل مستدير الزوايا | Rounded rectangle |  |
+| `shape_ellipse` | شكل بيضاوي | Ellipse |  |
+| `shape_triangle` | مثلث | Triangle |  |
+| `shape_diamond` | معين | Diamond |  |
+| `shape_star` | نجمة | Star |  |
+| `shape_heart` | قلب | Heart |  |
+| `shape_straight_connector` | موصل مستقيم | Straight connector |  |
+| `shape_straight_arrow_connector` | موصل سهم مستقيم | Straight arrow connector |  |
+| `shape_elbow_connector` | موصل مرفقي | Elbow connector |  |
+| `shape_elbow_arrow_connector` | موصل سهم مرفقي | Elbow arrow connector |  |
+| `shape_curved_connector` | موصل منحنٍ | Curved connector |  |
+| `shape_curved_arrow_connector` | موصل سهم منحنٍ | Curved arrow connector |  |

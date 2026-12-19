@@ -27,7 +27,7 @@ zip = { version = "9", default-features = false, features = ["deflate-flate2"] }
 flate2 = "1"
 # The version from crates.io on purpose: each app's [patch.crates-io] puts its own egui revision here.
 egui = { version = "0.37", default-features = false, optional = true }
-waraq-egui-kit = { git = "https://github.com/waraq-apps/waraq-egui-kit", rev = "00b749485be5b823c8f0beb9193ba52daf0d714f", optional = true }
+waraq-egui-kit = { git = "https://github.com/waraq-apps/waraq-egui-kit", rev = "d4955fb27703b362435a21f391d104008275d7fb", optional = true }
 
 [dev-dependencies]
 egui = { version = "0.37", default-features = false, features = ["default_fonts"] }

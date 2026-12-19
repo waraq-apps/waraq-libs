@@ -151,3 +151,63 @@ Gradient ids inside each SVG come from the icon id; do not inline two themes of 
 | `wrap_text` | التفاف النص | Wrap text |  |
 | `rotate` | تدوير | Rotate |  |
 | `group` | تجميع | Group objects |  |
+| `toc` | جدول المحتويات | Table of contents | yes |
+| `add_text` | إضافة نص | Add text | yes |
+| `update_table` | تحديث الجدول | Update table |  |
+| `footnote` | إدراج حاشية سفلية | Insert footnote |  |
+| `endnote` | إدراج تعليق ختامي | Insert endnote |  |
+| `next_footnote` | الحاشية التالية | Next footnote | yes |
+| `show_notes` | إظهار الحواشي | Show notes |  |
+| `researcher` | الباحث | Researcher |  |
+| `citation` | نمط الاستشهاد | Citation style |  |
+| `sources` | إدارة المصادر | Manage sources |  |
+| `bibliography` | قائمة المراجع | Bibliography |  |
+| `caption` | إدراج تسمية توضيحية | Insert caption |  |
+| `table_of_figures` | جدول الأشكال | Table of figures | yes |
+| `update` | تحديث النمط ليطابق | Update style to match |  |
+| `index` | إدراج فهرس | Insert index | yes |
+| `mark_entry` | وضع علامة فهرس | Mark index entry | yes |
+| `table_of_authorities` | جدول المصادر القانونية | Table of authorities |  |
+| `mark_citation` | وضع علامة استشهاد | Mark citation |  |
+| `add_note` | إدراج استشهاد | Insert citation |  |
+| `past_citation` | لصق استشهاد | Paste citation |  |
+| `doc_prefs` | تفضيلات المستند | Document preferences |  |
+| `unlink_citations` | فك ربط الاستشهادات | Unlink citations |  |
+| `thesaurus` | المرادفات | Thesaurus |  |
+| `word_count` | عدد الكلمات | Word count | yes |
+| `read_aloud` | قراءة بصوت عالٍ | Read aloud | yes |
+| `accessibility` | فحص إمكانية الوصول | Check accessibility |  |
+| `language` | اللغة | Language |  |
+| `delete_comment` | حذف التعليق | Delete comment |  |
+| `prev_comment` | التعليق السابق | Previous comment | yes |
+| `next_comment` | التعليق التالي | Next comment | yes |
+| `show_comments` | إظهار التعليقات | Show comments | yes |
+| `track_changes` | تعقب التغييرات | Track changes |  |
+| `markup` | عرض العلامات | Display for review | yes |
+| `reviewing_pane` | جزء المراجعة | Reviewing pane | yes |
+| `accept` | قبول التغيير | Accept change |  |
+| `reject` | رفض التغيير | Reject change |  |
+| `prev_change` | التغيير السابق | Previous change | yes |
+| `next_change` | التغيير التالي | Next change | yes |
+| `compare` | مقارنة المستندات | Compare documents |  |
+| `restrict` | تقييد التحرير | Restrict editing |  |
+| `block_authors` | حظر المؤلفين | Block authors |  |
+| `hide_ink` | إخفاء الحبر | Hide ink |  |
+| `envelope` | المغلفات | Envelopes |  |
+| `labels` | الملصقات | Labels |  |
+| `mail_merge` | بدء دمج المراسلات | Start mail merge |  |
+| `recipients` | تحديد المستلمين | Select recipients | yes |
+| `edit_recipients` | تحرير قائمة المستلمين | Edit recipient list | yes |
+| `merge_field` | إدراج حقل دمج | Insert merge field |  |
+| `highlight_fields` | تمييز حقول الدمج | Highlight merge fields |  |
+| `address_block` | كتلة العنوان | Address block |  |
+| `greeting_line` | سطر التحية | Greeting line |  |
+| `rules` | قواعد الدمج | Mail merge rules |  |
+| `match_fields` | مطابقة الحقول | Match fields | yes |
+| `preview` | معاينة النتائج | Preview results |  |
+| `first` | السجل الأول | First record | yes |
+| `previous` | السجل السابق | Previous record | yes |
+| `next` | السجل التالي | Next record | yes |
+| `last` | السجل الأخير | Last record | yes |
+| `check_errors` | البحث عن أخطاء | Check for errors |  |
+| `finish` | إنهاء ودمج | Finish and merge |  |

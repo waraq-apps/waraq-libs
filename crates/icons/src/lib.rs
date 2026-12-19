@@ -132,7 +132,7 @@ mod tests {
 
     #[test]
     fn every_icon_has_all_themes_at_24_and_16() {
-        assert!(all().count() >= 114);
+        assert!(all().count() >= 174);
         for i in all() {
             for t in [Theme::Light, Theme::Dark] {
                 for s in [16u16, 20, 24, 32, 48] {

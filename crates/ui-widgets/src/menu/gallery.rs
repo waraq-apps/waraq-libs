@@ -1,0 +1,138 @@
+//! `MenuGallery`: thumbnails the app draws, inside a menu, under section headings, with an optional "More…" row.
+//! Names wrap onto a second line under their picture.
+
+use egui::{Rect, Ui};
+use waraq_behavior::{DisplayOrder, ItemSource, Selection};
+
+use super::MenuItem;
+use crate::contract::{Bind, CollectionEvent, SelectMode, Show as _, ShowCollection as _};
+use crate::display::Picture;
+use crate::list::ThumbAspect;
+use crate::primitives::ContentPainterCx;
+use crate::runtime::env::Label;
+use crate::tile_grid::{CaptionPlace, ColumnRule, Tile, TileGrid};
+
+/// One thumbnail: its name and what paints its picture.
+pub struct GalleryEntry<'a> {
+    label: Label,
+    paint: &'a dyn Fn(&ContentPainterCx, Rect),
+}
+
+impl<'a> GalleryEntry<'a> {
+    /// A thumbnail named `label`, painted by `paint` from the real content (a shape, a page, a style).
+    pub fn new(label: impl Into<Label>, paint: &'a dyn Fn(&ContentPainterCx, Rect)) -> Self {
+        GalleryEntry { label: label.into(), paint }
+    }
+}
+
+/// A heading and the thumbnails under it; an empty heading shows none.
+pub struct GallerySection<'a> {
+    heading: Label,
+    entries: &'a [GalleryEntry<'a>],
+}
+
+impl<'a> GallerySection<'a> {
+    /// The thumbnails `entries` under `heading`.
+    pub fn new(heading: impl Into<Label>, entries: &'a [GalleryEntry<'a>]) -> Self {
+        GallerySection { heading: heading.into(), entries }
+    }
+}
+
+/// What a `MenuGallery` reports in a pass.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+#[non_exhaustive]
+pub struct MenuGalleryOutput {
+    /// The picked thumbnail, as (section, entry).
+    pub picked: Option<(usize, usize)>,
+    /// The "More…" row ran.
+    pub more: bool,
+}
+
+/// A grid of thumbnails for a menu body.
+#[must_use = "show the gallery with `show`"]
+pub struct MenuGallery<'a> {
+    label: Label,
+    sections: &'a [GallerySection<'a>],
+    columns: usize,
+    aspect: ThumbAspect,
+    more: Option<Label>,
+}
+
+/// The entries of a section, keyed by position.
+struct Positions(usize);
+
+impl DisplayOrder<usize> for Positions {
+    fn len(&self) -> usize {
+        self.0
+    }
+
+    fn key(&self, at: usize) -> usize {
+        at
+    }
+
+    fn index_of(&self, key: &usize) -> Option<usize> {
+        (*key < self.0).then_some(*key)
+    }
+}
+
+impl ItemSource<usize> for Positions {}
+
+impl<'a> MenuGallery<'a> {
+    /// A gallery named `label`, four square thumbnails a row.
+    pub fn new(label: impl Into<Label>, sections: &'a [GallerySection<'a>]) -> Self {
+        MenuGallery { label: label.into(), sections, columns: 4, aspect: ThumbAspect::SQUARE, more: None }
+    }
+
+    /// Thumbnails in a row, at least 1.
+    pub fn columns(mut self, columns: usize) -> Self {
+        self.columns = columns.max(1);
+        self
+    }
+
+    /// The width of each picture as a multiple of its height.
+    pub fn aspect(mut self, aspect: ThumbAspect) -> Self {
+        self.aspect = aspect;
+        self
+    }
+
+    /// A row under the thumbnails, such as "More Shapes…".
+    pub fn more(mut self, label: impl Into<Label>) -> Self {
+        self.more = Some(label.into());
+        self
+    }
+
+    /// Shows the headings, thumbnails and footer row in the menu body.
+    pub fn show(self, ui: &mut Ui) -> MenuGalleryOutput {
+        let mut out = MenuGalleryOutput::default();
+        for (section, part) in self.sections.iter().enumerate() {
+            if !matches!(part.heading, Label::Empty) {
+                let _ = MenuItem::heading(part.heading.clone()).show(ui);
+            }
+            let aspect = self.aspect;
+            let grid = TileGrid::<usize>::new(self.label.clone())
+                .column_rule(ColumnRule::Exactly(self.columns))
+                .select(SelectMode::Single)
+                .selection(Bind::given(Selection::new(Vec::new(), None, None)));
+            let shown = ui.push_id(section, |ui| {
+                grid.show_items(ui, &Positions(part.entries.len()), &mut |key, _| match part.entries.get(*key) {
+                    Some(entry) => {
+                        let paint = entry.paint;
+                        let picture =
+                            Picture::painter(Label::default(), aspect, move |cx: &ContentPainterCx<'_>, rect: Rect| paint(cx, rect));
+                        Tile::new(entry.label.clone()).picture(aspect, picture).caption(CaptionPlace::BelowWrapped)
+                    }
+                    None => Tile::new(Label::default()),
+                })
+            });
+            for event in shown.inner.response.events {
+                if let CollectionEvent::Activate(key) = event {
+                    out.picked = Some((section, key));
+                }
+            }
+        }
+        if let Some(more) = self.more {
+            out.more = MenuItem::new(more).show(ui).ran;
+        }
+        out
+    }
+}

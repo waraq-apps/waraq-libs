@@ -1,6 +1,6 @@
 //! Stories of the menu rows and the menu.
 
-use super::{Alternate, Menu, MenuIcon, MenuIconRow, MenuItem, PanelMenu, PanelRow, ValueMark};
+use super::{Alternate, GalleryEntry, GallerySection, Menu, MenuGallery, MenuIcon, MenuIconRow, MenuItem, PanelMenu, PanelRow, ValueMark};
 use crate::buttons::{Button, IconButton};
 use crate::contract::{Bind, Entry, Props as _, Show as _, ShowContainer as _, Trigger};
 use crate::display::Divider;
@@ -391,8 +391,7 @@ fn context_menu_document(ui: &mut Ui, data: &mut StoryData) -> StoryOutput {
     in_row(ui, |ui| {
         let target = Button::new("Right-click, or focus and press Shift+F10").show(ui);
         let shown = Menu::context("Edit", &target).open(Bind::bound(data.value("open", true))).show(ui, |ui, _| {
-            MenuItem::new("Search the menus").icon(IconId::new("search")).show(ui);
-            Divider::horizontal().show(ui);
+            MenuItem::new("Search the menus").field().show(ui);
             MenuItem::new("Cut").icon(IconId::new("trash")).shortcut("Ctrl+X").show(ui);
             MenuItem::new("Copy").icon(IconId::new("copy")).shortcut("Ctrl+C").show(ui);
             MenuItem::heading("Paste Options:").show(ui);
@@ -401,12 +400,37 @@ fn context_menu_document(ui: &mut Ui, data: &mut StoryData) -> StoryOutput {
             Divider::horizontal().show(ui);
             MenuItem::new("Font…").icon(IconId::new("settings")).show(ui);
             MenuItem::new("Paragraph…").show(ui);
+            MenuItem::new("A4").icon(IconId::new("image")).detail("21 cm × 29.7 cm").show(ui);
             MenuItem::new("Undo").icon(IconId::new("undo")).enabled(false).show(ui);
             Divider::horizontal().show(ui);
             Menu::submenu_row(ui, "Synonyms", |ui, _| {
                 MenuItem::new("Example").show(ui);
             });
             MenuItem::new("Show Rulers").check(true).show(ui);
+        });
+        StoryOutput::from(shown.output)
+    })
+}
+
+/// A menu of thumbnails the app draws, under section headings, with a "More…" row.
+#[story(Menu<'static>, covers = [], drive = Drive::Never)]
+fn menu_gallery(ui: &mut Ui, data: &mut StoryData) -> StoryOutput {
+    let paint = |cx: &crate::primitives::ContentPainterCx, rect: egui::Rect| {
+        cx.painter.rect_filled(rect.shrink(6.0), CornerRadius::same(3), cx.painter.ctx().global_style().visuals.weak_text_color());
+    };
+    let recent = [GalleryEntry::new("Rectangle", &paint), GalleryEntry::new("Rounded Rectangle", &paint)];
+    let styles = [
+        GalleryEntry::new("Normal", &paint),
+        GalleryEntry::new("Heading 1", &paint),
+        GalleryEntry::new("Intense Emphasis", &paint),
+        GalleryEntry::new("Subtle Reference", &paint),
+        GalleryEntry::new("List Paragraph", &paint),
+    ];
+    let sections = [GallerySection::new("Recently Used", &recent), GallerySection::new("Styles", &styles)];
+    in_row(ui, |ui| {
+        let opener = Button::new("Shapes").show(ui);
+        let shown = Menu::new("Shapes").open(data.bind("open", true)).opened_by(&opener, Trigger::Click).show(ui, |ui, _| {
+            let _ = MenuGallery::new("Shapes", &sections).more("More Shapes…").show(ui);
         });
         StoryOutput::from(shown.output)
     })

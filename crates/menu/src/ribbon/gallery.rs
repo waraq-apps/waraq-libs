@@ -193,7 +193,16 @@ impl<'a, K: Clone + Eq + Hash + Send + Sync + 'static> Gallery<'a, K> {
     fn sizes(&self, cx: &MeasureCx<'_, Self>) -> Sizes {
         let words = cx.env.words::<GalleryWords>();
         let button = cx.face(IconButton::new(IconId::new("more")).label(words.more.clone()).glyphs(GlyphRole::Compact));
-        Sizes { tile: cx.face(GalleryTile::blank(self.aspect, self.thumb_size, self.captioned())), button, gap: cx.gap() }
+        let mut tile = cx.face(GalleryTile::blank(self.aspect, self.thumb_size, self.captioned()));
+        // Names are never cut: the tiles widen to the longest one.
+        if self.captioned() {
+            for item in self.items {
+                let name = cx.env.resolve(&item.label);
+                let width = cx.layout(&TextRun::new(name.as_str()).role(CAPTION)).size().x;
+                tile.x = tile.x.max(width.ceil() + 2.0 * cx.style.inset);
+            }
+        }
+        Sizes { tile, button, gap: cx.gap() }
     }
 }
 
@@ -351,7 +360,9 @@ fn grid<K>(ui: &mut Ui, label: &Label, items: &[GalleryItem<'_, K>], current: Op
     let selection = Selection::new(current.into_iter().collect(), current, current);
     let grid = TileGrid::<usize>::new(label.clone()).select(SelectMode::Single).selection(Bind::given(selection));
     let out = grid.show_items(ui, &Indexes(items.len()), &mut |key, _| match items.get(*key) {
-        Some(item) => Tile::new(item.label.clone()).picture(aspect, item.face.picture(aspect, size)),
+        Some(item) => {
+            Tile::new(item.label.clone()).picture(aspect, item.face.picture(aspect, size)).caption(CaptionPlace::BelowWrapped)
+        }
         None => Tile::new(Label::default()),
     });
     let mut result = GridResult::default();

@@ -12,11 +12,12 @@ use crate::runtime::access::PopupKind;
 use crate::runtime::commands::{CommandRef, FireSource, ResolvedCommand};
 use crate::runtime::env::Label;
 use crate::runtime::frame;
-use crate::style::{ComponentStyle, Flags, IconLook, StyleCx, SurfaceLook, TextLook, TypeRole};
+use crate::style::{ComponentStyle, Flags, IconLook, StyleColor, StyleCx, SurfaceLook, TextLook, TypeRole};
 use egui::{Context, Id, Rect, Response, Vec2, pos2};
 use std::borrow::Cow;
 use waraq_behavior::{ColumnKey, Flow, IconId, Insets, Metrics, NavMove, PartKey, Proposal, Sense};
 use waraq_keymap::mnemonic;
+use crate::primitives::PaintShape;
 use waraq_theme::{Contrast, MenuTint, Rgba, States};
 
 use super::level::{MenuLevel, ValueMark};
@@ -25,10 +26,10 @@ use super::level::{MenuLevel, ValueMark};
 const SHORTCUT: PartKey = PartKey::new("shortcut");
 
 /// The column of a level's check and radio marks, and the gap after it, in the menu body's column group.
-const MARKS: ColumnKey = ColumnKey::new("menu_marks");
+pub(super) const MARKS: ColumnKey = ColumnKey::new("menu_marks");
 
 /// The column of a level's row icons, and the gap after it, after the mark column.
-const ICONS: ColumnKey = ColumnKey::new("menu_icons");
+pub(super) const ICONS: ColumnKey = ColumnKey::new("menu_icons");
 
 /// The column of a level's samples, and the gap before it, between the label and the shortcut.
 const SAMPLES: ColumnKey = ColumnKey::new("menu_samples");
@@ -136,6 +137,14 @@ pub struct MenuItemStyle {
     /// The label and the marks.
     #[style(text)]
     text: TextLook,
+    /// The name of a two-line row, in `BodyStrong`.
+    #[style(text)]
+    name: TextLook,
+    /// A section heading, muted `BodyStrong`.
+    #[style(text)]
+    section: TextLook,
+    /// The edge of a search field row's box.
+    edge: StyleColor,
     /// The row's icon, the check and radio marks and the submenu arrow.
     #[style(icon)]
     icon: IconLook,
@@ -262,6 +271,9 @@ pub struct MenuItem<'a> {
     /// The row shows no icon, not even the one its command names: a text-only menu's row, which is also a line shorter.
     #[prop]
     no_icon: bool,
+    /// The row looks like a text field with the label as its hint: a "Search the menus" row.
+    #[prop(flag)]
+    field: bool,
     /// The row is its label's line plus the menu's padding, not a control's height: a dense classic menu.
     #[style_key]
     #[prop]
@@ -370,7 +382,15 @@ impl<'a> MenuItem<'a> {
 
     /// The look of the label: a heading's is the detail's.
     fn label_look<'s>(&self, style: &'s MenuItemStyle) -> &'s TextLook {
-        if self.heading { &style.detail } else { &style.text }
+        if self.heading {
+            &style.section
+        } else if self.field {
+            &style.detail
+        } else if self.detail.is_some() {
+            &style.name
+        } else {
+            &style.text
+        }
     }
 
     /// The icon a bound command names, when it names one with a static name.
@@ -382,7 +402,7 @@ impl<'a> MenuItem<'a> {
     }
 
     fn lead_icon(&self, command: Option<&ResolvedCommand>) -> Option<IconSpec<'_>> {
-        if self.no_icon {
+        if self.no_icon || self.field {
             return None;
         }
         self.icon.clone().or_else(|| MenuItem::command_icon(command))
@@ -543,6 +563,9 @@ impl Component for MenuItem<'_> {
             surface,
             metrics,
             text: TextLook::new(TypeRole::Body, ink(normal)),
+            name: TextLook::new(TypeRole::BodyStrong, ink(normal)),
+            section: TextLook::new(TypeRole::BodyStrong, ink(muted)),
+            edge: cx.color(tokens.color.line.control_edge),
             icon: IconLook::new(control.icon, ink(normal)),
             detail: TextLook::new(TypeRole::Caption, ink(muted)),
             shortcut_gap: tokens.space.gap.section,
@@ -748,6 +771,12 @@ impl Component for MenuItem<'_> {
             let icon = if icon.color.is_some() { icon } else { icon.color(ink) };
             draw.icon(centred(slot), &icon);
         }
+        // A search field row: its box across the row, and the hint at the box's start.
+        if self.field {
+            let row = cx.content_rect.expand2(egui::vec2(cx.style.metrics.gap, 0.0));
+            draw.stroke(&PaintShape::Rect(row, egui::CornerRadius::same(4)), StrokeWidth::Thin, cx.style.edge);
+        }
+        let placed = if self.field { Placed { label: cx.content_rect, ..placed } } else { placed };
         let mnemonic = if level.keyboard() || cx.modifiers().alt { level.mnemonic_of(cx.id).and_then(|(_, at)| at) } else { None };
         let look = self.label_look(cx.style);
         let run = TextRun::mnemonic(text.as_str(), mnemonic).elide().role(look.role).color(cx.resolve(&look.color));

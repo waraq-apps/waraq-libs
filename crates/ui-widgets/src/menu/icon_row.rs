@@ -94,6 +94,12 @@ impl<'a> MenuIconRow<'a> {
     }
 }
 
+/// The room of the level's mark and icon columns.
+fn lead(ctx: &Context) -> f32 {
+    let column = |key| crate::layout::ambient_width(ctx, key, 0.0).unwrap_or(0.0);
+    column(&super::item::MARKS) + column(&super::item::ICONS)
+}
+
 impl Component for MenuIconRow<'_> {
     const ROLE: Role = Role::TOOLBAR;
     const OVERLAYS: bool = false;
@@ -125,7 +131,7 @@ impl Component for MenuIconRow<'_> {
         // The measuring run of the menu body registers the rows, so the real run's letters come from this pass's rows.
         self.register(cx.ui.ctx(), &level, cx.id, cx.resolved.label, cx.resolved.enabled);
         let count = self.icons.len() as f32;
-        let width = cx.style.cell * count + cx.style.gap * (count - 1.0).max(0.0);
+        let width = lead(cx.ui.ctx()) + cx.style.cell * count + cx.style.gap * (count - 1.0).max(0.0);
         Vec2::new(cx.room.map_or(width, |room| width.min(room)), cx.style.cell)
     }
 
@@ -139,7 +145,8 @@ impl Component for MenuIconRow<'_> {
 
     fn parts(&mut self, _: Rect, cx: &mut PartsCx<'_, Self>) {
         let (cell, gap) = (cx.style.cell, cx.style.gap);
-        let mut flow = Flow::new(cx.content_rect, cx.flow.is_rtl());
+        // The cells start where the labels of the level's rows do, past the mark and icon columns.
+        let mut flow = Flow::new(cx.content_rect, cx.flow.is_rtl()).take_start(lead(&cx.core.ctx)).1;
         for (at, icon) in self.icons.iter().enumerate() {
             let (slot, rest) = flow.take_start(cell);
             flow = rest.take_start(gap).1;
@@ -196,7 +203,8 @@ impl Component for MenuIconRow<'_> {
     }
 
     fn paint(&mut self, ui: &mut PaintUi<'_>, cx: &Cx<'_, Self>) {
-        let side = cx.style.glyph.side;
+        // Larger than a row's icon: the icons stand alone.
+        let side = cx.style.glyph.side.max(20.0).min(cx.style.cell);
         let draw = ui.draw();
         for (at, icon) in self.icons.iter().enumerate() {
             let part = Self::part(at);

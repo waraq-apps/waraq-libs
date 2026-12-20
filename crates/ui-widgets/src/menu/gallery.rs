@@ -2,11 +2,11 @@
 //! Names wrap onto a second line under their picture.
 
 use egui::{Rect, Ui};
-use waraq_behavior::{DisplayOrder, ItemSource, Selection};
+use waraq_behavior::{DisplayOrder, IconId, ItemSource, Selection};
 
 use super::MenuItem;
 use crate::contract::{Bind, CollectionEvent, SelectMode, Show as _, ShowCollection as _};
-use crate::display::Picture;
+use crate::display::{Divider, Picture};
 use crate::list::{ThumbAspect, ThumbPoints, ThumbSize};
 use crate::primitives::ContentPainterCx;
 use crate::runtime::env::Label;
@@ -59,6 +59,7 @@ pub struct MenuGallery<'a> {
     columns: usize,
     aspect: ThumbAspect,
     more: Option<Label>,
+    more_icon: Option<IconId>,
 }
 
 /// The entries of a section, keyed by position.
@@ -83,7 +84,7 @@ impl ItemSource<usize> for Positions {}
 impl<'a> MenuGallery<'a> {
     /// A gallery named `label`, four square thumbnails a row.
     pub fn new(label: impl Into<Label>, sections: &'a [GallerySection<'a>]) -> Self {
-        MenuGallery { label: label.into(), sections, columns: 4, aspect: ThumbAspect::SQUARE, more: None }
+        MenuGallery { label: label.into(), sections, columns: 4, aspect: ThumbAspect::SQUARE, more: None, more_icon: None }
     }
 
     /// Thumbnails in a row, at least 1.
@@ -101,6 +102,12 @@ impl<'a> MenuGallery<'a> {
     /// A row under the thumbnails, such as "More Shapes…".
     pub fn more(mut self, label: impl Into<Label>) -> Self {
         self.more = Some(label.into());
+        self
+    }
+
+    /// The icon of the "More…" row.
+    pub fn more_icon(mut self, icon: IconId) -> Self {
+        self.more_icon = Some(icon);
         self
     }
 
@@ -139,7 +146,12 @@ impl<'a> MenuGallery<'a> {
             }
         }
         if let Some(more) = self.more {
-            out.more = MenuItem::new(more).show(ui).ran;
+            Divider::horizontal().show(ui);
+            let mut item = MenuItem::new(more);
+            if let Some(icon) = self.more_icon {
+                item = item.icon(icon);
+            }
+            out.more = item.show(ui).ran;
         }
         out
     }

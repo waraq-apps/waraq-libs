@@ -222,6 +222,14 @@ struct Placed {
     trail: Rect,
 }
 
+/// `text` between bidi isolates, in the direction of its own first strong character.
+fn isolated(text: &str) -> String {
+    format!("\u{2068}{text}\u{2069}")
+}
+
+/// The room under a search field row, between its box and the next row.
+const FIELD_GAP: f32 = 6.0;
+
 /// The label line of a row's content `area`: all of it but the detail line of height `detail` under it.
 fn label_line(area: Rect, detail: f32) -> Rect {
     Rect::from_min_max(area.min, pos2(area.max.x, (area.max.y - detail).max(area.min.y)))
@@ -519,7 +527,7 @@ impl<'a> MenuItem<'a> {
     /// The size of the detail line; zero without one.
     fn detail_size(&self, cx: &MeasureCx<'_, Self>) -> Vec2 {
         self.detail.as_ref().map_or(Vec2::ZERO, |detail| {
-            let detail = cx.env.resolve(detail);
+            let detail = isolated(cx.env.resolve(detail).as_str());
             cx.layout_at(&TextRun::new(detail.as_str()).role(cx.style.detail.role), f32::INFINITY).size()
         })
     }
@@ -599,7 +607,8 @@ impl Component for MenuItem<'_> {
         // the widest columns to what the rows reach past them.
         crate::layout::report_beyond(cx.ui.ctx(), &[MARKS, ICONS, SAMPLES], padding.start + padding.end + rest);
         let width = columns.mark + columns.icon + columns.sample + rest;
-        Vec2::new(cx.room.map_or(width, |room| width.min(room)), line + detail.y)
+        let gap = if self.field { FIELD_GAP } else { 0.0 };
+        Vec2::new(cx.room.map_or(width, |room| width.min(room)), line + detail.y + gap)
     }
 
     fn fills(&self) -> Option<waraq_behavior::Axis> {
@@ -744,12 +753,12 @@ impl Component for MenuItem<'_> {
         let text = mnemonic::marked(cx.resolved.label, &cx.env.folder()).0;
         let mark = self.mark(command, &level);
         let draw = ui.draw();
-        let detail = self.detail.as_ref().map(|detail| cx.env.resolve(detail));
+        let detail = self.detail.as_ref().map(|detail| isolated(cx.env.resolve(detail).as_str()));
         let detail_run =
             detail.as_ref().map(|detail| TextRun::new(detail.as_str()).role(cx.style.detail.role).color(cx.resolve(&cx.style.detail.color)));
         let detail_height = detail_run.as_ref().map_or(0.0, |run| draw.layout(run, f32::INFINITY).size().y);
         let trail = if self.submenu { side } else { cx.part_if_declared(SHORTCUT).map_or(0.0, |part| part.rect.width()) };
-        let line = label_line(cx.content_rect, detail_height);
+        let line = label_line(cx.content_rect, detail_height + if self.field { FIELD_GAP } else { 0.0 });
         let sample_gap = cx.style.shortcut_gap.max(gap);
         let sample_column = self.sample_column(&cx.core.ctx, line.height(), sample_gap);
         let columns = Columns { mark: mark_column, icon: icon_column, sample: sample_column, trail };
@@ -774,10 +783,10 @@ impl Component for MenuItem<'_> {
         }
         // A search field row: its box across the row, and the hint at the box's start.
         if self.field {
-            let row = cx.content_rect.expand2(egui::vec2(cx.style.metrics.gap, 0.0));
+            let row = line.expand2(egui::vec2(cx.style.metrics.gap, 0.0));
             draw.stroke(&PaintShape::Rect(row, egui::CornerRadius::same(4)), StrokeWidth::Thin, cx.style.edge);
         }
-        let placed = if self.field { Placed { label: cx.content_rect, ..placed } } else { placed };
+        let placed = if self.field { Placed { label: line, ..placed } } else { placed };
         let mnemonic = if level.keyboard() || cx.modifiers().alt { level.mnemonic_of(cx.id).and_then(|(_, at)| at) } else { None };
         let look = self.label_look(cx.style);
         let run = TextRun::mnemonic(text.as_str(), mnemonic).elide().role(look.role).color(cx.resolve(&look.color));

@@ -2,6 +2,7 @@
 
 use super::item::{RowInput, close_on_pick};
 use super::level::MenuLevel;
+use crate::list::RowStyleCx as _;
 use crate::contract::{
     Access, Common, Component, Cx, MeasureCx, Name, NoValue, Outcome, PaintUi, PartsCx, Pointer as _, Props as _, Role, SetPosition, Styled as _,
 };
@@ -117,7 +118,7 @@ impl Component for MenuIconRow<'_> {
         // The cells show the face of an icon button: its hover plate, glyph side and ink.
         let face = crate::buttons::face::icon_face(cx);
         MenuIconRowStyle {
-            surface: face.surface,
+            surface: cx.command_row_look(),
             metrics,
             focus: cx.focus_look(),
             glyph: face.glyph,

@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: Swatinem/rust-cache@v2
       - name: Build the renderer
-        run: cargo build --release --locked -p story-render --features text
+        run: cargo build --release --locked -p story-render --features text,menu
       - name: Menus
         shell: bash
         run: |
@@ -28,7 +28,7 @@ jobs:
               for scale in 1 1.5; do
                 flag=""; [ "$rtl" = ar ] && flag="--rtl"
                 out="menu-shots/$rtl-$mode-${scale//.5/50}"
-                ./target/release/story-render --only Menu,MenuItem,MenuIconRow --mode $mode --scale $scale --threads 1 $flag --out "$out" || exit 1
+                ./target/release/story-render --only Menu,MenuItem,MenuIconRow,Gallery --mode $mode --scale $scale --threads 1 $flag --out "$out" || exit 1
               done
             done
           done

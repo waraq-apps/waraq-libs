@@ -1555,7 +1555,16 @@ impl Tile<'_> {
         if !self.renaming {
             let lines = style.sizes.name_lines;
             let run = TextRun::new(cx.resolved.label).role(look.role).color(ink);
-            let run = if lines > 1 { run.wrap(Wrap::Clamp(lines)).align(HAlign::Center) } else { run.wrap(Wrap::ElideMiddle) };
+            // Lines break between words only: a name with a word wider than the tile is elided instead.
+            let fits = |word: &str| draw.layout(&TextRun::new(word).role(look.role), f32::INFINITY).size().x <= placed.name.width();
+            let wraps = lines > 1 && cx.resolved.label.split_whitespace().all(fits);
+            let run = if wraps {
+                run.wrap(Wrap::Clamp(lines)).align(HAlign::Center)
+            } else if lines > 1 {
+                run.wrap(Wrap::Elide).align(HAlign::Center)
+            } else {
+                run.wrap(Wrap::ElideMiddle)
+            };
             let layout = draw.layout(&run, placed.name.width());
             let at = Pos2::new(Self::text_x(placed.name, layout.size().x, cx), placed.name.top());
             draw.galley(at, &layout);

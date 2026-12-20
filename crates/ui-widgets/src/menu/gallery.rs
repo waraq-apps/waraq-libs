@@ -12,6 +12,9 @@ use crate::primitives::ContentPainterCx;
 use crate::runtime::env::Label;
 use crate::tile_grid::{CaptionPlace, ColumnRule, Tile, TileGrid};
 
+/// The least width of a column, wide enough for a two-word name on two lines.
+const CELL_WIDTH: f32 = 80.0;
+
 /// One thumbnail: its name and what paints its picture.
 pub struct GalleryEntry<'a> {
     label: Label,
@@ -104,6 +107,8 @@ impl<'a> MenuGallery<'a> {
     /// Shows the headings, thumbnails and footer row in the menu body.
     pub fn show(self, ui: &mut Ui) -> MenuGalleryOutput {
         let mut out = MenuGalleryOutput::default();
+        // Room for the names: a menu is otherwise as narrow as its rows, and the thumbnails share its width.
+        ui.set_min_width(self.columns as f32 * CELL_WIDTH);
         for (section, part) in self.sections.iter().enumerate() {
             if !matches!(part.heading, Label::Empty) {
                 let _ = MenuItem::heading(part.heading.clone()).show(ui);

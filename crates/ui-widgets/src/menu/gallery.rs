@@ -7,13 +7,13 @@ use waraq_behavior::{DisplayOrder, ItemSource, Selection};
 use super::MenuItem;
 use crate::contract::{Bind, CollectionEvent, SelectMode, Show as _, ShowCollection as _};
 use crate::display::Picture;
-use crate::list::ThumbAspect;
+use crate::list::{ThumbAspect, ThumbPoints, ThumbSize};
 use crate::primitives::ContentPainterCx;
 use crate::runtime::env::Label;
 use crate::tile_grid::{CaptionPlace, ColumnRule, Tile, TileGrid};
 
-/// The least width of a column, wide enough for a two-word name on two lines.
-const CELL_WIDTH: f32 = 80.0;
+/// The side of a picture: wide enough under it for a two-word name on two lines.
+const PICTURE_SIDE: u16 = 64;
 
 /// One thumbnail: its name and what paints its picture.
 pub struct GalleryEntry<'a> {
@@ -107,8 +107,6 @@ impl<'a> MenuGallery<'a> {
     /// Shows the headings, thumbnails and footer row in the menu body.
     pub fn show(self, ui: &mut Ui) -> MenuGalleryOutput {
         let mut out = MenuGalleryOutput::default();
-        // Room for the names: a menu is otherwise as narrow as its rows, and the thumbnails share its width.
-        ui.set_min_width(self.columns as f32 * CELL_WIDTH);
         for (section, part) in self.sections.iter().enumerate() {
             if !matches!(part.heading, Label::Empty) {
                 let _ = MenuItem::heading(part.heading.clone()).show(ui);
@@ -116,6 +114,9 @@ impl<'a> MenuGallery<'a> {
             let aspect = self.aspect;
             let grid = TileGrid::<usize>::new(self.label.clone())
                 .column_rule(ColumnRule::Exactly(self.columns))
+                // The grid asks for this many cards, so a menu is as wide as its gallery, not as its rows.
+                .card_columns(self.columns)
+                .thumb_size(ThumbSize::Custom(ThumbPoints::new(PICTURE_SIDE)))
                 .select(SelectMode::Single)
                 .selection(Bind::given(Selection::new(Vec::new(), None, None)));
             let shown = ui.push_id(section, |ui| {

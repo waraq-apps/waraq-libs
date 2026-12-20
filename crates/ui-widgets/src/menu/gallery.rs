@@ -116,6 +116,8 @@ impl<'a> MenuGallery<'a> {
                 .column_rule(ColumnRule::Exactly(self.columns))
                 // The grid asks for this many cards, so a menu is as wide as its gallery, not as its rows.
                 .card_columns(self.columns)
+                // The grid, not the tile, places every caption: two lines, so names are not cut.
+                .caption(CaptionPlace::BelowWrapped)
                 .thumb_size(ThumbSize::Custom(ThumbPoints::new(PICTURE_SIDE)))
                 .select(SelectMode::Single)
                 .selection(Bind::given(Selection::new(Vec::new(), None, None)));
@@ -125,7 +127,7 @@ impl<'a> MenuGallery<'a> {
                         let paint = entry.paint;
                         let picture =
                             Picture::painter(Label::default(), aspect, move |cx: &ContentPainterCx<'_>, rect: Rect| paint(cx, rect));
-                        Tile::new(entry.label.clone()).picture(aspect, picture).caption(CaptionPlace::BelowWrapped)
+                        Tile::new(entry.label.clone()).picture(aspect, picture)
                     }
                     None => Tile::new(Label::default()),
                 })

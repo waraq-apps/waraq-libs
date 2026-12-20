@@ -544,3 +544,4 @@ Gradient ids inside each SVG come from the icon id; do not inline two themes of 
 | `view_reading_small` | القراءة | Reading (status) |  |
 | `view_show_small` | عرض الشرائح | Slide Show (status) |  |
 | `fit_small` | ملاءمة | Fit (status) |  |
+| `light_mode` | الوضع الفاتح | Light mode |  |

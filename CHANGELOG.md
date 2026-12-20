@@ -4,6 +4,10 @@ All crates share the workspace version. See [the versioning policy](docs/version
 
 ## Unreleased
 
+### waraq-icons: light_mode
+
+- A new icon, `light_mode` (a sun), for the theme button in dark mode: 508 icons in all.
+
 ### waraq-icons: SheetsWaraq and SlidesWaraq
 
 - 179 new icons (507 in all), at 16, 20, 24 and 32 px in both themes: 60 for SheetsWaraq and 119 for SlidesWaraq.

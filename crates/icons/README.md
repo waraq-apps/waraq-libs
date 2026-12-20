@@ -365,3 +365,182 @@ Gradient ids inside each SVG come from the icon id; do not inline two themes of 
 | `shape_elbow_arrow_connector` | موصل سهم مرفقي | Elbow arrow connector |  |
 | `shape_curved_connector` | موصل منحنٍ | Curved connector |  |
 | `shape_curved_arrow_connector` | موصل سهم منحنٍ | Curved arrow connector |  |
+| `border_all` | كل الحدود | All Borders |  |
+| `border_none` | بلا حدود | No Border |  |
+| `border_outside` | حدود خارجية | Outside Borders |  |
+| `border_thick` | حد خارجي سميك | Thick Outside Border |  |
+| `align_top` | محاذاة لأعلى | Top Align |  |
+| `align_middle` | محاذاة للوسط | Middle Align |  |
+| `align_bottom` | محاذاة لأسفل | Bottom Align |  |
+| `currency` | عملة | Currency Format |  |
+| `percent` | نسبة مئوية | Percent Style |  |
+| `comma` | فاصلة الآلاف | Comma Style |  |
+| `dec_inc` | زيادة المنازل العشرية | Increase Decimal |  |
+| `dec_dec` | إنقاص المنازل العشرية | Decrease Decimal |  |
+| `cond_format` | تنسيق شرطي | Conditional Formatting | yes |
+| `format_table` | تنسيق كجدول | Format as Table | yes |
+| `cell_styles` | أنماط الخلايا | Cell Styles | yes |
+| `insert` | إدراج خلايا | Insert Cells | yes |
+| `format` | تنسيق الخلايا | Format Cells | yes |
+| `fill_down` | تعبئة لأسفل | Fill Down |  |
+| `chevron` | سهم لأسفل | Drop Down |  |
+| `pivot_table` | جدول محوري | PivotTable | yes |
+| `chart_bar` | مخطط أعمدة | Column Chart |  |
+| `chart_line` | مخطط خطي | Line Chart |  |
+| `chart_pie` | مخطط دائري | Pie Chart |  |
+| `chart_scatter` | مخطط مبعثر | Scatter Chart |  |
+| `sparkline` | خط مصغر | Sparkline |  |
+| `button` | زر | Button Control |  |
+| `slider` | شريط تمرير | Scroll Bar Control |  |
+| `spin` | زر دوار | Spin Button |  |
+| `paper` | حجم الورق | Paper Size |  |
+| `print_area` | ناحية الطباعة | Print Area |  |
+| `sheet` | ورقة | Sheet |  |
+| `sheet_rtl` | ورقة من اليمين لليسار | Sheet Right-to-Left |  |
+| `fn_book` | مكتبة الدوال | Function Library | yes |
+| `name` | إدارة الأسماء | Name Manager | yes |
+| `trace` | تتبع السابقات | Trace Precedents | yes |
+| `calc` | الحساب | Calculate |  |
+| `sort_desc` | فرز تنازلي | Sort Z to A | yes |
+| `duplicates` | إزالة التكرارات | Remove Duplicates | yes |
+| `text_columns` | نص إلى أعمدة | Text to Columns | yes |
+| `validation` | التحقق من صحة البيانات | Data Validation |  |
+| `subtotal` | الإجمالي الفرعي | Subtotal | yes |
+| `hide_detail` | إخفاء التفاصيل | Hide Detail |  |
+| `note` | ملاحظة | Note |  |
+| `normal` | عادي | Normal View | yes |
+| `freeze` | تجميد الأجزاء | Freeze Panes | yes |
+| `relative` | مراجع نسبية | Relative References | yes |
+| `back` | رجوع | Back | yes |
+| `key` | الترخيص | Licence Key |  |
+| `keyboard` | لوحة المفاتيح | Keyboard |  |
+| `sheet_list` | كل الأوراق | All Sheets | yes |
+| `book` | مصنف | Workbook | yes |
+| `page_count` | عدد الصفحات | Number of Pages |  |
+| `clock` | الوقت | Time |  |
+| `file_name` | اسم الملف | File Name |  |
+| `quick_analysis` | تحليل سريع | Quick Analysis | yes |
+| `collapse_dialog` | طي مربع المرجع | Collapse Dialog |  |
+| `expand_dialog` | توسيع مربع المرجع | Expand Dialog |  |
+| `step` | خطوة | Step |  |
+| `continue` | متابعة | Continue |  |
+| `run_to` | تشغيل إلى هنا | Run to Here | yes |
+| `new_slide` | شريحة جديدة | New Slide | yes |
+| `layout` | تخطيط | Layout | yes |
+| `reset_slide` | إعادة تعيين | Reset Slide |  |
+| `section` | مقطع | Section | yes |
+| `duplicate_slide` | تكرار الشريحة | Duplicate Slide | yes |
+| `delete_slide` | حذف الشريحة | Delete Slide | yes |
+| `hide_slide` | إخفاء الشريحة | Hide Slide |  |
+| `slide` | شريحة | Slide | yes |
+| `char_spacing` | تباعد الأحرف | Character Spacing |  |
+| `text_shadow` | ظل النص | Text Shadow |  |
+| `convert_smart_art` | تحويل إلى SmartArt | Convert to SmartArt | yes |
+| `arrange` | ترتيب | Arrange |  |
+| `quick_styles` | الأنماط السريعة | Quick Styles | yes |
+| `shape_fill` | تعبئة الشكل | Shape Fill |  |
+| `shape_outline` | مخطط الشكل | Shape Outline |  |
+| `text_effects` | تأثيرات النص | Text Effects |  |
+| `edit_shape` | تحرير الشكل | Edit Shape |  |
+| `merge_shapes` | دمج الأشكال | Merge Shapes |  |
+| `models_3d` | نماذج ثلاثية الأبعاد | 3D Models |  |
+| `action` | إجراء | Action |  |
+| `header_footer` | الرأس والتذييل | Header and Footer |  |
+| `slide_number` | رقم الشريحة | Slide Number |  |
+| `audio` | صوت | Audio |  |
+| `screen_recording` | تسجيل الشاشة | Screen Recording |  |
+| `cameo` | كاميرا مباشرة | Cameo |  |
+| `highlighter_pen` | قلم تمييز | Highlighter Pen |  |
+| `ink_to_text` | حبر إلى نص | Ink to Text |  |
+| `variants` | المتغيرات | Variants | yes |
+| `background_styles` | أنماط الخلفية | Background Styles | yes |
+| `slide_size` | حجم الشريحة | Slide Size |  |
+| `format_background` | تنسيق الخلفية | Format Background | yes |
+| `design_ideas` | أفكار التصميم | Design Ideas | yes |
+| `effect_options` | خيارات التأثير | Effect Options |  |
+| `sound` | الصوت | Transition Sound |  |
+| `duration` | المدة | Duration |  |
+| `apply_to_all` | تطبيق على الكل | Apply to All | yes |
+| `anim_entrance` | حركة دخول | Entrance Effect | yes |
+| `anim_emphasis` | حركة تأكيد | Emphasis Effect |  |
+| `anim_exit` | حركة خروج | Exit Effect | yes |
+| `anim_path` | مسار الحركة | Motion Path |  |
+| `animation_pane` | جزء الحركة | Animation Pane | yes |
+| `trigger` | المشغّل | Trigger |  |
+| `animation_painter` | ناسخ الحركة | Animation Painter | yes |
+| `add_animation` | إضافة حركة | Add Animation |  |
+| `play_from_start` | من البداية | From Beginning |  |
+| `play_from_current` | من الشريحة الحالية | From Current Slide | yes |
+| `presenter_view` | عرض المقدّم | Presenter View | yes |
+| `custom_show` | عرض مخصص | Custom Show | yes |
+| `set_up_show` | إعداد العرض | Set Up Show | yes |
+| `rehearse_timings` | تجربة التوقيت | Rehearse Timings | yes |
+| `record` | تسجيل | Record |  |
+| `subtitles` | ترجمة فورية | Subtitles |  |
+| `coach` | مدرب الإلقاء | Speaker Coach | yes |
+| `translate` | ترجمة | Translate | yes |
+| `read_only` | للقراءة فقط | Read Only | yes |
+| `view_normal` | عرض عادي | Normal View | yes |
+| `view_outline` | عرض المفصّل | Outline View | yes |
+| `view_sorter` | فارز الشرائح | Slide Sorter | yes |
+| `view_notes_page` | صفحة الملاحظات | Notes Page | yes |
+| `view_reading` | طريقة عرض القراءة | Reading View |  |
+| `slide_master` | الشريحة الرئيسية | Slide Master | yes |
+| `handout_master` | النشرة الرئيسية | Handout Master | yes |
+| `notes_master` | الملاحظات الرئيسية | Notes Master | yes |
+| `guides` | خطوط التوجيه | Guides |  |
+| `notes` | ملاحظات | Notes | yes |
+| `fit_to_window` | ملاءمة للنافذة | Fit to Window |  |
+| `grayscale` | تدرج رمادي | Grayscale |  |
+| `bring_to_front` | إحضار إلى الأمام | Bring to Front |  |
+| `send_to_back` | إرسال إلى الخلف | Send to Back |  |
+| `ungroup` | فك التجميع | Ungroup |  |
+| `align_objects` | محاذاة العناصر | Align Objects |  |
+| `align_obj_left` | محاذاة لليسار | Align Objects Left |  |
+| `align_obj_center` | توسيط أفقي | Align Objects Center |  |
+| `align_obj_right` | محاذاة لليمين | Align Objects Right |  |
+| `align_obj_top` | محاذاة لأعلى | Align Objects Top |  |
+| `align_obj_middle` | توسيط رأسي | Align Objects Middle |  |
+| `align_obj_bottom` | محاذاة لأسفل | Align Objects Bottom |  |
+| `distribute_h` | توزيع أفقي | Distribute Horizontally |  |
+| `distribute_v` | توزيع رأسي | Distribute Vertically |  |
+| `rotate_left` | تدوير لليسار | Rotate Left |  |
+| `rotate_right` | تدوير لليمين | Rotate Right |  |
+| `flip_h` | قلب أفقي | Flip Horizontal |  |
+| `flip_v` | قلب رأسي | Flip Vertical |  |
+| `corrections` | تصحيحات | Corrections |  |
+| `color_adjust` | اللون | Color Adjust |  |
+| `artistic_effects` | تأثيرات فنية | Artistic Effects |  |
+| `transparency` | الشفافية | Transparency |  |
+| `compress_pictures` | ضغط الصور | Compress Pictures |  |
+| `change_picture` | تغيير الصورة | Change Picture |  |
+| `reset_picture` | إعادة تعيين الصورة | Reset Picture |  |
+| `remove_background` | إزالة الخلفية | Remove Background |  |
+| `chart_elements` | عناصر المخطط | Chart Elements |  |
+| `chart_styles` | أنماط المخطط | Chart Styles |  |
+| `switch_row_col` | تبديل الصفوف والأعمدة | Switch Row and Column | yes |
+| `trim_media` | قص الوسائط | Trim Media |  |
+| `volume` | مستوى الصوت | Volume |  |
+| `loop` | تكرار | Loop |  |
+| `comments_bubble` | التعليقات | Comments | yes |
+| `unlock` | إلغاء القفل | Unlock |  |
+| `eye_off` | إخفاء | Hide Object |  |
+| `minus` | طرح | Minus |  |
+| `chevron_down` | سهم لأسفل | Chevron Down |  |
+| `chevron_up` | سهم لأعلى | Chevron Up |  |
+| `drag_handle` | مقبض السحب | Drag Handle |  |
+| `sparkle` | لمعة | Sparkle |  |
+| `palette` | لوحة الألوان | Palette |  |
+| `grid` | شبكة | Grid |  |
+| `list` | قائمة | List | yes |
+| `collapse` | طي | Collapse |  |
+| `expand` | توسيع | Expand |  |
+| `back_circle` | رجوع | Back | yes |
+| `recent` | الأخيرة | Recent |  |
+| `notes_small` | الملاحظات | Notes (status) |  |
+| `comments_small` | التعليقات | Comments (status) | yes |
+| `view_normal_small` | عادي | Normal (status) | yes |
+| `view_sorter_small` | الفارز | Sorter (status) |  |
+| `view_reading_small` | القراءة | Reading (status) |  |
+| `view_show_small` | عرض الشرائح | Slide Show (status) |  |
+| `fit_small` | ملاءمة | Fit (status) |  |

@@ -4,6 +4,12 @@ All crates share the workspace version. See [the versioning policy](docs/version
 
 ## Unreleased
 
+### waraq-icons: SheetsWaraq and SlidesWaraq
+
+- 179 new icons (507 in all), at 16, 20, 24 and 32 px in both themes: 60 for SheetsWaraq and 119 for SlidesWaraq.
+  Excel's reference-box buttons are `collapse_dialog` and `expand_dialog`, its Hide Detail is `hide_detail`;
+  `collapse`, `expand` and `minus` are the general ones.
+
 ### waraq-win32: displays and their colour profiles
 
 - `display::displays()` lists the displays attached to the desktop, the primary one first, with their device name,

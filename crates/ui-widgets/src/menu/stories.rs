@@ -383,8 +383,6 @@ fn menu_icon_row(ui: &mut Ui, data: &mut StoryData) -> StoryOutput {
 /// icon row, rules and a submenu.
 #[story(Menu<'static>, covers = [], drive = Drive::Never)]
 fn context_menu_document(ui: &mut Ui, data: &mut StoryData) -> StoryOutput {
-    let rtl = crate::runtime::env::Env::of(ui).view().direction().is_rtl();
-    let t = move |en: &'static str, ar: &'static str| if rtl { ar } else { en };
     let paste = [
         MenuIcon::new(IconId::new("copy"), "Keep Source Formatting"),
         MenuIcon::new(IconId::new("image"), "Picture"),
@@ -393,22 +391,22 @@ fn context_menu_document(ui: &mut Ui, data: &mut StoryData) -> StoryOutput {
     in_row(ui, |ui| {
         let target = Button::new("Right-click, or focus and press Shift+F10").show(ui);
         let shown = Menu::context("Edit", &target).open(Bind::bound(data.value("open", true))).show(ui, |ui, _| {
-            MenuItem::new(t("Search the menus", "ابحث في القوائم")).field().show(ui);
-            MenuItem::new(t("Cut", "قص")).icon(IconId::new("trash")).shortcut("Ctrl+X").show(ui);
-            MenuItem::new(t("Copy", "نسخ")).icon(IconId::new("copy")).shortcut("Ctrl+C").show(ui);
-            MenuItem::heading(t("Paste Options:", "خيارات اللصق:")).show(ui);
-            MenuIconRow::new(t("Paste Options:", "خيارات اللصق:"), &paste).show(ui);
-            MenuItem::new(t("Paste Special…", "لصق خاص…")).show(ui);
+            MenuItem::new("Search the menus").field().show(ui);
+            MenuItem::new("Cut").icon(IconId::new("trash")).shortcut("Ctrl+X").show(ui);
+            MenuItem::new("Copy").icon(IconId::new("copy")).shortcut("Ctrl+C").show(ui);
+            MenuItem::heading("Paste Options:").show(ui);
+            MenuIconRow::new("Paste Options:", &paste).show(ui);
+            MenuItem::new("Paste Special…").show(ui);
             Divider::horizontal().show(ui);
-            MenuItem::new(t("Font…", "خط…")).icon(IconId::new("settings")).show(ui);
-            MenuItem::new(t("Paragraph…", "فقرة…")).show(ui);
-            MenuItem::new("A4").icon(IconId::new("file")).detail(t("21 cm × 29.7 cm", "21 سم × 29.7 سم")).show(ui);
-            MenuItem::new(t("Undo", "تراجع")).icon(IconId::new("undo")).enabled(false).show(ui);
+            MenuItem::new("Font…").icon(IconId::new("settings")).show(ui);
+            MenuItem::new("Paragraph…").show(ui);
+            MenuItem::new("A4").icon(IconId::new("file")).detail("21 cm × 29.7 cm").show(ui);
+            MenuItem::new("Undo").icon(IconId::new("undo")).enabled(false).show(ui);
             Divider::horizontal().show(ui);
-            Menu::submenu_row(ui, t("Synonyms", "مرادفات"), |ui, _| {
+            Menu::submenu_row(ui, "Synonyms", |ui, _| {
                 MenuItem::new("Example").show(ui);
             });
-            MenuItem::new(t("Show Rulers", "إظهار المساطر")).check(true).show(ui);
+            MenuItem::new("Show Rulers").check(true).show(ui);
         });
         StoryOutput::from(shown.output)
     })
@@ -417,8 +415,6 @@ fn context_menu_document(ui: &mut Ui, data: &mut StoryData) -> StoryOutput {
 /// A menu of thumbnails the app draws, under section headings, with a "More…" row.
 #[story(Menu<'static>, covers = [], drive = Drive::Never)]
 fn menu_gallery(ui: &mut Ui, data: &mut StoryData) -> StoryOutput {
-    let rtl = crate::runtime::env::Env::of(ui).view().direction().is_rtl();
-    let t = move |en: &'static str, ar: &'static str| if rtl { ar } else { en };
     let ink = ui.visuals().text_color();
     let outline = move |round: u8| {
         move |cx: &crate::primitives::ContentPainterCx, rect: egui::Rect| {
@@ -433,19 +429,19 @@ fn menu_gallery(ui: &mut Ui, data: &mut StoryData) -> StoryOutput {
     };
     let (square, rounded) = (outline(0), outline(10));
     let (normal, heading, intense, subtle, list) = (sample(13.0), sample(18.0), sample(15.0), sample(12.0), sample(14.0));
-    let recent = [GalleryEntry::new(t("Rectangle", "مستطيل"), &square), GalleryEntry::new(t("Rounded Rectangle", "مستطيل مستدير الزوايا"), &rounded)];
+    let recent = [GalleryEntry::new("Rectangle", &square), GalleryEntry::new("Rounded Rectangle", &rounded)];
     let styles = [
-        GalleryEntry::new(t("Normal", "عادي"), &normal),
-        GalleryEntry::new(t("Heading 1", "عنوان 1"), &heading),
-        GalleryEntry::new(t("Intense Emphasis", "تأكيد مكثف"), &intense),
-        GalleryEntry::new(t("Subtle Reference", "مرجع دقيق"), &subtle),
-        GalleryEntry::new(t("List Paragraph", "سرد الفقرات"), &list),
+        GalleryEntry::new("Normal", &normal),
+        GalleryEntry::new("Heading 1", &heading),
+        GalleryEntry::new("Intense Emphasis", &intense),
+        GalleryEntry::new("Subtle Reference", &subtle),
+        GalleryEntry::new("List Paragraph", &list),
     ];
-    let sections = [GallerySection::new(t("Recently Used", "المستخدمة مؤخرا"), &recent), GallerySection::new(t("Styles", "الأنماط"), &styles)];
+    let sections = [GallerySection::new("Recently Used", &recent), GallerySection::new("Styles", &styles)];
     in_row(ui, |ui| {
-        let opener = Button::new(t("Shapes", "أشكال")).show(ui);
+        let opener = Button::new("Shapes").show(ui);
         let shown = Menu::new("Shapes").open(data.bind("open", true)).opened_by(&opener, Trigger::Click).show(ui, |ui, _| {
-            let _ = MenuGallery::new("Shapes", &sections).more(t("More Shapes…", "المزيد من الأشكال…")).more_icon(IconId::new("settings")).show(ui);
+            let _ = MenuGallery::new("Shapes", &sections).more("More Shapes…").more_icon(IconId::new("settings")).show(ui);
         });
         StoryOutput::from(shown.output)
     })

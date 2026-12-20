@@ -330,6 +330,7 @@ impl<'a> MenuItem<'a> {
             heading: false,
             icon: None,
             no_icon: false,
+            field: false,
             compact: false,
             check: None,
             radio_mark: None,

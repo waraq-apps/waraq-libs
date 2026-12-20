@@ -146,7 +146,7 @@ impl Component for MenuIconRow<'_> {
     fn parts(&mut self, _: Rect, cx: &mut PartsCx<'_, Self>) {
         let (cell, gap) = (cx.style.cell, cx.style.gap);
         // The cells start where the labels of the level's rows do, past the mark and icon columns.
-        let mut flow = Flow::new(cx.content_rect, cx.flow.is_rtl()).take_start(lead(&cx.core.ctx)).1;
+        let mut flow = Flow::new(cx.content_rect, cx.flow.is_rtl()).take_start(lead(cx.ui.ctx())).1;
         for (at, icon) in self.icons.iter().enumerate() {
             let (slot, rest) = flow.take_start(cell);
             flow = rest.take_start(gap).1;

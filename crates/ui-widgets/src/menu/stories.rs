@@ -378,3 +378,36 @@ fn menu_icon_row(ui: &mut Ui, data: &mut StoryData) -> StoryOutput {
         output
     })
 }
+
+/// An open document context menu, for the menu pictures: a search row, commands with icons, the Paste Options
+/// icon row, rules and a submenu.
+#[story(Menu<'static>, covers = [], drive = Drive::Never)]
+fn context_menu_document(ui: &mut Ui, data: &mut StoryData) -> StoryOutput {
+    let paste = [
+        MenuIcon::new(IconId::new("copy"), "Keep Source Formatting"),
+        MenuIcon::new(IconId::new("image"), "Picture"),
+        MenuIcon::new(IconId::new("settings"), "Keep Text Only"),
+    ];
+    in_row(ui, |ui| {
+        let target = Button::new("Right-click, or focus and press Shift+F10").show(ui);
+        let shown = Menu::context("Edit", &target).open(Bind::bound(data.value("open", true))).show(ui, |ui, _| {
+            MenuItem::new("Search the menus").icon(IconId::new("search")).show(ui);
+            Divider::horizontal().show(ui);
+            MenuItem::new("Cut").icon(IconId::new("trash")).shortcut("Ctrl+X").show(ui);
+            MenuItem::new("Copy").icon(IconId::new("copy")).shortcut("Ctrl+C").show(ui);
+            MenuItem::heading("Paste Options:").show(ui);
+            MenuIconRow::new("Paste Options:", &paste).show(ui);
+            MenuItem::new("Paste Special…").show(ui);
+            Divider::horizontal().show(ui);
+            MenuItem::new("Font…").icon(IconId::new("settings")).show(ui);
+            MenuItem::new("Paragraph…").show(ui);
+            MenuItem::new("Undo").icon(IconId::new("undo")).enabled(false).show(ui);
+            Divider::horizontal().show(ui);
+            Menu::submenu_row(ui, "Synonyms", |ui, _| {
+                MenuItem::new("Example").show(ui);
+            });
+            MenuItem::new("Show Rulers").check(true).show(ui);
+        });
+        StoryOutput::from(shown.output)
+    })
+}

@@ -1,0 +1,40 @@
+name: Menu pictures
+# Renders the menus offscreen, English and Arabic, light and dark, 100% and 150%; see the menu-shots artifact.
+
+on:
+  push:
+    branches: ["menu-style**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  shots:
+    runs-on: windows-latest
+    steps:
+      - run: |
+          git config --global core.longpaths true
+          git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+      - uses: Swatinem/rust-cache@v2
+      - name: Build the renderer
+        run: cargo build --release --locked -p story-render --features text
+      - name: Menus
+        shell: bash
+        run: |
+          for rtl in en ar; do
+            for mode in light dark; do
+              for scale in 1 1.5; do
+                flag=""; [ "$rtl" = ar ] && flag="--rtl"
+                out="menu-shots/$rtl-$mode-${scale//.5/50}"
+                ./target/release/story-render --only Menu,MenuItem,MenuIconRow --mode $mode --scale $scale --threads 1 $flag --out "$out" || exit 1
+              done
+            done
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: menu-shots
+          path: menu-shots
+          retention-days: 7

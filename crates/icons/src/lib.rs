@@ -2,7 +2,7 @@
 //!
 //! One icon per command, the same drawing in every Waraq app. Each icon has hand-drawn
 //! versions at 16, 20 and 24 px; the large ribbon buttons also have a 32 px version.
-//! Any other size uses the 24 px master (or the nearest hand-drawn size, see [`native_size`]).
+//! Any other size uses the nearest drawn size (see [`native_size`]).
 //!
 //! ```
 //! use waraq_icons::{svg, Theme};
@@ -62,15 +62,12 @@ pub fn info(id: &str) -> Option<IconInfo> {
     entry(id).map(|e| IconInfo { id: e.id, ar: e.ar, en: e.en, directional: e.directional })
 }
 
-/// The hand-drawn size used for a requested size: the exact size if it exists,
-/// otherwise the 24 px master.
+/// The drawn size an icon uses for `size` px: that size if it has one, else the nearest.
 pub fn native_size(id: &str, size: u16) -> Option<u16> {
     let e = entry(id)?;
-    if e.svgs.iter().any(|(s, _, _)| *s == size) {
-        Some(size)
-    } else {
-        Some(24)
-    }
+    // The nearest drawing, the smaller one on a tie: a ribbon's 17 px button gets the 16 px
+    // drawing, not the 24 px master shrunk to thin, grey lines.
+    e.svgs.iter().map(|(s, _, _)| *s).min_by_key(|s| (s.abs_diff(size), *s))
 }
 
 /// The SVG text of an icon at `size` px (square), in `theme`.
@@ -194,5 +191,12 @@ mod tests {
         assert_eq!(native_size("save", 32), Some(24));
         assert_eq!(native_size("save", 48), Some(24));
         assert_eq!(native_size("save", 20), Some(20));
+        assert_eq!(native_size("bold", 17), Some(16));
+        assert_eq!(native_size("bold", 18), Some(16));
+        assert_eq!(native_size("bold", 21), Some(20));
+        assert_eq!(native_size("bold", 22), Some(20));
+        assert_eq!(native_size("bold", 23), Some(24));
+        assert_eq!(native_size("paste", 36), Some(32));
+        assert_eq!(native_size("paste", 48), Some(32));
     }
 }

@@ -9,7 +9,7 @@ use waraq_i18n::Direction;
 use waraq_theme::{Contrast, Mode, Rgba, contrast_ratio};
 use waraq_ui::contract::{Show as _, ShowContainer as _, Trigger};
 use waraq_ui::list::ThumbAspect;
-use waraq_ui::menu::{GalleryEntry, GallerySection, Menu, MenuGallery};
+use waraq_ui::menu::{GalleryEntry, GallerySection, Menu, MenuGallery, MenuItem};
 use waraq_ui::primitives::ContentPainterCx;
 use waraq_ui::testing::{Fixture, trial};
 
@@ -168,4 +168,37 @@ fn a_small_gallery_shows_names_as_tooltips_and_keeps_them_accessible() {
     assert!(small_tile.width() >= 56.0 && small_tile.width() <= 72.0, "a 56 point picture gives a tile about 56 wide: {small_tile:?}");
     assert!(default.texts().iter().any(|run| run.text == "First"), "by default the name is painted under the picture");
     assert!(!small.texts().iter().any(|run| run.text == "First"), "with tooltips the name is not painted under the picture");
+}
+
+/// A menu with a long row beside a small gallery of `columns` columns: the menu is much wider than the tiles need.
+fn open_wide_menu(columns: usize) -> Fixture {
+    let mut fixture = Fixture::new(move |ui| {
+        let paint = |_: &ContentPainterCx, _: Rect| {};
+        let styles = [GalleryEntry::new("First", &paint), GalleryEntry::new("Second", &paint), GalleryEntry::new("Third", &paint)];
+        let sections = [GallerySection::new("Styles", &styles)];
+        let opener = Button::new("Open").show(ui);
+        Menu::new("Styles").opened_by(&opener, Trigger::Click).show(ui, |ui, _| {
+            let _ = MenuItem::new("A long row that makes this menu far wider than any gallery of small tiles needs").show(ui);
+            let _ = MenuGallery::new("Styles", &sections).columns(columns).thumb_side(56.0).captions_as_tooltips().show(ui);
+        });
+    });
+    fixture.room(egui::vec2(900.0, 500.0));
+    fixture.settle();
+    let opener = fixture.by_label("Open").expect("the opener");
+    fixture.advance(1.0).click(&opener).settle();
+    fixture
+}
+
+/// A gallery caps its own width at its columns of tiles: in a menu a longer row made wider, a 56 point tile stays about
+/// 56 points wide (a picture and its padding), with three or four columns, and not the menu's width over the columns.
+#[trial]
+fn a_wide_menu_does_not_spread_the_tiles_of_a_small_gallery() {
+    for columns in [3, 4] {
+        let fixture = open_wide_menu(columns);
+        let row = fixture.by_label("A long row that makes this menu far wider than any gallery of small tiles needs").expect("the row").rect;
+        let tile = fixture.by_label("First").expect("the tile").rect;
+        assert!(row.width() > columns as f32 * 90.0, "{columns} columns: the menu is wide ({row:?})");
+        assert!(tile.width() <= 56.0 + 16.0, "{columns} columns: the tile stays small, not spread over the menu: {tile:?}");
+        assert!(tile.height() <= 56.0 + 16.0 + 8.0, "{columns} columns: {tile:?}");
+    }
 }

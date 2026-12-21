@@ -560,6 +560,14 @@ impl<'a, K: Clone + Eq + Hash + Send + Sync + 'static> TileGrid<'a, K> {
         style.card(self.picture_side(&style, None, around), aspect, around).x + 2.0 * style.spacing(self.caption).inset
     }
 
+    /// The width the grid takes to show its requested card columns (`card_columns`) at their size, with their gaps: the
+    /// width a host caps the grid at so the cards keep their size in a wider pane.
+    pub fn cards_width(&self, ui: &Ui) -> f32 {
+        let env = crate::runtime::env::Env::of(ui);
+        let cx = StyleCx::of_env(ui.ctx(), &env);
+        self.ideal_width(None, 0.0, &cx)
+    }
+
     /// The grid's sizes in the env of `ui`.
     fn sizes_in(&self, ui: &Ui) -> GridSizes {
         let env = crate::runtime::env::Env::of(ui);

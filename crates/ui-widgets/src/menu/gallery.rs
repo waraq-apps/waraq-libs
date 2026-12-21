@@ -161,7 +161,11 @@ impl<'a> MenuGallery<'a> {
                     Some((at, entry)) if at == section => Selection::single(entry),
                     _ => Selection::new(Vec::new(), None, None),
                 }));
+            let cap = grid.cards_width(ui);
             let shown = ui.push_id(section, |ui| {
+                // A wider menu (a longer row beside the gallery) must not spread the tiles: the grid is as wide as its
+                // columns of tiles, and sits at the start of the menu.
+                ui.set_max_width(cap.min(ui.available_width()));
                 grid.show_items(ui, &Positions(part.entries.len()), &mut |key, _| match part.entries.get(*key) {
                     Some(entry) => {
                         let paint = entry.paint;

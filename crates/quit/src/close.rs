@@ -37,6 +37,9 @@ pub fn intercept_close(ctx: &Context, unsaved: bool) -> bool {
     }
     ctx.send_viewport_cmd(ViewportCommand::CancelClose);
     ctx.send_viewport_cmd(ViewportCommand::Focus);
+    // The click that asked for the close came from the title bar: no pointer event follows in the page, so without this
+    // a sleeping window would not draw the save prompt until the user clicked the close box again.
+    ctx.request_repaint();
     true
 }
 
@@ -299,5 +302,34 @@ mod tests {
         let child_commands = out.viewport_output.get(&child).map(|o| o.commands.as_slice()).unwrap_or_default();
         assert!(root_commands.contains(&ViewportCommand::Close), "root unsaved handling decides whether the app exits");
         assert!(!child_commands.contains(&ViewportCommand::Close), "Quit must not just close the current child");
+    }
+
+    /// One `close_requested` of the root window, in a frame of its own.
+    fn close_requested_frame(ctx: &Context, unsaved: bool) -> (bool, egui::FullOutput) {
+        let mut input = RawInput::default();
+        input.viewports.entry(ViewportId::ROOT).or_default().events.push(egui::ViewportEvent::Close);
+        let mut held = false;
+        let out = ctx.run_ui(input, |ui| held = intercept_close(ui.ctx(), unsaved));
+        (held, out)
+    }
+
+    #[test]
+    fn an_unsaved_document_is_held_on_the_first_close_request_and_the_frame_is_repainted() {
+        let ctx = Context::default();
+        let (held, out) = close_requested_frame(&ctx, true);
+        assert!(held, "one close request with unsaved changes is held for the save prompt");
+        let root = out.viewport_output.get(&ViewportId::ROOT).expect("the root's output");
+        assert!(root.commands.contains(&ViewportCommand::CancelClose), "the close is cancelled so the prompt can ask");
+        assert!(root.commands.contains(&ViewportCommand::Focus), "the window comes forward for the prompt");
+        assert_eq!(root.repaint_delay, std::time::Duration::ZERO, "a repaint is forced: a title bar click sends no pointer event, so the prompt would wait for the next click");
+    }
+
+    #[test]
+    fn a_saved_document_is_not_held_so_one_close_request_closes_the_window() {
+        let ctx = Context::default();
+        let (held, out) = close_requested_frame(&ctx, false);
+        assert!(!held, "a saved document lets the first close request go");
+        let commands = out.viewport_output.get(&ViewportId::ROOT).map(|o| o.commands.as_slice()).unwrap_or_default();
+        assert!(!commands.contains(&ViewportCommand::CancelClose), "nothing cancels the close");
     }
 }

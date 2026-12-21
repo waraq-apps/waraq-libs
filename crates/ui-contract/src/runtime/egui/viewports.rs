@@ -209,9 +209,14 @@ pub(crate) fn raise_above(ctx: &Context, viewport: ViewportId, level: WindowLeve
     ctx.request_repaint_of(viewport);
 }
 
-/// Cancels an OS close request of the running viewport so the owner can decide.
+/// Cancels an OS close request of the running viewport so the owner can decide. A click on the window's close box is
+/// an event of the frame, not of the pointer: nothing moves over the page afterwards, so a window that sleeps until
+/// input would never draw what the owner decides (the save prompt) and the next click would be the one that shows it.
+/// It asks for a pass of this viewport and of the root at once.
 pub(crate) fn cancel_close(ctx: &Context) {
     ctx.send_viewport_cmd(ViewportCommand::CancelClose);
+    ctx.request_repaint();
+    ctx.request_repaint_of(ViewportId::ROOT);
 }
 
 /// Whether a command to cancel the running viewport's close is already queued this pass.

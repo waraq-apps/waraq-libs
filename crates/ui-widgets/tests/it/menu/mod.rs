@@ -14,6 +14,7 @@ pub(crate) mod context_capture_text_native;
 
 pub(crate) mod companion;
 
+pub(crate) mod gallery;
 pub(crate) mod icon_row;
 
 pub(crate) mod native;

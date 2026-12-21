@@ -5,7 +5,8 @@ use egui::{Rect, Ui};
 use waraq_behavior::{DisplayOrder, IconId, ItemSource, Selection};
 
 use super::MenuItem;
-use crate::contract::{Bind, CollectionEvent, SelectMode, Show as _, ShowCollection as _};
+use super::item::close_on_pick;
+use crate::contract::{ActivateOn, Bind, CollectionEvent, SelectMode, Show as _, ShowCollection as _};
 use crate::display::{Divider, Picture};
 use crate::list::{ThumbAspect, ThumbPoints, ThumbSize};
 use crate::primitives::ContentPainterCx;
@@ -127,6 +128,8 @@ impl<'a> MenuGallery<'a> {
                 .caption(CaptionPlace::BelowWrapped)
                 // A menu body scrolls as a whole; the grid must not own a scroll area of its own (16.3).
                 .natural_height(true)
+                // One click picks, as it does on any menu row.
+                .activate(ActivateOn::Click)
                 .thumb_size(ThumbSize::Custom(ThumbPoints::new(PICTURE_SIDE)))
                 .select(SelectMode::Single)
                 .selection(Bind::given(Selection::new(Vec::new(), None, None)));
@@ -144,6 +147,7 @@ impl<'a> MenuGallery<'a> {
             for event in shown.inner.response.events {
                 if let CollectionEvent::Activate(key) = event {
                     out.picked = Some((section, key));
+                    close_on_pick(ui.ctx());
                 }
             }
         }

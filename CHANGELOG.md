@@ -4,6 +4,10 @@ All crates share the workspace version. See [the versioning policy](docs/version
 
 ## Unreleased
 
+### waraq-icons: menu items, part 1
+
+- 34 icons for drop-down rows (borders, page and slide sizes, margins, pictures, data validation): 542 icons in all.
+
 ### waraq-icons: light_mode
 
 - A new icon, `light_mode` (a sun), for the theme button in dark mode: 508 icons in all.

@@ -545,3 +545,37 @@ Gradient ids inside each SVG come from the icon id; do not inline two themes of 
 | `view_show_small` | عرض الشرائح | Slide Show (status) |  |
 | `fit_small` | ملاءمة | Fit (status) |  |
 | `light_mode` | الوضع الفاتح | Light mode |  |
+| `border_bottom` | حد سفلي | Bottom Border |  |
+| `border_top` | حد علوي | Top Border |  |
+| `border_left` | حد أيسر | Left Border |  |
+| `border_right` | حد أيمن | Right Border |  |
+| `border_inside` | حدود داخلية | Inside Borders |  |
+| `border_inside_h` | حد داخلي أفقي | Inside Horizontal Border |  |
+| `border_inside_v` | حد داخلي رأسي | Inside Vertical Border |  |
+| `border_diag_down` | حد قطري هابط | Diagonal Down Border |  |
+| `border_diag_up` | حد قطري صاعد | Diagonal Up Border |  |
+| `horizontal_line` | خط أفقي | Horizontal Line |  |
+| `page_size` | حجم الورق | Paper Size |  |
+| `page_portrait` | اتجاه عمودي | Portrait |  |
+| `page_landscape` | اتجاه أفقي | Landscape |  |
+| `slide_size_standard` | شريحة قياسية (4:3) | Standard (4:3) |  |
+| `slide_size_widescreen` | شاشة عريضة (16:9) | Widescreen (16:9) |  |
+| `margins_normal` | هوامش عادية | Normal Margins |  |
+| `margins_narrow` | هوامش ضيقة | Narrow Margins |  |
+| `margins_moderate` | هوامش متوسطة | Moderate Margins |  |
+| `margins_wide` | هوامش عريضة | Wide Margins |  |
+| `margins_classic` | هوامش كلاسيكية | Classic Margins |  |
+| `margins_mirrored` | هوامش متقابلة | Mirrored Margins |  |
+| `margins_none` | بدون هوامش | No Margins |  |
+| `margins_custom` | هوامش مخصصة | Custom Margins |  |
+| `crop_to_shape` | اقتصاص إلى شكل | Crop to Shape |  |
+| `aspect_ratio` | نسبة العرض إلى الارتفاع | Aspect Ratio |  |
+| `crop_fill` | تعبئة | Fill |  |
+| `crop_fit` | احتواء | Fit |  |
+| `picture_border` | حد الصورة | Picture Border |  |
+| `color_saturation` | تشبع الألوان | Color Saturation |  |
+| `online_pictures` | صور من الإنترنت | Online Pictures |  |
+| `place_in_cell` | وضع داخل الخلية | Place in Cell |  |
+| `place_over_cells` | وضع فوق الخلايا | Place over Cells |  |
+| `circle_invalid` | وضع دائرة حول البيانات غير الصالحة | Circle Invalid Data |  |
+| `clear_validation` | مسح دوائر التحقق | Clear Validation Circles |  |

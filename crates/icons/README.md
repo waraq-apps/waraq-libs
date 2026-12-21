@@ -725,3 +725,6 @@ Gradient ids inside each SVG come from the icon id; do not inline two themes of 
 | `text_transform` | تحويل النص | Text Transform |  |
 | `regroup` | إعادة التجميع | Regroup |  |
 | `photo_album` | ألبوم صور | Photo Album |  |
+| `page_add` | صفحة جديدة | New Page |  |
+| `subpage_add` | إضافة صفحة فرعية | Add Sub-page |  |
+| `rename` | إعادة تسمية | Rename |  |

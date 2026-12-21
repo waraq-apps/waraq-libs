@@ -728,3 +728,32 @@ Gradient ids inside each SVG come from the icon id; do not inline two themes of 
 | `page_add` | صفحة جديدة | New Page |  |
 | `subpage_add` | إضافة صفحة فرعية | Add Sub-page |  |
 | `rename` | إعادة تسمية | Rename |  |
+| `chart_type_area` | مخطط مساحي | Area Chart |  |
+| `chart_type_area_stacked` | مخطط مساحي مكدس | Stacked Area Chart |  |
+| `chart_type_area_stacked_100` | مخطط مساحي مكدس 100% | 100% Stacked Area Chart |  |
+| `chart_type_bar_clustered` | مخطط أشرطة متجمعة | Clustered Bar Chart |  |
+| `chart_type_bar_stacked` | مخطط أشرطة مكدسة | Stacked Bar Chart |  |
+| `chart_type_bar_stacked_100` | مخطط أشرطة مكدسة 100% | 100% Stacked Bar Chart |  |
+| `chart_type_box_whisker` | مخطط مربع وشوارب | Box and Whisker Chart |  |
+| `chart_type_bubble` | مخطط فقاعي | Bubble Chart |  |
+| `chart_type_column_clustered` | مخطط أعمدة متجمعة | Clustered Column Chart |  |
+| `chart_type_column_stacked` | مخطط أعمدة مكدسة | Stacked Column Chart |  |
+| `chart_type_column_stacked_100` | مخطط أعمدة مكدسة 100% | 100% Stacked Column Chart |  |
+| `chart_type_combo` | مخطط مختلط | Combo Chart |  |
+| `chart_type_doughnut` | مخطط حلقي | Doughnut Chart |  |
+| `chart_type_funnel` | مخطط قمعي | Funnel Chart |  |
+| `chart_type_histogram` | مخطط مدرج تكراري | Histogram Chart |  |
+| `chart_type_line` | مخطط خطي | Line Chart |  |
+| `chart_type_line_markers` | مخطط خطي بعلامات | Line with Markers Chart |  |
+| `chart_type_line_stacked` | مخطط خطي مكدس | Stacked Line Chart |  |
+| `chart_type_line_stacked_100` | مخطط خطي مكدس 100% | 100% Stacked Line Chart |  |
+| `chart_type_line_stacked_100_markers` | مخطط خطي مكدس 100% بعلامات | 100% Stacked Line with Markers Chart |  |
+| `chart_type_pareto` | مخطط باريتو | Pareto Chart |  |
+| `chart_type_pie` | مخطط دائري | Pie Chart |  |
+| `chart_type_radar` | مخطط رادار | Radar Chart |  |
+| `chart_type_scatter` | مخطط مبعثر | Scatter Chart |  |
+| `chart_type_scatter_lines` | مخطط مبعثر بخطوط | Scatter with Lines Chart |  |
+| `chart_type_stock` | مخطط أسهم | Stock Chart |  |
+| `chart_type_sunburst` | مخطط شعاعي هرمي | Sunburst Chart |  |
+| `chart_type_treemap` | مخطط خريطة شجرية | Treemap Chart |  |
+| `chart_type_waterfall` | مخطط شلال | Waterfall Chart |  |

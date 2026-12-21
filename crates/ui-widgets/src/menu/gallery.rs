@@ -1,7 +1,7 @@
 //! `MenuGallery`: thumbnails the app draws, inside a menu, under section headings, with an optional "More…" row.
 //! Names wrap onto a second line under their picture.
 
-use egui::{Rect, Ui};
+use egui::{Rect, Ui, pos2, vec2};
 use waraq_behavior::{DisplayOrder, IconId, ItemSource, Selection};
 
 use super::MenuItem;
@@ -10,8 +10,25 @@ use crate::contract::{ActivateOn, Bind, CollectionEvent, Props as _, SelectMode,
 use crate::display::{Divider, Picture};
 use crate::list::{ThumbAspect, ThumbPoints, ThumbSize};
 use crate::primitives::ContentPainterCx;
-use crate::runtime::env::Label;
+use crate::runtime::env::{Env, Label};
+use crate::style::{StyleCx, TypeRole};
 use crate::tile_grid::{CaptionPlace, ColumnRule, Tile, TileGrid};
+
+/// What a row of text needs beside its text: the menu's padding on both sides and the slot of its mark or icon.
+const ROW_SLACK: f32 = 56.0;
+
+/// Shows `add` in a column `width` wide at the start of the room the menu gives: the left edge, or the right edge in a
+/// right-to-left interface, where the reading side is.
+fn at_start<R>(ui: &mut Ui, width: f32, rtl: bool, add: impl FnOnce(&mut Ui) -> R) -> R {
+    let room = ui.available_rect_before_wrap();
+    let width = width.min(room.width());
+    let rect = if rtl && room.width().is_finite() {
+        Rect::from_min_max(pos2(room.max.x - width, room.min.y), room.max)
+    } else {
+        Rect::from_min_size(room.min, vec2(width, room.height()))
+    };
+    ui.scope_builder(egui::UiBuilder::new().max_rect(rect), add).inner
+}
 
 /// The default side of a picture: wide enough under it for a two-word name on two lines.
 const PICTURE_SIDE: u16 = 64;
@@ -135,8 +152,48 @@ impl<'a> MenuGallery<'a> {
         self
     }
 
-    /// Shows the headings, thumbnails and footer row in the menu body.
+    /// Shows the headings, thumbnails and footer row in the menu body. The whole gallery is as wide as its columns of
+    /// tiles, or as its widest heading or "More…" row when that is wider, and starts at the reading side of the menu.
     pub fn show(self, ui: &mut Ui) -> MenuGalleryOutput {
+        let (rtl, width) = {
+            let env = Env::of(ui);
+            let cx = StyleCx::of_env(ui.ctx(), &env);
+            let widest = self
+                .sections
+                .iter()
+                .map(|part| part.heading.as_str())
+                .chain(self.more.iter().map(|more| more.as_str()))
+                .map(|text| cx.text_width(TypeRole::BodyStrong, text) + ROW_SLACK)
+                .fold(0.0_f32, f32::max);
+            (env.direction == waraq_i18n::Direction::Rtl, widest)
+        };
+        let cards = self.grid(0).cards_width(ui);
+        at_start(ui, cards.max(width), rtl, |ui| self.show_in(ui, cards, rtl))
+    }
+
+    /// The tile grid of section `section`.
+    fn grid(&self, section: usize) -> TileGrid<usize> {
+        let tips = self.captions_as_tooltips;
+        let caption = if tips { CaptionPlace::None } else { CaptionPlace::BelowWrapped };
+        TileGrid::<usize>::new(self.label.clone())
+            .column_rule(ColumnRule::Exactly(self.columns))
+            // The grid asks for this many cards, so a menu is as wide as its gallery, not as its rows.
+            .card_columns(self.columns)
+            // The grid, not the tile, places every caption: two lines, so names are not cut.
+            .caption(caption)
+            // A menu body scrolls as a whole; the grid must not own a scroll area of its own (16.3).
+            .natural_height(true)
+            // One click picks, as it does on any menu row.
+            .activate(ActivateOn::Click)
+            .thumb_size(ThumbSize::Custom(ThumbPoints::new(self.side)))
+            .select(SelectMode::Single)
+            .selection(Bind::given(match self.current {
+                Some((at, entry)) if at == section => Selection::single(entry),
+                _ => Selection::new(Vec::new(), None, None),
+            }))
+    }
+
+    fn show_in(self, ui: &mut Ui, cards: f32, rtl: bool) -> MenuGalleryOutput {
         let mut out = MenuGalleryOutput::default();
         for (section, part) in self.sections.iter().enumerate() {
             if !matches!(part.heading, Label::Empty) {
@@ -144,29 +201,11 @@ impl<'a> MenuGallery<'a> {
             }
             let aspect = self.aspect;
             let tips = self.captions_as_tooltips;
-            let caption = if tips { CaptionPlace::None } else { CaptionPlace::BelowWrapped };
-            let grid = TileGrid::<usize>::new(self.label.clone())
-                .column_rule(ColumnRule::Exactly(self.columns))
-                // The grid asks for this many cards, so a menu is as wide as its gallery, not as its rows.
-                .card_columns(self.columns)
-                // The grid, not the tile, places every caption: two lines, so names are not cut.
-                .caption(caption)
-                // A menu body scrolls as a whole; the grid must not own a scroll area of its own (16.3).
-                .natural_height(true)
-                // One click picks, as it does on any menu row.
-                .activate(ActivateOn::Click)
-                .thumb_size(ThumbSize::Custom(ThumbPoints::new(self.side)))
-                .select(SelectMode::Single)
-                .selection(Bind::given(match self.current {
-                    Some((at, entry)) if at == section => Selection::single(entry),
-                    _ => Selection::new(Vec::new(), None, None),
-                }));
-            let cap = grid.cards_width(ui);
+            let grid = self.grid(section);
             let shown = ui.push_id(section, |ui| {
-                // A wider menu (a longer row beside the gallery) must not spread the tiles: the grid is as wide as its
-                // columns of tiles, and sits at the start of the menu.
-                ui.set_max_width(cap.min(ui.available_width()));
-                grid.show_items(ui, &Positions(part.entries.len()), &mut |key, _| match part.entries.get(*key) {
+                // A wider menu (a longer heading or row) must not spread the tiles: the grid is as wide as its columns of
+                // tiles, and sits at the start of the menu, the reading side.
+                at_start(ui, cards, rtl, |ui| grid.show_items(ui, &Positions(part.entries.len()), &mut |key, _| match part.entries.get(*key) {
                     Some(entry) => {
                         let paint = entry.paint;
                         let picture =
@@ -175,7 +214,7 @@ impl<'a> MenuGallery<'a> {
                         if tips { tile.tooltip(entry.label.clone()) } else { tile }
                     }
                     None => Tile::new(Label::default()),
-                })
+                }))
             });
             for event in shown.inner.response.events {
                 if let CollectionEvent::Activate(key) = event {

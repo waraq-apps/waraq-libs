@@ -202,3 +202,19 @@ fn a_wide_menu_does_not_spread_the_tiles_of_a_small_gallery() {
         assert!(tile.height() <= 56.0 + 16.0 + 8.0, "{columns} columns: {tile:?}");
     }
 }
+
+/// The whole gallery menu is as wide as its columns of tiles (a heading and the "More…" row take no more), and the tiles
+/// start at the reading side: the left edge left to right, the right edge right to left.
+#[trial]
+fn the_gallery_menu_is_as_wide_as_its_tiles_and_starts_at_the_reading_side() {
+    for direction in [Direction::Ltr, Direction::Rtl] {
+        let fixture = open_gallery(Mode::Light, direction, |gallery| gallery);
+        let tile = |name: &str| fixture.by_label(name).unwrap_or_else(|| panic!("the tile {name}")).rect;
+        let (first, third) = (tile("First"), tile("Third"));
+        let tiles = first.union(third);
+        let more = fixture.by_label("More Styles…").expect("the More row").rect;
+        assert!(more.width() <= tiles.width() + 48.0, "{direction:?}: the menu is as wide as its tiles, not the room: {more:?} against {tiles:?}");
+        let (tiles_edge, row_edge) = if direction == Direction::Rtl { (tiles.max.x, more.max.x) } else { (tiles.min.x, more.min.x) };
+        assert!((tiles_edge - row_edge).abs() <= 24.0, "{direction:?}: the tiles start at the reading side: {tiles:?} against {more:?}");
+    }
+}

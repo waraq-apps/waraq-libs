@@ -235,11 +235,14 @@ fn the_card_is_centred_on_its_own_window_and_in_front_of_the_page() {
         let window = egui::Rect::from_min_size(egui::Pos2::ZERO, vec2(760.0, 460.0));
         let buttons = [w.save, w.dont_save, w.cancel].map(|label| h.get_by_label(label).rect());
         let group = buttons.iter().fold(buttons[0], |all, rect| all.union(*rect));
-        // The buttons sit in the card's lower half: the card's middle column is the window's.
-        assert!((group.center().x - window.center().x).abs() < 60.0, "the card is centred across the window: {group:?}");
+        // The ✕ sits 12 points inside the card's end edge (right in English, left in Arabic), and the card is 460 wide.
+        let close = h.get_by_label(w.close).rect();
+        let edge = if lang.is_rtl() { close.left() - 12.0 } else { close.right() + 12.0 };
+        let half = if lang.is_rtl() { -230.0 } else { 230.0 };
+        assert!((edge - (window.center().x + half)).abs() < 2.0, "the card is centred across the window: edge {edge}");
         let question = h.get_by_label(w.detail).rect();
         assert!(question.center().y < group.center().y, "the text is above the buttons");
-        assert!((((question.top() + group.bottom()) / 2.0) - window.center().y).abs() < 40.0, "the card is centred down the window");
+        assert!((((close.top() - 12.0 + group.bottom() + 24.0) / 2.0) - window.center().y).abs() < 12.0, "the card is centred down the window");
         // In front: a click on a button reaches the card, not the page behind it.
         tap(&mut h, buttons[0].center());
         assert_eq!(h.state().answer, Some(Answer::Save), "the click reached the prompt in front");

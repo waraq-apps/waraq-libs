@@ -186,3 +186,62 @@ fn the_name_keeps_its_own_order() {
     let long = question(Lang::En, &"a".repeat(30).chars().chain("-final.docx".chars()).collect::<String>());
     assert!(long.contains('…') && long.contains("final.docx"), "{long}");
 }
+
+/// A press and release of the primary button at `at`, with the pointer moved there first.
+fn tap(h: &mut Harness<'static, App>, at: egui::Pos2) {
+    h.event(egui::Event::PointerMoved(at));
+    h.run_steps(1);
+    for pressed in [true, false] {
+        h.event(egui::Event::PointerButton { pos: at, button: egui::PointerButton::Primary, pressed, modifiers: Modifiers::NONE });
+        h.run_steps(1);
+    }
+    h.run_steps(2);
+}
+
+#[test]
+fn the_close_box_takes_a_click_at_its_centre_and_near_its_edges() {
+    for lang in [Lang::En, Lang::Ar] {
+        let w = words(lang);
+        let probe = h_rect(lang, w.close);
+        let inside = 2.0;
+        for at in [
+            probe.center(),
+            probe.left_top() + vec2(inside, inside),
+            probe.right_top() + vec2(-inside, inside),
+            probe.left_bottom() + vec2(inside, -inside),
+            probe.right_bottom() + vec2(-inside, -inside),
+        ] {
+            let mut h = harness(false, lang, 1.0);
+            open(&mut h);
+            tap(&mut h, at);
+            assert_eq!(h.state().answer, Some(Answer::Cancel), "one click at {at:?} on the ✕ answers at once ({lang:?})");
+            assert!(h.state().prompt.is_none(), "the prompt is gone after that one click");
+        }
+    }
+}
+
+fn h_rect(lang: Lang, label: &str) -> egui::Rect {
+    let mut h = harness(false, lang, 1.0);
+    open(&mut h);
+    h.get_by_label(label).rect()
+}
+
+#[test]
+fn the_card_is_centred_on_its_own_window_and_in_front_of_the_page() {
+    for lang in [Lang::En, Lang::Ar] {
+        let mut h = harness(false, lang, 1.0);
+        open(&mut h);
+        let w = words(lang);
+        let window = egui::Rect::from_min_size(egui::Pos2::ZERO, vec2(760.0, 460.0));
+        let buttons = [w.save, w.dont_save, w.cancel].map(|label| h.get_by_label(label).rect());
+        let group = buttons.iter().fold(buttons[0], |all, rect| all.union(*rect));
+        // The buttons sit in the card's lower half: the card's middle column is the window's.
+        assert!((group.center().x - window.center().x).abs() < 60.0, "the card is centred across the window: {group:?}");
+        let question = h.get_by_label(w.detail).rect();
+        assert!(question.center().y < group.center().y, "the text is above the buttons");
+        assert!((((question.top() + group.bottom()) / 2.0) - window.center().y).abs() < 40.0, "the card is centred down the window");
+        // In front: a click on a button reaches the card, not the page behind it.
+        tap(&mut h, buttons[0].center());
+        assert_eq!(h.state().answer, Some(Answer::Save), "the click reached the prompt in front");
+    }
+}

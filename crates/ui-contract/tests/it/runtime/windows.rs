@@ -2914,3 +2914,14 @@ fn a_child_window_shown_again_in_a_later_pass_of_its_frame_runs_its_component_on
     }
     assert!(seen.borrow().id.is_some(), "the child window ran its component");
 }
+
+/// The raw handle of a viewport's own window is asked of the host: a viewport that is not open has none, and where no
+/// OS window exists (the fake system here, any platform but Windows) neither has an open one. It never panics.
+#[trial]
+fn a_viewport_that_is_not_open_has_no_raw_window_handle() {
+    let windows = Windows::with(InstallSpec::new(ShellInfo::default(), Arc::new(FakeSystem::new())));
+    windows.frame(vec![], vec![], |_| {});
+    let host = WindowHost::of(&windows.ctx);
+    assert!(host.raw_window_handle(child()).is_none(), "a viewport that was never opened");
+    assert!(host.raw_window_handle(ViewportId::ROOT).is_none(), "no OS window behind a fake system");
+}

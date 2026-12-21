@@ -52,6 +52,8 @@ libtest-mimic = { version = "0.8", optional = true }
 # The gate's sweep fraction (`hostile::divisor`), which the suite's repeat sampling follows.
 waraq-testkit = { workspace = true, optional = true }
 waraq-host = { workspace = true }
+# `WindowHost::raw_window_handle`: the handle of a viewport's own window, for a child window to sit in.
+raw-window-handle = "0.6"
 # `WindowSystem` and `restore::Store`, which viewport mounts place windows through.
 # `ui`: the window crate's egui side builds once, the same for the runtime, the shell's `app` and the apps.
 waraq-window = { workspace = true, features = ["ui"] }

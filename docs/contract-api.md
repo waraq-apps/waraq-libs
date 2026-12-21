@@ -4730,6 +4730,7 @@ The wheel service (8.6): takers register their view rects, the begin hook splits
   - `pub fn act(&self, viewport: ViewportId, action: WindowAction) -> bool`. Sends `action` to `viewport`; see [`act`].
   - `pub fn desktop_pointer(&self) -> Option<Pos2>`. The system pointer in desktop points, as the platform tells it or, failing that, as the window a drag started in saw it.
   - `pub fn main_window_handle(&self) -> Option<std::num::NonZeroIsize>`. The main window's native handle (the Win32 `HWND` value, read through the safe `HasWindowHandle` API), `None` on other platforms and where no window is open.
+  - `pub fn raw_window_handle(&self, viewport: ViewportId) -> Option<raw_window_handle::RawWindowHandle>`. The native handle of `viewport`'s own window (`RawWindowHandle::Win32` with its `HWND`), for a child such as a web view that must sit in exactly that window; `None` on other platforms, for a viewport that is not open and while its OS window is not found yet.
   - `pub fn warp_pointer(&self, to: Pos2) -> bool`. Moves the system pointer to `to` in desktop points; false where the platform cannot.
   - `pub fn facts(&self, viewport: ViewportId) -> Option<WindowFacts>`. `viewport`'s window facts, once it has reported its inner rect.
   - `pub fn key_window(&self) -> ViewportId`. The window that has the keys: the one the platform reports focused, else the main window.

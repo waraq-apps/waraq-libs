@@ -6,14 +6,14 @@ use waraq_behavior::{DisplayOrder, IconId, ItemSource, Selection};
 
 use super::MenuItem;
 use super::item::close_on_pick;
-use crate::contract::{ActivateOn, Bind, CollectionEvent, SelectMode, Show as _, ShowCollection as _};
+use crate::contract::{ActivateOn, Bind, CollectionEvent, Props as _, SelectMode, Show as _, ShowCollection as _};
 use crate::display::{Divider, Picture};
 use crate::list::{ThumbAspect, ThumbPoints, ThumbSize};
 use crate::primitives::ContentPainterCx;
 use crate::runtime::env::Label;
 use crate::tile_grid::{CaptionPlace, ColumnRule, Tile, TileGrid};
 
-/// The side of a picture: wide enough under it for a two-word name on two lines.
+/// The default side of a picture: wide enough under it for a two-word name on two lines.
 const PICTURE_SIDE: u16 = 64;
 
 /// One thumbnail: its name and what paints its picture.
@@ -62,6 +62,8 @@ pub struct MenuGallery<'a> {
     more: Option<Label>,
     more_icon: Option<IconId>,
     current: Option<(usize, usize)>,
+    side: u16,
+    captions_as_tooltips: bool,
 }
 
 /// The entries of a section, keyed by position.
@@ -86,7 +88,7 @@ impl ItemSource<usize> for Positions {}
 impl<'a> MenuGallery<'a> {
     /// A gallery named `label`, four square thumbnails a row.
     pub fn new(label: impl Into<Label>, sections: &'a [GallerySection<'a>]) -> Self {
-        MenuGallery { label: label.into(), sections, columns: 4, aspect: ThumbAspect::SQUARE, more: None, more_icon: None, current: None }
+        MenuGallery { label: label.into(), sections, columns: 4, aspect: ThumbAspect::SQUARE, more: None, more_icon: None, current: None, side: PICTURE_SIDE, captions_as_tooltips: false }
     }
 
     /// Thumbnails in a row, at least 1.
@@ -120,6 +122,19 @@ impl<'a> MenuGallery<'a> {
         self
     }
 
+    /// The side of each picture in points, 12 to 100; the default fits a two-word name on two lines under it. A gallery
+    /// of small tiles (56 to 64) with `captions_as_tooltips` is the compact kind.
+    pub fn thumb_side(mut self, side: f32) -> Self {
+        self.side = if side.is_finite() { side.round().clamp(f32::from(ThumbPoints::MIN), f32::from(ThumbPoints::MAX)) as u16 } else { PICTURE_SIDE };
+        self
+    }
+
+    /// Shows each name in a tooltip on its tile instead of under the picture; the name stays the tile's accessible name.
+    pub fn captions_as_tooltips(mut self) -> Self {
+        self.captions_as_tooltips = true;
+        self
+    }
+
     /// Shows the headings, thumbnails and footer row in the menu body.
     pub fn show(self, ui: &mut Ui) -> MenuGalleryOutput {
         let mut out = MenuGalleryOutput::default();
@@ -128,17 +143,19 @@ impl<'a> MenuGallery<'a> {
                 let _ = MenuItem::heading(part.heading.clone()).show(ui);
             }
             let aspect = self.aspect;
+            let tips = self.captions_as_tooltips;
+            let caption = if tips { CaptionPlace::None } else { CaptionPlace::BelowWrapped };
             let grid = TileGrid::<usize>::new(self.label.clone())
                 .column_rule(ColumnRule::Exactly(self.columns))
                 // The grid asks for this many cards, so a menu is as wide as its gallery, not as its rows.
                 .card_columns(self.columns)
                 // The grid, not the tile, places every caption: two lines, so names are not cut.
-                .caption(CaptionPlace::BelowWrapped)
+                .caption(caption)
                 // A menu body scrolls as a whole; the grid must not own a scroll area of its own (16.3).
                 .natural_height(true)
                 // One click picks, as it does on any menu row.
                 .activate(ActivateOn::Click)
-                .thumb_size(ThumbSize::Custom(ThumbPoints::new(PICTURE_SIDE)))
+                .thumb_size(ThumbSize::Custom(ThumbPoints::new(self.side)))
                 .select(SelectMode::Single)
                 .selection(Bind::given(match self.current {
                     Some((at, entry)) if at == section => Selection::single(entry),
@@ -150,7 +167,8 @@ impl<'a> MenuGallery<'a> {
                         let paint = entry.paint;
                         let picture =
                             Picture::painter(Label::default(), aspect, move |cx: &ContentPainterCx<'_>, rect: Rect| paint(cx, rect));
-                        Tile::new(entry.label.clone()).picture(aspect, picture)
+                        let tile = Tile::new(entry.label.clone()).picture(aspect, picture);
+                        if tips { tile.tooltip(entry.label.clone()) } else { tile }
                     }
                     None => Tile::new(Label::default()),
                 })

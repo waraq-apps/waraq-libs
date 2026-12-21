@@ -61,6 +61,7 @@ pub struct MenuGallery<'a> {
     aspect: ThumbAspect,
     more: Option<Label>,
     more_icon: Option<IconId>,
+    current: Option<(usize, usize)>,
 }
 
 /// The entries of a section, keyed by position.
@@ -85,7 +86,7 @@ impl ItemSource<usize> for Positions {}
 impl<'a> MenuGallery<'a> {
     /// A gallery named `label`, four square thumbnails a row.
     pub fn new(label: impl Into<Label>, sections: &'a [GallerySection<'a>]) -> Self {
-        MenuGallery { label: label.into(), sections, columns: 4, aspect: ThumbAspect::SQUARE, more: None, more_icon: None }
+        MenuGallery { label: label.into(), sections, columns: 4, aspect: ThumbAspect::SQUARE, more: None, more_icon: None, current: None }
     }
 
     /// Thumbnails in a row, at least 1.
@@ -112,6 +113,13 @@ impl<'a> MenuGallery<'a> {
         self
     }
 
+    /// Marks the current entry, as (section, entry), drawn the way a selected tile is. A click still picks; the app
+    /// passes the new current entry on the next pass.
+    pub fn current(mut self, current: Option<(usize, usize)>) -> Self {
+        self.current = current;
+        self
+    }
+
     /// Shows the headings, thumbnails and footer row in the menu body.
     pub fn show(self, ui: &mut Ui) -> MenuGalleryOutput {
         let mut out = MenuGalleryOutput::default();
@@ -132,7 +140,10 @@ impl<'a> MenuGallery<'a> {
                 .activate(ActivateOn::Click)
                 .thumb_size(ThumbSize::Custom(ThumbPoints::new(PICTURE_SIDE)))
                 .select(SelectMode::Single)
-                .selection(Bind::given(Selection::new(Vec::new(), None, None)));
+                .selection(Bind::given(match self.current {
+                    Some((at, entry)) if at == section => Selection::single(entry),
+                    _ => Selection::new(Vec::new(), None, None),
+                }));
             let shown = ui.push_id(section, |ui| {
                 grid.show_items(ui, &Positions(part.entries.len()), &mut |key, _| match part.entries.get(*key) {
                     Some(entry) => {

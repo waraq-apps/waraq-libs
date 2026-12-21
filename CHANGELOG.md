@@ -4,6 +4,10 @@ All crates share the workspace version. See [the versioning policy](docs/version
 
 ## Unreleased
 
+### waraq-icons: menu items, part 2
+
+- 146 icons for the Sheets and Slides menus (paste, fill and clear, text and number formats, conditional formatting, styles, cells and sheets, functions, sort and select, sheet tools, chart parts, sections, effects): 688 icons in all.
+
 ### waraq-icons: menu items, part 1
 
 - 34 icons for drop-down rows (borders, page and slide sizes, margins, pictures, data validation): 542 icons in all.

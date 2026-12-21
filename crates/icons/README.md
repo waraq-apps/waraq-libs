@@ -579,3 +579,149 @@ Gradient ids inside each SVG come from the icon id; do not inline two themes of 
 | `place_over_cells` | وضع فوق الخلايا | Place over Cells |  |
 | `circle_invalid` | وضع دائرة حول البيانات غير الصالحة | Circle Invalid Data |  |
 | `clear_validation` | مسح دوائر التحقق | Clear Validation Circles |  |
+| `paste_values` | لصق القيم | Paste Values |  |
+| `paste_formulas` | لصق الصيغ | Paste Formulas |  |
+| `paste_formatting` | لصق التنسيق | Paste Formatting |  |
+| `paste_transpose` | لصق مع تبديل الصفوف والأعمدة | Paste Transpose |  |
+| `paste_link` | لصق مع ارتباط | Paste Link |  |
+| `paste_special` | لصق خاص | Paste Special |  |
+| `paste_keep_source` | لصق مع الاحتفاظ بتنسيق المصدر | Keep Source Formatting |  |
+| `paste_merge` | لصق مع دمج التنسيق | Merge Formatting |  |
+| `paste_text_only` | لصق النص فقط | Keep Text Only |  |
+| `fill_right` | تعبئة لليمين | Fill Right |  |
+| `fill_left` | تعبئة لليسار | Fill Left |  |
+| `fill_up` | تعبئة لأعلى | Fill Up |  |
+| `fill_series` | تعبئة سلسلة | Fill Series |  |
+| `flash_fill` | تعبئة فورية | Flash Fill |  |
+| `clear_all` | مسح الكل | Clear All |  |
+| `clear_contents` | مسح المحتوى | Clear Contents |  |
+| `clear_comments` | مسح التعليقات | Clear Comments |  |
+| `clear_hyperlinks` | مسح الارتباطات | Clear Hyperlinks |  |
+| `double_underline` | تسطير مزدوج | Double Underline |  |
+| `angle_counterclockwise` | زاوية عكس عقارب الساعة | Angle Counterclockwise |  |
+| `angle_clockwise` | زاوية مع عقارب الساعة | Angle Clockwise |  |
+| `rotate_text_up` | تدوير النص لأعلى | Rotate Text Up |  |
+| `rotate_text_down` | تدوير النص لأسفل | Rotate Text Down |  |
+| `horizontal_text` | نص أفقي | Horizontal Text |  |
+| `text_stacked` | نص مكدّس | Stacked Text |  |
+| `merge_across` | دمج عبر | Merge Across |  |
+| `unmerge_cells` | إلغاء دمج الخلايا | Unmerge Cells |  |
+| `nf_general` | عام | General |  |
+| `nf_number` | رقم | Number |  |
+| `nf_accounting` | محاسبي | Accounting |  |
+| `nf_short_date` | تاريخ قصير | Short Date |  |
+| `nf_long_date` | تاريخ طويل | Long Date |  |
+| `nf_time` | وقت | Time |  |
+| `nf_fraction` | كسر | Fraction |  |
+| `nf_scientific` | علمي | Scientific |  |
+| `nf_text` | نص | Text |  |
+| `cf_highlight_cells` | قواعد تمييز الخلايا | Highlight Cells Rules |  |
+| `cf_top_bottom` | قواعد أعلى/أسفل | Top/Bottom Rules |  |
+| `cf_data_bars` | أشرطة البيانات | Data Bars |  |
+| `cf_color_scales` | مقاييس الألوان | Color Scales |  |
+| `cf_icon_sets` | مجموعات الأيقونات | Icon Sets |  |
+| `cf_new_rule` | قاعدة جديدة | New Rule |  |
+| `cf_clear_rules` | مسح القواعد | Clear Rules |  |
+| `cf_manage_rules` | إدارة القواعد | Manage Rules |  |
+| `cf_greater_than` | أكبر من | Greater Than |  |
+| `cf_less_than` | أصغر من | Less Than |  |
+| `cf_between` | بين | Between |  |
+| `cf_equal_to` | يساوي | Equal To |  |
+| `cf_text_contains` | نص يحتوي | Text that Contains |  |
+| `cf_date_occurring` | تاريخ يقع | A Date Occurring |  |
+| `cf_duplicate_values` | قيم مكررة | Duplicate Values |  |
+| `cf_top10_items` | أعلى 10 عناصر | Top 10 Items |  |
+| `cf_top10_percent` | أعلى 10% | Top 10% |  |
+| `cf_bottom10_items` | أدنى 10 عناصر | Bottom 10 Items |  |
+| `cf_bottom10_percent` | أدنى 10% | Bottom 10% |  |
+| `cf_above_average` | أعلى من المتوسط | Above Average |  |
+| `cf_below_average` | أدنى من المتوسط | Below Average |  |
+| `new_table_style` | نمط جدول جديد | New Table Style |  |
+| `modify_table_style` | تعديل نمط الجدول | Modify Table Style |  |
+| `new_cell_style` | نمط خلية جديد | New Cell Style |  |
+| `merge_styles` | دمج الأنماط | Merge Styles |  |
+| `clear_table_style` | مسح نمط الجدول | Clear Table Style |  |
+| `insert_sheet` | إدراج ورقة | Insert Sheet |  |
+| `delete_rows` | حذف صفوف | Delete Rows |  |
+| `delete_columns` | حذف أعمدة | Delete Columns |  |
+| `delete_sheet` | حذف ورقة | Delete Sheet |  |
+| `autofit_row_height` | احتواء تلقائي لارتفاع الصف | AutoFit Row Height |  |
+| `column_width` | عرض العمود | Column Width |  |
+| `autofit_column_width` | احتواء تلقائي لعرض العمود | AutoFit Column Width |  |
+| `default_width` | العرض الافتراضي | Default Width |  |
+| `hide_unhide` | إخفاء وإظهار | Hide and Unhide |  |
+| `rename_sheet` | إعادة تسمية الورقة | Rename Sheet |  |
+| `move_copy_sheet` | نقل أو نسخ الورقة | Move or Copy Sheet |  |
+| `tab_color` | لون علامة التبويب | Tab Color |  |
+| `select_cell` | تحديد الخلية | Select Cell |  |
+| `select_column` | تحديد العمود | Select Column |  |
+| `select_row` | تحديد الصف | Select Row |  |
+| `autofit_window` | احتواء تلقائي للنافذة | AutoFit to Window |  |
+| `fn_average` | المتوسط | Average |  |
+| `fn_count` | العدد | Count |  |
+| `fn_max` | الحد الأقصى | Maximum |  |
+| `fn_min` | الحد الأدنى | Minimum |  |
+| `sort_asc` | ترتيب تصاعدي | Sort Ascending |  |
+| `custom_sort` | ترتيب مخصص | Custom Sort |  |
+| `clear_filter` | مسح عامل التصفية | Clear Filter |  |
+| `reapply_filter` | إعادة تطبيق التصفية | Reapply Filter |  |
+| `go_to` | الانتقال إلى | Go To |  |
+| `go_to_special` | انتقال خاص | Go To Special |  |
+| `select_constants` | تحديد الثوابت | Select Constants |  |
+| `select_objects` | تحديد الكائنات | Select Objects |  |
+| `select_similar` | تحديد المماثل | Select Similar |  |
+| `advanced_find` | بحث متقدم | Advanced Find |  |
+| `this_device` | هذا الجهاز | This Device |  |
+| `stock_images` | صور مخزّنة | Stock Images |  |
+| `sparkline_column` | مخطط مصغّر أعمدة | Sparkline Column |  |
+| `sparkline_winloss` | مخطط مصغّر ربح/خسارة | Sparkline Win/Loss |  |
+| `clear_print_area` | مسح منطقة الطباعة | Clear Print Area |  |
+| `remove_page_break` | إزالة فاصل صفحة | Remove Page Break |  |
+| `reset_page_breaks` | إعادة ضبط فواصل الصفحات | Reset All Page Breaks |  |
+| `trace_error` | تتبع الخطأ | Trace Error |  |
+| `circular_references` | مراجع دائرية | Circular References |  |
+| `from_text_csv` | من نص/CSV | From Text/CSV |  |
+| `from_clipboard` | من الحافظة | From Clipboard |  |
+| `goal_seek` | البحث عن هدف | Goal Seek |  |
+| `scenario_manager` | مدير السيناريوهات | Scenario Manager |  |
+| `data_table_whatif` | جدول بيانات | Data Table |  |
+| `show_hide_note` | إظهار/إخفاء الملاحظة | Show/Hide Note |  |
+| `convert_to_comments` | تحويل إلى تعليقات | Convert to Comments |  |
+| `freeze_top_row` | تثبيت الصف العلوي | Freeze Top Row |  |
+| `freeze_first_column` | تثبيت العمود الأول | Freeze First Column |  |
+| `unfreeze_panes` | إلغاء تثبيت الألواح | Unfreeze Panes |  |
+| `export_csv` | تصدير CSV | Export CSV |  |
+| `export_html` | تصدير HTML | Export HTML |  |
+| `axes` | المحاور | Axes |  |
+| `axis_titles` | عناوين المحاور | Axis Titles |  |
+| `chart_data_table` | جدول بيانات المخطط | Chart Data Table |  |
+| `error_bars` | أشرطة الخطأ | Error Bars |  |
+| `chart_lines` | خطوط المخطط | Chart Lines |  |
+| `trendline` | خط الاتجاه | Trendline |  |
+| `chart_column` | مخطط أعمدة | Column Chart |  |
+| `chart_area` | مخطط مساحي | Area Chart |  |
+| `chart_doughnut` | مخطط حلقي | Doughnut Chart |  |
+| `chart_radar` | مخطط راداري | Radar Chart |  |
+| `chart_waterfall` | مخطط شلالي | Waterfall Chart |  |
+| `chart_funnel` | مخطط قمعي | Funnel Chart |  |
+| `chart_histogram` | مدرج تكراري | Histogram |  |
+| `chart_treemap` | مخطط شجري | Treemap |  |
+| `chart_sunburst` | مخطط شمسي | Sunburst Chart |  |
+| `chart_pareto` | مخطط باريتو | Pareto Chart |  |
+| `chart_box_whisker` | مخطط الصندوق والشعيرات | Box and Whisker |  |
+| `rename_section` | إعادة تسمية القسم | Rename Section |  |
+| `remove_section` | إزالة القسم | Remove Section |  |
+| `collapse_all` | طيّ الكل | Collapse All |  |
+| `expand_all` | توسيع الكل | Expand All |  |
+| `summary_zoom` | تكبير ملخص | Summary Zoom |  |
+| `section_zoom` | تكبير القسم | Section Zoom |  |
+| `slide_zoom` | تكبير الشريحة | Slide Zoom |  |
+| `shadow` | ظل | Shadow |  |
+| `reflection` | انعكاس | Reflection |  |
+| `glow` | توهج | Glow |  |
+| `soft_edges` | حواف ناعمة | Soft Edges |  |
+| `bevel` | ترصيع | Bevel |  |
+| `rotation_3d` | تدوير ثلاثي الأبعاد | 3-D Rotation |  |
+| `text_transform` | تحويل النص | Text Transform |  |
+| `regroup` | إعادة التجميع | Regroup |  |
+| `photo_album` | ألبوم صور | Photo Album |  |

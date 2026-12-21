@@ -1304,7 +1304,9 @@ impl Component for Canvas<'_> {
     fn keys(&self) -> KeyUse {
         let keys = match self.editor {
             Some(_) => {
-                let keys = KeyUse::of(Input::Editor).with_chrome_key(true).with_moves().with_inactive(self.inactive_edits);
+                // A document's editor keeps Tab and Shift+Tab: they reach it as editor input (a tab character, the next table cell,
+                // an outdent) and never move focus out of the page.
+                let keys = KeyUse::of(Input::Editor).with_chrome_key(true).with_moves().with_keep(KeepKeys::Tab).with_inactive(self.inactive_edits);
                 if self.editor_command_keys { keys.with_command_keys() } else { keys }
             }
             None => {

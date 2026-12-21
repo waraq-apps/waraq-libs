@@ -483,3 +483,34 @@ fn tool_pass_editor_steps_keeps_fall_through_undo_order() {
     );
     assert!(frame::take_output(fixture.ctx()).fired.is_empty(), "taken fall-through Undo must not remain in FrameOutput::fired");
 }
+
+/// Tab and Shift+Tab are the editor's: a document canvas with an editor part gets them as `EditorInput::Tab` and
+/// `EditorInput::BackTab`, and the focus stays on the canvas (they never move it to the next stop in the window).
+#[trial]
+fn tab_and_shift_tab_reach_the_editor_and_keep_the_focus() {
+    let seen = Rc::new(Seen::default());
+    let shown = Rc::clone(&seen);
+    let mut fixture = Fixture::new(move |ui| {
+        let room = ui.available_rect_before_wrap();
+        let view = CanvasView::new(room, Point::new(PAGE.width / 2.0, PAGE.height / 2.0), 1.0);
+        let output = canvas(view).show_at(ui, room, |_, body| {
+            let Some(pass) = tool_pass(&body.env) else { return };
+            shown.inputs.borrow_mut().extend(pass.editor_input.iter().cloned());
+        });
+        shown.id.set(Some(output.output.response.id));
+        let _ = Button::new("After").show(ui);
+    });
+    fixture.room(ROOM);
+    fixture.settle();
+    fixture.click_at((ROOM / 2.0).to_pos2());
+    let canvas_id = seen.id.get().expect("the canvas showed");
+    seen.inputs.borrow_mut().clear();
+    fixture.key(Key::Tab, Modifiers::NONE);
+    let inputs = seen.inputs.take();
+    assert!(inputs.iter().any(|input| matches!(input, EditorInput::Tab)), "Tab reaches the editor: {inputs:?}");
+    assert_eq!(fixture.focused_stop().map(|(id, _)| id), Some(canvas_id), "Tab leaves the focus on the canvas");
+    fixture.key(Key::Tab, Modifiers::SHIFT);
+    let inputs = seen.inputs.take();
+    assert!(inputs.iter().any(|input| matches!(input, EditorInput::BackTab)), "Shift+Tab reaches the editor: {inputs:?}");
+    assert_eq!(fixture.focused_stop().map(|(id, _)| id), Some(canvas_id), "Shift+Tab leaves the focus on the canvas");
+}

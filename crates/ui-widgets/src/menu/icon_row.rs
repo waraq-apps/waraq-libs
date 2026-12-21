@@ -2,7 +2,6 @@
 
 use super::item::{RowInput, close_on_pick};
 use super::level::MenuLevel;
-use crate::list::RowStyleCx as _;
 use crate::contract::{
     Access, Common, Component, Cx, MeasureCx, Name, NoValue, Outcome, PaintUi, PartsCx, Pointer as _, Props as _, Role, SetPosition, Styled as _,
 };
@@ -10,8 +9,9 @@ use crate::primitives::IconSpec;
 use crate::runtime::env::Label;
 use crate::runtime::focus::FocusTarget;
 use crate::runtime::frame;
-use crate::style::{ComponentStyle, FocusLook, IconLook, StyleCx, SurfaceLook};
+use crate::style::{ComponentStyle, FocusLook, IconLook, Stateful, StyleCx, SurfaceLook};
 use egui::{Context, Id, Rect, Response, Vec2};
+use waraq_theme::Rgba;
 use waraq_behavior::{Arrows, Flow, Insets, Metrics, NavShape, PartKey, PartRef, Roving, Sense};
 
 /// The part of each icon cell, indexed by the icon's place in the row.
@@ -118,7 +118,9 @@ impl Component for MenuIconRow<'_> {
         // The cells show the face of an icon button: its hover plate, glyph side and ink.
         let face = crate::buttons::face::icon_face(cx);
         MenuIconRowStyle {
-            surface: cx.command_row_look(),
+            // The row paints no fill of its own: its cells show their plates, so the row has no lead or selected fill
+            // to pair an ink with.
+            surface: SurfaceLook::new(Stateful::new(cx.color(Rgba::TRANSPARENT))).radius(egui::CornerRadius::ZERO),
             metrics,
             focus: cx.focus_look(),
             glyph: face.glyph,

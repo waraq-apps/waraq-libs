@@ -230,7 +230,10 @@ fn a_detail_shows_as_a_second_line_under_the_label() {
     let plain = fixture.by_label("Letter").expect("the plain row").rect;
     let detailed = fixture.by_label("A4").expect("the row with a detail").rect;
     assert!(detailed.height() > plain.height(), "the row with a detail is a line taller");
-    let text = |wanted: &str| fixture.texts().iter().find(|run| run.text == wanted).map(|run| run.rect).expect("the run is painted");
+    // A row sets its label and its detail between bidi isolates, so a run holds the text with them around it.
+    let text = |wanted: &str| {
+        fixture.texts().iter().find(|run| run.text.trim_matches(|c| ('\u{2066}'..='\u{2069}').contains(&c)) == wanted).map(|run| run.rect).expect("the run is painted")
+    };
     let (label, detail) = (text("A4"), text("210 × 297 mm"));
     assert!(detail.min.y >= label.max.y - 0.5, "the detail lies under the label");
     assert!((detail.min.x - label.min.x).abs() < 1.0, "the detail starts where the label starts");

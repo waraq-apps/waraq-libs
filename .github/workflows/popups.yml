@@ -18,6 +18,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: Swatinem/rust-cache@v2
       - name: One popup family at a time, and the widget tests
+        shell: bash
         run: |
+          set -e
           cargo test --locked -p waraq-ui-widgets --test it --no-fail-fast
           cargo test --locked -p waraq-ui-panels --test it popup_in_dialog

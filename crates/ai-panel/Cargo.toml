@@ -1,0 +1,39 @@
+[package]
+name = "waraq-ai-panel"
+description = "The AI panels of the Waraq apps (Claude, ChatGPT, Gemini): provider clients with streaming, the person's own key in the Windows Credential Manager, consent, the panel skins and the provider's web chat inside the panel"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+publish = false
+
+[features]
+default = ["net", "ui"]
+# The real HTTP transport (ureq). Without it the crate is the engine only; tests use a mock transport.
+net = ["dep:ureq"]
+# The egui panel, the three skins and the ribbon group.
+ui = ["dep:egui"]
+# Windows Credential Manager for the user's own key.
+keystore = ["dep:keyring"]
+# The provider's own web chat inside the panel (WebView2 through wry, Windows).
+web = ["ui", "dep:wry"]
+
+[dependencies]
+serde_json = { workspace = true }
+# The version the apps already pin (3.5.0), so adopting the crate adds nothing to their Cargo.lock.
+ureq = { version = "3", optional = true, default-features = false, features = ["rustls"] }
+egui = { workspace = true, optional = true, features = ["default_fonts"] }
+
+[target.'cfg(windows)'.dependencies]
+keyring = { version = "3", optional = true, default-features = false, features = ["windows-native"] }
+wry = { version = "0.58", optional = true }
+
+# Not the workspace lints: the web panel borrows its parent window's raw handle in one place (`web::Parent`), which
+# `unsafe_code = "forbid"` would not allow even with a reason. `deny` plus that one `allow` keeps every other place out.
+[lints.rust]
+unsafe_code = "deny"
+
+[lints.clippy]
+too_many_arguments = "deny"
+wildcard_imports = "deny"

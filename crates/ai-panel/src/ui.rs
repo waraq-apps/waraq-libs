@@ -1,0 +1,972 @@
+//! The panel: three skins (Claude, ChatGPT, Gemini) over one set of steps, and the ribbon group that opens them.
+//!
+//! Steps, in order: not licensed, no key yet, not yet agreed to send, ready. Under every finished reply are
+//! «إدراج في المستند», «استبدال المحدد» and «نسخ»; an insert or a replace shows a preview first and can be undone.
+//! Nothing leaves the PC before the person agrees, and what will be sent is written out before each send.
+
+use std::sync::Arc;
+
+use egui::{
+    Align, Button, Color32, CornerRadius, Frame, Id, Key, Layout, Margin, Modifiers, Rect, RichText, ScrollArea, Sense, Shape, Stroke, TextEdit, Ui, pos2,
+    vec2,
+};
+
+use crate::chat::{self, Share, Summary};
+use crate::host::Host;
+use crate::keystore::KeyStore;
+use crate::provider::{Failure, FailureKind, Item, Key as ApiKey, Message, ModelInfo, Provider, Role, Route, default_model};
+use crate::transport::{Job, ModelsJob, Transport};
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Lang {
+    Ar,
+    En,
+}
+
+/// The colours and shapes of one provider's panel, light or dark. They follow the approved mockup: cream and
+/// terracotta, white and black, white and blue-violet. No company mark is drawn.
+#[derive(Clone, Copy, Debug)]
+pub struct Skin {
+    pub bg: Color32,
+    pub ink: Color32,
+    pub mute: Color32,
+    pub line: Color32,
+    pub bubble: Color32,
+    pub bubble_ink: Color32,
+    pub accent: Color32,
+    pub send: Color32,
+    pub send_ink: Color32,
+    pub input: Color32,
+    pub card: Color32,
+}
+
+impl Skin {
+    pub fn of(provider: Provider, dark: bool) -> Skin {
+        let c = Color32::from_rgb;
+        match (provider, dark) {
+            (Provider::Claude, false) => Skin {
+                bg: c(0xfa, 0xf4, 0xea),
+                ink: c(0x3d, 0x39, 0x29),
+                mute: c(0x83, 0x82, 0x7d),
+                line: c(0xe6, 0xd9, 0xc6),
+                bubble: c(0xf6, 0xdc, 0xcb),
+                bubble_ink: c(0x3d, 0x39, 0x29),
+                accent: c(0xc9, 0x64, 0x42),
+                send: c(0xb0, 0x4e, 0x2c),
+                send_ink: c(0xff, 0xff, 0xff),
+                input: c(0xff, 0xfc, 0xf7),
+                card: c(0xff, 0xfc, 0xf7),
+            },
+            (Provider::Claude, true) => Skin {
+                bg: c(0x26, 0x26, 0x24),
+                ink: c(0xf0, 0xee, 0xe6),
+                mute: c(0xa3, 0xa1, 0x98),
+                line: c(0x3e, 0x3d, 0x3a),
+                bubble: c(0x4a, 0x3a, 0x32),
+                bubble_ink: c(0xf0, 0xee, 0xe6),
+                accent: c(0xd9, 0x77, 0x57),
+                send: c(0xd9, 0x77, 0x57),
+                send_ink: c(0x26, 0x26, 0x24),
+                input: c(0x30, 0x30, 0x2e),
+                card: c(0x30, 0x30, 0x2e),
+            },
+            (Provider::ChatGpt, false) => Skin {
+                bg: c(0xff, 0xff, 0xff),
+                ink: c(0x0d, 0x0d, 0x0d),
+                mute: c(0x6e, 0x6e, 0x80),
+                line: c(0xe5, 0xe5, 0xe5),
+                bubble: c(0xf0, 0xf0, 0xf0),
+                bubble_ink: c(0x0d, 0x0d, 0x0d),
+                accent: c(0x0d, 0x0d, 0x0d),
+                send: c(0x0d, 0x0d, 0x0d),
+                send_ink: c(0xff, 0xff, 0xff),
+                input: c(0xff, 0xff, 0xff),
+                card: c(0xff, 0xff, 0xff),
+            },
+            (Provider::ChatGpt, true) => Skin {
+                bg: c(0x21, 0x21, 0x21),
+                ink: c(0xec, 0xec, 0xec),
+                mute: c(0x9b, 0x9b, 0x9b),
+                line: c(0x3a, 0x3a, 0x3a),
+                bubble: c(0x30, 0x30, 0x30),
+                bubble_ink: c(0xec, 0xec, 0xec),
+                accent: c(0xec, 0xec, 0xec),
+                send: c(0xff, 0xff, 0xff),
+                send_ink: c(0x0d, 0x0d, 0x0d),
+                input: c(0x2a, 0x2a, 0x2a),
+                card: c(0x2a, 0x2a, 0x2a),
+            },
+            (Provider::Gemini, false) => Skin {
+                bg: c(0xff, 0xff, 0xff),
+                ink: c(0x1f, 0x1f, 0x1f),
+                mute: c(0x5f, 0x63, 0x68),
+                line: c(0xe3, 0xe3, 0xe8),
+                bubble: c(0xdd, 0xe6, 0xfb),
+                bubble_ink: c(0x1f, 0x1f, 0x1f),
+                accent: c(0x5b, 0x5b, 0xe6),
+                send: c(0x3a, 0x55, 0xd8),
+                send_ink: c(0xff, 0xff, 0xff),
+                input: c(0xf4, 0xf5, 0xfa),
+                card: c(0xf4, 0xf5, 0xfa),
+            },
+            (Provider::Gemini, true) => Skin {
+                bg: c(0x13, 0x13, 0x14),
+                ink: c(0xe3, 0xe3, 0xe3),
+                mute: c(0x9a, 0xa0, 0xa6),
+                line: c(0x30, 0x31, 0x34),
+                bubble: c(0x28, 0x35, 0x5c),
+                bubble_ink: c(0xe3, 0xe3, 0xe3),
+                accent: c(0x8a, 0x9b, 0xff),
+                send: c(0x6f, 0x8c, 0xff),
+                send_ink: c(0x13, 0x13, 0x14),
+                input: c(0x1e, 0x1f, 0x20),
+                card: c(0x1e, 0x1f, 0x20),
+            },
+        }
+    }
+}
+
+struct Look {
+    lang: Lang,
+    skin: Skin,
+    provider: Provider,
+}
+
+impl Look {
+    fn t<'a>(&self, ar: &'a str, en: &'a str) -> &'a str {
+        match self.lang {
+            Lang::Ar => ar,
+            Lang::En => en,
+        }
+    }
+
+    fn column(&self) -> Layout {
+        match self.lang {
+            Lang::Ar => Layout::top_down(Align::Max),
+            Lang::En => Layout::top_down(Align::Min),
+        }
+    }
+
+    fn row(&self) -> Layout {
+        match self.lang {
+            Lang::Ar => Layout::right_to_left(Align::Center),
+            Lang::En => Layout::left_to_right(Align::Center),
+        }
+    }
+
+    fn end(&self) -> Layout {
+        match self.lang {
+            Lang::Ar => Layout::left_to_right(Align::Center),
+            Lang::En => Layout::right_to_left(Align::Center),
+        }
+    }
+
+    fn align(&self) -> egui::Align2 {
+        match self.lang {
+            Lang::Ar => egui::Align2::RIGHT_CENTER,
+            Lang::En => egui::Align2::LEFT_CENTER,
+        }
+    }
+}
+
+/// The hint inside the box, as each assistant words it.
+fn placeholder(look: &Look) -> String {
+    match (look.provider, look.lang) {
+        (Provider::Claude, Lang::En) => "Reply to Claude…".to_string(),
+        (Provider::Claude, Lang::Ar) => "اكتب ردّك إلى Claude…".to_string(),
+        (Provider::ChatGpt, Lang::En) => "Ask anything".to_string(),
+        (Provider::ChatGpt, Lang::Ar) => "اسأل أي شيء".to_string(),
+        (Provider::Gemini, Lang::En) => "Ask Gemini".to_string(),
+        (Provider::Gemini, Lang::Ar) => "اسأل Gemini".to_string(),
+    }
+}
+
+/// A neutral speech-bubble glyph in the provider's accent colour: the same shape for all three.
+pub fn glyph(ui: &Ui, rect: Rect, color: Color32) {
+    let painter = ui.painter();
+    let body = Rect::from_min_max(rect.min, pos2(rect.max.x, rect.min.y + rect.height() * 0.78));
+    painter.rect_filled(body, CornerRadius::same((rect.height() * 0.2) as u8), color);
+    let tail = vec![
+        pos2(rect.min.x + rect.width() * 0.22, body.max.y - 1.0),
+        pos2(rect.min.x + rect.width() * 0.22, rect.max.y),
+        pos2(rect.min.x + rect.width() * 0.45, body.max.y - 1.0),
+    ];
+    painter.add(Shape::convex_polygon(tail, color, Stroke::NONE));
+    for i in 0..3 {
+        let x = body.min.x + body.width() * (0.28 + 0.22 * i as f32);
+        painter.circle_filled(pos2(x, body.center().y), rect.height() * 0.06, Color32::WHITE);
+    }
+}
+
+/// The ribbon group: three large buttons. Returns the one clicked.
+pub fn ribbon_group(ui: &mut Ui, lang: Lang, dark: bool, active: Option<Provider>) -> Option<Provider> {
+    let mut clicked = None;
+    ui.horizontal(|ui| {
+        ui.spacing_mut().item_spacing.x = 2.0;
+        let order: [Provider; 3] = if lang == Lang::Ar { [Provider::Gemini, Provider::ChatGpt, Provider::Claude] } else { Provider::ALL };
+        for p in order {
+            let skin = Skin::of(p, dark);
+            let (rect, response) = ui.allocate_exact_size(vec2(58.0, 62.0), Sense::click());
+            let on = active == Some(p);
+            if on || response.hovered() {
+                let fill = if on { skin.bubble } else { skin.line };
+                ui.painter().rect_filled(rect, CornerRadius::same(4), fill);
+            }
+            glyph(ui, Rect::from_center_size(pos2(rect.center().x, rect.min.y + 20.0), vec2(26.0, 26.0)), skin.accent);
+            ui.painter().text(
+                pos2(rect.center().x, rect.max.y - 13.0),
+                egui::Align2::CENTER_CENTER,
+                p.name(),
+                egui::FontId::proportional(12.0),
+                ui.visuals().text_color(),
+            );
+            if response.clicked() {
+                clicked = Some(p);
+            }
+        }
+    });
+    clicked
+}
+
+/// A reply written for a document: the markdown marks taken off, so the text goes in as plain paragraphs.
+pub fn plain(text: &str) -> String {
+    let mut out = Vec::new();
+    for line in text.lines() {
+        let t = line.trim_end();
+        let t = t.trim_start_matches('#').trim_start();
+        let t = if let Some(rest) = t.strip_prefix("- ").or_else(|| t.strip_prefix("* ")) { format!("• {rest}") } else { t.to_string() };
+        out.push(t.replace("**", "").replace("__", "").replace('`', ""));
+    }
+    out.join("\n").trim().to_string()
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+enum Apply {
+    Insert,
+    Replace,
+    Copy,
+}
+
+struct Pending {
+    apply: Apply,
+    text: String,
+    /// The selection being replaced, shown beside the new text.
+    old: String,
+}
+
+#[derive(Default)]
+struct Chat {
+    turns: Vec<Message>,
+    input: String,
+    live: String,
+    truncated: bool,
+    job: Option<Job>,
+    error: Option<Failure>,
+    last_sent: Option<Summary>,
+}
+
+#[derive(Default)]
+struct Models {
+    list: Vec<ModelInfo>,
+    selected: Option<usize>,
+    job: Option<ModelsJob>,
+    error: Option<Failure>,
+    asked: bool,
+}
+
+/// What the panel asks its window to do.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Events {
+    pub close: bool,
+}
+
+/// The panel's state: one conversation and one model list per provider.
+pub struct Panel {
+    pub provider: Provider,
+    chats: [Chat; 3],
+    models: [Models; 3],
+    key_input: String,
+    key_error: Option<String>,
+    share: Share,
+    pending: Option<Pending>,
+    toast: Option<String>,
+    /// The advanced mode: the person's own API key and our own chat, instead of the provider's web chat.
+    #[cfg_attr(not(feature = "web"), allow(dead_code))]
+    api: bool,
+    #[cfg(feature = "web")]
+    web: crate::web::Views,
+    transport: Arc<dyn Transport>,
+    store: Arc<dyn KeyStore>,
+}
+
+fn slot(p: Provider) -> usize {
+    Provider::ALL.iter().position(|x| *x == p).unwrap_or(0)
+}
+
+fn setting_model(p: Provider) -> String {
+    format!("ai.model.{}", p.id())
+}
+
+fn setting_consent(p: Provider) -> String {
+    format!("ai.consent.{}", p.id())
+}
+
+impl Panel {
+    pub fn new(provider: Provider, transport: Arc<dyn Transport>, store: Arc<dyn KeyStore>) -> Panel {
+        Panel {
+            provider,
+            chats: Default::default(),
+            models: Default::default(),
+            key_input: String::new(),
+            key_error: None,
+            share: Share::default(),
+            pending: None,
+            toast: None,
+            api: false,
+            #[cfg(feature = "web")]
+            web: Default::default(),
+            transport,
+            store,
+        }
+    }
+
+    /// Switches to another assistant (its own conversation stays).
+    pub fn open(&mut self, provider: Provider) {
+        self.provider = provider;
+        self.pending = None;
+        self.toast = None;
+    }
+
+    fn wake(ctx: &egui::Context) -> Arc<dyn Fn() + Send + Sync> {
+        let ctx = ctx.clone();
+        Arc::new(move || ctx.request_repaint())
+    }
+
+    fn poll(&mut self, ctx: &egui::Context, host: &dyn Host) {
+        for p in Provider::ALL {
+            let i = slot(p);
+            if let Some(result) = self.models[i].job.as_ref().and_then(|j| j.poll()) {
+                self.models[i].job = None;
+                match result {
+                    Ok(list) => {
+                        let remembered = host.setting(&setting_model(p)).and_then(|id| list.iter().position(|m| m.id == id));
+                        self.models[i].selected = remembered.or_else(|| default_model(p, &list));
+                        self.models[i].list = list;
+                        self.models[i].error = None;
+                    }
+                    Err(f) => self.models[i].error = Some(f),
+                }
+            }
+            let chat = &mut self.chats[i];
+            let mut finished = false;
+            if let Some(job) = &chat.job {
+                for item in job.poll() {
+                    match item {
+                        Item::Text(t) => chat.live.push_str(&t),
+                        Item::Done { truncated } => {
+                            chat.truncated = truncated;
+                            finished = true;
+                        }
+                        Item::Failed(f) => {
+                            chat.error = Some(f);
+                            finished = true;
+                        }
+                    }
+                }
+            }
+            if finished {
+                chat.job = None;
+                if !chat.live.trim().is_empty() {
+                    let text = std::mem::take(&mut chat.live);
+                    chat.turns.push(Message::assistant(&text));
+                }
+                ctx.request_repaint();
+            }
+        }
+    }
+
+    fn key(&self) -> Option<ApiKey> {
+        self.store.load(self.provider)
+    }
+
+    fn start_models(&mut self, ctx: &egui::Context, key: ApiKey) {
+        let i = slot(self.provider);
+        if self.models[i].asked || self.models[i].job.is_some() {
+            return;
+        }
+        self.models[i].asked = true;
+        let route = Route::direct(self.provider, key);
+        self.models[i].job = Some(ModelsJob::spawn(self.transport.clone(), self.provider, route, Self::wake(ctx)));
+    }
+
+    fn send(&mut self, ctx: &egui::Context, host: &mut dyn Host, key: ApiKey) {
+        let i = slot(self.provider);
+        let typed = std::mem::take(&mut self.chats[i].input);
+        if typed.trim().is_empty() || self.chats[i].job.is_some() {
+            self.chats[i].input = typed;
+            return;
+        }
+        let Some(model) = self.models[i].selected.and_then(|m| self.models[i].list.get(m)).map(|m| m.id.clone()) else {
+            self.chats[i].input = typed;
+            return;
+        };
+        let out = chat::build(&host.app_name(), self.provider, &host.context(), self.share, &self.chats[i].turns, &typed);
+        let chat = &mut self.chats[i];
+        chat.turns.push(Message::user(&typed));
+        chat.error = None;
+        chat.live.clear();
+        chat.truncated = false;
+        chat.last_sent = Some(out.summary);
+        chat.job = Some(Job::spawn(self.transport.clone(), self.provider, Route::direct(self.provider, key), model, out.system, out.messages, Self::wake(ctx)));
+    }
+
+    /// Draws the panel. `focus` puts the cursor in the box when the panel opens.
+    pub fn ui(&mut self, ui: &mut Ui, host: &mut dyn Host, lang: Lang, dark: bool, focus: bool) -> Events {
+        let look = Look { lang, skin: Skin::of(self.provider, dark), provider: self.provider };
+        let ctx = ui.ctx().clone();
+        self.poll(&ctx, host);
+        let mut events = Events::default();
+        Frame::NONE.fill(look.skin.bg).inner_margin(Margin::same(10)).show(ui, |ui| {
+            ui.set_min_size(ui.available_size());
+            ui.with_layout(look.column(), |ui| {
+                self.header(ui, &look, host, &mut events);
+                ui.add_space(6.0);
+                if !host.allowed() {
+                    self.locked(ui, &look);
+                } else if let Some(key) = self.key() {
+                    if host.setting(&setting_consent(self.provider)).as_deref() == Some("1") {
+                        self.start_models(&ctx, key.clone());
+                        self.conversation(ui, &look, host, key, focus);
+                    } else {
+                        self.consent(ui, &look, host);
+                    }
+                } else {
+                    self.key_form(ui, &look);
+                }
+            });
+        });
+        events
+    }
+
+    fn header(&mut self, ui: &mut Ui, look: &Look, host: &mut dyn Host, events: &mut Events) {
+        ui.allocate_ui_with_layout(vec2(ui.available_width(), 30.0), look.row(), |ui| {
+            let (g, _) = ui.allocate_exact_size(vec2(22.0, 22.0), Sense::hover());
+            glyph(ui, g, look.skin.accent);
+            ui.label(RichText::new(self.provider.name()).size(18.0).strong().color(look.skin.ink));
+            ui.with_layout(look.end(), |ui| {
+                if ui.add(Button::new(RichText::new("✕").color(look.skin.mute)).frame(false)).on_hover_text(look.t("إغلاق", "Close")).clicked() {
+                    events.close = true;
+                }
+            });
+        });
+        let i = slot(self.provider);
+        let name = self.models[i].selected.and_then(|m| self.models[i].list.get(m)).map(|m| m.name.clone());
+        if let Some(name) = name {
+            let mut chosen = None;
+            egui::ComboBox::from_id_salt(("waraq_ai_model", self.provider.id())).selected_text(name).width(210.0).show_ui(ui, |ui| {
+                for (n, m) in self.models[i].list.iter().enumerate() {
+                    if ui.selectable_label(self.models[i].selected == Some(n), &m.name).clicked() {
+                        chosen = Some(n);
+                    }
+                }
+            });
+            if let Some(n) = chosen {
+                self.models[i].selected = Some(n);
+                host.set_setting(&setting_model(self.provider), &self.models[i].list[n].id);
+            }
+        } else if self.models[i].job.is_some() {
+            ui.label(RichText::new(look.t("جارٍ جلب النماذج…", "Loading models…")).size(12.0).color(look.skin.mute));
+        }
+    }
+
+    fn locked(&mut self, ui: &mut Ui, look: &Look) {
+        card(ui, look, |ui| {
+            ui.label(RichText::new(look.t("المساعدات الذكية إضافة مدفوعة", "The AI assistants are a paid add-on")).strong().color(look.skin.ink));
+            ui.label(RichText::new(look.t("فعّلها من موقع ورق ثم أعد فتح التطبيق.", "Add it from the Waraq site, then reopen the app.")).color(look.skin.mute));
+            if ui.add(Button::new(look.t("افتح waraqapps.com", "Open waraqapps.com"))).clicked() {
+                ui.ctx().open_url(egui::OpenUrl::new_tab("https://waraqapps.com"));
+            }
+        });
+    }
+
+    fn key_form(&mut self, ui: &mut Ui, look: &Look) {
+        let p = self.provider;
+        card(ui, look, |ui| {
+            ui.label(RichText::new(look.t(&format!("أدخل مفتاح {} الخاص بك", p.name()), &format!("Enter your own {} API key", p.name()))).strong().color(look.skin.ink));
+            ui.label(
+                RichText::new(look.t(
+                    "يُحفظ المفتاح في مدير بيانات اعتماد ويندوز فقط، ولا يُكتب في أي ملف.",
+                    "The key is kept in Windows Credential Manager only, never in a file.",
+                ))
+                .size(12.0)
+                .color(look.skin.mute),
+            );
+            let edit = TextEdit::singleline(&mut self.key_input).password(true).desired_width(f32::INFINITY).hint_text("API key");
+            let response = ui.add(edit);
+            let enter = response.lost_focus() && ui.input(|i| i.key_pressed(Key::Enter));
+            ui.horizontal(|ui| {
+                if (ui.add(Button::new(look.t("حفظ المفتاح", "Save key")).fill(look.skin.send)).clicked() || enter) && !self.key_input.trim().is_empty() {
+                    match ApiKey::new(&self.key_input) {
+                        Some(k) => match self.store.save(p, &k) {
+                            Ok(()) => {
+                                self.key_input.clear();
+                                self.key_error = None;
+                                let i = slot(p);
+                                self.models[i] = Models::default();
+                            }
+                            Err(_) => self.key_error = Some(look.t("تعذّر حفظ المفتاح في ويندوز.", "Windows could not store the key.").to_string()),
+                        },
+                        None => self.key_error = Some(look.t("المفتاح غير صالح: نص بلا مسافات.", "That is not a valid key: plain text, no spaces.").to_string()),
+                    }
+                }
+                if ui.add(Button::new(look.t("أين أجد المفتاح؟", "Where do I find a key?")).frame(false)).clicked() {
+                    ui.ctx().open_url(egui::OpenUrl::new_tab(p.key_page()));
+                }
+            });
+            if let Some(e) = &self.key_error {
+                ui.label(RichText::new(e.as_str()).color(Color32::from_rgb(0xc0, 0x39, 0x2b)));
+            }
+        });
+    }
+
+    fn consent(&mut self, ui: &mut Ui, look: &Look, host: &mut dyn Host) {
+        let p = self.provider;
+        let ctx = host.context();
+        card(ui, look, |ui| {
+            ui.label(RichText::new(look.t(&format!("ما الذي سيُرسل إلى {}؟", p.company()), &format!("What will be sent to {}?", p.company()))).strong().color(look.skin.ink));
+            ui.label(RichText::new(look.t("• ما تكتبه في المحادثة", "• What you type in the chat")).color(look.skin.ink));
+            ui.checkbox(
+                &mut self.share.document,
+                look.t(&format!("المستند المفتوح ({} حرفًا)", ctx.document.chars().count()), &format!("The open document ({} characters)", ctx.document.chars().count())),
+            );
+            ui.checkbox(
+                &mut self.share.selection,
+                look.t(&format!("النص المحدد ({} حرفًا)", ctx.selection.chars().count()), &format!("The selected text ({} characters)", ctx.selection.chars().count())),
+            );
+            ui.label(
+                RichText::new(look.t(
+                    "لن يخرج شيء من جهازك قبل موافقتك. يُرسل النص إلى المزوّد مباشرةً بمفتاحك، ولا يحفظه ورق.",
+                    "Nothing leaves this PC before you agree. The text goes straight to the provider with your key; Waraq stores nothing.",
+                ))
+                .size(12.0)
+                .color(look.skin.mute),
+            );
+            if ui.add(Button::new(RichText::new(look.t("أوافق", "I agree")).color(look.skin.send_ink)).fill(look.skin.send)).clicked() {
+                host.set_setting(&setting_consent(p), "1");
+            }
+        });
+    }
+
+    fn conversation(&mut self, ui: &mut Ui, look: &Look, host: &mut dyn Host, key: ApiKey, focus: bool) {
+        let i = slot(self.provider);
+        let busy = self.chats[i].job.is_some();
+        let foot_h = 120.0;
+        let height = (ui.available_height() - foot_h).max(80.0);
+        let mut apply: Option<(Apply, String)> = None;
+        ScrollArea::vertical().id_salt(("waraq_ai_chat", self.provider.id())).max_height(height).auto_shrink([false, false]).stick_to_bottom(true).show(ui, |ui| {
+            ui.with_layout(look.column(), |ui| {
+                if self.chats[i].turns.is_empty() && !busy {
+                    greeting(ui, look);
+                }
+                let last = self.chats[i].turns.len().saturating_sub(1);
+                for (n, m) in self.chats[i].turns.iter().enumerate() {
+                    match m.role {
+                        Role::User => bubble(ui, look, &m.text),
+                        Role::Assistant => {
+                            reply(ui, look, &m.text);
+                            if n == last
+                                && !busy
+                                && let Some(a) = actions(ui, look)
+                            {
+                                apply = Some((a, m.text.clone()));
+                            }
+                        }
+                    }
+                    ui.add_space(6.0);
+                }
+                if busy {
+                    if self.chats[i].live.is_empty() {
+                        ui.label(RichText::new(look.t("…", "…")).color(look.skin.mute));
+                    } else {
+                        reply(ui, look, &self.chats[i].live);
+                    }
+                }
+                if self.chats[i].truncated {
+                    ui.label(RichText::new(look.t("توقف الرد عند حدّ الطول.", "The reply stopped at its length limit.")).size(12.0).color(look.skin.mute));
+                }
+                if let Some(f) = &self.chats[i].error {
+                    ui.label(RichText::new(failure_text(look, f)).color(Color32::from_rgb(0xc0, 0x39, 0x2b)));
+                    if f.kind == FailureKind::Key && ui.add(Button::new(look.t("غيّر المفتاح", "Change key")).frame(false)).clicked() {
+                        let _ = self.store.delete(self.provider);
+                    }
+                }
+            });
+        });
+        if let Some((Apply::Copy, text)) = &apply {
+            host.copy(&plain(text));
+            self.toast = Some(look.t("نُسخ.", "Copied.").to_string());
+        } else if let Some((a, text)) = apply {
+            let old = if a == Apply::Replace { host.context().selection } else { String::new() };
+            if a == Apply::Replace && old.is_empty() {
+                self.toast = Some(look.t("حدّد نصًا في المستند أولًا.", "Select some text in the document first.").to_string());
+            } else {
+                self.pending = Some(Pending { apply: a, text: plain(&text), old });
+            }
+        }
+        self.preview(ui, look, host);
+        self.toast_line(ui, look, host);
+        self.foot(ui, look, host, key, focus, busy);
+    }
+
+    fn preview(&mut self, ui: &mut Ui, look: &Look, host: &mut dyn Host) {
+        let Some(p) = &self.pending else { return };
+        let mut decision = None;
+        card(ui, look, |ui| {
+            let title = match p.apply {
+                Apply::Insert => look.t("معاينة: سيُدرج هذا النص عند المؤشر", "Preview: this text will be inserted at the cursor"),
+                Apply::Replace => look.t("معاينة: سيحلّ هذا النص محل المحدد", "Preview: this text will replace the selection"),
+                Apply::Copy => "",
+            };
+            ui.label(RichText::new(title).strong().color(look.skin.ink));
+            if !p.old.is_empty() {
+                ui.label(RichText::new(clip(&p.old, 160)).size(12.0).color(look.skin.mute).strikethrough());
+            }
+            ui.label(RichText::new(clip(&p.text, 400)).color(look.skin.ink));
+            ui.horizontal(|ui| {
+                if ui.add(Button::new(RichText::new(look.t("تطبيق", "Apply")).color(look.skin.send_ink)).fill(look.skin.send)).clicked() {
+                    decision = Some(true);
+                }
+                if ui.add(Button::new(look.t("إلغاء", "Cancel"))).clicked() {
+                    decision = Some(false);
+                }
+            });
+        });
+        match decision {
+            Some(true) => {
+                if let Some(p) = self.pending.take() {
+                    let done = match p.apply {
+                        Apply::Insert => {
+                            host.insert(&p.text);
+                            true
+                        }
+                        Apply::Replace => host.replace_selection(&p.text),
+                        Apply::Copy => true,
+                    };
+                    self.toast = Some(if done { look.t("تمّ.", "Done.").to_string() } else { look.t("لا يوجد نص محدد.", "Nothing is selected.").to_string() });
+                }
+            }
+            Some(false) => self.pending = None,
+            None => {}
+        }
+    }
+
+    fn toast_line(&mut self, ui: &mut Ui, look: &Look, host: &mut dyn Host) {
+        let Some(t) = self.toast.clone() else { return };
+        ui.horizontal(|ui| {
+            ui.label(RichText::new(t).size(12.0).color(look.skin.mute));
+            if ui.add(Button::new(RichText::new(look.t("تراجع", "Undo")).size(12.0).color(look.skin.accent)).frame(false)).clicked() {
+                host.undo();
+                self.toast = None;
+            }
+            if ui.add(Button::new(RichText::new("✕").size(11.0).color(look.skin.mute)).frame(false)).clicked() {
+                self.toast = None;
+            }
+        });
+    }
+
+    fn foot(&mut self, ui: &mut Ui, look: &Look, host: &mut dyn Host, key: ApiKey, focus: bool, busy: bool) {
+        let i = slot(self.provider);
+        // What the next send will carry, in plain words.
+        let ctx_now = host.context();
+        let doc = if self.share.document { ctx_now.document.chars().count() } else { 0 };
+        let sel = if self.share.selection { ctx_now.selection.chars().count() } else { 0 };
+        let company = self.provider.company();
+        let line = if doc + sel > 0 {
+            look.t(
+                &format!("يُرسل الآن إلى {company}: المستند ({doc} حرفًا) والتحديد ({sel})"),
+                &format!("Sending to {company}: the document ({doc} chars) and selection ({sel})"),
+            )
+            .to_string()
+        } else {
+            look.t(&format!("يُرسل إلى {company}: رسالتك فقط"), &format!("Sending to {company}: your message only")).to_string()
+        };
+        ui.horizontal(|ui| {
+            ui.label(RichText::new(line).size(11.0).color(look.skin.mute));
+            if ui.add(Button::new(RichText::new(look.t("إيقاف المشاركة", "Stop sharing")).size(11.0).color(look.skin.accent)).frame(false)).clicked() {
+                self.share = Share { document: false, selection: false };
+            }
+        });
+        #[allow(deprecated)]
+        let id = Id::new(("waraq_ai_input", self.provider.id()));
+        let mut send_now = false;
+        Frame::NONE.fill(look.skin.input).stroke(Stroke::new(1.0, look.skin.line)).corner_radius(14).inner_margin(Margin::symmetric(10, 6)).show(ui, |ui| {
+            ui.allocate_ui_with_layout(vec2(ui.available_width(), 44.0), look.end(), |ui| {
+                let (rect, response) = ui.allocate_exact_size(vec2(30.0, 30.0), Sense::click());
+                ui.painter().circle_filled(rect.center(), 15.0, look.skin.send);
+                let ink = look.skin.send_ink;
+                if busy {
+                    ui.painter().rect_filled(Rect::from_center_size(rect.center(), vec2(10.0, 10.0)), CornerRadius::same(2), ink);
+                } else {
+                    let c = rect.center();
+                    ui.painter().line_segment([pos2(c.x, c.y + 7.0), pos2(c.x, c.y - 7.0)], Stroke::new(2.0, ink));
+                    ui.painter().line_segment([pos2(c.x - 5.0, c.y - 2.0), pos2(c.x, c.y - 7.0)], Stroke::new(2.0, ink));
+                    ui.painter().line_segment([pos2(c.x + 5.0, c.y - 2.0), pos2(c.x, c.y - 7.0)], Stroke::new(2.0, ink));
+                }
+                if response.clicked() {
+                    if busy {
+                        if let Some(j) = &self.chats[i].job {
+                            j.cancel();
+                        }
+                        self.chats[i].job = None;
+                        let live = std::mem::take(&mut self.chats[i].live);
+                        if !live.trim().is_empty() {
+                            self.chats[i].turns.push(Message::assistant(&live));
+                        }
+                    } else {
+                        send_now = true;
+                    }
+                }
+                let hint = placeholder(look);
+                let edit = TextEdit::multiline(&mut self.chats[i].input)
+                    .id(id)
+                    .desired_rows(2)
+                    .hint_text(hint)
+                    .frame(Frame::NONE)
+                    .align(look.align())
+                    .desired_width(f32::INFINITY);
+                // Enter sends, Shift+Enter makes a new line.
+                if ui.memory(|m| m.has_focus(id)) && ui.input_mut(|inp| inp.consume_key(Modifiers::NONE, Key::Enter)) {
+                    send_now = true;
+                }
+                let typed = ui.add(edit);
+                if focus {
+                    typed.request_focus();
+                }
+            });
+        });
+        if send_now && !busy {
+            self.send(&ui.ctx().clone(), host, key);
+        }
+    }
+}
+
+fn clip(text: &str, max: usize) -> String {
+    if text.chars().count() <= max {
+        text.to_string()
+    } else {
+        let cut: String = text.chars().take(max).collect();
+        format!("{cut}…")
+    }
+}
+
+fn failure_text(look: &Look, f: &Failure) -> String {
+    let base = match f.kind {
+        FailureKind::Key => look.t("المفتاح غير مقبول. تحقق منه أو غيّره.", "The key was not accepted. Check it or change it."),
+        FailureKind::Limit => look.t("بلغت حدّ الاستخدام أو الرصيد عند المزوّد.", "You reached the provider's usage or credit limit."),
+        FailureKind::Busy => look.t("المزوّد مشغول الآن. حاول بعد قليل.", "The provider is busy. Try again shortly."),
+        FailureKind::Refused => look.t("رفض المزوّد الطلب (النموذج أو الطول).", "The provider refused the request (model or length)."),
+        FailureKind::Blocked => look.t("أوقف المزوّد الرد لأسباب السلامة.", "The provider stopped the reply for safety reasons."),
+        FailureKind::Network => look.t("لا اتصال بالإنترنت أو انقطع الاتصال.", "No internet, or the connection broke."),
+        FailureKind::Interrupted => look.t("انقطع الرد قبل نهايته.", "The reply was cut off."),
+        FailureKind::Other => look.t("حدث خطأ.", "Something went wrong."),
+    };
+    if f.message.is_empty() { base.to_string() } else { format!("{base} ({})", clip(&f.message, 120)) }
+}
+
+fn card(ui: &mut Ui, look: &Look, add: impl FnOnce(&mut Ui)) {
+    Frame::NONE.fill(look.skin.card).stroke(Stroke::new(1.0, look.skin.line)).corner_radius(10).inner_margin(Margin::same(10)).show(ui, |ui| {
+        ui.set_width(ui.available_width());
+        ui.with_layout(look.column(), add);
+    });
+}
+
+fn greeting(ui: &mut Ui, look: &Look) {
+    if look.provider == Provider::Gemini {
+        ui.label(RichText::new(look.t("مرحبًا", "Hello")).size(34.0).strong().color(look.skin.accent));
+    } else {
+        ui.label(RichText::new(look.t("كيف أساعدك في هذا المستند؟", "How can I help with this document?")).size(15.0).color(look.skin.mute));
+    }
+}
+
+fn bubble(ui: &mut Ui, look: &Look, text: &str) {
+    Frame::NONE.fill(look.skin.bubble).corner_radius(14).inner_margin(Margin::symmetric(12, 8)).show(ui, |ui| {
+        ui.label(RichText::new(text).color(look.skin.bubble_ink));
+    });
+}
+
+fn reply(ui: &mut Ui, look: &Look, text: &str) {
+    ui.label(RichText::new(plain_view(text)).color(look.skin.ink));
+}
+
+/// The reply as shown: lists get bullets, marks are not shown.
+fn plain_view(text: &str) -> String {
+    plain(text)
+}
+
+fn actions(ui: &mut Ui, look: &Look) -> Option<Apply> {
+    let mut out = None;
+    for (label, kind) in [
+        (look.t("إدراج في المستند", "Insert into document"), Some(Apply::Insert)),
+        (look.t("استبدال المحدد", "Replace selection"), Some(Apply::Replace)),
+        (look.t("نسخ", "Copy"), Some(Apply::Copy)),
+    ] {
+        let b = Button::new(RichText::new(label).color(look.skin.ink)).fill(look.skin.card).stroke(Stroke::new(1.0, look.skin.line)).min_size(vec2(ui.available_width().min(260.0), 28.0));
+        if ui.add(b).clicked() {
+            out = kind;
+        }
+    }
+    out
+}
+
+#[cfg(feature = "web")]
+impl Panel {
+    /// The panel in its main mode: the provider's own web chat under our bar. `parent` is the app window.
+    /// The page is a native child, so everything we draw (bar, preview, note) sits above it, never over it.
+    pub fn ui_web(&mut self, ui: &mut Ui, host: &mut dyn Host, lang: Lang, dark: bool, parent: Option<&crate::web::Parent>) -> Events {
+        let look = Look { lang, skin: Skin::of(self.provider, dark), provider: self.provider };
+        let mut events = Events::default();
+        if !host.allowed() {
+            self.web.hide();
+            return self.ui(ui, host, lang, dark, false);
+        }
+        if self.api {
+            self.web.hide();
+            let mut back = false;
+            Frame::NONE.fill(look.skin.bg).inner_margin(Margin::symmetric(10, 4)).show(ui, |ui| {
+                back = ui.add(Button::new(RichText::new(look.t("← المحادثة على موقع المزوّد", "← The provider's own chat")).color(look.skin.accent)).frame(false)).clicked();
+            });
+            if back {
+                self.api = false;
+            }
+            return self.ui(ui, host, lang, dark, false);
+        }
+        let ctx = ui.ctx().clone();
+        let mut act: Option<WebAct> = None;
+        Frame::NONE.fill(look.skin.bg).inner_margin(Margin::same(8)).show(ui, |ui| {
+            ui.with_layout(look.column(), |ui| {
+                ui.allocate_ui_with_layout(vec2(ui.available_width(), 28.0), look.row(), |ui| {
+                    let (g, _) = ui.allocate_exact_size(vec2(20.0, 20.0), Sense::hover());
+                    glyph(ui, g, look.skin.accent);
+                    ui.label(RichText::new(self.provider.name()).size(17.0).strong().color(look.skin.ink));
+                    ui.with_layout(look.end(), |ui| {
+                        if ui.add(Button::new(RichText::new("✕").color(look.skin.mute)).frame(false)).on_hover_text(look.t("إغلاق", "Close")).clicked() {
+                            act = Some(WebAct::Close);
+                        }
+                    });
+                });
+                ui.horizontal_wrapped(|ui| {
+                    for (label, a) in [
+                        (look.t("إرسال المحدد إلى المحادثة", "Send selection to chat"), WebAct::Send),
+                        (look.t("إدراج من الحافظة", "Insert from clipboard"), WebAct::Insert),
+                        (look.t("استبدال المحدد من الحافظة", "Replace selection from clipboard"), WebAct::Replace),
+                    ] {
+                        let b = Button::new(RichText::new(label).size(12.0).color(look.skin.ink)).fill(look.skin.card).stroke(Stroke::new(1.0, look.skin.line));
+                        if ui.add(b).clicked() {
+                            act = Some(a);
+                        }
+                    }
+                    for (label, a) in [(look.t("فتح في المتصفح", "Open in browser"), WebAct::Browser), (look.t("مفتاح API", "API key"), WebAct::Api)] {
+                        if ui.add(Button::new(RichText::new(label).size(11.0).color(look.skin.accent)).frame(false)).clicked() {
+                            act = Some(a);
+                        }
+                    }
+                });
+            });
+        });
+        match act {
+            Some(WebAct::Close) => {
+                self.web.hide();
+                events.close = true;
+                return events;
+            }
+            Some(WebAct::Send) => {
+                let c = host.context();
+                let (text, n) = crate::web::outgoing(&host.app_name(), lang == Lang::Ar, &c);
+                host.copy(&text);
+                self.toast = Some(if n == 0 {
+                    look.t("لا يوجد نص لإرساله.", "There is no text to send.").to_string()
+                } else {
+                    look.t(&format!("نُسخ {n} حرفًا. الصقه في المحادثة ثم أرسل."), &format!("{n} characters copied. Paste them into the chat, then send.")).to_string()
+                });
+            }
+            Some(WebAct::Insert) | Some(WebAct::Replace) => {
+                let replace = matches!(act, Some(WebAct::Replace));
+                let old = if replace { host.context().selection } else { String::new() };
+                match host.clipboard().map(|t| plain(&t)).filter(|t| !t.trim().is_empty()) {
+                    None => self.toast = Some(look.t("الحافظة فارغة. انسخ الرد من المحادثة أولًا.", "The clipboard is empty. Copy the reply from the chat first.").to_string()),
+                    Some(_) if replace && old.is_empty() => self.toast = Some(look.t("حدّد نصًا في المستند أولًا.", "Select some text in the document first.").to_string()),
+                    Some(text) => self.pending = Some(Pending { apply: if replace { Apply::Replace } else { Apply::Insert }, text, old }),
+                }
+            }
+            Some(WebAct::Browser) => ctx.open_url(egui::OpenUrl::new_tab(self.provider.home_url())),
+            Some(WebAct::Api) => self.api = true,
+            None => {}
+        }
+        Frame::NONE.fill(look.skin.bg).inner_margin(Margin::symmetric(8, 0)).show(ui, |ui| {
+            ui.with_layout(look.column(), |ui| {
+                self.preview(ui, &look, host);
+                self.toast_line(ui, &look, host);
+            });
+        });
+        // Whatever is left is the page.
+        let free = ui.available_rect_before_wrap();
+        ui.allocate_rect(free, Sense::hover());
+        let ppp = ctx.pixels_per_point();
+        let rect = [(free.min.x * ppp) as i32, (free.min.y * ppp) as i32, (free.width() * ppp) as i32, (free.height() * ppp) as i32];
+        let shown = match parent {
+            Some(p) => self.web.show(p, self.provider, rect),
+            None => Err(look.t("نافذة التطبيق غير متاحة.", "The app window is not available.").to_string()),
+        };
+        if let Err(e) = shown {
+            ui.painter().text(free.center(), egui::Align2::CENTER_CENTER, look.t("تعذّر عرض الصفحة هنا. استخدم «فتح في المتصفح».", "The page can't be shown here. Use “Open in browser”."), egui::FontId::proportional(14.0), look.skin.ink);
+            ui.painter().text(free.center() + vec2(0.0, 22.0), egui::Align2::CENTER_CENTER, e, egui::FontId::proportional(10.0), look.skin.mute);
+        }
+        events
+    }
+}
+
+#[cfg(feature = "web")]
+#[derive(Clone, Copy)]
+enum WebAct {
+    Close,
+    Send,
+    Insert,
+    Replace,
+    Browser,
+    Api,
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_reply_loses_its_markdown_marks_before_it_goes_into_a_document() {
+        assert_eq!(plain("## Summary\n\n**Revenue** rose `12%`.\n- one\n* two"), "Summary\n\nRevenue rose 12%.\n• one\n• two");
+    }
+
+    #[test]
+    fn every_skin_is_readable() {
+        // Text on the background and on the bubble keeps a contrast of at least 4.5.
+        fn lum(c: Color32) -> f32 {
+            let f = |v: u8| {
+                let v = v as f32 / 255.0;
+                if v <= 0.03928 { v / 12.92 } else { ((v + 0.055) / 1.055).powf(2.4) }
+            };
+            0.2126 * f(c.r()) + 0.7152 * f(c.g()) + 0.0722 * f(c.b())
+        }
+        fn ratio(a: Color32, b: Color32) -> f32 {
+            let (x, y) = (lum(a), lum(b));
+            (x.max(y) + 0.05) / (x.min(y) + 0.05)
+        }
+        for p in Provider::ALL {
+            for dark in [false, true] {
+                let s = Skin::of(p, dark);
+                assert!(ratio(s.ink, s.bg) >= 4.5, "{p:?} dark={dark} ink");
+                assert!(ratio(s.bubble_ink, s.bubble) >= 4.5, "{p:?} dark={dark} bubble");
+                assert!(ratio(s.send_ink, s.send) >= 4.5, "{p:?} dark={dark} send");
+                assert!(ratio(s.mute, s.bg) >= 3.0, "{p:?} dark={dark} mute");
+            }
+        }
+    }
+}

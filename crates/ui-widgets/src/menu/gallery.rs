@@ -125,6 +125,8 @@ impl<'a> MenuGallery<'a> {
                 .card_columns(self.columns)
                 // The grid, not the tile, places every caption: two lines, so names are not cut.
                 .caption(CaptionPlace::BelowWrapped)
+                // A menu body scrolls as a whole; the grid must not own a scroll area of its own (16.3).
+                .natural_height(true)
                 .thumb_size(ThumbSize::Custom(ThumbPoints::new(PICTURE_SIDE)))
                 .select(SelectMode::Single)
                 .selection(Bind::given(Selection::new(Vec::new(), None, None)));

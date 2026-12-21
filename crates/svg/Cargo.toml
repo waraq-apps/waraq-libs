@@ -70,4 +70,4 @@ tree-render-system-fonts = ["tree-render", "resvg/system-fonts"]
 
 [dev-dependencies]
 # Already resolved in the workspace; test-only Cargo.lock edge inspection.
-toml = "=1.1.8"
+toml = "^1.1.8"

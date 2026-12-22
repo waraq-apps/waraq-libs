@@ -606,7 +606,7 @@ impl Panel {
             let edit = TextEdit::singleline(&mut self.key_input)
                 .password(true)
                 .desired_width(f32::INFINITY)
-                .horizontal_align(align)
+                .align(align)
                 .margin(Margin::symmetric(8, 6))
                 .hint_text(look.t("مفتاح API", "API key"));
             let response = ui.add(edit);
@@ -1175,7 +1175,7 @@ fn close_button(ui: &mut Ui, look: &Look, colour: Color32, size: f32) -> egui::R
     let label = look.t("إغلاق", "Close");
     let side = (size + 12.0).max(22.0);
     let (rect, response) = ui.allocate_exact_size(vec2(side, side), Sense::click());
-    response.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, ui.is_enabled(), label));
+    response.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, ui.is_enabled(), label));
     if ui.is_rect_visible(rect) {
         let colour = if response.hovered() || response.has_focus() { look.skin.ink } else { colour };
         let stroke = Stroke::new(1.5, colour);
@@ -1209,7 +1209,7 @@ mod tests {
             "T".into()
         }
         fn context(&self) -> crate::host::Context {
-            crate::chat::Context { document: String::new(), selection: String::new() }
+            crate::Context { document: String::new(), selection: String::new() }
         }
         fn insert(&mut self, _: &str) {}
         fn replace_selection(&mut self, _: &str) -> bool {
@@ -1236,9 +1236,7 @@ mod tests {
     fn look_once(panel: &mut Panel, host: &mut Clip, t: f64) {
         let ctx = egui::Context::default();
         let input = egui::RawInput { time: Some(t), ..Default::default() };
-        let _ = ctx.run(input, |ctx| {
-            egui::CentralPanel::default().show(ctx, |ui| panel.watch_clipboard(ui, host));
-        });
+        let _ = ctx.run_ui(input, |ui| panel.watch_clipboard(ui, host));
     }
 
     fn watching(first: &str, then: &str, private: bool) -> Option<String> {

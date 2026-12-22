@@ -454,7 +454,7 @@ impl Panel {
             glyph(ui, g, look.skin.accent);
             ui.label(RichText::new(self.provider.name()).size(18.0).strong().color(look.skin.ink));
             ui.with_layout(look.end(), |ui| {
-                if ui.add(Button::new(RichText::new("✕").color(look.skin.mute)).frame(false)).on_hover_text(look.t("إغلاق", "Close")).clicked() {
+                if close_button(ui, look, look.skin.mute, 10.0).clicked() {
                     events.close = true;
                 }
             });
@@ -668,7 +668,7 @@ impl Panel {
                 host.undo();
                 self.toast = None;
             }
-            if ui.add(Button::new(RichText::new("✕").size(11.0).color(look.skin.mute)).frame(false)).clicked() {
+            if close_button(ui, look, look.skin.mute, 10.0).clicked() {
                 self.toast = None;
             }
         });
@@ -854,7 +854,7 @@ impl Panel {
                     glyph(ui, g, look.skin.accent);
                     ui.label(RichText::new(self.provider.name()).size(17.0).strong().color(look.skin.ink));
                     ui.with_layout(look.end(), |ui| {
-                        if ui.add(Button::new(RichText::new("✕").color(look.skin.mute)).frame(false)).on_hover_text(look.t("إغلاق", "Close")).clicked() {
+                        if close_button(ui, look, look.skin.mute, 10.0).clicked() {
                             act = Some(WebAct::Close);
                         }
                     });
@@ -939,6 +939,25 @@ enum WebAct {
     Replace,
     Browser,
     Api,
+}
+
+/// A close cross drawn with two strokes of `colour`, `size` points across, so it shows in every font and takes the
+/// panel's skin colour. The hit area is a square a little larger than the cross; the hover text and the accessible
+/// label are «Close» / «إغلاق».
+fn close_button(ui: &mut Ui, look: &Look, colour: Color32, size: f32) -> egui::Response {
+    let label = look.t("إغلاق", "Close");
+    let side = (size + 12.0).max(22.0);
+    let (rect, response) = ui.allocate_exact_size(vec2(side, side), Sense::click());
+    response.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, ui.is_enabled(), label));
+    if ui.is_rect_visible(rect) {
+        let colour = if response.hovered() || response.has_focus() { look.skin.ink } else { colour };
+        let stroke = Stroke::new(1.5, colour);
+        let half = size / 2.0;
+        let c = rect.center();
+        ui.painter().line_segment([c + vec2(-half, -half), c + vec2(half, half)], stroke);
+        ui.painter().line_segment([c + vec2(-half, half), c + vec2(half, -half)], stroke);
+    }
+    response.on_hover_text(label)
 }
 
 #[cfg(test)]

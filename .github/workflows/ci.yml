@@ -1,0 +1,51 @@
+name: CI
+on:
+  push:
+    branches: ["**"]
+  workflow_dispatch:
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  no-craft:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash tools/no-craft.sh
+
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 150
+    env:
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      CARGO_INCREMENTAL: "0"
+    steps:
+      - run: |
+          git config --global core.longpaths true
+          git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: waraq-libs
+          cache-on-failure: true
+      - name: Translation catalogs
+        shell: bash
+        run: |
+          if [ -f waraq-i18n.rev ]; then
+            dir="$RUNNER_TEMP/waraq-i18n"
+            git clone -q https://github.com/waraq-apps/waraq-i18n "$dir"
+            git -C "$dir" checkout -q "$(tr -d '[:space:]' < waraq-i18n.rev)"
+            echo "WARAQ_I18N_DIR=$(cygpath -m "$dir")" >> "$GITHUB_ENV"
+          fi
+      - run: cargo check --workspace --all-targets --locked
+      - name: Tests of the shared app crates
+        shell: bash
+        run: |
+          args=""
+          for c in i18n ui update automation control dialogs nightly fonts-build svg print; do
+            [ -d "crates/$c" ] && args="$args -p waraq-$c"
+          done
+          cargo test --locked --no-fail-fast $args

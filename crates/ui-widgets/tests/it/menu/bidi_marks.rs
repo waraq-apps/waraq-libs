@@ -87,3 +87,32 @@ fn text_laid_out_by_the_public_function_keeps_a_file_type_left_to_right() {
         assert!(xs[0] < xs[1] && xs[1] < xs[2], "{label:?}: .xlsx reads left to right (dot, l, s): {xs:?}");
     }
 }
+
+/// A small menu is as wide as its rows, in a right-to-left window as in a left-to-right one, wherever its opener is: here
+/// at the left edge of a wide window, as the Share button of a title bar is in Arabic.
+#[trial]
+fn a_small_menu_is_as_wide_as_its_rows_in_both_directions() {
+    let width = |direction: Direction, at_left: bool| {
+        let mut fixture = Fixture::new(move |ui| {
+            let room = ui.max_rect();
+            let spot = if at_left { room.left_top() + egui::vec2(10.0, 10.0) } else { room.right_top() + egui::vec2(-90.0, 10.0) };
+            let opener = ui.scope_builder(egui::UiBuilder::new().max_rect(egui::Rect::from_min_size(spot, egui::vec2(80.0, 30.0))), |ui| Button::new("Share").show(ui)).inner;
+            Menu::new("Share").opened_by(&opener, Trigger::Click).show(ui, |ui, _| {
+                for label in ["Export a PDF…", "حفظ نسخة كمصنّف (\u{200E}.xlsx)…", "تصدير بصيغة CSV…", "تصدير كصفحة ويب (\u{200E}.html)…"] {
+                    let _ = MenuItem::new(label).show(ui);
+                }
+            });
+        });
+        fixture.room(egui::vec2(1400.0, 500.0));
+        fixture.direction(direction).settle();
+        let opener = fixture.by_label("Share").expect("the opener");
+        fixture.advance(1.0).click(&opener).settle();
+        fixture.by_label("Export a PDF…").expect("the first row").rect.width()
+    };
+    for direction in [Direction::Ltr, Direction::Rtl] {
+        for at_left in [true, false] {
+            let wide = width(direction, at_left);
+            assert!(wide < 420.0, "{direction:?}, opener at the {}: the menu is {wide} points wide", if at_left { "left" } else { "right" });
+        }
+    }
+}

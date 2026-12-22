@@ -1207,7 +1207,7 @@ mod tests {
         fn app_name(&self) -> String {
             "T".into()
         }
-        fn context(&self) -> crate::host::Context {
+        fn context(&self) -> crate::Context {
             crate::Context { document: String::new(), selection: String::new() }
         }
         fn insert(&mut self, _: &str) {}

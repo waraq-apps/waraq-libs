@@ -1,0 +1,44 @@
+[package]
+name = "waraq-browse"
+description = "Browsing for Waraq apps: places and folder listings, linked files, file thumbnails, and (`ui`) the tile grid, media bin, places tree, compare tile and relink."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+autotests = false
+
+[lib]
+# The lib's test target is the crate's one test executable: its trials and, with `screen-testing`, the
+# screen tests in tests/it.
+harness = false
+
+[lints]
+workspace = true
+
+[features]
+suite = ["screen-testing", "waraq-ui/suite"]
+default = []
+# The browsing widgets (`waraq_browse::ui`) and `FileThumbSource`.
+ui = ["dep:waraq-behavior", "dep:waraq-ui", "dep:egui", "dep:kurbo", "dep:waraq-keymap"]
+# The widgets' stories and trials (`tests/it`).
+screen-testing = ["ui", "waraq-ui/testing"]
+
+[dependencies]
+waraq-behavior = { workspace = true, optional = true }
+waraq-docpath = { workspace = true }
+waraq-host = { workspace = true }
+waraq-i18n = { workspace = true }
+waraq-keymap = { workspace = true, optional = true }
+waraq-platform = { workspace = true }
+waraq-settings = { workspace = true }
+waraq-theme = { workspace = true }
+waraq-ui = { workspace = true, optional = true }
+egui = { workspace = true, optional = true }
+kurbo = { workspace = true, optional = true }
+serde = { workspace = true }
+
+[dev-dependencies]
+waraq-ui = { workspace = true, features = ["suite"] }
+egui = { workspace = true }
+tempfile = "3"

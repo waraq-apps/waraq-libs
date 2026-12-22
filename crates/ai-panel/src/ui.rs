@@ -47,11 +47,11 @@ impl Skin {
             (Provider::Claude, false) => Skin {
                 bg: c(0xfa, 0xf4, 0xea),
                 ink: c(0x3d, 0x39, 0x29),
-                mute: c(0x83, 0x82, 0x7d),
+                mute: c(0x6b, 0x6a, 0x64),
                 line: c(0xe6, 0xd9, 0xc6),
                 bubble: c(0xf6, 0xdc, 0xcb),
                 bubble_ink: c(0x3d, 0x39, 0x29),
-                accent: c(0xc9, 0x64, 0x42),
+                accent: c(0xb0, 0x4e, 0x2c),
                 send: c(0xb0, 0x4e, 0x2c),
                 send_ink: c(0xff, 0xff, 0xff),
                 input: c(0xff, 0xfc, 0xf7),
@@ -130,6 +130,7 @@ struct Look {
     lang: Lang,
     skin: Skin,
     provider: Provider,
+    dark: bool,
 }
 
 impl Look {
@@ -181,21 +182,66 @@ fn placeholder(look: &Look) -> String {
     }
 }
 
-/// A neutral speech-bubble glyph in the provider's accent colour: the same shape for all three.
-pub fn glyph(ui: &Ui, rect: Rect, color: Color32) {
+/// A neutral mark in the provider's accent colour, a different shape for each of the three. They are placeholders for
+/// the marks the design route supplies (see the shared icon set); they are not company logos.
+pub fn glyph(ui: &Ui, rect: Rect, color: Color32, provider: Provider) {
     let painter = ui.painter();
-    let body = Rect::from_min_max(rect.min, pos2(rect.max.x, rect.min.y + rect.height() * 0.78));
-    painter.rect_filled(body, CornerRadius::same((rect.height() * 0.2) as u8), color);
-    let tail = vec![
-        pos2(rect.min.x + rect.width() * 0.22, body.max.y - 1.0),
-        pos2(rect.min.x + rect.width() * 0.22, rect.max.y),
-        pos2(rect.min.x + rect.width() * 0.45, body.max.y - 1.0),
-    ];
-    painter.add(Shape::convex_polygon(tail, color, Stroke::NONE));
-    for i in 0..3 {
-        let x = body.min.x + body.width() * (0.28 + 0.22 * i as f32);
-        painter.circle_filled(pos2(x, body.center().y), rect.height() * 0.06, Color32::WHITE);
+    match provider {
+        Provider::Claude => {
+            let body = Rect::from_min_max(rect.min, pos2(rect.max.x, rect.min.y + rect.height() * 0.78));
+            painter.rect_filled(body, CornerRadius::same((rect.height() * 0.2) as u8), color);
+            let tail = vec![
+                pos2(rect.min.x + rect.width() * 0.22, body.max.y - 1.0),
+                pos2(rect.min.x + rect.width() * 0.22, rect.max.y),
+                pos2(rect.min.x + rect.width() * 0.45, body.max.y - 1.0),
+            ];
+            painter.add(Shape::convex_polygon(tail, color, Stroke::NONE));
+            for i in 0..3 {
+                let x = body.min.x + body.width() * (0.28 + 0.22 * i as f32);
+                painter.circle_filled(pos2(x, body.center().y), rect.height() * 0.06, Color32::WHITE);
+            }
+        }
+        Provider::ChatGpt => {
+            let r = rect.width().min(rect.height()) * 0.5;
+            painter.circle_stroke(rect.center(), r - 1.5, Stroke::new(rect.height() * 0.14, color));
+            painter.circle_filled(rect.center(), r * 0.26, color);
+        }
+        Provider::Gemini => {
+            let (c, r) = (rect.center(), rect.width().min(rect.height()) * 0.5);
+            let diamond = vec![pos2(c.x, c.y - r), pos2(c.x + r, c.y), pos2(c.x, c.y + r), pos2(c.x - r, c.y)];
+            painter.add(Shape::convex_polygon(diamond, color, Stroke::NONE));
+        }
     }
+}
+
+/// The panel's own colours for every plain widget in it (buttons, fields, lists), so none falls back to the app's.
+fn apply_skin(ui: &mut Ui, look: &Look) {
+    let s = &look.skin;
+    let mut v = if look.dark { egui::Visuals::dark() } else { egui::Visuals::light() };
+    let border = mix(s.line, s.ink, 0.35);
+    v.panel_fill = s.bg;
+    v.window_fill = s.bg;
+    v.extreme_bg_color = s.input;
+    v.faint_bg_color = s.card;
+    v.hyperlink_color = s.accent;
+    v.selection.bg_fill = mix(s.bg, s.accent, 0.35);
+    v.selection.stroke = Stroke::new(1.0, s.ink);
+    v.widgets.noninteractive.bg_fill = s.bg;
+    v.widgets.noninteractive.fg_stroke = Stroke::new(1.0, s.ink);
+    v.widgets.noninteractive.bg_stroke = Stroke::new(1.0, s.line);
+    for (w, fill) in [(&mut v.widgets.inactive, s.card), (&mut v.widgets.hovered, mix(s.card, s.accent, 0.12)), (&mut v.widgets.active, s.bubble), (&mut v.widgets.open, s.bubble)] {
+        w.bg_fill = fill;
+        w.weak_bg_fill = fill;
+        w.fg_stroke = Stroke::new(1.0, s.ink);
+        w.bg_stroke = Stroke::new(1.0, border);
+    }
+    v.widgets.hovered.bg_stroke = Stroke::new(1.0, s.accent);
+    *ui.visuals_mut() = v;
+}
+
+fn mix(a: Color32, b: Color32, t: f32) -> Color32 {
+    let m = |x: u8, y: u8| (x as f32 + (y as f32 - x as f32) * t).round() as u8;
+    Color32::from_rgb(m(a.r(), b.r()), m(a.g(), b.g()), m(a.b(), b.b()))
 }
 
 /// The ribbon group: three large buttons. Returns the one clicked.
@@ -212,7 +258,7 @@ pub fn ribbon_group(ui: &mut Ui, lang: Lang, dark: bool, active: Option<Provider
                 let fill = if on { skin.bubble } else { skin.line };
                 ui.painter().rect_filled(rect, CornerRadius::same(4), fill);
             }
-            glyph(ui, Rect::from_center_size(pos2(rect.center().x, rect.min.y + 20.0), vec2(26.0, 26.0)), skin.accent);
+            glyph(ui, Rect::from_center_size(pos2(rect.center().x, rect.min.y + 20.0), vec2(26.0, 26.0)), skin.accent, p);
             ui.painter().text(
                 pos2(rect.center().x, rect.max.y - 13.0),
                 egui::Align2::CENTER_CENTER,
@@ -422,9 +468,10 @@ impl Panel {
 
     /// Draws the panel. `focus` puts the cursor in the box when the panel opens.
     pub fn ui(&mut self, ui: &mut Ui, host: &mut dyn Host, lang: Lang, dark: bool, focus: bool) -> Events {
-        let look = Look { lang, skin: Skin::of(self.provider, dark), provider: self.provider };
+        let look = Look { lang, skin: Skin::of(self.provider, dark), provider: self.provider, dark };
         let ctx = ui.ctx().clone();
         self.poll(&ctx, host);
+        apply_skin(ui, &look);
         let mut events = Events::default();
         Frame::NONE.fill(look.skin.bg).inner_margin(Margin::same(10)).show(ui, |ui| {
             ui.set_min_size(ui.available_size());
@@ -449,9 +496,16 @@ impl Panel {
     }
 
     fn header(&mut self, ui: &mut Ui, look: &Look, host: &mut dyn Host, events: &mut Events) {
+        // The advanced mode (web build): the way back to the provider's own chat sits in the header.
+        #[cfg(feature = "web")]
+        {
+            if self.api && ui.add(Button::new(RichText::new(look.t("← المحادثة على موقع المزوّد", "← The provider's own chat")).color(look.skin.accent)).frame(false)).clicked() {
+                self.api = false;
+            }
+        }
         ui.allocate_ui_with_layout(vec2(ui.available_width(), 30.0), look.row(), |ui| {
             let (g, _) = ui.allocate_exact_size(vec2(22.0, 22.0), Sense::hover());
-            glyph(ui, g, look.skin.accent);
+            glyph(ui, g, look.skin.accent, self.provider);
             ui.label(RichText::new(self.provider.name()).size(18.0).strong().color(look.skin.ink));
             ui.with_layout(look.end(), |ui| {
                 if close_button(ui, look, look.skin.mute, 10.0).clicked() {
@@ -501,11 +555,11 @@ impl Panel {
                 .size(12.0)
                 .color(look.skin.mute),
             );
-            let edit = TextEdit::singleline(&mut self.key_input).password(true).desired_width(f32::INFINITY).hint_text("API key");
+            let edit = TextEdit::singleline(&mut self.key_input).password(true).desired_width(f32::INFINITY).hint_text(look.t("مفتاح API", "API key"));
             let response = ui.add(edit);
             let enter = response.lost_focus() && ui.input(|i| i.key_pressed(Key::Enter));
             ui.horizontal(|ui| {
-                if (ui.add(Button::new(look.t("حفظ المفتاح", "Save key")).fill(look.skin.send)).clicked() || enter) && !self.key_input.trim().is_empty() {
+                if (ui.add(Button::new(RichText::new(look.t("حفظ المفتاح", "Save key")).color(look.skin.send_ink)).fill(look.skin.send)).clicked() || enter) && !self.key_input.trim().is_empty() {
                     match ApiKey::new(&self.key_input) {
                         Some(k) => match self.store.save(p, &k) {
                             Ok(()) => {
@@ -519,10 +573,11 @@ impl Panel {
                         None => self.key_error = Some(look.t("المفتاح غير صالح: نص بلا مسافات.", "That is not a valid key: plain text, no spaces.").to_string()),
                     }
                 }
-                if ui.add(Button::new(look.t("أين أجد المفتاح؟", "Where do I find a key?")).frame(false)).clicked() {
-                    ui.ctx().open_url(egui::OpenUrl::new_tab(p.key_page()));
-                }
             });
+            ui.add_space(6.0);
+            if ui.add(Button::new(RichText::new(look.t("أين أجد المفتاح؟", "Where do I find a key?")).color(look.skin.accent).underline()).frame(false)).clicked() {
+                ui.ctx().open_url(egui::OpenUrl::new_tab(p.key_page()));
+            }
             if let Some(e) = &self.key_error {
                 ui.label(RichText::new(e.as_str()).color(Color32::from_rgb(0xc0, 0x39, 0x2b)));
             }
@@ -828,21 +883,15 @@ impl Panel {
     /// The panel in its main mode: the provider's own web chat under our bar. `parent` is the app window.
     /// The page is a native child, so everything we draw (bar, preview, note) sits above it, never over it.
     pub fn ui_web(&mut self, ui: &mut Ui, host: &mut dyn Host, lang: Lang, dark: bool, parent: Option<&crate::web::Parent>) -> Events {
-        let look = Look { lang, skin: Skin::of(self.provider, dark), provider: self.provider };
+        let look = Look { lang, skin: Skin::of(self.provider, dark), provider: self.provider, dark };
         let mut events = Events::default();
+        apply_skin(ui, &look);
         if !host.allowed() {
             self.web.hide();
             return self.ui(ui, host, lang, dark, false);
         }
         if self.api {
             self.web.hide();
-            let mut back = false;
-            Frame::NONE.fill(look.skin.bg).inner_margin(Margin::symmetric(10, 4)).show(ui, |ui| {
-                back = ui.add(Button::new(RichText::new(look.t("← المحادثة على موقع المزوّد", "← The provider's own chat")).color(look.skin.accent)).frame(false)).clicked();
-            });
-            if back {
-                self.api = false;
-            }
             return self.ui(ui, host, lang, dark, false);
         }
         let ctx = ui.ctx().clone();
@@ -851,7 +900,7 @@ impl Panel {
             ui.with_layout(look.column(), |ui| {
                 ui.allocate_ui_with_layout(vec2(ui.available_width(), 28.0), look.row(), |ui| {
                     let (g, _) = ui.allocate_exact_size(vec2(20.0, 20.0), Sense::hover());
-                    glyph(ui, g, look.skin.accent);
+                    glyph(ui, g, look.skin.accent, self.provider);
                     ui.label(RichText::new(self.provider.name()).size(17.0).strong().color(look.skin.ink));
                     ui.with_layout(look.end(), |ui| {
                         if close_button(ui, &look, look.skin.mute, 10.0).clicked() {
@@ -870,8 +919,11 @@ impl Panel {
                             act = Some(a);
                         }
                     }
+                });
+                ui.add_space(2.0);
+                ui.horizontal(|ui| {
                     for (label, a) in [(look.t("فتح في المتصفح", "Open in browser"), WebAct::Browser), (look.t("مفتاح API", "API key"), WebAct::Api)] {
-                        if ui.add(Button::new(RichText::new(label).size(11.0).color(look.skin.accent)).frame(false)).clicked() {
+                        if ui.add(Button::new(RichText::new(label).size(11.5).color(look.skin.ink))).clicked() {
                             act = Some(a);
                         }
                     }
@@ -916,6 +968,7 @@ impl Panel {
         // Whatever is left is the page.
         let free = ui.available_rect_before_wrap();
         ui.allocate_rect(free, Sense::hover());
+        ui.painter().rect_filled(free, 0.0, look.skin.bg);
         let ppp = ctx.pixels_per_point();
         let rect = [(free.min.x * ppp) as i32, (free.min.y * ppp) as i32, (free.width() * ppp) as i32, (free.height() * ppp) as i32];
         let shown = match parent {
@@ -989,7 +1042,9 @@ mod tests {
                 assert!(ratio(s.ink, s.bg) >= 4.5, "{p:?} dark={dark} ink");
                 assert!(ratio(s.bubble_ink, s.bubble) >= 4.5, "{p:?} dark={dark} bubble");
                 assert!(ratio(s.send_ink, s.send) >= 4.5, "{p:?} dark={dark} send");
-                assert!(ratio(s.mute, s.bg) >= 3.0, "{p:?} dark={dark} mute");
+                assert!(ratio(s.mute, s.bg) >= 4.5, "{p:?} dark={dark} mute");
+                assert!(ratio(s.accent, s.bg) >= 4.5, "{p:?} dark={dark} accent");
+                assert!(ratio(s.ink, s.card) >= 4.5, "{p:?} dark={dark} card");
             }
         }
     }

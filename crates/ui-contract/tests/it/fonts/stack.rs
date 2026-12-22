@@ -375,7 +375,7 @@ fn a_variable_waraq_arabic_face_draws_semibold_in_the_semibold_family() {
         let chain = stack.chain(family);
         let name = chain.iter().find(|name| name.starts_with("Noto Sans Arabic")).unwrap_or_else(|| panic!("an Arabic face in {chain:?}"));
         let data = definitions.font_data.get(name).expect("the face's data");
-        data.tweak.coords.as_ref().iter().any(|(tag, value)| tag.as_ref() == b"wght" && (*value - 600.0).abs() < 0.5)
+        data.tweak.coords.as_ref().iter().any(|(tag, value)| *tag == egui::epaint::text::Tag::new(b"wght") && (*value - 600.0).abs() < 0.5)
     };
     assert!(weighted(&FontRef::named(waraq_ui::fonts::SEMIBOLD)), "the semibold family sets the Arabic face to 600");
     assert!(!weighted(&FontRef::proportional()), "the proportional family keeps it regular");

@@ -358,8 +358,11 @@ fn show_tip(call: TipCall<'_>) {
         return;
     }
     let at_pointer = at_pointer || spec.is_some_and(|spec| spec.at == TooltipAt::Pointer);
+    let beside = !at_pointer && spec.is_some_and(|spec| spec.at == TooltipAt::Beside);
     let place = if at_pointer {
         Place::anchored(Anchor::Pointer, Side::Below, Align::Start)
+    } else if beside {
+        Place::anchored(Anchor::Rect(rect), Side::End, Align::Start)
     } else {
         Place::anchored(Anchor::Rect(rect), Side::Below, Align::Start)
     };

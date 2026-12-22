@@ -318,6 +318,8 @@ pub enum TooltipAt {
     Control,
     /// At the pointer.
     Pointer,
+    /// After the control in reading order, level with its top: it never covers what sits under the control.
+    Beside,
 }
 
 /// When a tooltip appears.

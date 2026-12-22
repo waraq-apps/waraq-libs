@@ -6,7 +6,7 @@ use waraq_behavior::{DisplayOrder, IconId, ItemSource, Selection};
 
 use super::MenuItem;
 use super::item::close_on_pick;
-use crate::contract::{ActivateOn, Bind, CollectionEvent, Props as _, SelectMode, Show as _, ShowCollection as _};
+use crate::contract::{ActivateOn, Bind, CollectionEvent, Props as _, SelectMode, Show as _, ShowCollection as _, TooltipAt, TooltipSpec};
 use crate::display::{Divider, Picture};
 use crate::list::{ThumbAspect, ThumbPoints, ThumbSize};
 use crate::primitives::ContentPainterCx;
@@ -211,7 +211,7 @@ impl<'a> MenuGallery<'a> {
                         let picture =
                             Picture::painter(Label::default(), aspect, move |cx: &ContentPainterCx<'_>, rect: Rect| paint(cx, rect));
                         let tile = Tile::new(entry.label.clone()).picture(aspect, picture);
-                        if tips { tile.tooltip(entry.label.clone()) } else { tile }
+                        if tips { tile.tooltip(TooltipSpec::new(entry.label.clone()).at(TooltipAt::Beside)) } else { tile }
                     }
                     None => Tile::new(Label::default()),
                 }))

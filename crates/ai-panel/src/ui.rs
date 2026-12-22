@@ -602,11 +602,10 @@ impl Panel {
             // replaces it once the key works.
             self.model_choice(ui, look, host);
             ui.add_space(4.0);
-            let align = if look.lang == Lang::Ar { Align::Max } else { Align::Min };
             let edit = TextEdit::singleline(&mut self.key_input)
                 .password(true)
                 .desired_width(f32::INFINITY)
-                .align(align)
+                .align(look.align())
                 .margin(Margin::symmetric(8, 6))
                 .hint_text(look.t("مفتاح API", "API key"));
             let response = ui.add(edit);

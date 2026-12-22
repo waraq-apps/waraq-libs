@@ -356,3 +356,27 @@ fn the_default_inter_faces_keep_their_truetype_hinting() {
         assert!(pen.0 > 0, "{name} .notdef (glyph 0) should have a non-empty outline");
     }
 }
+
+/// A variable waraq-fonts Arabic face labelled "Regular" draws at 600 in the semibold family, as the app's own variable
+/// faces do, and at its default weight in the proportional family: an Arabic UI's headings are bold.
+#[trial]
+fn a_variable_waraq_arabic_face_draws_semibold_in_the_semibold_family() {
+    const ARABIC_FACE: EmbeddedFace =
+        EmbeddedFace { family: "Noto Sans Arabic", style: "Regular", scripts: &["Arab"], bytes: ARABIC, index: 0, role: None };
+    let stack = UiFonts::new(&I18nScripts)
+        .app_face("ui", FontData::from_static(NOTO_SANS), &[FontRef::proportional()])
+        .waraq_faces(&[ARABIC_FACE])
+        .languages(&["en", "ar"])
+        .ui_language("ar")
+        .system_fonts(SystemFonts::Off)
+        .stack();
+    let definitions = stack.flat_definitions();
+    let weighted = |family: &FontRef| {
+        let chain = stack.chain(family);
+        let name = chain.iter().find(|name| name.starts_with("Noto Sans Arabic")).unwrap_or_else(|| panic!("an Arabic face in {chain:?}"));
+        let data = definitions.font_data.get(name).expect("the face's data");
+        data.tweak.coords.as_ref().iter().any(|(tag, value)| tag.as_ref() == b"wght" && (*value - 600.0).abs() < 0.5)
+    };
+    assert!(weighted(&FontRef::named(waraq_ui::fonts::SEMIBOLD)), "the semibold family sets the Arabic face to 600");
+    assert!(!weighted(&FontRef::proportional()), "the proportional family keeps it regular");
+}

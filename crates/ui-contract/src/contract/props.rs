@@ -318,7 +318,8 @@ pub enum TooltipAt {
     Control,
     /// At the pointer.
     Pointer,
-    /// After the control in reading order, level with its top: it never covers what sits under the control.
+    /// After the control in reading order, level with its top: it never covers what sits under the control. Inside a
+    /// menu or panel it opens past the layer's edge, so it covers no neighbouring tile either.
     Beside,
 }
 

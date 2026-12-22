@@ -362,7 +362,13 @@ fn show_tip(call: TipCall<'_>) {
     let place = if at_pointer {
         Place::anchored(Anchor::Pointer, Side::Below, Align::Start)
     } else if beside {
-        Place::anchored(Anchor::Rect(rect), Side::End, Align::Start)
+        // After the whole layer the control sits in (a menu), level with the control's top: a tile in the middle of a
+        // row must not have its neighbours covered.
+        let row = areas::layer_rect(ctx, rect_layer.id).map_or(rect, |area| {
+            let area = areas::layer_to_screen(ctx, rect_layer).inverse() * area;
+            Rect::from_x_y_ranges(area.x_range().union(rect.x_range()), rect.y_range())
+        });
+        Place::anchored(Anchor::Rect(row), Side::End, Align::Start)
     } else {
         Place::anchored(Anchor::Rect(rect), Side::Below, Align::Start)
     };

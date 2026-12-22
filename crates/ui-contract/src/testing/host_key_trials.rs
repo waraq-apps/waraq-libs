@@ -2198,6 +2198,39 @@ fn a_bound_alt_chord_s_text_leaves_the_press_to_its_command() {
     assert_eq!(alt_while_typing(Key::F7, None), vec![SEARCH.to_owned()], "Alt+F7 fires from the text field");
 }
 
+/// A word processor's page: the app's own egui canvas, a document editor (it types text, keeps Tab) under the
+/// `PlainKeysWait` rule, with `text.insertTab` on Mod+Tab (Word types a tab in a table cell with Ctrl+Tab). The binding
+/// fires from the page, on both Ctrl and Command, and the page types no tab of its own.
+#[trial]
+fn a_keymap_binding_on_ctrl_tab_fires_from_a_document_editor_canvas_that_keeps_tab() {
+    const INSERT_TAB: &str = "hostKeyTrial.insertTab";
+    for mods in [Modifiers::CTRL, Modifiers::COMMAND] {
+        let canvas = named_id("host canvas");
+        let reached = Rc::new(Cell::new(false));
+        let seen = Rc::clone(&reached);
+        let mut show = move |ui: &mut Ui| {
+            seen.set(seen.get() || key_reached(ui.ctx(), Key::Tab));
+            fixture::host_button(ui, canvas, Rect::from_min_size(Pos2::new(220.0, 300.0), egui::vec2(80.0, 30.0)));
+            host_canvas(ui.ctx(), canvas, KeyUse::of(Input::Text).with_keep(KeepKeys::Tab));
+        };
+        let Ok(binding) = Binding::parse("Mod+Tab") else { panic!("the trial's chord does not parse") };
+        let catalog = AppCatalog::new(vec![CommandDef::new(INSERT_TAB, "Insert tab", Scope::app()).with_default(binding)], 1)
+            .expect("the trial's catalog is taken")
+            .typing_rule(TypingRule::PlainKeysWait);
+        let mut frames = Frames::new();
+        frames.commands(CommandInput::new().catalog(catalog));
+        frames.idle(2, &mut show);
+        request(&frames.ctx, FocusTarget::Id(canvas));
+        frames.idle(2, &mut show);
+        assert_eq!(egui_focused(&frames.ctx), Some(canvas), "the page has the keyboard");
+        take_output(&frames.ctx);
+        frames.frame(vec![key_press(Key::Tab, mods), key_release(Key::Tab, mods)], &mut show);
+        frames.frame(Vec::new(), &mut show);
+        let fired: Vec<String> = take_output(&frames.ctx).fired.into_iter().map(|fired| fired.command.id).collect();
+        assert_eq!(fired, [INSERT_TAB], "{mods:?}+Tab runs the app's insert-tab command from the page");
+    }
+}
+
 /// The app command on Alt+Shift+- in the disabled-chord trial: a word processor's Collapse, which works in Outline
 /// view only.
 const COLLAPSE: &str = "hostKeyTrial.collapse";

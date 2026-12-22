@@ -2204,7 +2204,9 @@ fn a_bound_alt_chord_s_text_leaves_the_press_to_its_command() {
 #[trial]
 fn a_keymap_binding_on_ctrl_tab_fires_from_a_document_editor_canvas_that_keeps_tab() {
     const INSERT_TAB: &str = "hostKeyTrial.insertTab";
-    for mods in [Modifiers::CTRL, Modifiers::COMMAND] {
+    // The third is what Windows sends: Ctrl, with egui's `command` mirror set.
+    let windows = Modifiers { ctrl: true, command: true, ..Modifiers::NONE };
+    for mods in [Modifiers::CTRL, Modifiers::COMMAND, windows] {
         let canvas = named_id("host canvas");
         let reached = Rc::new(Cell::new(false));
         let seen = Rc::clone(&reached);

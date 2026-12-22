@@ -380,3 +380,32 @@ fn a_variable_waraq_arabic_face_draws_semibold_in_the_semibold_family() {
     assert!(weighted(&FontRef::named(waraq_ui::fonts::SEMIBOLD)), "the semibold family sets the Arabic face to 600");
     assert!(!weighted(&FontRef::proportional()), "the proportional family keeps it regular");
 }
+
+/// The same stack installed in a context: Arabic text laid out in the semibold family is wider than in the proportional
+/// family, so the galley draws with the 600 instance rather than the regular one.
+#[trial]
+fn arabic_text_in_the_semibold_family_lays_out_at_600() {
+    const ARABIC_FACE: EmbeddedFace =
+        EmbeddedFace { family: "Noto Sans Arabic", style: "Regular", scripts: &["Arab"], bytes: ARABIC, index: 0, role: None };
+    let mut frames = waraq_ui::testing::Frames::new();
+    UiFonts::new(&I18nScripts)
+        .app_face("ui", FontData::from_static(NOTO_SANS), &[FontRef::proportional()])
+        .waraq_faces(&[ARABIC_FACE])
+        .languages(&["en", "ar"])
+        .ui_language("ar")
+        .system_fonts(SystemFonts::Off)
+        .install(&frames.ctx);
+    let widths = std::cell::Cell::new((0.0_f32, 0.0_f32));
+    for _ in 0..4 {
+        frames.frame(vec![], |ui| {
+            let text = "\u{62f}\u{62e}\u{648}\u{644}".repeat(6);
+            let width = |family: egui::FontFamily| {
+                ui.painter().layout_no_wrap(text.clone(), egui::FontId::new(20.0, family), egui::Color32::WHITE).size().x
+            };
+            widths.set((width(egui::FontFamily::Proportional), width(egui::FontFamily::Name(waraq_ui::fonts::SEMIBOLD.into()))));
+        });
+    }
+    let (regular, semibold) = widths.get();
+    assert!(regular > 1.0 && semibold > 1.0, "both layouts draw: {regular} {semibold}");
+    assert!((semibold - regular).abs() > 0.5, "the semibold galley is set at another weight: {regular} vs {semibold}");
+}

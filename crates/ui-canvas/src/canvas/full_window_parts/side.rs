@@ -9,8 +9,8 @@ use crate::layout_components::Row;
 use crate::runtime::focus::FocusPolicy;
 use crate::sections::{HeaderStrength, TitleRow};
 use crate::style::{ComponentStyle, StyleCx, SurfaceKind};
-use waraq_behavior::{Metrics, Sense};
 use egui::{Response, Ui};
+use waraq_behavior::{Metrics, Sense};
 
 type LeadingFn<'a> = Box<dyn FnMut(&mut Ui) + 'a>;
 

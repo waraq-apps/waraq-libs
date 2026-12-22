@@ -6,13 +6,13 @@ use crate::runtime::egui::repaint::{self, JobLive, JobWake};
 use crate::runtime::env::Env;
 use crate::runtime::frame;
 use crate::runtime::memory::{self, MemoryStage};
-use waraq_host::Jobs;
-use waraq_host::queue::{Cancel, JobQueue, Priority, QueueOptions};
 use egui::{Context, Id, IdMap, ViewportId};
 use std::any::TypeId;
 use std::sync::atomic::{AtomicU32, Ordering};
 use std::sync::{Arc, Mutex, PoisonError};
 use std::time::Duration;
+use waraq_host::Jobs;
+use waraq_host::queue::{Cancel, JobQueue, Priority, QueueOptions};
 
 /// A result that may not have arrived.
 #[derive(Clone, Debug, PartialEq)]

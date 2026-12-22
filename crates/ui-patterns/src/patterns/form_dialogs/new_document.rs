@@ -29,9 +29,9 @@ use crate::style::SurfaceKind;
 use waraq_behavior::{ColumnWidth, PixelSize};
 
 use crate::primitives::{ContentPainterCx, TextureKey, ThumbSource, Thumbnails};
-use waraq_theme::Srgba;
 use egui::{Context, Rect, Response, Ui};
 use std::cell::RefCell;
+use waraq_theme::Srgba;
 
 pub use cards::PresetCardLook;
 use cards::{Left, TabId};

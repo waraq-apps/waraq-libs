@@ -6,6 +6,7 @@
 #[cfg(feature = "suite")]
 pub(crate) mod stories;
 
+use egui::{Color32, ColorImage, Context, Ui};
 use waraq_ui::choice::{Checkbox, Radio, RadioGroup};
 use waraq_ui::contract::{Bind, FieldLayout, LabelKind, Props as _, Show as _, ShowContainer as _, SideLabel};
 use waraq_ui::dialog::{DialogId, DialogResult, DialogStack, StackDialog, dialog_id};
@@ -15,7 +16,6 @@ use waraq_ui::list::{ListWords, ThumbSize};
 use waraq_ui::patterns::form_dialogs::FormDialog;
 use waraq_ui::runtime::env::Env;
 use waraq_ui::sections::GroupBox;
-use egui::{Color32, ColorImage, Context, Ui};
 
 use super::thumbs::ThumbContents;
 

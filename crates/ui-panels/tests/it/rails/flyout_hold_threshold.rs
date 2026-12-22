@@ -1,5 +1,6 @@
 //! Tool slots use their measured hold deadline; other popup holds retain the shared deadline.
 
+use egui::{Event, Rect};
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{Role, Show as _, ShowContainer as _, Trigger};
 use waraq_ui::menu::{Menu, MenuItem};
@@ -8,7 +9,6 @@ use waraq_ui::runtime::commands::{CommandRef, EditCommands};
 use waraq_ui::runtime::frame::take_output;
 use waraq_ui::testing::pointer::{moved, press, release, secondary};
 use waraq_ui::testing::{Frames, trial};
-use egui::{Event, Rect};
 
 use super::{REDO, UNDO, tools};
 

@@ -5,8 +5,8 @@
 //! from FilmWaraq's `filmwaraq_project::transcript` (`Word`, `Speaker`, `Transcript`), without the
 //! FilmWaraq-only lookups.
 
-use waraq_time::{Tick, TimeRange};
 use serde::{Deserialize, Serialize};
+use waraq_time::{Tick, TimeRange};
 
 /// One transcribed word.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]

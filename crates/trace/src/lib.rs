@@ -67,8 +67,8 @@ mod subpixel;
 
 use std::sync::atomic::{AtomicUsize, Ordering};
 
-use waraq_geom::PathData;
 use serde::{Deserialize, Serialize};
+use waraq_geom::PathData;
 
 pub use contour::{Component, Loop, trace_mask};
 pub use gradient::TracedGradient;

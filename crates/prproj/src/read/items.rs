@@ -7,10 +7,10 @@ use super::markers::MasterMarkers;
 use super::xml::{child, child_text};
 use super::{ProjectEntry, SourceBin, SubclipRange, SyntheticMedia, error, media_path, reference, referred, spend, synthetic_code, warning};
 use crate::Result;
-use waraq_timeline::report::Report;
-use waraq_timeline::time::Tick;
 use roxmltree::{Node, NodeId};
 use std::collections::{BTreeMap, HashSet};
+use waraq_timeline::report::Report;
+use waraq_timeline::time::Tick;
 
 const MAX_ENTRIES: usize = 100_000;
 const MAX_DEPTH: usize = 64;

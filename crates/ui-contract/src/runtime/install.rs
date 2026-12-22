@@ -5,12 +5,12 @@ use crate::runtime::env::{self, SystemReader, system};
 use crate::runtime::pen::PenSource;
 use crate::runtime::{commands, frame, pen, windows};
 use crate::style::{DuplicateStyle, StyleReplacements};
+use egui::Context;
 use waraq_host::Jobs;
 use waraq_host::target::ShellInfo;
 use waraq_window::policy::Decision;
 use waraq_window::restore::Store;
 use waraq_window::system::WindowSystem;
-use egui::Context;
 
 use std::sync::{Arc, Mutex};
 

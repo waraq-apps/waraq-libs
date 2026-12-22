@@ -3,12 +3,12 @@
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
+use egui::{Event, Rect, pos2, vec2};
 use waraq_review::ui::{CommentComposer, ComposerClose, ComposerDraft, NOTE_POPUP_LIMITS, NoteDrafts, NotePopup, NotePopupMessage};
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::Show as _;
 use waraq_ui::contract::overlay::PlacementKind;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Event, Rect, pos2, vec2};
 
 /// How far a measured rect may sit from the expected one.
 const SLACK: f32 = 1.5;

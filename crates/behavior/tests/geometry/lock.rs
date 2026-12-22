@@ -1,7 +1,7 @@
 //! The ⇧ rules for a drag from a fixed point.
 
-use waraq_behavior::geometry::{axis_or_diagonal, polygon_step, turn_to_45};
 use kurbo::{Point, Vec2};
+use waraq_behavior::geometry::{axis_or_diagonal, polygon_step, turn_to_45};
 
 #[test]
 fn shift_turns_a_point_onto_the_nearest_45_degree_ray_keeping_its_distance() {

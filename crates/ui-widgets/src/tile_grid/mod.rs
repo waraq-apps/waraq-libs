@@ -14,10 +14,10 @@ pub(crate) mod tile;
 mod words;
 
 use crate::runtime::env::Label;
+use std::sync::Arc;
 use waraq_behavior::IconId;
 use waraq_theme::Variant;
 use waraq_theme::variant::{Emphasis, Tone};
-use std::sync::Arc;
 
 pub use fit::fit_columns;
 pub use grid::{ColumnRule, GridEvent, GridZoom, GroupHeads, RatingKeys, TileGrid, TileGridOutput, TileGridStyle};

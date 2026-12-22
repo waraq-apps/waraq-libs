@@ -1,5 +1,6 @@
 //! The effect list on the dialog's left.
 
+use egui::Ui;
 use waraq_behavior::{ColumnKey, ColumnWidth, DisplayOrder, IconId, ItemSource, Selection, SelectionChange};
 use waraq_ui::contract::{
     ActivateOn, Bind, BodyCx, CollectionEvent, ColumnSpec, CommandSet, Commands as _, Props as _, Remember as _, SelectMode, ShowCollection as _,
@@ -8,7 +9,6 @@ use waraq_ui::contract::{
 use waraq_ui::list::{List, ListRow, RowEvent, RowInk, ToggleCell, ToggleState, TrailingFace, TrailingPart};
 use waraq_ui::primitives::IconSpec;
 use waraq_ui::runtime::env::{Label, Units};
-use egui::Ui;
 
 use super::labels::LayerStyleWords;
 use crate::layer_style::{EffectId, EffectKind, EffectSpec, LayerStyleDraft, LayerStylePage};

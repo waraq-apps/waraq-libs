@@ -4,6 +4,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::rc::Rc;
 use std::sync::Arc;
 
+use egui::{AsIdSalt, IdSalt, Response, Ui};
 use waraq_cms::convert::CmykConverter;
 use waraq_i18n::Format;
 use waraq_theme::Srgba;
@@ -18,7 +19,6 @@ use waraq_ui::patterns::presets::{
 };
 use waraq_ui::primitives::IconSpec;
 use waraq_ui::runtime::env::{Count, Env};
-use egui::{AsIdSalt, IdSalt, Response, Ui};
 
 use super::library::{HostThumb, RowIndex, find_swatch, keep_live, panel_source};
 use super::menu::event_edits;

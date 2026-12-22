@@ -12,9 +12,9 @@ use crate::runtime::env::Env;
 use crate::runtime::layout_memory;
 use crate::runtime::memory::sub;
 use crate::style::UiTokens;
-use waraq_behavior::layout_memory::measure_tolerance;
 use egui::{Context, Id, Rect, Ui, Vec2};
 use std::sync::Arc;
+use waraq_behavior::layout_memory::measure_tolerance;
 
 /// The inputs a body's measuring run measures under, the content version of the memoized view it runs in among them
 /// (`EnvFacts::view`). A later pass offering the same takes the body's kept transcript (`layout_memory::kept_serves`);

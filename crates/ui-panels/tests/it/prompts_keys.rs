@@ -1,9 +1,9 @@
 //! `StandardPrompt::answer_key`: an app keeps the key its scripts give one footer button.
 
-use waraq_ui::dialog::{DialogHost, PromptChoice, PromptKind, StandardPrompt};
-use waraq_ui::testing::{Fixture, trial};
 use std::cell::RefCell;
 use std::rc::Rc;
+use waraq_ui::dialog::{DialogHost, PromptChoice, PromptKind, StandardPrompt};
+use waraq_ui::testing::{Fixture, trial};
 
 /// The key scripts press a prompt's answer by: a renamed Proceed must carry the new key alone, and Cancel its own.
 #[trial]

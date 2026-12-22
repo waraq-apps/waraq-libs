@@ -1,12 +1,12 @@
 //! Maps the list's events to the panel's events.
 
+use egui::Ui;
+use std::sync::Arc;
 use waraq_behavior::{ColumnKey, DropOperation, EditEvent, Mixed, SelectionChange};
 use waraq_keymap::Mods;
 use waraq_ui::contract::{CollectionEvent, ContextMenuRequest, OpenChange, request_rename};
 use waraq_ui::list::{ListRow, RowEvent, ThumbTarget, TrailingPart};
 use waraq_ui::runtime::env::Label;
-use egui::Ui;
-use std::sync::Arc;
 
 use super::super::Session;
 use super::super::context::PanelContext;

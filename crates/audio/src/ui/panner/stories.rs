@@ -1,10 +1,10 @@
 //! Story of the surround panner.
 
 use super::SurroundPanner;
+use egui::Ui;
 use waraq_behavior::Mixed;
 use waraq_ui::testing::{Drive, Grip, StoryData, StoryOutput, story};
 use waraq_ui::value_drag::PointPicker;
-use egui::Ui;
 
 #[story(SurroundPanner<'static>, covers = [], drive = Drive::DragChild(Grip::new(PointPicker::WELL)))]
 fn surround_panner(ui: &mut Ui, data: &mut StoryData) -> StoryOutput {

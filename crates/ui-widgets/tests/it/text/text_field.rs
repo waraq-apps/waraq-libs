@@ -2,14 +2,14 @@
 //! room and scrolls its text inside; a bound caret goes both ways; the wheel over a focused field or check box scrolls
 //! the form around it, and a focused number field or range still takes it.
 
+use egui::{Id, Key, Modifiers, Rect, Ui, Vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::PartKey;
 use waraq_ui::contract::{Bind, Props as _, Scroll, Show as _, ShowContainer as _, Sizing};
 use waraq_ui::layout_components::Stack;
 use waraq_ui::testing::{Fixture, pointer, trial};
 use waraq_ui::text::{NumberField, TextField};
-use egui::{Id, Key, Modifiers, Rect, Ui, Vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 const CLEAR: PartKey = PartKey::new("clear");
 
@@ -272,8 +272,8 @@ fn changing_a_multiline_edit_target_retires_its_draft_without_moving_focus() {
 /// Switching a running proposal to a mixed target retires its draft, history and composition before the editor returns.
 #[trial]
 fn a_text_target_switch_that_removes_the_editor_clears_its_state() {
-    use waraq_behavior::{Mixed, PlainText};
     use egui::{Event, ImeEvent};
+    use waraq_behavior::{Mixed, PlainText};
 
     for composing in [false, true] {
         let phase = Rc::new(Cell::new(0));

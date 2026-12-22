@@ -1,10 +1,10 @@
 //! Stories of the LUT picker.
 
 use super::{LutChoice, LutPicker};
+use egui::{Key, Modifiers, Ui};
 use waraq_ui::contract::{Props as _, Role, Show as _, Validity};
 use waraq_ui::runtime::env::Message;
 use waraq_ui::testing::{Drive, Fixture, StoryData, StoryOutput, story};
-use egui::{Key, Modifiers, Ui};
 
 /// Opens the select and takes the row after the first with the keys.
 fn pick_second(fixture: &mut Fixture) {

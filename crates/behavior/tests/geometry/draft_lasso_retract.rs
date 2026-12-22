@@ -1,8 +1,8 @@
 //! The Lasso's retract between ⌥ clicks: clicked corners go, newest first; the freehand part stays.
 
+use kurbo::Point;
 use waraq_behavior::geometry::{DraftEvent, DraftKind, DraftPoint, DraftReach, OutlineDraft};
 use waraq_keymap::Mods;
-use kurbo::Point;
 
 const REACH: DraftReach = DraftReach::new(8.0, 3.0);
 

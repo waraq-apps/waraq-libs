@@ -10,9 +10,9 @@ use crate::contract::{
 use crate::primitives::IconSpec;
 use crate::runtime::env::{Label, ShellEntry};
 use crate::style::{ComponentStyle, IconLook, Ink, StyleCx, SurfaceKind};
+use egui::{Pos2, Rect, Response, Vec2, pos2, vec2};
 use waraq_behavior::{CursorIcon, CursorPriority, IconId, Metrics, PressPhase, Sense};
 use waraq_theme::Stateful;
-use egui::{Pos2, Rect, Response, Vec2, pos2, vec2};
 
 /// Where the options bar sits: docked at the top or the bottom, or floating with its top-left corner `at`, relative to
 /// the body. A non-finite `at` counts as unset. Floating keeps the edge; docking keeps `at`.

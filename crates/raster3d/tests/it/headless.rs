@@ -33,8 +33,8 @@
 
 mod scene;
 
-use waraq_raster3d::Scene;
 use scene::{IMAGE_HASH, Render, SHADOW_HASH, f32_bytes, fnv, hashes, image_bytes, render, to_u8};
+use waraq_raster3d::Scene;
 
 /// A hash of every bit of a render, for comparing two renders on one target.
 fn exact_hash((shadows, pixels, depth): &Render) -> u64 {

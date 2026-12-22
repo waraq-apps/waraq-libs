@@ -11,13 +11,13 @@
 #[cfg(feature = "suite")]
 pub(crate) mod stories;
 
+use egui::{Rect, Ui};
 use waraq_host::target::Os;
 use waraq_i18n::Words;
 use waraq_keymap::Platform;
 use waraq_ui::contract::{MemoProps, MemoView, Show as _, Tracked};
 use waraq_ui::menu::{MenuBar as Bar, MenuHelp, MenuTitle};
 use waraq_ui::runtime::env::{Env, Label};
-use egui::{Rect, Ui};
 
 use crate::context::Rows;
 use crate::layout::{Target, node_commands};

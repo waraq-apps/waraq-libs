@@ -1,5 +1,7 @@
 //! The Color panel in an open dock flyout, which measures its group and then shows it in the same pass.
 
+use egui::{Pos2, Ui, Vec2};
+use std::sync::Arc;
 use waraq_behavior::dock::{Column, DockEdge, Group, Layout, Node, Workspace};
 use waraq_color_ui::ui::{ColorPanel, ColorPanelLayout, ColorPanelMode, ColorPanelShown, ColorPanelState, PairWell, Well};
 use waraq_theme::Srgba;
@@ -8,8 +10,6 @@ use waraq_ui::docking::{DockConfig, DockPanels, PanelSpec, PanelSpecs};
 use waraq_ui::patterns::dock::DockArea;
 use waraq_ui::testing::pointer::moved;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Pos2, Ui, Vec2};
-use std::sync::Arc;
 
 const PANEL: usize = 0;
 const FILL: Srgba = Srgba::rgb(0.5, 0.8, 0.3);

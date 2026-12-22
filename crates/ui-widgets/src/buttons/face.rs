@@ -8,12 +8,12 @@ use crate::primitives::{HAlign, IconSpec, TextLayout, TextRun, Wrap};
 use crate::style::{
     ComponentStyle as _, FocusLook, GlyphRole, IconLook, StyleColor, StyleCx, SurfaceKind, SurfaceLook, TextLook, TypeRole, UiTokens, VariantParts,
 };
+use egui::{Rect, Vec2, pos2};
 use waraq_behavior::{Flow, Insets, Metrics, Proposal};
 use waraq_theme::{
     Stateful, States, Variant,
     variant::{Emphasis, Tone},
 };
-use egui::{Rect, Vec2, pos2};
 
 /// The parts of a button's look that the face paints besides its text and icon looks.
 #[derive(Clone, Debug, PartialEq)]

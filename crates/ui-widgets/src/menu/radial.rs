@@ -21,12 +21,12 @@ use crate::primitives::{HAlign, IconSpec, PaintShape, StrokeWidth, TextRun};
 use crate::runtime::focus::{ActivateKeys, FocusShape, KeepKeys, KeyUse};
 use crate::runtime::overlay::CloseReason;
 use crate::style::{ComponentStyle, FocusLook, StyleColor, StyleCx};
-use waraq_behavior::{HitShape, IconId, Metrics, NavMove, PartKey, PartRef, PressPhase, Sense};
-use waraq_keymap::{Chord, Key, Mods};
-use waraq_theme::{Stateful, States};
 use egui::{Align2, Pos2, Rect, Response, Vec2, vec2};
 use std::f32::consts::{PI, TAU};
 use std::sync::Arc;
+use waraq_behavior::{HitShape, IconId, Metrics, NavMove, PartKey, PartRef, PressPhase, Sense};
+use waraq_keymap::{Chord, Key, Mods};
+use waraq_theme::{Stateful, States};
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

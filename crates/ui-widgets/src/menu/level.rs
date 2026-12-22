@@ -3,11 +3,11 @@
 use super::popup::MenuStep;
 use crate::contract::{Component, Cx, Remember as _};
 use crate::runtime::env::{AppValues, EnvValue};
+use egui::{Id, IdMap, Pos2, Rect, pos2};
+use std::sync::{Arc, Mutex, PoisonError};
 use waraq_behavior::NavMove;
 use waraq_i18n::Folder;
 use waraq_keymap::mnemonic;
-use egui::{Id, IdMap, Pos2, Rect, pos2};
-use std::sync::{Arc, Mutex, PoisonError};
 
 /// Whether the pointer at `now`, having come from `from`, heads for `submenu`: it lies inside the triangle from
 /// `from` to the submenu's edge nearer to it.

@@ -3,6 +3,7 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
+use egui::{Key, Modifiers, Rect, vec2};
 use waraq_behavior::EditEvent;
 use waraq_layers::ui::mock::FakeLayers;
 use waraq_layers::ui::rows::{BlendRows, LayerPropertyEdit};
@@ -11,7 +12,6 @@ use waraq_ui::contract::Role;
 use waraq_ui::contract::tooltip::DELAY;
 use waraq_ui::testing::pointer::moved;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Key, Modifiers, Rect, vec2};
 
 /// The rect of the run whose text starts with `start`, if the last frame painted one.
 fn run(fixture: &Fixture, start: &str) -> Option<Rect> {

@@ -494,8 +494,8 @@ mod tests {
     use super::{ANIMATIONS_KEY, Answers, GNOME, KDE, KDE_MOTION_KEY, MOTION_KEY, STANDARD, decode, decode_motion};
     use crate::appearance::is_gnome_session;
     use crate::appearance::{Theme, Watcher};
-    use waraq_testkit::deadline::with_deadline;
     use std::time::Duration;
+    use waraq_testkit::deadline::with_deadline;
     // A hang guard only: each wait under it ends at a message the worker sends, so a run that works
     // never reaches the limit.
     const HANG_GUARD: Duration = Duration::from_secs(60);

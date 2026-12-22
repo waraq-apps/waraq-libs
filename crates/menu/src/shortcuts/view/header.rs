@@ -1,6 +1,7 @@
 //! The header: Show (a select, or tabs with `Options::area_tabs`), Filter, Search with Search by key, the
 //! keyboard pane's toggle, and Hold Shortcuts when the app gives its hold setting.
 
+use egui::Ui;
 use waraq_ui::buttons::{IconButton, ToggleButton};
 use waraq_ui::choice::{Checkbox, Switch};
 use waraq_ui::contract::{Bind, BodyCx, Entry, Props as _, Show as _, ShowContainer as _, Sizing, clicked};
@@ -10,7 +11,6 @@ use waraq_ui::layout_components::Row;
 use waraq_ui::pickers::Select;
 use waraq_ui::primitives::IconSpec;
 use waraq_ui::text::{NumberField, TextField};
-use egui::Ui;
 
 use crate::shortcuts::recorder::ChordRecorder;
 use crate::shortcuts::rows::{AreaId, Filter};

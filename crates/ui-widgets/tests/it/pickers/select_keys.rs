@@ -1,10 +1,10 @@
 //! A Select's option rows follow the one entry-key rule menu rows follow: a whole key names the row as it is, and an
 //! entry key sits under the select's own key.
 
+use egui::{Key, Modifiers};
 use waraq_ui::contract::{Bind, Entry, Props as _, Role, Show as _};
 use waraq_ui::pickers::Select;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Key, Modifiers};
 
 /// Scripts and tests pick an option by its key, so an option with a whole key must carry exactly that key and its
 /// sibling with an entry key must stay under the select.

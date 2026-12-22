@@ -2,8 +2,8 @@
 use crate::contract::{Common, Component, Cx, InBar, InMenu, MeasureCx, PaintUi, Role};
 use crate::primitives::RuleKind;
 use crate::style::{ComponentStyle, RuleWidth, StyleCx};
-use waraq_behavior::{Metrics, Sense};
 use egui::{Response, Vec2};
+use waraq_behavior::{Metrics, Sense};
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

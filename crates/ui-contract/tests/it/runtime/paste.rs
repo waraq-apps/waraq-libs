@@ -1,11 +1,11 @@
 //! A paste the platform delivers as a clipboard event while no focused component lists Paste fires the app's Paste
 //! command with the event's content, so the app pastes what the event held in the pass that runs the command.
 
+use egui::{Event, Ui};
 use waraq_ui::contract::Tracked;
 use waraq_ui::runtime::commands::{CommandInput, CommandRef, CommandSet as _, CommandState, CommandStates, EditCommands};
 use waraq_ui::runtime::frame::take_output;
 use waraq_ui::testing::{Frames, trial};
-use egui::{Event, Ui};
 
 #[trial]
 fn requested_paste_keeps_its_point_until_clipboard_delivery() {

@@ -6,6 +6,7 @@
 use std::hash::{Hash as _, Hasher as _};
 use std::sync::{Arc, OnceLock};
 
+use egui::{ColorImage, Context, Ui};
 use waraq_theme::variant::{Emphasis, Tone, Variant};
 use waraq_theme::{AccentSeeds, Rgba};
 use waraq_ui::buttons::Link;
@@ -20,7 +21,6 @@ use waraq_ui::runtime::focus::Initial;
 use waraq_ui::runtime::words::CommonWords;
 use waraq_ui::sections::{DialogRole, FooterButton};
 use waraq_ui::style::TypeRole;
-use egui::{ColorImage, Context, Ui};
 
 use crate::app::App;
 use crate::release::{Release, safe_web_link};

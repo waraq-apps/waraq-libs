@@ -24,11 +24,11 @@ use crate::runtime::words::CommonWords;
 use crate::sections::GroupBox;
 use crate::style::TypeRole;
 use crate::text::TextField;
-use waraq_behavior::dock::{WorkspaceDeletes, WorkspaceError, WorkspaceKeeps, WorkspaceSet};
-use waraq_theme::variant::Tone;
 use egui::{Response, Ui};
 use std::hash::Hash;
 use std::sync::Arc;
+use waraq_behavior::dock::{WorkspaceDeletes, WorkspaceError, WorkspaceKeeps, WorkspaceSet};
+use waraq_theme::variant::Tone;
 
 /// What New Workspace answers: the name to pass to `WorkspaceSet::save` and what the workspace captures.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]

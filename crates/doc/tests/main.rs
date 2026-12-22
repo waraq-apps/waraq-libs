@@ -6,5 +6,5 @@ mod envelopes;
 mod formats;
 mod hostile;
 mod icc;
-mod pwaraq_document;
 mod pixels;
+mod pwaraq_document;

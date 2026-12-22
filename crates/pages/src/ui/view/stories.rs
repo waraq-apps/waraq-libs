@@ -4,6 +4,7 @@ use super::pictures::{PageMetrics, PagePictures};
 use super::{PageSnap, PageSource as _, PageView, PageViewState};
 use crate::layout::{LayoutOptions, PageDisplay};
 use crate::ui::fixtures::{DemoPages, PAPER, demo_placed};
+use egui::{Pos2, Ui};
 use waraq_behavior::geometry::{SnapKind, SnapOptions, SnapTarget};
 use waraq_behavior::kurbo::{Point, Rect as DocRect};
 use waraq_behavior::{Axis, CancelReason, CanvasView};
@@ -11,7 +12,6 @@ use waraq_ui::canvas::{Canvas, CanvasTool, ToolAction, ToolContext, ToolHost, To
 use waraq_ui::contract::{Show as _, ShowContainer as _};
 use waraq_ui::primitives::Draw;
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::{Pos2, Ui};
 
 /// Pages in the story document: enough to scroll.
 const PAGES: usize = 6;

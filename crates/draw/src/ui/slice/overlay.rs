@@ -4,6 +4,7 @@
 
 use super::{Run, SliceEvent, SliceItem, SliceOrigin, SliceRules, SliceToolWords, handle_point, snapped_move, whole};
 use crate::geometry::slice::{HANDLES, resized_rect};
+use egui::{Color32, CornerRadius, Pos2, Rect, Response, Vec2};
 use waraq_behavior::geometry::geom::clip_segment;
 use waraq_behavior::kurbo::{Point, Rect as DocRect, Vec2 as DocVec};
 use waraq_behavior::{
@@ -21,7 +22,6 @@ use waraq_ui::primitives::{Dashes, Draw, PaintShape, StrokeWidth, TextRun, dashe
 use waraq_ui::runtime::env::Label;
 use waraq_ui::runtime::focus::KeyUse;
 use waraq_ui::style::{ComponentStyle, DataColor, Flags, HandleLook, StyleColor, StyleCx};
-use egui::{Color32, CornerRadius, Pos2, Rect, Response, Vec2};
 
 /// The part of one slice: `SLICE.at(number)`.
 const SLICE: PartKey = PartKey::new("slice");
@@ -606,6 +606,7 @@ fn number_text(format: &waraq_i18n::Format, number: usize) -> String {
 #[cfg(all(test, feature = "screen-testing"))]
 pub(crate) mod tests {
     use super::*;
+    use egui::{RawInput, Shape};
     use waraq_behavior::CanvasView;
     use waraq_theme::{Contrast, Mode};
     use waraq_ui::canvas::with_canvas_space;
@@ -614,7 +615,6 @@ pub(crate) mod tests {
     use waraq_ui::style::Ink;
     use waraq_ui::testing::style::{paint_frame, tokens};
     use waraq_ui::testing::{Frames, trial};
-    use egui::{RawInput, Shape};
 
     fn colored_dots<'a>(shapes: impl IntoIterator<Item = &'a Shape>, color: Color32) -> Vec<Rect> {
         let mut pending: Vec<_> = shapes.into_iter().collect();

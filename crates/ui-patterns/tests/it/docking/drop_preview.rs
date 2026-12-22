@@ -1,6 +1,11 @@
 //! A dock drop's mark is the region the dragged panel takes once dropped: the rect the area then gives its group.
 
 use super::Numbered;
+use egui::{Pos2, Rect, Shape, Ui, Vec2};
+use std::cell::RefCell;
+use std::collections::HashMap;
+use std::rc::Rc;
+use std::sync::Arc;
 use waraq_behavior::Axis;
 use waraq_behavior::dock::{Column, DockEdge, Group, Layout, Node, SplitSize, Workspace};
 use waraq_ui::contract::{Bind, BodyCx, Role, Tracked};
@@ -9,11 +14,6 @@ use waraq_ui::patterns::dock::DockArea;
 use waraq_ui::runtime::drag::{self, DropMark};
 use waraq_ui::testing::pointer::{moved, press, release};
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Pos2, Rect, Shape, Ui, Vec2};
-use std::cell::RefCell;
-use std::collections::HashMap;
-use std::rc::Rc;
-use std::sync::Arc;
 
 const ROOM: Vec2 = Vec2::new(800.0, 500.0);
 const SLACK: f32 = 0.5;

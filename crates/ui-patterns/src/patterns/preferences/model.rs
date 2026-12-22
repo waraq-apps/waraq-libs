@@ -2,8 +2,8 @@
 
 use std::ops::RangeInclusive;
 
-use waraq_theme::{Rgba, Srgba};
 use egui::{Response, Ui};
+use waraq_theme::{Rgba, Srgba};
 
 use crate::contract::{Entry, NoValue, Outcome};
 use crate::runtime::env::{LengthUnits, UnitKind};

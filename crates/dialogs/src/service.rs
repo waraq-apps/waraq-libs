@@ -27,8 +27,8 @@ use std::path::{Path, PathBuf};
 use std::sync::mpsc::{Receiver, Sender};
 use std::sync::{Arc, Mutex};
 
-use waraq_host::{FileError, FileFilter, Files, PendingPick, PickAnswer, PickId, PickRequest, Wake, WriteIntent};
 use raw_window_handle::{HasDisplayHandle, HasWindowHandle};
+use waraq_host::{FileError, FileFilter, Files, PendingPick, PickAnswer, PickId, PickRequest, Wake, WriteIntent};
 
 #[cfg(feature = "ui")]
 use waraq_browse::places::{FolderCache, SystemDirectories};
@@ -1015,12 +1015,12 @@ impl Files for FileService {
 pub(crate) mod service_tests {
     //! Behaviour tests with `Dialogs::set_override` standing in for the panels.
 
-    use waraq_ui::testing::trial;
     use std::cell::RefCell;
     use std::rc::Rc;
+    use waraq_ui::testing::trial;
 
-    use waraq_host::Picked;
     use raw_window_handle::{DisplayHandle, HandleError, HasDisplayHandle, HasWindowHandle, WindowHandle};
+    use waraq_host::Picked;
 
     use super::*;
     use crate::Request;

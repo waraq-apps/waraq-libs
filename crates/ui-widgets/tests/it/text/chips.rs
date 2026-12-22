@@ -21,11 +21,11 @@ fn a_draft_adds_its_pieces_after_the_existing_chips() {
 }
 
 pub(crate) mod field {
+    use egui::{Key, Modifiers, Ui};
     use waraq_ui::contract::{Role, Show as _};
     use waraq_ui::testing::access::name;
     use waraq_ui::testing::{Fixture, Story, StoryData, StoryOutput, pointer, trial};
     use waraq_ui::text::ChipField;
-    use egui::{Key, Modifiers, Ui};
 
     fn keywords() -> Vec<String> {
         ["kite", "red", "beach", "sky", "sand", "dune", "wave", "tide"].map(String::from).to_vec()

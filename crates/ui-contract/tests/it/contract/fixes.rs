@@ -1,6 +1,8 @@
 //! Rules of the pipeline's steps: the order the hooks run in, sizing passes, `measure_in`, activation, ids, focus
 //! on a part that goes away, the body size and the ink and app values a body hands down.
 
+use egui::{Rect, Response, UiBuilder, Vec2};
+use std::cell::{Cell, RefCell};
 use waraq_behavior::Sense;
 use waraq_ui::contract::{
     Common, Component, Container, ContainerProps, Cx, MeasureCx, OverlayUi, PaintUi, PartsCx, Props as _, Role, Show as _, ShowContainer as _, Sizing,
@@ -12,8 +14,6 @@ use waraq_ui::testing::focus::named_id;
 use waraq_ui::testing::memory::scoped;
 use waraq_ui::testing::{Frames, is_measuring, trial};
 use waraq_ui_test_kit::contract::{PlainStyle, Probe, Seen};
-use egui::{Rect, Response, UiBuilder, Vec2};
-use std::cell::{Cell, RefCell};
 
 type Log = RefCell<Vec<&'static str>>;
 
@@ -297,8 +297,8 @@ fn an_inert_container_shown_taking_room_leaves_the_flow_where_it_was() {
 
 #[trial]
 fn explicitly_inert_pointer_leaves_and_containers_have_no_nodes_or_hit_targets() {
-    use waraq_ui::testing::pointer::moved;
     use egui::{Pos2, Ui};
+    use waraq_ui::testing::pointer::moved;
 
     for placed in [false, true] {
         let mut frames = Frames::new();

@@ -1,9 +1,9 @@
 //! A select whose value is written live (`Live::Recording`): its frame takes the recording edge and its node says so.
 
+use egui::{Color32, Shape};
 use waraq_ui::contract::{Bind, Entry, Live, Props as _, Role, Show as _};
 use waraq_ui::pickers::Select;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Color32, Shape};
 
 /// The edge colours of the rectangles a select shown as `live` paints over its own rect, and the state its node
 /// reports in words.

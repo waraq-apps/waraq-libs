@@ -2,6 +2,9 @@
 //! every other press stays blocked. The dialog's body keeps the canvas open the way a dialog does, through `BodyCx`.
 
 use super::kit::{Leaf, Opened, PlainStyle, Seen};
+use egui::{Event, Id, Key, Modifiers, Pos2, Rect, Response, Ui, Vec2};
+use std::cell::{Cell, RefCell};
+use std::sync::Arc;
 use waraq_behavior::{PointerButton, Sense};
 use waraq_keymap::Mods;
 use waraq_ui::contract::{
@@ -18,9 +21,6 @@ use waraq_ui::testing::input::key_press;
 use waraq_ui::testing::pointer::{middle, moved, wheel, zoom_wheel};
 use waraq_ui::testing::{Frames, trial};
 use waraq_ui::text::NumberField;
-use egui::{Event, Id, Key, Modifiers, Pos2, Rect, Response, Ui, Vec2};
-use std::cell::{Cell, RefCell};
-use std::sync::Arc;
 
 const OPENER: Rect = Rect { min: Pos2::new(600.0, 100.0), max: Pos2::new(680.0, 120.0) };
 const CANVAS: Rect = Rect { min: Pos2::new(20.0, 20.0), max: Pos2::new(320.0, 260.0) };

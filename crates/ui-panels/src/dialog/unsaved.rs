@@ -10,11 +10,11 @@ use crate::runtime::env::{Env, Label};
 use crate::runtime::overlay::CloseReason;
 use crate::runtime::words::CommonWords;
 use crate::sections::DialogRole;
+use egui::{Context, Response, Ui};
+use serde_json::{Value, json};
 use waraq_keymap::{Chord, Key, Mods};
 use waraq_quit::{CloseAnswer, CloseScope};
 use waraq_theme::variant::Tone;
-use egui::{Context, Response, Ui};
-use serde_json::{Value, json};
 
 /// How the unsaved-changes question looks. An app sets it once at its root (`RootEnv::values`); the default is the
 /// app's prompt look.

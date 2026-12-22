@@ -10,6 +10,7 @@ pub use layout::{ScriptGeometry, ScriptHit};
 use std::ops::Deref;
 use std::sync::Arc;
 
+use egui::{Color32, CornerRadius, Pos2, Rect, Response, Vec2, pos2, vec2};
 use waraq_behavior::{
     Axis, CursorIcon, EditEvent, HitLevel, HitPriority, MarqueeMode, MarqueeSelect, Metrics, Mixed, PartKey, PartRef, PointerButton, PressPhase,
     Proposal, ScrollSpan, Sense,
@@ -32,7 +33,6 @@ use waraq_ui::style::{
     ComponentStyle, Corners, DataColor, Flags, FocusLook, ScrollBarKind, ScrollBarLook, Span as RunSpan, StyleCx, SurfaceKind, TypeRole,
 };
 use waraq_ui::text::TextField;
-use egui::{Color32, CornerRadius, Pos2, Rect, Response, Vec2, pos2, vec2};
 
 use layout::{Column, Input, MAX_LINES, Margins, Measured, Preview, SetupPlace, Sizes, coverage, leading_blanks};
 

@@ -1,5 +1,10 @@
 //! `PresetBrowser::drop_zone`: a preset dragged from the browser and released over the zone reports `DropAt`.
 
+use egui::{Event, Id, Key, Modifiers, PointerButton, Pos2, Rect, Sense, UiBuilder, pos2, vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
+use std::sync::Arc;
+use std::sync::atomic::{AtomicUsize, Ordering};
 use waraq_behavior::{Selection, SelectionChange, SelectionModel};
 use waraq_ui::contract::{Bind, DropAt, DropPlace, DropZone, ListDrag, SelectMode};
 use waraq_ui::list::ThumbAspect;
@@ -10,11 +15,6 @@ use waraq_ui::primitives::FacePaint;
 use waraq_ui::runtime::drag;
 use waraq_ui::testing::focus::AccessActionKind;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Event, Id, Key, Modifiers, PointerButton, Pos2, Rect, Sense, UiBuilder, pos2, vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
-use std::sync::Arc;
-use std::sync::atomic::{AtomicUsize, Ordering};
 
 const GROUP: u32 = 100;
 const ALPHA: u32 = 1;
@@ -731,9 +731,9 @@ fn host_row_menu_rows_are_menu_items_and_only_a_checked_row_a_check_box() {
 /// A mark press edits only the mark, including when its frame runs a second pass.
 #[trial]
 fn a_press_on_a_mark_reports_it_and_picks_nothing() {
+    use std::cell::Cell;
     use waraq_behavior::IconId;
     use waraq_ui::patterns::presets::PresetMark;
-    use std::cell::Cell;
 
     let events = Rc::new(RefCell::new(Vec::new()));
     let seen = events.clone();

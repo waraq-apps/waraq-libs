@@ -1,5 +1,8 @@
 //! photowaraq#16776: Overscroll off keeps the same visible image strip for a document larger on both axes.
 
+use egui::{Event, Key, Modifiers, MouseWheelSource, MouseWheelUnit, Pos2, Rect, TouchPhase, Vec2, vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::kurbo::{Point, Rect as DocRect, Size};
 use waraq_behavior::{Axis, CanvasView, MotionMode};
 use waraq_keymap::Platform;
@@ -8,9 +11,6 @@ use waraq_ui::canvas::{
 };
 use waraq_ui::contract::{Bind, Show as _, ShowContainer as _};
 use waraq_ui::testing::{Fixture, pointer, trial};
-use egui::{Event, Key, Modifiers, MouseWheelSource, MouseWheelUnit, Pos2, Rect, TouchPhase, Vec2, vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 const ROOM: Rect = Rect::from_min_max(Pos2::ZERO, Pos2::new(1456.0, 800.0));
 const DOCUMENT: Size = Size::new(3000.0, 2000.0);

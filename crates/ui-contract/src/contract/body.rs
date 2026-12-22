@@ -8,9 +8,9 @@ use crate::runtime::memory::SaveKey;
 use crate::runtime::motion::Presence;
 use crate::runtime::overlay::CloseReason;
 use crate::runtime::windows::ResizeEdge;
-use waraq_behavior::ScrollPos;
 use egui::{Rect, Ui, Vec2};
 use std::sync::Arc;
+use waraq_behavior::ScrollPos;
 
 mod hooks;
 mod inherit;

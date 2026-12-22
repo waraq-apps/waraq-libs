@@ -1,5 +1,7 @@
 //! Components for the contract trials, written with the derives: a leaf, a container and a collection.
 
+use egui::{Id, Rect, Response, Vec2};
+use std::cell::RefCell;
 use waraq_behavior::{Intent, ItemSource, Metrics, PartRef, PressPhase, Selection, Sense, SpanLayout};
 use waraq_ui::contract::{
     Collection, CollectionProps, Common, Component, Container, ContainerProps, Cx, Focus as _, MeasureCx, Pointer as _, Props as _, Role,
@@ -7,8 +9,6 @@ use waraq_ui::contract::{
 use waraq_ui::layout::BodyLayout;
 use waraq_ui::runtime::commands::FireSource;
 use waraq_ui::style::{ComponentStyle, StyleCx};
-use egui::{Id, Rect, Response, Vec2};
-use std::cell::RefCell;
 
 /// A style with a minimum size.
 #[derive(Clone, Debug, Default, PartialEq, ComponentStyle)]

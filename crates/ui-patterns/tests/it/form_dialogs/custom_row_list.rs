@@ -1,6 +1,9 @@
 //! An empty list with a row floor in a form's custom row: the row keeps the list's floor, so what stands under the list
 //! stays inside the row and takes clicks.
 
+use egui::vec2;
+use std::sync::Arc;
+use std::sync::atomic::{AtomicU32, Ordering};
 use waraq_behavior::keyed;
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{Bind, Show as _, ShowCollection as _, ShowContainer as _, clicked};
@@ -9,9 +12,6 @@ use waraq_ui::list::{List, ListRow};
 use waraq_ui::patterns::form_dialogs::{DialogFields, Param, ParamDialog, ParamKind};
 use waraq_ui::testing::relations::above;
 use waraq_ui::testing::{Fixture, trial};
-use egui::vec2;
-use std::sync::Arc;
-use std::sync::atomic::{AtomicU32, Ordering};
 
 /// The measuring run sizes the list as the real run does: with the floor of `min_rows`, so the cell the row is
 /// measured into holds the button under the list.

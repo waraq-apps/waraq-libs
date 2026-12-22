@@ -7,8 +7,8 @@ use crate::contract::{ContainerProps, DragBand, Mount, QuietHeader, Scroll};
 use crate::runtime::commands::{self, CommandSet as _, WindowCommand};
 use crate::runtime::env::{AppValues, ArenaId, Scoped, ScrollOwner};
 use crate::style::SurfaceKind;
-use waraq_i18n::Direction;
 use egui::{Context, Id, Vec2};
+use waraq_i18n::Direction;
 
 /// What a container's body env needs from the pass that built it.
 pub(super) struct BodyScope {

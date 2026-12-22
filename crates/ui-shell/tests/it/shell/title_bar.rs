@@ -1,6 +1,10 @@
 //! A title bar in an embedded shell is a picture of a window: it reports its captions and acts on no window. An action
 //! title is a button that reports its activation.
 
+use egui::{Event, Pos2, Rect, Ui, ViewportCommand, ViewportId, ViewportInfo, vec2};
+use std::cell::Cell;
+use std::rc::Rc;
+use std::sync::Arc;
 use waraq_host::target::ShellInfo;
 use waraq_ui::contract::Role;
 use waraq_ui::runtime::InstallSpec;
@@ -11,10 +15,6 @@ use waraq_ui::testing::windows::NoWindows;
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui_test_kit::windows::Windows;
 use waraq_window::policy::{Decision, Desktop, DesktopKind};
-use egui::{Event, Pos2, Rect, Ui, ViewportCommand, ViewportId, ViewportInfo, vec2};
-use std::cell::Cell;
-use std::rc::Rc;
-use std::sync::Arc;
 
 /// The window commands a title bar sends for a click on its Maximize button, a drag of its free band and a double
 /// click on the band, and the caption it reports. With `embedded` the bar is the title bar of an embedded shell.

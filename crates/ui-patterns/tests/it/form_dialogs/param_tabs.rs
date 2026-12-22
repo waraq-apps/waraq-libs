@@ -1,15 +1,15 @@
 //! A tabbed `ParamDialog` hosted in a `DialogHost`: every tab's values open, validate and answer together, the hosted
 //! dialog opens on its tab and the host moves it, and a read-only tab shows its values without a control.
 
+use egui::Vec2;
+use serde_json::json;
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_ui::contract::Bind;
 use waraq_ui::dialog::{DialogHost, DialogResult, dialog_id};
 use waraq_ui::patterns::form_dialogs::{DialogFields, FieldValue, HostedParamDialog, Param, ParamDialog, ParamKind, ParamTab};
 use waraq_ui::runtime::env::Label;
 use waraq_ui::testing::{Fixture, trial};
-use egui::Vec2;
-use serde_json::json;
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 /// The note above the read-only tab's rows.
 const NOTE: &str = "Fonts are listed as the file embeds them.";

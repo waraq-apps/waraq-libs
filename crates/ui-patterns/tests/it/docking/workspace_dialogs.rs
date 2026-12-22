@@ -1,6 +1,11 @@
 //! New Workspace, Delete Workspace and Edit Workspaces answer what `WorkspaceAsk` asks, with the set's refusals; the
 //! workspace switcher in both its kinds.
 
+use egui::{Key, Modifiers, Vec2};
+use serde_json::json;
+use std::cell::RefCell;
+use std::rc::Rc;
+use std::sync::Arc;
 use waraq_behavior::dock::{NamedWorkspace, Workspace, WorkspaceChrome, WorkspaceDeletes, WorkspaceKeeps, WorkspaceSet};
 use waraq_host::{AppInfo, Host};
 use waraq_ui::contract::Bind;
@@ -12,11 +17,6 @@ use waraq_ui::patterns::dock::{
 };
 use waraq_ui::runtime::commands::CommandRef;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Key, Modifiers, Vec2};
-use serde_json::json;
-use std::cell::RefCell;
-use std::rc::Rc;
-use std::sync::Arc;
 
 /// Essentials built in; Review and Mine saved, Mine current.
 fn workspaces() -> WorkspaceSet<u32> {

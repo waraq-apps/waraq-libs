@@ -1,13 +1,13 @@
 //! Stories of the property rows: a group with property rows and their lanes, a long list, long names, a disabled row, a
 //! selected group and a row that holds an inline graph.
 
+use egui::Ui;
 use waraq_behavior::Selection;
 use waraq_ui::contract::{Bind, Show as _};
 use waraq_ui::display::Text;
 use waraq_ui::runtime::env::Env;
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, stage_width, story};
 use waraq_ui::text::NumberField;
-use egui::Ui;
 
 use super::{Cell, NavigatorState, PropertyRowInfo, PropertyRows, RowKey, RowKind, RowSizes, RowsCollection, show_rows};
 use crate::rates::FrameRate;

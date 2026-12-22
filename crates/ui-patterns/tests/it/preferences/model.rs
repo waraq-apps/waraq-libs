@@ -1,5 +1,10 @@
 //! The settings document without a window: rows, applied edits, rebase and row conditions.
 
+use serde::{Deserialize, Serialize};
+use std::cell::RefCell;
+use std::rc::Rc;
+use std::sync::Arc;
+use toml::Value;
 use waraq_i18n::matcher::Matcher;
 use waraq_i18n::{Folder, Word};
 use waraq_theme::Rgba;
@@ -8,11 +13,6 @@ use waraq_ui::patterns::preferences::{
     list_pages, row_shown,
 };
 use waraq_ui::testing::{Fixture, trial};
-use serde::{Deserialize, Serialize};
-use std::cell::RefCell;
-use std::rc::Rc;
-use std::sync::Arc;
-use toml::Value;
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]

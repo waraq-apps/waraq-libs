@@ -2,6 +2,10 @@
 //! keys, the readout and the overlay's edits.
 
 use super::presses::Presses;
+use egui::{Key, Modifiers, Pos2, Shape, Vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
+use std::sync::Arc;
 use waraq_behavior::geometry::quad::{BoxAllow, BoxHandles, BoxPart, BoxRules, BoxState, ScaleRule, TransformMode};
 use waraq_behavior::geometry::{SnapKind, SnapOptions, SnapSuspend, SnapTarget, SnapTargets};
 use waraq_behavior::kurbo::{Affine, Point, Rect};
@@ -21,10 +25,6 @@ use waraq_ui::runtime::overlay::CloseReason;
 use waraq_ui::sections::{DialogRole, FooterButton};
 use waraq_ui::testing::input::key_press;
 use waraq_ui::testing::{Fixture, ToolFixture, pointer, trial};
-use egui::{Key, Modifiers, Pos2, Shape, Vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
-use std::sync::Arc;
 
 /// The box before any drag, in document units.
 const RECT: Rect = Rect::new(100.0, 80.0, 300.0, 220.0);

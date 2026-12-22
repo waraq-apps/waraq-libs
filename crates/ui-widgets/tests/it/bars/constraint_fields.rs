@@ -1,5 +1,9 @@
 //! `ConstraintFields`: the style pick, the typed sides, the swap, the greyed state and the Fixed Size units.
 
+use egui::{Key, Modifiers, Vec2};
+use std::cell::Cell;
+use std::rc::Rc;
+use std::sync::Arc;
 use waraq_behavior::PixelSize;
 use waraq_behavior::geometry::Constraint;
 use waraq_host::{AppInfo, Host};
@@ -7,10 +11,6 @@ use waraq_ui::bars::{Bar, BarKind, ConstraintFields};
 use waraq_ui::contract::{Bind, Entry, Role, ShowContainer as _};
 use waraq_ui::runtime::env::UnitKind;
 use waraq_ui::testing::{Fixture, Target, pointer, trial};
-use egui::{Key, Modifiers, Vec2};
-use std::cell::Cell;
-use std::rc::Rc;
-use std::sync::Arc;
 
 const ROOM: Vec2 = Vec2::new(900.0, 80.0);
 const DOCUMENT: PixelSize = PixelSize::new(1000, 500);

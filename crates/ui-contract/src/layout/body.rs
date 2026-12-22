@@ -10,10 +10,10 @@ use crate::runtime::layout_memory;
 use crate::runtime::measure;
 use crate::runtime::memory::sub;
 use crate::runtime::pass_state;
-use waraq_behavior::layout_memory::measure_tolerance;
-use waraq_behavior::{Axis, ColumnWidth, Flow, GridCursor, GridMeasure};
 use egui::{Id, IdMap, Rect, Ui, Vec2};
 use std::borrow::Cow;
+use waraq_behavior::layout_memory::measure_tolerance;
+use waraq_behavior::{Axis, ColumnWidth, Flow, GridCursor, GridMeasure};
 
 /// How a body lays out its children, in reading order: mirrored under a right-to-left direction.
 #[derive(Clone, Debug, PartialEq)]

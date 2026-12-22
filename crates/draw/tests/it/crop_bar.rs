@@ -1,14 +1,14 @@
 //! The Crop bar's ratio fields: typed values held to their range and reported for the host's alert.
 
+use egui::{Key, Modifiers};
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_behavior::kurbo::Size;
 use waraq_draw::ui::crop::{CropBar, CropDocKey, CropDocument, CropSettings, RATIO_MAX, RATIO_MIN};
 use waraq_ui::bars::{Bar, BarKind};
 use waraq_ui::contract::ShowContainer as _;
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui::text::RangeAlert;
-use egui::{Key, Modifiers};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 struct Host {
     settings: CropSettings,

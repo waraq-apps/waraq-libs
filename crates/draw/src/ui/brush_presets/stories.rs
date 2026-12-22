@@ -1,12 +1,12 @@
 //! Stories of the Brush Preset picker.
 
+use egui::Ui;
 use waraq_behavior::Mixed;
 use waraq_ui::patterns::presets::{PresetFns, PresetRow, PresetSource};
 use waraq_ui::primitives::FacePaint;
 use waraq_ui::runtime::env::Env;
 use waraq_ui::testing::pictures::{SampleTip, paint_tip, paint_wave};
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
 
 use waraq_ui::patterns::presets::PresetState;
 

@@ -1,5 +1,5 @@
-use waraq_image_codecs::{exr_stream::Decoder, *};
 use std::io::Cursor;
+use waraq_image_codecs::{exr_stream::Decoder, *};
 
 fn fixture(layout: ChannelLayout, sample: SampleType, compression: ExrCompression) -> Vec<u8> {
     let n = 31 * 35 * layout.channels();

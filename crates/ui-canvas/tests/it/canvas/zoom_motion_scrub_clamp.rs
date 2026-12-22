@@ -1,10 +1,10 @@
 //! Scrubby Zoom reversals at the document zoom limits.
 
+use egui::{Pos2, Rect, Vec2};
 use waraq_behavior::kurbo::{Point, Size};
 use waraq_behavior::{CanvasView, ZoomScheme};
 use waraq_ui::canvas::ZoomDrag;
 use waraq_ui::testing::trial;
-use egui::{Pos2, Rect, Vec2};
 
 const SCHEME: ZoomScheme = ZoomScheme::PHOTOSHOP;
 const SIZE: Size = Size::new(800.0, 600.0);

@@ -1,13 +1,13 @@
 //! Vertical placement of the line in a control.
 
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_theme::ControlSize;
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{Bind, Entry, Props as _, Show as _};
 use waraq_ui::pickers::Select;
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui::text::{NumberField, TextField};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 /// The single line of a button, select, text field and number field sits at the vertical centre of its box, at either
 /// control size. Guards against a field style whose padding put the top inset where the end inset belongs, a select that

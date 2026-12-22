@@ -3,6 +3,7 @@
 
 use super::model::{RulerLine, RulerPart};
 use super::words::RulerWords;
+use egui::{Rect, Vec2};
 use waraq_behavior::kurbo::{Point, Vec2 as DocVec};
 use waraq_behavior::{
     Cursor, CursorIcon, CursorPriority, Granularity, HitLevel, HitPriority, HitShape, IconId, Intent, Metrics, NavShape, PaintedCursor, PartKey,
@@ -18,7 +19,6 @@ use waraq_ui::primitives::{PaintShape, StrokeWidth};
 use waraq_ui::runtime::env::{Label, Units};
 use waraq_ui::runtime::focus::KeyUse;
 use waraq_ui::style::{ComponentStyle, StyleColor, StyleCx};
-use egui::{Rect, Vec2};
 
 /// The part of one point of the line: `POINT.at(RulerPart::index)`.
 pub(super) const POINT: PartKey = PartKey::new("point");

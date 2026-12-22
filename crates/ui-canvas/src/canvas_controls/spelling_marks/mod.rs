@@ -7,10 +7,10 @@ use crate::canvas::canvas_space;
 use crate::contract::{Common, Component, Cx, MeasureCx, PaintUi, Role};
 use crate::primitives::{DataWidth, FlagMark};
 use crate::style::{ComponentStyle, DataColor, StyleColor, StyleCx};
+use egui::{Response, Vec2};
 use waraq_behavior::kurbo::Point;
 use waraq_behavior::{Metrics, Sense};
 use waraq_theme::variant::Tone;
-use egui::{Response, Vec2};
 
 /// The layout metrics of a paint-only spelling overlay.
 #[derive(Clone, Debug, PartialEq, ComponentStyle)]

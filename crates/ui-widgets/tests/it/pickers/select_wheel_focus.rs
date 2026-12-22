@@ -2,15 +2,15 @@
 //! the same notches over the field without focus (in a free wheel scope, which this test sets), and over a plain
 //! select with focus, still step it.
 
+use egui::{Key, Modifiers};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_behavior::GESTURE_GAP;
 use waraq_ui::contract::{Bind, Entry, Role, Show as _};
 use waraq_ui::pickers::Select;
 use waraq_ui::runtime::env::{WheelScope, with_env};
 use waraq_ui::testing::pointer::{moved, wheel_lines};
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Key, Modifiers};
-use std::cell::Cell;
-use std::rc::Rc;
 
 /// A fixture showing one select over five entries holding the second, in a free wheel scope; `held` keeps the wheel
 /// out while it has focus.

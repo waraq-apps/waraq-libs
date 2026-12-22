@@ -1,8 +1,8 @@
 //! Shift+Up and Shift+Down in a Full picker field add or take away exactly ten from the value, clamped at the range's
 //! ends; Up and Down without Shift step one (photowaraq#16743).
 
-use waraq_ui::testing::trial;
 use egui::{Key, Modifiers};
+use waraq_ui::testing::trial;
 
 use super::test_rig::Rig;
 

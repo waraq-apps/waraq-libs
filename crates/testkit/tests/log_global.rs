@@ -17,8 +17,8 @@ mod cases {
     use std::fmt;
     use std::sync::mpsc::{self, Receiver, Sender};
 
-    use waraq_testkit::log::{CaptureError, CapturedRecord, MAX_RECORDS, capture_global, records, warnings};
     use log::{Level, LevelFilter};
+    use waraq_testkit::log::{CaptureError, CapturedRecord, MAX_RECORDS, capture_global, records, warnings};
 
     pub fn run() {
         a_record_from_another_thread_is_drained();

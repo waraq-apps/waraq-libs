@@ -3,10 +3,10 @@
 use std::cell::Cell;
 use std::rc::Rc;
 
+use egui::{Color32, Rect, Shape, pos2, vec2};
 use waraq_audio::ui::meter::{ChannelLevel, LevelMeter, LoudnessReadout, MeterBridge, MeterLook, MeterScale, ScaleSide};
 use waraq_ui::contract::{Props as _, Show as _};
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Color32, Rect, Shape, pos2, vec2};
 
 fn fills(shapes: &[Shape], out: &mut Vec<(Rect, Color32)>) {
     for shape in shapes {

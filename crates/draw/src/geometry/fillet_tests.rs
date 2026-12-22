@@ -1,7 +1,7 @@
 //! Tests of rounded corners.
 
-use waraq_ui::testing::trial;
 use kurbo::{Point, Vec2};
+use waraq_ui::testing::trial;
 
 use super::fillet::fillet;
 

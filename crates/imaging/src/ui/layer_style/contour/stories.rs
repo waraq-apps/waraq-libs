@@ -1,10 +1,10 @@
 //! Stories of the contour field: the built-in contours and a user's, under the host's "Contour" caption.
 
+use egui::Ui;
 use waraq_ui::contract::ShowContainer as _;
 use waraq_ui::form::Field;
 use waraq_ui::patterns::presets::PresetState;
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
 
 use super::{ContourField, ContourKey, contour_source};
 use crate::layer_style::{Contour, ContourPoint};

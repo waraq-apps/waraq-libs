@@ -7,10 +7,10 @@ use crate::list::words::ListWords;
 use crate::primitives::ContentPainterCx;
 use crate::runtime::env::Label;
 use crate::style::{ComponentStyle, StyleCx};
-use waraq_behavior::{Metrics, Sense};
 use egui::{Rect, Response};
 use std::any::Any;
 use std::sync::Arc;
+use waraq_behavior::{Metrics, Sense};
 
 /// The width of a thumbnail as a multiple of its height.
 #[derive(Clone, Copy, Debug, PartialEq, crate::contract::MemoProps, crate::contract::PlainData)]

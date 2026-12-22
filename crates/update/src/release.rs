@@ -429,10 +429,7 @@ pub(crate) mod tests {
         let hash = "a".repeat(64);
         let sums = release_from_sums(repo, &release.tag, &[(hash, "waraq-0.42.1-linux-x86_64.flatpak".into())]);
         assert_eq!(sums.version, release.version);
-        assert_eq!(
-            sums.assets[0].url,
-            "https://github.com/waraq-apps/waraq/releases/download/waraq-v0.42.1/waraq-0.42.1-linux-x86_64.flatpak"
-        );
+        assert_eq!(sums.assets[0].url, "https://github.com/waraq-apps/waraq/releases/download/waraq-v0.42.1/waraq-0.42.1-linux-x86_64.flatpak");
         assert!(parse_github_release(r#"{"tag_name":"other-v0.42.1","assets":[]}"#, repo).expect("valid JSON").version.is_none());
     }
 
@@ -523,7 +520,10 @@ pub(crate) mod tests {
         }
         // A plain, confined download still passes.
         let prefix = download_prefix(REPO);
-        assert!(download_url_under("https://github.com/waraq-apps/photowaraq/releases/download/v0.5.0/photowaraq-0.5.0-macos-universal.dmg", &prefix));
+        assert!(download_url_under(
+            "https://github.com/waraq-apps/photowaraq/releases/download/v0.5.0/photowaraq-0.5.0-macos-universal.dmg",
+            &prefix
+        ));
     }
 
     /// A name with a path, a hidden or reserved form, a control character or a percent-encoded

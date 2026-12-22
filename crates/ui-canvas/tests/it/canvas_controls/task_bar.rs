@@ -2,6 +2,9 @@
 //! the grip gave it, reset and pinned from its More menu, and kept inside the canvas area whatever place it is given.
 //! A fixed bar neither moves nor has a menu, and an edge bar sits at the canvas view's top edge.
 
+use egui::{Rect, Vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::CanvasView;
 use waraq_behavior::kurbo::{Point, Vec2 as DocVec};
 use waraq_behavior::overlay::{Align, Side};
@@ -14,9 +17,6 @@ use waraq_ui::runtime::commands::{CommandRef, EditCommands};
 use waraq_ui::testing::canvas_story::{StoryDocument, on_canvas, on_canvas_view};
 use waraq_ui::testing::pointer::{moved, press, release};
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Rect, Vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 const SLACK: f32 = 1.5;
 

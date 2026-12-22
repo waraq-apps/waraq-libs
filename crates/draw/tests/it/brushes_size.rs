@@ -1,4 +1,7 @@
 //! #17652: size availability belongs to the row, not the preset browser around it.
+use egui::{Key, Modifiers, Vec2};
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_draw::ui::brush_presets::{BrushCardParts, BrushPick, BrushRowPaint, BrushesPanel, brush_row};
 use waraq_draw::ui::brush_settings::BrushSizeField;
 use waraq_ui::contract::{Bind, Role};
@@ -6,9 +9,6 @@ use waraq_ui::patterns::presets::{PresetFns, PresetRow, PresetSource, PresetStat
 use waraq_ui::primitives::FacePaint;
 use waraq_ui::runtime::env::Env;
 use waraq_ui::testing::{Fixture, Target, trial};
-use egui::{Key, Modifiers, Vec2};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 struct Host {
     diameter: f64,

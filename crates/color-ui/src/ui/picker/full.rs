@@ -1,5 +1,6 @@
 //! The Full layout of `ColorPicker`: the Color Picker dialog's fixed arrangement.
 
+use egui::Ui;
 use waraq_behavior::{ColumnWidth, Mixed, NavShape};
 use waraq_theme::{ColorModel, HsbModel, LabModel, RgbModel};
 use waraq_ui::choice::{Checkbox, Radio, RadioGroup};
@@ -11,7 +12,6 @@ use waraq_ui::layout_components::{Grid, Row, Stack};
 use waraq_ui::runtime::env::{Env, Label, UnitKind};
 use waraq_ui::runtime::focus::{self, FocusTarget};
 use waraq_ui::text::{HexField, HexPrefix, NumberField, UnitPlacement};
-use egui::Ui;
 
 use super::channel::{ChannelRule, ChannelUnit, channel_name};
 use super::compact::Body;

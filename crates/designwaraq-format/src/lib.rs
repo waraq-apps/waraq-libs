@@ -8,10 +8,10 @@
 use std::collections::{HashMap, HashSet};
 use std::io::{Cursor, Read, Seek, Write};
 
-pub use waraq_document_bundle::Asset;
-use waraq_document_bundle::Spec;
 use serde::{Serialize, de::DeserializeOwned};
 use serde_json::Value;
+pub use waraq_document_bundle::Asset;
+use waraq_document_bundle::Spec;
 
 pub const MIME: &str = "application/vnd.designwaraq+zip";
 pub const VERSION: u32 = 5;

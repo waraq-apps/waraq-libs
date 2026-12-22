@@ -6,9 +6,9 @@ use crate::canvas::testing::canvas_story::{StoryDocument, StoryPicture, StorySha
 use crate::contract::Show as _;
 use crate::primitives::Serials;
 use crate::testing::{Drive, StoryData, StoryOutput, story};
+use egui::{Color32, Ui};
 use waraq_behavior::kurbo::{self, BezPath, Circle, Point, Rect, Shape as _};
 use waraq_theme::variant::Tone;
-use egui::{Color32, Ui};
 
 fn bounds() -> Rect {
     Rect::new(240.0, 145.0, 400.0, 255.0)

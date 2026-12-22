@@ -3,12 +3,12 @@
 use std::cell::Cell;
 use std::rc::Rc;
 
+use egui::{Rect, Vec2};
 use waraq_ui::contract::{Bind, Role, Show as _, ShowContainer as _};
 use waraq_ui::display::Text;
 use waraq_ui::layout_components::Stack;
 use waraq_ui::sections::{HeaderStrength, Section, SectionHeaderLook};
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Rect, Vec2};
 
 /// In a stack of a section titled "Text" (open when `open`) over a row, the room from the section's last thing (its
 /// header when closed, its body's row when open) to the row under it, under `look`.

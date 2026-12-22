@@ -2,8 +2,8 @@
 //! part an egui focus widget, the IME ownership, the key filter and the edit-command routing; the component reads
 //! `EditorInput` and reports `EditorState`.
 
-use waraq_behavior::PartKey;
 use egui::Id;
+use waraq_behavior::PartKey;
 
 /// The handle of an editor part's focus widget.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

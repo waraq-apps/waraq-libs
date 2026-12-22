@@ -1,6 +1,7 @@
 use std::cell::Cell;
 use std::rc::Rc;
 
+use egui::{Event, Modifiers, MouseWheelSource, MouseWheelUnit, Pos2, Rect, Shape, TouchPhase, Vec2, vec2};
 use waraq_behavior::Mixed;
 use waraq_theme::{ColorModel, HsbModel, LabModel, RgbModel, Srgba};
 use waraq_ui::contract::{Bind, Props as _, Role, Show as _};
@@ -8,7 +9,6 @@ use waraq_ui::runtime::env::{WheelScope, with_env};
 use waraq_ui::testing::pointer::moved;
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui::value_drag::PointPicker;
-use egui::{Event, Modifiers, MouseWheelSource, MouseWheelUnit, Pos2, Rect, Shape, TouchPhase, Vec2, vec2};
 
 use crate::AreaMode;
 use crate::ui::{ColorPicker, ColorPickerLayout, PickedColor};

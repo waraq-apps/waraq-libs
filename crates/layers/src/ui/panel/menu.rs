@@ -1,6 +1,8 @@
 //! The panel's commands and keys, its panel-menu rows, the row menu with its Label Color submenu and the eye's
 //! menu.
 
+use egui::{Response, Ui};
+use std::sync::Arc;
 use waraq_behavior::{EditEvent, Mixed};
 use waraq_theme::{LabelColor, Srgba};
 use waraq_ui::contract::{CommandSet, Show as _, ShowContainer as _};
@@ -9,8 +11,6 @@ use waraq_ui::list::{ListWords, label_color_label};
 use waraq_ui::menu::{Menu, MenuItem, MenuRow, PanelRow, menu_rows};
 use waraq_ui::primitives::IconSpec;
 use waraq_ui::runtime::commands::CommandRef;
-use egui::{Response, Ui};
-use std::sync::Arc;
 
 use super::LayersPanelWords;
 use super::Session;

@@ -1,7 +1,7 @@
 //! The brush tip as the cursor draws it.
 
-use waraq_behavior::kurbo::{Affine, Rect, Vec2};
 use std::sync::Arc;
+use waraq_behavior::kurbo::{Affine, Rect, Vec2};
 
 /// The unit length of a tip axis.
 const UNIT: f64 = 1.0;

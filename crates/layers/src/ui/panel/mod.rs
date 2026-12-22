@@ -27,6 +27,7 @@ pub use row::LAYER_THUMB_CHECKER;
 
 use std::cell::{Cell, RefCell};
 
+use egui::{Response, Ui};
 use waraq_ui::contract::{
     Bind, CommandSet as _, Commands as _, Entry, MemoProps, MemoView, NoValue, Outbox, Outcome, Show, ShowContainer as _, Tracked,
 };
@@ -36,7 +37,6 @@ use waraq_ui::menu::MenuRow;
 use waraq_ui::primitives::textures::{ThumbSource, Thumbnails};
 use waraq_ui::runtime::env::{Env, Label, with_env};
 use waraq_ui::runtime::memory::Remember as _;
-use egui::{Response, Ui};
 
 use body::{LayerRows, ToggleSweeps, reveal_plan, show_body, start_rename};
 use context::{HostCell, HostDrop, HostDrops, PanelContext, ThumbHost, TrailingCell};

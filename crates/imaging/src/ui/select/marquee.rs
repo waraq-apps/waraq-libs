@@ -1,5 +1,7 @@
 //! [`MarqueeTool`]: the Rectangular, Elliptical, Single Row and Single Column Marquees on the tool host.
 
+use egui::Pos2;
+use kurbo::{Point, Rect, Vec2};
 use waraq_behavior::geometry::{
     ConstrainStyle, Constraint, MarqueeGesture, MarqueeRect, SelectionOperation, SnapKind, SnapKinds, fixed_size_pixels, marquee_pixels,
     square_pixels,
@@ -8,8 +10,6 @@ use waraq_behavior::{CancelReason, Cursor, CursorBadge, CursorIcon, EditEvent, P
 use waraq_keymap::{Key, Mods};
 use waraq_ui::canvas::{CanvasTool, ToolAccess, ToolAction, ToolContext, ToolPath, ToolPointer};
 use waraq_ui::primitives::Draw;
-use egui::Pos2;
-use kurbo::{Point, Rect, Vec2};
 
 use super::drag::{InsideDrag, PressRule, SelectSnap, cmd_move_cursor, cursor_over, drag_kind, moved_selection_snap};
 use super::{DragKind, Place, Report, SelectEvent, SelectPhase, SelectToolPass, SelectWords, SelectionProbe, SelectionShape};

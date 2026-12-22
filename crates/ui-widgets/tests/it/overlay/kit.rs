@@ -1,14 +1,14 @@
 //! Components for the overlay trials: an opener with one popup and a leaf that records what reaches it.
 
+use egui::{Id, Response, Vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::{Metrics, MotionMode, Sense};
 use waraq_ui::contract::{Bind, Show as _, ShowContainer as _};
 use waraq_ui::contract::{CommandSet, Common, Component, Cx, MeasureCx, Overlay, OverlayUi, Overlays as _, Pointer as _, Props as _, Role, Trigger};
 use waraq_ui::popover::Popover;
 use waraq_ui::style::{ComponentStyle, StyleCx};
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Id, Response, Vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 /// A style with no padding.
 #[derive(Clone, Debug, Default, PartialEq, ComponentStyle)]

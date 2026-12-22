@@ -1,4 +1,7 @@
 //! Canonical SDK menu ownership is not assumed to fix captured-pointer Escape: exercise the actual public route.
+use egui::{Event, Id, Key, Modifiers, Rect};
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_behavior::MotionMode;
 use waraq_ui::choice::Checkbox;
 use waraq_ui::contract::{Bind, Props as _, Show as _, ShowContainer as _};
@@ -6,9 +9,6 @@ use waraq_ui::menu::Menu;
 use waraq_ui::runtime::overlay::CloseReason;
 use waraq_ui::testing::input::key_press;
 use waraq_ui::testing::{Fixture, pointer, trial};
-use egui::{Event, Id, Key, Modifiers, Rect};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 #[derive(Default)]
 struct State {

@@ -27,5 +27,5 @@ pub use select::{Select, SelectLook, SelectStyle};
 pub use tree_picker::{TreeEntry, TreePicker, TreePickerStyle};
 pub use unit_select::{UnitSelect, UnitSelectOutput, UnitSelectStyle};
 
-pub use waraq_behavior::Anchor9;
 pub use reference_point::{ReferencePoint, ReferencePointKind, ReferencePointLook, ReferencePointStyle};
+pub use waraq_behavior::Anchor9;

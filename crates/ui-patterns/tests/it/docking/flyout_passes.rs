@@ -1,6 +1,10 @@
 //! An open flyout measures its group and then shows it in the same pass. A content-sized column in its body whose held
 //! child sweeps again at the column's width keeps one pass per frame at rest: no frame runs a discarded pass.
 
+use egui::{Pos2, Ui, Vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
+use std::sync::Arc;
 use waraq_behavior::dock::{Column, DockEdge, Group, Layout, Node, Workspace};
 use waraq_ui::contract::{Bind, BodyCx, PlainData, Props as _, Show as _, ShowContainer as _, Sizing, Tracked};
 use waraq_ui::docking::{DockConfig, DockPanels, PanelSpec, PanelSpecs};
@@ -9,10 +13,6 @@ use waraq_ui::testing::layout::Block;
 use waraq_ui::testing::pointer::moved;
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui_test_kit::contract::{Panel, Seen};
-use egui::{Pos2, Ui, Vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
-use std::sync::Arc;
 
 const PANEL: usize = 21;
 

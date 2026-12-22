@@ -2,13 +2,13 @@
 //! rename saves it under the proposed name even when the text is unchanged, and the row menu ends with the host's
 //! entries.
 
+use egui::{Key, Modifiers, Pos2, Vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::geometry::selection_op::SelectionOperation;
 use waraq_draw::ui::paths::{PathKind, PathRow, PathsCommands, PathsEvent, PathsPanel};
 use waraq_ui::contract::Entry;
 use waraq_ui::testing::{Fixture, pointer, trial};
-use egui::{Key, Modifiers, Pos2, Vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 fn outline() -> kurbo::BezPath {
     let mut path = kurbo::BezPath::new();

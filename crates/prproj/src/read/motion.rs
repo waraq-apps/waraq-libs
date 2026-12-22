@@ -3,9 +3,9 @@
 use super::xml::child_text;
 use super::{Keyframe, Param, Value, error, static_parameter_value, warning};
 use crate::Result;
+use roxmltree::Node;
 use waraq_timeline::report::Report;
 use waraq_timeline::time::Tick;
-use roxmltree::Node;
 
 /// A finite Motion number within ±1,000,000.
 fn number(raw: &str) -> Result<f64> {

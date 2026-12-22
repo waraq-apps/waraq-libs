@@ -2,9 +2,9 @@
 
 use crate::contract::{EditResponse, Outcome};
 use crate::runtime::env::{Label, UnitKind};
-use waraq_behavior::Value;
 use egui::Response;
 use std::ops::{Deref, RangeInclusive};
+use waraq_behavior::Value;
 
 /// What a presets row picks: a number the field takes, or a choice that is not a number (Auto, Metrics) and
 /// leaves the value alone.

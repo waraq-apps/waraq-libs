@@ -8,11 +8,11 @@ pub(crate) mod rings;
 pub(crate) mod roving;
 pub(crate) mod scopes;
 
+use egui::{Context, Event, Id, Key, Modifiers, Ui};
 use waraq_behavior::Input;
 use waraq_ui::runtime::focus::{FocusTarget, KeyUse, request};
 use waraq_ui::testing::Frames;
 use waraq_ui::testing::focus::{Stop, register_stop, widget};
-use egui::{Context, Event, Id, Key, Modifiers, Ui};
 
 fn id(name: &str) -> Id {
     waraq_ui::testing::focus::named_id(name)

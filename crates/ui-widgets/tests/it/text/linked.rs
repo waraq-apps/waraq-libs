@@ -1,6 +1,9 @@
 //! `LinkedFields`: the ratio and equal rules, a typed edit keeping the gesture's starting ratio, a change of edit
 //! target dropping the typed value, and captions beside the fields joining the label column of the group around.
 
+use egui::{Key, Modifiers};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::{EditEvent, Mixed};
 use waraq_ui::contract::{Bind, CaptionColumn, InspectorLabelColumn, LabelScheme, Props as _, Show as _, ShowContainer as _, Sizing};
 use waraq_ui::form::{Field, FieldGroup};
@@ -9,9 +12,6 @@ use waraq_ui::runtime::env::with_env;
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui::text::NumberField;
 use waraq_ui::text::{LinkMode, LinkedFields, LinkedLayout};
-use egui::{Key, Modifiers};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 type Parts = [Mixed<Option<f64>>; 2];
 type Values = Rc<Cell<Parts>>;

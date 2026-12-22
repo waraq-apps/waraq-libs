@@ -2,6 +2,7 @@
 
 use std::ops::RangeInclusive;
 
+use egui::Ui;
 use waraq_behavior::Axis;
 use waraq_theme::variant::Tone;
 use waraq_ui::contract::{Bind, EditResponse, Gap, Pattern, Props, Show as _, ShowContainer as _, Sizing, Tooltip};
@@ -12,7 +13,6 @@ use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::style::TypeRole;
 use waraq_ui::text::{FieldLook, NumberField};
 use waraq_ui::value_drag::{AngleDial, DialDrag, Slider, SliderScale, SliderThumb};
-use egui::Ui;
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

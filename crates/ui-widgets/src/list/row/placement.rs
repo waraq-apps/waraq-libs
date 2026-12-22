@@ -13,9 +13,9 @@ use crate::list::words::ListWords;
 use crate::primitives::{HAlign, StrokeWidth, TextRun, Wrap};
 use crate::runtime::env::{EnvView, Label};
 use crate::style::{StyleCx, TextLook, UiTokens};
+use egui::{CornerRadius, Pos2, Rect, Vec2};
 use waraq_behavior::{ColumnKey, Flow};
 use waraq_theme::{ControlSize, StrokeTokens, TypeRole};
-use egui::{CornerRadius, Pos2, Rect, Vec2};
 
 /// The label's least width, in control heights, before the indent and the optional items give way.
 const MIN_LABEL_HEIGHTS: f32 = 3.0;

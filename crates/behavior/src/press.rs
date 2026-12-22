@@ -3,8 +3,8 @@
 
 use crate::sense::Sense;
 use bitflags::bitflags;
-use waraq_keymap::Mods;
 use emath::{Pos2, Vec2};
+use waraq_keymap::Mods;
 
 /// A pointer button.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]

@@ -7,6 +7,7 @@ use std::sync::mpsc::{Receiver, Sender, channel};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
+use egui::{Color32, ColorImage, Vec2};
 use waraq_behavior::PixelSize;
 use waraq_host::{AppInfo, Host, ManualJobs};
 use waraq_imaging::raw::RawDevelopSettings;
@@ -19,7 +20,6 @@ use waraq_ui::dialog::{DialogHost, HostedWorkspace};
 use waraq_ui::primitives::Revision;
 use waraq_ui::runtime::pending::Job;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Color32, ColorImage, Vec2};
 
 const IMAGE: [u32; 2] = [400, 200];
 

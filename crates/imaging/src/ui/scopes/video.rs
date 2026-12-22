@@ -1,5 +1,6 @@
 //! [`VideoScopes`]: the video scopes of a monitor, one framed cell each, in a grid nearest 4:3.
 
+use egui::{CornerRadius, Rect, Response};
 use waraq_behavior::{Metrics, Proposal, Sense};
 use waraq_theme::variant::Tone;
 use waraq_ui::contract::{Common, Component, Cx, Input, MeasureCx, Pad, PaintUi, Props as _, Role, Show as _, ShowContainer as _};
@@ -9,7 +10,6 @@ use waraq_ui::primitives::{PaintShape, StrokePlace, StrokeWidth, TextRun};
 use waraq_ui::runtime::access::part_key;
 use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::style::{ComponentStyle, StyleColor, StyleCx, SurfaceKind, TypeRole};
-use egui::{CornerRadius, Rect, Response};
 
 use super::levels::{LevelFrame, LevelPlot, LevelScale};
 use super::panel::{COLORS_CHANNEL, HistogramSet};

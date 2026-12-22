@@ -1,11 +1,11 @@
 //! `Http::new` as an app gets it, through the public API only: the release configuration, or the `local-mirror` one with
 //! that feature on.
 
-use waraq_ui::testing::trial;
 use std::io::{BufRead, BufReader, Write};
 use std::net::TcpListener;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering};
+use waraq_ui::testing::trial;
 
 use waraq_update::http::{Fetched, Http};
 

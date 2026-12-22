@@ -3,8 +3,8 @@
 //! `cargo run --release -p waraq-video --features h264-encode,threads --example h264_h264enc_bench -- IN.yuv W H FRAMES OUT.h264 [preset] [rate] [slices] [bframes] [threads]`
 //! preset: speed|balanced|quality, rate: qpN | crfN | cbrN | vbrN (max = 1.5 x target), slices: -1 = export rule
 //! (one per four macroblock rows), threads: 0 = all cores. Defaults match an export: balanced vbr20000 -1 2 0.
-use waraq_video::h264::{Encoder, EncoderConfig, PacketFormat, Preset, RateControl, YuvFrame};
 use std::time::Instant;
+use waraq_video::h264::{Encoder, EncoderConfig, PacketFormat, Preset, RateControl, YuvFrame};
 
 type Res<T> = Result<T, String>;
 

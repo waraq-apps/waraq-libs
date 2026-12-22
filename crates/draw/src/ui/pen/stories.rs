@@ -1,13 +1,13 @@
 //! Stories of the Path Options popover.
 
 use super::{BezierOverlay, EditSubpath, PathOptionsPopover, PathOptionsSettings, PenEvent, PenMode, PenShape, PenTool};
+use egui::{Color32, Ui};
 use waraq_behavior::kurbo::{Point, Rect};
 use waraq_behavior::{CanvasView, EditEvent};
 use waraq_keymap::Mods;
 use waraq_theme::Srgba;
 use waraq_ui::testing::canvas_story::{StoryPicture, StoryShape, paint_shapes};
 use waraq_ui::testing::{Drive, StoryData, StoryHost, StoryOutput, ToolScript, ToolStory, story, story_tool, tool_story};
-use egui::{Color32, Ui};
 
 fn pen_story(ui: &mut Ui, data: &mut StoryData, shape: PenShape, mode: PenMode) -> StoryOutput {
     let object = StoryShape::filled(&Rect::new(180.0, 100.0, 460.0, 300.0), Color32::from_rgb(100, 150, 180));

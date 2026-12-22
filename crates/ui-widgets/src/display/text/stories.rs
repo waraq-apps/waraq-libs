@@ -6,9 +6,9 @@ use crate::layout_components::{Grid, Row, Stack};
 use crate::primitives::Span;
 use crate::style::TypeRole;
 use crate::testing::{Drive, StoryData, StoryOutput, story};
+use egui::Ui;
 use waraq_behavior::ColumnWidth;
 use waraq_theme::variant::Tone;
-use egui::Ui;
 
 #[story(Text, covers = [Default], drive = Drive::Never)]
 fn text(ui: &mut Ui, _: &mut StoryData) -> StoryOutput {

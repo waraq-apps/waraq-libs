@@ -1,14 +1,14 @@
 //! The Brushes panel's Size row reports typed entries it clamped or refused, and takes the host's track curve.
+use egui::{Key, Modifiers, Vec2};
+use std::cell::RefCell;
+use std::rc::Rc;
+use std::sync::Arc;
 use waraq_draw::ui::brush_presets::{BrushCardParts, BrushesPanel};
 use waraq_ui::contract::{Bind, Role};
 use waraq_ui::patterns::presets::{PresetFns, PresetRow, PresetSource, PresetState};
 use waraq_ui::runtime::env::Env;
 use waraq_ui::testing::{Fixture, Target, trial};
 use waraq_ui::value_drag::SliderScale;
-use egui::{Key, Modifiers, Vec2};
-use std::cell::RefCell;
-use std::rc::Rc;
-use std::sync::Arc;
 
 use waraq_host::{AppInfo, Host as AppHost};
 

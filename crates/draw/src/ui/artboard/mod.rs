@@ -9,11 +9,11 @@
 use crate::geometry::artboard::{resized_keep_ratio, resized_rect};
 use crate::ui::add_beside::AddSide;
 use crate::ui::slice::Run;
+use std::sync::Arc;
 use waraq_behavior::EditEvent;
 use waraq_behavior::kurbo::{Point, Rect, Size, Vec2};
 use waraq_keymap::Mods;
 use waraq_theme::Srgba;
-use std::sync::Arc;
 
 mod background;
 pub(crate) mod bar;

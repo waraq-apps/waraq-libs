@@ -1,6 +1,9 @@
 //! The Curves dialog's Input and Output with no point selected: they read out the curve under the pointer as text, and
 //! turn back into the selected point's fields when a point is selected (photowaraq#14435).
 
+use egui::{Pos2, Vec2, pos2, vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_imaging::ui::adjust::{AdjustContext, CurvesMode, CurvesPanel, ToneChannels, ToneCurves, ToneSpace};
 use waraq_imaging::ui::curve::{Curve, CurveEditor};
 use waraq_theme::{Contrast, Mode};
@@ -8,9 +11,6 @@ use waraq_ui::contract::{Bind, Role};
 use waraq_ui::testing::access::name;
 use waraq_ui::testing::pointer::{gone, moved, press, release, secondary};
 use waraq_ui::testing::{Fixture, style, trial};
-use egui::{Pos2, Vec2, pos2, vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 /// The curve the reference application was measured with: over input 64 it reads 20.
 const MEASURED: [[f32; 2]; 3] = [[0.0, 0.0], [128.0, 64.0], [255.0, 255.0]];

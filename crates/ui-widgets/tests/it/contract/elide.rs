@@ -1,10 +1,10 @@
 //! One-line cuts: each keeps the part of the text its place names and is no wider than its room.
 
+use egui::Shape;
 use waraq_i18n::Direction;
 use waraq_ui::contract::Show as _;
 use waraq_ui::display::{Elide, Text};
 use waraq_ui::testing::{Fixture, trial};
-use egui::Shape;
 
 /// The text `elide` shows of `text` in a room `width` wide in `direction`, and the width it takes.
 fn shown(text: &str, elide: Elide, width: f32, direction: Direction) -> (String, f32) {

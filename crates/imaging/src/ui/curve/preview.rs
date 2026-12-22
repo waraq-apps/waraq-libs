@@ -3,12 +3,12 @@
 use super::graph::{CurvePlot, CurveSampler, Map, PlotLook, outputs, paint_line};
 use super::model::{Curve, CurveDomain};
 use crate::ui::histogram::ChannelColor;
+use egui::{Rect, Response, Vec2};
 use waraq_behavior::{Input, Metrics, Sense};
 use waraq_ui::contract::{Common, Component, Cx, DisabledLook, MeasureCx, PaintUi, Props as _, Role};
 use waraq_ui::primitives::ContentPainterCx;
 use waraq_ui::runtime::env::Label;
 use waraq_ui::style::{ComponentStyle, StyleCx};
-use egui::{Rect, Response, Vec2};
 
 /// The style of a curve preview.
 #[derive(Clone, Debug, PartialEq, ComponentStyle)]

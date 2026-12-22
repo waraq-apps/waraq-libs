@@ -27,8 +27,8 @@
 use crate::shared::white_from_data_sourced;
 use crate::unpack::{unpack_lsb, unpack_words32_msb};
 use crate::{BlackLevel, Camera, Cfa, ColorData, Limits, Mode, OpcodeLists, Orientation, RawData, RawError, RawFormat, RawImage, Rect, Result};
-use waraq_tiff::{ByteOrder, Ifd, Tiff};
 use rayon::prelude::*;
+use waraq_tiff::{ByteOrder, Ifd, Tiff};
 
 const CROP_TOP_LEFT: u16 = 0x0110;
 const CROPPED_SIZE: u16 = 0x0111;

@@ -6,15 +6,15 @@
 use super::embed::{self, CloseDecision};
 use crate::runtime::InstallSpec;
 use crate::runtime::frame::{FrameInput, FrameOutput, request_repaint_after};
+use egui::{Context, Ui};
+use std::sync::{Arc, Mutex};
+use std::time::Duration;
 use waraq_behavior::placement::Defaults;
 use waraq_host::target::{Backend, ShellInfo};
 use waraq_platform::diagnostics::RuntimeDiagnostics;
 use waraq_window::policy::Decision;
 use waraq_window::restore::Store;
 use waraq_window::system::{SystemWindows, WindowSystem};
-use egui::{Context, Ui};
-use std::sync::{Arc, Mutex};
-use std::time::Duration;
 use web_time::Instant;
 
 /// Copies the active adapter and the CPU time of the previous frame from eframe. Call when the user sends a
@@ -232,10 +232,10 @@ impl<A: ShellApp> eframe::App for Driver<A> {
 /// root's.
 #[cfg(not(target_arch = "wasm32"))]
 pub fn native_options(spec: &AppSpec) -> eframe::NativeOptions {
+    use egui::{Pos2, ViewportBuilder};
     use waraq_behavior::placement::place;
     use waraq_window::policy::apply;
     use waraq_window::restore::MAIN;
-    use egui::{Pos2, ViewportBuilder};
     let saved = spec.placement.lock().unwrap_or_else(std::sync::PoisonError::into_inner).get(MAIN);
     // The monitors are not known before the window exists, so the saved geometry is kept as it is.
     let placed = place(saved.as_ref(), &[], None, &spec.defaults);

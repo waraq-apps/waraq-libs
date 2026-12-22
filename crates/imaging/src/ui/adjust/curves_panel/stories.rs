@@ -6,8 +6,8 @@ use crate::ui::adjust::{ToneChannel, ToneChannels, TonePicker, ToneSpace};
 use crate::ui::curve::Curve;
 use crate::ui::curve::stories::story_bins;
 use crate::ui::histogram::ChannelColor;
-use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
 use egui::Ui;
+use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
 
 /// The host's values of the panel story.
 #[derive(Clone, Debug, PartialEq)]

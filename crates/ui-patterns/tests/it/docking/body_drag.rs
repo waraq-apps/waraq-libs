@@ -1,6 +1,8 @@
 //! A drag that starts on a control in a docked panel's body belongs to that control, not to the dock around it: the
 //! dock's own drags (tabs, splitters) start only on their own parts.
 
+use egui::{Ui, Vec2};
+use std::sync::Arc;
 use waraq_behavior::Axis;
 use waraq_behavior::dock::{Layout, Node, SplitSize, Workspace};
 use waraq_ui::contract::{Bind, BodyCx, Lazy, PlainData, Props as _, Scroll, Show as _, ShowContainer as _, Sizing, Tracked};
@@ -11,8 +13,6 @@ use waraq_ui::patterns::dock::DockArea;
 use waraq_ui::runtime::commands::CommandScope;
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui::value_drag::{Slider, SliderThumb};
-use egui::{Ui, Vec2};
-use std::sync::Arc;
 
 #[derive(PlainData)]
 struct Specs;

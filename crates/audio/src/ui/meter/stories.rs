@@ -1,10 +1,10 @@
 //! Stories of the level meter.
 
 use super::{ChannelLevel, LevelMeter, LoudnessReadout, MeterBridge, MeterScale, ScaleSide};
+use egui::Ui;
 use waraq_behavior::Axis;
 use waraq_ui::contract::Show as _;
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
 
 #[story(LevelMeter, covers = [Default], drive = Drive::Never)]
 fn level_meter(ui: &mut Ui, _: &mut StoryData) -> StoryOutput {

@@ -15,10 +15,10 @@ use crate::menu::Menu;
 use crate::primitives::TextOptions;
 use crate::runtime::env::Label;
 use crate::style::{ComponentStyle, FocusLook, StyleCx, SurfaceLook};
-use waraq_behavior::{Caret, Codec, Flow, Granularity, IconId, Intent, Metrics, NavShape, NotAValue, PartKey, Proposal, Roving, Sense};
-use waraq_theme::Variant;
 use egui::{Rect, Response, Vec2, pos2, vec2};
 use std::borrow::Cow;
+use waraq_behavior::{Caret, Codec, Flow, Granularity, IconId, Intent, Metrics, NavShape, NotAValue, PartKey, Proposal, Roving, Sense};
+use waraq_theme::Variant;
 
 /// The characters that end a chip in typed or pasted text.
 const SEPARATORS: [char; 3] = [',', ';', '\n'];

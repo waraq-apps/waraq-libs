@@ -3,12 +3,12 @@
 #[cfg(feature = "suite")]
 pub(crate) mod stories;
 
+use egui::{AsIdSalt, IdSalt, Ui};
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{Bind, Pattern, PopupKind, Props, Remember as _, Show as _, ShowContainer as _, clicked};
 use waraq_ui::layout_components::Stack;
 use waraq_ui::popover::Popover;
 use waraq_ui::runtime::env::Label;
-use egui::{AsIdSalt, IdSalt, Ui};
 
 use super::{AxisSliders, AxisSlidersOutput, AxisValues, FontAxis, NamedInstance};
 

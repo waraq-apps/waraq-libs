@@ -1,13 +1,13 @@
 //! `LineBreaks::Host`: a single-line field that edits one line of its host's document reports the keys and pastes that
 //! break or join lines instead of applying them.
 
+use egui::{Event, Key, Modifiers};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_ui::contract::{Bind, Show as _};
 use waraq_ui::primitives::{LineBreak, LineBreaks};
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui::text::TextField;
-use egui::{Event, Key, Modifiers};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 /// The field under test and what its passes reported.
 struct Line {

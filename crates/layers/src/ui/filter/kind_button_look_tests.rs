@@ -1,14 +1,14 @@
 //! Filter-only paint states, driven through the public bar rather than the button's style function.
 
+use egui::{Color32, Event, Pos2, Rect, Shape, Stroke};
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_layers::ui::filter::{FilterBy, FilterKind, LayerFilter, LayerFilterBar, SmartKind};
 use waraq_theme::{Contrast, Mode, Rgba, relative_luminance};
 use waraq_ui::contract::Bind;
 use waraq_ui::runtime::env::Env;
 use waraq_ui::testing::pointer::{moved, press, release};
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Color32, Event, Pos2, Rect, Shape, Stroke};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 const PIXEL: &str = "Filter for pixel layers";
 const LINKED: &str = "Filter for smart objects linked locally";

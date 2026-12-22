@@ -21,11 +21,11 @@ use crate::primitives::{DocRun, DocText, Draw, PaintShape, RectSide, RuleKind, S
 use crate::runtime::commands::FireSource;
 use crate::runtime::env::{Label, WordTemplate};
 use crate::style::{DataColor, Flags, IconLook, StyleColor, StyleCx, SurfaceLook, TextLook, UiTokens};
+use egui::{CornerRadius, Pos2, Rect, Vec2};
 use waraq_behavior::{ColumnKey, Metrics, NavShape, PartKey, PartRef, PointerButton, PressPhase, Proposal, Roving, Sense};
 use waraq_keymap::Mods;
 use waraq_theme::variant::{Emphasis, Tone};
 use waraq_theme::{Rgba, Stateful, States, TypeRole, Variant, over};
-use egui::{CornerRadius, Pos2, Rect, Vec2};
 
 pub(super) const TOGGLE: PartKey = PartKey::new("toggle");
 pub(super) const TEXT_CELL: PartKey = PartKey::new("text-cell");

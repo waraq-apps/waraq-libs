@@ -1,6 +1,9 @@
 //! The canvas controls over an object's own coordinates (a clip's): drawn and hit through the object's transform, keyed
 //! by part under the control's automation key, their edits back in the object's coordinates.
 
+use egui::{Pos2, pos2, vec2};
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_behavior::CanvasView;
 use waraq_behavior::kurbo::{Affine, Point, Vec2};
 use waraq_draw::ui::corner::{CornerPoint, CornerTarget};
@@ -10,9 +13,6 @@ use waraq_draw::ui::{
 use waraq_ui::canvas::Canvas;
 use waraq_ui::contract::{Bind, Props as _, Show as _, ShowContainer as _};
 use waraq_ui::testing::{Fixture, pointer, trial};
-use egui::{Pos2, pos2, vec2};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 /// Twice the size, moved right and down: an object's coordinates to the document's.
 fn object() -> Affine {

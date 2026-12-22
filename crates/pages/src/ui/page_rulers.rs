@@ -5,6 +5,7 @@
 #[cfg(feature = "suite")]
 pub(crate) mod stories;
 
+use egui::{AsIdSalt, CornerRadius, IdSalt, Pos2, Rangef, Rect, Response, Ui, Vec2, pos2, vec2};
 use waraq_behavior::kurbo::Point;
 use waraq_behavior::{
     Axis, CursorIcon, GesturePhase, HitLevel, HitPriority, Metrics, NavMove, NavShape, PartKey, PointerButton, PressPhase, Roving, Sense,
@@ -21,7 +22,6 @@ use waraq_ui::primitives::{PaintShape, RulerFace, StrokeWidth, TextRun, Tick, Ti
 use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::runtime::focus::{ActivateKeys, FocusShape, KeyUse};
 use waraq_ui::style::{ComponentStyle, FocusLook, StyleColor, StyleCx, TextLook, TypeRole};
-use egui::{AsIdSalt, CornerRadius, IdSalt, Pos2, Rangef, Rect, Response, Ui, Vec2, pos2, vec2};
 
 use super::margins::{MarginHandles, MarginHandlesOutput, MarginRules, PageEdges};
 use super::view::PlacedPage;

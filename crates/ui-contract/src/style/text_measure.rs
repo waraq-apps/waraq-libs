@@ -6,11 +6,11 @@ use super::Span;
 use super::tokens::UiTokens;
 use crate::fonts::StackFacts;
 use crate::runtime::egui::text_layout;
-use waraq_i18n::Direction;
-use waraq_theme::TypeRole;
 use egui::epaint::text::TextDirection;
 use egui::text::{LayoutJob, TextFormat, TextWrapping};
 use egui::{Align, Color32, Context};
+use waraq_i18n::Direction;
+use waraq_theme::TypeRole;
 
 pub(crate) fn tabular_features() -> egui::epaint::text::FontFeatures {
     egui::epaint::text::FontFeatures::new([(*b"tnum", 1)])

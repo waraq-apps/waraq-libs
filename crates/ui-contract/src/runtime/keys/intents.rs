@@ -3,11 +3,11 @@
 use super::route::push;
 use super::{Nudge, Source, Stage, current, with};
 use crate::runtime::focus::{self};
+use egui::{Context, Id, Vec2};
+use std::sync::Arc;
 use waraq_behavior::focus::{EscapeFacts, EscapeStep, escape_step};
 use waraq_behavior::{AccessAction, AccessRequest, CancelRule, EditCommand, EditorInput, Intent, MoveMods, NavMove, OwnerClass, PartRef};
 use waraq_keymap::{Chord, Key, Mods};
-use egui::{Context, Id, Vec2};
-use std::sync::Arc;
 
 type PlacedAccess = (AccessRequest, Option<usize>, Option<Arc<crate::runtime::access::text::Report>>);
 

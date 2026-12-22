@@ -1,5 +1,6 @@
 //! `LayersPanel` at No Thumbnails: every layer row keeps a glyph of its kind where its picture was (photowaraq#20345).
 
+use egui::{Rect, Shape, TextureId, Vec2};
 use waraq_layers::ui::mock::FakeLayers;
 use waraq_layers::ui::options::LayersSettings;
 use waraq_layers::ui::panel::LayersPanel;
@@ -7,7 +8,6 @@ use waraq_layers::ui::tree::{LayerInfo, LayerKind, ThumbBadge};
 use waraq_ui::contract::Tracked;
 use waraq_ui::list::ThumbSize;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Rect, Shape, TextureId, Vec2};
 
 /// An icon the frame paints: its texture and the bounds of its texture coordinates, which tell one picture from
 /// another, with where it sits.

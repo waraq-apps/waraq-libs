@@ -4,13 +4,13 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
+use egui::vec2;
 use waraq_behavior::{IconId, Mixed};
 use waraq_timeline::ui::{TransportBar, TransportBarSettings, TransportButton, TransportLook};
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{Bind, Role, Show as _};
 use waraq_ui::runtime::env::Direction;
 use waraq_ui::testing::{Fixture, trial};
-use egui::vec2;
 
 #[derive(Default)]
 struct Seen {

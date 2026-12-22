@@ -2,6 +2,7 @@
 //! shows nothing, as at the bottom edge; the start edge still reveals the rail, Tab still shows every bar, and Full
 //! Screen With Menu Bar after Tab keeps its top-edge reveal.
 
+use egui::{Event, Key, Modifiers, Pos2, Rect, Sense, ViewportId, pos2};
 use waraq_ui::contract::{Bind, Show as _};
 use waraq_ui::display::Text;
 use waraq_ui::runtime::env::{RevealEdge, RootEnv, WindowKey};
@@ -10,7 +11,6 @@ use waraq_ui::runtime::frame::{ChromeToggle, request_chrome_toggle};
 use waraq_ui::shell::{AppShell, ScreenMode, Slot};
 use waraq_ui::testing::pointer::moved;
 use waraq_ui::testing::{Frames, trial};
-use egui::{Event, Key, Modifiers, Pos2, Rect, Sense, ViewportId, pos2};
 
 /// Inside the top strip, away from the start and end strips.
 const TOP: Pos2 = pos2(400.0, 1.0);

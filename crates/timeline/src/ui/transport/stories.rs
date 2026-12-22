@@ -1,6 +1,7 @@
 //! Stories of the transport bar and the media controls.
 
 use super::{MediaControls, TransportBar, TransportBarSettings, TransportButton, TransportLook};
+use egui::{Key, Modifiers, Ui};
 use waraq_behavior::IconId;
 use waraq_ui::bars::BarBackgroundPress;
 use waraq_ui::contract::{Show as _, ShowContainer as _};
@@ -8,7 +9,6 @@ use waraq_ui::display::{Picture, PictureSize, Text};
 use waraq_ui::layout_components::Stack;
 use waraq_ui::list::{ThumbAspect, ThumbSize};
 use waraq_ui::testing::{Drive, Fixture, StoryData, StoryOutput, story};
-use egui::{Key, Modifiers, Ui};
 
 #[story(TransportBar<'static>, covers = [Default], drive = Drive::Never)]
 fn transport_bar(ui: &mut Ui, data: &mut StoryData) -> StoryOutput {

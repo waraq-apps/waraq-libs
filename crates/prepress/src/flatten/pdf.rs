@@ -25,6 +25,7 @@ use std::collections::HashMap;
 use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::sync::Arc;
 
+use kurbo::{Affine, BezPath, PathEl, Point, Rect, Shape, Stroke, StrokeOpts};
 use waraq_pdf::interpret::color::{CmykSimulation, ColorSpace, Ink as PdfInk, InkPaint, InkSpace, SpotAlternate};
 use waraq_pdf::interpret::font::{Glyph, OutlineGlyph};
 use waraq_pdf::interpret::hayro_cmap::BfString;
@@ -40,7 +41,6 @@ use waraq_pdf::syntax::object::dict::keys::{ANNOTS, AP, BITS_PER_COMPONENT, COLO
 use waraq_pdf::syntax::object::{Array, Dict, Name, Stream};
 use waraq_pdf::syntax::page::Page;
 use waraq_pdf::{OpenError, open_slice};
-use kurbo::{Affine, BezPath, PathEl, Point, Rect, Shape, Stroke, StrokeOpts};
 
 use super::font::FontCache;
 #[cfg(test)]

@@ -1,12 +1,12 @@
 //! A docked panel group.
 
+use egui::{Pos2, Rect, Vec2};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{Show as _, ShowContainer as _};
 use waraq_ui::docking::{DockGroup, DragUnit, GroupGrip, PanelKey, PanelTitle, Titles};
 use waraq_ui::testing::{Fixture, Frames, pointer, trial};
-use egui::{Pos2, Rect, Vec2};
-use std::cell::Cell;
-use std::rc::Rc;
 
 // A minimized group shows its header alone: its body does not run, so it leaves no node and nothing a press could
 // reach under the groups below it. Expanded, the same body shows.
@@ -432,8 +432,8 @@ fn an_end_placed_header_settles() {
 // the point); outside both, none.
 #[trial]
 fn a_panel_at_a_point_is_the_top_layers_active_panel() {
-    use waraq_ui::docking::{DockTargets, FloatingGroup};
     use std::cell::RefCell;
+    use waraq_ui::docking::{DockTargets, FloatingGroup};
     let dock = egui::Id::unique("panel_at dock");
     let probes = Rc::new(RefCell::new(Vec::<Pos2>::new()));
     let answers = Rc::new(RefCell::new(Vec::<Option<usize>>::new()));

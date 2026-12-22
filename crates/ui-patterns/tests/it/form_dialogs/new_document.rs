@@ -1,6 +1,11 @@
 //! New Document: saved presets, the Save Document Preset pane, Bitmap's depth, the Web and Mobile cards' Artboards, the
 //! pixel aspect ratio, the card layout and the tabs a `Presets` dialog shows.
 
+use egui::{Key, Modifiers, Ui, Vec2};
+use serde::{Deserialize, Serialize};
+use serde_json::json;
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_behavior::{IconId, MotionMode};
 use waraq_ui::buttons::{Button, IconButton};
 use waraq_ui::contract::{Bind, Props as _, Role, SaveKey, Show as _, clicked};
@@ -13,11 +18,6 @@ use waraq_ui::patterns::form_dialogs::{
 use waraq_ui::patterns::presets::{GroupPath, NamedPresetEvent, PresetLibrary};
 use waraq_ui::runtime::memory::MemoryStage;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Key, Modifiers, Ui, Vec2};
-use serde::{Deserialize, Serialize};
-use serde_json::json;
-use std::cell::RefCell;
-use std::rc::Rc;
 
 /// Opens the Save Document Preset pane with the icon on the Document Name row, types `name` over the proposed one and saves.
 fn save_preset(fixture: &mut Fixture, name: &str) {
@@ -314,11 +314,11 @@ fn bitmap_is_one_bit_without_a_transparent_background() {
 
 #[trial]
 fn recent_preset_cards_paint_one_small_page_at_its_aspect() {
+    use std::cell::Cell;
     use waraq_behavior::PixelSize;
     use waraq_host::target::Os;
     use waraq_ui::runtime::access::Role;
     use waraq_ui::testing::{Frames, install_spec, pointer};
-    use std::cell::Cell;
 
     let wide = PixelSize::new(1200, 900);
     let tall = PixelSize::new(600, 1200);
@@ -434,12 +434,12 @@ fn preset_cards_in_the_page_look_paint_paper_and_no_outline() {
 /// darkens the dialog under it, with the page's paper on it; the selected card takes the hover fill.
 #[trial]
 fn preset_cards_in_the_page_tile_look_rest_on_a_tile() {
+    use std::cell::Cell;
     use waraq_behavior::PixelSize;
     use waraq_ui::patterns::form_dialogs::PresetCardLook;
     use waraq_ui::runtime::access::Role;
     use waraq_ui::runtime::env::{Env, with_env};
     use waraq_ui::testing::Frames;
-    use std::cell::Cell;
 
     let to_color = |[r, g, b, a]: [u8; 4]| egui::Color32::from_rgba_unmultiplied(r, g, b, a);
     let colors = Cell::new((egui::Color32::TRANSPARENT, egui::Color32::TRANSPARENT));
@@ -1149,9 +1149,9 @@ fn enter_respects_create_disabled_on_empty_saved() {
 /// under the page outline.
 #[trial]
 fn the_preset_cards_fill_the_column_and_show_their_size_lines_whole() {
+    use std::cell::Cell;
     use waraq_ui::contract::Gap;
     use waraq_ui::runtime::access::Role;
-    use std::cell::Cell;
 
     let mut options = DocumentOptions::default();
     let column_gap = Rc::new(Cell::new(0.0f32));

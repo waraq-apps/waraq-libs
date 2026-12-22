@@ -1,8 +1,8 @@
 //! Regression coverage for sliding tab underlines.
 
+use egui::{Id, Rect};
 use waraq_ui::tabs::{SlidingUnderline, UnderlineFrame};
 use waraq_ui::testing::trial;
-use egui::{Id, Rect};
 fn rect(x: f32) -> Rect {
     Rect::from_min_size(egui::pos2(x, 30.0), egui::vec2(40.0, 2.0))
 }

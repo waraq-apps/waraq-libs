@@ -2,8 +2,8 @@
 //! `styles.xml` doesn't write `w:outlineLvl` (some producers leave it out). Word for Windows,
 //! opening such a file, reports `OutlineLevel` 1 and 2 for "heading 1" and "heading 2" (whatever
 //! their style ids) and body text for a custom style.
-use waraq_wordmodel::Paragraph;
 use std::io::Write;
+use waraq_wordmodel::Paragraph;
 
 const W: &str = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
 

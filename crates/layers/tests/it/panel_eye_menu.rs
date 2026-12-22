@@ -1,6 +1,9 @@
 //! The eye's right-click menu and the row menu's colour submenu: the visibility entries before the colours
 //! (photowaraq#17359), and each colour as a small square before its name on the menu's own fill (photowaraq#18489).
 
+use egui::{Color32, Pos2, Rect, Shape, Vec2};
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_behavior::{EditEvent, Mixed};
 use waraq_layers::ui::mock::FakeLayers;
 use waraq_layers::ui::panel::{LayerColumn, LayersEvent, LayersPanel};
@@ -8,9 +11,6 @@ use waraq_layers::ui::tree::{LayerInfo, LayerKind, LayerRowKey};
 use waraq_theme::LabelColor;
 use waraq_ui::contract::{Entry, Tracked};
 use waraq_ui::testing::{Fixture, Target, pointer, trial};
-use egui::{Color32, Pos2, Rect, Shape, Vec2};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 type Seen = Rc<RefCell<Vec<LayersEvent<u32>>>>;
 

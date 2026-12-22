@@ -1,5 +1,8 @@
 //! Live preferences apply an edit without waiting for the window to close.
 
+use egui::{Key, Modifiers, Pos2, Ui, vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_ui::contract::Bind;
 use waraq_ui::patterns::preferences::{
     Closed, PageSpec, PrefValue, PreferencesDraft, PreferencesLayout, PreferencesMode, PreferencesModel, PreferencesState, PreferencesWindow,
@@ -11,9 +14,6 @@ use waraq_ui::runtime::words::CommonWords;
 use waraq_ui::sections::SectionWords;
 use waraq_ui::testing::pointer::{moved, press, release};
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Key, Modifiers, Pos2, Ui, vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 #[derive(Default)]
 struct Model {

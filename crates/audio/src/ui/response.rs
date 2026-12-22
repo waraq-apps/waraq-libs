@@ -3,6 +3,7 @@
 use std::ops::RangeInclusive;
 use std::sync::Arc;
 
+use egui::{Pos2, Rect, Response, Vec2, pos2};
 use waraq_behavior::nav::{LARGE_STEPS, STEP_SHARE, StepResult, ValueAxes, ValueSteps, step_value};
 use waraq_behavior::{AccessAction, CursorIcon, Metrics, Mixed, MoveMods, NavMove, PartKey, PointerButton, PressPhase, Sense, Wheel};
 use waraq_theme::{Stateful, TypeRole};
@@ -15,7 +16,6 @@ use waraq_ui::runtime::env::Label;
 use waraq_ui::runtime::focus::{ActivateKeys, KeepKeys, KeyUse};
 use waraq_ui::style::{ComponentStyle, Corners, DataColor, FocusLook, MarkerLook, RuleKind, StyleColor, StyleCx, SurfaceKind, TextLook};
 use waraq_ui::value_drag::SliderScale;
-use egui::{Pos2, Rect, Response, Vec2, pos2};
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

@@ -1,15 +1,15 @@
 //! A host's request to open a group's panel menu (`open_panel_menu`), driven through a dock area and its host.
 
 use super::Numbered;
+use egui::{Key, Modifiers, Pos2, Ui, Vec2};
+use std::cell::Cell;
+use std::rc::Rc;
+use std::sync::Arc;
 use waraq_behavior::dock::{Layout, Node, Workspace};
 use waraq_ui::contract::{Bind, BodyCx, Role, Tracked};
 use waraq_ui::docking::{DockConfig, DockPanels, open_panel_menu};
 use waraq_ui::patterns::dock::DockArea;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Key, Modifiers, Pos2, Ui, Vec2};
-use std::cell::Cell;
-use std::rc::Rc;
-use std::sync::Arc;
 
 /// A panel no group of the area shows.
 const UNSHOWN: usize = 9;

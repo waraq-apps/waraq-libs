@@ -3,11 +3,11 @@
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
+use egui::{Id, Key, Modifiers, vec2};
 use waraq_behavior::{CancelReason, EditEvent, PartKey};
 use waraq_color_ui::ui::BalanceWheel;
 use waraq_ui::contract::{Bind, Show as _};
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Id, Key, Modifiers, vec2};
 
 /// A drag stays in the unit disc, commits once, resets on double click, and restores on Escape.
 #[trial]

@@ -1,5 +1,7 @@
 //! A length field keeps the document's unit and shows the user's.
 
+use egui::{Event, Key, Modifiers, Pos2, Ui};
+use std::cell::{Cell, RefCell};
 use waraq_behavior::NumberCodec;
 use waraq_ui::contract::{Bind, Props as _, Show as _};
 use waraq_ui::runtime::env::{Env, LengthUnits, UnitKind};
@@ -7,8 +9,6 @@ use waraq_ui::testing::input::key_press;
 use waraq_ui::testing::pointer::click;
 use waraq_ui::testing::{Frames, trial};
 use waraq_ui::text::NumberField;
-use egui::{Event, Key, Modifiers, Pos2, Ui};
-use std::cell::{Cell, RefCell};
 
 /// A length the field starts from, in the document's points.
 const START: f64 = 72.0;

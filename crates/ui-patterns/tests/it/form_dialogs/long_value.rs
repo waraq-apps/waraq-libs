@@ -1,11 +1,11 @@
 //! A read-only row whose value has no break opportunity wraps inside the dialog: the dialog keeps to its share of the
 //! window rather than growing to the value's one-line width.
 
+use egui::vec2;
 use waraq_ui::contract::Bind;
 use waraq_ui::patterns::form_dialogs::{DialogFields, Param, ParamDialog};
 use waraq_ui::testing::snapshot::layer_rects;
 use waraq_ui::testing::{Fixture, trial};
-use egui::vec2;
 
 #[trial]
 fn a_long_unbroken_read_only_value_wraps_inside_the_dialog() {

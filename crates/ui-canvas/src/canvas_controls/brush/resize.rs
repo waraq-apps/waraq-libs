@@ -4,10 +4,10 @@ use super::{FalloffPreview, TipFalloff};
 use crate::canvas_controls::CanvasControlWords;
 use crate::runtime::env::{Label, UnitKind, Units};
 use crate::style::DataColor;
+use egui::Pos2;
 use waraq_behavior::kurbo::Point;
 use waraq_behavior::{CanvasView, GesturePhase, PointerButton};
 use waraq_keymap::Mods;
-use egui::Pos2;
 
 /// Screen points of vertical travel from level 0 to 1.
 pub const RESIZE_TRAVEL: f32 = 200.0;

@@ -1,10 +1,10 @@
 //! The history panel applies the host's delete rule on both paths a row can be deleted by, and a press on a row's
 //! source cell sets the source without moving the document's history.
 
-use waraq_ui::patterns::panels::{HistoryEvent, HistoryFooter, HistoryKey, HistoryPanel, HistoryRow};
-use waraq_ui::testing::{Fixture, trial};
 use std::cell::RefCell;
 use std::rc::Rc;
+use waraq_ui::patterns::panels::{HistoryEvent, HistoryFooter, HistoryKey, HistoryPanel, HistoryRow};
+use waraq_ui::testing::{Fixture, trial};
 
 type Seen = Rc<RefCell<Vec<HistoryEvent>>>;
 

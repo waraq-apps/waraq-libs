@@ -12,14 +12,14 @@ use crate::runtime::focus::{self};
 use crate::runtime::keys::Intents;
 use crate::runtime::memory::{MemoryStage, StageAccess, sealed};
 use crate::style::{Ink, StateSet};
-use waraq_behavior::{Cursor, CursorPriority, EditEvent, Flow, PartKey, PartRef, PressCancel, PressState, Sense};
-use waraq_keymap::Chord;
 use egui::{Context, Id, Rect, Response};
 use std::any::Any;
 use std::cell::RefCell;
 use std::fmt::Debug;
 use std::ops::{Deref, Range};
 use std::sync::Arc;
+use waraq_behavior::{Cursor, CursorPriority, EditEvent, Flow, PartKey, PartRef, PressCancel, PressState, Sense};
+use waraq_keymap::Chord;
 
 /// How a component was activated this pass.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

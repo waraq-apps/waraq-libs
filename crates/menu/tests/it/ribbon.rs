@@ -6,6 +6,7 @@ use std::collections::HashMap;
 use std::rc::Rc;
 use std::sync::Arc;
 
+use egui::{Event, Id, Key, Modifiers, PointerButton, Pos2, Ui, vec2};
 use waraq_behavior::{IconId, MotionMode};
 use waraq_keymap::CommandRef;
 use waraq_menu::ribbon::{GroupWords, RibbonBody, RibbonFit, RibbonLook, RibbonWords};
@@ -23,7 +24,6 @@ use waraq_ui::testing::access::Declared;
 use waraq_ui::testing::focus::AccessActionKind;
 use waraq_ui::testing::{Fixture, MemoRun, is_measuring, last_frame_memo_runs, last_pass_measuring_runs, trial};
 use waraq_ui::text::NumberField;
-use egui::{Event, Id, Key, Modifiers, PointerButton, Pos2, Ui, vec2};
 
 /// How collapsed a level is: 0 full, 1 compact, 2 collapsed.
 fn rank(level: GroupLevel) -> u8 {

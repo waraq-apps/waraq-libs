@@ -2,8 +2,8 @@
 use std::fs::File;
 use std::path::{Path, PathBuf};
 
-use waraq_audio::{AudioBuffer, BitDepth, BwfInfo, ChannelLayout, EncodeFormat, EncodeOptions, FileEncoder};
 use uuid::Uuid;
+use waraq_audio::{AudioBuffer, BitDepth, BwfInfo, ChannelLayout, EncodeFormat, EncodeOptions, FileEncoder};
 
 use crate::{BwfUmid, Catalog, Error, Identity, Result, at, files};
 

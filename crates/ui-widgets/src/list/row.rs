@@ -14,13 +14,13 @@ use crate::contract::{Common, OpenChange, RowHeight, RowPressed, RowState, Show}
 use crate::primitives::{ContentPainterCx, HAlign, IconSpec, Span, TextRun};
 use crate::runtime::env::Label;
 use crate::style::DataColor;
+use egui::Rect;
+use std::borrow::Cow;
+use std::sync::Arc;
 use waraq_behavior::{ColumnKey, Cursor, PartRef};
 use waraq_i18n::Word;
 use waraq_theme::variant::Tone;
 use waraq_theme::{LabelColor, TypeRole};
-use egui::Rect;
-use std::borrow::Cow;
-use std::sync::Arc;
 
 mod output;
 mod paint;

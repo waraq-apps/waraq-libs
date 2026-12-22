@@ -7,9 +7,9 @@ pub use crate::runtime::env::RowPressed;
 use crate::runtime::env::{Counted, Label};
 pub use crate::runtime::keys::HoverKeys;
 use crate::style::StyleCx;
-use waraq_behavior::{Axis, ColumnKey, CopyKeys, MiddleButton, ReorderKeys};
 use std::any::Any;
 use std::sync::Arc;
+use waraq_behavior::{Axis, ColumnKey, CopyKeys, MiddleButton, ReorderKeys};
 
 /// Whether dragging an unselected row selects it at the initial drag start.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]

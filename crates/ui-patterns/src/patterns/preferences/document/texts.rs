@@ -6,13 +6,13 @@ use super::{CustomSettings, SettingsDocument};
 use crate::contract::Entry;
 use crate::patterns::preferences::model::{RowKind, RowSpec};
 use crate::runtime::env::{Label, UnitKind};
-use waraq_host::target::Os;
-use waraq_i18n::Words;
-use waraq_theme::Rgba;
 use serde::Serialize;
 use serde::de::DeserializeOwned;
 use std::ops::RangeInclusive;
 use std::sync::Arc;
+use waraq_host::target::Os;
+use waraq_i18n::Words;
+use waraq_theme::Rgba;
 
 /// The translated texts of the pages and rows, built from the draft's keys, the rules and the catalogs.
 pub(super) struct Texts {

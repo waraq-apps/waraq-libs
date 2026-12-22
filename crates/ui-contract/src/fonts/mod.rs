@@ -20,12 +20,12 @@ mod served;
 mod stack;
 
 pub use coverage::{Missing, Sample, assert_covers, assert_covers_with_system, missing_glyphs};
-pub use waraq_fonts_build::{EmbeddedFace, ServedFace};
 pub use language::{I18nScripts, LanguageScripts};
 pub use served::loader::{FetchDone, FetchWake, FontFetcher};
 pub use served::loading;
 pub use stack::{CjkRows, Emoji, Family, SEMIBOLD, Stack, SystemFonts, TAB_TITLE, UiFonts};
 pub(crate) use stack::{StackFacts, stack_facts};
+pub use waraq_fonts_build::{EmbeddedFace, ServedFace};
 
 use crate::runtime::egui::fonts as egui_fonts;
 use crate::runtime::frame;
@@ -102,8 +102,8 @@ pub(crate) fn load_with(ctx: &Context, definitions: FontDefinitions, providers: 
 pub(crate) mod facts_tests {
     use crate::fonts::{SEMIBOLD, TAB_TITLE, deflated_default_definitions, load, stack_facts};
     use crate::testing::trial;
-    use waraq_theme::{Contrast, Mode, TypeRole};
     use egui::{Context, FontFamily};
+    use waraq_theme::{Contrast, Mode, TypeRole};
 
     /// Definitions an app gives in place of the stack's carry what text layout reads: without the semibold family, a
     /// framework title draws in a family the definitions have.

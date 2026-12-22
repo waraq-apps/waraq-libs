@@ -1,6 +1,9 @@
 //! Opt-in scalar keys use real rows and the normal key stage; the native application baseline is separate.
 
 use crate::overlay::kit::{Opened, Opener, Seen};
+use egui::{Event, Id, ImeEvent, Key, Modifiers, Pos2, Rect, Ui, Vec2, ViewportId};
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_behavior::{EditEvent, MotionMode};
 use waraq_ui::contract::{Bind, Entry, Overlay, Props as _, Role, Show as _, Trigger};
 use waraq_ui::form::{SliderField, SliderFieldLayout};
@@ -12,9 +15,6 @@ use waraq_ui::testing::focus::{AccessActionKind, key_release};
 use waraq_ui::testing::input::{key_press, key_repeat};
 use waraq_ui::testing::{Fixture, Frames, pointer, trial};
 use waraq_ui::value_drag::{ScalarKeyPolicy, ScalarKeyTrigger, Slider};
-use egui::{Event, Id, ImeEvent, Key, Modifiers, Pos2, Rect, Ui, Vec2, ViewportId};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 const ROWS: [Rect; 2] =
     [Rect { min: Pos2::new(20.0, 20.0), max: Pos2::new(420.0, 80.0) }, Rect { min: Pos2::new(20.0, 100.0), max: Pos2::new(420.0, 160.0) }];

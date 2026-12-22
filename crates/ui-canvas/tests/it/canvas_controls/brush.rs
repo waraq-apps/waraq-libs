@@ -57,12 +57,12 @@ fn a_thin_stamp_on_a_large_document_still_shows() {
 /// `SMALL_TIP_GAP` points, then opaque crosshair arms on all four axes, at every display scale.
 #[trial]
 fn a_small_tips_image_leaves_a_clear_gap_between_the_tip_and_its_arms() {
+    use std::cell::RefCell;
+    use std::rc::Rc;
     use waraq_behavior::PaintedCursor;
     use waraq_ui::primitives::painted_image;
     use waraq_ui::runtime::env::Env;
     use waraq_ui::testing::Fixture;
-    use std::cell::RefCell;
-    use std::rc::Rc;
 
     let env: Rc<RefCell<Option<Env>>> = Rc::default();
     let seen = env.clone();
@@ -107,12 +107,12 @@ fn a_small_tips_image_leaves_a_clear_gap_between_the_tip_and_its_arms() {
 // The brush cursor's rules for a tip too small to read (photowaraq#13602): under 3 points across the tip shows inside
 // four crosshair arms that leave it clear; 3 points or more keep the outline.
 pub(crate) mod small_tip_rules {
+    use egui::{Pos2, Rect, Vec2};
     use waraq_behavior::kurbo::{Point, Rect as DocRect};
     use waraq_behavior::{CanvasView, Cursor, CursorBadge, OutlineWeight, PaintedCursor, PointerButton, RingTone};
     use waraq_ui::canvas::{ToolContext, ToolPointer};
     use waraq_ui::canvas_controls::brush::{BrushCursor, BrushCursorOptions, BrushTip, BrushTipOutline, PaintingCursor, TipRings};
     use waraq_ui::testing::trial;
-    use egui::{Pos2, Rect, Vec2};
 
     /// The pointer `cursor` gives through `BrushCursor::cursor`, with Caps Lock `caps_lock` and the pass's pointer at `at`.
     fn paint(cursor: BrushCursor<'_>, options: &BrushCursorOptions, view: &CanvasView, caps_lock: bool, at: Option<Pos2>) -> PaintedCursor {

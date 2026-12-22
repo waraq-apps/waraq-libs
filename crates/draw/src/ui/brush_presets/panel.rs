@@ -2,6 +2,7 @@
 
 use std::hash::Hash;
 
+use egui::{Response, Ui};
 use waraq_behavior::{EditEvents, IconId, Selection};
 use waraq_ui::buttons::IconButton;
 use waraq_ui::contract::{Bind, EditResponse, MemoProps, Outcome, Props as _, Show as _, ShowContainer as _, clicked};
@@ -14,7 +15,6 @@ use waraq_ui::sections::FooterAction;
 use waraq_ui::text::RangeAlert;
 use waraq_ui::tile_grid::TileZoom;
 use waraq_ui::value_drag::SliderScale;
-use egui::{Response, Ui};
 
 use super::picker::BrushPick;
 use super::settings::BrushPickerSettings;

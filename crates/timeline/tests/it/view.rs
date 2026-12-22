@@ -4,6 +4,7 @@
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
+use egui::{CursorIcon, Event, Id, Key, Modifiers, MouseWheelSource, MouseWheelUnit, Pos2, Rect, TouchPhase, Vec2, pos2, vec2};
 use waraq_timeline::ui::{TimelineLook, TimelineView, WheelScroll};
 use waraq_timeline::{FollowMode, FrameRate, Tick, TimeFormat, TimeView};
 use waraq_ui::buttons::Button;
@@ -12,7 +13,6 @@ use waraq_ui::layout_components::Stack;
 use waraq_ui::runtime::commands::Commands as _;
 use waraq_ui::runtime::focus::{FocusTarget, request};
 use waraq_ui::testing::{Fixture, pointer, trial};
-use egui::{CursorIcon, Event, Id, Key, Modifiers, MouseWheelSource, MouseWheelUnit, Pos2, Rect, TouchPhase, Vec2, pos2, vec2};
 
 /// The view's name, unique in the tree.
 const AREA: &str = "Timeline area";

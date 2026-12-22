@@ -16,11 +16,11 @@ use crate::runtime::focus::{FocusPolicy, Initial};
 use crate::runtime::frame;
 use crate::runtime::overlay::CloseReason;
 use crate::style::{ComponentStyle, StyleCx, SurfaceKind};
+use egui::{Response, Ui};
+use std::sync::Arc;
 use waraq_behavior::overlay::{Align, Side};
 use waraq_behavior::{Arrows, Metrics, MotionMode, NavShape, Roving, Sense, Value};
 use waraq_keymap::{Chord, Key};
-use egui::{Response, Ui};
-use std::sync::Arc;
 
 /// The style of a menu: the surface comes from the container.
 #[derive(Clone, Debug, PartialEq, ComponentStyle)]

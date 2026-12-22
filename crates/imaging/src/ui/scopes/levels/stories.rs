@@ -1,9 +1,9 @@
 //! Level plots with generated traces.
 
 use super::{LevelCodes, LevelFrame, LevelPlot, LevelScale};
+use egui::Ui;
 use waraq_ui::contract::Show as _;
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
 
 fn plot(ui: &mut Ui, channels: usize, scale: LevelScale) -> StoryOutput {
     let (columns, levels) = (96, 64);

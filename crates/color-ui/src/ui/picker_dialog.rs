@@ -9,6 +9,10 @@
 //! }
 //! ```
 
+use egui::{Context, Id, Ui};
+use serde::{Deserialize, Serialize};
+use std::borrow::Cow;
+use std::sync::Arc;
 use waraq_behavior::{CursorIcon, Mixed, Selection, SelectionChange, keyed};
 use waraq_cms::convert::CmykConverter;
 use waraq_host::Host;
@@ -39,10 +43,6 @@ use waraq_ui::runtime::words::CommonWords;
 use waraq_ui::sections::{DialogRole, FooterButton};
 use waraq_ui::tabs::{DialogTabLook, Tab, TabStrip};
 use waraq_ui::text::TextWords;
-use egui::{Context, Id, Ui};
-use serde::{Deserialize, Serialize};
-use std::borrow::Cow;
-use std::sync::Arc;
 
 use super::picker::TWO_COLUMNS;
 use super::{

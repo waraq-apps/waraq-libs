@@ -1,12 +1,12 @@
 #![cfg(windows)]
 
-use waraq_window::native::{CaptionEvent, Hits, NativeWindow, Zone, set_draws_through_opengl};
 use std::cell::Cell;
 use std::rc::Rc;
 use std::sync::{
     Arc,
     atomic::{AtomicBool, AtomicUsize, Ordering},
 };
+use waraq_window::native::{CaptionEvent, Hits, NativeWindow, Zone, set_draws_through_opengl};
 use winsafe::{
     self as w, co, gui,
     prelude::{GuiEventsParent, GuiWindow},

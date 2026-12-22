@@ -3,10 +3,10 @@
 use crate::runtime::egui::clipboard;
 use crate::runtime::keys;
 use crate::runtime::pending::Pending;
-use waraq_platform::clipboard::{ClipboardError, ClipboardImage, Flavor, HTML, MATHML, RTF, Written};
 use egui::{ColorImage, Context, Id};
 use std::path::PathBuf;
 use std::sync::Arc;
+use waraq_platform::clipboard::{ClipboardError, ClipboardImage, Flavor, HTML, MATHML, RTF, Written};
 
 /// One clipboard item.
 #[derive(Clone, Debug)]

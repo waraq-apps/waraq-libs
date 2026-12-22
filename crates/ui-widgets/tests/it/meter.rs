@@ -1,5 +1,7 @@
 //! The audio level meter: its dB scale, zone segments, marks, peak hold and screen-reader node.
 
+use egui::{Color32, Context, FullOutput, Pos2, RawInput, Rect, Response, Stroke, Ui, Vec2, accesskit, pos2, vec2};
+use std::sync::Arc;
 use waraq_host::target::ShellInfo;
 use waraq_ui::contract::{Looks, Show as _};
 use waraq_ui::meter::{
@@ -10,8 +12,6 @@ use waraq_ui::runtime::InstallSpec;
 use waraq_ui::style::StyleCx;
 use waraq_ui::testing::trial;
 use waraq_ui::testing::windows::FakeSystem;
-use egui::{Color32, Context, FullOutput, Pos2, RawInput, Rect, Response, Stroke, Ui, Vec2, accesskit, pos2, vec2};
-use std::sync::Arc;
 
 fn zone(lit: Color32) -> MeterZone {
     MeterZone::new(lit, lit.gamma_multiply(0.2))
@@ -315,12 +315,12 @@ fn invalid_constructor_sizes_stay_inert_in_flow_and_at_a_valid_rect() {
 
 #[trial]
 fn an_invalid_meter_does_not_advance_the_grid_cell() {
+    use std::cell::Cell;
+    use std::rc::Rc;
     use waraq_behavior::ColumnWidth;
     use waraq_ui::contract::ShowContainer as _;
     use waraq_ui::layout_components::Grid;
     use waraq_ui::testing::Fixture;
-    use std::cell::Cell;
-    use std::rc::Rc;
 
     let sibling_rects = |invalid: Option<Vec2>| {
         let seen = Rc::new(Cell::new([Rect::NOTHING; 2]));
@@ -409,11 +409,11 @@ fn meter_faces_report_their_orientation() {
 
 #[trial]
 fn invalid_meters_do_not_drop_siblings_in_a_shrinking_row() {
+    use std::cell::Cell;
+    use std::rc::Rc;
     use waraq_ui::contract::ShowContainer as _;
     use waraq_ui::layout_components::Row;
     use waraq_ui::testing::Fixture;
-    use std::cell::Cell;
-    use std::rc::Rc;
 
     for size in [vec2(0.0, 6.0), vec2(-1.0, 6.0), vec2(f32::NAN, 6.0), vec2(6.0, f32::INFINITY), vec2(5000.0, 6.0)] {
         for width in [100.0, 180.0] {

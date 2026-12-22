@@ -14,8 +14,8 @@
 
 use std::f64::consts::TAU;
 
-use waraq_geom::SubPath;
 use kurbo::{Affine, CubicBez, ParamCurve, Point, Vec2};
+use waraq_geom::SubPath;
 
 /// Most segments one outline may have.
 pub const MAX_TANGENT_SEGMENTS: usize = 10_000;
@@ -715,8 +715,8 @@ fn golden(g: &dyn Fn(f64) -> f64, mut lo: f64, mut hi: f64) -> (f64, f64) {
 mod tests {
     use std::cell::Cell;
 
-    use waraq_geom::shapes;
     use kurbo::Rect;
+    use waraq_geom::shapes;
 
     use super::*;
 

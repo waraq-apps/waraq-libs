@@ -2,9 +2,9 @@
 //! JSON leaves out at their defaults, and the sliders of list entries, behave like every other setting.
 #![allow(clippy::unwrap_used)]
 
+use serde_json::json;
 use waraq_crop_geom::Point;
 use waraq_develop_model::{DevelopSettings, Mask, PointColor, Preset, Section, SegMask, SettingsGroup, Upright, WbMode, extract_groups};
-use serde_json::json;
 
 fn preset(settings: serde_json::Value) -> Preset {
     Preset { id: "t".into(), name: "t".into(), group: "g".into(), settings, favorite: false, builtin: false }

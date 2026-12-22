@@ -11,14 +11,14 @@ use crate::primitives::{ContentPainterCx, Draw};
 use crate::runtime::env::{Direction, Env, Label, MotionPolicy, PointSize, UnitWords, Units, WordSet, Words};
 use crate::runtime::motion::loop_phase;
 use crate::style::StyleCx;
+use egui::{Pos2, Rect, Vec2};
+use std::any::Any;
+use std::sync::{Arc, OnceLock};
 use waraq_behavior::geometry::{SnapKinds, SnapLine};
 use waraq_behavior::kurbo::{self, Point};
 use waraq_behavior::{Axis, CancelReason, CanvasView, Cursor, CursorIcon, GestureId, PointerButton, PointerKind, PointerSample};
 use waraq_i18n::{Digits, Format, Region};
 use waraq_keymap::{Chord, Key, Mods};
-use egui::{Pos2, Rect, Vec2};
-use std::any::Any;
-use std::sync::{Arc, OnceLock};
 
 /// A pointer sample delivered to a tool, in screen points, with the pen's reading. A mouse reports pressure 1, no
 /// tilt and no eraser.

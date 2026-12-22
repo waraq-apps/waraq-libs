@@ -1,12 +1,12 @@
 //! Pointer and focus rules the pipeline keeps between the services: one press cancel path, parts and their focus.
 
+use egui::{Pos2, Rect, Ui, Vec2};
+use std::cell::{Cell, RefCell};
 use waraq_behavior::{PressPhase, Sense};
 use waraq_ui::contract::{Props as _, Show as _, ShowContainer as _};
 use waraq_ui::testing::pointer::{moved, press, release};
 use waraq_ui::testing::{Frames, trial};
 use waraq_ui_test_kit::contract::{Panel, Probe, Seen};
-use egui::{Pos2, Rect, Ui, Vec2};
-use std::cell::{Cell, RefCell};
 
 fn rect(x: f32, y: f32, w: f32, h: f32) -> Rect {
     Rect::from_min_size(Pos2::new(x, y), Vec2::new(w, h))

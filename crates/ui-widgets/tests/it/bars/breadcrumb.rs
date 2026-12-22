@@ -1,10 +1,10 @@
 //! `BreadcrumbBar`: how a path splits into crumbs, which crumbs a room shows, the nodes it reports and how a long
 //! ancestor elides.
 
+use egui::Vec2;
 use waraq_ui::bars::{Bar, BarKind, BreadcrumbBar, path_crumbs};
 use waraq_ui::contract::{Entry, Show as _, ShowContainer as _};
 use waraq_ui::testing::{Fixture, trial};
-use egui::Vec2;
 
 fn pairs(path: &str) -> Vec<(String, String)> {
     path_crumbs(path).iter().map(|crumb| (crumb.label().as_str().to_owned(), crumb.value().cloned().unwrap_or_default())).collect()

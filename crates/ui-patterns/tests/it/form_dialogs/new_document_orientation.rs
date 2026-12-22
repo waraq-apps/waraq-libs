@@ -1,11 +1,11 @@
 //! The orientation segments are page glyphs with accessible names and still turn the document.
 
-use waraq_ui::contract::Bind;
-use waraq_ui::patterns::form_dialogs::{DocumentOptions, NewDocumentDialog};
-use waraq_ui::testing::{Fixture, trial};
 use egui::Vec2;
 use std::cell::RefCell;
 use std::rc::Rc;
+use waraq_ui::contract::Bind;
+use waraq_ui::patterns::form_dialogs::{DocumentOptions, NewDocumentDialog};
+use waraq_ui::testing::{Fixture, trial};
 
 #[trial]
 fn orientation_uses_icons_and_swaps_the_document_dimensions() {

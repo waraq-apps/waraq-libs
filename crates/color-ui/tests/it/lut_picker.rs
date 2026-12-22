@@ -4,11 +4,11 @@ use std::cell::RefCell;
 use std::rc::Rc;
 use std::sync::Arc;
 
+use egui::vec2;
 use waraq_color_ui::ui::{LutChoice, LutPicker};
 use waraq_host::{AppInfo, Host, ScriptedFiles};
 use waraq_ui::contract::{Bind, Show};
 use waraq_ui::testing::{Fixture, trial};
-use egui::vec2;
 
 /// A mouse click on a row reaches the picker as a set, not a commit: the click must still ask for the file, and
 /// leave the choice as it was.

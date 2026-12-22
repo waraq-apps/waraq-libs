@@ -1,10 +1,10 @@
 //! Stories of the balance wheel.
 
 use super::{BalanceWheel, WELL};
+use egui::Ui;
 use waraq_ui::contract::{Props as _, Show as _, Validity};
 use waraq_ui::runtime::env::Message;
 use waraq_ui::testing::{Drive, Grip, StoryData, StoryOutput, story};
-use egui::Ui;
 
 #[derive(Clone, Debug, PartialEq)]
 struct Values {

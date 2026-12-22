@@ -1,6 +1,9 @@
 //! Keyboard reveal in a list that overflows inside a zoomed canvas: the focused row ends wholly in view, whether the
 //! list scrolls its own rows (a capped list) or leaves the scroll to the canvas's view (an uncapped one).
 
+use egui::{Id, Key, Modifiers, Pos2, Rect, Vec2};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_behavior::kurbo::{Point, Rect as DocRect};
 use waraq_behavior::{CanvasView, keyed};
 use waraq_ui::canvas::{Canvas, ViewTarget};
@@ -8,9 +11,6 @@ use waraq_ui::contract::{Props as _, ShowCollection as _, ShowContainer as _};
 use waraq_ui::list::{List, ListRow};
 use waraq_ui::testing::layout::in_region;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Id, Key, Modifiers, Pos2, Rect, Vec2};
-use std::cell::Cell;
-use std::rc::Rc;
 
 /// Where the canvas lies in the window: away from its origin, so a transform measured from the window's origin shows.
 const CANVAS: Rect = Rect::from_min_max(Pos2::new(80.0, 60.0), Pos2::new(560.0, 380.0));

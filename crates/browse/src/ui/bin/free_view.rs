@@ -1,9 +1,9 @@
 //! The Freeform view: the cards at the host's positions, shown by `FreeBin`.
 
+use egui::Ui;
 use waraq_ui::contract::{CollectionEvent, ListDrag, Props as _, SelectMode, ShowCollection as _, request_rename};
 use waraq_ui::primitives::textures::TextureKey;
 use waraq_ui::tile_grid::{CaptionPlace, TilePartEvent};
-use egui::Ui;
 
 use super::icon::{ASPECT, Cards, TileFacts, entries_of, stamp_of, tile_of};
 use super::list::{drop_items, open_event, open_how_of, rename_event};

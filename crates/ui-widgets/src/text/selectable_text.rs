@@ -8,9 +8,9 @@ use crate::display::{Elide, Shade};
 use crate::primitives::{Span, TextRun, Wrap};
 use crate::runtime::env::Label;
 use crate::style::{ComponentStyle, StyleCx, TextLook, TypeRole};
+use egui::{Rect, Response, Vec2};
 use waraq_behavior::{Insets, Metrics, PartKey, Proposal, Sense};
 use waraq_theme::{Stateful, States, variant::Tone};
-use egui::{Rect, Response, Vec2};
 
 /// The selection part that shows the text.
 const TEXT: PartKey = PartKey::new("text");

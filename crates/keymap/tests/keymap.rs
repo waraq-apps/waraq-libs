@@ -1,10 +1,10 @@
 //! Integration tests of waraq-keymap: keymap.
 
+use serde_json::json;
 use waraq_keymap::{
     Active, Binding, Chord, CommandDef, CommandRef, DeleteKeys, Dispatch, DropReason, Key, KeyInput, Keymap, Layout, Lookup, MAX_COMMANDS, Matcher,
     Mods, Overrides, Platform, Policy, Press, Problem, Scope, Scopes, Trigger,
 };
-use serde_json::json;
 
 fn chord(text: &str) -> Chord {
     Chord::parse(text).unwrap_or_else(|e| panic!("{text}: {e}"))

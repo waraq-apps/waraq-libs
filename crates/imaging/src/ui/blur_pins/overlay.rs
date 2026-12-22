@@ -2,6 +2,7 @@
 
 use std::f64::consts::TAU;
 
+use egui::{CornerRadius, Pos2, Rect, Response, Vec2};
 use waraq_behavior::kurbo::Point;
 use waraq_behavior::{
     CanvasView, Granularity, HitLevel, HitPriority, HitShape, Intent, NavShape, PartKey, PartRef, PointerButton, PressPhase, Roving, Sense,
@@ -15,7 +16,6 @@ use waraq_ui::primitives::{ContentPainterCx, Draw, FocusKind, FocusRing, Marker,
 use waraq_ui::runtime::env::Label;
 use waraq_ui::runtime::focus::KeyUse;
 use waraq_ui::style::StyleCx;
-use egui::{CornerRadius, Pos2, Rect, Response, Vec2};
 
 use super::grab::{AXIS_HANDLES, BlurGrab, PinReach, drag, feather_handles, iris_point, round_handle, tilt_point, turn_handle};
 use super::model::{BlurKind, BlurPin, BlurPins};

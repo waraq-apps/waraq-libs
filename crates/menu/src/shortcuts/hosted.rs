@@ -2,9 +2,9 @@
 
 use std::sync::Arc;
 
+use egui::{Context, Ui};
 use waraq_keymap::{Keymap, Overrides, ProfileError, Profiles};
 use waraq_ui::dialog::{DialogId, DialogResult, DialogStack, StackDialog, dialog_id};
-use egui::{Context, Ui};
 
 use super::words::Say;
 use super::{DialogState, Options, Outcome, ShortcutsDialog};

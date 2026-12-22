@@ -3,6 +3,7 @@
 use super::panel::{Cells, ChipSetup, NumberCell, SIDES_RANGE, sides_change};
 use super::{LINE_WEIGHT_RANGE, RADIUS_RANGE, ShapeAppearance, ShapeChange, ShapePaint, ShapeToolSettings, ShapeWords, StrokeCells};
 use crate::ui::shape_drag::ShapeKind;
+use egui::Ui;
 use waraq_behavior::EditEvent;
 use waraq_color_ui::ui::{PaintChip, PaintChipOutput, ScreenPickGesture};
 use waraq_theme::Srgba;
@@ -14,7 +15,6 @@ use waraq_ui::layout_components::Row;
 use waraq_ui::runtime::env::Env;
 use waraq_ui::runtime::requests::ColorRequest;
 use waraq_ui::text::RangeAlert;
-use egui::Ui;
 
 /// What [`ShapeBar::show`] reports.
 #[derive(Debug, Default)]

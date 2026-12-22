@@ -19,8 +19,7 @@ use waraq_ui::testing::trial;
 fn the_update_helper_reads_back_its_arguments() {
     let exe = Path::new(r"C:\Users\O'Brien\AppData\Local\Programs\Waraq Hub\waraq-launcher.exe");
     let msi = Finish::Msi(PathBuf::from(r"C:\Users\O'Brien\AppData\Local\Waraq Hub\cache\waraq-launcher-0.7.0-windows-x64.msi"));
-    let portable =
-        Finish::Portable { zip: PathBuf::from(r"D:\Tools\x 1.zip"), tmp: PathBuf::from(r"D:\Tools\WaraqHubData\cache\launcher-update") };
+    let portable = Finish::Portable { zip: PathBuf::from(r"D:\Tools\x 1.zip"), tmp: PathBuf::from(r"D:\Tools\WaraqHubData\cache\launcher-update") };
     let quiet = Finish::QuietMsi(PathBuf::from(r"C:\Updates\a b.msi"));
     for finish in [msi, quiet, portable] {
         let args = helper_args(4242, exe, &finish);

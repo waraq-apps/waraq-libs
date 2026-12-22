@@ -1,9 +1,9 @@
 //! What the centre tabs keep and derive: each shown story's state, and the components of the catalog by level.
 
 use super::catalog::{Catalog, ComponentInfo, fold_filter};
+use std::collections::BTreeMap;
 use waraq_ui::contract::{Catalog as Levels, CatalogEntry, Level};
 use waraq_ui::testing::{StoryData, StorySnapshot};
-use std::collections::BTreeMap;
 
 /// Whether a story's dialog is closed behind its button.
 #[derive(Clone, Copy, Debug, Default)]

@@ -1,6 +1,7 @@
 //! `PrintPanel`: the destination, copies, collate, grayscale and two-sided choices of one print job.
 
 use super::{Destination, Duplex, Printer, Settings, shown_names};
+use egui::{Response, Ui};
 use waraq_ui::buttons::Button;
 use waraq_ui::choice::Checkbox;
 use waraq_ui::contract::{
@@ -12,7 +13,6 @@ use waraq_ui::layout_components::Row;
 use waraq_ui::pickers::Select;
 use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::text::NumberField;
-use egui::{Response, Ui};
 
 /// The most copies one job may ask for.
 pub(super) const MOST_COPIES: u32 = 999;

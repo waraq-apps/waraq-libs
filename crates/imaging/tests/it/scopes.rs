@@ -1,6 +1,9 @@
 //! The scope panel and its parts: rows per view, the plot's levels and range, the three refresh paths, the clipping
 //! buttons, the tone zones and the commands.
 
+use egui::{Rect, Shape, pos2, vec2};
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_behavior::EditEvent;
 use waraq_imaging::ui::{
     ChannelColor, HistogramSet, LevelCodes, LevelFrame, LevelPlot, LevelScale, ScopeCells, ScopeChannel, ScopeTarget, ScopeWords, ToneZone,
@@ -10,9 +13,6 @@ use waraq_imaging::ui::{
 use waraq_ui::contract::{Bind, Show as _};
 use waraq_ui::runtime::env::{Label, with_env};
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Rect, Shape, pos2, vec2};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 #[trial]
 fn a_scope_with_no_data_shows_its_cell_text_and_an_empty_list_shows_no_scopes() {

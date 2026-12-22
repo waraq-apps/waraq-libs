@@ -1,12 +1,12 @@
 //! The events panel filters rows without filtering counts and follows the selected visible event.
 
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::Selection;
 use waraq_ui::contract::Bind;
 use waraq_ui::list::{EventLevel, EventLogState, LogEvent};
 use waraq_ui::patterns::panels::EventsPanel;
 use waraq_ui::testing::{Fixture, trial};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 #[trial]
 fn the_events_panel_filters_counts_and_shows_details() {

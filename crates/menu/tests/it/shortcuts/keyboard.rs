@@ -2,10 +2,10 @@
 //! beside the clicked key's shortcuts, filled keys and a legend in the same fills, framed set buttons, and the add button right
 //! after the chips of every row.
 
+use egui::Shape;
 use waraq_keymap::{Platform, Profiles};
 use waraq_ui::contract::Role;
 use waraq_ui::testing::{Target, trial};
-use egui::Shape;
 
 use super::fixture::Rig;
 

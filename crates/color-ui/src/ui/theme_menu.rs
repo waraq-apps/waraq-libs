@@ -3,6 +3,7 @@
 #[cfg(feature = "suite")]
 pub(crate) mod stories;
 
+use egui::{Response, Ui};
 use waraq_behavior::Selection;
 use waraq_drawingml::color::{ColorScheme, ColorTransform, Rgba, STANDARD_COLORS, SchemeSlot, VARIANT_ROWS, variants_of};
 use waraq_theme::Srgba;
@@ -15,7 +16,6 @@ use waraq_ui::runtime::env::Label;
 use waraq_ui::runtime::requests::{EyedropperRequest, HostAnswer};
 use waraq_ui::style::TypeRole;
 use waraq_ui::text::HexField;
-use egui::{Response, Ui};
 
 waraq_ui::words! {
     /// Words for the theme colour menu, English by default.

@@ -4,6 +4,9 @@
 //! text as its tooltip.
 
 use super::kit::PlainStyle;
+use egui::{Id, Key, Modifiers, Pos2, Rect, Response, Ui, Vec2};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_behavior::Sense;
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::tooltip::DELAY;
@@ -16,9 +19,6 @@ use waraq_ui::style::StyleCx;
 use waraq_ui::testing::pointer::moved;
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui::tile_grid::{CaptionPlace, Tile};
-use egui::{Id, Key, Modifiers, Pos2, Rect, Response, Ui, Vec2};
-use std::cell::Cell;
-use std::rc::Rc;
 
 /// A mark that paints no text.
 #[derive(waraq_ui::contract::Component)]

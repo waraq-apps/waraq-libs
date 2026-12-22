@@ -4,6 +4,9 @@
 
 use super::group::Group;
 use super::kit::{Dial, Seen, Wide};
+use egui::{Rect, Vec2};
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{Bind, ContainerProps, Entry, LabelScheme, Props as _, Show as _, ShowContainer as _, SideLabel, Sizing};
 use waraq_ui::form::{Field, FieldGroup};
@@ -12,9 +15,6 @@ use waraq_ui::pickers::UnitSelect;
 use waraq_ui::runtime::env::UnitKind;
 use waraq_ui::testing::{Fixture, Frames, last_pass_measuring_runs, trial};
 use waraq_ui::text::{NumberField, NumberPick, link_toggle};
-use egui::{Rect, Vec2};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 /// How far two edges may differ and still line up, in points.
 const SLACK: f32 = 0.5;

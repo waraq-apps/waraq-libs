@@ -1,9 +1,9 @@
 //! The four-up monitor keeps its geometry when its canvas is short.
 
+use egui::{Rect, vec2};
 use waraq_timeline::ui::{SlipFrame, SlipMonitor};
 use waraq_ui::contract::{Props as _, Show as _};
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Rect, vec2};
 
 fn monitor(height: f32) -> (Rect, [Rect; 4]) {
     let mut fixture = Fixture::new(|ui| {

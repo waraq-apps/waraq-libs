@@ -3,6 +3,7 @@
 #[cfg(feature = "suite")]
 pub(crate) mod stories;
 
+use egui::{Response, Vec2};
 use waraq_behavior::Metrics;
 use waraq_behavior::kurbo::Point;
 use waraq_ui::canvas::canvas_space;
@@ -10,7 +11,6 @@ use waraq_ui::contract::{Common, Component, Cx, MeasureCx, PaintUi, Props as _, 
 use waraq_ui::primitives::{Handle, HandleShape};
 use waraq_ui::runtime::env::Label;
 use waraq_ui::style::{ComponentStyle, HandleLook, StateSet, Stateful, StyleCx};
-use egui::{Response, Vec2};
 
 /// The shared handle look with the adjustment points' data colour.
 #[derive(Clone, Debug, PartialEq, ComponentStyle)]

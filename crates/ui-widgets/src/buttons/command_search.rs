@@ -9,9 +9,9 @@ use crate::runtime::commands::CommandRef;
 use crate::runtime::env::Label;
 use crate::style::{ComponentStyle, FocusLook, IconLook, StyleCx, SurfaceLook, TextLook, TypeRole};
 use crate::text::FieldStyle;
+use egui::{Rect, Vec2};
 use waraq_behavior::{Flow, IconId, Metrics, PartKey, Sense};
 use waraq_theme::{Stateful, States};
-use egui::{Rect, Vec2};
 
 /// The part the opener shows its command's chord in.
 const CHORD: PartKey = PartKey::new("chord");

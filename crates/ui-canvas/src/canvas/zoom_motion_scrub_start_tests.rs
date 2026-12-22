@@ -2,11 +2,11 @@
 //! later moves count from its horizontal offset (photowaraq#18681). A child of the view tools' tests, for their rig.
 
 use super::{FRAME, Rig, options};
+use egui::{Pos2, Rect, Vec2, vec2};
 use waraq_behavior::kurbo::{Point, Size};
 use waraq_behavior::{CanvasView, ZoomScheme};
 use waraq_ui::canvas::{ZoomDrag, ZoomTool};
 use waraq_ui::testing::{pointer, trial};
-use egui::{Pos2, Rect, Vec2, vec2};
 
 const SCHEME: ZoomScheme = ZoomScheme::PHOTOSHOP;
 const SIZE: Size = Size::new(800.0, 600.0);

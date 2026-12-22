@@ -1,13 +1,13 @@
 //! A component popover sized from its content, whose pages switch in place.
 
 use super::kit::{Leaf, PlainStyle, Seen};
+use egui::{Response, Vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::Sense;
 use waraq_ui::contract::{Common, Component, Cx, MeasureCx, Overlay, OverlayUi, Overlays as _, Pages, Props as _, Role, Show as _, Sizing};
 use waraq_ui::style::StyleCx;
 use waraq_ui::testing::{Fixture, Room, trial};
-use egui::{Response, Vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 /// What the trials read from the popover.
 #[derive(Default)]

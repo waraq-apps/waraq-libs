@@ -27,9 +27,9 @@ use crate::runtime::overlay::CloseReason;
 use crate::text::NumberField;
 use waraq_behavior::{Axis, NumberCodec};
 
+use egui::{Response, Ui};
 use waraq_theme::Rgba;
 use waraq_theme::variant::Tone;
-use egui::{Response, Ui};
 
 /// The values of New Guide.
 #[derive(Clone, Copy, Debug, PartialEq)]

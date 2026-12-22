@@ -10,11 +10,11 @@ use crate::style::UiTokens;
 use crate::style::{StyleColor, SurfaceKind, SurfaceLook};
 use crate::testing::fixture::Fixture;
 use crate::testing::style::{StyleLooks, StyleSeen, themes_at, tokens, with_cx};
+use std::sync::Arc;
 use waraq_behavior::Input;
 use waraq_theme::{
     Appearance, ColorToken, Contrast, ControlSize, Flags, Mode, Resolve, Rgba, Size, State, StateMix, Stateful, TextSize, builtins, explain,
 };
-use std::sync::Arc;
 
 pub(super) const CASES: &[Case] = &[
     Case::new("variants-differ", ANY, listed_variants_differ_from_the_default),

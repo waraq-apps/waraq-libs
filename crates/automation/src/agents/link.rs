@@ -5,10 +5,10 @@ use std::path::{Path, PathBuf};
 use std::sync::mpsc::Receiver;
 use std::time::{Duration, Instant};
 
-use waraq_ui::runtime::motion;
-use waraq_ui::runtime::windows::WindowHost;
 use egui::ViewportId;
 use serde::{Serialize, Serializer};
+use waraq_ui::runtime::motion;
+use waraq_ui::runtime::windows::WindowHost;
 
 use super::{
     AgentSettings, Connection, TOKEN_FILE, publish_connection_if_absent, read_connection, remove_connection, replace_unreadable_connection,

@@ -1,11 +1,11 @@
 //! Stories of `ColorDisc`: three markers with one selected.
 
 use super::{ColorDisc, DiscLook, DiscMove, DiscRadius, MARKER};
+use egui::Ui;
 use waraq_theme::Srgba;
 use waraq_ui::contract::{Props as _, Show as _, Validity};
 use waraq_ui::runtime::env::Message;
 use waraq_ui::testing::{Drive, Grip, StoryData, StoryOutput, story};
-use egui::Ui;
 
 const MARKERS: [Srgba; 3] = [Srgba::rgb(0.9, 0.2, 0.2), Srgba::rgb(0.2, 0.7, 0.4), Srgba::rgb(0.3, 0.4, 0.9)];
 

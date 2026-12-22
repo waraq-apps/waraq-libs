@@ -3,10 +3,10 @@
 
 use super::subject::Pick;
 use super::words::{group_of, size_group};
+use std::borrow::Cow;
 use waraq_behavior::{DisplayOrder, ItemSource};
 use waraq_theme::{ColorToken, Explained, SizeOrigin};
 use waraq_ui::list::OpenSet;
-use std::borrow::Cow;
 
 /// A row of the token list: a group's heading, or a token or size under it.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]

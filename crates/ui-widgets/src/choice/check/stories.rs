@@ -6,9 +6,9 @@ use crate::contract::{Props as _, Show as _, ShowContainer as _, Validity};
 use crate::layout_components::Stack;
 use crate::runtime::env::{Message, with_env};
 use crate::testing::{Drive, StoryData, StoryOutput, story};
+use egui::Ui;
 use waraq_behavior::Mixed;
 use waraq_theme::ControlSize;
-use egui::Ui;
 
 /// A label too long for one line of the card: it wraps, the box on its first line.
 const LONG_LABEL: &str = "Show the transform controls on the selected layer whenever the move tool is active";

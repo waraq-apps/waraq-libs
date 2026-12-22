@@ -4,6 +4,9 @@
 //! (`Collection::moves_from_part`).
 
 use crate::collection::kit::{Count, Dismissed, List, Row, Words};
+use egui::{Key, Modifiers, Pos2, Rect, Ui, Vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::{CanvasTransform, EditEvent, FreeLayout, HitLevel, HitPriority, ItemSource, PartKey, PartRef, Selection};
 use waraq_ui::contract::{
     Bind, BindMut, Collection, CollectionEvent, CollectionProps, CollectionResponse, Common, Component, ContainerProps, Cx, DragSelection, DropAt,
@@ -14,9 +17,6 @@ use waraq_ui::testing::layout::in_region;
 use waraq_ui::testing::pointer::{moved, press, release, secondary};
 use waraq_ui::testing::{Fixture, Frames, trial};
 use waraq_ui_test_kit::contract::PlainStyle;
-use egui::{Key, Modifiers, Pos2, Rect, Ui, Vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 /// A part a press on which moves the selection.
 const GRIP: PartKey = PartKey::new("grip");

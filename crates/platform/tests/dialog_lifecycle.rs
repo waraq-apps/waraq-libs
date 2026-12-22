@@ -1,14 +1,14 @@
 //! Integration tests of waraq-platform: dialog lifecycle.
 
 #![cfg(not(target_arch = "wasm32"))]
-use waraq_platform::{dialog_outcome::Outcome, dialogs::NativeDialogs};
-use waraq_testkit::deadline::with_deadline;
 use std::sync::{
     Arc,
     atomic::{AtomicUsize, Ordering},
     mpsc,
 };
 use std::time::Duration;
+use waraq_platform::{dialog_outcome::Outcome, dialogs::NativeDialogs};
+use waraq_testkit::deadline::with_deadline;
 // The service wakes the host once per request, once when its worker is ready for the picker and once
 // when the picker has answered. The test pumps after each wake instead of polling against a clock.
 #[test]

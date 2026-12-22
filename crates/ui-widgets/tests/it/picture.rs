@@ -1,13 +1,13 @@
 //! `Picture`: its SVG source on hostile input, and sizing in device pixels.
 
+use egui::{Color32, ColorImage, Rect, Shape, Vec2, pos2, vec2};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_ui::contract::{Props as _, Show as _};
 use waraq_ui::display::{Picture, PictureSize};
 use waraq_ui::list::ThumbAspect;
 use waraq_ui::runtime::env::Scale;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Color32, ColorImage, Rect, Shape, Vec2, pos2, vec2};
-use std::cell::Cell;
-use std::rc::Rc;
 
 /// A small valid drawing.
 const MARK: &[u8] = br##"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#2a7"/></svg>"##;

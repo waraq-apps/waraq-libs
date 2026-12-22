@@ -2,12 +2,12 @@
 
 use std::sync::Arc;
 
+use egui::{Key, Modifiers};
 use waraq_host::{AppInfo, Host};
 use waraq_keymap::{Binding, CommandRef, Platform, Policy};
 use waraq_menu::shortcuts::{HoldSetting, Outcome};
 use waraq_ui::contract::Role;
 use waraq_ui::testing::trial;
-use egui::{Key, Modifiers};
 
 use super::fixture::{self, Rig};
 

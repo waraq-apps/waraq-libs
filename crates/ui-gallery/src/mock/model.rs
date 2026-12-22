@@ -1,5 +1,7 @@
 //! What the mock editor reads and edits: a tool, a layer list, a canvas view, a document title and a dirty flag.
 
+use egui::{Color32, Rect};
+use std::sync::Arc;
 use waraq_behavior::dock::{Column, DockEdge, Group, Layout, Node, SplitSize, Workspace};
 use waraq_behavior::geometry::{MoveGesture, MoveValue};
 use waraq_behavior::kurbo::Rect as DocRect;
@@ -11,8 +13,6 @@ use waraq_ui::canvas::{Guide, GuideKey, PickStep, PixelRect, tool_pick};
 use waraq_ui::contract::{CommandSet, Tracked};
 use waraq_ui::rails::{LastUsed, RailTool, SlotId, ToolSlot};
 use waraq_ui::runtime::env::UnitKind;
-use egui::{Color32, Rect};
-use std::sync::Arc;
 
 use super::panels::MockSpecs;
 

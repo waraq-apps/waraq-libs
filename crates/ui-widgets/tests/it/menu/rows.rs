@@ -1,5 +1,10 @@
 //! Menu rows: the detail line under the label, the row's own tooltip, the sample column and which shortcut a row shows.
 
+use egui::Rect;
+use std::cell::Cell;
+use std::collections::HashMap;
+use std::rc::Rc;
+use std::sync::{Arc, Mutex};
 use waraq_behavior::MotionMode;
 use waraq_host::target::Os;
 use waraq_i18n::Direction;
@@ -12,11 +17,6 @@ use waraq_ui::primitives::FacePaint;
 use waraq_ui::runtime::commands::{AppCatalog, Binding, CommandDef, CommandInput, CommandRef, CommandState, Scope};
 use waraq_ui::runtime::env::{Scale, with_env};
 use waraq_ui::testing::{Fixture, Room, pointer, trial};
-use egui::Rect;
-use std::cell::Cell;
-use std::collections::HashMap;
-use std::rc::Rc;
-use std::sync::{Arc, Mutex};
 
 /// The rect each sample was painted in, by the face's key.
 type Cells = Arc<Mutex<HashMap<u64, Rect>>>;

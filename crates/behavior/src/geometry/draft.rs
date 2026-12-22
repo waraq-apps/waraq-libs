@@ -5,8 +5,8 @@
 //! (document points, the modifiers, the zoom), so a canvas tool feeds it from its pointer and key
 //! calls and paints [`points`](OutlineDraft::points) itself.
 
-use waraq_keymap::Mods;
 use kurbo::{Point, Vec2};
+use waraq_keymap::Mods;
 
 use super::lock::{Directions, polygon_step, round_to_direction};
 

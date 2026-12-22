@@ -1,10 +1,10 @@
 //! Stories of `ResponsePlot`: a parametric equaliser's plot, a graphic equaliser's and a transfer plot.
 
 use super::{NODE, PlotAxis, PlotCurve, PlotKind, PlotNode, ResponsePlot};
+use egui::Ui;
 use waraq_behavior::Mixed;
 use waraq_ui::contract::Show as _;
 use waraq_ui::testing::{Drive, Grip, StoryData, StoryOutput, story};
-use egui::Ui;
 
 /// The bands of the parametric plot: a name and a frequency and level.
 const BANDS: [(&str, f64, f64); 9] = [

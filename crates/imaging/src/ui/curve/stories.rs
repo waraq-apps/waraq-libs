@@ -3,12 +3,12 @@
 use super::graph::{CurveGraph, CurvePlot, PLOT};
 use super::{Curve, CurveChannel, CurveDomain, CurveEditor, CurvePreview, PointHandles, ToneRamp};
 use crate::ui::histogram::{ChannelColor, HistogramData};
+use egui::{Color32, Ui};
 use waraq_behavior::Mixed;
 use waraq_ui::contract::{Show as _, Validity};
 use waraq_ui::runtime::env::Message;
 use waraq_ui::style::DataColor;
 use waraq_ui::testing::{Drive, Grip, StoryData, StoryOutput, story};
-use egui::{Color32, Ui};
 
 /// Sample bins of an image's channel: two hills, the channel's mean shifted by `shift`.
 pub(crate) fn story_bins(shift: f32) -> Vec<u32> {

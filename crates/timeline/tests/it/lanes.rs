@@ -3,6 +3,7 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
+use egui::{Modifiers, Rect, vec2};
 use waraq_behavior::{EditEvent, Selection, SelectionChange};
 use waraq_timeline::ui::keyframes::KeyGroup;
 use waraq_timeline::ui::{
@@ -11,7 +12,6 @@ use waraq_timeline::ui::{
 use waraq_timeline::{FrameRate, Tick, TimeFormat, TimeRange, TimeView, format_time};
 use waraq_ui::contract::{Bind, Role, Show as _, ShowContainer as _};
 use waraq_ui::testing::{Fixture, Target, trial};
-use egui::{Modifiers, Rect, vec2};
 
 const ROOM: egui::Vec2 = vec2(600.0, 60.0);
 const POINTS_PER_SECOND: f64 = 50.0;

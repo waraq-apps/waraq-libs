@@ -24,6 +24,7 @@ use crate::markers::{MarkerColor, MarkerId};
 use crate::model::{ActionId, ClipId, ClipInfo, EditPointInfo, MasterVolume, TimelineModel, TrackId, TrackInfo, TrackKind, TrackPane, ValueLineInfo};
 use crate::time::{Tick, TimeRange};
 use crate::timecode::TimeFormat;
+use egui::{Pos2, Rect, Response, Ui, Vec2};
 use waraq_behavior::dock::SplitSize;
 use waraq_behavior::{
     Axis, ColumnKey, ColumnWidth, CursorIcon, CursorPriority, EditEvent, EditEvents, GestureId, IconId, MarqueeSelect, Metrics, Mixed, PartKey,
@@ -48,7 +49,6 @@ use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::runtime::pointer as pointer_state;
 use waraq_ui::style::{ComponentStyle, StyleCx};
 use waraq_ui::text::{FieldLook, NumberField};
-use egui::{Pos2, Rect, Response, Ui, Vec2};
 
 /// A track header switch.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]

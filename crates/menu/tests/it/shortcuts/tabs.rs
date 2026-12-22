@@ -3,6 +3,7 @@
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
+use serde_json::json;
 use waraq_host::target::Os;
 use waraq_keymap::{Platform, Profiles};
 use waraq_menu::shortcuts::{Area, DialogState, DialogTab, ShortcutsDialog};
@@ -11,7 +12,6 @@ use waraq_ui::contract::Role;
 use waraq_ui::runtime::egui::access::AccessTree;
 use waraq_ui::runtime::env::RootEnv;
 use waraq_ui::testing::{Fixture, Frames, pointer, trial};
-use serde_json::json;
 
 use super::fixture;
 

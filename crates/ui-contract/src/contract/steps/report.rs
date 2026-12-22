@@ -12,9 +12,9 @@ use crate::runtime::env::{Label, Message};
 use crate::runtime::focus::{self};
 use crate::runtime::{inspect, keys, pass_state};
 use crate::style::Flags;
-use waraq_behavior::{PartRef, Sense};
 use egui::{Id, Rect};
 use std::collections::{HashMap, HashSet};
+use waraq_behavior::{PartRef, Sense};
 
 /// What step 16 reads that the pass computed before: the part declarations, the sense and the container facts.
 pub(crate) struct ReportIn<'a> {

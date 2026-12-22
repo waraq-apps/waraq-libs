@@ -1,14 +1,14 @@
 //! The graph's annotation layers: where they stack among the nodes, the one selection they share with the nodes, and
 //! the gestures a backdrop reports.
 
+use egui::{Color32, Key, Modifiers, Pos2, Rect, Vec2};
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_behavior::{CancelReason, CanvasTransform, EditEvent, GestureId, Mixed, Selection, keyed};
 use waraq_ui::contract::{Bind, Props as _, Role, ShowCollection as _};
 use waraq_ui::graph::{AnnotationEvent, AnnotationKey, AnnotationRect, Backdrop, Marker, Node, NodeGraph, NodeId, NodeKind, Note};
 use waraq_ui::style::DataColor;
 use waraq_ui::testing::{Fixture, pointer, trial};
-use egui::{Color32, Key, Modifiers, Pos2, Rect, Vec2};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 /// A node with no ports.
 struct Plain;

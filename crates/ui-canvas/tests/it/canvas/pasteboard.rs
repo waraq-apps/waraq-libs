@@ -2,6 +2,9 @@
 //! a secondary click on the pasteboard does where it lands; the pasteboard is the canvas minus the pages and the
 //! uncovered rects in any view; and a press on it keeps a typed zoom unapplied, as a press on the image does not.
 
+use egui::{Color32, Key, Mesh, Modifiers, Pos2, Shape, TextureId, pos2, vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::kurbo::{Point, Rect, Size};
 use waraq_behavior::{CanvasView, EditEvent, PixelSize};
 use waraq_ui::buttons::Button;
@@ -10,9 +13,6 @@ use waraq_ui::contract::{Bind, Rename, Show as _, ShowContainer as _};
 use waraq_ui::primitives::Checker;
 use waraq_ui::style::DataColor;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Color32, Key, Mesh, Modifiers, Pos2, Shape, TextureId, pos2, vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 #[trial]
 fn the_menu_key_on_the_focused_canvas_asks_for_the_pasteboard_menu_at_the_views_centre() {

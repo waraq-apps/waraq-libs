@@ -1,12 +1,12 @@
 //! The label scope and the merge rule.
 
+use egui::{Id, Rect};
+use std::cell::RefCell;
 use waraq_ui::contract::{FieldLabel, Props as _, Show as _, ShowContainer as _};
 use waraq_ui::testing::access::{AccessTree, NodeKey, begin_label_scope};
 use waraq_ui::testing::memory::global;
 use waraq_ui::testing::{Frames, trial};
 use waraq_ui_test_kit::contract::{Panel, Probe, Seen};
-use egui::{Id, Rect};
-use std::cell::RefCell;
 
 fn field_label() -> FieldLabel {
     FieldLabel::new(global("access.label", "name"), Rect::from_min_max(egui::pos2(0.0, 0.0), egui::pos2(40.0, 10.0)), "Name")

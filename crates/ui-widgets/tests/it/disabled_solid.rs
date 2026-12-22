@@ -1,6 +1,7 @@
 //! `DisabledSolidLook`: a disabled solid button keeps its dimmed tone by default, and under `Neutral` paints as a
 //! disabled filled neutral button does.
 
+use egui::{Color32, Shape};
 use waraq_theme::Variant;
 use waraq_theme::variant::{Emphasis, Tone};
 use waraq_ui::buttons::Button;
@@ -8,7 +9,6 @@ use waraq_ui::contract::{Props as _, Show as _};
 use waraq_ui::runtime::env::with_env;
 use waraq_ui::style::DisabledSolidLook;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Color32, Shape};
 
 fn fills(shapes: &[Shape], out: &mut Vec<Color32>) {
     for shape in shapes {

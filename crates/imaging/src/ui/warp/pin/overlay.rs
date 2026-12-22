@@ -1,6 +1,7 @@
 //! [`PinWarp`]: Puppet Warp's pins on the canvas, placed, moved, turned and removed by pointer and
 //! keyboard. Each pin is a part in the canvas's arena; the mesh is one part below them.
 
+use egui::{Color32, Pos2, Rect, Response, Vec2};
 use waraq_behavior::geometry::crop::normalized_angle;
 use waraq_behavior::kurbo::{Point, Vec2 as DocVec};
 use waraq_behavior::{
@@ -16,7 +17,6 @@ use waraq_ui::primitives::{Marker, MarkerSize, PaintShape, StrokeWidth};
 use waraq_ui::runtime::env::{Label, Units, WordTemplate};
 use waraq_ui::runtime::focus::{EditSet, KeyUse};
 use waraq_ui::style::{ComponentStyle, Flags, MarkerLook, StyleColor, StyleCx};
-use egui::{Color32, Pos2, Rect, Response, Vec2};
 
 use super::{Pin, PinEdit, PinMeshView, PinSolver, PinWarpSession};
 use crate::ui::warp::mesh::paint_mesh_lines;

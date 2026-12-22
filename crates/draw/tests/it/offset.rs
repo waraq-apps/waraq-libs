@@ -1,14 +1,14 @@
 //! Offset gestures and winding-independent handle placement.
 
+use egui::{Id, Key, Modifiers, Shape, vec2};
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_behavior::kurbo::Point;
 use waraq_behavior::{CanvasView, PartKey};
 use waraq_draw::ui::{OffsetHandle, OffsetHandles, OffsetMark, OffsetPlace};
 use waraq_ui::canvas::Canvas;
 use waraq_ui::contract::{Bind, CanvasControl as _, CanvasLayer, Props as _, Show as _, ShowContainer as _};
 use waraq_ui::testing::{EditKind, Fixture, trial};
-use egui::{Id, Key, Modifiers, Shape, vec2};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 const OUTLINE: [Point; 4] = [Point::new(200.0, 100.0), Point::new(300.0, 200.0), Point::new(200.0, 300.0), Point::new(100.0, 200.0)];
 const HANDLE: PartKey = PartKey::new("offset handle");

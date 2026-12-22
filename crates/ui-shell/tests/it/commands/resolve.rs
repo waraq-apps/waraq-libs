@@ -1,6 +1,9 @@
 //! Command resolution runs only when an input of it changed: count trials over fifty shown commands.
 
 use super::kit::{AppCommand, DOCK, Dock, PANE, Pane, PaneCommand, Tap};
+use egui::{Id, Pos2, Ui};
+use egui::{Key, Modifiers, ViewportId};
+use std::cell::{Cell, RefCell};
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{Bind, MemoProps, MemoView, Trigger};
 use waraq_ui::contract::{Props as _, Show as _, ShowContainer as _, Tracked};
@@ -19,9 +22,6 @@ use waraq_ui::testing::pointer::moved;
 use waraq_ui::testing::pointer::{press, release};
 use waraq_ui::testing::{Frames, MemoRun, last_frame_memo_runs, trial};
 use waraq_ui::text::TextField;
-use egui::{Id, Pos2, Ui};
-use egui::{Key, Modifiers, ViewportId};
-use std::cell::{Cell, RefCell};
 
 /// The panes: each is an instance of the pane scope, so each is its own reader of the commands its taps show.
 const PANES: [&str; 5] = ["a", "b", "c", "d", "e"];

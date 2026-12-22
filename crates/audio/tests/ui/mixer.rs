@@ -3,6 +3,7 @@
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
+use egui::{Pos2, Rect, Vec2};
 use waraq_audio::ui::mixer::{ChannelStrip, StripKind, StripRow};
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{Gap, Scroll, Show as _, ShowContainer as _};
@@ -10,7 +11,6 @@ use waraq_ui::display::Text;
 use waraq_ui::layout_components::{Row, Stack};
 use waraq_ui::runtime::env::Env;
 use waraq_ui::testing::{Fixture, is_measuring, pointer, trial};
-use egui::{Pos2, Rect, Vec2};
 
 /// The strips' rects in the last pass, shared with the fixture.
 type StripRects = Rc<RefCell<Vec<Rect>>>;

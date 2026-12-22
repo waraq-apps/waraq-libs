@@ -1,10 +1,10 @@
 //! The Properties panel's story: Color Balance edited, then Reset.
 
 use crate::ui::adjust::{AdjustContext, AdjustSession, ColorBalance, ColorBalanceEditor, ColorBalanceTone};
+use egui::Ui;
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{Show as _, clicked};
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
 
 /// The layer the story's panel shows.
 const TARGET: u64 = 1;

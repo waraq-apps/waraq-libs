@@ -4,12 +4,12 @@
 use super::panel::NumberCell;
 use super::{ShapeAppearance, ShapeChange, ShapeWords};
 use crate::ui::stroke::StrokeButton;
+use egui::Ui;
 use waraq_behavior::{EditEvent, EditEvents};
 use waraq_ui::contract::{Bind, LabelKind, Props as _, Show as _, ShowContainer as _, SideLabel, Sizing};
 use waraq_ui::form::Field;
 use waraq_ui::runtime::env::{Env, Units};
 use waraq_ui::text::RangeAlert;
-use egui::Ui;
 
 /// The largest stroke width in pixels.
 const STROKE_WIDTH_MAX: f64 = 288.0;

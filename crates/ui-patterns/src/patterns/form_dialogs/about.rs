@@ -32,13 +32,13 @@ use crate::table::Table;
 use crate::tabs::{DialogTabLook, Tab, TabKind, TabStrip};
 use crate::text::SelectableText;
 use contributors::{Writer, sorted_indices};
-use waraq_behavior::{ColumnKey, ColumnWidth, EditEvent, IconId, Mixed, SelectionChange, keyed};
-use waraq_theme::{Mode, Variant};
 use egui::{Response, Ui};
 use serde_json::{Value, json};
 use std::borrow::Cow;
 use std::cell::RefCell;
 use std::sync::Arc;
+use waraq_behavior::{ColumnKey, ColumnWidth, EditEvent, IconId, Mixed, SelectionChange, keyed};
+use waraq_theme::{Mode, Variant};
 
 waraq_ui::words! {
     /// The words of the About dialog. `{app}` is the application's name. The counted words give "1 PR" and "3 PRs".

@@ -3,10 +3,10 @@
 
 use super::{FormatControl, FormatText};
 use crate::ui::character::{CharacterValues, LineSpacing, ParagraphValues, TextAlign};
+use egui::Ui;
 use waraq_theme::Rgba;
 use waraq_ui::runtime::env::Label;
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
 
 /// The standard families every PDF reader has.
 fn standard_families() -> Vec<String> {

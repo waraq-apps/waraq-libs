@@ -5,6 +5,9 @@
 #[cfg(feature = "suite")]
 pub(crate) mod stories;
 
+use egui::{CornerRadius, Pos2, Rect, Response, Vec2};
+use std::any::Any;
+use std::sync::Arc;
 use waraq_behavior::geometry::quad::{self, BoxAllow, BoxDrag, BoxPart, BoxRules, BoxState, ScaleRule, TransformMode};
 use waraq_behavior::geometry::{SNAP_PX, SnapKind, SnapKinds, SnapLine, SnapSuspend};
 use waraq_behavior::kurbo::{Point, Rect as DocRect, Vec2 as DocVec};
@@ -22,9 +25,6 @@ use waraq_ui::primitives::{Draw, Handle, PaintShape, StrokeColor, StrokeWidth};
 use waraq_ui::runtime::env::{Label, UnitKind};
 use waraq_ui::runtime::focus::{FocusShape, KeyUse};
 use waraq_ui::style::{ComponentStyle, DataColor, HandleLook, StyleColor, StyleCx};
-use egui::{CornerRadius, Pos2, Rect, Response, Vec2};
-use std::any::Any;
-use std::sync::Arc;
 
 use crate::ui::corner::{CornerStyle, paint_widget};
 
@@ -2014,14 +2014,14 @@ impl Outcome for TransformBoxOutput {
 #[cfg(all(test, feature = "screen-testing"))]
 pub(crate) mod hit_trials {
     use super::*;
+    use std::cell::{Cell, RefCell};
+    use std::rc::Rc;
     use waraq_behavior::geometry::quad::BoxHandles;
     use waraq_behavior::kurbo::Affine;
     use waraq_ui::canvas::Canvas;
     use waraq_ui::contract::{Show as _, ShowContainer as _};
     use waraq_ui::runtime::env::Env;
     use waraq_ui::testing::{Fixture, pointer, style, trial};
-    use std::cell::{Cell, RefCell};
-    use std::rc::Rc;
 
     #[trial]
     fn explicit_control_bands_use_the_shared_hit_query_and_leave_default_boxes_alone() {

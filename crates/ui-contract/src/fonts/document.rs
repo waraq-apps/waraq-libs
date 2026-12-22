@@ -23,9 +23,9 @@
 use std::collections::{HashMap, HashSet};
 use std::sync::Arc;
 
-use waraq_host::queue::{JobQueue, Priority, QueueOptions};
 use egui::epaint::text::{Blob, FontTweak, VariationCoords};
 use egui::{Context, FontData};
+use waraq_host::queue::{JobQueue, Priority, QueueOptions};
 
 use super::FontRef;
 use crate::runtime::egui::repaint::JobWake;

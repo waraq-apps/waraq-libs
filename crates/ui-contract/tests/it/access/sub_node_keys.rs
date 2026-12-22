@@ -1,6 +1,9 @@
 //! A sub-node declares its own keys and numbers: the access tree lists its shortcut, and the owner serves the
 //! Increment, Decrement and SetValue requests aimed at it.
 
+use egui::{Id, Key, Modifiers, Rect, Vec2, pos2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::{Input, PartKey, Sense};
 use waraq_ui::contract::{Access, Common, Component, Cx, Focus as _, MeasureCx, Numeric, PartsCx, Props as _, Role, Show as _};
 use waraq_ui::runtime::focus::KeyUse;
@@ -9,9 +12,6 @@ use waraq_ui::testing::access::Declared;
 use waraq_ui::testing::focus::AccessActionKind;
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui_test_kit::contract::PlainStyle;
-use egui::{Id, Key, Modifiers, Rect, Vec2, pos2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 const HEAD: PartKey = PartKey::new("head");
 const KNOB: PartKey = PartKey::new("knob");

@@ -8,6 +8,10 @@ use super::ruler::{SHIFT_STEP_FRAMES, STEP_FRAMES};
 use crate::clock::{Follow, FollowMode};
 use crate::time::{Tick, TimeRange, TimeView, VIEW_EXTENT_PAST_END};
 use crate::timecode::TimeFormat;
+use egui::{CornerRadius, Pos2, Rect, Response, Vec2};
+use std::cell::{Cell, RefCell};
+use std::ops::Deref;
+use std::sync::Arc;
 use waraq_behavior::scroll::ScrollSpan;
 use waraq_behavior::{Axis, EditEvent, Granularity, Intent, Metrics, Mixed, MoveMods, NavMove, PartKey, Sense, Wheel};
 use waraq_ui::contract::tooltip::TipStyle;
@@ -22,10 +26,6 @@ use waraq_ui::runtime::env::{AppValues, EnvValue, EnvView, Label};
 use waraq_ui::runtime::focus::KeyUse;
 use waraq_ui::runtime::motion::{Animate as _, spec};
 use waraq_ui::style::{ComponentStyle, ScrollBarKind, ScrollBarLook, StyleColor, StyleCx, UiTokens};
-use egui::{CornerRadius, Pos2, Rect, Response, Vec2};
-use std::cell::{Cell, RefCell};
-use std::ops::Deref;
-use std::sync::Arc;
 
 pub(super) const MOVE_CAPTURE: PartKey = PartKey::new("clipMoveCapture");
 

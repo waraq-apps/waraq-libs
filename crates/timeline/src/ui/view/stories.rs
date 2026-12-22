@@ -6,10 +6,10 @@ use crate::rates::FrameRate;
 use crate::time::{Tick, TimeRange, TimeView};
 use crate::timecode::TimeFormat;
 use crate::ui::ruler::TimelineRuler;
+use egui::{Event, Modifiers, MouseWheelSource, MouseWheelUnit, TouchPhase, Ui, Vec2};
 use waraq_ui::contract::{Bind, Show as _, ShowContainer as _, Validity};
 use waraq_ui::runtime::env::Message;
 use waraq_ui::testing::{Drive, Fixture, StoryData, StoryOutput, pointer, story};
-use egui::{Event, Modifiers, MouseWheelSource, MouseWheelUnit, TouchPhase, Ui, Vec2};
 
 /// The sequence's end, in seconds.
 const END_SECONDS: f64 = 30.0;

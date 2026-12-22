@@ -1,8 +1,8 @@
 //! Trials of the fader's scale labels.
 
+use egui::{Rect, Ui, Vec2};
 use waraq_audio::ui::controls::Fader;
 use waraq_ui::testing::{Fixture, Story, StoryData, StoryOutput, trial};
-use egui::{Rect, Ui, Vec2};
 
 const MARKS: &[f64] = &[-96.0, -60.0, -30.0, -18.0, -12.0, -6.0, 0.0, 6.0, 15.0];
 const THIN: &[f64] = &[-96.0, -30.0, -12.0, 0.0, 15.0];
@@ -129,15 +129,15 @@ fn a_fader_thinned_by_overlap_keeps_the_thin_list_and_every_label_that_fits() {
 /// Center and LFE keep their bound values and report the committed edits.
 #[trial]
 fn surround_fields_write_their_bindings_and_report_commits() {
-    use waraq_audio::ui::panner::SurroundPanner;
-    use waraq_behavior::Mixed;
-    use waraq_ui::contract::{Bind, Validity};
-    use waraq_ui::runtime::env::Message;
     use egui::{Key, Modifiers};
     use std::{
         cell::{Cell, RefCell},
         rc::Rc,
     };
+    use waraq_audio::ui::panner::SurroundPanner;
+    use waraq_behavior::Mixed;
+    use waraq_ui::contract::{Bind, Validity};
+    use waraq_ui::runtime::env::Message;
     let center = Rc::new(RefCell::new(50.0));
     let lfe = Rc::new(RefCell::new(-20.0));
     let center_commit = Rc::new(Cell::new(None));
@@ -249,8 +249,8 @@ fn surround_speakers_are_dim_dots() {
 /// grabs, not the slider with its scale labels beside the track.
 #[trial]
 fn a_drag_from_the_keyed_fader_node_moves_the_fader() {
-    use waraq_ui::contract::Bind;
     use std::{cell::RefCell, rc::Rc};
+    use waraq_ui::contract::Bind;
     let volume = Rc::new(RefCell::new(0.0));
     let bound = Rc::clone(&volume);
     let mut fixture = Fixture::new(move |ui| {
@@ -273,11 +273,11 @@ fn a_drag_from_the_keyed_fader_node_moves_the_fader() {
 /// replaces it; Enter applies the typed pan to the knob and ends the edit, as production's readout did.
 #[trial]
 fn enter_applies_a_typed_pan_that_replaced_the_selected_value() {
+    use egui::{Key, Modifiers};
+    use std::{cell::Cell, rc::Rc};
     use waraq_audio::ui::controls::PanKnob;
     use waraq_ui::contract::Bind;
     use waraq_ui::testing::focus::AccessActionKind;
-    use egui::{Key, Modifiers};
-    use std::{cell::Cell, rc::Rc};
     for by_script in [false, true] {
         let pan = Rc::new(Cell::new(30.0));
         let model = Rc::clone(&pan);

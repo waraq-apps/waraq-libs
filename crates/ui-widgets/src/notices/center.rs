@@ -6,9 +6,9 @@ use crate::runtime::env::{Label, WindowKey, WordSet};
 use crate::runtime::memory::{SaveKey, saved_value, set_saved_value, unique, with_session};
 use crate::runtime::toast::{self, Toast, ToastAction, ToastEnd, ToastId, ToastKind};
 use crate::runtime::words::CommonWords;
-use waraq_theme::variant::Tone;
 use egui::{Context, Response, Ui};
 use std::sync::{Arc, Mutex};
+use waraq_theme::variant::Tone;
 
 /// The id of the "Don't Show Again" word, which the toast card resolves in the viewport's language.
 const DONT_SHOW_AGAIN: &str = "common.dontShowAgain";

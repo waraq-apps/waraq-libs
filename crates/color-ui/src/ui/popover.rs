@@ -1,5 +1,7 @@
 //! `ColorPopover`: a colour well that opens a Compact colour picker in a popover.
 
+use egui::{Response, Ui};
+use std::sync::Arc;
 use waraq_behavior::EditEvents;
 use waraq_theme::Srgba;
 use waraq_ui::choice::Swatch;
@@ -7,8 +9,6 @@ use waraq_ui::contract::{Bind, Outcome, Pattern, Props, Remember as _, Show as _
 use waraq_ui::layout_components::Stack;
 use waraq_ui::popover::Popover;
 use waraq_ui::runtime::env::Label;
-use egui::{Response, Ui};
-use std::sync::Arc;
 
 use super::{ColorPicker, ColorPickerLayout, ColorPickerOutput, PickedColor, ScreenPickGesture};
 

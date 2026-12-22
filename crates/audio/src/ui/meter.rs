@@ -2,6 +2,7 @@
 
 use std::ops::RangeInclusive;
 
+use egui::{CornerRadius, Rect, Response, Vec2, pos2};
 use waraq_behavior::{Axis, Metrics, PartKey, Proposal, Sense};
 use waraq_theme::{
     Mix as _, Stateful, Variant,
@@ -11,7 +12,6 @@ use waraq_ui::contract::{Access, Common, Component, Cx, MeasureCx, Name, Numeric
 use waraq_ui::primitives::{HAlign, PaintShape, StrokeWidth, TextRun};
 use waraq_ui::runtime::env::Label;
 use waraq_ui::style::{ComponentStyle, Ink, StyleColor, StyleCx, TrackLook, TypeRole, UiTokens};
-use egui::{CornerRadius, Rect, Response, Vec2, pos2};
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

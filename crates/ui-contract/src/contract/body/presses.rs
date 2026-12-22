@@ -7,8 +7,8 @@ use crate::contract::cx::CxCore;
 use crate::runtime::egui::areas;
 use crate::runtime::memory::sub;
 use crate::runtime::pointer;
-use waraq_behavior::{Cursor, CursorPriority, PartRef, PointerButton, PressState};
 use egui::{Pos2, Ui};
+use waraq_behavior::{Cursor, CursorPriority, PartRef, PointerButton, PressState};
 
 /// Whether the second press of a double click went down on the container's move band in this pass.
 #[derive(Clone, Default)]

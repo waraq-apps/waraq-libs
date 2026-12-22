@@ -4,6 +4,7 @@ use std::ops::RangeInclusive;
 
 use super::channels::primary;
 use super::wheel::{RING_RATIO, WheelGeometry, ring_mesh};
+use egui::{Rect, Response, Vec2, vec2};
 use waraq_behavior::flow::Axis;
 use waraq_behavior::{AccessAction, HitShape, Metrics, NavMove, PartKey, PressPhase, Sense};
 use waraq_ui::contract::{
@@ -15,7 +16,6 @@ use waraq_ui::runtime::env::Label;
 use waraq_ui::runtime::focus::{ActivateKeys, FocusShape, KeepKeys, KeyUse};
 use waraq_ui::style::{ComponentStyle, FocusLook, MarkerLook, StyleColor, StyleCx};
 use waraq_ui::value_drag::Slider;
-use egui::{Rect, Response, Vec2, vec2};
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

@@ -8,12 +8,12 @@ use crate::testing::fixture::{Fixture, Target};
 use crate::testing::sensing::{ProbeMember, ProbePart, ProbeRoot, RootReport, show};
 use crate::testing::story::{EditKind, Grip, Required};
 use crate::testing::{Frames, input, pointer};
-use waraq_behavior::{HitLevel, PartKey, PartRef, Sense};
 use egui::{Pos2, Rect, Ui, Vec2};
 use std::cell::{Cell, RefCell};
 use std::collections::HashSet;
 use std::rc::Rc;
 use std::sync::{Mutex, OnceLock};
+use waraq_behavior::{HitLevel, PartKey, PartRef, Sense};
 
 pub(super) const CASES: &[Case] = &[
     Case::new("pointer-slop", ANY, slop_separates_click_from_drag),

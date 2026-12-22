@@ -2,15 +2,15 @@
 //! layout; typing in a coloured field edits it and colours the new text; a text past the limit, and a range past the
 //! text, are not coloured.
 
+use egui::{Color32, Key, Modifiers, Shape};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_theme::{Contrast, Mode, Rgba, contrast_ratio, text_contrast_min};
 use waraq_ui::contract::{Bind, Show as _};
 use waraq_ui::primitives::{COLORED_TEXT_LIMIT, ColorRange, RangeInk};
 use waraq_ui::runtime::env::Env;
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui::text::TextField;
-use egui::{Color32, Key, Modifiers, Shape};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 /// Every ink, in the order [`INKED`] names its words.
 const INKS: [RangeInk; 6] = [RangeInk::Muted, RangeInk::Accent, RangeInk::Good, RangeInk::Warn, RangeInk::Bad, RangeInk::Info];

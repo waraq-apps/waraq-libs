@@ -6,13 +6,13 @@ use crate::runtime::egui::repaint::JobWake;
 use crate::runtime::egui::{memory, pass, repaint};
 use crate::runtime::env::Env;
 use crate::runtime::replay;
-use waraq_host::Jobs;
-use waraq_host::queue::{Cancel, JobQueue, QueueOptions};
 use egui::{Color32, ColorImage, Context};
 use std::collections::HashMap;
 use std::fmt::Debug;
 use std::hash::Hash;
 use std::sync::{Arc, Mutex, PoisonError};
+use waraq_host::Jobs;
+use waraq_host::queue::{Cancel, JobQueue, QueueOptions};
 
 pub use waraq_host::queue::Priority;
 

@@ -2,11 +2,11 @@
 
 use super::value::NumberValue;
 use super::{DEFAULT_STEP, ON_GRID};
-use waraq_behavior::nav::{LARGE_STEPS, snap_to_step};
-use waraq_behavior::{Codec, MoveMods, NotAValue, NumberCodec, ParseNote, decimals_for_step};
 use std::borrow::Cow;
 use std::marker::PhantomData;
 use std::ops::RangeInclusive;
+use waraq_behavior::nav::{LARGE_STEPS, snap_to_step};
+use waraq_behavior::{Codec, MoveMods, NotAValue, NumberCodec, ParseNote, decimals_for_step};
 
 /// The least decimals a step that keeps the value's own is rounded to: few enough to drop the binary noise of a sum
 /// (0.1 + 0.2). A step or scaled step with more decimals rounds to those instead, up to `MAX_KEPT_DECIMALS`.

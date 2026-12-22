@@ -6,10 +6,10 @@
 
 use std::process::{Command, Output};
 
-use waraq_testkit::prop::{SEED, config};
 use proptest::prelude::any;
 use proptest::strategy::{Strategy, ValueTree};
 use proptest::test_runner::TestRunner;
+use waraq_testkit::prop::{SEED, config};
 
 /// Set in a child's environment so that `child_reports_config` prints its line.
 const CHILD: &str = "WARAQ_TESTKIT_PROP_CHILD";

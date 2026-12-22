@@ -1,8 +1,8 @@
 //! The transform box: corner, edge, turn and distort drags.
 
+use kurbo::{Point, Rect, Vec2};
 use waraq_behavior::geometry::{BoxPart, BoxRules, BoxState, ScaleOrigin, ScaleRule, TransformMode, drag};
 use waraq_keymap::Mods;
-use kurbo::{Point, Rect, Vec2};
 
 fn p(x: f64, y: f64) -> Point {
     Point::new(x, y)

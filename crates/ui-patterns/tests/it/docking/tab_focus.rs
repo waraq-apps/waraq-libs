@@ -2,6 +2,10 @@
 //! after a tab click, a tab drag or the tab menu; a press on an app's own egui body is the app's, and the area names
 //! the panel pressed into (`DockAreaOutput::pressed`).
 
+use egui::{Event, Key, Modifiers, PointerButton, Pos2, Ui, Vec2};
+use std::cell::RefCell;
+use std::rc::Rc;
+use std::sync::Arc;
 use waraq_behavior::Axis;
 use waraq_behavior::dock::{Layout, Node, SplitSize, Workspace};
 use waraq_ui::contract::{Bind, BodyCx, PlainData, Tracked};
@@ -9,10 +13,6 @@ use waraq_ui::docking::{DockConfig, DockPanels, PanelSpec, PanelSpecs};
 use waraq_ui::patterns::dock::DockArea;
 use waraq_ui::testing::pointer::moved;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Event, Key, Modifiers, PointerButton, Pos2, Ui, Vec2};
-use std::cell::RefCell;
-use std::rc::Rc;
-use std::sync::Arc;
 
 /// Panel 2's body is the app's own egui code; panels 0 and 1 are plain panels in the other group.
 const HOSTED: usize = 2;

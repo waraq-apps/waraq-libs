@@ -12,10 +12,10 @@ use crate::primitives::{GridInk, GridLook, GridStroke, PaintSlot, TextureCache, 
 use crate::runtime::env::Label;
 use crate::runtime::memory::Remember as _;
 use crate::style::{ComponentStyle, DataColor, StyleColor, StyleCx};
-use waraq_behavior::kurbo::{Point, Rect, Vec2};
-use waraq_behavior::{CanvasView, Input, Metrics};
 use egui::{Color32, ColorImage, Mesh, Rect as ScreenRect, Response, Shape, TextureFilter, TextureId, TextureOptions, TextureWrapMode, pos2};
 use std::sync::Arc;
+use waraq_behavior::kurbo::{Point, Rect, Vec2};
+use waraq_behavior::{CanvasView, Input, Metrics};
 
 pub use crate::primitives::{GridAxis, GridCrowding, GridLines, MAX_LINES};
 

@@ -8,9 +8,9 @@ use super::spec::{WindowLevel, WindowSpec, frame_of_spec};
 use super::{Record, refuse_close_under_modal, shared};
 use crate::runtime::egui::viewports;
 use crate::runtime::frame::PerViewport;
+use egui::{Context, Id, Pos2, Rect, Ui, Vec2, ViewportId};
 use waraq_behavior::placement::{Defaults, place};
 use waraq_host::target::{Backend, Os, WindowChrome, WindowKind};
-use egui::{Context, Id, Pos2, Rect, Ui, Vec2, ViewportId};
 
 /// What a viewport mount asks for.
 pub(crate) struct ViewportOpen<'a> {

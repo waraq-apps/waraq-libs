@@ -28,6 +28,7 @@ pub(crate) mod stories;
 
 use std::ops::Range;
 
+use egui::{Pos2, Rect, Response, Vec2};
 use waraq_behavior::kurbo::Point;
 use waraq_behavior::{
     CancelReason, CanvasView, CursorIcon, CursorPriority, EditCommand, EditorInput, GesturePhase, Metrics, PressPhase, Sense, TextPos,
@@ -44,14 +45,13 @@ use waraq_ui::runtime::env::Label;
 use waraq_ui::runtime::focus::{FocusPolicy, KeyUse};
 use waraq_ui::runtime::pending::Pending;
 use waraq_ui::style::{ComponentStyle, StyleColor, StyleCx};
-use egui::{Pos2, Rect, Response, Vec2};
 
 pub use commands::TextEditorCommand;
 pub use edits::{click_count, click_selection, word_boundary};
 
 use crate::quotes::QuoteStyle;
-use waraq_keymap::{Chord, Key, Mods};
 use edits::{Edits, Session, char_slice, fingerprint};
+use waraq_keymap::{Chord, Key, Mods};
 
 const ESCAPE: Chord = Chord::plain(Key::Escape);
 const ENTER: Chord = Chord::plain(Key::Enter);

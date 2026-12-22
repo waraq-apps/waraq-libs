@@ -1,14 +1,14 @@
 //! The Zoom tool's press held still (photowaraq#17790): from about half a second it zooms slowly and speeds up, as
 //! measured in the reference application, about the pressed point; Animated Zoom off, a hold is one click step.
 
+use egui::{Modifiers, Pos2, Rect, Vec2};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_behavior::kurbo::{Point, Size};
 use waraq_behavior::{CanvasView, ZoomScheme};
 use waraq_ui::canvas::{Canvas, CanvasTool, HoldZoom, NavigationOptions, ToolHost, ZoomTool, tool_pass};
 use waraq_ui::contract::ShowContainer as _;
 use waraq_ui::testing::{Fixture, pointer, trial};
-use egui::{Modifiers, Pos2, Rect, Vec2};
-use std::cell::Cell;
-use std::rc::Rc;
 
 /// Large enough to fill the canvas at a quarter of its size, so the canvas keeps the view where the hold puts it.
 const DOCUMENT: Size = Size::new(8000.0, 6000.0);

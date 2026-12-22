@@ -5,8 +5,8 @@ use crate::contract::Bind;
 use crate::list::{EventLevel, EventLogState, LogEvent};
 use crate::runtime::env::{AgeStyle, Env};
 use crate::testing::{Drive, StoryData, StoryOutput, story};
-use waraq_behavior::Selection;
 use egui::Ui;
+use waraq_behavior::Selection;
 
 const NOW: u64 = 3_600_000;
 

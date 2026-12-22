@@ -9,12 +9,12 @@ use crate::testing::focus::{Stop, egui_focused, key_release, named_id, press_sha
 use crate::testing::input::{key_press, key_repeat};
 use crate::testing::pointer::click;
 use crate::testing::{Frames, trial};
-use waraq_behavior::{Input, Intent, Sense};
-use waraq_keymap::{Chord, Overrides};
 use egui::{Id, Key, Modifiers, Rect, Ui, ViewportId};
 use std::cell::Cell;
 use std::rc::Rc;
 use std::sync::Arc;
+use waraq_behavior::{Input, Intent, Sense};
+use waraq_keymap::{Chord, Overrides};
 
 fn id(name: &str) -> Id {
     named_id(name)

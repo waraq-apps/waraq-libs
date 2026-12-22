@@ -10,10 +10,10 @@ use crate::layout_components::Row;
 use crate::runtime::commands::{self, CommandRef};
 use crate::runtime::env::{Env, Label, Units};
 use crate::text::{InvalidZoom, ZoomField};
-use waraq_behavior::kurbo::Size;
-use waraq_behavior::{EditEvents, IconId, Mixed, PixelSize};
 use egui::{Response, Ui};
 use std::time::Duration;
+use waraq_behavior::kurbo::Size;
+use waraq_behavior::{EditEvents, IconId, Mixed, PixelSize};
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

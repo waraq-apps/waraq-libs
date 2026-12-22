@@ -19,15 +19,15 @@ use crate::primitives::{TextOptions, TextRun};
 use crate::runtime::env::{EnvView, Label, LengthUnits, UnitKind, Units};
 use crate::runtime::frame;
 use crate::style::{ComponentStyle, Ink, Span, StyleColor, StyleCx, SurfaceLook, TextLook, TypeRole};
+use egui::{CornerRadius, Rect, Vec2};
+use std::marker::PhantomData;
+use std::ops::RangeInclusive;
 use waraq_behavior::nav::{LARGE_STEPS, StepResult, ValueAxes, ValueSteps};
 use waraq_behavior::{
     Codec, ColumnKey, EditEvent, Granularity, HitLevel, HitPriority, HoldRepeat, Intent, Metrics, MoveMods, NavMove, NumberCodec, PartKey,
     PressPhase, Sense, ValueDrag, decimals_for_step, wheel_step,
 };
 use waraq_theme::{Flags, Rgba, Stateful, States};
-use egui::{CornerRadius, Rect, Vec2};
-use std::marker::PhantomData;
-use std::ops::RangeInclusive;
 
 mod popups;
 mod rule;

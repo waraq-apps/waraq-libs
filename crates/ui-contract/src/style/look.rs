@@ -1,9 +1,9 @@
 //! Style parts: surface, text, icon and focus looks, the two colour types `Draw` accepts, and `ComponentStyle`.
 
+use egui::{Color32, CornerRadius, Stroke};
 use waraq_behavior::Metrics;
 use waraq_i18n::Direction;
 use waraq_theme::{Mix, Stateful, TypeRole, Variant};
-use egui::{Color32, CornerRadius, Stroke};
 
 /// A colour a style builder picked from tokens. `Draw` accepts only this or `DataColor`. It has no
 /// `From<Color32>`: the one constructor is `StyleCx::color`.

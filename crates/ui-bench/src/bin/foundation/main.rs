@@ -8,6 +8,9 @@ mod kit;
 use std::path::PathBuf;
 use std::sync::Arc;
 
+use egui::load::SizedTexture;
+use egui::{Color32, ColorImage, Context, Event, Modifiers, MouseWheelUnit, Pos2, Ui, Vec2, vec2};
+use kit::{BenchCanvas, BenchList, Block, Count, Panel, ROW_H, Row, RowKind};
 use waraq_behavior::kurbo::Point;
 use waraq_behavior::{Axis, CanvasView, ColumnKey, ColumnWidth, DisplayOrder, ItemSource, PixelSize, RulerUnits, Selection};
 use waraq_host::target::ShellInfo;
@@ -37,9 +40,6 @@ use waraq_ui::text::{NumberField, TextField};
 use waraq_ui::tile_grid::{Tile, TileGrid};
 use waraq_ui_bench::{CountingAlloc, Library, Scene, SceneBuild, gate_failures, print_table, read_json, run_all, write_json};
 use waraq_window::system::NoWindows;
-use egui::load::SizedTexture;
-use egui::{Color32, ColorImage, Context, Event, Modifiers, MouseWheelUnit, Pos2, Ui, Vec2, vec2};
-use kit::{BenchCanvas, BenchList, Block, Count, Panel, ROW_H, Row, RowKind};
 
 #[global_allocator]
 static ALLOCATOR: CountingAlloc = CountingAlloc;

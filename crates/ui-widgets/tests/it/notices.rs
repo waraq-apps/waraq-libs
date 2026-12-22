@@ -1,5 +1,8 @@
 //! Notices: the live region of an announced notice, a card's bullet lines and a centred notice's hosted content.
 
+use egui::{Id, Rect, Vec2};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_theme::variant::Tone;
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{CommandSet, Politeness, Props as _, Show as _, ShowContainer as _};
@@ -13,9 +16,6 @@ use waraq_ui::testing::access::Declared;
 use waraq_ui::testing::focus::AccessActionKind;
 use waraq_ui::testing::pointer;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Id, Rect, Vec2};
-use std::cell::Cell;
-use std::rc::Rc;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, CommandSet)]
 #[command(prefix = "noticeTrial")]

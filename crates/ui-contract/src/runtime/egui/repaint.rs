@@ -1,9 +1,9 @@
 //! `request_repaint_after`, the one timed wake, and the immediate repaint request every other caller goes through.
 
-use waraq_host::Wake;
 use egui::Context;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
+use waraq_host::Wake;
 
 /// The wake of a job queue kept in its context's memory. The wake holds the context only while armed, so the queue
 /// does not keep a context its app has dropped alive. The first call after arming takes the context and asks it for a

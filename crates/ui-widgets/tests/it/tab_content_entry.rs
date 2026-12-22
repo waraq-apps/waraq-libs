@@ -1,8 +1,8 @@
 //! Regression coverage for tab content entry.
 
+use egui::Id;
 use waraq_ui::tabs::{ContentEntry, ContentEntryFrame};
 use waraq_ui::testing::trial;
-use egui::Id;
 
 const SETTLED: ContentEntryFrame = ContentEntryFrame { progress: 1.0, direction: 0, moving: false };
 #[trial]

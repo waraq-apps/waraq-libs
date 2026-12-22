@@ -25,8 +25,6 @@ mod words;
 
 pub use alert::{Alert, AlertOutput, HostedAlert};
 pub use blocking::{BlockingOverlay, BlockingOverlayStyle};
-/// The answers and scopes of the unsaved-changes question, beside it so an app needs one import path.
-pub use waraq_quit::{CloseAnswer, CloseScope};
 pub use frame::{
     DialogFrame, DialogFrameStyle, DialogHeaderLook, DialogOutput, DialogTitleAlign, FooterCx, FooterHooks, close_button, set_close_button,
 };
@@ -42,4 +40,6 @@ pub use recovery::{RecoveredDocument, RecoveryAnswer, RecoveryChoice, RecoveryDi
 pub use serde_fields::{serde_fields, set_serde_field};
 pub use stack::{DialogId, DialogStack, dialog_id};
 pub use unsaved::{HostedUnsavedChangesDialog, RevertAnswerLook, SaveQuestionLook, UnsavedAnswer, UnsavedChangesDialog, UnsavedChangesOutput};
+/// The answers and scopes of the unsaved-changes question, beside it so an app needs one import path.
+pub use waraq_quit::{CloseAnswer, CloseScope};
 pub use words::DialogWords;

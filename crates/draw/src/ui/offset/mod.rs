@@ -3,6 +3,7 @@
 #[cfg(feature = "suite")]
 pub(crate) mod stories;
 
+use egui::{Pos2, Rect, Response, Vec2};
 use waraq_behavior::kurbo::{Affine, Point, Vec2 as DocVec};
 use waraq_behavior::{HitLevel, HitPriority, HitShape, Metrics, NavShape, PartKey, PointerButton, PressPhase, Roving, Sense};
 use waraq_ui::canvas::{GestureSnap, canvas_snap, canvas_space, readout};
@@ -14,7 +15,6 @@ use waraq_ui::primitives::{Dashes, FocusKind, FocusRing, PaintShape, StrokeWidth
 use waraq_ui::runtime::env::Label;
 use waraq_ui::runtime::focus::{FocusShape, KeyUse};
 use waraq_ui::style::{ComponentStyle, FocusLook, StyleColor, StyleCx};
-use egui::{Pos2, Rect, Response, Vec2};
 
 use crate::ui::object_view::ObjectView;
 

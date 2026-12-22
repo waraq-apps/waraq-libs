@@ -27,8 +27,8 @@ mod fixture;
 #[cfg(test)]
 mod tests;
 
-use waraq_figma_rest::ext::VectorNetwork;
 use serde_json::Value;
+use waraq_figma_rest::ext::VectorNetwork;
 
 use crate::Archive;
 

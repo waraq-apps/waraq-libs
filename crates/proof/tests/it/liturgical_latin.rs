@@ -1,8 +1,8 @@
 //! Liturgical Latin (`la-x-liturgic`) hyphenates with its own pack only, and spells with Latin's.
 
+use std::path::PathBuf;
 use waraq_proof::ProofLang;
 use waraq_proof::hyphen::{Source, word_breaks_in};
-use std::path::PathBuf;
 
 struct Packs(PathBuf);
 impl Drop for Packs {

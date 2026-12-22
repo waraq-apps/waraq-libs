@@ -20,12 +20,12 @@ use crate::primitives::{IconSpec, ThumbSource, Thumbnails};
 use crate::runtime::commands::{self, CommandSet as _, Commands as _};
 use crate::runtime::env::{Env, Label};
 use crate::tile_grid::{Tile, TilePartEvent};
-use waraq_behavior::{IconId, keyed};
-use waraq_theme::variant::Tone;
 use egui::Ui;
 use std::borrow::Cow;
 use std::cell::RefCell;
 use std::path::PathBuf;
+use waraq_behavior::{IconId, keyed};
+use waraq_theme::variant::Tone;
 
 type HeaderControls<'a> = Box<dyn FnMut(&mut Ui, &mut BodyCx<'_>) + 'a>;
 

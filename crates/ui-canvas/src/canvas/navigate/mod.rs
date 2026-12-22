@@ -25,9 +25,9 @@ pub use turn::{TurnAxis, wheel_turn};
 pub use wheel::{WheelAction, WheelInput, WheelNavigation};
 
 use super::frame_step;
+use egui::{Rect, Vec2};
 use waraq_behavior::kurbo::{Rect as DocRect, Size, Vec2 as DocVec};
 use waraq_behavior::{CanvasView, Wheel, WheelPhase, WheelUnit};
-use egui::{Rect, Vec2};
 
 /// Moves `view` by `delta` screen points (a Hand drag, a scroll): the document follows the pointer, in any rotation
 /// or mirror.

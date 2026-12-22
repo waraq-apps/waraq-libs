@@ -1,14 +1,14 @@
 //! Command scopes of a layout panel and of a focused leaf, and the defaults of a command that differ by platform.
 
+use egui::{Key, Modifiers};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{CommandSet, Props as _, Show as _, ShowContainer as _};
 use waraq_ui::layout_components::Stack;
 use waraq_ui::runtime::commands::{CommandScope, Commands as _};
 use waraq_ui::runtime::focus::{FocusTarget, request};
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Key, Modifiers};
-use std::cell::Cell;
-use std::rc::Rc;
 
 /// The commands of the panel scope.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, CommandSet)]

@@ -2,6 +2,7 @@
 
 use std::sync::Arc;
 
+use egui::{Response, Ui};
 use waraq_behavior::{EditEvent, EditEvents, Mixed};
 use waraq_color_ui::ui::ScreenPickGesture;
 use waraq_color_ui::ui::gradient::{GradientEditor, GradientStops, StopColor, StopRef};
@@ -15,7 +16,6 @@ use waraq_ui::patterns::presets::PresetState;
 use waraq_ui::runtime::env::{Env, Label, UnitKind};
 use waraq_ui::text::NumberField;
 use waraq_ui::value_drag::AngleDial;
-use egui::{Response, Ui};
 
 use super::palette::stops_of;
 use super::{GradientFill, GradientGroup, GradientPalette, GradientRef, GradientStyle};

@@ -27,12 +27,12 @@ mod tool_groups;
 mod tool_host;
 
 pub use crate::canvas_data::{Guide, GuideColor, GuideDrag, GuideKey, GuideLine, NavigatorOptions, NavigatorSettings, ProxyColor};
-pub use waraq_behavior::{FRAME_STEP_MAX, frame_step};
 pub use crop::{CropApply, CropOutside, CropOverlay, CropOverlayOutput, CropScope, CropShield, CropStyle, ShieldColor, paint_outside};
 pub use display_part::CanvasBody;
 pub(crate) use march::{MARCH_SECONDS, MARCH_TICK, march_shift};
 pub use readout::{ShowReadouts, hud, readout};
 pub use space::{CanvasSpace, RulerText, canvas_space, pixel_aligned, ruler_guide, with_canvas_space};
+pub use waraq_behavior::{FRAME_STEP_MAX, frame_step};
 pub use words::CanvasWords;
 
 #[doc(hidden)]
@@ -121,15 +121,15 @@ use crate::runtime::memory::{global, with_session};
 use crate::runtime::motion::Animate as _;
 use crate::runtime::overlay::{self, OpenFilter};
 use crate::style::{ComponentStyle, Stateful, StyleColor, StyleCx, SurfaceKind, SurfaceLook};
+use egui::{Context, Pos2, Rect, Response, Vec2};
+use navigate::{MiddleAutoscroll, PanRest};
+use std::sync::Arc;
 use waraq_behavior::geometry::crop::normalized_angle;
 use waraq_behavior::kurbo::{Point, Rect as DocRect, Size};
 use waraq_behavior::{
     Buttons, CanvasTransform, CanvasView, CursorIcon, CursorPriority, EditEvent, EditorInput, HitLevel, HitPriority, HitShape, Input, Intent,
     Metrics, Mixed, MultiTap, PartKey, PointerButton, PressPhase, PressState, Sense, Wheel, WheelNotch, WheelSource, WheelUnit, ZoomScheme,
 };
-use egui::{Context, Pos2, Rect, Response, Vec2};
-use navigate::{MiddleAutoscroll, PanRest};
-use std::sync::Arc;
 use zoom_motion::{MiddleContent, Steer, ViewMotion};
 
 pub(crate) const BACKGROUND: PartKey = PartKey::new("background");

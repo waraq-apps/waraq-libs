@@ -2,12 +2,12 @@
 
 use std::sync::{Arc, Mutex};
 
+use egui::Ui;
+use kurbo::{Point, Rect, Vec2};
 use waraq_behavior::CanvasView;
 use waraq_ui::canvas::{Canvas, ToolHost, tool_pass};
 use waraq_ui::contract::{Show as _, ShowContainer as _};
 use waraq_ui::testing::{Drive, Fixture, StoryData, StoryOutput, pointer, story};
-use egui::Ui;
-use kurbo::{Point, Rect, Vec2};
 
 use super::{AnnotateCommand, AnnotateIcons, AnnotateTool, AnnotationOverlay, AnnotationToolbar, BodyPaint};
 use crate::annotate::{Annotation, AnnotationEdit, AnnotationGroup, AnnotationId, AnnotationKind, AnnotationTool, HandleRule};

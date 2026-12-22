@@ -11,9 +11,9 @@
 
 use std::sync::{Arc, Mutex};
 
+use egui::{Context, Event, FullOutput, Modifiers, PointerButton, Pos2, RawInput, Rect, accesskit, pos2, vec2};
 use waraq_cloud::{Capability, Contact, Permission, Share, ShareTarget};
 use waraq_cloud_ui::share::{Answer, Failure, Replier, Request, ShareBackend, ShareDialog};
-use egui::{Context, Event, FullOutput, Modifiers, PointerButton, Pos2, RawInput, Rect, accesskit, pos2, vec2};
 
 const SCREEN: [f32; 2] = [620.0, 900.0];
 const DOCUMENT: &str = "files/Budget 2026.xlsx";

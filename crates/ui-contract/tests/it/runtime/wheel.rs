@@ -1,5 +1,8 @@
 //! The wheel service: the begin hook splits the pass's wheel input among last pass's takers.
 
+use egui::{Event, Id, Modifiers, MouseWheelSource, MouseWheelUnit, Pos2, Rect, Response, TouchPhase, Ui, Vec2, ViewportId};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::overlay::{Align, Side};
 use waraq_behavior::{GESTURE_GAP, Sense, Wheel, WheelNotch, WheelPhase, WheelTaker, WheelUnit};
 use waraq_host::target::Os;
@@ -15,9 +18,6 @@ use waraq_ui::testing::sensing::{ProbeRoot, show};
 use waraq_ui::testing::wheel::{register, take, take_share};
 use waraq_ui::testing::{Fixture, Frames, trial};
 use waraq_ui_test_kit::contract::{PlainStyle, Probe, Seen};
-use egui::{Event, Id, Modifiers, MouseWheelSource, MouseWheelUnit, Pos2, Rect, Response, TouchPhase, Ui, Vec2, ViewportId};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 /// Skeleton: `frames_state::slider_takes_the_wheel_after_a_press_until_the_pointer_leaves`, second half: a press
 /// arms a value control for the wheel until the pointer leaves it.

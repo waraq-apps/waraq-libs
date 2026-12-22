@@ -12,6 +12,7 @@ use std::cell::RefCell;
 use std::collections::HashMap;
 use std::rc::Rc;
 
+use egui::{Id, Pos2, Rect, Response, Ui, Vec2, pos2, vec2};
 use waraq_behavior::{GesturePhase, ItemSource, Metrics, Selection};
 use waraq_ui::contract::{
     Bind, BindMut, Collection, CollectionEvent, CollectionProps, CollectionResponse, Common, Component, ContainerProps, Cx, DragPayload, DropAt,
@@ -23,7 +24,6 @@ use waraq_ui::primitives::{GridInk, GridLines};
 use waraq_ui::runtime::env::Label;
 use waraq_ui::style::{ComponentStyle, DataColor, StyleCx};
 use waraq_ui::tile_grid::{Around, CaptionPlace, Tile, TilePartEvent};
-use egui::{Id, Pos2, Rect, Response, Ui, Vec2, pos2, vec2};
 
 /// The units of the positions a [`FreeBin`]'s host stores.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]

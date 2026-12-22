@@ -10,13 +10,13 @@ use crate::contract::{Component, Cx, Pointer as _};
 use crate::primitives::PaintSlot;
 use crate::runtime::env::{AppValues, EnvValue, EnvView, UnitKind, Units};
 use crate::runtime::memory::{sub, with_session};
+use egui::{Pos2, Vec2};
+use std::ops::RangeInclusive;
 use waraq_behavior::canvas::zoom;
 use waraq_behavior::geometry::SnapLine;
 use waraq_behavior::kurbo::{Point, Size};
 use waraq_behavior::{Axis, CanvasView, MoveMods, NavMove, PartRef, PointerButton, PressPhase, PressState, RulerUnits, Ticks, ZoomScheme};
 use waraq_keymap::Mods;
-use egui::{Pos2, Vec2};
-use std::ops::RangeInclusive;
 
 /// The snap lines the canvas controls of a canvas's body snapped to in the running pass ([`CanvasSpace::add_snapped`]).
 #[derive(Clone, Debug, Default)]

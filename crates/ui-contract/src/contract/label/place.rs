@@ -10,8 +10,8 @@ use crate::runtime::access::scope::{self};
 use crate::runtime::egui::{alloc, child};
 use crate::runtime::env::Env;
 use crate::runtime::memory::sub;
-use waraq_behavior::{ColumnWidth, Flow, LabelColumn};
 use egui::{Align, Rect, Ui, UiBuilder, Vec2};
+use waraq_behavior::{ColumnWidth, Flow, LabelColumn};
 
 /// Where the label step put the label and the control.
 pub(crate) struct Placed {

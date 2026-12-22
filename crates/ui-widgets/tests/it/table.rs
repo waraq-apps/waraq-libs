@@ -3,6 +3,9 @@
 //! metadata table's name column follows its widest name up to a third of the table. A header menu too tall for either
 //! side of its point covers the point instead of scrolling.
 
+use egui::{Key, Modifiers, Pos2, Rect};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::{ColumnKey, ColumnWidth, keyed};
 use waraq_host::target::Os;
 use waraq_ui::contract::{Bind, CollectionEvent, ColumnEvent, ColumnLayout, ColumnSort, ColumnSpec, Role, ShowCollection as _};
@@ -11,9 +14,6 @@ use waraq_ui::runtime::env::with_env;
 use waraq_ui::table::{LabelChips, MetadataGroup, MetadataRow, MetadataTable, Table};
 use waraq_ui::testing::{Fixture, Room, pointer, trial};
 use waraq_ui::text::TextField;
-use egui::{Key, Modifiers, Pos2, Rect};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 /// A text field in a table cell receives typing and reports its edit to the row's owner.
 #[trial]

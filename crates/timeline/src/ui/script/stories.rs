@@ -5,13 +5,13 @@
 //! The script's one value is the rows' scroll, a view: the Takes story's drive turns the wheel over the rows, and the
 //! other stories show a state.
 
+use egui::{Color32, CornerRadius, Rect, Ui};
 use waraq_theme::Srgba;
 use waraq_ui::contract::{Bind, EditResponse, Show as _, Validity};
 use waraq_ui::primitives::{ContentPainterCx, PaintShape};
 use waraq_ui::runtime::env::Message;
 use waraq_ui::style::DataColor;
 use waraq_ui::testing::{Drive, Fixture, StoryData, StoryOutput, pointer, story};
-use egui::{Color32, CornerRadius, Rect, Ui};
 
 use super::{
     LinedScript, ScriptEditor, ScriptEvent, ScriptField, ScriptMargins, ScriptMarkInfo, ScriptRowInfo, ScriptSelection, ScriptSetupInfo,

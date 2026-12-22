@@ -8,6 +8,7 @@ pub use dialog::{MarkerDialog, MarkerDialogAction, MarkerDialogResult, MarkerDra
 
 use std::sync::Arc;
 
+use egui::{Color32, CornerRadius, Pos2, Rect, Response, Vec2, pos2};
 use waraq_behavior::{
     Arrows, CursorIcon, EditEvent, GestureId, Granularity, HitLevel, HitPriority, Input, Intent, Metrics, Mixed, NavShape, PartKey, PartRef,
     PointerButton, PressPhase, PressState, Roving, Sense,
@@ -22,7 +23,6 @@ use waraq_ui::runtime::edit::next_gesture_id;
 use waraq_ui::runtime::env::Label;
 use waraq_ui::runtime::focus::KeyUse;
 use waraq_ui::style::{ComponentStyle, DataColor, StyleColor, StyleCx, TypeRole};
-use egui::{Color32, CornerRadius, Pos2, Rect, Response, Vec2, pos2};
 
 use super::clips::context_menu;
 use super::{TimeAxis, label_palette, time_axis};

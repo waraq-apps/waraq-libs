@@ -1,8 +1,8 @@
 //! Stories of the Adjustments panel: every kind, and an app's subset in its own order.
 
 use super::{AdjustmentKind, AdjustmentsPanel};
-use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
 use egui::Ui;
+use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
 
 #[story(AdjustmentsPanel<'static>, covers = [Default], drive = Drive::Never, title = "Every adjustment")]
 fn adjustments_panel(ui: &mut Ui, _: &mut StoryData) -> StoryOutput {

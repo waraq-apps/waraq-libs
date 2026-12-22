@@ -25,6 +25,15 @@
 //! and `--contrast standard|high` the theme, mode, density and contrast (Waraq Dark and the gallery's density and
 //! contrast without them). A value that is not one of these is refused. `stories.tsv` lists the scale of every image.
 
+use egui::{Pos2, Rect, Ui, Vec2};
+use std::cell::{Cell, RefCell};
+use std::fmt::Write as _;
+use std::io::Write as _;
+use std::path::{Path, PathBuf};
+use std::process::ExitCode;
+use std::rc::Rc;
+use std::sync::atomic::{AtomicUsize, Ordering};
+use std::sync::{Arc, Mutex};
 use waraq_behavior::ColumnWidth;
 use waraq_ui::contract::{Pad, Scroll, ShowContainer as _, Surface, Tracked};
 use waraq_ui::fonts::{I18nScripts, UiFonts};
@@ -37,15 +46,6 @@ use waraq_ui::testing::{Drive, Fixture, Required, Story, StoryOutput, StoryRegis
 use waraq_ui_gallery::WINDOW;
 use waraq_ui_gallery::chrome::{Spec, StoryBody, overview_card};
 use waraq_ui_gallery::viewer::{CONTRASTS, CardState, Catalog, Cells, DENSITIES, GallerySettings, MODES, entry_of, theme_named};
-use egui::{Pos2, Rect, Ui, Vec2};
-use std::cell::{Cell, RefCell};
-use std::fmt::Write as _;
-use std::io::Write as _;
-use std::path::{Path, PathBuf};
-use std::process::ExitCode;
-use std::rc::Rc;
-use std::sync::atomic::{AtomicUsize, Ordering};
-use std::sync::{Arc, Mutex};
 
 /// The pixels per point of the images unless `--scale` gives another.
 const PIXELS_PER_POINT: f32 = 2.0;

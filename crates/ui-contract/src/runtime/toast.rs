@@ -10,8 +10,8 @@ use crate::runtime::access::{self, Politeness};
 use crate::runtime::egui::{pass, repaint};
 use crate::runtime::env::{Label, WindowKey};
 use crate::runtime::frame::{self, PerViewport, Stored};
-use waraq_theme::variant::Tone;
 use egui::{Context, ViewportId};
+use waraq_theme::variant::Tone;
 
 /// How long a toast stays when it names no timeout, in seconds: the source apps' notification duration.
 pub const TIMEOUT: f32 = 6.0;

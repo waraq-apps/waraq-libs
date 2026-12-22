@@ -1,15 +1,15 @@
 //! A slider, range slider or thumb row with a track face keeps its axis left to right under a right-to-left
 //! interface, as the face's colours do; one without a face mirrors.
 
+use egui::{Id, Pos2, Rect};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_behavior::Mixed;
 use waraq_ui::contract::{Bind, Props as _, Show as _};
 use waraq_ui::display::Progress;
 use waraq_ui::runtime::env::Direction;
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui::value_drag::{RangeSlider, Slider, Thumb, ThumbRow, TrackFace};
-use egui::{Id, Pos2, Rect};
-use std::cell::Cell;
-use std::rc::Rc;
 
 /// The slider's rect, wide enough that the thumb's two ends of travel lie apart.
 const TRACK: Rect = Rect { min: Pos2::new(20.0, 20.0), max: Pos2::new(220.0, 44.0) };

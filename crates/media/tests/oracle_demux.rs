@@ -3,8 +3,8 @@
 use super::common;
 
 use common::*;
-use waraq_media::isobmff::{CodecConfig, Mp4File, TrackKind, open};
 use serde_json::Value;
+use waraq_media::isobmff::{CodecConfig, Mp4File, TrackKind, open};
 
 fn pcm_name_matches(ff: &str, c: &CodecConfig) -> bool {
     let CodecConfig::Pcm(p) = c else { return false };

@@ -8,9 +8,9 @@ use crate::contract::{
 use crate::primitives::{HAlign, TextRun, Wrap};
 use crate::runtime::env::{EnvValue, Label};
 use crate::style::{ComponentStyle, Corners, Insets, Stateful, States, StyleCx, SurfaceKind, SurfaceLook, TextLook, TypeRole, UiTokens};
+use egui::{Align2, Rect, Response, Ui, Vec2};
 use waraq_behavior::{Metrics, Proposal, Sense};
 use waraq_theme::variant::Tone;
-use egui::{Align2, Rect, Response, Ui, Vec2};
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

@@ -3,6 +3,8 @@
 //! Clear Override and Redefine, then Style Options, Duplicate, New and Delete. The styles, their attributes and the
 //! commands are the app's; the panel reports what the user asked for.
 
+use egui::{Response, Ui};
+use std::cell::{Cell, RefCell};
 use waraq_behavior::{IconId, Selection, keyed};
 use waraq_theme::variant::Tone;
 use waraq_ui::bars::StatusMessage;
@@ -16,8 +18,6 @@ use waraq_ui::menu::{Menu, MenuItem, PanelRow};
 use waraq_ui::runtime::commands::CommandState;
 use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::sections::{FooterAction, FooterBar, Panel};
-use egui::{Response, Ui};
-use std::cell::{Cell, RefCell};
 
 mod picker;
 #[cfg(feature = "suite")]

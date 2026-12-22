@@ -17,8 +17,8 @@ mod words;
 #[cfg(feature = "suite")]
 pub(crate) mod stories;
 
-use waraq_behavior::EditEvent;
 use kurbo::{Point, Rect};
+use waraq_behavior::EditEvent;
 
 use crate::geometry::connector::{ConnectionSide, ConnectorPath, Routing};
 

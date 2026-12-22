@@ -5,8 +5,8 @@ use crate::buttons::Button;
 use crate::contract::{Show as _, clicked};
 use crate::style::TypeRole;
 use crate::testing::{Drive, Fixture, StoryData, StoryOutput, story};
-use waraq_theme::variant::Tone;
 use egui::{Align2, Ui};
+use waraq_theme::variant::Tone;
 
 #[story(StatusCard, covers = [Default], drive = Drive::Never)]
 fn status_card_plain(ui: &mut Ui, _: &mut StoryData) -> StoryOutput {

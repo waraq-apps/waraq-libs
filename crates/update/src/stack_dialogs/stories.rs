@@ -3,8 +3,8 @@
 use super::{UpdateCheckDialog, UpdatePromptDialog};
 use crate::release::Release;
 use crate::updater::Status;
-use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
 use egui::Ui;
+use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
 
 fn release() -> Release {
     Release { tag: "v2.0.0".into(), html_url: "https://example.org/releases/v2.0.0".into(), ..Release::default() }

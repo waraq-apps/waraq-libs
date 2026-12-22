@@ -3,6 +3,7 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
+use egui::{Key, Modifiers, Pos2, Rect, pos2, vec2};
 use waraq_behavior::{ColumnKey, EditEvent, Selection, SelectionModel};
 use waraq_timeline::ui::property_rows::{LANE, LIST};
 use waraq_timeline::ui::{Cell, KeyframeId, KeyframeInterpolation, KeyframeMark, PropertyRowInfo, PropertyRows, RowEvent, RowKey, RowKind};
@@ -11,7 +12,6 @@ use waraq_ui::contract::{Bind, CollectionEvent, Props as _, Role, Show as _, Sho
 use waraq_ui::menu::{Menu, MenuItem};
 use waraq_ui::testing::{Fixture, Target, pointer, trial};
 use waraq_ui::text::NumberField;
-use egui::{Key, Modifiers, Pos2, Rect, pos2, vec2};
 
 const POINTS_PER_SECOND: f64 = 50.0;
 const LIST_WIDTH: f32 = 220.0;

@@ -1,13 +1,13 @@
 //! Stories of `EyedropperBar`.
 
 use super::{EyedropperBar, EyedropperOptions, EyedropperTool, SampleSize, SampleSizeSelect};
+use egui::{Key, Modifiers, Ui};
 use waraq_behavior::{CanvasView, kurbo::Point};
 use waraq_ui::bars::{Bar, BarKind};
 use waraq_ui::canvas::{Canvas, ToolHost, tool_pass};
 use waraq_ui::contract::{Show as _, ShowContainer as _};
 use waraq_ui::display::Text;
 use waraq_ui::testing::{Drive, Fixture, StoryData, StoryOutput, stage, story};
-use egui::{Key, Modifiers, Ui};
 
 #[story(SampleSizeSelect<'static>, covers = [], drive = Drive::Never)]
 fn sample_size_select(ui: &mut Ui, data: &mut StoryData) -> StoryOutput {

@@ -3,12 +3,12 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
+use egui::{Key, Modifiers};
 use waraq_timeline::ui::{AngleCell, AngleGrid};
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{Show as _, ShowContainer as _};
 use waraq_ui::layout_components::Stack;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Key, Modifiers};
 
 #[trial]
 fn angle_grid_arrows_move_over_cells_and_enter_presses_the_focused_one() {

@@ -1,12 +1,12 @@
 //! The rows of the Paths panel: a thumbnail of the outline and the name.
 
+use egui::{Pos2, Rect, Shape, Stroke, pos2, vec2};
 use waraq_behavior::{ColumnKey, IconId};
 use waraq_ui::contract::Props as _;
 use waraq_ui::list::{ListRow, ThumbSize};
 use waraq_ui::primitives::textures::fit_rect;
 use waraq_ui::primitives::{ContentPainterCx, IconSpec, StrokeWidth};
 use waraq_ui::style::{Corners, SurfaceKind};
-use egui::{Pos2, Rect, Shape, Stroke, pos2, vec2};
 
 use super::{PathRow, PathsWords};
 

@@ -13,11 +13,11 @@ use crate::pickers::{Select, SelectLook};
 use crate::primitives::{HAlign, IconSpec};
 use crate::runtime::commands::CommandRef;
 use crate::runtime::env::Env;
+use egui::{Response, Ui};
+use std::sync::Arc;
 use waraq_behavior::IconId;
 use waraq_behavior::dock::WorkspaceSet;
 use waraq_theme::{ControlSize, Variant};
-use egui::{Response, Ui};
-use std::sync::Arc;
 
 /// What a [`WorkspaceSwitcher`] reports.
 #[derive(Debug)]

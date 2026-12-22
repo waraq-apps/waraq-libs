@@ -7,6 +7,7 @@ use std::ops::RangeInclusive;
 use std::rc::Rc;
 use std::sync::Arc;
 
+use egui::{CursorIcon, Key, Modifiers, Pos2, Rect, Ui, Vec2};
 use waraq_behavior::{ColumnKey, EditEvent, IconId, SelectionChange};
 use waraq_timeline::ui::{
     ClipFace, ContextTarget, DropPreview, TimeAxis, Timeline, TimelineDrop, TimelineEdit, TimelineRow, TimelineTool, TrackSwitch,
@@ -20,7 +21,6 @@ use waraq_ui::primitives::IconSpec;
 use waraq_ui::runtime::env::with_env;
 use waraq_ui::testing::pointer::{middle, moved, secondary, wheel};
 use waraq_ui::testing::{Fixture, Frames, Target, trial};
-use egui::{CursorIcon, Key, Modifiers, Pos2, Rect, Ui, Vec2};
 
 const RATE: FrameRate = FrameRate::FPS_29_97;
 

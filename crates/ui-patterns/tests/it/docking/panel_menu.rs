@@ -1,6 +1,11 @@
 //! A group's panel menu: its button is the group's own part, its menu a popup of the group, and its command rows reach
 //! that group's command scope.
 
+use egui::{Event, Key, Modifiers, PointerButton, Ui, Vec2};
+use std::cell::RefCell;
+use std::collections::BTreeSet;
+use std::rc::Rc;
+use std::sync::Arc;
 use waraq_behavior::Axis;
 use waraq_behavior::PartKey;
 use waraq_behavior::dock::{Action, Column, DockEdge, Group, Layout, Node, SplitSize, Workspace};
@@ -9,11 +14,6 @@ use waraq_ui::docking::{DockConfig, DockPanels, HidePanels, PanelKey, PanelSpec,
 use waraq_ui::menu::{Menu, PanelRow};
 use waraq_ui::patterns::dock::DockArea;
 use waraq_ui::testing::{Fixture, Target, pointer, trial};
-use egui::{Event, Key, Modifiers, PointerButton, Ui, Vec2};
-use std::cell::RefCell;
-use std::collections::BTreeSet;
-use std::rc::Rc;
-use std::sync::Arc;
 
 /// Panels named by number.
 #[derive(PlainData)]

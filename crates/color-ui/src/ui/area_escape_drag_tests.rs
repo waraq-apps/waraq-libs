@@ -3,13 +3,13 @@
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
+use egui::{Event, Key, Modifiers, PointerButton, Pos2, Rect, pos2, vec2};
 use waraq_behavior::{CancelReason, EditEvent, Mixed};
 use waraq_theme::Srgba;
 use waraq_ui::contract::{Bind, Role, Show as _};
 use waraq_ui::dialog::{DialogHost, DialogResult};
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui::value_drag::PointPicker;
-use egui::{Event, Key, Modifiers, PointerButton, Pos2, Rect, pos2, vec2};
 
 use crate::ui::ColorPickerDialog;
 

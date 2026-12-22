@@ -19,6 +19,7 @@ pub(crate) mod stories;
 
 use std::collections::BTreeMap;
 
+use egui::{Pos2, Response, Ui};
 use waraq_behavior::{IconId, Selection, Value};
 use waraq_i18n::{DateLength, DateStyle, DateTime, TimePrecision, TimeZone};
 use waraq_ui::contract::{Bind, CollectionEvent, Entry, NoValue, Outcome, Pattern, SelectMode, Show as _, ShowCollection as _, ShowContainer as _};
@@ -29,7 +30,6 @@ use waraq_ui::primitives::{IconSpec, SubmitKey};
 use waraq_ui::runtime::env::{AgeStyle, Env, EnvView, Label};
 use waraq_ui::style::TypeRole;
 use waraq_ui::text::TextField;
-use egui::{Pos2, Response, Ui};
 
 use super::annotate::{AnnotateWords, PALETTE};
 use crate::annotate::AnnotationKind;

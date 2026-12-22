@@ -1,6 +1,9 @@
 //! The Word Paragraph dialog's pages: a check box whose paragraphs differ stays mixed across page switches until clicked;
 //! the contextual spacing box.
 
+use egui::{Rect, Ui, Vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_behavior::{Mixed, Proposal};
 use waraq_text::ui::character::{
     AsianTypography, LineBreakOptions, ParagraphControls, ParagraphDialog, ParagraphFormat, ParagraphTab, ParagraphValues,
@@ -10,9 +13,6 @@ use waraq_ui::contract::{Props as _, Show as _, ShowContainer as _};
 use waraq_ui::dialog::{DialogStack, StackDialog as _};
 use waraq_ui::layout_components::Stack;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Rect, Ui, Vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 fn toggled(fixture: &Fixture, label: &str) -> Option<Mixed<bool>> {
     let target = fixture.by_label(label).unwrap_or_else(|| panic!("{label} is shown"));
@@ -171,8 +171,8 @@ fn the_rows_between_count_in_the_measured_height_of_the_paragraph_controls() {
 /// target changes, the controls drop it, though the new target has the same values, and Enter commits nothing.
 #[trial]
 fn changing_the_edit_target_drops_an_unfinished_value_in_every_paragraph_number_field() {
-    use waraq_text::ui::character::ParagraphChange;
     use egui::{Key, Modifiers};
+    use waraq_text::ui::character::ParagraphChange;
 
     let values = ParagraphValues {
         start_indent: Some(10.0),

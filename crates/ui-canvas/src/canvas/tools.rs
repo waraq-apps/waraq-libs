@@ -13,13 +13,13 @@ use super::zoom_motion::{EaseToken, HoldZoom, ZoomDrag};
 use super::{CanvasTool, CanvasWords, ToolAction, ToolContext, ToolKey, ToolPath, ToolPointer};
 use crate::primitives::{Draw, PaintShape, StrokeWidth};
 use crate::runtime::env::Label;
+use egui::Pos2;
 use waraq_behavior::canvas::zoom;
 use waraq_behavior::geometry::crop::normalized_angle;
 use waraq_behavior::kurbo::{Rect, Size, Vec2};
 use waraq_behavior::{CancelReason, CanvasView, Cursor, PaintedCursor, ZoomScheme};
 use waraq_behavior::{PointerButton, PointerKind};
 use waraq_keymap::{Key, Mods};
-use egui::Pos2;
 
 /// The rotation step of the Rotate View commands, in degrees.
 const ROTATE_STEP_DEG: f64 = 15.0;

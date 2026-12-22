@@ -1,6 +1,9 @@
 //! A container in an OS window: its placement reports follow the window's facts, and a modal's strips over the title
 //! bar stand for the platform's hit test.
 
+use egui::{Align2, Pos2, Rect, Vec2, ViewportCommand, ViewportId, vec2};
+use std::cell::Cell;
+use std::sync::Arc;
 use waraq_host::target::{Caps, ShellInfo};
 use waraq_ui::contract::{Bind, Show as _, ShowContainer as _};
 use waraq_ui::dialog::Dialog;
@@ -14,9 +17,6 @@ use waraq_ui::testing::trial;
 use waraq_ui::testing::windows::NoWindows;
 use waraq_ui_test_kit::windows::Windows;
 use waraq_window::policy::{Decision, Desktop, DesktopKind};
-use egui::{Align2, Pos2, Rect, Vec2, ViewportCommand, ViewportId, vec2};
-use std::cell::Cell;
-use std::sync::Arc;
 
 /// With the platform answering the hit test (a sink installed), the strips a modal shows over the title bar join the
 /// window's exclusive list as drag areas, as the bar's band does: the bar beside the dialog still moves the window,

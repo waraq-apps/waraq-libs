@@ -18,6 +18,8 @@ use crate::runtime::env::EnvView;
 use crate::runtime::env::Label;
 use crate::runtime::focus::KeyUse;
 use crate::style::{ComponentStyle, StyleColor, StyleCx};
+use egui::{Pos2, Rect, Response, Vec2};
+use gesture::{Drag, Kind, Rules};
 use waraq_behavior::geometry::{BoxPart, CropBox, CropGuide, GuideShow, SnapLine};
 use waraq_behavior::kurbo::{Point, Rect as DocRect, Vec2 as DocVec};
 use waraq_behavior::{
@@ -25,8 +27,6 @@ use waraq_behavior::{
     PaintedCursor, PartKey, PointerButton, PointerGlyph, PressPhase, Roving, Sense, resize_cursor,
 };
 use waraq_keymap::{Chord, Key, Mods};
-use egui::{Pos2, Rect, Response, Vec2};
-use gesture::{Drag, Kind, Rules};
 
 pub use shield::{CropShield, ShieldColor, paint_outside};
 

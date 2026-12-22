@@ -3,10 +3,10 @@
 use std::fs;
 use std::path::{Path, PathBuf};
 
+use tempfile::TempDir;
 use waraq_audio::{AudioBuffer, BwfInfo, EncodeFormat, EncodeOptions, encode};
 use waraq_media::mxf::{OpAtomPcm, PackageIds, write_opatom_pcm};
 use waraq_media_catalog::{Availability, BwfUmid, Catalog, Error, Identity, Match, MediaKind, ScanMode};
-use tempfile::TempDir;
 
 fn mxf(path: &Path, ids: &PackageIds, sample: i32) {
     let opts = OpAtomPcm { sample_rate: 48_000, bits: 24, channels: 1, edit_rate: None, ids: ids.clone(), timecode: None };

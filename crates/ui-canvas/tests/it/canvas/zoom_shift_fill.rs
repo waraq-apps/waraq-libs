@@ -1,9 +1,9 @@
 //! The Zoom tool rectangle with Shift held at the release fills the view with the rectangle instead of fitting it.
 
+use egui::{Modifiers, Pos2, Vec2};
 use waraq_behavior::CanvasView;
 use waraq_ui::canvas::ZoomTool;
 use waraq_ui::testing::trial;
-use egui::{Modifiers, Pos2, Vec2};
 
 use super::tools::{FRAME, Rig, options, plain};
 

@@ -4,11 +4,11 @@ use std::cell::{Cell, RefCell};
 use std::collections::HashSet;
 use std::rc::Rc;
 
+use egui::{Key, Modifiers, Shape, vec2};
 use waraq_audio::ui::response::{PlotAxis, PlotCurve, PlotNode, ResponsePlot};
 use waraq_behavior::{EditEvent, Mixed};
 use waraq_ui::contract::{Bind, Show as _};
 use waraq_ui::testing::{Fixture, Target, pointer, trial};
-use egui::{Key, Modifiers, Shape, vec2};
 
 type Point = [Mixed<f64>; 2];
 
@@ -121,9 +121,9 @@ fn a_drag_paints_the_node_label_and_ring_at_the_same_value() {
 /// alike.
 #[trial]
 fn an_editor_plot_takes_the_editor_height_and_a_preview_keeps_the_plot_height() {
+    use std::sync::Arc;
     use waraq_audio::ui::response::PlotKind;
     use waraq_ui::runtime::env::RootEnv;
-    use std::sync::Arc;
     let height = |kind: PlotKind, sizes: &[u8]| {
         let mut fixture = Fixture::new(move |ui| {
             ResponsePlot::new("Response", PlotAxis::LogFrequency, -30.0..=30.0).kind(kind).show(ui);

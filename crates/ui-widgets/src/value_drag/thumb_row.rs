@@ -19,6 +19,8 @@ use crate::runtime::access::Name;
 use crate::runtime::env::Label;
 use crate::runtime::focus::{ActivateKeys, FocusShape, KeepKeys, KeyUse};
 use crate::style::{ComponentStyle, DataColor, Flags, FocusLook, StyleColor, StyleCx, TextLook, TrackLook};
+use egui::{CornerRadius, Pos2, Rangef, Rect, Vec2, pos2};
+use std::ops::RangeInclusive;
 use waraq_behavior::nav::{LARGE_STEPS, StepResult, ValueAxes, ValueSteps, step_value};
 use waraq_behavior::part::PartRef;
 use waraq_behavior::{
@@ -26,8 +28,6 @@ use waraq_behavior::{
 };
 use waraq_keymap::Mods;
 use waraq_theme::{Opacity, Rgba, Stateful, States};
-use egui::{CornerRadius, Pos2, Rangef, Rect, Vec2, pos2};
-use std::ops::RangeInclusive;
 
 /// How far a thumb's width runs past the standard handle side, in small handle sides (the old levels thumb: 8 + 6 / 2).
 const THUMB_WIDTH_IN_SMALL_HANDLES: f32 = 0.5;

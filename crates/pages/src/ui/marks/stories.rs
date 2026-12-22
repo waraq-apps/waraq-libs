@@ -2,13 +2,13 @@
 
 use super::{FrameExtras, HiddenMark, MarkAnchor, PlacedMark, TextFrameMarks};
 use crate::ui::fixtures::PAPER;
+use egui::Ui;
 use waraq_behavior::CanvasView;
 use waraq_behavior::kurbo::{Point, Rect};
 use waraq_ui::canvas::Canvas;
 use waraq_ui::contract::{Show as _, ShowContainer as _};
 use waraq_ui::style::DataColor;
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
-use egui::Ui;
 
 /// The layer colour of the frames.
 const LAYER: DataColor = DataColor::new(egui::Color32::from_rgb(0x2a, 0x7f, 0xff));

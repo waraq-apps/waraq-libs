@@ -1,12 +1,12 @@
 //! The real corner-click preview paints the same handles as the finished quad.
 
+use egui::{Color32, CornerRadius, Pos2, Shape, Vec2};
 use waraq_behavior::CanvasView;
 use waraq_behavior::kurbo::{Point, Size};
 use waraq_ui::canvas::{Canvas, ToolHost, tool_pass};
 use waraq_ui::contract::ShowContainer as _;
 use waraq_ui::runtime::access::Role;
 use waraq_ui::testing::{Fixture, pointer, trial};
-use egui::{Color32, CornerRadius, Pos2, Shape, Vec2};
 
 use super::{PerspectiveCropTool, PerspectiveInput};
 

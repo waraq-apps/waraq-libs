@@ -1,5 +1,6 @@
 //! `TimecodeReadout`: one row of the Timecode panel, a time over its caption.
 
+use egui::{Pos2, Response, Vec2};
 use waraq_behavior::{Axis, Proposal, Sense};
 use waraq_theme::{Stateful, States};
 use waraq_ui::contract::{Common, Component, Cx, Input, MeasureCx, PaintUi, Props as _, Role, Styled as _};
@@ -9,7 +10,6 @@ use waraq_ui::primitives::{DocRun, DocText, Span, TextLayout, TextRun};
 use waraq_ui::runtime::env::Label;
 use waraq_ui::runtime::focus::{ActivateKeys, KeyUse};
 use waraq_ui::style::{ComponentStyle, DataColor, FocusLook, Metrics, StyleColor, StyleCx, TextLook, TypeRole};
-use egui::{Pos2, Response, Vec2};
 
 /// The look of a readout: the time in the timecode type, the caption under it.
 #[derive(Clone, Debug, PartialEq, ComponentStyle)]

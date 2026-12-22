@@ -3,6 +3,7 @@
 #[cfg(feature = "suite")]
 pub(crate) mod stories;
 
+use egui::{Color32, CornerRadius, Pos2, Rangef, Rect, Response, Vec2, pos2};
 use waraq_behavior::{Axis, Metrics, PointerButton, PressPhase, Sense};
 use waraq_ui::contract::{
     Bind, BindMut, Common, Component, Cx, Edit as _, EditResponse, MeasureCx, Outcome, PaintUi, Pointer as _, Props as _, Role,
@@ -10,7 +11,6 @@ use waraq_ui::contract::{
 use waraq_ui::primitives::{PaintShape, StrokeWidth};
 use waraq_ui::runtime::env::Label;
 use waraq_ui::style::{ComponentStyle, DataColor, StyleColor, StyleCx};
-use egui::{Color32, CornerRadius, Pos2, Rangef, Rect, Response, Vec2, pos2};
 
 use crate::time::{Tick, TimeRange, TimeView};
 

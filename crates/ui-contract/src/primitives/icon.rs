@@ -5,12 +5,12 @@ use super::svg_set;
 use super::textures::TextureCache;
 use crate::contract::{MemoKey, MemoProps};
 use crate::style::{DataColor, Ink, StyleColor, UiTokens, ink_color, log_once};
-use waraq_behavior::IconId;
-use waraq_i18n::Direction;
-use waraq_theme::{IconPackId, Srgba};
 use egui::emath::GuiRounding as _;
 use egui::{Color32, Painter, Rect, Vec2, pos2, vec2};
 use std::any::Any;
+use waraq_behavior::IconId;
+use waraq_i18n::Direction;
+use waraq_theme::{IconPackId, Srgba};
 
 pub use super::svg_set::IconSet;
 

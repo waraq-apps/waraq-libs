@@ -1,6 +1,7 @@
 //! A frame row's two cells (photowaraq#20356): the shape cell carries the frame badge in its corner, an empty frame's
 //! content cell is a plain placeholder, and the frame as a whole is marked on its shape cell.
 
+use egui::{Rect, Vec2};
 use waraq_layers::testing;
 use waraq_layers::ui::mock::FakeLayers;
 use waraq_layers::ui::options::LayersSettings;
@@ -9,7 +10,6 @@ use waraq_layers::ui::tree::{LayerInfo, LayerKind, LayerPart, LayerSelection, Ma
 use waraq_ui::contract::Tracked;
 use waraq_ui::list::ThumbSize;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Rect, Vec2};
 
 /// The panel's room: wide enough for a row's parts and inside the 800 by 600 screen of a fixture.
 const PANEL: Vec2 = Vec2::new(420.0, 560.0);

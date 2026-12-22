@@ -6,6 +6,7 @@ pub(crate) mod stories;
 use super::words::ScopeWords;
 use crate::ui::histogram::paint::PlotOrientation;
 use crate::ui::histogram::{HistogramAxis, HistogramData, HistogramInks, HistogramLook, paint_bins};
+use egui::{Color32, ColorImage, CornerRadius, Pos2, Rect, Response, Vec2, pos2, vec2};
 use waraq_behavior::{Metrics, Sense};
 use waraq_ui::contract::{Access, Common, Component, Cx, DisabledLook, MeasureCx, PaintUi, Props as _, Role, WordSetCx as _};
 use waraq_ui::fonts::FontRef;
@@ -13,7 +14,6 @@ use waraq_ui::primitives::{DocRun, DocText, HAlign, PaintShape, Revision, Stroke
 use waraq_ui::runtime::access::Name;
 use waraq_ui::runtime::env::Label;
 use waraq_ui::style::{ComponentStyle, DataColor, StyleColor, StyleCx, SurfaceKind};
-use egui::{Color32, ColorImage, CornerRadius, Pos2, Rect, Response, Vec2, pos2, vec2};
 
 // Match the vectorscope's graticule and default height range.
 const RING_ALPHA: f32 = 0.45;

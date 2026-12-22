@@ -3,6 +3,8 @@
 //! column holds its fill children and shows them across the width it settles on. A collection that fills the width
 //! follows the same rule as a container.
 
+use egui::{Rect, Ui};
+use std::cell::Cell;
 use waraq_behavior::keyed;
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{Bind, LeastWidth, Props as _, Show as _, ShowCollection as _, ShowContainer as _, Sizing};
@@ -13,8 +15,6 @@ use waraq_ui::popover::Popover;
 use waraq_ui::table::{MetadataGroup, MetadataRow, MetadataTable};
 use waraq_ui::testing::{Frames, last_pass_measuring_runs, measuring_runs, trial};
 use waraq_ui::text::TextField;
-use egui::{Rect, Ui};
-use std::cell::Cell;
 
 const SNAP: f32 = 1.0;
 const LONG: &str = "A heading as long as the column should settle on, wider than any control in it";

@@ -11,8 +11,8 @@
 
 use std::f32::consts::{FRAC_PI_2, PI, TAU};
 
-use waraq_behavior::PixelSize;
 use egui::{Color32, ColorImage, Context, Pos2, Rect, Shape, Stroke, pos2, vec2};
+use waraq_behavior::PixelSize;
 
 use crate::primitives::textures::{FakeThumbSource, Priority, ThumbFit, ThumbPaint, ThumbRequest, ThumbnailOptions, Thumbnails, fake_thumb_image};
 use crate::primitives::{ContentPainterCx, StrokeWidth};

@@ -1,8 +1,8 @@
 //! `Places::resolve`, folder equality and `FolderCache` over a fake `Directories` and `ManualJobs`.
 
-use waraq_ui::testing::trial;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
+use waraq_ui::testing::trial;
 
 use waraq_host::{ManualJobs, Wake};
 

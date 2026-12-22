@@ -11,13 +11,13 @@ pub(crate) mod stories;
 use std::ops::RangeInclusive;
 use std::sync::Arc;
 
+use egui::{Response, Ui};
 use waraq_behavior::{EditEvent, EditEvents, Mixed, NumberCodec, Value, decimals_for_step};
 use waraq_ui::contract::{Bind, BodyCx, EditResponse, Inner, Pattern, Props as _, Remember as _, Show as _, ShowContainer as _};
 use waraq_ui::form::{FieldGroup, SliderField};
 use waraq_ui::runtime::env::{Env, Label, UnitKind, WheelScope, with_env};
 use waraq_ui::style::DataColor;
 use waraq_ui::value_drag::TrackFace;
-use egui::{Response, Ui};
 
 use super::{AdjustContext, AdjustWords};
 use crate::ui::curve::ToneRamp;

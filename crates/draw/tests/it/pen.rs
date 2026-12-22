@@ -1,11 +1,11 @@
 //! The Pen and the Curvature Pen: anchors, handles, keys, Auto Add/Delete, the close cue and the tool's access
 //! node, driven through `ToolFixture`.
 
+use egui::{Event, Modifiers, PointerButton, Pos2, Rect, vec2};
 use waraq_behavior::kurbo::Point;
 use waraq_behavior::{CanvasView, EditEvent};
 use waraq_draw::ui::pen::{EditSubpath, Knot, PenDraft, PenEnd, PenEvent, PenMode, PenShape, PenTool};
 use waraq_ui::testing::{ToolFixture, trial};
-use egui::{Event, Modifiers, PointerButton, Pos2, Rect, vec2};
 
 /// The document point drawn at the middle of the canvas: the canvas shows (0, 0) to (400, 300) at zoom 1.
 const MIDDLE: Point = Point::new(200.0, 150.0);

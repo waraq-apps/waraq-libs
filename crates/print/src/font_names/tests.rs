@@ -7,11 +7,11 @@ use std::sync::Arc;
 
 use super::{distinct, distinct_within, renamed_sfnt, spool_copy};
 use crate::sheets;
-use waraq_pdf::cos::{Algorithm, DecodeBudget, Dict, Document, NewEncryption, ObjRef, Object, SaveOptions, Stream, write_full};
-use waraq_ui::testing::trial;
 use skrifa::raw::TableProvider as _;
 use skrifa::string::StringId;
 use skrifa::{FontRef, MetadataProvider as _};
+use waraq_pdf::cos::{Algorithm, DecodeBudget, Dict, Document, NewEncryption, ObjRef, Object, SaveOptions, Stream, write_full};
+use waraq_ui::testing::trial;
 
 /// The existing synthetic font fixture from waraq-fonts-build stands in for an embedded subset.
 const TINY_FONT: &[u8] = include_bytes!("../../../fonts-build/tests/fixture/subset/Tiny-glyf.ttf");

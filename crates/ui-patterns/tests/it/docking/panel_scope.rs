@@ -2,6 +2,10 @@
 //! the scope, so the scope's binding matches while focus is in that panel, and an app binding of the same chord
 //! matches everywhere else.
 
+use egui::{Id, Key, Modifiers, Ui, Vec2};
+use std::cell::Cell;
+use std::rc::Rc;
+use std::sync::Arc;
 use waraq_behavior::Axis;
 use waraq_behavior::dock::{Layout, Node, SplitSize, Workspace};
 use waraq_ui::buttons::Button;
@@ -12,10 +16,6 @@ use waraq_ui::runtime::commands::{CommandRef, Commands as _};
 use waraq_ui::runtime::focus::{FocusTarget, request};
 use waraq_ui::runtime::frame::take_output;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Id, Key, Modifiers, Ui, Vec2};
-use std::cell::Cell;
-use std::rc::Rc;
-use std::sync::Arc;
 
 /// The scoped panel's command.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, CommandSet)]

@@ -3,6 +3,7 @@
 #[cfg(feature = "suite")]
 pub(crate) mod stories;
 
+use egui::{Id, Response, Ui};
 use waraq_behavior::{EditEvent, EditEvents, IconId};
 use waraq_theme::ControlSize;
 use waraq_ui::buttons::ToggleButton;
@@ -13,7 +14,6 @@ use waraq_ui::pickers::Select;
 use waraq_ui::runtime::env::{Env, Label, UnitKind};
 use waraq_ui::runtime::focus::{self, FocusTarget};
 use waraq_ui::text::NumberField;
-use egui::{Id, Response, Ui};
 
 use super::tree::{LayerProperties, LockKind};
 

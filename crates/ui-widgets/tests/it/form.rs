@@ -1,6 +1,9 @@
 //! `SliderField`: Tab visits its slider and its number field in the order a reader meets them on the row. `Field`: a
 //! readout row keeps an editable row's pitch.
 
+use egui::{Key, Modifiers};
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_ui::contract::{Bind, Props as _, Role, Show as _, ShowContainer as _, TooltipSpec};
 use waraq_ui::display::Text;
 use waraq_ui::form::{Field, SliderField, SliderFieldLayout};
@@ -9,9 +12,6 @@ use waraq_ui::runtime::env::Direction;
 use waraq_ui::testing::focus::AccessActionKind;
 use waraq_ui::testing::{Fixture, Target, trial};
 use waraq_ui::text::{NumberField, TextField};
-use egui::{Key, Modifiers};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 /// A readout field (`Field::value`, read-only text beside its label) is as tall as a field with an editable control,
 /// so a form that mixes them keeps one row pitch. Guards against readout rows at the text's own height, which packed

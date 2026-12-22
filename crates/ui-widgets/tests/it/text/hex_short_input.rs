@@ -2,14 +2,14 @@
 //! than six digits pad on the left with zeros, three still read as the shorthand, more than six read as `FFFFFF` with
 //! the typed number noted as held, and fields that do not opt in keep their reading (photowaraq#16739).
 
+use egui::{Key, Modifiers};
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_behavior::Codec as _;
 use waraq_theme::Rgba;
 use waraq_ui::contract::{Bind, Show as _};
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui::text::{HexCodec, HexField};
-use egui::{Key, Modifiers};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 const START: Rgba = Rgba([0xff, 0x80, 0x00, 0x40]);
 

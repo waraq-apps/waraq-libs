@@ -1,14 +1,14 @@
 //! `LayersPanel` eye boxes: a hidden layer's box shows an empty square and no icon, also under the pointer
 //! (photowaraq#16321, #20350); an effect row's off box stays empty.
 
+use egui::{Rect, Shape, Vec2};
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_layers::ui::mock::{FakeLayers, effects};
 use waraq_layers::ui::panel::LayersPanel;
 use waraq_layers::ui::tree::{LayerInfo, LayerKind};
 use waraq_ui::contract::Tracked;
 use waraq_ui::testing::{Fixture, pointer, trial};
-use egui::{Rect, Shape, Vec2};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 /// A visible layer over a hidden one, and a layer with its effects open and its "Stroke" effect off.
 fn rig() -> Fixture {

@@ -8,8 +8,8 @@ use crate::runtime::env::with_env;
 use crate::sections::{HeaderStrength, Section, SectionStack};
 use crate::testing::{Drive, StoryData, StoryOutput, story};
 use crate::value_drag::Slider;
-use waraq_behavior::IconId;
 use egui::Ui;
+use waraq_behavior::IconId;
 
 const TITLES: [&str; 3] = ["Transform", "Appearance", "Effects"];
 

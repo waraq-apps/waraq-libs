@@ -14,13 +14,13 @@ use crate::runtime::env::{Env, ShellEntry, WindowKey};
 use crate::runtime::toast::{self, Toast};
 use crate::runtime::words::CommonWords;
 use crate::text::TextField;
+use egui::{Context, Ui};
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
 use waraq_behavior::IconId;
 use waraq_platform::diagnostics;
 pub use waraq_platform::diagnostics::{RuntimeDiagnostics, SystemDiagnostics};
 use waraq_theme::{Variant, variant::Tone};
-use egui::{Context, Ui};
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
 
 const COMMAND: &str = "help.reportBug";
 const DESCRIPTION_LIMIT: usize = 4_000;

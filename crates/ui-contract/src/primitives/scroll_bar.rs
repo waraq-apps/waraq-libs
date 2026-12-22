@@ -2,8 +2,8 @@
 
 use super::rule::RectSide;
 use crate::style::{ScrollBarLook, StateSet};
-use waraq_behavior::{Axis, ScrollSpan};
 use egui::{Color32, CornerRadius, Direction, Rect, Shape, Vec2, pos2};
+use waraq_behavior::{Axis, ScrollSpan};
 
 /// The scroll bar painter.
 pub struct ScrollBar;

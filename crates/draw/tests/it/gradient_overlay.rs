@@ -3,6 +3,7 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
+use egui::{Key, Modifiers};
 use waraq_behavior::CanvasView;
 use waraq_behavior::kurbo::Point;
 use waraq_color_ui::ui::gradient::{ColorStop, GradientStops, StopRef};
@@ -12,7 +13,6 @@ use waraq_theme::Srgba;
 use waraq_ui::canvas::Canvas;
 use waraq_ui::contract::{Bind, Show as _, ShowContainer as _};
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Key, Modifiers};
 
 fn black() -> Srgba {
     Srgba { r: 0.0, g: 0.0, b: 0.0, a: 1.0 }

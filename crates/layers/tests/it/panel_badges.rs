@@ -1,5 +1,6 @@
 //! `LayersPanel` thumbnail badges: what each paints in the thumbnail's corner and how the row names it.
 
+use egui::{Color32, Rect, Shape, Vec2};
 use waraq_layers::testing;
 use waraq_layers::ui::mock::FakeLayers;
 use waraq_layers::ui::options::LayersSettings;
@@ -8,7 +9,6 @@ use waraq_layers::ui::tree::{LayerInfo, LayerKind, LayerPart, ThumbBadge};
 use waraq_ui::contract::Tracked;
 use waraq_ui::list::ThumbSize;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Color32, Rect, Shape, Vec2};
 
 /// The panel's room: wide enough for a row's parts and inside the 800 by 600 screen of a fixture.
 const PANEL: Vec2 = Vec2::new(420.0, 560.0);

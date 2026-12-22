@@ -1,13 +1,13 @@
 //! Where `Draw` puts a stroke against a closed shape's edge, and a picture on a turned quad.
 
+use egui::epaint::{Mesh, TessellationOptions, Tessellator};
+use egui::{CornerRadius, Pos2, Rect, Shape, pos2};
 use waraq_theme::{Contrast, Mode};
 use waraq_ui::primitives::{PaintShape, StrokePlace, StrokeWidth};
 use waraq_ui::runtime::env::Direction;
 use waraq_ui::style::Ink;
 use waraq_ui::testing::style::{paint_frame, tokens};
 use waraq_ui::testing::{Frames, trial};
-use egui::epaint::{Mesh, TessellationOptions, Tessellator};
-use egui::{CornerRadius, Pos2, Rect, Shape, pos2};
 
 /// Slack for the polygon a tessellated circle is.
 const EPS: f32 = 0.05;

@@ -1,11 +1,11 @@
 //! Four-up slip monitor states.
 
 use super::{SlipFrame, SlipMonitor};
+use egui::{Ui, vec2};
 use waraq_ui::contract::Show as _;
 use waraq_ui::primitives::TextureCache;
 use waraq_ui::testing::pictures::{TEST_CARD_SIZE, test_card};
 use waraq_ui::testing::{Drive, StoryData, StoryOutput, stage_fitting, story};
-use egui::{Ui, vec2};
 
 fn shown(ui: &mut Ui, at_limit: bool, short: bool) -> StoryOutput {
     let [width, height] = TEST_CARD_SIZE;

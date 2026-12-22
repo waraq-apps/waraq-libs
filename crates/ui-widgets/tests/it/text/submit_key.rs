@@ -1,12 +1,12 @@
 //! `TextOptions::submit_key`: which Enter chord submits a multi-line field and which one breaks the line.
 
+use egui::{Key, Modifiers};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_ui::contract::{Bind, Show as _};
 use waraq_ui::primitives::SubmitKey;
 use waraq_ui::testing::{Fixture, trial};
 use waraq_ui::text::TextField;
-use egui::{Key, Modifiers};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 /// Types "Hi" into a three-line field that submits on `submit_key`, then presses Enter with `modifiers`, rerunning
 /// the pass of the press inside its frame. Gives the bound text and how many passes reported `submitted`.

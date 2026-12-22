@@ -10,10 +10,10 @@ use crate::runtime::env::Message;
 use crate::style::DataColor;
 use crate::testing::pictures::StoryPictures;
 use crate::testing::{Drive, Fixture, Grip, StoryData, StoryOutput, pointer, story};
+use egui::{Color32, Ui};
 use waraq_behavior::{IconId, Mixed};
 use waraq_theme::Srgba;
 use waraq_theme::variant::Tone;
-use egui::{Color32, Ui};
 
 const CAP: f64 = 4.0;
 const ZOOM_RANGE: TileZoom = TileZoom::bounded(0.5, 4.0, 0.25, 1.0);

@@ -4,8 +4,8 @@ use super::ListRow;
 use crate::contract::Hosted as HostedLeaf;
 use crate::primitives::{IconSpec, Span, TextRun};
 use crate::runtime::env::Label;
-use waraq_theme::TypeRole;
 use egui::Vec2;
+use waraq_theme::TypeRole;
 
 /// The key of a pressable trailing item, chosen by the caller: a row's parts are told apart by it.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]

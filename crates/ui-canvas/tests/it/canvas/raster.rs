@@ -1,5 +1,9 @@
 //! `RasterDisplay` and `Thumbnails`: what is read again, the detail plan, the fit maths and the request rules.
 
+use egui::{Color32, ColorImage, Mesh, PaintCallback, Pos2, Rect, Shape, TextureFilter, TextureId, Vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
+use std::sync::Arc;
 use waraq_behavior::geometry::quad::Homography;
 use waraq_behavior::kurbo::{Point, Rect as Rect64};
 use waraq_behavior::{CanvasView, PixelSize};
@@ -9,16 +13,13 @@ use waraq_ui::contract::{Show as _, ShowContainer as _};
 use waraq_ui::primitives::{Checker, MAX_TEXTURE, Revision};
 use waraq_ui::style::DataColor;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Color32, ColorImage, Mesh, PaintCallback, Pos2, Rect, Shape, TextureFilter, TextureId, Vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
-use std::sync::Arc;
 
 /// The canvas the display is shown in, in points.
 const CANVAS: Vec2 = Vec2::new(800.0, 600.0);
 
 #[trial]
 fn a_scoped_canvas_overlay_inherits_surface_ink_clipping_and_disabled_data() {
+    use egui::CornerRadius;
     use waraq_theme::Mode;
     use waraq_ui::canvas::{canvas_space, tool_pass};
     use waraq_ui::contract::Props as _;
@@ -27,7 +28,6 @@ fn a_scoped_canvas_overlay_inherits_surface_ink_clipping_and_disabled_data() {
     use waraq_ui::runtime::env::{Env, RootEnv};
     use waraq_ui::style::{SurfaceKind, ink_color};
     use waraq_ui::testing::Frames;
-    use egui::CornerRadius;
 
     let data = Color32::from_rgb(20, 160, 210);
     for mode in [Mode::Light, Mode::Dark] {

@@ -2,6 +2,7 @@
 //! canvas's arena (the keyboard path: Page keys pick, arrows move it), and so is every edge node, which takes the
 //! drags that slide an edge, tear a plane off or set a torn plane's depth.
 
+use egui::{Rect, Response, Vec2};
 use waraq_behavior::{
     CancelReason, CursorIcon, HitLevel, HitPriority, HitShape, NavShape, PartKey, PointerButton, PressPhase, PressState, Roving, Sense,
 };
@@ -14,7 +15,6 @@ use waraq_ui::runtime::edit::next_gesture_id;
 use waraq_ui::runtime::env::Label;
 use waraq_ui::runtime::focus::KeyUse;
 use waraq_ui::style::StyleCx;
-use egui::{Rect, Response, Vec2};
 
 use super::is_unset;
 use super::{Shared, VanishingTool};

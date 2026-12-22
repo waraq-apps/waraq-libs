@@ -3,15 +3,15 @@
 //! the content height its measure found and its panels show their content (a 2D view's Information and Histogram row
 //! under its image, either panel alone or both).
 
+use egui::{Rect, Vec2};
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{MostHeight, Props as _, Show as _, ShowContainer as _, Sizing};
 use waraq_ui::display::Text;
 use waraq_ui::layout_components::{Row, Stack};
 use waraq_ui::sections::{HeaderAction, Panel};
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Rect, Vec2};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 const ROOM: Vec2 = Vec2::new(800.0, 600.0);
 

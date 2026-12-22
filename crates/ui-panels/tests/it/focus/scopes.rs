@@ -1,9 +1,9 @@
 //! Focus scopes: initial focus, restore, trapping, panes, programmatic requests and focus after removal.
 
 use super::{control, focus, focused, id, tap};
-use waraq_ui::testing::{Frames, trial};
 use egui::Ui;
 use std::cell::Cell;
+use waraq_ui::testing::{Frames, trial};
 
 /// Spec test row "when the focused component is not shown, focus goes nowhere": no stop inherits it, whether stops
 /// are left after the removed one or only before it.

@@ -8,9 +8,9 @@ pub use library::{GroupPath, PresetChange, PresetError, PresetGroup, PresetId, P
 
 use crate::list::ThumbAspect;
 use crate::primitives::{FacePaint, IconSpec};
-use waraq_behavior::IconId;
 use std::fmt;
 use std::sync::Arc;
+use waraq_behavior::IconId;
 
 /// The shape of a grid cell's thumbnail.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, crate::contract::MemoProps)]

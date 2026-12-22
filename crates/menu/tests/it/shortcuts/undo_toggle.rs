@@ -1,10 +1,10 @@
 //! `UndoButtons::Toggle`: one footer button that steps the last change back and forth.
 
+use egui::{Key, Modifiers};
 use waraq_keymap::{CommandRef, Platform};
 use waraq_menu::shortcuts::UndoButtons;
 use waraq_ui::contract::Role;
 use waraq_ui::testing::trial;
-use egui::{Key, Modifiers};
 
 use super::fixture::Rig;
 

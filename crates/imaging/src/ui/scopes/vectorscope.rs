@@ -1,13 +1,13 @@
 //! [`VectorscopePlot`]: graticule, targets and the hover target ([`scope_point`]).
 
 use super::words::ScopeWords;
+use egui::{Color32, CornerRadius, Pos2, Rect, Response, Vec2, vec2};
 use waraq_behavior::{Metrics, Sense};
 use waraq_ui::contract::{Access, Common, Component, Cx, DisabledLook, MeasureCx, PaintUi, Props as _, Role, WordSetCx as _};
 use waraq_ui::fonts::FontRef;
 use waraq_ui::primitives::{DocRun, DocText, HAlign, PaintShape, StrokeWidth};
 use waraq_ui::runtime::env::Label;
 use waraq_ui::style::{ComponentStyle, DataColor, StyleColor, StyleCx, SurfaceKind};
-use egui::{Color32, CornerRadius, Pos2, Rect, Response, Vec2, vec2};
 
 /// The rings' alpha on `text.faint`.
 const RING_ALPHA: f32 = 0.45;

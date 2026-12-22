@@ -1,5 +1,8 @@
 //! The notes text model: typing keeps the formatting around it.
 
+use egui::{Color32, Key, Modifiers, Pos2, Rect, Shape, Vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_text::ui::notes::{
     NotesContext, NotesEditor, NotesEditorForm, NotesFlag, NotesFlagPolicy, NotesLabels, NotesParagraph, NotesRun, NotesText,
 };
@@ -9,9 +12,6 @@ use waraq_ui::primitives::FlagMark;
 use waraq_ui::runtime::env::{Env, with_env};
 use waraq_ui::style::StyleCx;
 use waraq_ui::testing::{Fixture, pointer, trial};
-use egui::{Color32, Key, Modifiers, Pos2, Rect, Shape, Vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 fn run(text: &str, bold: bool) -> NotesRun {
     NotesRun::new(text).bold(bold)

@@ -1,10 +1,10 @@
 //! `Segmented`'s layout: `SegmentedLayout::Row` keeps its segments on one row; `SegmentedLayout::Wrap` flows them onto
 //! further lines, a control high and `space.gap.item` apart, inside the room it is offered.
 
+use egui::{Id, Rect, Vec2};
 use waraq_ui::choice::{Segmented, SegmentedLayout};
 use waraq_ui::contract::{Bind, Entry, Props as _, Show as _};
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Id, Rect, Vec2};
 
 const NAMES: [&str; 5] = ["New", "Add", "Subtract", "Intersect", "Exclude"];
 
@@ -64,9 +64,9 @@ fn a_segmented_row_wraps_inside_its_room() {
     assert!((row.bottom() - last).abs() < 0.5, "the measured height ends at the last line, as the parts lay it out: {dump}");
 }
 
-use waraq_ui::contract::Role;
 use std::cell::Cell;
 use std::rc::Rc;
+use waraq_ui::contract::Role;
 
 const MODES: [&str; 5] = ["New selection", "Add to selection", "Subtract", "Intersect", "Exclude overlap"];
 

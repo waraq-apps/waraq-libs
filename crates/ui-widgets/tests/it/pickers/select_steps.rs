@@ -1,15 +1,15 @@
 //! A Select steps over its stepped entries only. A value on an entry that is not stepped has no place among them: it
 //! offers both steps, and a step forward lands on the first stop and a step back on the last.
 
+use egui::{Key, Modifiers, Rect, Ui};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::{Bind, Entry, Props as _, Role, Show as _};
 use waraq_ui::list::ThumbAspect;
 use waraq_ui::pickers::Select;
 use waraq_ui::testing::access::{Declared, focused_key};
 use waraq_ui::testing::{Fixture, Story, StoryData, StoryOutput, trial};
-use egui::{Key, Modifiers, Rect, Ui};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
 
 /// Entries 1 to 4; 2 and 4 are reached from the open list only.
 fn select(ui: &mut Ui, data: &mut StoryData) -> StoryOutput {

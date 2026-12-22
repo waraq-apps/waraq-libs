@@ -4,6 +4,7 @@
 //! The file moves as text: it is loaded by pasting it into the field and exported by writing it to the field.
 
 use super::subject::Pick;
+use egui::Ui;
 use waraq_theme::variant::Tone;
 use waraq_theme::{AppSizes, Explained, SizeMap, SizeOrigin, SizeValue};
 use waraq_ui::buttons::Button;
@@ -15,7 +16,6 @@ use waraq_ui::notices::Notice;
 use waraq_ui::runtime::memory::Remember as _;
 use waraq_ui::sections::Section;
 use waraq_ui::text::{NumberField, TextField};
-use egui::Ui;
 
 /// The rows of the JSON field.
 const TEXT_ROWS: usize = 10;

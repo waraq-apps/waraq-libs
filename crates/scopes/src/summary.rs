@@ -1,8 +1,8 @@
 //! Numeric summaries of scopes, for agents and control clients checking color without looking.
 //! Levels are in percent of full scale (IRE-like: code value / 255 × 100 for 8-bit signals).
 
-use waraq_color::rgb_to_ycbcr;
 use serde::Serialize;
+use waraq_color::rgb_to_ycbcr;
 
 use crate::{Grid, MAX_ROWS, MAX_SIGNAL_W, MAX_VECTOR_SIZE, Matrix, Signal, Vectorscope, Waveform, angle_deg, red_angle};
 

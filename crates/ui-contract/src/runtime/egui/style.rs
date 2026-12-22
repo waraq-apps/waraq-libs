@@ -1,10 +1,10 @@
 //! The theme styles' `right_to_left` and font coverage transfer function.
 
 use super::memory;
-use waraq_theme::Mode;
 use egui::epaint::FontColorTransferFunction;
 use egui::{Context, Theme, Ui};
 use std::sync::Arc;
+use waraq_theme::Mode;
 
 /// Turns off egui's own caret blink in `ui`, and hides the caret stroke unless `visible`: the runtime blinks it.
 pub(crate) fn set_text_cursor(ui: &mut Ui, visible: bool) {

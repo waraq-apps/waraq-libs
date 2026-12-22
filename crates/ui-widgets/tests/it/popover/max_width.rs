@@ -1,13 +1,13 @@
 //! A popover's most width (`Popover::max_width`): a popover that names one keeps its content to it, a long path
 //! eliding instead of widening the popover; a popover that names none is as wide as its content.
 
+use egui::Rect;
+use std::cell::Cell;
 use waraq_ui::buttons::Link;
 use waraq_ui::contract::{Bind, LeastWidth, Show as _, ShowContainer as _};
 use waraq_ui::popover::Popover;
 use waraq_ui::primitives::Wrap;
 use waraq_ui::testing::{Frames, trial};
-use egui::Rect;
-use std::cell::Cell;
 
 const SNAP: f32 = 1.0;
 const PATH: &str = "/Volumes/Archive/Documents/Projects/Broadcaster/Episodes/Season Two/Deliverables/Final cut";

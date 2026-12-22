@@ -6,6 +6,7 @@
 pub(crate) mod stories;
 mod words;
 
+use egui::{Pos2, Rect, Response, Vec2};
 use waraq_behavior::kurbo::Rect as DocRect;
 use waraq_behavior::{CanvasView, CursorIcon, HitLevel, HitPriority, HitShape, Metrics, NavShape, PartKey, PointerButton, PressPhase, Roving, Sense};
 use waraq_ui::canvas::canvas_space;
@@ -17,7 +18,6 @@ use waraq_ui::runtime::commands::FireSource;
 use waraq_ui::runtime::env::Label;
 use waraq_ui::runtime::focus::{ActivateKeys, KeyUse};
 use waraq_ui::style::{ComponentStyle, FocusLook, StyleColor, StyleCx};
-use egui::{Pos2, Rect, Response, Vec2};
 
 pub use words::AddBesideWords;
 

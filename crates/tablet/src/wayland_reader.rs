@@ -4,8 +4,8 @@
 use std::collections::HashMap;
 use std::sync::Arc;
 
-use waraq_wayland::{Capability, TabletEvent, ToolType};
 use raw_window_handle::{HasDisplayHandle, HasWindowHandle};
+use waraq_wayland::{Capability, TabletEvent, ToolType};
 
 use crate::Error;
 use crate::wayland::{PenEvent, Tool, ToolAxis, ToolKind};

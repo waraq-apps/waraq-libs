@@ -1,11 +1,11 @@
 //! Dock transactions and workspaces.
 
+use emath::{Rect, pos2, vec2};
 use waraq_behavior::Axis;
 use waraq_behavior::dock::{
     Action, Column, DockEdge, DockError, DockPlacement, DockSide, Floating, Group, Layout, NamedWorkspace, Node, PanelPlace, PanelState, Permissions,
     SplitSize, Target, Workspace, WorkspaceChrome, WorkspaceDeletes, WorkspaceEdits, WorkspaceError, WorkspaceKeeps, WorkspaceSet, node_at,
 };
-use emath::{Rect, pos2, vec2};
 
 fn rect(x: f32, y: f32, w: f32, h: f32) -> Rect {
     Rect::from_min_size(pos2(x, y), vec2(w, h))

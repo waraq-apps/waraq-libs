@@ -1,14 +1,14 @@
 //! `LayersPanel` lock indicator: Lock All shows a filled lock, a partial lock set an outlined one, and the row's
 //! description says which (photowaraq#20351).
 
+use egui::{Rect, Shape, TextureId, Vec2};
+use std::cell::RefCell;
+use std::rc::Rc;
 use waraq_layers::ui::mock::FakeLayers;
 use waraq_layers::ui::panel::LayersPanel;
 use waraq_layers::ui::tree::{LayerInfo, LayerKind};
 use waraq_ui::contract::Tracked;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Rect, Shape, TextureId, Vec2};
-use std::cell::RefCell;
-use std::rc::Rc;
 
 /// "All" with Lock All, "Pixels" with only Lock image pixels, and a Background with its transparency and position
 /// locks.

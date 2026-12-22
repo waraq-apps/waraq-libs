@@ -14,10 +14,10 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::io::Read;
 
 use base64::Engine as _;
-use waraq_timeline::report::{Level, Report};
-use waraq_timeline::time::{FrameRate, TICKS_PER_SECOND, Tick};
 use roxmltree::Node;
 use serde::{Deserialize, Serialize};
+use waraq_timeline::report::{Level, Report};
+use waraq_timeline::time::{FrameRate, TICKS_PER_SECOND, Tick};
 
 use crate::{Error, Result};
 use xml::{child, child_text};

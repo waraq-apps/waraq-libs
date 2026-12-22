@@ -14,9 +14,9 @@ use crate::list::{DropTest, ListRow, RowEvent, RowTest, RowText};
 use crate::menu::{Menu, MenuItem};
 use crate::runtime::env::Label;
 use crate::style::{ComponentStyle, FocusLook, StyleCx};
-use waraq_behavior::{ColumnKey, ItemSource, Metrics, Selection, SpanLayout};
 use egui::{Rect, Ui};
 use std::hash::Hash;
+use waraq_behavior::{ColumnKey, ItemSource, Metrics, Selection, SpanLayout};
 
 /// The header menu's popup.
 const HEADER_MENU: &str = "header_menu";

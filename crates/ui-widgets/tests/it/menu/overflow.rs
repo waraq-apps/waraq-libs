@@ -5,6 +5,9 @@
 //! it where only that side fits, or slides over it where neither fits, and then a click without a drag runs no row; a
 //! tooltip at the pointer never covers the pointer.
 
+use egui::{Id, Key, Modifiers, Rect, Vec2};
+use std::cell::Cell;
+use std::rc::Rc;
 use waraq_host::target::Os;
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::tooltip::DELAY;
@@ -13,9 +16,6 @@ use waraq_ui::menu::bar::{MenuBar, MenuTitle};
 use waraq_ui::menu::{Menu, MenuItem};
 use waraq_ui::pickers::Select;
 use waraq_ui::testing::{Fixture, pointer, trial};
-use egui::{Id, Key, Modifiers, Rect, Vec2};
-use std::cell::Cell;
-use std::rc::Rc;
 
 const ROWS: usize = 40;
 

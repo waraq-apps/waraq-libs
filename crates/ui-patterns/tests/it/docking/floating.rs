@@ -1,6 +1,10 @@
 //! `FloatingGroup`: window dragging, drop coverage, and size limits.
 
 use super::Numbered;
+use egui::{Pos2, Rect, Response, Ui, Vec2};
+use std::cell::{Cell, RefCell};
+use std::rc::Rc;
+use std::sync::Arc;
 use waraq_behavior::dock::{DockEdge, Floating, Layout, Node, Workspace};
 use waraq_ui::contract::SizeLimits;
 use waraq_ui::contract::{Bind, BodyCx, Tracked};
@@ -13,10 +17,6 @@ use waraq_ui::style::{ComponentStyle, StyleCx};
 use waraq_ui::testing::layout::allocate;
 use waraq_ui::testing::snapshot::layer_rects;
 use waraq_ui::testing::{Frames, pointer, trial};
-use egui::{Pos2, Rect, Response, Ui, Vec2};
-use std::cell::{Cell, RefCell};
-use std::rc::Rc;
-use std::sync::Arc;
 
 const START: Rect = Rect { min: Pos2::new(60.0, 70.0), max: Pos2::new(300.0, 250.0) };
 const BOUNDS: Rect = Rect { min: Pos2::ZERO, max: Pos2::new(400.0, 320.0) };

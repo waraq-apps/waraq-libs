@@ -2,6 +2,10 @@
 //! was shown in, on that style's panel fill and without the group's body padding; any other body keeps the group's
 //! spacing, padding and surface.
 
+use egui::{Color32, Rect, Shape, Ui, Vec2};
+use std::cell::RefCell;
+use std::rc::Rc;
+use std::sync::Arc;
 use waraq_behavior::Axis;
 use waraq_behavior::dock::{Layout, Node, SplitSize, Workspace};
 use waraq_ui::contract::{Bind, BodyCx, PlainData, Tracked};
@@ -10,10 +14,6 @@ use waraq_ui::patterns::dock::DockArea;
 use waraq_ui::runtime::egui::style::EguiStyle;
 use waraq_ui::runtime::env::RootEnv;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Color32, Rect, Shape, Ui, Vec2};
-use std::cell::RefCell;
-use std::rc::Rc;
-use std::sync::Arc;
 
 /// The app's own egui panel; the other is a plain panel.
 const HOSTED: usize = 0;

@@ -1,8 +1,8 @@
 //! Native Windows tool images choose bitmap scale independently of canvas geometry.
 
 use super::{Os, PaintedCursor, RootEnv, Scale, ShellInfo, frames, linux, painted, trial};
-use waraq_ui::runtime::cursor::WindowsToolCursorScale;
 use egui::{CustomCursorImage, Pos2};
+use waraq_ui::runtime::cursor::WindowsToolCursorScale;
 
 /// A tool pointer drawn as strokes: a crosshair with a short stroke beside it.
 fn strokes() -> Vec<Vec<Pos2>> {

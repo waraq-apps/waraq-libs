@@ -1,5 +1,6 @@
 //! The compact, neutral toggles used only by the Kind and Smart Object filters.
 
+use egui::{Rect, Vec2};
 use waraq_behavior::{IconId, Metrics, Sense};
 use waraq_theme::{Flags, Resolve as _, Rgba, StateMix, Stateful, States, relative_luminance};
 use waraq_ui::contract::{
@@ -8,7 +9,6 @@ use waraq_ui::contract::{
 use waraq_ui::primitives::IconSpec;
 use waraq_ui::runtime::env::Label;
 use waraq_ui::style::{ComponentStyle, FocusLook, IconLook, StateSet, StyleCx, SurfaceLook};
-use egui::{Rect, Vec2};
 
 /// The filter's existing touching slot pitch, independent of generic button metrics.
 const SLOT_SIZE: Vec2 = Vec2::new(24.0, 23.0);

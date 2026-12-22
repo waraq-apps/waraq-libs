@@ -1,11 +1,11 @@
 //! A canvas body's display parts: keyed objects of the picture in the access tree.
 
+use egui::{Rect, pos2, vec2};
 use waraq_behavior::CanvasView;
 use waraq_behavior::kurbo::Point;
 use waraq_ui::canvas::{Canvas, CanvasBody as _};
 use waraq_ui::contract::ShowContainer as _;
 use waraq_ui::testing::{Fixture, trial};
-use egui::{Rect, pos2, vec2};
 
 /// Each part the body registers is found by its whole key, with the bounds the body gave it, while the body shows it;
 /// a part the body stops registering leaves the tree.

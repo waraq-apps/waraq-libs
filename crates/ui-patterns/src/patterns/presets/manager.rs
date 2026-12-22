@@ -18,11 +18,11 @@ use crate::pickers::Select;
 use crate::runtime::env::{Env, Label};
 use crate::runtime::overlay::CloseReason;
 use crate::sections::{DialogRole, FooterButton};
-use waraq_behavior::{Mixed, Value};
 use egui::{Response, Ui};
 use serde::Serialize;
 use serde::de::DeserializeOwned;
 use std::hash::Hash;
+use waraq_behavior::{Mixed, Value};
 
 /// The most presets the list shows before it scrolls: the dialog body scrolls too, so the list keeps its own scroll
 /// (production's list scrolls past 260 points, about ten rows).

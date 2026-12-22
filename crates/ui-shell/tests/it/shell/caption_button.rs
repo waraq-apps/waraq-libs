@@ -1,8 +1,8 @@
 //! Caption buttons: untrusted icon files are refused.
 
+use std::sync::Arc;
 use waraq_ui::shell::{CaptionIcon, CaptionIcons};
 use waraq_ui::testing::trial;
-use std::sync::Arc;
 
 const GLYPH_PX: u32 = 16;
 

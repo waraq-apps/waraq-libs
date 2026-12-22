@@ -17,13 +17,13 @@ use crate::runtime::requests::{ColorRequest, HostAnswer};
 use crate::runtime::words::CommonWords;
 use crate::sections::{DialogRole, FooterButton};
 use crate::tabs::{DialogTabLook, Tab, TabStrip};
-use waraq_behavior::{DisplayOrder, ItemSource, SelectionChange};
-use waraq_theme::variant::Tone;
 use egui::{Context, Response, Ui};
 use serde_json::Value;
 use std::borrow::Cow;
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
+use waraq_behavior::{DisplayOrder, ItemSource, SelectionChange};
+use waraq_theme::variant::Tone;
 
 #[cfg(feature = "suite")]
 pub(crate) mod stories;

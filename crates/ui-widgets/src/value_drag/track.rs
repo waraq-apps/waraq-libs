@@ -5,12 +5,12 @@ use crate::contract::{PaintUi, Show};
 use crate::primitives::{Draw, PaintShape, StrokeWidth, TextRun};
 use crate::runtime::env::Label;
 use crate::style::{StyleColor, StyleCx, SurfaceEdge, SurfaceKind, SurfaceStyle, TextLook, TrackLook, TypeRole, UiTokens};
+use egui::{CornerRadius, Pos2, Rangef, Rect, Stroke, Vec2};
+use std::ops::{Range, RangeInclusive};
 use waraq_behavior::intent::{MoveMods, NavMove};
 use waraq_behavior::nav::{LARGE_STEPS, STEP_SHARE, StepResult, ValueAxes, ValueSteps, snap_to_step, step_value};
 use waraq_behavior::{Axis, Flow, PartKey, PartRef, PressPhase, PressState, ValueDrag, Wheel, wheel_step};
 use waraq_theme::{KnobShape, Rgba, Stateful, States};
-use egui::{CornerRadius, Pos2, Rangef, Rect, Stroke, Vec2};
-use std::ops::{Range, RangeInclusive};
 
 /// The part a track face paints as: the groove across the middle of the control.
 pub(crate) const GROOVE: PartKey = PartKey::new("groove");

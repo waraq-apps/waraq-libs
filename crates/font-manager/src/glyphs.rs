@@ -10,6 +10,8 @@ pub(crate) mod stories;
 use std::cell::RefCell;
 use std::sync::Arc;
 
+use egui::{ColorImage, Context, Rect, Response, Ui};
+use serde::{Deserialize, Serialize};
 use waraq_behavior::{IconId, Selection};
 use waraq_host::Section;
 use waraq_ui::contract::{
@@ -28,8 +30,6 @@ use waraq_ui::runtime::commands::{CommandState, Commands as _};
 use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::style::{DataColor, SurfaceKind};
 use waraq_ui::tile_grid::{CaptionPlace, GridZoom, ThumbnailSlider, Tile, TileGrid, TilePartEvent, TileZoom};
-use egui::{ColorImage, Context, Rect, Response, Ui};
-use serde::{Deserialize, Serialize};
 
 use crate::panel::browse::SCAN_POLL_SECONDS;
 use crate::picker::{read_bind, write_bind};

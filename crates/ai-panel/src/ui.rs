@@ -1081,8 +1081,13 @@ impl Panel {
     /// appears (or after it was away for a while) only notes what is there, so old clipboard content is never offered.
     #[cfg_attr(not(feature = "web"), allow(dead_code))]
     fn watch_clipboard(&mut self, ui: &Ui, host: &mut dyn Host) {
-        let now = ui.input(|i| i.time);
         ui.ctx().request_repaint_after(std::time::Duration::from_millis(500));
+        self.watch_step(ui.input(|i| i.time), host);
+    }
+
+    /// One look at the clipboard at time `now` (seconds).
+    #[cfg_attr(not(feature = "web"), allow(dead_code))]
+    fn watch_step(&mut self, now: f64, host: &mut dyn Host) {
         if self.clip.primed && now - self.clip.at < WATCH_EVERY {
             return;
         }
@@ -1231,11 +1236,9 @@ mod tests {
         }
     }
 
-    /// Runs the watch for one frame at egui time `t`.
+    /// Runs the watch once at time `t`.
     fn look_once(panel: &mut Panel, host: &mut Clip, t: f64) {
-        let ctx = egui::Context::default();
-        let input = egui::RawInput { time: Some(t), ..Default::default() };
-        let _ = ctx.run_ui(input, |ui| panel.watch_clipboard(ui, host));
+        panel.watch_step(t, host);
     }
 
     fn watching(first: &str, then: &str, private: bool) -> Option<String> {

@@ -820,6 +820,11 @@ fn actions(ui: &mut Ui, look: &Look) -> Option<Apply> {
 
 #[cfg(feature = "web")]
 impl Panel {
+    /// Switches the advanced mode (the person's own API key and our own chat) on or off, for pictures and tests.
+    pub fn set_api_mode(&mut self, on: bool) {
+        self.api = on;
+    }
+
     /// The panel in its main mode: the provider's own web chat under our bar. `parent` is the app window.
     /// The page is a native child, so everything we draw (bar, preview, note) sits above it, never over it.
     pub fn ui_web(&mut self, ui: &mut Ui, host: &mut dyn Host, lang: Lang, dark: bool, parent: Option<&crate::web::Parent>) -> Events {

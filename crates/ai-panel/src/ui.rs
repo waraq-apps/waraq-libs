@@ -183,7 +183,9 @@ fn placeholder(look: &Look) -> String {
 }
 
 /// A neutral mark in the provider's accent colour, a different shape for each of the three. They are placeholders for
-/// the marks the design route supplies (see the shared icon set); they are not company logos.
+/// the marks the design route supplies: waraq-icons ids `ai_claude`, `ai_chatgpt` and `ai_gemini`, drawn as neutral marks, never as
+/// the companies' logos (owner's decision). Until they exist: a speech bubble, a ring with a dot and a diamond. The shapes differ,
+/// not only the colours, so they read apart at 16, 20 and 32 px and for colour-blind people.
 pub fn glyph(ui: &Ui, rect: Rect, color: Color32, provider: Provider) {
     let painter = ui.painter();
     match provider {

@@ -854,7 +854,7 @@ impl Panel {
                     glyph(ui, g, look.skin.accent);
                     ui.label(RichText::new(self.provider.name()).size(17.0).strong().color(look.skin.ink));
                     ui.with_layout(look.end(), |ui| {
-                        if close_button(ui, look, look.skin.mute, 10.0).clicked() {
+                        if close_button(ui, &look, look.skin.mute, 10.0).clicked() {
                             act = Some(WebAct::Close);
                         }
                     });

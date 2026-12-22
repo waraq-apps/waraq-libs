@@ -116,3 +116,37 @@ fn a_small_menu_is_as_wide_as_its_rows_in_both_directions() {
         }
     }
 }
+
+/// A gallery menu opened from a menu bar title is as wide as its tiles in a wide window, left to right and right to left,
+/// at 150 % in the dark theme as the apps show it: the tiles do not leave an empty area beside them.
+#[trial]
+fn a_gallery_in_a_menu_bar_title_is_as_wide_as_its_tiles_in_a_wide_window() {
+    use egui::Rect;
+    use waraq_theme::{Contrast, Mode};
+    use waraq_ui::list::ThumbAspect;
+    use waraq_ui::menu::bar::{MenuBar, MenuTitle};
+    use waraq_ui::menu::{GalleryEntry, GallerySection, MenuGallery};
+    use waraq_ui::primitives::ContentPainterCx;
+    for direction in [Direction::Ltr, Direction::Rtl] {
+        let mut fixture = Fixture::new(move |ui| {
+            let titles = vec![MenuTitle::new("Insert", |ui| {
+                let paint = |_: &ContentPainterCx, _: Rect| {};
+                let entries = [GalleryEntry::new("First", &paint), GalleryEntry::new("Second", &paint), GalleryEntry::new("Third", &paint)];
+                let sections = [GallerySection::new("Column", &entries)];
+                let _ = MenuGallery::new("Column", &sections).columns(3).aspect(ThumbAspect::new(1, 1)).more("More Charts…").show(ui);
+                let _ = MenuItem::new("Chart").show(ui);
+            })];
+            MenuBar::new("Main menu", titles).show(ui);
+        });
+        fixture.os(waraq_host::target::Os::Linux);
+        fixture.pixels_per_point(1.5);
+        fixture.room(egui::vec2(1400.0, 500.0));
+        fixture.theme(Mode::Dark, Contrast::Standard).direction(direction).settle();
+        let title = fixture.by_label("Insert").expect("the title");
+        fixture.advance(1.0).click(&title).settle();
+        let (first, third) = (fixture.by_label("First").expect("a tile").rect, fixture.by_label("Third").expect("a tile").rect);
+        let more = fixture.by_label("More Charts…").expect("the More row").rect;
+        let tiles = first.union(third);
+        assert!(more.width() <= tiles.width() + 48.0, "{direction:?}: the menu is as wide as its tiles: {more:?} against {tiles:?}");
+    }
+}

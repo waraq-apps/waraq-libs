@@ -343,6 +343,10 @@ pub struct Panel {
     api: bool,
     #[cfg(feature = "web")]
     web: crate::web::Views,
+    /// Web mode: the clipboard text last seen, when it was last looked at (egui time), and a new text the person
+    /// may want in the document. Only ever held in memory; dropped on «تجاهل», on use, and on switching assistant.
+    #[cfg(feature = "web")]
+    clip: ClipWatch,
     transport: Arc<dyn Transport>,
     store: Arc<dyn KeyStore>,
 }
@@ -373,6 +377,8 @@ impl Panel {
             api: false,
             #[cfg(feature = "web")]
             web: Default::default(),
+            #[cfg(feature = "web")]
+            clip: ClipWatch::default(),
             transport,
             store,
         }
@@ -383,6 +389,17 @@ impl Panel {
         self.provider = provider;
         self.pending = None;
         self.toast = None;
+        #[cfg(feature = "web")]
+        {
+            self.clip.offer = None;
+        }
+    }
+
+    /// For pictures and tests: shows the bar the clipboard watch raises when a reply is copied.
+    #[cfg(feature = "web")]
+    #[doc(hidden)]
+    pub fn offer_copied(&mut self, text: &str) {
+        self.clip.offer = Some(text.to_string());
     }
 
     fn wake(ctx: &egui::Context) -> Arc<dyn Fn() + Send + Sync> {
@@ -942,10 +959,15 @@ impl Panel {
                 let c = host.context();
                 let (text, n) = crate::web::outgoing(&host.app_name(), lang == Lang::Ar, &c);
                 host.copy(&text);
+                self.clip.base = Some(clip_norm(&text));
+                self.clip.offer = None;
+                if n > 0 {
+                    self.web.focus(self.provider);
+                }
                 self.toast = Some(if n == 0 {
                     look.t("لا يوجد نص لإرساله.", "There is no text to send.").to_string()
                 } else {
-                    look.t(&format!("نُسخ {n} حرفًا. الصقه في المحادثة ثم أرسل."), &format!("{n} characters copied. Paste them into the chat, then send.")).to_string()
+                    look.t(&format!("نُسخ {n} حرفًا. اضغط Ctrl+V في المحادثة ثم Enter."), &format!("{n} characters copied. Press Ctrl+V in the chat, then Enter.")).to_string()
                 });
             }
             Some(WebAct::Insert) | Some(WebAct::Replace) => {
@@ -961,8 +983,10 @@ impl Panel {
             Some(WebAct::Api) => self.api = true,
             None => {}
         }
+        self.watch_clipboard(ui, host);
         Frame::NONE.fill(look.skin.bg).inner_margin(Margin::symmetric(8, 0)).show(ui, |ui| {
             ui.with_layout(look.column(), |ui| {
+                self.offer_bar(ui, &look, host);
                 self.preview(ui, &look, host);
                 self.toast_line(ui, &look, host);
             });
@@ -982,6 +1006,95 @@ impl Panel {
             ui.painter().text(free.center() + vec2(0.0, 22.0), egui::Align2::CENTER_CENTER, e, egui::FontId::proportional(10.0), look.skin.mute);
         }
         events
+    }
+}
+
+/// What the clipboard watch knows. It looks at the clipboard twice a second while the web panel is on screen, and
+/// only to tell the person "you copied something, put it in the document?". It never sends anything anywhere.
+#[cfg(feature = "web")]
+#[derive(Default)]
+struct ClipWatch {
+    primed: bool,
+    base: Option<String>,
+    at: f64,
+    offer: Option<String>,
+}
+
+#[cfg(feature = "web")]
+const WATCH_EVERY: f64 = 0.5;
+#[cfg(feature = "web")]
+const WATCH_MAX_CHARS: usize = 100_000;
+
+/// Line ends and edge spaces differ between the clipboard and what was put there; compare without them.
+#[cfg(feature = "web")]
+fn clip_norm(text: &str) -> String {
+    text.replace("\r\n", "\n").trim().to_string()
+}
+
+#[cfg(feature = "web")]
+impl Panel {
+    /// A new text on the clipboard while the panel is open raises the offer. The first look after the panel
+    /// appears (or after it was away for a while) only notes what is there, so old clipboard content is never offered.
+    fn watch_clipboard(&mut self, ui: &Ui, host: &mut dyn Host) {
+        let now = ui.input(|i| i.time);
+        ui.ctx().request_repaint_after(std::time::Duration::from_millis(500));
+        if self.clip.primed && now - self.clip.at < WATCH_EVERY {
+            return;
+        }
+        let away = now - self.clip.at > 3.0;
+        self.clip.at = now;
+        let seen = host.clipboard().map(|t| clip_norm(&t)).filter(|t| !t.is_empty() && t.chars().count() <= WATCH_MAX_CHARS);
+        if !self.clip.primed || away {
+            self.clip.primed = true;
+            self.clip.base = seen;
+            return;
+        }
+        if let Some(text) = seen {
+            if self.clip.base.as_deref() != Some(text.as_str()) {
+                self.clip.base = Some(text.clone());
+                self.clip.offer = Some(text);
+            }
+        }
+    }
+
+    /// «استبدال المحدد بالرد» / «إدراج بعد المحدد» / «تجاهل»: one click edits the document as one undoable step.
+    fn offer_bar(&mut self, ui: &mut Ui, look: &Look, host: &mut dyn Host) {
+        let Some(text) = self.clip.offer.clone() else { return };
+        let n = text.chars().count();
+        let mut choice = None;
+        card(ui, look, |ui| {
+            ui.label(RichText::new(look.t(&format!("نسخت نصًا ({n} حرفًا). ماذا نفعل به؟"), &format!("You copied some text ({n} characters). What should it do?"))).strong().color(look.skin.ink));
+            ui.label(RichText::new(clip(&text, 110)).size(12.0).color(look.skin.mute));
+            ui.horizontal_wrapped(|ui| {
+                if ui.add(Button::new(RichText::new(look.t("استبدال المحدد بالرد", "Replace selection with reply")).size(12.0).color(look.skin.send_ink)).fill(look.skin.send)).clicked() {
+                    choice = Some(Apply::Replace);
+                }
+                if ui.add(Button::new(RichText::new(look.t("إدراج بعد المحدد", "Insert after selection")).size(12.0).color(look.skin.ink)).fill(look.skin.card).stroke(Stroke::new(1.0, look.skin.line))).clicked() {
+                    choice = Some(Apply::Insert);
+                }
+                if ui.add(Button::new(RichText::new(look.t("تجاهل", "Dismiss")).size(12.0).color(look.skin.ink))).clicked() {
+                    choice = Some(Apply::Copy);
+                }
+            });
+        });
+        let Some(apply) = choice else { return };
+        let body = plain(&text);
+        match apply {
+            Apply::Copy => self.clip.offer = None,
+            Apply::Replace => {
+                if host.replace_selection(&body) {
+                    self.clip.offer = None;
+                    self.toast = Some(look.t("تمّ الاستبدال.", "Replaced.").to_string());
+                } else {
+                    self.toast = Some(look.t("حدّد نصًا في المستند أولًا.", "Select some text in the document first.").to_string());
+                }
+            }
+            Apply::Insert => {
+                host.insert_after_selection(&body);
+                self.clip.offer = None;
+                self.toast = Some(look.t("تمّ الإدراج.", "Inserted.").to_string());
+            }
+        }
     }
 }
 

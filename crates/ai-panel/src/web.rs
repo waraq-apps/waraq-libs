@@ -21,11 +21,12 @@ pub fn profile_dir(provider: Provider) -> Option<PathBuf> {
 pub fn outgoing(app: &str, arabic: bool, ctx: &Context) -> (String, usize) {
     let (body, what) = if ctx.selection.trim().is_empty() { (ctx.document.as_str(), "document") } else { (ctx.selection.as_str(), "selection") };
     let (body, _) = cut(body, MAX_DOCUMENT_CHARS);
+    // The whole instruction travels with the text, so the person only pastes and sends.
     let lead = match (arabic, what) {
-        (true, "selection") => format!("هذا نص محدد من {app}. ساعدني فيه بحسب ما سأطلبه بعده:"),
-        (true, _) => format!("هذا نص مستند مفتوح في {app}. ساعدني فيه بحسب ما سأطلبه بعده:"),
-        (false, "selection") => format!("This is a selection from {app}. Help me with it as I ask next:"),
-        (false, _) => format!("This is the text of a document open in {app}. Help me with it as I ask next:"),
+        (true, "selection") => format!("حسّن صياغة هذا النص المحدد من {app} مع إبقاء المعنى واللغة. أجب بالنص المعدَّل فقط، دون شرح ودون مقدمة:"),
+        (true, _) => format!("حسّن صياغة نص هذا المستند المفتوح في {app} مع إبقاء المعنى واللغة. أجب بالنص المعدَّل فقط، دون شرح ودون مقدمة:"),
+        (false, "selection") => format!("Improve the wording of this selection from {app}, keeping its meaning and language. Reply with the revised text only, no explanation and no introduction:"),
+        (false, _) => format!("Improve the wording of this document open in {app}, keeping its meaning and language. Reply with the revised text only, no explanation and no introduction:"),
     };
     let n = body.chars().count();
     (format!("{lead}\n\n{body}"), n)
@@ -92,6 +93,14 @@ impl Views {
         Ok(())
     }
 
+    /// Gives the keyboard to `provider`'s page (the window's own call, nothing is run in the page), so the next
+    /// Ctrl+V lands where the page last had the cursor, normally its message box.
+    pub fn focus(&self, provider: Provider) {
+        if let Some((_, view)) = &self.views[slot(provider)] {
+            let _ = view.focus();
+        }
+    }
+
     /// Hides every page (when the panel is closed or another screen covers it).
     pub fn hide(&mut self) {
         for (_, view) in self.views.iter().flatten() {
@@ -119,7 +128,7 @@ mod tests {
         assert!(t.ends_with("الجزء") && !t.contains("كل المستند") && n == 5);
         let c = Context { document: "Whole text".into(), selection: "  ".into() };
         let (t, n) = outgoing("WriteWaraq", false, &c);
-        assert!(t.ends_with("Whole text") && t.contains("document") && n == 10);
+        assert!(t.ends_with("Whole text") && t.contains("document") && t.contains("revised text only") && n == 10);
     }
 
     /// The page is never read or scripted: no script call, no init script, no cookie access in this crate's source.

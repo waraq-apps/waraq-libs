@@ -24,7 +24,7 @@ pub use waraq_ui_canvas::{canvas, canvas_controls, dialog};
 pub use waraq_ui_contract::registry;
 #[doc(hidden)]
 pub use waraq_ui_contract::{__private, __register_command_set, __register_contract, __register_pattern};
-pub use waraq_ui_contract::{InstallError, InstallSpec, contract, fonts, install, layout, primitives, runtime, style, words};
+pub use waraq_ui_contract::{InstallError, InstallSpec, contract, fonts, install, layout, primitives, runtime, style, text_layout, words};
 pub use waraq_ui_panels::{docking, rails, sections};
 pub use waraq_ui_shell::shell;
 pub use waraq_ui_widgets::{

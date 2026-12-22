@@ -291,6 +291,17 @@ pub(crate) struct TextEnv<'a> {
     pub fonts: StackFacts,
 }
 
+/// Lays `run` out in the scope `env` describes with a paragraph of `direction`: the call behind `text_layout::layout`.
+pub(crate) fn layout_in(ctx: &Context, env: &crate::runtime::env::Env, run: &TextRun<'_>, direction: Direction, max_width: f32) -> TextLayout {
+    let text_env = TextEnv {
+        tokens: &env.tokens,
+        direction,
+        ink: crate::style::ink_color(&env.tokens, env.ink),
+        fonts: crate::fonts::stack_facts(ctx),
+    };
+    run.layout(ctx, &text_env, max_width)
+}
+
 /// The baseline of a control's line of `role` whose centre line lies at `centre`: where a one-line text of `role` in
 /// its own face sits with its row centred on the centre line, as `Draw::text` centres a line in a taller rect. Every
 /// text in the line sits on it, whatever its face or size: a select's face, a field's mono digits and the smaller unit

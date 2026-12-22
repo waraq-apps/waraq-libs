@@ -883,6 +883,32 @@ fn tab_from_nothing_goes_through_the_framework_order_with_the_app_s_widgets() {
     assert_eq!(tab(&mut frames), (Some(canvas), true), "the focused canvas keeps Tab and reads it from egui");
 }
 
+/// A canvas that keeps Tab does not hold Ctrl+Tab or Cmd+Tab: they stay in egui's input for the app's keymap, which binds
+/// them (a table cell's tab character), while a plain Tab is still the canvas's.
+#[trial]
+fn a_canvas_that_keeps_tab_leaves_ctrl_tab_to_the_app() {
+    let canvas = named_id("host canvas");
+    let reached = Rc::new(Cell::new(false));
+    let seen = Rc::clone(&reached);
+    let mut show = move |ui: &mut Ui| {
+        seen.set(seen.get() || key_reached(ui.ctx(), Key::Tab));
+        fixture::host_button(ui, canvas, Rect::from_min_size(Pos2::new(220.0, 300.0), egui::vec2(80.0, 30.0)));
+        host_canvas(ui.ctx(), canvas, KeyUse::CANVAS.with_keep(KeepKeys::Tab));
+    };
+    let mut frames = Frames::new();
+    frames.idle(2, &mut show);
+    request(&frames.ctx, FocusTarget::Id(canvas));
+    frames.idle(2, &mut show);
+    assert_eq!(egui_focused(&frames.ctx), Some(canvas));
+    for mods in [Modifiers::CTRL, Modifiers::COMMAND] {
+        reached.set(false);
+        frames.frame(vec![key_press(Key::Tab, mods), key_release(Key::Tab, mods)], &mut show);
+        frames.frame(Vec::new(), &mut show);
+        assert!(reached.get(), "{mods:?}+Tab reaches the app");
+        assert_eq!(egui_focused(&frames.ctx), Some(canvas), "{mods:?}+Tab leaves the focus on the canvas");
+    }
+}
+
 /// A window of the app's own canvas between two of the app's own buttons, with no framework stop: a bare Tab moves
 /// focus through them in the order the pass drew them, from nothing focused and from the canvas alike, and never
 /// reaches egui; a canvas that keeps Tab keeps it.

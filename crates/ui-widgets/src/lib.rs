@@ -14,7 +14,7 @@ extern crate self as waraq_ui;
 pub use waraq_ui_contract::registry;
 #[doc(hidden)]
 pub use waraq_ui_contract::{__private, __register_command_set, __register_contract, __register_pattern};
-pub use waraq_ui_contract::{InstallError, InstallSpec, contract, fonts, install, layout, primitives, runtime, style, words};
+pub use waraq_ui_contract::{InstallError, InstallSpec, contract, fonts, install, layout, primitives, runtime, style, text_layout, words};
 
 pub mod bars;
 pub mod buttons;

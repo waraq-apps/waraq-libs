@@ -526,8 +526,9 @@ fn holds_press(owner: KeyOwner, target: Option<&StopRec>, press: &Press, taken: 
     let open = owner != KeyOwner::Blocked;
     let widget = open && matches!(keys.owner, OwnerClass::Widget | OwnerClass::Popup | OwnerClass::PassivePopup);
     let kept = match keys.keep {
-        // A plain Tab routing left untaken is a scoped command's (`press_route`).
-        focus::KeepKeys::Tab => press.key == Key::Tab && (taken || !press.mods.is_none()),
+        // A plain Tab routing left untaken is a scoped command's (`press_route`). Tab with Ctrl or Cmd is the app's:
+        // its keymap binds it (Word types a tab in a table cell with it), so the canvas does not hold it.
+        focus::KeepKeys::Tab => press.key == Key::Tab && (taken || (!press.mods.is_none() && !(press.mods.ctrl || press.mods.cmd))),
         focus::KeepKeys::InlineArrows => matches!(press.key, Key::Left | Key::Right),
         focus::KeepKeys::BlockArrows => matches!(press.key, Key::Left | Key::Right | Key::Up | Key::Down),
         _ => false,

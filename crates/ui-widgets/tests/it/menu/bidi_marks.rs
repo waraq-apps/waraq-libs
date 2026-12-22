@@ -69,3 +69,21 @@ fn a_file_type_stays_left_to_right_inside_parentheses_in_a_right_to_left_row() {
         assert!(xs[0] < xs[1] && xs[1] < xs[2], "{label:?}: .xlsx reads left to right (dot, l, s): {xs:?}");
     }
 }
+
+/// A custom painter that lays its text out through `text_layout::layout` gets what a menu row gets: «مصنّف (‎.xlsx)» in
+/// a right-to-left paragraph shows ".xlsx" left to right, with the dot at the left of the letters.
+#[trial]
+fn text_laid_out_by_the_public_function_keeps_a_file_type_left_to_right() {
+    use waraq_ui::style::TypeRole;
+    for label in ["مصنّف (\u{200E}.xlsx)", "مصنّف (\u{2066}.xlsx\u{2069})"] {
+        let mut fixture = Fixture::new(move |ui| {
+            let laid = waraq_ui::text_layout::layout(ui, label, TypeRole::Body, Direction::Rtl, f32::INFINITY);
+            ui.painter().galley(egui::pos2(20.0, 20.0), laid.galley.clone(), egui::Color32::WHITE);
+        });
+        fixture.room(egui::vec2(400.0, 100.0));
+        fixture.settle();
+        let xs = xs_of(&mut fixture, "xlsx", ".ls");
+        assert_eq!(xs.len(), 3, "{label:?}: the dot, the l and the s are painted: {xs:?}");
+        assert!(xs[0] < xs[1] && xs[1] < xs[2], "{label:?}: .xlsx reads left to right (dot, l, s): {xs:?}");
+    }
+}

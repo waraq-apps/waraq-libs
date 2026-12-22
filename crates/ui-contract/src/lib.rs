@@ -18,6 +18,7 @@ pub mod layout;
 pub mod primitives;
 pub mod runtime;
 pub mod style;
+pub mod text_layout;
 #[cfg(feature = "testing")]
 pub mod testing;
 

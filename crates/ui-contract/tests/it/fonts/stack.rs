@@ -416,7 +416,10 @@ fn arabic_text_in_the_semibold_family_lays_out_at_600() {
 fn arabic_in_the_semibold_family_stays_bolder_with_the_system_interface_face() {
     const ARABIC_FACE: EmbeddedFace =
         EmbeddedFace { family: "Noto Sans Arabic", style: "Regular", scripts: &["Arab"], bytes: ARABIC, index: 0, role: None };
-    let Some(system) = waraq_ui::fonts::system_ui_face() else { return };
+    let Some(system) = waraq_ui::fonts::system_ui_face() else {
+        assert!(!cfg!(windows), "Windows resolves an interface face");
+        return;
+    };
     let mut frames = waraq_ui::testing::Frames::new();
     UiFonts::new(&I18nScripts)
         .app_face("ui", FontData::from_static(NOTO_SANS), &[FontRef::proportional()])

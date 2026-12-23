@@ -1301,7 +1301,7 @@ impl<K: Clone + Eq + Hash + Send + Sync + std::fmt::Debug + 'static> Collection 
             .map(|id| crate::runtime::memory::with_session(cx.frame_ctx(), id, |kept: &mut Browsed<K>| kept.clone()))
             .filter(|(shown, _, _)| shown == &self.shown)
             .and_then(|(_, first, _)| first);
-        let end_pad = if self.kind == TabKind::Ribbon && !self.trailing.is_empty() { strip_lead(self.kind, cx.tokens) } else { 0.0 };
+        let end_pad = if self.kind == TabKind::Ribbon && !self.trailing.is_empty() { strip_lead(self.kind, self.width, cx.tokens) } else { 0.0 };
         let fitting = Fitting {
             first,
             selected,

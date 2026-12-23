@@ -8,6 +8,7 @@ use crate::primitives::Serials;
 use crate::testing::{Drive, StoryData, StoryOutput, story};
 use egui::{Color32, Ui};
 use waraq_behavior::kurbo::{self, BezPath, Circle, Point, Rect, Shape as _};
+use waraq_theme::variant::Tone;
 
 fn bounds() -> Rect {
     Rect::new(240.0, 145.0, 400.0, 255.0)
@@ -48,6 +49,12 @@ fn coverage_tint(ui: &mut Ui, data: &mut StoryData) -> StoryOutput {
 fn solid(ui: &mut Ui, _: &mut StoryData) -> StoryOutput {
     let paths = paths();
     on_canvas(ui, |ui, at, _| SelectionOutline::solid("Selected paths", &paths).show_at(ui, at))
+}
+
+#[story(SelectionOutline<'static>, covers = [Default], drive = Drive::Never)]
+fn selection_outline_tone(ui: &mut Ui, _: &mut StoryData) -> StoryOutput {
+    let paths = paths();
+    on_canvas(ui, |ui, at, _| SelectionOutline::solid("Selected paths", &paths).color(Tone::Bad).show_at(ui, at))
 }
 
 #[story(SelectionOutline<'static>, covers = [Default], drive = Drive::Never)]

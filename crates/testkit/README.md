@@ -111,7 +111,7 @@ The `fonts` module makes test fonts from font bytes the caller supplies. It read
 
 Both return a `fonts::FontError` instead of panicking: names of different lengths, a name that no family record holds, a face shorter than its table directory, a table or name string out of range, a collection given as a face, or output past the 4 GiB a collection's offsets reach. The layouts come from the OpenType font file and `name` table chapters: <https://learn.microsoft.com/en-us/typography/opentype/spec/otff> and <https://learn.microsoft.com/en-us/typography/opentype/spec/name>.
 
-The tests that call the copies in VectorWaraq, DesignWaraq and WriteWaraq need each app's font database and its bundled fonts, so they stay in the apps. `tests/it/fonts.rs` tests the module on faces it assembles from bytes.
+The tests that call the copies in VectorWaraq, DesignWaraq and WordWaraq need each app's font database and its bundled fonts, so they stay in the apps. `tests/it/fonts.rs` tests the module on faces it assembles from bytes.
 
 ## deadline
 
@@ -649,12 +649,12 @@ proptest! {
 | Module | Source repository | Path | SHA |
 |---|---|---|---|
 | `serial` | waraq-apps/photowaraq | `crates/testkit/src/gpu.rs` | `0d3b1e8523` |
-| `serial` | waraq-apps/slideswaraq | `crates/ui-egui/src/gpu_lock.rs` | `b0c77ebd6a` |
+| `serial` | waraq-apps/deckwaraq | `crates/ui-egui/src/gpu_lock.rs` | `b0c77ebd6a` |
 | `serial` | waraq-apps/effectwaraq | `crates/ui-egui/tests/it/gpu_test.rs`, `crates/gpu/src/tests.rs` | `f029bbadb2` |
 | `serial` | waraq-apps/pdfwaraq | `apps/pdfwaraq/src/tests.rs` | `346d803080` |
 
 `a_panicked_holder_does_not_block_the_next_test` and `holders_take_turns` keep their names from
-PhotoWaraq and SlidesWaraq. `holders_take_turns` waits on channels where the copies slept 2 ms.
+PhotoWaraq and DeckWaraq. `holders_take_turns` waits on channels where the copies slept 2 ms.
 
 ### guards
 
@@ -669,8 +669,8 @@ PhotoWaraq and SlidesWaraq. `holders_take_turns` waits on channels where the cop
 | `fonts` | waraq-apps/vectorwaraq, `rename` and `collection` | `crates/text/src/tests/sysfonts.rs` | `bada8e1710` |
 | `fonts` | waraq-apps/vectorwaraq, `renamed` | `crates/testkit/src/fonts.rs` | `bada8e1710` |
 | `fonts` | waraq-apps/designwaraq, the family renaming and `collection` | `crates/fonts/src/fontdb/tests/sysfonts.rs` | `8b169f8ee7` |
-| `fonts` | waraq-apps/writewaraq, `renamed_to` and `collection` | `crates/fonts/src/fontdb/tests/sysfonts.rs` | `f8c66d0692` |
-| `fonts` | waraq-apps/writewaraq, `renamed` | `crates/fonts/src/fontdb/user/tests.rs` | `f8c66d0692` |
+| `fonts` | waraq-apps/wordwaraq, `renamed_to` and `collection` | `crates/fonts/src/fontdb/tests/sysfonts.rs` | `f8c66d0692` |
+| `fonts` | waraq-apps/wordwaraq, `renamed` | `crates/fonts/src/fontdb/user/tests.rs` | `f8c66d0692` |
 
 ### deadline
 
@@ -679,7 +679,7 @@ PhotoWaraq and SlidesWaraq. `holders_take_turns` waits on channels where the cop
 | `with_deadline`, its panic and timeout tests (`a_slow_body_passes`, `a_panic_in_the_body_is_re_raised`, `a_hang_fails_and_names_the_input`) | waraq-apps/filmwaraq | `crates/testkit/src/deadline.rs` | `cff7e144` |
 | `with_deadline` under `WARAQ_TEST_TIMEOUT_SECS`, tests `with_deadline_completes` and `with_deadline_times_out` | waraq-apps/waraq-libs | `crates/media-testkit/src/lib.rs` | `75a654f4` |
 | `within`, a deadline that returns the body's value | waraq-apps/lightwaraq | `crates/engine/src/demo/tests.rs` | `487833ad` |
-| `within`, a deadline that returns the body's value | waraq-apps/sheetswaraq | `crates/math/src/lib.rs` | `c2aba7a3` |
+| `within`, a deadline that returns the body's value | waraq-apps/gridwaraq | `crates/math/src/lib.rs` | `c2aba7a3` |
 | `wait_until` | waraq-apps/photowaraq | `crates/ui-egui/src/canvas/paint_thread_tests.rs` | `0d3b1e85` |
 | `wait_until` | waraq-apps/lightwaraq | `crates/engine/src/availability.rs` | `7ebbb17a` |
 | `wait_until` | waraq-apps/effectwaraq | `crates/engine/src/footage/footage_reload.rs` | `53576d22` |
@@ -713,7 +713,7 @@ PhotoWaraq and SlidesWaraq. `holders_take_turns` waits on channels where the cop
 
 | Code | Repository | Path | SHA |
 |---|---|---|---|
-| `log` (per thread) | waraq-apps/waraq-libs | `crates/docx/src/test_log.rs` (the same file as `crates/wordmodel/src/test_log.rs` and WriteWaraq's `crates/doc/src/test_log.rs` and `crates/formats/src/test_log.rs`) | `e3e31693` |
+| `log` (per thread) | waraq-apps/waraq-libs | `crates/docx/src/test_log.rs` (the same file as `crates/wordmodel/src/test_log.rs` and WordWaraq's `crates/doc/src/test_log.rs` and `crates/formats/src/test_log.rs`) | `e3e31693` |
 | `log` (process wide) | waraq-apps/soundwaraq | `crates/clap-host/tests/editor_main_thread.rs:18-41` | `e6cbf761` |
 
 ### image
@@ -753,7 +753,7 @@ PhotoWaraq and SlidesWaraq. `holders_take_turns` waits on channels where the cop
 | `or_skip!`, `REQUIRED_VAR` | waraq-apps/pdfwaraq | `crates/oracle/src/lib.rs` | `ee9bf28126` |
 | `require_*!`, `skip` | waraq-apps/filmwaraq | `crates/testkit/src/lib.rs`, `crates/testkit/src/oracle.rs` | `cff7e1442e` |
 | `skip`, `skip_with` | waraq-apps/waraq-libs | `crates/media-testkit/src/lib.rs` | `75a654f4f8` |
-| `waraq_fonts_cover` | waraq-apps/sheetswaraq | `crates/ui-egui/src/theme.rs` | `06c2b1440b` |
+| `waraq_fonts_cover` | waraq-apps/gridwaraq | `crates/ui-egui/src/theme.rs` | `06c2b1440b` |
 
 ### rng
 
@@ -794,7 +794,7 @@ PhotoWaraq and SlidesWaraq. `holders_take_turns` waits on channels where the cop
 |---|---|---|---|
 | VectorWaraq | `fonts::rename_family`, `fonts::collection` | `crates/text/src/tests/sysfonts.rs` and `crates/testkit/src/fonts.rs` helpers | Not started |
 | DesignWaraq | `fonts::rename_family`, `fonts::collection` | `crates/fonts/src/fontdb/tests/sysfonts.rs` helpers | Not started |
-| WriteWaraq | `fonts::rename_family`, `fonts::collection` | `crates/fonts/src/fontdb/tests/sysfonts.rs` and `crates/fonts/src/fontdb/user/tests.rs` helpers | Not started |
+| WordWaraq | `fonts::rename_family`, `fonts::collection` | `crates/fonts/src/fontdb/tests/sysfonts.rs` and `crates/fonts/src/fontdb/user/tests.rs` helpers | Not started |
 
 ### rng
 
@@ -810,7 +810,7 @@ PhotoWaraq and SlidesWaraq. `holders_take_turns` waits on channels where the cop
 |---|---|---|
 | FilmWaraq | `filmwaraq-testkit`'s `with_deadline` (`FILMWARAQ_HOSTILE_TIMEOUT_SECS`) and the export UI tests' `wait_until` | Pending |
 | LightWaraq | `within` in the demo tests and `wait_until` in the availability tests | Pending |
-| SheetsWaraq | `within` in the tests of its `crates/math` | Pending |
+| GridWaraq | `within` in the tests of its `crates/math` | Pending |
 | PhotoWaraq | `wait_until` in the paint thread tests | Pending |
 | EffectWaraq | `wait_until` in the footage reload tests | Pending |
 | `waraq-media-testkit` | `with_deadline` (`WARAQ_TEST_TIMEOUT_SECS`) | Done |
@@ -836,12 +836,12 @@ cases change, and keep the test names.
 | SoundWaraq | `apps/soundwaraq-cli/tests/common.rs` lookup, `tests/it/behaviour.rs` runner | `2688ccac88` | Planned |
 | VectorWaraq | `apps/vectorwaraq-cli/tests/it/main.rs` lookup | `bada8e1710` | Planned |
 | CADWaraq | `apps/cadwaraq-cli/tests/it/cli.rs` runner | `8e69890223` | Planned |
-| SlidesWaraq | `apps/slideswaraq-cli/tests/it/main.rs` lookup, `cli.rs` runner | `b0c77ebd6a` | Planned |
+| DeckWaraq | `apps/deckwaraq-cli/tests/it/main.rs` lookup, `cli.rs` runner | `b0c77ebd6a` | Planned |
 | FilmWaraq | `apps/filmwaraq-cli/tests/it/main.rs` lookup, `cli.rs` runner | `e4ab3c6a99` | Planned |
-| SheetsWaraq | `apps/sheetswaraq-cli/tests/it/cli.rs` runner | `f2044337c7` | Planned |
+| GridWaraq | `apps/gridwaraq-cli/tests/it/cli.rs` runner | `f2044337c7` | Planned |
 | PdfWaraq | `apps/pdfwaraq-cli/tests/it/help.rs` runner | `eead454105` | Planned |
 | TextureWaraq | `apps/texturewaraq-cli/tests/cli.rs` lookup | `386630ee85` | Planned |
-| WriteWaraq | `apps/writewaraq-cli/tests/it/help.rs` runner | `f8c66d0692` | Planned |
+| WordWaraq | `apps/wordwaraq-cli/tests/it/help.rs` runner | `f8c66d0692` | Planned |
 
 ### oracle
 
@@ -870,7 +870,7 @@ Each adoption keeps the variable names the repository uses today. Its required v
 | Consumer | Code it replaces | State |
 |---|---|---|
 | waraq-libs `docx`, `wordmodel` | their private `test_log.rs` | Pending: a separate pull request switches both |
-| WriteWaraq `doc`, `formats` | their private `test_log.rs` | Pending: a separate pull request in WriteWaraq |
+| WordWaraq `doc`, `formats` | their private `test_log.rs` | Pending: a separate pull request in WordWaraq |
 | SoundWaraq `clap-host` | the logger in `tests/editor_main_thread.rs` | Pending: a separate pull request in SoundWaraq switches it to `capture_global` |
 
 ### image
@@ -898,8 +898,8 @@ Each adoption keeps the variable names the repository uses today. Its required v
 |---|---|---|
 | VectorWaraq | `apps/vectorwaraq-cli/tests/it/mcp_e2e.rs` | Pending |
 | PhotoWaraq | `apps/photowaraq-cli/tests/it/cli.rs` | Pending |
-| CADWaraq, SlidesWaraq, DesignWaraq, EffectWaraq | the MCP helpers in their CLI tests | Pending |
-| FigWaraq, FilmWaraq, SheetsWaraq, LightWaraq, PdfWaraq, SoundWaraq | the MCP helpers in their CLI tests | Pending |
+| CADWaraq, DeckWaraq, DesignWaraq, EffectWaraq | the MCP helpers in their CLI tests | Pending |
+| FigWaraq, FilmWaraq, GridWaraq, LightWaraq, PdfWaraq, SoundWaraq | the MCP helpers in their CLI tests | Pending |
 | waraq-ai-integrations | `crates/ai-mcp/src/apps/child.rs`, production code | Kept as it is |
 
 ### corpus
@@ -920,7 +920,7 @@ Each adoption keeps the variable names the repository uses today. Its required v
 | LightWaraq | `lightwaraq-testkit`'s `skip!`, which keeps its JSON skip log on top of `skip` | Not started |
 | PdfWaraq | `pdfwaraq-oracle`'s `or_skip!`, which reads any value of `PDFWARAQ_ORACLES_REQUIRED` | Not started |
 | FilmWaraq | `filmwaraq-testkit`'s `require_*!` and `skip`, which accept `1`, `true`, `yes` and `on` | Not started |
-| SheetsWaraq | `waraq_fonts_cover`, which reads SheetsWaraq's embedded face table | Not started |
+| GridWaraq | `waraq_fonts_cover`, which reads GridWaraq's embedded face table | Not started |
 | waraq-libs `waraq-media-testkit` | `skip` and `skip_with`, which accept `1`, `true`, `yes` and `on` | Not started |
 | waraq-libs `pdf` tests | `or_skip!` in `crates/pdf/tests/cos/oracle.rs`, which reads any value of `WARAQ_PDF_ORACLES_REQUIRED` | Not started |
 
@@ -934,7 +934,7 @@ Each adoption says which values change and keeps the variable name.
 | Consumer | Module | Switched |
 |---|---|---|
 | PhotoWaraq | `serial` | No |
-| SlidesWaraq | `serial` | No |
+| DeckWaraq | `serial` | No |
 | EffectWaraq | `serial` | No |
 | PdfWaraq | `serial` | No |
 

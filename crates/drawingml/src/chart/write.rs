@@ -1155,7 +1155,7 @@ mod tests {
     use crate::style::ColorRef;
 
     /// A legend entry's own text (`c:legendEntry/c:txPr`: size, bold, colour) is read, and a
-    /// rebuilt part writes it back, in schema order before `c:overlay` (SlidesWaraq #2067).
+    /// rebuilt part writes it back, in schema order before `c:overlay` (DeckWaraq #2067).
     #[test]
     fn legend_entry_text_is_read_and_survives_an_edit() {
         let read = |xml: &[u8]| crate::chart::read::read_chart_xml(xml).unwrap();
@@ -1291,7 +1291,7 @@ mod tests {
     }
 
     /// An entry the legend leaves out (`c:legendEntry/c:delete`) is read, though it sets no
-    /// text of its own, and a rebuilt part leaves it out again (SlidesWaraq #2359).
+    /// text of its own, and a rebuilt part leaves it out again (DeckWaraq #2359).
     #[test]
     fn a_deleted_legend_entry_is_read_and_survives_an_edit() {
         let read = |xml: &[u8]| crate::chart::read::read_chart_xml(xml).unwrap();

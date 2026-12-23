@@ -1,4 +1,4 @@
-//! Trials of the fallback chooser: the accept rules of WriteWaraq's built-in browser, driven through the dialog on a
+//! Trials of the fallback chooser: the accept rules of WordWaraq's built-in browser, driven through the dialog on a
 //! `DialogHost`, and its place in the file service.
 #![allow(clippy::panic, clippy::expect_used, clippy::unwrap_used, reason = "trials assert by panicking")]
 
@@ -113,7 +113,7 @@ fn saved(path: impl AsRef<Path>) -> Option<DialogResult<Answer>> {
     Some(DialogResult::Ok(Answer::Saved { path: path.as_ref().to_path_buf(), filter: None }))
 }
 
-// WriteWaraq's `save_adds_the_extension_and_asks_before_replacing`, `selecting_a_file_preserves_leading_spaces`,
+// WordWaraq's `save_adds_the_extension_and_asks_before_replacing`, `selecting_a_file_preserves_leading_spaces`,
 // `a_selected_folder_never_replaces_the_typed_save_name` and `a_removed_selected_file_keeps_its_exact_save_path`, with
 // `~` and "not found". The extension is the service's policy now, so the chooser answers the name as typed.
 #[trial]
@@ -219,7 +219,7 @@ impl HasDisplayHandle for NoWindow {
 
 const NONE: Option<&NoWindow> = None;
 
-// WriteWaraq's `no_system_dialog_falls_back_to_the_built_in_browser`: the service opens the chooser over the real
+// WordWaraq's `no_system_dialog_falls_back_to_the_built_in_browser`: the service opens the chooser over the real
 // folders, and its answer settles like a panel's.
 #[trial]
 fn an_unavailable_or_forced_pick_opens_the_chooser_and_settles_its_answer() {

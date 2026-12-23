@@ -22,7 +22,15 @@ watcher's `Wake`, so an app that only asks at Save time passes a real `Wake` to 
 (not `Wake::none`) or the save waits for the next input event. `Write`
 carries the index of the file type picked in the panel (`file_type`, `None` for the document's own
 file). The app serializes and writes, then reports with `written` (which records the new file
-version unless the target is a copy) or `failed`.
+version unless the target is a copy) or `failed`. An app whose writes can still finish after their
+save was canceled takes `running_write` with the `Write` step and reports with `written_id` or
+`failed_id`, so each result applies to its own write. If the app cancels before starting the write
+(for example, in a format options dialog), it calls `cancel` and then `abandoned` with that id.
+`written_id` ignores ids that are no longer outstanding. A successful running write reported by id
+also removes canceled writes of the same document, except a Save a Copy, which removes only its own
+entry. With `written` or `written_comparing`, a
+completion for the running write removes canceled writes of the same document to the same path
+after applying their comparison policy to that completion.
 
 - A document without a file, Save As, and an email attachment's temporary copy (`is_mail_temp_copy`)
   open the save picker in the document's folder (`save_dialog_folder`, or `SaveDocument::directory`
@@ -143,7 +151,7 @@ The menu's label is `FileDialog::format_label`, set from `FilePanels::set_format
 ## Follow-ups
 
 - Linux portal Save (`org.freedesktop.portal.FileChooser.SaveFile`), so the file type the user
-  picks sets the extension (PhotoWaraq, LightWaraq, WriteWaraq have it).
+  picks sets the extension (PhotoWaraq, LightWaraq, WordWaraq have it).
 - Missing-portal probe: tell the user what to install when Linux has no desktop portal and no
   zenity, instead of an empty answer that looks like Cancel.
 - A dialog that never answers (a hung portal) keeps `is_open()` true and the queue waiting. A

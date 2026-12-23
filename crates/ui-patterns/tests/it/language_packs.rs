@@ -1,5 +1,5 @@
 //! Language packs: index text shown without hidden characters, the consent to downloading, and the missing-pack bar
-//! as VectorWaraq and WriteWaraq use it (Install with the size when the list has the pack, Get Language Pack before
+//! as VectorWaraq and WordWaraq use it (Install with the size when the list has the pack, Get Language Pack before
 //! it, progress while it runs).
 
 use std::cell::{Cell, RefCell};
@@ -83,7 +83,7 @@ fn only_the_persons_own_click_turns_downloading_on() {
     assert!(!failed.is_on() && message.contains("disk full"), "{message}");
 }
 
-/// VectorWaraq's and WriteWaraq's bar once the list has the pack: Install with its size, reported as the person's
+/// VectorWaraq's and WordWaraq's bar once the list has the pack: Install with its size, reported as the person's
 /// click.
 #[trial]
 fn the_bar_installs_a_listed_pack_on_the_persons_click() {

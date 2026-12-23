@@ -24,14 +24,14 @@ mod package;
 static APPLICATION_NAME: std::sync::OnceLock<String> = std::sync::OnceLock::new();
 
 /// Names the application written to `docProps/app.xml` (`<Application>`), for an app that
-/// embeds this writer under its own name; "WriteWaraq" until set. Only the first call counts.
+/// embeds this writer under its own name; "WordWaraq" until set. Only the first call counts.
 pub fn set_application_name(name: &str) {
     let _ = APPLICATION_NAME.set(name.to_owned());
 }
 
 /// The application `docProps/app.xml` names (see [`set_application_name`]).
 pub fn application_name() -> &'static str {
-    APPLICATION_NAME.get().map_or("WriteWaraq", String::as_str)
+    APPLICATION_NAME.get().map_or("WordWaraq", String::as_str)
 }
 mod read;
 mod smart_art;
@@ -102,7 +102,7 @@ pub const WRONG_PASSWORD: &str = "the password is incorrect";
 /// The `a:ext` URI under a Drawing Canvas's `wpc:extLst` that holds its turn and flips as an
 /// `a:xfrm` (`rot`, `flipH`, `flipV`). Neither the canvas schema nor `wp:anchor` carries a
 /// transform, so this rides in the extension list Word and other readers skip.
-pub(crate) const CANVAS_SPIN_EXT: &str = "urn:writewaraq:canvas-xfrm";
+pub(crate) const CANVAS_SPIN_EXT: &str = "urn:wordwaraq:canvas-xfrm";
 
 /// Read a package that may be password-protected ([`is_encrypted`]): it is decrypted with
 /// `password` first. An encrypted package without a password gives
@@ -198,7 +198,7 @@ pub enum DocxError {
     /// The password doesn't open the package.
     #[error("{}", WRONG_PASSWORD)]
     WrongPassword,
-    /// The package is encrypted in a way WriteWaraq can't read, or its encryption data is damaged
+    /// The package is encrypted in a way WordWaraq can't read, or its encryption data is damaged
     /// (or encrypting failed).
     #[error("encrypted document: {0}")]
     Encryption(String),

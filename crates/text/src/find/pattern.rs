@@ -10,7 +10,7 @@ pub const PARAGRAPH_MARK: char = '\r';
 /// The mark of a paragraph that ends a section, in the searched text only: `^b` finds it.
 pub const SECTION_MARK: char = '\u{1D}';
 
-/// The longest Find what text, in characters (Word's 255 is too short for pasted text; WriteWaraq
+/// The longest Find what text, in characters (Word's 255 is too short for pasted text; WordWaraq
 /// allows 1024).
 pub const MAX_PATTERN: usize = 1024;
 
@@ -36,7 +36,7 @@ pub struct FindOptions {
     /// Word's Use wildcards. Wildcards always match case and turn off the five options above, as
     /// Word greys them out.
     pub wildcards: bool,
-    /// A regular expression (WriteWaraq's own option; wins over `wildcards`).
+    /// A regular expression (WordWaraq's own option; wins over `wildcards`).
     pub regex: bool,
     /// Take the text literally: no `^` codes (Acrobat and PowerPoint, which have none).
     pub literal: bool,
@@ -55,8 +55,8 @@ pub enum FindError {
     Regex(RegexError),
 }
 
-/// What is wrong with a wildcard pattern (WriteWaraq's engine names the same problems).
-// writewaraq: crates/engine/src/cmd/find_pattern.rs:250,290,314,330 (its error strings).
+/// What is wrong with a wildcard pattern (WordWaraq's engine names the same problems).
+// wordwaraq: crates/engine/src/cmd/find_pattern.rs:250,290,314,330 (its error strings).
 #[derive(Clone, Debug, PartialEq, Eq)]
 #[non_exhaustive]
 pub enum WildcardError {
@@ -187,10 +187,10 @@ pub struct FindPattern {
 impl FindPattern {
     /// The pattern `query` stands for. A plain query with no `^` codes and none of the ignore
     /// options takes the plain path (PdfWaraq's prefix-table search over chars); everything else
-    /// is translated to an expression: `^` codes as WriteWaraq's `find_code`, wildcards as its
+    /// is translated to an expression: `^` codes as WordWaraq's `find_code`, wildcards as its
     /// `wildcards`, the ignore options as optional runs of punctuation or spaces between the
     /// characters.
-    // writewaraq: crates/engine/src/cmd/find_pattern.rs:142 `compile`, :174 `special`, :221
+    // wordwaraq: crates/engine/src/cmd/find_pattern.rs:142 `compile`, :174 `special`, :221
     // `wildcards`; pdfwaraq: crates/render/src/text/search.rs (the plain search with case and
     // whole words).
     pub fn compile(query: &str, options: &FindOptions) -> Result<FindPattern, FindError> {
@@ -253,7 +253,7 @@ impl FindPattern {
 
     /// The char ranges of the matches in `text`, in order, not overlapping, at most `limit`
     /// (PdfWaraq caps a page at its `limit` so a one-letter search can't build millions).
-    // pdfwaraq: crates/render/src/text.rs:142 `find_opts_limited`; writewaraq:
+    // pdfwaraq: crates/render/src/text.rs:142 `find_opts_limited`; wordwaraq:
     // crates/engine/src/cmd/find_pattern.rs:142 (the compiled expression's use).
     pub fn find_all(&self, text: &str, limit: usize) -> Vec<Range<usize>> {
         if limit == 0 {
@@ -401,7 +401,7 @@ fn expression_pattern(pattern: String, spans: bool, options: FindOptions, empty:
 }
 
 /// What a `^` code stands for in Find what.
-// writewaraq: crates/engine/src/cmd/find_pattern.rs:44 `find_code`.
+// wordwaraq: crates/engine/src/cmd/find_pattern.rs:44 `find_code`.
 fn find_code(c: char) -> Option<&'static str> {
     Some(match c {
         'p' => r"\r",
@@ -473,7 +473,7 @@ fn lit(c: char) -> String {
 }
 
 /// Normal search: literal text with `^` codes, optionally skipping punctuation and white space.
-// writewaraq: crates/engine/src/cmd/find_pattern.rs:174 `special`.
+// wordwaraq: crates/engine/src/cmd/find_pattern.rs:174 `special`.
 fn special(query: &str, options: &FindOptions) -> (String, bool) {
     let chars: Vec<char> = query.chars().collect();
     let mut atoms: Vec<String> = Vec::new();
@@ -521,7 +521,7 @@ fn is_space(c: char) -> bool {
 }
 
 /// "Use wildcards" search.
-// writewaraq: crates/engine/src/cmd/find_pattern.rs:221 `wildcards`.
+// wordwaraq: crates/engine/src/cmd/find_pattern.rs:221 `wildcards`.
 fn wildcards(query: &str) -> Result<(String, bool), WildcardError> {
     let chars: Vec<char> = query.chars().collect();
     let mut out = String::new();

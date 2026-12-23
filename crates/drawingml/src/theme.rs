@@ -232,7 +232,7 @@ mod tests {
 /// namespace are those of the files already written with it.
 pub const EXT_EXTRA_COLORS: &str = "{D3C7C0DE-0C0A-4E57-9A1E-5C0E0C0DEC01}";
 /// The namespace of the elements inside [`EXT_EXTRA_COLORS`].
-pub const NS_EXTRA_COLORS: &str = "urn:slideswaraq:theme:extra-colors:1";
+pub const NS_EXTRA_COLORS: &str = "urn:deckwaraq:theme:extra-colors:1";
 
 mod read;
 mod write;

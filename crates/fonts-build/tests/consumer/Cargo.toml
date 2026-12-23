@@ -22,4 +22,5 @@ workspace = true
 [package.metadata.waraq]
 reads = [
     "crates/fonts-build/tests/fixture/waraq-fonts",
+    "crates/fonts-build/tests/fixture/subset/Tiny-glyf.ttf",
 ]

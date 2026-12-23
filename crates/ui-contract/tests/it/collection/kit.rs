@@ -3,7 +3,7 @@
 use egui::{Id, Rect, Response, Ui, Vec2};
 use std::borrow::Cow;
 use std::cell::{Cell, RefCell};
-use waraq_behavior::{DisplayOrder, ItemSource, Selection, SpanLayout};
+use waraq_behavior::{DisplayOrder, ItemSource, ScrollPos, Selection, SpanLayout};
 use waraq_ui::contract::{
     Bind, BindMut, Collection, CollectionProps, CollectionResponse, Common, Component, ContainerProps, Cx, DropKind, ItemOutput, ListDrag, Outcome,
     Role, SelectMode,
@@ -174,6 +174,7 @@ pub struct List<'a> {
     props: ContainerProps,
     items: CollectionProps,
     selection: Option<Bind<'a, Selection<usize>>>,
+    scroll: Option<Bind<'a, ScrollPos>>,
     tree: bool,
     sized: bool,
     on_empty: Option<&'a Cell<Rect>>,
@@ -187,6 +188,7 @@ impl<'a> List<'a> {
             props: ContainerProps::new().sizing(waraq_ui::contract::Sizing::Fill),
             items: CollectionProps::new().select(select),
             selection: None,
+            scroll: None,
             tree: false,
             sized: false,
             on_empty: None,
@@ -233,6 +235,13 @@ impl<'a> List<'a> {
         self
     }
 
+    /// The end the offset follows, the end of the view short rows sit against, and whether a row's empty room lies
+    /// before the first row inside the scroll range.
+    pub fn placed(mut self, anchor: waraq_ui::contract::ScrollAnchor, align: waraq_ui::contract::ContentAlign, lead_room: bool) -> Self {
+        self.items = self.items.scroll_anchor(anchor).content_align(align).lead_room(lead_room);
+        self
+    }
+
     /// The arrows move the lead only.
     pub fn arrows_move_only(mut self) -> Self {
         self.items = self.items.arrows_select(false);
@@ -268,6 +277,12 @@ impl<'a> List<'a> {
         self
     }
 
+    /// The trial holds the scroll.
+    pub fn scrolled(mut self, scroll: Bind<'a, ScrollPos>) -> Self {
+        self.scroll = Some(scroll);
+        self
+    }
+
     /// Deletable and renamable, taking `keys` under the pointer too.
     pub fn hover_keys(mut self, keys: waraq_ui::contract::HoverKeys) -> Self {
         self.items = self.items.deletable(true).rename(true).hover_keys(keys);
@@ -299,6 +314,10 @@ impl Component for List<'_> {
 
     fn style(_: &StyleCx<'_>, _: ListStyleKey) -> PlainStyle {
         PlainStyle::default()
+    }
+
+    fn scroll(&mut self) -> Option<BindMut<'_, ScrollPos>> {
+        self.scroll.as_mut().map(Bind::reborrow)
     }
 
     fn finish(self, mut cx: Cx<'_, Self>) -> Self::Output {

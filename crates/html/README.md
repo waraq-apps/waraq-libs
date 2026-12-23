@@ -78,7 +78,7 @@ reader that only needs tokens (mail, clipboard tables) leaves it off.
 ## Provenance
 
 The tokenizer is MailWaraq's (`crates/html/src/tokenizer.rs`), with its policy (which elements to
-drop, the caps) turned into options. The character references are WriteWaraq's
+drop, the caps) turned into options. The character references are WordWaraq's
 (`crates/formats/src/html/entity.rs`: the name table and the legacy names without `;`), with
 MailWaraq's Latin-1 and Greek tables and its handling of numbers too long to be numbers.
 Written from the HTML Living Standard.

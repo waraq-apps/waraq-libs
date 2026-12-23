@@ -1,6 +1,6 @@
 //! Data validation: DVal and Dv records ([MS-XLS] 2.4.96, 2.4.95), each assembled here from the
 //! spec's structures; no Excel-produced file is used. The expected rules are what a
-//! SpreadsheetML reader gives for the same rule. Ported from waraq-apps/sheetswaraq#3636.
+//! SpreadsheetML reader gives for the same rule. Ported from waraq-apps/gridwaraq#3636.
 
 use super::common;
 

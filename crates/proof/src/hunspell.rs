@@ -1,13 +1,13 @@
 //! Hunspell dictionaries installed on the system, read at runtime.
 //!
-//! WriteWaraq doesn't bundle large spelling dictionaries. For languages with an affix dictionary
+//! WordWaraq doesn't bundle large spelling dictionaries. For languages with an affix dictionary
 //! (Polish, Russian), it reads the standard Hunspell `.aff`/`.dic` pair installed by the operating system,
 //! a package manager or LibreOffice, with [`crate::affix::AffixDict::from_hunspell`]. When none is
 //! installed the language has no spelling check (no marks, no errors), like Word without the
 //! language's proofing tools.
 //!
 //! Search order: the folder set with [`set_dictionary_dir`], the directory in
-//! `WRITEWARAQ_DICTIONARIES`, WriteWaraq's own `dictionaries` folder under the user's application
+//! `WORDWARAQ_DICTIONARIES`, WordWaraq's own `dictionaries` folder under the user's application
 //! data (on every desktop system), then an installed Language pack ([`crate::packs`]), then the
 //! usual system locations. On the web there are only the first and the packs.
 

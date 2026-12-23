@@ -65,6 +65,7 @@ waraq-web-host = { workspace = true, optional = true }
 waraq-window = { workspace = true, optional = true }
 waraq-ui = { workspace = true, optional = true }
 waraq-aaf = { workspace = true, optional = true }
+waraq-avid-media-composer = { workspace = true, optional = true }
 waraq-aep = { workspace = true, optional = true }
 waraq-affinity = { workspace = true, optional = true }
 waraq-android-res = { workspace = true, optional = true }
@@ -133,6 +134,7 @@ waraq-plotter = { workspace = true, optional = true }
 waraq-png = { workspace = true, optional = true }
 waraq-pptx = { workspace = true, optional = true }
 waraq-prc = { workspace = true, optional = true }
+waraq-prproj = { workspace = true, optional = true }
 waraq-psd = { workspace = true, optional = true }
 waraq-pst = { workspace = true, optional = true }
 waraq-raster-codecs = { workspace = true, optional = true }
@@ -245,11 +247,13 @@ waraq-crop-geom = { workspace = true, optional = true }
 waraq-pathops = { workspace = true, optional = true }
 waraq-trace = { workspace = true, optional = true }
 waraq-asr = { workspace = true, optional = true }
+waraq-nest = { workspace = true, optional = true }
 
 [features]
 ui = [
     "dep:waraq-ui",
     "dep:egui",
+    "waraq-audio?/ui",
     "waraq-automation?/ui",
     "waraq-browse?/ui",
     "waraq-color-ui?/ui",
@@ -272,6 +276,7 @@ ui = [
 screen-testing = [
     "ui",
     "waraq-ui/testing",
+    "waraq-audio?/screen-testing",
     "waraq-automation?/screen-testing",
     "waraq-browse?/screen-testing",
     "waraq-color-ui?/screen-testing",
@@ -294,6 +299,7 @@ screen-testing = [
 suite = [
     "screen-testing",
     "waraq-ui/suite",
+    "waraq-audio?/suite",
     "waraq-automation?/suite",
     "waraq-browse?/suite",
     "waraq-color-ui?/suite",
@@ -383,9 +389,11 @@ audio-dsp = ["dep:waraq-audio-dsp"]
 automation = ["dep:waraq-automation", "keymap"]
 automation-agents = ["automation", "waraq-automation/agents"]
 
+avid-media-composer = ["dep:waraq-avid-media-composer"]
+
 ber = ["dep:waraq-ber"]
 
-browse = ["dep:waraq-browse"]
+browse = ["dep:waraq-browse", "keymap"]
 
 captions = ["dep:waraq-captions"]
 captions-mov-text = ["captions", "waraq-captions/mov-text"]
@@ -529,6 +537,7 @@ font-catalog-system = ["font-catalog", "waraq-font-catalog/system"]
 font-manager = ["dep:waraq-font-manager"]
 
 font-os-windows = ["dep:waraq-font-os-windows"]
+font-os-windows-test-support = ["font-os-windows", "waraq-font-os-windows/test-support"]
 
 font-store = ["dep:waraq-font-store"]
 font-store-bundled-index = ["font-store", "waraq-font-store/bundled-index"]
@@ -584,6 +593,8 @@ heif-decode = ["heif", "waraq-heif/decode"]
 heif-metadata = ["heif", "waraq-heif/metadata"]
 heif-test-support = ["heif", "waraq-heif/test-support"]
 heif-testdata = ["heif", "waraq-heif/testdata"]
+
+host-winit-adapter = ["waraq-host/winit-adapter"]
 
 html = ["dep:waraq-html"]
 html-flow = ["html", "waraq-html/flow"]
@@ -721,6 +732,9 @@ midi-serde = ["midi", "waraq-midi/serde"]
 mime = ["dep:waraq-mime"]
 mime-detect = ["mime", "waraq-mime/detect"]
 
+nest = ["dep:waraq-nest"]
+nest-voxel = ["nest", "waraq-nest/voxel"]
+
 nightly = ["dep:waraq-nightly"]
 
 odf = ["dep:waraq-odf"]
@@ -787,6 +801,7 @@ platform-apple-events = ["platform", "waraq-platform/apple-events"]
 platform-browser = ["platform", "waraq-platform/browser"]
 platform-clipboard = ["platform", "waraq-platform/clipboard"]
 platform-clipboard-system = ["platform", "waraq-platform/clipboard-system"]
+platform-diagnostics = ["platform", "waraq-platform/diagnostics"]
 platform-pointer = ["platform", "waraq-platform/pointer"]
 platform-screen = ["platform", "waraq-platform/screen"]
 platform-testing = ["platform", "waraq-platform/testing"]
@@ -816,6 +831,8 @@ print = ["dep:waraq-print"]
 proof = ["dep:waraq-proof"]
 
 proto = ["dep:waraq-proto"]
+
+prproj = ["dep:waraq-prproj"]
 
 ps = ["dep:waraq-ps"]
 ps-read = ["ps", "waraq-ps/read"]
@@ -923,6 +940,8 @@ svg-tree-text = ["svg", "waraq-svg/tree-text"]
 table = ["dep:waraq-table", "keymap"]
 
 tablet = ["dep:waraq-tablet"]
+tablet-wayland = ["tablet", "waraq-tablet/wayland"]
+tablet-wintab = ["tablet", "waraq-tablet/wintab"]
 
 tar = ["dep:waraq-tar"]
 tar-serde = ["tar", "waraq-tar/serde"]
@@ -930,67 +949,18 @@ tar-serde = ["tar", "waraq-tar/serde"]
 twaraq = ["dep:waraq-twaraq"]
 
 text = ["dep:waraq-text", "keymap"]
-text-afrikaans = ["text", "waraq-text/afrikaans"]
-text-albanian = ["text", "waraq-text/albanian"]
 text-all-languages = ["text", "waraq-text/all-languages"]
-text-assamese = ["text", "waraq-text/assamese"]
-text-belarusian = ["text", "waraq-text/belarusian"]
-text-bengali = ["text", "waraq-text/bengali"]
 text-bidi = ["text", "waraq-text/bidi"]
-text-bulgarian = ["text", "waraq-text/bulgarian"]
 text-burmese = ["text", "waraq-text/burmese"]
-text-catalan = ["text", "waraq-text/catalan"]
-text-croatian = ["text", "waraq-text/croatian"]
-text-czech = ["text", "waraq-text/czech"]
-text-danish = ["text", "waraq-text/danish"]
-text-dutch = ["text", "waraq-text/dutch"]
-text-estonian = ["text", "waraq-text/estonian"]
 text-find = ["text", "waraq-text/find"]
-text-finnish = ["text", "waraq-text/finnish"]
 text-font-picker = ["text", "waraq-text/font-picker"]
-text-french = ["text", "waraq-text/french"]
-text-galician = ["text", "waraq-text/galician"]
-text-generator = ["text", "waraq-text/generator"]
-text-georgian = ["text", "waraq-text/georgian"]
-text-german = ["text", "waraq-text/german"]
-text-greek = ["text", "waraq-text/greek"]
-text-gujarati = ["text", "waraq-text/gujarati"]
-text-hindi = ["text", "waraq-text/hindi"]
-text-hungarian = ["text", "waraq-text/hungarian"]
-text-hyphen = ["text", "waraq-text/hyphen"]
-text-icelandic = ["text", "waraq-text/icelandic"]
-text-italian = ["text", "waraq-text/italian"]
-text-kannada = ["text", "waraq-text/kannada"]
 text-khmer = ["text", "waraq-text/khmer"]
-text-kurmanji = ["text", "waraq-text/kurmanji"]
 text-lao = ["text", "waraq-text/lao"]
-text-latin = ["text", "waraq-text/latin"]
-text-lithuanian = ["text", "waraq-text/lithuanian"]
 text-lstm = ["text", "waraq-text/lstm"]
-text-malayalam = ["text", "waraq-text/malayalam"]
-text-marathi = ["text", "waraq-text/marathi"]
-text-mongolian = ["text", "waraq-text/mongolian"]
-text-norwegian = ["text", "waraq-text/norwegian"]
-text-oriya = ["text", "waraq-text/oriya"]
-text-panjabi = ["text", "waraq-text/panjabi"]
-text-polish = ["text", "waraq-text/polish"]
-text-portuguese = ["text", "waraq-text/portuguese"]
 text-positioned = ["text", "waraq-text/positioned"]
-text-russian = ["text", "waraq-text/russian"]
-text-sanskrit = ["text", "waraq-text/sanskrit"]
 text-segment = ["text", "waraq-text/segment"]
-text-serbian = ["text", "waraq-text/serbian"]
-text-slovak-gpl = ["text", "waraq-text/slovak-gpl"]
-text-slovenian = ["text", "waraq-text/slovenian"]
-text-spanish = ["text", "waraq-text/spanish"]
 text-spell = ["text", "waraq-text/spell"]
-text-swedish = ["text", "waraq-text/swedish"]
-text-tamil = ["text", "waraq-text/tamil"]
-text-telugu = ["text", "waraq-text/telugu"]
 text-thai = ["text", "waraq-text/thai"]
-text-turkish = ["text", "waraq-text/turkish"]
-text-turkmen = ["text", "waraq-text/turkmen"]
-text-ukrainian = ["text", "waraq-text/ukrainian"]
 
 texture = ["dep:waraq-texture"]
 texture-dds = ["texture", "waraq-texture/dds"]

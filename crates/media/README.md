@@ -97,7 +97,7 @@ Output that differs on valid input:
 
 Other differences:
 
-- `bitstream::BitReader::read_ue_plus` (from SlidesWaraq's copy) is new.
+- `bitstream::BitReader::read_ue_plus` (from DeckWaraq's copy) is new.
 - `isobmff::boxes` is new: FilmWaraq's private box iterator and byte reader, made public (see
   [Box reader](#box-reader)).
 - `BitReader::peek`, `BitReader::read_bits` and `BitWriter::write_bits` accept widths above 32

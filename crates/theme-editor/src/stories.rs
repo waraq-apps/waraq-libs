@@ -28,11 +28,11 @@ fn token_browser(ui: &mut Ui, data: &mut StoryData) -> StoryOutput {
     StoryOutput::default()
 }
 
-/// The explanation of `waraq.waraq` with WriteWaraq's pins applied; the built-in theme and its app id always resolve.
-fn writewaraq_explained() -> &'static Explained {
+/// The explanation of `waraq.waraq` with WordWaraq's pins applied; the built-in theme and its app id always resolve.
+fn wordwaraq_explained() -> &'static Explained {
     static WORKSPACE: LazyLock<ThemeWorkspace> = LazyLock::new(|| {
         let theme = builtins().iter().find(|theme| theme.id.as_str() == "waraq.waraq").expect("waraq.waraq is built in");
-        let app = AppId::parse("writewaraq").expect("writewaraq is an app id");
+        let app = AppId::parse("wordwaraq").expect("wordwaraq is an app id");
         let mut workspace = ThemeWorkspace::new();
         workspace.refresh(&ThemeSubject::new(theme, appearance()).app(&app));
         workspace
@@ -40,10 +40,10 @@ fn writewaraq_explained() -> &'static Explained {
     WORKSPACE.explained().expect("a built-in theme explains")
 }
 
-// The browser over the app layer: WriteWaraq's accent and chrome pins show as the roles' values.
+// The browser over the app layer: WordWaraq's accent and chrome pins show as the roles' values.
 #[story(TokenBrowser<'static>, covers = [])]
-fn token_browser_with_writewaraq_pins(ui: &mut Ui, data: &mut StoryData) -> StoryOutput {
-    TokenBrowser::new(writewaraq_explained(), data.bind("pins_pick", None::<Pick>)).show(ui);
+fn token_browser_with_wordwaraq_pins(ui: &mut Ui, data: &mut StoryData) -> StoryOutput {
+    TokenBrowser::new(wordwaraq_explained(), data.bind("pins_pick", None::<Pick>)).show(ui);
     StoryOutput::default()
 }
 

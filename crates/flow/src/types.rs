@@ -183,7 +183,7 @@ pub struct Img {
     pub link: Option<String>,
 }
 
-/// An embedded object WriteWaraq shows but doesn't edit, kept whole for saving back (ODF 1.3
+/// An embedded object WordWaraq shows but doesn't edit, kept whole for saving back (ODF 1.3
 /// §10.4.6 `draw:object`, a sub-document such as a spreadsheet, or §10.4.7 `draw:object-ole`).
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct OdfObject {
@@ -209,7 +209,7 @@ pub struct Chart {
     /// How a floating chart is placed and wrapped; `None`: in line with the text.
     pub float: Option<Box<waraq_wordmodel::para::Float>>,
     /// The chart object as read (ODT), written back whole while the chart is unchanged, so it
-    /// keeps the look WriteWaraq doesn't model (its fonts, lines and colours).
+    /// keeps the look WordWaraq doesn't model (its fonts, lines and colours).
     pub source: Option<Arc<OdfObject>>,
 }
 
@@ -226,7 +226,7 @@ pub enum Inline {
     /// A chart or diagram known here only by its alt text: written where alt text has a place
     /// (an HTML or Markdown image), left out of editable formats so it never turns into body text.
     Figure(String),
-    /// A chart WriteWaraq can edit, `w` × `h` points: only in flows asked for boxes
+    /// A chart WordWaraq can edit, `w` × `h` points: only in flows asked for boxes
     /// ([`FlowOpts::boxes`]); others get its alt text as an [`Inline::Figure`].
     Chart(Chart),
     /// A content control holding plain `text` (a form control in ODT): only in flows asked for
@@ -236,7 +236,7 @@ pub enum Inline {
         text: String,
         fmt: Fmt,
     },
-    /// An equation in the linear format WriteWaraq keeps them in (`x=(-b±√(b^2-4ac))/2a`). Formats
+    /// An equation in the linear format WordWaraq keeps them in (`x=(-b±√(b^2-4ac))/2a`). Formats
     /// without equations write `linear` as text.
     Equation {
         linear: String,
@@ -740,6 +740,28 @@ pub struct Group {
     pub id: Option<(u32, u32)>,
 }
 
+// Each span `Para::trim_with` looks at, moves or removes.
+#[cfg(test)]
+std::thread_local! {
+    pub(crate) static TRIM_STEPS: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
+}
+
+/// Counts `n` spans handled while trimming (tests check that they stay linear).
+fn trim_steps(n: usize) {
+    #[cfg(test)]
+    TRIM_STEPS.with(|steps| steps.set(steps.get().saturating_add(n)));
+    #[cfg(not(test))]
+    let _ = n;
+}
+
+/// Removes the first `k` spans, counting every span the removal removes or moves forward.
+fn remove_leading(inlines: &mut Vec<Inline>, k: usize) {
+    if k > 0 {
+        trim_steps(inlines.len());
+        inlines.drain(..k);
+    }
+}
+
 impl Para {
     pub fn new(kind: Kind) -> Para {
         Para { kind, ..Default::default() }
@@ -852,13 +874,21 @@ impl Para {
     pub fn trim_with(&mut self, start: &[char], end: &[char]) {
         // The leading spans that trim to nothing go in one `drain`: removing them one at a time
         // shifted the rest each time, quadratic in a run of separately formatted line breaks.
-        let k = self.inlines.iter().take_while(|i| matches!(i, Inline::Text(t, _) if t.trim_start_matches(start).is_empty())).count();
-        self.inlines.drain(..k);
+        let k = self
+            .inlines
+            .iter()
+            .take_while(|i| {
+                trim_steps(1);
+                matches!(i, Inline::Text(t, _) if t.trim_start_matches(start).is_empty())
+            })
+            .count();
+        remove_leading(&mut self.inlines, k);
         if let Some(Inline::Text(t, _)) = self.inlines.first_mut() {
             let cut = t.len() - t.trim_start_matches(start).len();
             t.replace_range(..cut, "");
         }
         while let Some(Inline::Text(t, _)) = self.inlines.last_mut() {
+            trim_steps(1);
             let n = t.trim_end_matches(end).len();
             t.truncate(n);
             if t.is_empty() {

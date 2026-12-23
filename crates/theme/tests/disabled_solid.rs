@@ -1,5 +1,5 @@
 //! A disabled solid button (primary, danger) keeps a readable label and stays clearly unlike the enabled one in every
-//! built-in theme and contrast setting (writewaraq#7978).
+//! built-in theme and contrast setting (wordwaraq#7978).
 
 use waraq_theme::contrast::contrast_ratio;
 use waraq_theme::{Appearance, Contrast, Mode, Size, TextSize, Variant, Variants, builtins, resolve};

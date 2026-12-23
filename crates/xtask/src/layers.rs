@@ -1665,8 +1665,8 @@ mod tests {
         }
     }
 
-    /// Generic moves of SheetsWaraq's chain and format tests.
-    mod sheetswaraq {
+    /// Generic moves of GridWaraq's chain and format tests.
+    mod gridwaraq {
         use super::super::DepKind::{Dev, Normal};
         use super::super::{Class, Crate, Policy, Violation};
         use super::{c, check_with};

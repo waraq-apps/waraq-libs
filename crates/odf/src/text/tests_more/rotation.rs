@@ -1,6 +1,6 @@
 //! Rotated and mirrored shapes and pictures (ODF 1.3 §19.228 `draw:transform`, §20.112
 //! `draw:mirror-horizontal`/`-vertical` of a custom shape's geometry): a turn in the file
-//! (anticlockwise, about the shape's top left corner, then moved) opens as WriteWaraq's
+//! (anticlockwise, about the shape's top left corner, then moved) opens as WordWaraq's
 //! (clockwise about the centre of the unrotated box at its offset), and is written back.
 
 use crate::text::tests::{NS_T, content_of, package, zip_of};

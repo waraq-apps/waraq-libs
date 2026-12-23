@@ -2,7 +2,7 @@
 
 Proofing for the Waraq apps, per language: spelling, suggestions, grammar checks and hyphenation,
 a Hunspell `.aff`/`.dic` reader, user words, ignored words and a dictionaries folder. It moved here
-from WriteWaraq's `writewaraq-proof` with its history and the same public API. No `unsafe`, no
+from WordWaraq's `wordwaraq-proof` with its history and the same public API. No `unsafe`, no
 panics on hostile input, and it builds for `wasm32-unknown-unknown`.
 
 ```toml
@@ -39,9 +39,9 @@ let breaks = hyphen_points_in("hyphenation", &Limits::default(), ProofLang::En);
 ```
 
 Hunspell dictionaries are not bundled; they are read from, in order: the folder given to
-`set_dictionaries_folder`, `WRITEWARAQ_DICTIONARIES`, WriteWaraq's own folder under the user's
-application data (`%LOCALAPPDATA%\WriteWaraq\dictionaries` and `%APPDATA%\WriteWaraq\dictionaries`,
-`~/Library/Application Support/WriteWaraq/dictionaries`, `$XDG_DATA_HOME/writewaraq/dictionaries`),
+`set_dictionaries_folder`, `WORDWARAQ_DICTIONARIES`, WordWaraq's own folder under the user's
+application data (`%LOCALAPPDATA%\WordWaraq\dictionaries` and `%APPDATA%\WordWaraq\dictionaries`,
+`~/Library/Application Support/WordWaraq/dictionaries`, `$XDG_DATA_HOME/wordwaraq/dictionaries`),
 then the usual Hunspell and LibreOffice locations. None on the web.
 
 French remains a `ProofLang::Pack` locale: use its full `tag()` for settings and issue identity.
@@ -157,8 +157,8 @@ that leaves the pack (`..`, an absolute path, a drive, a backslash). Folders sta
 English spelling uses the first of these that is there; `english_source(lang)` says which.
 
 1. **Dictionaries folder:** the English's own `.aff`/`.dic` pair (`en_US`, `en_GB` or `en_CA`)
-   that the user put in the folder set with `set_dictionaries_folder`, in `WRITEWARAQ_DICTIONARIES`
-   or in WriteWaraq's own `dictionaries` folder. The user's choice comes first.
+   that the user put in the folder set with `set_dictionaries_folder`, in `WORDWARAQ_DICTIONARIES`
+   or in WordWaraq's own `dictionaries` folder. The user's choice comes first.
 2. **Installed English pack:** reserved for Language packs (waraq-libs#485, CP4.2).
 3. **Embedded SCOWL:** the English's own SCOWL `rel-2026.02.25` Hunspell dictionary from
    `WARAQ_I18N_DIR` (`language-data/en-us`, `en-gb` (British `-ise`), `en-au` or `en-ca`,
@@ -185,7 +185,7 @@ English spelling uses the first of these that is there; `english_source(lang)` s
    English rather than refused; `OCONV` writes suggestions as the dictionary says (`don’t`), as for
    every language. None on the web.
 5. **Built-in list:** `data/en-words.dic`, the whole Moby word list (about 165,000 words, 344 KB
-   compressed, words only) built into the crate, with `data/en-extra.txt` (WriteWaraq's supplement
+   compressed, words only) built into the crate, with `data/en-extra.txt` (WordWaraq's supplement
    of modern words, a copy of waraq-i18n's) and the inflection rules. A word it doesn't know is
    misspelled. Suggestions are the words one edit away (swap, missing, added or changed letter),
    looked up in the list, for words of up to 32 letters: swaps first, then common words,
@@ -205,7 +205,7 @@ and a few entries that are far more often typos left out (`teh`, `abd`, `nad`, `
 the list is in the generator).
 Regenerate with
 `cargo run -p waraq-proof --example en_words -- <waraq-i18n>/language-data/en-us/en-us.dic crates/proof/data/en-words.dic`.
-`data/en-extra.txt` is WriteWaraq contributors' own list (MIT OR Apache-2.0); keep it in step with
+`data/en-extra.txt` is WordWaraq contributors' own list (MIT OR Apache-2.0); keep it in step with
 waraq-i18n's copy.
 
 The SCOWL notice (SCOWL's licence, the Ispell BSD licence of the affix files and Benjamin Titze's
@@ -234,7 +234,7 @@ waraq-apps/waraq-libs#30/#31 by brzuchal (Michał Marcin Brzuchalski) started th
 ### French adaptation validation
 
 The French rules and original synthetic fixtures are adapted from
-[totoz64’s WriteWaraq contribution #3185](https://github.com/waraq-apps/writewaraq/pull/3185).
+[totoz64’s WordWaraq contribution #3185](https://github.com/waraq-apps/wordwaraq/pull/3185).
 They use the shared affix reader and Language pack cache; WCAFF1 remains deliberately rejected.
 The historical text fixtures retain their original expected data. Three observations for
 Indonesian `bermainkanlah` are explicitly updated in the compatibility test because the
@@ -246,7 +246,7 @@ NFC/NFD lookup with original ranges, suggestions and pack hyphenation. The opt-i
 dictionary gate fails when its input is missing; it never silently skips its assertions:
 
 ```sh
-WRITEWARAQ_DICTIONARIES=/absolute/isolated/french-dictionary cargo test -p waraq-proof --test it -- french_dictionary:: --ignored
+WORDWARAQ_DICTIONARIES=/absolute/isolated/french-dictionary cargo test -p waraq-proof --test it -- french_dictionary:: --ignored
 ```
 
 For a reproducible real-dictionary run, use Dicollecte 7.7 from LibreOffice/dictionaries
@@ -267,7 +267,7 @@ combining-mark ranges and hyphenated compounds. No real dictionary is committed 
 
 ## Owners
 
-WriteWaraq maintainers: echelon, dylanmtaylor, aiongg.
+WordWaraq maintainers: echelon, dylanmtaylor, aiongg.
 
 ## Licence
 

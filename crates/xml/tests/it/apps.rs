@@ -3,7 +3,7 @@
 
 use waraq_xml::{Canonical, Doctype, El, Error, Event, Limits, Local, Node, NsName, Options, Scope, Writer, esc, esc_attr, parse, unescape};
 
-// ------------------------------------------------------------------ WriteWaraq: canonical prefixes
+// ------------------------------------------------------------------ WordWaraq: canonical prefixes
 
 const W: &str = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
 const WORD_NS: &[(&str, &str)] = &[
@@ -66,7 +66,7 @@ fn an_empty_canonical_prefix_reads_unprefixed() {
     assert_eq!(root.to_xml(), r#"<worksheet><sheetData a="1" x14:b="2"/><x14:id/><row/></worksheet>"#);
 }
 
-/// WriteWaraq reads the one Strict WordprocessingDrawing namespace as Word 2010's several, by
+/// WordWaraq reads the one Strict WordprocessingDrawing namespace as Word 2010's several, by
 /// element and parent: the element hook.
 #[test]
 fn word_strict_drawing_names_read_as_word_2010_names() {
@@ -92,7 +92,7 @@ fn word_strict_drawing_names_read_as_word_2010_names() {
     );
 }
 
-/// `mc:Choice/@Requires` holds prefixes, not names: WriteWaraq resolves them while the scope is
+/// `mc:Choice/@Requires` holds prefixes, not names: WordWaraq resolves them while the scope is
 /// known. The attribute-value hook.
 #[test]
 fn word_choice_requirements_resolve_namespace_aliases_and_rebindings() {
@@ -120,7 +120,7 @@ fn word_deep_text_and_find() {
     assert!(p.find("w:p").is_none(), "the element itself is not its own descendant");
 }
 
-// ------------------------------------------------------------------ SheetsWaraq: local names, streaming
+// ------------------------------------------------------------------ GridWaraq: local names, streaming
 
 fn grid(bytes: &[u8]) -> Result<El, Error> {
     Options { unknown_entity: waraq_xml::UnknownEntity::Literal, ..Options::local() }.parse(bytes)
@@ -188,7 +188,7 @@ fn grid_utf16_without_a_byte_order_mark() {
     assert_eq!(grid(b"\xEF\xBB\xBF<a/>").unwrap().name, "a");
 }
 
-/// The appending escape writes what the character loop SheetsWaraq checked it against writes.
+/// The appending escape writes what the character loop GridWaraq checked it against writes.
 #[test]
 fn grid_escaping() {
     assert_eq!(esc("a\rb"), "a&#13;b");
@@ -212,7 +212,7 @@ fn grid_escaping() {
     }
 }
 
-// ------------------------------------------------------------------ SlidesWaraq: as written, matched by local name
+// ------------------------------------------------------------------ DeckWaraq: as written, matched by local name
 
 #[test]
 fn deck_parse_basic_and_entities() {
@@ -328,7 +328,7 @@ fn film_attr_whitespace_roundtrip() {
     assert_eq!(parse(b"<a v='x\ny\tz\r\nw'/>").unwrap().attr("v"), Some("x y z w"));
 }
 
-// ------------------------------------------------------------------ WriteWaraq ODT: events with byte ranges
+// ------------------------------------------------------------------ WordWaraq ODT: events with byte ranges
 
 #[test]
 fn odt_events_with_byte_ranges() {

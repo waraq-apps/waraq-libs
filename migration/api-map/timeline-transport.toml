@@ -100,7 +100,7 @@ name = "TransportBar"
 old = "waraq_timeline::ui::TransportBar"
 new = "waraq_timeline::ui::TransportBar"
 status = "replaced"
-note = "A `Pattern` over a tool `Bar`: `TransportBar::new(label, &buttons)`, `.settings(Bind<TransportBarSettings>)`, flags `playing`, `looping`, `editable`."
+note = "A `Pattern` over a tool `Bar`: `TransportBar::new(label, &buttons)`, `.settings(Bind<TransportBarSettings>)`, flags `playing`, `looping`, `recording`, `editable`, `toggled`, `reset_to`, `ids`, and the `leading` and `trailing` builders."
 
 [[type]]
 name = "TransportBarOutput"
@@ -119,6 +119,7 @@ name = "TransportButton"
 old = "waraq_timeline::ui::TransportButton"
 new = "waraq_timeline::ui::TransportButton"
 status = "same"
+note = "Includes `Record`, `custom_toggle`, and `id()`."
 
 [[type]]
 name = "MediaControls"
@@ -138,7 +139,7 @@ name = "FramePreview"
 old = "waraq_timeline::ui::FramePreview"
 new = "waraq_timeline::ui::FramePreview"
 status = "replaced"
-note = "A leaf: `FramePreview::new(label, Option<(TextureId, Vec2)>)`, `.fit(FrameFit)`, `.status(text)`; `show` returns a `Response`."
+note = "A leaf: `FramePreview::new(label, Option<(TextureId, Vec2)>)`, `.fit(FrameFit)`, `.status(text)`, `.outline(Option<Tone>)`; `show` returns a `Response`."
 
 [[type]]
 name = "FrameFit"

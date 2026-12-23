@@ -1355,7 +1355,7 @@ fn char_border_reads_and_nil_resolves_off() {
     assert_eq!(d.styles.resolve_char(None, nil).border, None);
 }
 
-/// waraq-apps/writewaraq#5065: a paragraph, character or page border without `w:sz` is width 0, as
+/// waraq-apps/wordwaraq#5065: a paragraph, character or page border without `w:sz` is width 0, as
 /// `w:sz="0"` (Word draws both at its thinnest line and gives them no room), and saving writes
 /// `w:sz="0"`. Table and cell borders are read on their own (`PropCtx::table_borders`).
 #[test]
@@ -1391,7 +1391,7 @@ fn a_border_without_a_size_is_width_0() {
     assert_eq!(widths(&waraq_docx::read(&saved).unwrap()), [Some(0.0); 3]);
 }
 
-/// waraq-apps/writewaraq#5764: a table, cell or table-style border without `w:sz` is width 0 too, as
+/// waraq-apps/wordwaraq#5764: a table, cell or table-style border without `w:sz` is width 0 too, as
 /// `w:sz="0"`. Word gives neither any room (`w:sz="1"` takes an eighth of a point), so read as half
 /// a point it moved every row below a pandoc table's header rule. Saving writes `w:sz="0"`.
 #[test]
@@ -2158,7 +2158,7 @@ fn moved_and_copied_chart_keeps_its_parts() {
     let d = waraq_docx::read(&chart_docx()).unwrap();
     let g = graphics(&d);
     let [InlineObject::Graphic { alt, graphic, .. }] = g.as_slice() else { panic!("{g:?}") };
-    // Resized and dragged to float on the page in WriteWaraq, then copied and pasted.
+    // Resized and dragged to float on the page in WordWaraq, then copied and pasted.
     let float = waraq_wordmodel::para::Float { wrap: Wrap::Square, h_rel: Anchor::Page, v_rel: Anchor::Page, x: 36.0, y: 18.0, ..Default::default() };
     let moved = InlineObject::Graphic { w: 288.0, h: 144.0, alt: alt.clone(), float, graphic: graphic.clone() };
     let mut p = Paragraph::new();
@@ -2202,7 +2202,7 @@ fn ole_object_round_trips() {
     let Some(InlineObject::Image { w, ole: Some(_), .. }) = paras(&d)[0].objects.first() else { panic!("{:?}", paras(&d)[0].objects) };
     assert_eq!(*w, 72.0);
 
-    // Resized in WriteWaraq.
+    // Resized in WordWaraq.
     let mut doc = d.clone();
     if let Some(waraq_wordmodel::Block::Para(p)) = doc.body.first_mut().map(std::sync::Arc::make_mut)
         && let Some(InlineObject::Image { w, h, .. }) = p.objects.first_mut()
@@ -2281,7 +2281,7 @@ fn signature_line_round_trips() {
     let [InlineObject::Image { w, alt, ole: Some(_), .. }, InlineObject::Image { ole: None, .. }] = objects.as_slice() else { panic!("{objects:?}") };
     assert_eq!((*w, alt.as_str()), (192.0, "Signature line"));
 
-    // Resized in WriteWaraq.
+    // Resized in WordWaraq.
     let mut doc = d.clone();
     if let Some(waraq_wordmodel::Block::Para(p)) = doc.body.first_mut().map(std::sync::Arc::make_mut)
         && let Some(InlineObject::Image { w, h, .. }) = p.objects.first_mut()
@@ -2370,7 +2370,7 @@ fn first_object(doc: &mut Document) -> &mut InlineObject {
     p.objects.first_mut().expect("an object")
 }
 
-/// #319 with #332: an OLE object turned or flipped in WriteWaraq is written back turned, in its VML
+/// #319 with #332: an OLE object turned or flipped in WordWaraq is written back turned, in its VML
 /// shape (`rotation`, `flip`) and in a DrawingML picture (`a:xfrm` rot/flipH/flipV, with the
 /// effect extent covering the rotated bounds like other drawings).
 #[test]
@@ -3010,7 +3010,7 @@ fn anchored_wsp(name: &str, cx: u32, cy: u32, sppr: &str, style: &str, extra: &s
     )
 }
 
-/// writewaraq#2638: Word stacks floating objects by `relativeHeight`, not by their order in the text (a
+/// wordwaraq#2638: Word stacks floating objects by `relativeHeight`, not by their order in the text (a
 /// shape sent to back, then copied with the shape over it, comes first in the text but stays
 /// behind). The order is read and kept on save, and an object made here is saved above them.
 #[test]
@@ -3036,7 +3036,7 @@ fn floating_objects_keep_their_stacking_order() {
     assert_eq!(stacking(&back), [Some(251662338), Some(251662337), Some(251661313)]);
 }
 
-/// writewaraq#2638: a file whose stacking orders reach `u32::MAX` leaves no room above them for an object
+/// wordwaraq#2638: a file whose stacking orders reach `u32::MAX` leaves no room above them for an object
 /// made here. The stored orders are then numbered again, in their order, so the new object still
 /// goes over all of them and no two objects share an order (it was written as `u32::MAX` too).
 #[test]
@@ -3075,7 +3075,7 @@ fn stacking_orders_at_the_top_of_the_range_are_numbered_again() {
     let seps: Vec<u64> = attr_values(&text(&files, "word/footnotes.xml"), "wp:anchor", "relativeHeight").iter().map(|v| v.parse().unwrap()).collect();
     assert_eq!(seps.len(), 1, "the separator's shape is saved");
     assert!(body[0] > seps[0] && seps[0] > body[1], "new over the separator's over Low: {body:?} {seps:?}");
-    // So does one in a building block of the glossary, saved with the same numbering (writewaraq#2638 review).
+    // So does one in a building block of the glossary, saved with the same numbering (wordwaraq#2638 review).
     let mut d = read_body(&format!("<w:p>{}</w:p>", shape("Low", 7)));
     let entry = read_body(&format!("<w:p>{}</w:p>", shape("Entry", u32::MAX)));
     d.glossary.push(waraq_wordmodel::BuildingBlock { name: "Entry".into(), blocks: entry.body, ..Default::default() });
@@ -3086,7 +3086,7 @@ fn stacking_orders_at_the_top_of_the_range_are_numbered_again() {
     assert_eq!(stacking(&back), [Some(u32::MAX - 4)]);
 }
 
-/// writewaraq#2638 (review): `relativeHeight="0"`, the lowest a file can give, is a stacking order like
+/// wordwaraq#2638 (review): `relativeHeight="0"`, the lowest a file can give, is a stacking order like
 /// any other: under a shape with 1, not taken for an object without one (made here, which goes
 /// over everything), and saved back as 0.
 #[test]
@@ -3379,7 +3379,7 @@ fn vml_transparent_line_is_kept() {
 const VML_RIGHT_ARROW_TYPE: &str = r#"<v:shapetype id="_x0000_t13" coordsize="21600,21600" o:spt="13" adj="16200,5400" path="m@0,l@0@1,0@1,0@2@0@2@0,21600,21600,10800xe"><v:stroke joinstyle="miter"/><v:formulas><v:f eqn="val #0"/><v:f eqn="val #1"/></v:formulas><v:path o:connecttype="custom"/></v:shapetype>"#;
 
 /// #1377: a VML shape drawn from a preset shapetype (`type="#_x0000_t13"`) is the DrawingML
-/// preset WriteWaraq draws, with its fill, outline and size: from the shapetype beside it, from
+/// preset WordWaraq draws, with its fill, outline and size: from the shapetype beside it, from
 /// Word's shapetype id when the shapetype was written at an earlier use, or from its own `o:spt`.
 #[test]
 fn vml_preset_shapes_are_drawn() {
@@ -3390,7 +3390,7 @@ fn vml_preset_shapes_are_drawn() {
         pict(r##"<v:shape o:spt="74" style="width:30pt;height:30pt" fillcolor="red" stroked="f"/>"##),
         pict(r##"<v:shapetype id="tri" o:spt="5" coordsize="21600,21600"/><v:shape type="#tri" style="width:20pt;height:10pt" filled="f"/>"##),
         pict(r##"<v:shape type="#_x0000_t4" style="width:50pt;height:50pt" fillcolor="#ffff00"><v:textbox><w:txbxContent><w:p><w:r><w:t>yes?</w:t></w:r></w:p></w:txbxContent></v:textbox></v:shape>"##),
-        // A preset WriteWaraq has no shape for is drawn as the nearest one, as for DrawingML: a
+        // A preset WordWaraq has no shape for is drawn as the nearest one, as for DrawingML: a
         // right triangle (`o:spt` 6) as a triangle.
         pict(r##"<v:shape type="#_x0000_t6" style="width:20pt;height:20pt" fillcolor="red"/>"##),
         // Its own path wins over the shapetype's: not the preset.
@@ -3736,7 +3736,7 @@ fn embedded_fonts_survive_a_round_trip() {
     assert_eq!(text(&again, "word/fonts/Roboto-bold.ttf"), "bold font bytes");
 }
 
-// ---- native Word ink: opaque preservation, never re-encoded as WriteWaraq freeforms ----
+// ---- native Word ink: opaque preservation, never re-encoded as WordWaraq freeforms ----
 
 const INK_NS: &str = "http://schemas.microsoft.com/office/word/2010/wordprocessingInk";
 const INK_XML: &str = r##"<ink xmlns="http://www.w3.org/2003/InkML"><definitions><context xml:id="ctx"><inkSource xml:id="src"><traceFormat><channel name="X" type="integer" units="cm"/><channel name="Y" type="integer" units="cm"/></traceFormat></inkSource></context><brush xml:id="blue"><brushProperty name="color" value="#2563EB"/><brushProperty name="width" value="0.08" units="cm"/></brush></definitions><trace contextRef="#ctx" brushRef="#blue">0 0, 1 1, 2 0</trace></ink>"##;
@@ -4172,7 +4172,7 @@ fn deleting_drawing_level_native_ink_writes_no_orphan_ink_part() {
     }
 }
 
-/// A group member's ink taken out of its group (not something WriteWaraq's commands do: Ungroup
+/// A group member's ink taken out of its group (not something WordWaraq's commands do: Ungroup
 /// refuses such a group) can't be written as a stand-alone drawing: it is left out whole, never
 /// written in the wrong place, and its parts aren't written either.
 #[test]
@@ -4315,7 +4315,7 @@ fn toc_entry_links_lose_a_localized_hyperlink_style() {
 
 /// A style or paragraph whose `w:numPr` gives only a level (`w:ilvl`) takes the list from its
 /// style chain (ECMA-376 §17.3.1.19): a Heading 3 based on a numbered Heading 2 is level 3 of the
-/// same list. WriteWaraq dropped the level, so Heading 3s numbered as Heading 2s (6.15 where Word
+/// same list. WordWaraq dropped the level, so Heading 3s numbered as Heading 2s (6.15 where Word
 /// shows 6.4.5 in NIH's monitoring-plan template).
 #[test]
 fn a_list_level_without_a_list_takes_the_style_s_list() {

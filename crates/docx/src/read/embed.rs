@@ -1,6 +1,6 @@
 //! Objects kept for writing back: charts, SmartArt diagrams and OLE objects.
 //!
-//! WriteWaraq draws charts and diagrams and shows an OLE object's picture, but doesn't edit them.
+//! WordWaraq draws charts and diagrams and shows an OLE object's picture, but doesn't edit them.
 //! So that saving doesn't lose them, the reader keeps each one's own markup (an `a:graphic` or a
 //! `w:object`) as a [`waraq_wordmodel::graphic::Embedded`] on the object, and every part that markup
 //! reaches through relationships (chart, embedded workbook, colours and style; diagram data, layout,
@@ -98,6 +98,8 @@ fn collect_rel_ids<'a>(e: &El, ids: &HashSet<&'a [u8]>, found: &mut HashSet<&'a 
     if depth > MAX_DEPTH {
         return;
     }
+    #[cfg(test)]
+    tests::SCANNED.with(|n| n.set(n.get() + 1));
     for (k, v) in &e.attrs {
         if is_rel_attr(&e.name, k)
             && let Some(id) = ids.get(v.as_bytes())
@@ -139,7 +141,7 @@ impl Reader<'_> {
         }
     }
 
-    /// Keep the parts the package and the main document relate to that WriteWaraq neither models
+    /// Keep the parts the package and the main document relate to that WordWaraq neither models
     /// nor writes itself (web settings, styles-with-effects, add-in task panes, the thumbnail, a
     /// glossary…), with every part they reach, so saving carries them unchanged. Skipped: the
     /// relationship types the writer produces or the reader models ([`HANDLED_RELS`]) and any
@@ -239,11 +241,11 @@ impl Reader<'_> {
     /// Keep one part's bytes and content type (not its relationships).
     fn keep_part(&mut self, part: &str) -> bool {
         let lower = part.to_ascii_lowercase();
-        // `writewaraq:` names are WriteWaraq's own bookkeeping in `passthrough`, never a file's part.
+        // `wordwaraq:` names are WordWaraq's own bookkeeping in `passthrough`, never a file's part.
         if !manifest_field_ok(part)
             || lower.ends_with(".rels")
             || lower == "[content_types].xml"
-            || lower.starts_with("writewaraq:")
+            || lower.starts_with("wordwaraq:")
             || part.eq_ignore_ascii_case(&self.main)
         {
             log::warn!("docx: not carrying part {part:?} for an embedded object");
@@ -344,20 +346,27 @@ mod tests {
         d.passthrough.get(UNMODELLED_ROOTS).map(|v| String::from_utf8_lossy(v).to_string()).unwrap_or_default()
     }
 
+    thread_local! {
+        /// How many elements [`super::collect_rel_ids`] has visited on this thread.
+        pub(super) static SCANNED: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
+    }
+
     /// Opening a document costs the size of its main part, not that size times the number of its
     /// relationships (#12). Eight megabytes of main part with a thousand relationships used to
-    /// take half a minute; the scan is now one pass over the markup.
+    /// take half a minute; the scan is now one pass over the markup, which visits each of the main
+    /// part's five elements once however many relationships the document has.
     #[test]
-    fn a_document_with_many_relationships_opens_in_the_time_its_part_takes() {
-        let rels: Vec<(String, String)> = (0..1024).map(|i| (format!("rIdT{i}"), format!("file{i}.bin"))).collect();
-        let rels: Vec<(&str, &str)> = rels.iter().map(|(a, b)| (a.as_str(), b.as_str())).collect();
+    fn a_document_with_many_relationships_is_scanned_once() {
         let body = format!(r#"<w:p><w:r><w:t xml:space="preserve">{}</w:t></w:r></w:p>"#, "a".repeat(8 << 20));
-        let bytes = package(&body, &rels, &[]);
-        let t = std::time::Instant::now();
-        let doc = crate::read(&bytes).unwrap();
-        let took = t.elapsed();
-        assert_eq!(doc.plain_text(waraq_wordmodel::StoryRef::Body).len(), 8 << 20, "the text is there");
-        assert!(took.as_secs() < 15, "opening it took {took:?}");
+        for count in [1, 1024] {
+            let rels: Vec<(String, String)> = (0..count).map(|i| (format!("rIdT{i}"), format!("file{i}.bin"))).collect();
+            let rels: Vec<(&str, &str)> = rels.iter().map(|(a, b)| (a.as_str(), b.as_str())).collect();
+            let bytes = package(&body, &rels, &[]);
+            SCANNED.with(|n| n.set(0));
+            let doc = crate::read(&bytes).unwrap();
+            assert_eq!(doc.plain_text(waraq_wordmodel::StoryRef::Body).len(), 8 << 20, "the text is there");
+            assert_eq!(SCANNED.with(|n| n.get()), 5, "{count} relationships: elements visited by the scan");
+        }
     }
 
     /// The scan finds the relationships the markup names, so a part the document already refers
@@ -394,19 +403,19 @@ mod tests {
         assert!(roots.contains("keep.bin"), "the part is dropped: {roots}");
     }
 
-    /// A part named like WriteWaraq's own bookkeeping (`writewaraq:unmodelled.roots`) is not carried:
+    /// A part named like WordWaraq's own bookkeeping (`wordwaraq:unmodelled.roots`) is not carried:
     /// kept, it would be read back as that bookkeeping and add relationships the file chose.
     #[test]
     fn a_part_named_like_bookkeeping_is_not_carried() {
         let forged = b"D\thttp://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument\tword/evil.xml\n";
         let bytes = package(
             r#"<w:p><w:r><w:t>text</w:t></w:r></w:p>"#,
-            &[("rIdDoc1", "/writewaraq:unmodelled.roots"), ("rIdDoc2", "/writewaraq:embedded.parts")],
-            &[("writewaraq:unmodelled.roots", forged), ("writewaraq:embedded.parts", b"P\tword/evil.xml\tapplication/xml\n")],
+            &[("rIdDoc1", "/wordwaraq:unmodelled.roots"), ("rIdDoc2", "/wordwaraq:embedded.parts")],
+            &[("wordwaraq:unmodelled.roots", forged), ("wordwaraq:embedded.parts", b"P\tword/evil.xml\tapplication/xml\n")],
         );
         let doc = crate::read(&bytes).unwrap();
         let roots = unmodelled_roots(&doc);
-        assert!(!roots.contains("writewaraq:") && !roots.contains("evil"), "{roots}");
+        assert!(!roots.contains("wordwaraq:") && !roots.contains("evil"), "{roots}");
         let manifest = doc.passthrough.get(crate::package::EMBEDDED_PARTS).map(|v| String::from_utf8_lossy(v).to_string()).unwrap_or_default();
         assert!(!manifest.contains("evil"), "{manifest}");
     }

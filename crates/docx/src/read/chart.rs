@@ -117,7 +117,7 @@ fn title_block(out: &mut Vec<GraphicItem>, t: &str, area: Rect) -> Rect {
     Rect { y: area.y + lh + PAD, h: (area.h - lh - PAD).max(1.0), ..area }
 }
 
-/// A chart whose plot area holds only chart types WriteWaraq doesn't draw (stock, surface…): its
+/// A chart whose plot area holds only chart types WordWaraq doesn't draw (stock, surface…): its
 /// frame with a light border, its title and a line saying which type it is, so it isn't blank
 /// space. Nothing when the plot area has no chart type at all, or a supported one with nothing
 /// to draw.
@@ -200,7 +200,7 @@ fn chartex_name(layout: &str) -> &'static str {
     }
 }
 
-/// What a placeholder calls a chart type element WriteWaraq doesn't draw.
+/// What a placeholder calls a chart type element WordWaraq doesn't draw.
 fn unsupported_name(name: &str) -> &'static str {
     match name {
         "c:stockChart" => "Stock chart",

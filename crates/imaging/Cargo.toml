@@ -26,6 +26,7 @@ screen-testing = ["ui", "waraq-ui/testing"]
 
 [dependencies]
 waraq-behavior = { workspace = true, optional = true }
+waraq-color = { workspace = true }
 waraq-color-ui = { workspace = true }
 waraq-host = { workspace = true }
 waraq-i18n = { workspace = true }

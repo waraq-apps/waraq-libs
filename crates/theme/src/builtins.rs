@@ -1,4 +1,4 @@
-//! The built-in themes: twelve `waraq-design-theme` files in `crates/theme/themes/`, embedded in
+//! The built-in themes: seventeen `waraq-design-theme` files in `crates/theme/themes/`, embedded in
 //! the binary and parsed once.
 
 use std::sync::LazyLock;
@@ -8,7 +8,7 @@ use super::format;
 use crate::SUITE_DEFAULT;
 
 /// Each built-in's file name (without `.json`) and its text.
-pub(super) const SOURCES: [(&str, &str); 12] = [
+pub(super) const SOURCES: [(&str, &str); 17] = [
     ("waraq", include_str!("../themes/waraq.json")),
     ("pro", include_str!("../themes/pro.json")),
     ("pro-light-gray", include_str!("../themes/pro-light-gray.json")),
@@ -21,6 +21,11 @@ pub(super) const SOURCES: [(&str, &str); 12] = [
     ("soft", include_str!("../themes/soft.json")),
     ("vectorwaraq-modern", include_str!("../themes/vectorwaraq-modern.json")),
     ("vectorwaraq-modern-medium", include_str!("../themes/vectorwaraq-modern-medium.json")),
+    ("solarized-light", include_str!("../themes/solarized-light.json")),
+    ("tokyo-night", include_str!("../themes/tokyo-night.json")),
+    ("nord", include_str!("../themes/nord.json")),
+    ("one-dark", include_str!("../themes/one-dark.json")),
+    ("gruvbox", include_str!("../themes/gruvbox.json")),
 ];
 
 static BUILTINS: LazyLock<Vec<ThemeDef>> = LazyLock::new(load);

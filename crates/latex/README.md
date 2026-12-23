@@ -32,5 +32,5 @@ A document's math is converted to and from the linear format equations are kept 
 `waraq_math::latex_text` (re-exported here as `latex_to_linear` and `linear_to_latex`), which works
 on the text and keeps the source's spacing.
 
-Moved from WriteWaraq (`crates/formats/src/latex`, `07f97737`) with its tests and the LaTeX parts
+Moved from WordWaraq (`crates/formats/src/latex`, `07f97737`) with its tests and the LaTeX parts
 of its cross-format tests.

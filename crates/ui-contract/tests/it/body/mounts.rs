@@ -85,7 +85,7 @@ fn a_close_request_not_taken_this_frame_does_not_close_the_container_later() {
     assert!(ran.get() > before, "the container stayed open: the stale request did not close it");
 }
 
-/// A document window the user maximizes or takes full screen stays so (writewaraq#8838). The facts eframe lists for a
+/// A document window the user maximizes or takes full screen stays so (wordwaraq#8838). The facts eframe lists for a
 /// child window in the root's input can stay passes behind the window's own pass: after the window's pass has seen it
 /// maximized at the screen's corner, the root's pass still had it normal at its old place.
 /// Sending the window its saved normal place back then moved it, and winit on Windows takes a window that is moved or

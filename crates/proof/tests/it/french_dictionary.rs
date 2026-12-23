@@ -8,9 +8,9 @@
 use waraq_proof::{IssueKind, Options, ProofLang, fr};
 
 #[test]
-#[ignore = "requires a real French dictionary in WRITEWARAQ_DICTIONARIES"]
+#[ignore = "requires a real French dictionary in WORDWARAQ_DICTIONARIES"]
 fn real_french_dictionary_spelling_suggestions_and_dispatch() {
-    let directory = std::env::var_os("WRITEWARAQ_DICTIONARIES").expect("set WRITEWARAQ_DICTIONARIES to the test dictionary folder");
+    let directory = std::env::var_os("WORDWARAQ_DICTIONARIES").expect("set WORDWARAQ_DICTIONARIES to the test dictionary folder");
     waraq_proof::set_dictionaries_folder(Some(std::path::PathBuf::from(&directory)));
     let french = ProofLang::from_tag(Some("fr-FR"));
     let installed = waraq_proof::pack_dictionary_file(french).expect("the real French dictionary must be installed");

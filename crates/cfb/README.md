@@ -121,14 +121,14 @@ The base is FilmWaraq's `filmwaraq-cfb` (reader, writer and tests, moved as they
 other Waraq apps had their own readers; what they did and the base did not was ported, each with
 a test in `src/tests/ported.rs`. Where the copies disagreed:
 
-| Question | FilmWaraq | SheetsWaraq / SlidesWaraq | WriteWaraq (guard in front of the `cfb` crate) | Here |
+| Question | FilmWaraq | GridWaraq / DeckWaraq | WordWaraq (guard in front of the `cfb` crate) | Here |
 |---|---|---|---|---|
 | Sector shift | 7 to 16 | 9 or 12 | by version: 3 → 512, 4 → 4096 | 9 or 12 (the specification; a smaller sector overlaps the header) |
 | Byte order mark | required | not checked | checked by `cfb` | required by `open`; not checked by `directory_names` |
 | Where the FAT sector list ends | the header's count | every listed number | the header's count, trailing zeros and free slots trimmed | the header's count: it is what makes zero-padded DIFAT sectors readable |
 | A FAT sector listed twice | allowed (FAT bounded by the header's count) | allowed | refused | refused |
 | More FAT sectors than the file has sectors | refused | refused | refused; a tighter bound had refused real files with spare FAT sectors | refused; spare sectors accepted |
-| File ends inside its last sector | error | reads short, if it is the chain's last sector | (left to `cfb`) | SheetsWaraq's rule, for streams, the directory, the mini FAT and the mini stream; FAT and DIFAT sectors must be whole |
+| File ends inside its last sector | error | reads short, if it is the chain's last sector | (left to `cfb`) | GridWaraq's rule, for streams, the directory, the mini FAT and the mini stream; FAT and DIFAT sectors must be whole |
 | Chain loop | step count bounded by the file's sectors; a loop inside the stream's size read back as repeated data | a visited flag per FAT entry, allocated per read | (left to `cfb`) | step bound, plus a check for a repeated sector in the chain (memory proportional to the stream, not to the FAT) |
 | Damaged or short mini stream | `open` fails | `open` succeeds, the stream read fails | (left to `cfb`) | `open` succeeds |
 | Stream size cap | the file's length | 1 GiB | a per-call cap at each caller | `Limits::max_stream_size` (default 1 GiB) and a per-call cap |
@@ -151,7 +151,7 @@ FilmWaraq (`filmwaraq_cfb`):
 | `CompoundFile::open(bytes)` with no stream cap | `CompoundFile::open_with(bytes, Limits { max_stream_size: u64::MAX, ..Limits::default() })` if streams over 1 GiB must read |
 | matching on `Error` | `Error` is `#[non_exhaustive]` and has `LimitExceeded` |
 
-SheetsWaraq (`crates/xlsx/src/cfb.rs`) and SlidesWaraq (`crates/pptx/src/cfb.rs`):
+GridWaraq (`crates/xlsx/src/cfb.rs`) and DeckWaraq (`crates/pptx/src/cfb.rs`):
 
 | Before | After |
 |---|---|
@@ -164,7 +164,7 @@ SheetsWaraq (`crates/xlsx/src/cfb.rs`) and SlidesWaraq (`crates/pptx/src/cfb.rs`
 | `MAX_STREAM` (1 GiB) | the default `Limits::max_stream_size` |
 | `testing::compound_file(streams)` | `waraq_cfb::write_streams(Version::V3, streams)` (a different sector layout: tests that cut or patch the file at fixed offsets need new offsets) |
 
-WriteWaraq (`writewaraq_doc::cfb_guard` and the `cfb` crate):
+WordWaraq (`wordwaraq_doc::cfb_guard` and the `cfb` crate):
 
 | Before | After |
 |---|---|

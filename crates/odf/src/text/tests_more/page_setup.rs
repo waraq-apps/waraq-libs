@@ -60,7 +60,7 @@ fn page_settings_open() {
         (
             NumFormat::LowerRoman,
             Some(Rgb(0xff, 0xee, 0xcc)),
-            // At the margin, 1in from the edge (WriteWaraq measures from the edge).
+            // At the margin, 1in from the edge (WordWaraq measures from the edge).
             Some((BorderStyle::Single, 0.5, Some(Rgb(255, 0, 0)), 72.0)),
             NumFormat::LowerLetter,
             // ODF counts from 0: start value 4 is the fifth.
@@ -122,7 +122,7 @@ fn line_numbering_is_on_unless_it_says_otherwise() {
 #[test]
 fn a_page_layout_without_a_size_is_the_default_pages_size() {
     // LibreOffice's templates often state margins but no page size: it is the default paper's
-    // (the user's region's in WriteWaraq, as LibreOffice uses its own default).
+    // (the user's region's in WordWaraq, as LibreOffice uses its own default).
     let styles = format!(
         r#"<office:document-styles {}><office:automatic-styles><style:page-layout style:name="pm1"><style:page-layout-properties fo:margin-top="1in" fo:margin-bottom="1in" fo:margin-left="1.25in" fo:margin-right="1.25in"/></style:page-layout></office:automatic-styles><office:master-styles><style:master-page style:name="Standard" style:page-layout-name="pm1"/></office:master-styles></office:document-styles>"#,
         crate::text::tests::NS_T
@@ -232,7 +232,7 @@ fn a_page_borders_padding_keeps_the_text_where_it_was() {
         assert!((m - 72.0).abs() < 0.05, "{s:?}");
     }
     assert_eq!(s.page_borders.and_then(|b| b.left).map(|b| (b.width, b.space)), Some((3.0, 24.0)));
-    // waraq-apps/writewaraq#5065: a page border of width 0 (a DOCX one without `w:sz`) is still
+    // waraq-apps/wordwaraq#5065: a page border of width 0 (a DOCX one without `w:sz`) is still
     // drawn, at the thinnest line, rather than lost: ODF has no border that is drawn and still
     // takes no room.
     let thin = waraq_wordmodel::props::Border { width: 0.0, ..edge };

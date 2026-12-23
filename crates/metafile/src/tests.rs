@@ -2061,7 +2061,7 @@ fn end_extent(item: &Item) -> (f32, f32, f32, f32) {
 }
 
 /// Two sub-pictures drawn into halves of the frame, as charts pasted from older Office versions
-/// are stored (slideswaraq#2069): each saves the DC, halves the viewport with SCALEVIEWPORTEXT, sets
+/// are stored (deckwaraq#2069): each saves the DC, halves the viewport with SCALEVIEWPORTEXT, sets
 /// its own 400 x 400 window (the second shifted 400 to the left, so it lands in the right half),
 /// draws a circle and restores the DC. The left circle stays in the left half and the right one
 /// lands in the right half of the 800 x 400 frame.

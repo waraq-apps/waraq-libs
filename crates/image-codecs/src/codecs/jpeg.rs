@@ -1278,7 +1278,7 @@ mod tests {
         assert_eq!(held(&frame(0xC2, 12, &[0x11, 0x11, 0x11], None)), Some(0));
     }
 
-    /// The consumer's own estimate (WriteWaraq's `jpeg_coefficients`), ported as the oracle that
+    /// The consumer's own estimate (WordWaraq's `jpeg_coefficients`), ported as the oracle that
     /// `worst_case_coefficients` must never undercut.
     fn oracle(bytes: &[u8]) -> u64 {
         fn worst(bytes: &[u8]) -> u64 {

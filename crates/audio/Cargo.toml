@@ -90,8 +90,17 @@ peaks = []
 rayon = ["dep:rayon"]
 # Serialize and Deserialize for the shared types.
 serde = ["dep:serde", "waraq-media/serde"]
+# The audio widgets (`waraq_audio::ui`).
+ui = ["dep:waraq-behavior", "dep:waraq-theme", "dep:waraq-ui", "dep:egui"]
+# The stories and the trials (`tests/ui`).
+screen-testing = ["ui", "waraq-ui/testing"]
+suite = ["screen-testing", "waraq-ui/suite"]
 
 [dependencies]
+waraq-behavior = { workspace = true, optional = true }
+waraq-theme = { workspace = true, optional = true }
+waraq-ui = { workspace = true, optional = true }
+egui = { workspace = true, optional = true }
 waraq-media = { workspace = true }
 waraq-xml = { workspace = true, optional = true }
 thiserror = { workspace = true }
@@ -107,6 +116,15 @@ waraq-media-testkit = { workspace = true }
 waraq-media = { workspace = true, features = ["vmd"] }
 proptest = { workspace = true }
 serde_json = { workspace = true }
+waraq-ui = { workspace = true, features = ["suite"] }
+egui = { workspace = true }
+
+# The trials own their `main`, as waraq-timeline's do.
+[[test]]
+name = "ui"
+path = "tests/ui/main.rs"
+harness = false
+required-features = ["suite"]
 
 [[example]]
 name = "info"

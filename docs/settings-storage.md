@@ -97,7 +97,7 @@ files there too.
 | DesignWaraq | `~/.config/designwaraq/prefs.json` + `ui.json`; saves on exit, ignores failures; empty `DESIGNWARAQ_CONFIG_DIR` and `DESIGNWARAQ_NO_PREFS` touch nothing | Import `prefs.json`; keep `ui.json`; gain save-during-use and error reporting; `DESIGNWARAQ_NO_PREFS` → `Location::Memory` |
 | EffectWaraq | `~/.config/effectwaraq/prefs.json`, `shortcuts.json`, `script_settings.json`; atomic | Import all three into sections of one `config.toml` |
 | FilmWaraq | `~/.local/share/filmwaraq/preferences.json`; atomic | Import from the data folder; settings move to the config folder |
-| SheetsWaraq | `~/.config/sheetswaraq/prefs.json` + `ui.json`; saves on exit, ignores failures | Same as DesignWaraq |
+| GridWaraq | `~/.config/gridwaraq/prefs.json` + `ui.json`; saves on exit, ignores failures | Same as DesignWaraq |
 | LightWaraq | global `ui.json`; library `prefs.json`, `presets.json`, `view.json`; atomic, backups, overwrite protection | Global settings via `open`; library settings via `open_at(library_dir)` |
 | VectorWaraq | `~/.config/vectorwaraq/ui.json` with engine preferences inside; atomic, ignores failures | Split engine preferences out into `config.toml`; keep UI state in `ui.json` |
 | Waraq Hub | `~/.local/share/com.waraqapps.waraq-launcher/app.ron` (eframe) | Import from `app.ron`; needs its own tick timer while in the tray |

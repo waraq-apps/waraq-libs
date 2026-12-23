@@ -1,5 +1,5 @@
 //! Right-to-left paragraphs (ODF 1.3 §20.404 `style:writing-mode` on paragraph properties: `rl-tb`
-//! and `rl`), read as WriteWaraq's bidirectional paragraphs and written back.
+//! and `rl`), read as WordWaraq's bidirectional paragraphs and written back.
 
 use crate::text::tests::{NS_T, package};
 use crate::text::{export, import};

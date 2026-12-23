@@ -24,6 +24,7 @@ testing = ["waraq-ui-panels/testing"]
 waraq-ui-panels = { workspace = true }
 waraq-behavior = { workspace = true }
 waraq-keymap = { workspace = true, features = ["egui"] }
+waraq-platform = { workspace = true, features = ["diagnostics"] }
 waraq-theme = { workspace = true }
 waraq-ui-macros = { workspace = true }
 egui = { workspace = true }

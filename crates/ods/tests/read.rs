@@ -1,4 +1,4 @@
-//! ODS packages assembled here, not files from another application. Adapted from SheetsWaraq's
+//! ODS packages assembled here, not files from another application. Adapted from GridWaraq's
 //! `crates/xlsx/src/tests/ods_tests.rs`.
 
 use waraq_ods::testing::{content, package, spreadsheet};

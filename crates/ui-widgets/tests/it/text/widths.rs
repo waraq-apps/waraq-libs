@@ -8,6 +8,31 @@ use waraq_ui::pickers::Select;
 use waraq_ui::testing::{Frames, trial};
 use waraq_ui::text::{NumberField, TextField};
 
+#[trial]
+fn a_growing_text_takes_the_largest_role_that_fits() {
+    use egui::{Rect, pos2, vec2};
+    use waraq_ui::display::Text;
+    use waraq_ui::style::TypeRole;
+    use waraq_ui::testing::Fixture;
+
+    let mut fixture = Fixture::new(|ui| {
+        let show = |ui: &mut egui::Ui, label, rect, grow| {
+            let text = Text::new(label).role(TypeRole::Body).id_salt(label);
+            let text = if grow { text.grow_to(TypeRole::Heading) } else { text };
+            text.show_at(ui, rect);
+        };
+        show(ui, "base", Rect::from_min_size(pos2(0.0, 0.0), vec2(300.0, 100.0)), false);
+        show(ui, "large", Rect::from_min_size(pos2(0.0, 110.0), vec2(300.0, 100.0)), true);
+        show(ui, "short", Rect::from_min_size(pos2(0.0, 220.0), vec2(300.0, 1.0)), true);
+        Text::new("cap").role(TypeRole::Heading).show_at(ui, Rect::from_min_size(pos2(0.0, 230.0), vec2(300.0, 100.0)));
+    });
+    fixture.settle();
+    let height = |name| fixture.texts().iter().find(|text| text.text == name).expect("painted text").rect.height();
+    assert!(height("large") > height("base"), "a larger room permits a larger role");
+    assert!((height("short") - height("base")).abs() < 0.1, "a short room falls back to the original role");
+    assert!(height("large") <= height("cap") + 0.1, "growth stops at the largest role");
+}
+
 /// The widths of a text field, a select and a number field shown at `size` in a wide row.
 fn widths(size: ControlSize) -> [f32; 3] {
     let mut frames = Frames::new();

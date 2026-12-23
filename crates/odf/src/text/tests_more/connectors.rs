@@ -1,5 +1,5 @@
 //! Connectors (ODF 1.3 §10.3.10 `draw:connector`): lines glued to other shapes' glue points
-//! (§9.2.19), read as WriteWaraq connectors glued to the shapes' connection sites, placed between
+//! (§9.2.19), read as WordWaraq connectors glued to the shapes' connection sites, placed between
 //! them, and written back glued.
 
 use crate::text::import;

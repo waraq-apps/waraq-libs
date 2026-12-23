@@ -1,7 +1,7 @@
 //! Stories of the timecode field and the Timecode panel.
 
 use super::TimecodePanelSettings;
-use super::{TimecodeField, TimecodePanel, TimecodeRow, TimecodeRowKind, TimecodeSource, TimecodeText};
+use super::{TimecodeField, TimecodePanel, TimecodeRow, TimecodeRowKind, TimecodeShown, TimecodeSource, TimecodeText};
 use crate::rates::FrameRate;
 use crate::time::Tick;
 use crate::timecode::{TimeDisplay, TimeFormat};
@@ -9,7 +9,8 @@ use egui::Ui;
 use waraq_behavior::Mixed;
 use waraq_ui::contract::{Show as _, Validity};
 use waraq_ui::runtime::env::Message;
-use waraq_ui::testing::{Drive, StoryData, StoryOutput, story};
+use waraq_ui::testing::{Drive, StoryData, StoryOutput, stage_fitting, story};
+use waraq_ui::text::FieldLook;
 
 /// 29.97 frames per second with drop-frame counting.
 fn drop_frame() -> TimeFormat {
@@ -54,6 +55,37 @@ fn timecode_field_long(ui: &mut Ui, data: &mut StoryData) -> StoryOutput {
 fn timecode_field_from_sequence_start(ui: &mut Ui, data: &mut StoryData) -> StoryOutput {
     let start = Tick::from_seconds_f64(3_600.0);
     TimecodeField::new("In point", data.bind("time", start), drop_frame()).min(start).show(ui).edit.into()
+}
+
+#[story(TimecodeField<'static>, covers = [], drive = Drive::Type(TYPED_TIME))]
+fn timecode_field_large_inline(ui: &mut Ui, data: &mut StoryData) -> StoryOutput {
+    TimecodeField::new("Current time", data.bind("time", Tick::from_seconds_f64(3_723.5)), drop_frame())
+        .large()
+        .look(FieldLook::Inline)
+        .show(ui)
+        .edit
+        .into()
+}
+
+#[story(TimecodePanel<'static>, covers = [], drive = Drive::Never)]
+fn timecode_panel_without_captions(ui: &mut Ui, data: &mut StoryData) -> StoryOutput {
+    let mut settings = TimecodePanelSettings::new(vec![TimecodeRow::new(TimecodeRowKind::CurrentTime)]);
+    settings.captions = false;
+    TimecodePanel::new("Timecode", data.bind("settings", settings), TimecodeText::new(|_| "00:01:02:03".to_owned())).show(ui).into()
+}
+
+#[story(TimecodePanel<'static>, covers = [], drive = Drive::Never)]
+fn timecode_panel_with_subject(ui: &mut Ui, data: &mut StoryData) -> StoryOutput {
+    let settings = TimecodePanelSettings::new(vec![TimecodeRow::new(TimecodeRowKind::CurrentTime).source(TimecodeSource::Program)]);
+    TimecodePanel::new("Timecode", data.bind("settings", settings), TimecodeText::new(|_| TimecodeShown::new("00:01:02:03").subject("Sequence")))
+        .show(ui)
+        .into()
+}
+
+#[story(TimecodePanel<'static>, covers = [], drive = Drive::Never)]
+fn timecode_panel_first_row_grows(ui: &mut Ui, data: &mut StoryData) -> StoryOutput {
+    let stage = stage_fitting(ui, |width| width);
+    waraq_ui::testing::layout::in_region(ui, stage, |ui| timecode_panel(ui, data))
 }
 
 #[story(TimecodePanel<'static>, covers = [Default], drive = Drive::Never)]

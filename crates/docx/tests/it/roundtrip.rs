@@ -882,7 +882,7 @@ fn toc_field_wraps_its_entries() {
         let heading_end = xml[..xml.find("Intro").unwrap()].rfind("</w:p>").unwrap();
         assert!(begin > heading_end, "field must start in the first entry, not the heading: {xml}");
 
-        // WriteWaraq reads its own TOC back unchanged.
+        // WordWaraq reads its own TOC back unchanged.
         let r = waraq_docx::read(&bytes).expect("read");
         let ps = paras(&r);
         let expected: Vec<_> = std::iter::once("Contents").chain(entries.iter().map(|(t, _)| *t)).chain(std::iter::once("Body")).collect();
@@ -1546,7 +1546,7 @@ fn rotated_drawing_canvas_round_trips() {
     let mut xml = String::new();
     std::io::Read::read_to_string(&mut zip.by_name("word/document.xml").unwrap(), &mut xml).unwrap();
     assert!(
-        xml.contains(r#"<wpc:extLst><a:ext uri="urn:writewaraq:canvas-xfrm"><a:xfrm rot="1800000" flipH="1"/></a:ext></wpc:extLst></wpc:wpc>"#),
+        xml.contains(r#"<wpc:extLst><a:ext uri="urn:wordwaraq:canvas-xfrm"><a:xfrm rot="1800000" flipH="1"/></a:ext></wpc:extLst></wpc:wpc>"#),
         "{xml}"
     );
     assert_eq!(xml.matches("<wpc:extLst>").count(), 1, "{xml}");

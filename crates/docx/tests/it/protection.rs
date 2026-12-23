@@ -1,7 +1,7 @@
 //! `w:documentProtection` (ECMA-376 §17.15.1.29): Word enforces protection when
 //! `w:enforcement` is missing ([MS-OI29500] §2.1.402 c), so the reader must keep the
 //! restriction — and, on save, its hash — rather than unlocking the document. Synthetic
-//! fixture written for this test (the test carried over from WriteWaraq's reader, which
+//! fixture written for this test (the test carried over from WordWaraq's reader, which
 //! waraq-docx replaced).
 
 use std::io::{Cursor, Write};

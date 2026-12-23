@@ -1,15 +1,15 @@
 # waraq-deckwaraq-format
 
-The SlidesWaraq `.slideswaraq` package. A file is a ZIP that holds, in this order:
+The DeckWaraq `.deckwaraq` package. A file is a ZIP that holds, in this order:
 
-- `mimetype`, stored: `application/vnd.waraqapps.slideswaraq+zip`. Files from before the
+- `mimetype`, stored: `application/vnd.waraqapps.deckwaraq+zip`. Files from before the
   SlideWaraq rename carry the legacy type, and `sniff` accepts both.
-- `presentation.json`, deflated: `{"format":"slideswaraq","version":1,"generator":…,"presentation":…}`.
+- `presentation.json`, deflated: `{"format":"deckwaraq","version":1,"generator":…,"presentation":…}`.
   It is compact JSON, and non-finite numbers are written as `0` (`Finite`).
 - `media/<id>` and `chart-parts/<index>` binary members. A member whose content type is already
   compressed (JPEG, PNG, video, MP3/MP4 audio, anything `zip`) is stored, and any other member is deflated.
 
-The presentation is a type parameter: SlidesWaraq owns the model, decides which media and chart
+The presentation is a type parameter: DeckWaraq owns the model, decides which media and chart
 parts become members, and repairs a loaded deck. This crate owns the bytes:
 
 - `write(presentation, generator, members)` writes the package with `waraq-zip`'s deterministic writer.

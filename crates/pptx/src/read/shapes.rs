@@ -781,7 +781,7 @@ fn table(imp: &mut Imp, part: &Part, tbl: &El) -> Table {
         t.rtl = pr.attr_local("rtl").and_then(value::to_bool);
         if let Some(id) = pr.child(Local("tableStyleId")).map(|e| e.deep_text()) {
             // A style the file defines is drawn from its definition (by its GUID).
-            // SlidesWaraq's own styles (written with GUIDs derived from their ids) map back to them.
+            // DeckWaraq's own styles (written with GUIDs derived from their ids) map back to them.
             let up = id.trim().to_ascii_uppercase();
             t.style = if imp.table_style_ids.contains(&up) && !waraq_drawingml::table::styles::is_own_guid(&up) {
                 up

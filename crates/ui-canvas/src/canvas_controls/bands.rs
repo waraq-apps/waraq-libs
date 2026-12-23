@@ -1,4 +1,4 @@
-//! `range_bands` and `rect_around`: the outline and fill of a range selection (SheetsWaraq). Pure screen geometry.
+//! `range_bands` and `rect_around`: the outline and fill of a range selection (GridWaraq). Pure screen geometry.
 
 use egui::{Rect, pos2};
 

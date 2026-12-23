@@ -138,7 +138,7 @@ pub(super) static LANGUAGES: [Language; 14] = [
     },
 ];
 
-/// `lang`'s row in [`LANGUAGES`]; `None` for English and the languages WriteWaraq doesn't proof.
+/// `lang`'s row in [`LANGUAGES`]; `None` for English and the languages WordWaraq doesn't proof.
 pub(super) fn language(lang: ProofLang) -> Option<&'static Language> {
     LANGUAGES.iter().find(|l| l.lang == lang)
 }

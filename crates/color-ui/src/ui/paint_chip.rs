@@ -16,7 +16,7 @@ use waraq_cms::convert::CmykConverter;
 use waraq_keymap::Mods;
 use waraq_theme::Srgba;
 use waraq_ui::buttons::{Button, PopupMark};
-use waraq_ui::choice::{ChoiceWords, Segmented, Swatch, SwatchStyle, paint_ring, ring_band};
+use waraq_ui::choice::{ChoiceWords, Segmented, Swatch, SwatchStyle, paint_ring, paint_ring_edges, ring_band};
 use waraq_ui::contract::{
     Access, Activation, Bind, Common, Component, Cx, DisabledLook, Edit as _, EditResponse, Entry, Meta as _, Outcome, Overlay, OverlayUi,
     Overlays as _, Pages, PaintUi, PartsCx, Pointer as _, PopupKind, Props as _, Remember as _, Role, Show as _, ShowContainer as _, WordSetCx as _,
@@ -28,7 +28,9 @@ use waraq_ui::primitives::textures::CachedTexture;
 use waraq_ui::primitives::{ContentPainterCx, FacePaint, MixedMark, PaintShape, StrokeWidth};
 use waraq_ui::runtime::env::{Env, Label};
 use waraq_ui::runtime::requests::ColorRequest;
-use waraq_ui::style::{ComponentStyle, DataColor, Flags, FocusLook, State, StateMix, StateSet, StyleColor, StyleCx, SurfaceEdge, SurfaceStyle};
+use waraq_ui::style::{
+    ComponentStyle, DataColor, Flags, FocusLook, State, StateMix, StateSet, StyleColor, StyleCx, SurfaceEdge, SurfaceStyle, UiTokens,
+};
 
 use super::popover::compact_picker;
 use super::{PickedColor, ScreenPickGesture, SwatchKey, SwatchPalette, swatch_source};
@@ -336,12 +338,12 @@ pub(crate) struct WellLook {
 /// One paint-well face for `PaintChip` and `SwatchPair`: none, solid, a gradient face or ramp, a pattern or a picture;
 /// a face paints over the checker.
 ///
-/// A ring well shows a solid paint through [`paint_ring`]; any other paint fills the well and the hole inside the band
-/// is filled with the surface the well sits on.
+/// A ring well shows a solid paint through [`paint_ring`]; any other paint fills the well, the hole inside the band
+/// is filled with the surface the well sits on, and the band gets a solid ring's outlines.
 pub(crate) fn paint_well(ui: &mut PaintUi<'_>, cx: &Cx<'_, impl waraq_ui::contract::ContentPainter>, well: Rect, paint: &Paint, style: &WellLook) {
+    let rest = StateSet::new(State::Rest, Flags::empty(), StateMix::new(0.0, 0.0, 0.0));
     if let (true, Paint::Solid(color)) = (style.ring, paint) {
-        let state = StateSet::new(State::Rest, Flags::empty(), StateMix::new(0.0, 0.0, 0.0));
-        paint_ring(&ui.draw(), well, *color, &style.swatch, &state, style.radius);
+        paint_ring(&ui.draw(), well, *color, &style.swatch, &rest, style.radius);
         return;
     }
     let shape = PaintShape::Rect(well, style.radius);
@@ -377,9 +379,17 @@ pub(crate) fn paint_well(ui: &mut PaintUi<'_>, cx: &Cx<'_, impl waraq_ui::contra
         }
     }
     if style.ring {
-        let ground =
-            ui.with_style(cx.resolved.variant, |scope| SurfaceStyle { edge: SurfaceEdge::None, shadow: None, ..scope.surface(cx.env.surface()) });
-        ui.draw().surface_styled(well.shrink(ring_band(well)), &ground);
+        let band = ring_band(well);
+        // The hole's corners are concentric with the well's, as `paint_ring_edges` outlines them.
+        let radius = UiTokens::corner((f32::from(style.radius.nw) - band).max(0.0));
+        let ground = ui.with_style(cx.resolved.variant, |scope| SurfaceStyle {
+            edge: SurfaceEdge::None,
+            shadow: None,
+            radius,
+            ..scope.surface(cx.env.surface())
+        });
+        ui.draw().surface_styled(well.shrink(band), &ground);
+        paint_ring_edges(&ui.draw(), well, None, &style.swatch, &rest, style.radius);
     } else {
         ui.draw().stroke(&shape, StrokeWidth::Thin, style.edge);
     }

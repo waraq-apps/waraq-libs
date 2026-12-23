@@ -38,7 +38,7 @@ waraq-i18n-build = { git = "https://github.com/waraq-apps/waraq-libs", rev = "â€
 ```rust
 fn main() {
     println!("cargo::rerun-if-changed=build.rs");
-    let locales = match waraq_i18n_build::Catalogs::new("writewaraq").write("waraq_i18n.rs") {
+    let locales = match waraq_i18n_build::Catalogs::new("wordwaraq").write("waraq_i18n.rs") {
         Ok(locales) => locales,
         Err(e) => {
             println!("cargo::error={e}");

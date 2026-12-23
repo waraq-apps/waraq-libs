@@ -1467,8 +1467,8 @@ fn run_fmt<'a>(runs: &'a [(String, Fmt)], t: &str) -> &'a Fmt {
 
 #[test]
 fn heading_and_code_runs_take_their_style_formatting_on_import() {
-    // A stylesheet entry without formatting words (WriteWaraq's older files, minimal
-    // stylesheets): WriteWaraq's own heading and code formatting stand in for the style's.
+    // A stylesheet entry without formatting words (WordWaraq's older files, minimal
+    // stylesheets): WordWaraq's own heading and code formatting stand in for the style's.
     let rtf = br"{\rtf1\ansi{\fonttbl{\f0 Times New Roman;}{\f1 Arial;}{\f2 Courier New;}}{\stylesheet{\s0 Normal;}{\s2 heading 2;}{\s9 Code;}}
 \pard\s2\b\fs32 Head\par
 \pard\s2\b\fs26 Small\par
@@ -1546,7 +1546,7 @@ fn code_runs_in_the_files_code_font_have_no_direct_font() {
 fn hostile_sbasedon_chains_are_harmless() {
     let mut chain = String::new();
     // s100 (heading 5) based on s101 … s139, the last one not bold: past the bound, so
-    // heading 5 takes WriteWaraq's bold.
+    // heading 5 takes WordWaraq's bold.
     for i in 100..140 {
         let name = if i == 100 { "heading 5".to_string() } else { format!("x{i}") };
         let b0 = if i == 139 { "\\b0" } else { "" };
@@ -1564,7 +1564,7 @@ fn hostile_sbasedon_chains_are_harmless() {
 \pard\s-2147483648\fs56 title\par}}"
     );
     let runs = text_runs(rtf.as_bytes());
-    // Self-based heading 1: WriteWaraq's values.
+    // Self-based heading 1: WordWaraq's values.
     assert_eq!((run_fmt(&runs, "one").size, run_fmt(&runs, "one").bold), (None, false));
     // A loop between heading 3 and 4: both take heading 3's `\b0`.
     assert!(run_fmt(&runs, "three").bold);
@@ -1613,7 +1613,7 @@ fn a_style_chain_without_a_size_has_rtfs_default_size() {
 
 #[test]
 fn a_code_paragraph_round_trips_without_a_direct_code_font() {
-    // WriteWaraq's Code entry has no `\f` (the code font is on the paragraph): the code font
+    // WordWaraq's Code entry has no `\f` (the code font is on the paragraph): the code font
     // stands in for the style's.
     let mut code = Para { kind: Kind::Code, ..Default::default() };
     code.push_text("let x", &Fmt::default());
@@ -2099,7 +2099,7 @@ fn compound_borders_round_trip() {
     assert_eq!(tops(&back), want);
 }
 
-/// waraq-apps/writewaraq#5764: a DOCX cell border of width 0 (`w:sz="0"`, or no `w:sz`) is a line
+/// waraq-apps/wordwaraq#5764: a DOCX cell border of width 0 (`w:sz="0"`, or no `w:sz`) is a line
 /// Word draws without giving it room. RTF has no such border, so it is written at the thinnest
 /// line rather than dropped.
 #[test]
@@ -2161,14 +2161,14 @@ fn alignment_survives_an_export_import_round_trip() {
     assert!(out.contains("\\qr\\rtlpar"), "{out}");
 }
 
-/// `export` names WriteWaraq as the writer; an app embedding the writer names itself, escaped as
+/// `export` names WordWaraq as the writer; an app embedding the writer names itself, escaped as
 /// a font name is (a `;` would end the group's text early), and a blank name leaves the group out.
 #[test]
 fn the_generator_names_the_writing_application() {
     let doc = waraq_wordmodel::Document::from_text("Hello");
-    assert!(export(&doc).contains(r"{\*\generator WriteWaraq;}"));
+    assert!(export(&doc).contains(r"{\*\generator WordWaraq;}"));
     let pdf = export_with_generator(&doc, "PdfWaraq 1.2");
-    assert!(pdf.contains(r"{\*\generator PdfWaraq 1.2;}") && !pdf.contains("WriteWaraq"), "{pdf}");
+    assert!(pdf.contains(r"{\*\generator PdfWaraq 1.2;}") && !pdf.contains("WordWaraq"), "{pdf}");
     let odd = export_with_generator(&doc, "A;B}\u{1}C\\");
     assert!(odd.contains(r"{\*\generator A\'3bB\}C\\;}"), "{odd}");
     for blank in ["", "  ", "\u{1}"] {

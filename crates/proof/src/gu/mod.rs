@@ -84,7 +84,7 @@ mod tests {
 
     #[test]
     fn dictionary_lookup_accepts_gujarati_file_names() {
-        let dir = std::env::temp_dir().join(format!("writewaraq-gu-aliases-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("wordwaraq-gu-aliases-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         for name in ["gu_IN", "gu-IN", "gu"] {
             std::fs::write(dir.join(format!("{name}.aff")), test_dict::AFF).unwrap();

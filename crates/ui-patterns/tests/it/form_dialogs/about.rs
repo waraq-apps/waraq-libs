@@ -1,7 +1,7 @@
 //! About's Contributors tab (the grab bag of name links and the Table view and its order), the hosted dialog's `tab`
 //! field and the app's own tabs.
 
-use egui::Vec2;
+use egui::{Event, Key, Modifiers, Vec2};
 use serde_json::json;
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -10,7 +10,8 @@ use std::sync::{Arc, LazyLock};
 use waraq_ui::contract::{Bind, Role};
 use waraq_ui::dialog::{DialogHost, StackDialog as _};
 use waraq_ui::patterns::form_dialogs::{
-    AboutAppTab, AboutDialog, AboutInfo, AboutLayout, AboutLicense, AboutLink, AboutTab, AboutWords, Contributor, Credits, HostedAbout, ModelCredit,
+    AboutAppTab, AboutColumn, AboutDialog, AboutInfo, AboutLayout, AboutLicense, AboutLink, AboutTab, AboutWords, Contributor, Credits, HostedAbout,
+    ModelCredit,
 };
 use waraq_ui::runtime::env::Env;
 use waraq_ui::testing::{Fixture, access, trial};
@@ -42,6 +43,26 @@ fn icon_links_leave_room_for_their_visible_labels() {
     assert!(long.width() > short.width(), "the icon link must show its label");
 }
 
+/// Each built-in tab is keyed `about.tab.<name>` by its name in the hosted dialog's `tab` field, so a script opens a
+/// tab by its key; the key names the tab with that title.
+#[trial]
+fn each_built_in_tab_is_keyed_by_its_name_and_opens_by_its_key() {
+    let mut fixture = Fixture::new(move |ui| {
+        let _ = AboutDialog::new(&INFO, &CREDITS).show(ui);
+    });
+    fixture.room(Vec2::new(1400.0, 1000.0)).idle(30);
+    for (key, title) in [("about.tab.about", "About"), ("about.tab.contributors", "Contributors"), ("about.tab.models", "Models")] {
+        let found = fixture.tree().find_key(key);
+        assert_eq!(found.len(), 1, "{key} names one node");
+        let tab = fixture.by_label(title).unwrap_or_else(|| panic!("the {title} tab"));
+        assert_eq!(found[0], tab.node, "{key} names the {title} tab");
+    }
+    assert!(fixture.by_label("@bob").is_none(), "the dialog opens on About");
+    let contributors = fixture.by_label("Contributors").expect("the Contributors tab");
+    fixture.click(&contributors).idle(6);
+    assert!(fixture.by_label("@bob").is_some(), "the Contributors tab shows its grab bag");
+}
+
 #[trial]
 fn a_click_on_a_name_in_the_grab_bag_reports_its_profile() {
     let links = Rc::new(RefCell::new(Vec::new()));
@@ -55,6 +76,7 @@ fn a_click_on_a_name_in_the_grab_bag_reports_its_profile() {
     let bob = fixture.by_label("@bob").expect("the grab bag lists bob");
     fixture.click(&bob).idle(4);
     assert_eq!(links.borrow().as_slice(), ["https://github.com/bob".to_owned()], "one click reports bob's profile");
+    assert!(fixture.opened().is_empty(), "the dialog opens nothing itself: the app opens the link");
     let table = fixture.by_label("Table").expect("the View control offers Table");
     fixture.click(&table).idle(10);
     assert!(!fixture.by_role(Role::TABLE).is_empty(), "Table shows the contributors as a table");
@@ -89,6 +111,53 @@ fn the_listed_about_tab_stands_one_item_to_a_line_and_closes_with_close() {
     assert_eq!(links.borrow().as_slice(), ["https://example.org".to_owned()]);
 }
 
+/// With `open_links` the dialog opens an activated link itself, and still reports it.
+#[trial]
+fn with_open_links_the_dialog_opens_a_link_and_reports_it() {
+    let links = Rc::new(RefCell::new(Vec::new()));
+    let seen = Rc::clone(&links);
+    let mut fixture = Fixture::new(move |ui| {
+        let shown = AboutDialog::new(&INFO, &CREDITS).tab(Bind::given(AboutTab::Contributors)).open_links(true).show(ui);
+        seen.borrow_mut().extend(shown.link);
+    });
+    fixture.room(Vec2::new(1400.0, 1000.0)).idle(30);
+    let bob = fixture.by_label("@bob").expect("the grab bag lists bob");
+    fixture.click(&bob).idle(4);
+    assert!(
+        matches!(fixture.opened(), [waraq_ui::runtime::open::OpenRequest::Url { url, .. }] if url == "https://github.com/bob"),
+        "one click opens bob's profile"
+    );
+    assert_eq!(links.borrow().as_slice(), ["https://github.com/bob".to_owned()], "and reports it");
+}
+
+/// In every layout the version line is selectable text: a press focuses it, and Select All then Copy puts the whole
+/// line on the clipboard, a nightly's build and commit too, so a user can paste it into a report (photowaraq#21460).
+#[trial]
+fn every_about_layout_lets_the_whole_version_line_be_selected_and_copied() {
+    const NIGHTLY: &str = "0.25.0-nightly.20261205 (commit 3f9c2a1e8b7d)";
+    let line = format!("Version {NIGHTLY}");
+    let layouts = [
+        (AboutLayout::Centred, AboutColumn::Centred),
+        (AboutLayout::Listed, AboutColumn::Centred),
+        (AboutLayout::Column, AboutColumn::Centred),
+        (AboutLayout::Column, AboutColumn::Start),
+    ];
+    for (layout, column) in layouts {
+        let info = AboutInfo::new("PhotoWaraq", "An image editor.", NIGHTLY);
+        let mut fixture = Fixture::new(move |ui| {
+            let _ = AboutDialog::new(&info, &CREDITS).layout(layout).column(column).show(ui);
+        });
+        fixture.room(Vec2::new(1400.0, 1000.0)).idle(30);
+        assert!(fixture.texts().iter().any(|painted| painted.text == line), "{layout:?} {column:?}: the whole version line shows");
+        let version = fixture.by_label(line.as_str()).unwrap_or_else(|| panic!("{layout:?} {column:?}: the version line has a node"));
+        assert_eq!(fixture.tree().role_of(version.node), Some(Role::LABEL), "{layout:?} {column:?}: the version line is read-only text");
+        fixture.click(&version).idle(2);
+        fixture.key(Key::A, Modifiers::COMMAND);
+        fixture.frame(vec![Event::Copy]);
+        assert_eq!(fixture.copied(), std::slice::from_ref(&line), "{layout:?} {column:?}: Copy copies the whole version line");
+    }
+}
+
 // In every layout the tab strip stands apart from the first line of the About tab by more than the gap between two
 // lines of one block.
 #[trial]
@@ -111,15 +180,18 @@ fn every_about_layout_sets_its_tabs_apart_from_the_content() {
     }
 }
 
-// The listed layout sets its three blocks apart, as WriteWaraq's About: the gap from the blurb to the first link and
+// The listed layout sets its three blocks apart, as WordWaraq's About: the gap from the blurb to the first link and
 // from the last link to the built-with line is wider than the gap between two lines of one block.
 #[trial]
 fn the_listed_about_sets_its_blocks_apart() {
     let info = AboutInfo::new("PhotoWaraq", "An image editor.", "1.0")
         .links([AboutLink::new("Website", "https://example.org"), AboutLink::new("Source", "https://example.org/source")])
         .built_with("MIT");
+    let links = Rc::new(RefCell::new(Vec::new()));
+    let seen = Rc::clone(&links);
     let mut fixture = Fixture::new(move |ui| {
-        let _ = AboutDialog::new(&info, &CREDITS).layout(AboutLayout::Listed).show(ui);
+        let shown = AboutDialog::new(&info, &CREDITS).layout(AboutLayout::Listed).show(ui);
+        seen.borrow_mut().extend(shown.link);
     });
     fixture.room(Vec2::new(1400.0, 1000.0)).idle(30);
     // The links' own rects (a link's padding is its own) against the painted lines of text around them; the gap
@@ -165,11 +237,11 @@ fn the_centred_about_sets_its_blocks_apart_and_centres_the_button_and_links() {
     assert!(blurb.left() < chat.left() - 10.0, "the blurb still starts at the start edge");
 }
 
-// The column layout, as SlidesWaraq's About: the name, version, each blurb line, the links one to a line and the
+// The column layout, as DeckWaraq's About: the name, version, each blurb line, the links one to a line and the
 // built-with line stand in that order, every one centred in the dialog, and the button is Close.
 #[trial]
 fn the_column_about_centres_every_line_in_order_and_closes_with_close() {
-    let info = AboutInfo::new("SlidesWaraq", "Slides in Rust.\nAn open-source project, not affiliated with anyone.", "1.0")
+    let info = AboutInfo::new("DeckWaraq", "Slides in Rust.\nAn open-source project, not affiliated with anyone.", "1.0")
         .community(AboutLink::new("Chat", "https://chat.example"))
         .links([AboutLink::new("Website", "https://example.org")])
         .built_with("MIT");
@@ -181,7 +253,7 @@ fn the_column_about_centres_every_line_in_order_and_closes_with_close() {
     let painted = |text: &str| fixture.texts().iter().find(|painted| painted.text == text).map(|painted| painted.rect).expect("the text shows");
     let [chat, website] = ["Chat", "Website"].map(|name| fixture.by_label(name).expect("every link shows").rect);
     let lines = [
-        painted("SlidesWaraq"),
+        painted("DeckWaraq"),
         painted("Version 1.0"),
         painted("Slides in Rust."),
         painted("An open-source project, not affiliated with anyone."),
@@ -196,7 +268,7 @@ fn the_column_about_centres_every_line_in_order_and_closes_with_close() {
     }
 }
 
-/// The listed layout is a wide dialog (`LeastWidth::WideDialog`), as WriteWaraq's About: wider than the centred one
+/// The listed layout is a wide dialog (`LeastWidth::WideDialog`), as WordWaraq's About: wider than the centred one
 /// with the same text.
 #[trial]
 fn the_listed_about_is_a_wide_dialog() {
@@ -212,7 +284,7 @@ fn the_listed_about_is_a_wide_dialog() {
     assert!(listed > centred + 200.0, "the listed About is a wide dialog: {listed} against {centred}");
 }
 
-/// The column layout keeps its About tab narrow, as SlidesWaraq's, and opens its credit tables as wide as the listed
+/// The column layout keeps its About tab narrow, as DeckWaraq's, and opens its credit tables as wide as the listed
 /// layout's, so their toolbars and columns show whole.
 #[trial]
 fn the_column_abouts_credit_tabs_are_wider_than_its_about_tab() {
@@ -230,7 +302,36 @@ fn the_column_abouts_credit_tabs_are_wider_than_its_about_tab() {
     }
 }
 
-/// The listed layout's tabs are tab faces, as WriteWaraq's About's strip: each title is set in from its tab's start edge.
+/// The column layout's Contributors tab lays its toolbar and its grab bag across the wide tab from the first frame:
+/// the toolbar stands on one line and the names run over most of the tab, not at a paragraph's line length, and the
+/// first frame's lines are the settled ones. A width learnt a pass late wraps them at the narrow About tab's width.
+#[trial]
+fn the_column_abouts_grab_bag_spans_its_wide_tab_on_the_first_frame() {
+    static MANY: LazyLock<Credits> = LazyLock::new(|| {
+        let people: Vec<Contributor> = (0..60).map(|at| Contributor::new(format!("contributor-{at:02}")).counts(1, 2)).collect();
+        Credits::new(people, Vec::new(), 120)
+    });
+    let mut fixture = Fixture::new(|ui| {
+        let _ = AboutDialog::new(&INFO, &MANY).layout(AboutLayout::Column).tab(Bind::given(AboutTab::Contributors)).show(ui);
+    });
+    let lines = |fixture: &Fixture| {
+        let dialog = fixture.by_role(Role::DIALOG).first().expect("the dialog shows").rect;
+        let names = fixture.by_role(Role::LINK);
+        let right = names.iter().map(|name| name.rect.right()).fold(f32::MIN, f32::max);
+        let tops: Vec<i32> = names.iter().map(|name| name.rect.top().round() as i32).collect();
+        let (show, view) = (fixture.by_label("Username").expect("the Show control").rect, fixture.by_label("Table").expect("the View control").rect);
+        (dialog, right, tops, show, view)
+    };
+    fixture.room(Vec2::new(1400.0, 1000.0)).idle(1);
+    let (dialog, right, first, show, view) = lines(&fixture);
+    assert!(view.top() < show.bottom() && show.top() < view.bottom(), "the toolbar stands on one line: {show:?} and {view:?}");
+    assert!(right - dialog.left() > dialog.width() * 0.75, "the names run across the tab: to {right} in {dialog:?}");
+    fixture.idle(30);
+    let (_, _, settled, _, _) = lines(&fixture);
+    assert_eq!(first, settled, "the first frame's lines are the settled ones");
+}
+
+/// The listed layout's tabs are tab faces, as WordWaraq's About's strip: each title is set in from its tab's start edge.
 /// The centred layout's are their text alone, starting at the tab's edge.
 #[trial]
 fn the_listed_about_shows_tab_faces() {

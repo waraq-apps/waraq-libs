@@ -276,7 +276,7 @@ mod tests {
         assert!(color_chunks(b"not png").is_none());
     }
 
-    /// WriteWaraq's `png_chunks` (crates/geom/src/picture.rs) as the differential oracle.
+    /// WordWaraq's `png_chunks` (crates/geom/src/picture.rs) as the differential oracle.
     fn oracle(bytes: &[u8]) -> Option<(u32, u32, u64, bool)> {
         let be = |at: usize| bytes.get(at..at.checked_add(4)?).and_then(|b| <[u8; 4]>::try_from(b).ok()).map(u32::from_be_bytes);
         if bytes.get(12..16) != Some(b"IHDR".as_slice()) {

@@ -275,7 +275,7 @@ impl ListMarker {
     }
 
     /// The number `n` (already counted from `start`) with its punctuation: "3.", "iv)", "(c)".
-    // slideswaraq: crates/ui-egui/src/panels/notes.rs:79 (`slideswaraq_text::autonum(scheme, n)`).
+    // deckwaraq: crates/ui-egui/src/panels/notes.rs:79 (`deckwaraq_text::autonum(scheme, n)`).
     pub fn number_text(style: NumberStyle, punctuation: NumberPunctuation, n: u32) -> String {
         let number = style.format(n);
         match punctuation {
@@ -311,7 +311,7 @@ impl ListParagraph {
 /// counts on from the last number at its level and restarts after a paragraph at the same or a
 /// lower (outer) level that isn't numbered; a deeper paragraph doesn't interrupt it. Empty
 /// paragraphs get `None` and don't count. A number starts at its marker's `start`.
-// slideswaraq: crates/ui-egui/src/panels/notes.rs:62 `bullets` (the per-level counters and their
+// deckwaraq: crates/ui-egui/src/panels/notes.rs:62 `bullets` (the per-level counters and their
 // reset rule).
 pub fn markers(paragraphs: &[ListParagraph]) -> Vec<Option<String>> {
     // Levels [0, 1, 0] count [1, 1, 2]; an unnumbered outer paragraph also resets deeper counts.
@@ -419,7 +419,7 @@ fn chinese_num(n: u32) -> String {
 /// start edge: `margin` (or [`LEVEL_INDENT`] × level when the paragraph has none) for the other
 /// lines, `margin + indent` for the first. A negative `indent` is a hanging indent: the marker
 /// sits in it and the text of every line lines up.
-// slideswaraq: crates/ui-egui/src/panels/notes.rs:54 `indents`.
+// deckwaraq: crates/ui-egui/src/panels/notes.rs:54 `indents`.
 pub fn line_starts(level: u8, margin: Option<f64>, indent: Option<f64>) -> (f64, f64) {
     let margin = margin.unwrap_or(LEVEL_INDENT * f64::from(level.min(MAX_LEVEL)));
     (margin + indent.unwrap_or(0.0), margin)

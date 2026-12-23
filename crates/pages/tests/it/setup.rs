@@ -128,7 +128,7 @@ fn the_grid_counts_follow_the_grid_kind_and_a_refused_ok_shows_its_reason() {
     assert!(fixture.by_label(reason).is_none(), "changing a value clears the refusal");
 }
 
-/// Page Setup lays its rows out two to a line, as WriteWaraq's dialog did: Top beside Bottom, Left beside Right, Width
+/// Page Setup lays its rows out two to a line, as WordWaraq's dialog did: Top beside Bottom, Left beside Right, Width
 /// beside Height, Portrait beside Landscape, the grid kinds side by side (Text snaps to characters on a second line, at
 /// the dialog's wrap width) and the two grid counts on one line, and the section direction on the counts' section.
 /// Mirror margins stands at its section's start, as the Headers and footers check boxes do, not in the field column.

@@ -46,6 +46,7 @@ name = "VectorscopePlot"
 old = "waraq_imaging::ui::scopes::VectorscopePlot"
 new = "waraq_imaging::ui::scopes::VectorscopePlot"
 status = "same"
+note = "The gain prop controls cloud ink; VectorscopeFrame carries ScopeTarget entries through targets."
 
 [[type]]
 name = "BlendKeys"

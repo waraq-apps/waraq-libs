@@ -247,7 +247,7 @@ fn custom_styles(blocks: &mut [FBlock], styles: &Styles, odt: Vec<String>) -> (V
             odt.push(n);
             defs.push(def);
         }
-        // A custom style, or an index style WriteWaraq has under its own id (TOC 1…).
+        // A custom style, or an index style WordWaraq has under its own id (TOC 1…).
         if (odt.contains(&name) || super::writer::generating_style(&name).is_some())
             && let Some(x) = p.extra.as_mut()
         {
@@ -258,7 +258,7 @@ fn custom_styles(blocks: &mut [FBlock], styles: &Styles, odt: Vec<String>) -> (V
 }
 
 /// Add the custom styles `named` (ODF names `odt`, parents first) to the document: each with its
-/// name, the style it is based on and its own formatting. A style WriteWaraq has under the same id
+/// name, the style it is based on and its own formatting. A style WordWaraq has under the same id
 /// takes the file's definition.
 fn add_custom_styles(doc: &mut Document, named: &[super::styles::NamedStyle], odt: &[String], tabs_from_indent: bool) {
     use super::styles::{Parent, style_id};
@@ -338,7 +338,7 @@ fn turned_off(mut chr: waraq_wordmodel::props::CharProps, off: [bool; 4]) -> war
 }
 
 /// Give the document's style for paragraph kind `kind` the look the file gives its own: its text
-/// formatting, spacing, alignment and keep with next replace WriteWaraq's (a heading the file
+/// formatting, spacing, alignment and keep with next replace WordWaraq's (a heading the file
 /// leaves black isn't blue). Its outline level and other settings stay.
 fn apply_look(doc: &mut Document, kind: model::Kind, look: &super::styles::ParaLook) {
     let id = match kind {
@@ -462,7 +462,7 @@ fn each_body_para(blocks: &mut [Arc<waraq_wordmodel::Block>], depth: usize, f: &
 /// and complex size it states (as bits).
 type SizeSource<'a> = (Option<&'a str>, Option<&'a str>, Option<u32>, Option<u32>);
 
-/// A complex-script size the same as the text's (what WriteWaraq writes for every script) is no size
+/// A complex-script size the same as the text's (what WordWaraq writes for every script) is no size
 /// of its own: a later change of size takes it along. The default's and the styles' go together,
 /// unless a run's complex size would change: a size stated alone, or another complex size between
 /// them, shows what's above it, so they stay as the file says. A run's goes where its stays the same.
@@ -819,7 +819,7 @@ struct Parsed {
     custom: Vec<waraq_wordmodel::CustomProp>,
     /// The bibliography sources the citations carry.
     sources: Vec<waraq_wordmodel::Source>,
-    /// The package's parts WriteWaraq doesn't read itself (macros…), kept for the next save.
+    /// The package's parts WordWaraq doesn't read itself (macros…), kept for the next save.
     kept: super::parts::Kept,
     /// Hidden form controls, kept for the next save.
     hidden_controls: Vec<String>,
@@ -827,7 +827,7 @@ struct Parsed {
     page_image: Option<(Vec<u8>, &'static str, Option<String>)>,
 }
 
-/// Hyphenation is a paragraph's in ODF (`fo:hyphenate`) and the document's in WriteWaraq (as in
+/// Hyphenation is a paragraph's in ODF (`fo:hyphenate`) and the document's in WordWaraq (as in
 /// Word): when any paragraph of `blocks` hyphenates (its `suppress_hyphens` read as
 /// `Some(false)`), the document does, and every other paragraph opts out; otherwise nothing is
 /// marked. Whether the document hyphenates.
@@ -848,7 +848,7 @@ fn hyphenation(blocks: &mut [FBlock]) -> bool {
 /// The content of a package that has none: an empty text.
 const EMPTY_CONTENT: &str = r#"<office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0"><office:body><office:text><text:p/></office:text></office:body></office:document-content>"#;
 
-/// The page size of a page layout that states none: WriteWaraq's default page's.
+/// The page size of a page layout that states none: WordWaraq's default page's.
 fn default_paper() -> (f32, f32) {
     let d = SectionProps::default();
     (d.page_w, d.page_h)
@@ -1105,7 +1105,7 @@ pub fn import_on(bytes: &[u8], page: &SectionProps) -> Result<Document, String> 
     Arc::make_mut(&mut doc.styles).default_chr.kern = kern.then_some(1.0);
     Arc::make_mut(&mut doc.styles).default_chr.overlay(&scripts);
     // The file's own, or none when it states none (each application then uses its own default):
-    // not the English of WriteWaraq's new documents.
+    // not the English of WordWaraq's new documents.
     Arc::make_mut(&mut doc.styles).default_chr.lang = default_lang;
     if let Some(t) = default_tab {
         doc.settings.default_tab = t;
@@ -1195,7 +1195,7 @@ pub(super) struct Pages {
     pub(super) doc: PageDoc,
 }
 
-/// Page settings that are the document's in WriteWaraq (and Word): the page colour (the first
+/// Page settings that are the document's in WordWaraq (and Word): the page colour (the first
 /// page style's background), footnote and endnote numbering (`text:notes-configuration`).
 #[derive(Clone, Default)]
 pub(super) struct PageDoc {
@@ -1367,7 +1367,7 @@ fn read_pages(xml: &[u8], paper: (f32, f32)) -> Pages {
                 }
             }
             // A page background picture (§17.3, in `style:page-layout-properties`): §20.249
-            // `style:repeat` (repeat is the default) as WriteWaraq's tile, stretch, or centre.
+            // `style:repeat` (repeat is the default) as WordWaraq's tile, stretch, or centre.
             // Preserved as a fallback when modern `draw:fill="bitmap"` is missing or non-image.
             "background-image" if q.starts_with("style:") => {
                 if let Some(l) = cur.as_ref().and_then(|n| layouts.get_mut(n)) {
@@ -1564,7 +1564,7 @@ fn apply_layout(a: &Attrs, sec: &mut SectionProps) {
             // Any distance on the page (Word's 31 pt limit is for its own measure, from the edge).
             .then(|| waraq_wordmodel::props::Border { space: pad.map_or(0.0, |p| p.clamp(0.0, 1584.0)), ..b })
     };
-    // ODF's border is at the margin, the text inside its padding; WriteWaraq measures the border
+    // ODF's border is at the margin, the text inside its padding; WordWaraq measures the border
     // from the page edge and the text margin from the edge too.
     let limit = sec.page_w.max(sec.page_h);
     let inset = |b: Option<waraq_wordmodel::props::Border>, margin: &mut f32| {

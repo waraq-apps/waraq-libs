@@ -103,13 +103,13 @@ Where the apps disagreed, there are two spellings, not one behaviour:
 
 | Question | Spellings | Which app used which |
 | --- | --- | --- |
-| Is a name matched whole or by local part? | `child("w:p")` / `child(Local("p"))`. Every method that takes a name takes either: `child`, `children`, `path`, `find`, `find_all`, `child_attr`, `child_text`, `child_mut`, `is`, `first_start`. | Whole: WriteWaraq, SheetsWaraq, LightWaraq, AniWaraq. Local: SlidesWaraq, DesignWaraq. |
-| How is an attribute looked up? | `attr` (the exact name). `attr_or_plain("w:val")` (exact, else the unprefixed `val`). `attr_local("id")` (exact, else any prefix; `attr_local("r:id")` is any *prefixed* `id`). | `attr`: SheetsWaraq, DesignWaraq, LightWaraq, AniWaraq. `attr_or_plain`: WriteWaraq. `attr_local`: SlidesWaraq. |
-| Does `text` include descendants? | `text()` is the element's own text and CDATA. `deep_text()` adds every descendant's. | Own: WriteWaraq `text`, SheetsWaraq and LightWaraq `.text`. Deep: SlidesWaraq `text`, DesignWaraq `text_content`, WriteWaraq `deep_text`. |
-| Is a number read exactly? | `attr_u32`, `attr_i32`, `attr_i64`, `attr_f64` read exactly (`value::to_*`). `value::to_i64_lossy`, `to_i32_lossy`, `to_u32_lossy` truncate a fraction and clamp. | Exact: SheetsWaraq, AniWaraq. Lossy: SlidesWaraq. |
+| Is a name matched whole or by local part? | `child("w:p")` / `child(Local("p"))`. Every method that takes a name takes either: `child`, `children`, `path`, `find`, `find_all`, `child_attr`, `child_text`, `child_mut`, `is`, `first_start`. | Whole: WordWaraq, GridWaraq, LightWaraq, AniWaraq. Local: DeckWaraq, DesignWaraq. |
+| How is an attribute looked up? | `attr` (the exact name). `attr_or_plain("w:val")` (exact, else the unprefixed `val`). `attr_local("id")` (exact, else any prefix; `attr_local("r:id")` is any *prefixed* `id`). | `attr`: GridWaraq, DesignWaraq, LightWaraq, AniWaraq. `attr_or_plain`: WordWaraq. `attr_local`: DeckWaraq. |
+| Does `text` include descendants? | `text()` is the element's own text and CDATA. `deep_text()` adds every descendant's. | Own: WordWaraq `text`, GridWaraq and LightWaraq `.text`. Deep: DeckWaraq `text`, DesignWaraq `text_content`, WordWaraq `deep_text`. |
+| Is a number read exactly? | `attr_u32`, `attr_i32`, `attr_i64`, `attr_f64` read exactly (`value::to_*`). `value::to_i64_lossy`, `to_i32_lossy`, `to_u32_lossy` truncate a fraction and clamp. | Exact: GridWaraq, AniWaraq. Lossy: DeckWaraq. |
 
 Booleans (`attr_bool`, `flag`, `value::to_bool`): `1`, `true`, `on`, `t` and `0`, `false`, `off`,
-`f`, trimmed, case-sensitive. That is SheetsWaraq's set; SlidesWaraq's lacks `t`/`f` and IDML only
+`f`, trimmed, case-sensitive. That is GridWaraq's set; DeckWaraq's lacks `t`/`f` and IDML only
 writes `true`/`false`, so both are covered. `attr_f64` is finite values only, as in every app.
 
 `descendants`, `find`, `find_all`, `deep_text`, `node_count` and the writer do not recurse.
@@ -143,13 +143,13 @@ instructions and comments. It does not keep:
 
 ## Migration
 
-### WriteWaraq `crates/docx/src/xml.rs`
+### WordWaraq `crates/docx/src/xml.rs`
 
-| WriteWaraq | waraq-xml |
+| WordWaraq | waraq-xml |
 | --- | --- |
 | `MAX_DEPTH`, `MAX_ELEMENTS`, `MAX_ATTRS` | `Limits`. `max_nodes` counts text nodes too: use twice the element count. |
-| `NAMESPACES`, `OTHER_NAMESPACES`, `STRICT`, `prefix_for` | The tables stay in WriteWaraq, as `Canonical::namespaces`; `Canonical::prefix`. |
-| `element_prefix`, `drawing_prefix` | `Canonical::element`. The rules stay in WriteWaraq. |
+| `NAMESPACES`, `OTHER_NAMESPACES`, `STRICT`, `prefix_for` | The tables stay in WordWaraq, as `Canonical::namespaces`; `Canonical::prefix`. |
+| `element_prefix`, `drawing_prefix` | `Canonical::element`. The rules stay in WordWaraq. |
 | `requirement_prefix` and the `Requires` rewrite | `Canonical::attr_value` with `Scope::uri`. |
 | `parse`, `parse_ns(extra)`, `parse_strict` | `Options::canonical(&c).parse`; extra entries first in the table; `.strict()`. |
 | `Node`, `El { name, attrs, kids }` | `Node`, `El { name, attrs, children }` |
@@ -161,11 +161,11 @@ instructions and comments. It does not keep:
 | `esc` | `esc` for text, `esc_attr` for attribute values |
 | `W::new`, `open`, `empty`, `leaf`, `text`, `raw`, `into_bytes` | `Writer::document`, then the same names |
 | `W::close(name)`, `W::val(name, v)`, `w.s` | `close()`, `empty(name, &[("w:val", v)])`, `as_str()` |
-| `is_rel_attr`, `REL_*`, `DECORATIVE_*`, `body_ns` | Stay in WriteWaraq. |
+| `is_rel_attr`, `REL_*`, `DECORATIVE_*`, `body_ns` | Stay in WordWaraq. |
 
-### SheetsWaraq `crates/xlsx/src/xml.rs`
+### GridWaraq `crates/xlsx/src/xml.rs`
 
-| SheetsWaraq | waraq-xml |
+| GridWaraq | waraq-xml |
 | --- | --- |
 | `MAX_DEPTH`, `MAX_XML_NODES` | `Limits` |
 | `parse` | `Options { unknown_entity: Literal, ..Options::local() }.parse` |
@@ -175,11 +175,11 @@ instructions and comments. It does not keep:
 | `attr`, `attr_u32`, `attr_i64`, `attr_f64`, `attr_bool`, `flag`, `child`, `path` | The same names |
 | `kids(n)`, `child_val(n)` | `children(n)`, `child_attr(n, "val")` |
 | `to_utf8`, `esc`, `push_esc`, `esc_attr` | The same names |
-| `push_u64`, `push_a1`, `num`, `push_num`, `rich_text`, `phonetic_data`, `encode_xstring`, `decode_xstring`, `t_el`, `si_body` | Stay in SheetsWaraq. |
+| `push_u64`, `push_a1`, `num`, `push_num`, `rich_text`, `phonetic_data`, `encode_xstring`, `decode_xstring`, `t_el`, `si_body` | Stay in GridWaraq. |
 
-### SlidesWaraq `crates/pptx/src/xml.rs`
+### DeckWaraq `crates/pptx/src/xml.rs`
 
-| SlidesWaraq | waraq-xml |
+| DeckWaraq | waraq-xml |
 | --- | --- |
 | `MAX_DEPTH`, `MAX_NODES` | `Limits` |
 | `parse(bytes)?.root`, `Doc::ns_decls` | `waraq_xml::parse(bytes)?`, `root.ns_decls()` (prefix and URI) |
@@ -218,7 +218,7 @@ instructions and comments. It does not keep:
 
 | App helper | waraq-xml |
 | --- | --- |
-| WriteWaraq `formats/src/odt/xml.rs`: `events`, `events_at`, `Ev`, `Attrs`, `get`, `local` | `Options::events(utf8)`, `Events::next`, `Events::span`, `Event`. `Event::End` names the start tag. An error is returned, not swallowed. `length` stays. |
+| WordWaraq `formats/src/odt/xml.rs`: `events`, `events_at`, `Ev`, `Attrs`, `get`, `local` | `Options::events(utf8)`, `Events::next`, `Events::span`, `Event`. `Event::End` names the start tag. An error is returned, not swallowed. `length` stays. |
 | AniWaraq `crates/xml`: `parse` | `Options { strict: true, drop_blank_text: true, unknown_entity: Literal, ..Options::default() }.parse` |
 | AniWaraq `parse_mixed`, `TEXT_NODE` | Not needed: text nodes keep their place among the children. |
 | AniWaraq `Element::attr`, `u32`, `child`, `f32`, `list(n)` | `attr`, `attr_u32`, `child`, `attr_f64(n) as f32`, `child(n)` then `elements()` |
@@ -230,10 +230,10 @@ instructions and comments. It does not keep:
 
 ### Behaviour that changes on migration
 
-- **Bytes written.** `esc` no longer escapes quotes in text; WriteWaraq, FilmWaraq, FigWaraq and DesignWaraq's pptx writer escaped `'` and this crate never does (values are double-quoted); DesignWaraq's IDML writer wrote `&#x9;` where this writes `&#9;`, and wrote a literal CR in text where this writes `&#13;`. All read back the same, except the CR, which now survives.
-- **Bytes that are not UTF-8** in text were an error in WriteWaraq, SheetsWaraq and DesignWaraq's lenient readers. Here a lenient read replaces them and a strict read refuses them.
-- **SheetsWaraq** kept an attribute value raw when it held an undefined entity; here the rest of the value is still resolved. It did not normalise line ends in CDATA; here they are.
-- **SlidesWaraq** kept reading after the root element and could fail on what followed; a lenient read here stops.
+- **Bytes written.** `esc` no longer escapes quotes in text; WordWaraq, FilmWaraq, FigWaraq and DesignWaraq's pptx writer escaped `'` and this crate never does (values are double-quoted); DesignWaraq's IDML writer wrote `&#x9;` where this writes `&#9;`, and wrote a literal CR in text where this writes `&#13;`. All read back the same, except the CR, which now survives.
+- **Bytes that are not UTF-8** in text were an error in WordWaraq, GridWaraq and DesignWaraq's lenient readers. Here a lenient read replaces them and a strict read refuses them.
+- **GridWaraq** kept an attribute value raw when it held an undefined entity; here the rest of the value is still resolved. It did not normalise line ends in CDATA; here they are.
+- **DeckWaraq** kept reading after the root element and could fail on what followed; a lenient read here stops.
 - **Node counts** include text, so an element limit becomes about twice the number.
 - **LightWaraq** did not normalise literal tabs and line ends in attribute values to spaces; here they are.
 - **FilmWaraq** rounded a fractional `child_i64`; `value::to_i64_lossy` truncates. Its `child_f64` accepted `NaN` and infinities; `value::to_f64` does not.

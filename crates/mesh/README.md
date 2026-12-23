@@ -6,11 +6,11 @@ a `Scene` into bytes. One Cargo feature per format, all on by default.
 | Feature | Format | Read | Write | Dependency |
 |---|---|---|---|---|
 | `stl` | STL, binary and ASCII | yes | binary and ASCII | none |
-| `obj` | Wavefront OBJ with MTL | yes | OBJ and MTL | none |
+| `obj` | Wavefront OBJ with MTL | yes | OBJ and MTL | `rayon` on native targets (large files are read on several threads) |
 | `ply` | PLY, ASCII and both binary byte orders | yes | no (no app writes PLY) | none |
 | `gltf` | glTF 2.0 (`.gltf`) and GLB | yes | GLB | `serde_json` (a dependency with every feature) |
 | `threemf` | 3MF, core and materials extension | yes | no | `waraq-opc`, `waraq-xml` |
-| `fbx` | FBX 6.x and 7.x, binary and ASCII | yes | no | `miniz_oxide` |
+| `fbx` | FBX 6.x and 7.x, binary and ASCII | yes | no | `zlib-rs`, `waraq-zip`, `rayon` (not on wasm32) |
 | `dae` | COLLADA (`.dae`), scenes, transforms, cameras | yes | no | `waraq-xml` |
 | `abc` | Alembic (`.abc`), Ogawa container | yes | no | none |
 
@@ -208,4 +208,4 @@ No app uses this crate yet.
 | TextureWaraq | `mesh_import/{stl,obj,ply,gltf}.rs`, `obj_text`, the geometry part of `glb_bytes` | readers, `obj::write`, `gltf::write_glb` | `Scene` to `RawMesh` (world space through `instances()`), unwrap, tangents, cameras to orbit cameras, texture baking. GLB clearcoat and sheen extensions are not in the model yet, so `glb_bytes` keeps them until then. Drops `tobj` and `gltf`. |
 | MaterialWaraq | `crates/formats/src/mesh.rs` `obj` and `gltf` | `obj::read`, `gltf::read` with its 4M-triangle `Limits` | Non-finite normal and UV rejection, box UVs, normalising to the unit sphere. Drops `tobj` and `gltf`. |
 | SolidWaraq | `crates/io/src/{obj,ply}.rs`, `read_stl`, `stl_binary`, `stl_ascii`, `gltf_in.rs` parsing, `glb.rs` container | readers, `ply::parse_header`/`Rows` under `ply_complex.rs`, STL writers, `gltf::write_glb` | Millimetre scaling, crease normals, mesh bodies, component plans from the node tree, point-cloud thinning and columns, looks. An OBJ without `o` now gives one mesh with a part per `g`; SolidWaraq splits by part to keep one body per group. Drops `gltf`. |
-| SlidesWaraq | nothing merged; open PRs #1380 and #743 each add a `crates/mesh` | this crate | Rasterising |
+| DeckWaraq | nothing merged; open PRs #1380 and #743 each add a `crates/mesh` | this crate | Rasterising |

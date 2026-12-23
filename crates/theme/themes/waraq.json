@@ -67,7 +67,7 @@
     }
   },
   "apps": {
-    "writewaraq": {
+    "wordwaraq": {
       "shape": {
         "button_radius": 4
       },
@@ -162,7 +162,7 @@
         }
       }
     },
-    "slideswaraq": {
+    "deckwaraq": {
       "controls": "distinct",
       "light": {
         "accent.solid": "#d95a1a",
@@ -201,6 +201,14 @@
         "accent.solid": "#4084c4",
         "accent.text": "#c4d9ed",
         "text.on_accent": "#ffffff"
+      }
+    },
+    "photowaraq": {
+      "light": {
+        "overlay.cursor": "#ffffff"
+      },
+      "dark": {
+        "overlay.cursor": "#ffffff"
       }
     }
   }

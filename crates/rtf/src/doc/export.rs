@@ -881,7 +881,7 @@ fn level_def(ordered: bool, l: usize) -> String {
 }
 
 /// The application [`export`] names in the `\generator` group.
-pub const GENERATOR: &str = "WriteWaraq";
+pub const GENERATOR: &str = "WordWaraq";
 
 /// Longest application name [`export_with_generator`] writes, characters.
 const MAX_GENERATOR: usize = 255;

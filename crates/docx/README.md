@@ -4,7 +4,7 @@ DOCX (ECMA-376 / ISO/IEC 29500 WordprocessingML) read and written, on the `waraq
 document model. Also Word XML Documents (Flat OPC, one `.xml` file holding the whole package)
 and Word 2003 XML, password-protected packages and Restrict Editing password hashes.
 
-It is WriteWaraq's DOCX crate, moved onto the shared crates: `waraq-opc` for the package,
+It is WordWaraq's DOCX crate, moved onto the shared crates: `waraq-opc` for the package,
 `waraq-xml` for parsing, `waraq-offcrypto` for encryption, `waraq-wordmodel` for the model.
 
 ```rust

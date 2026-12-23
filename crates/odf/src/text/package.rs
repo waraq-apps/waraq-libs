@@ -25,10 +25,10 @@ fn columns_xml(c: &Columns) -> String {
 
 /// One master page per entry of `pages` (name, setup), each with its own page layout `pm1`, `pm2`…
 /// (§16.5, §16.9); the first is the default one, "Standard".
-/// The styles WriteWaraq's paragraph kinds are written in (Heading 1–6, Title, Quotations,
+/// The styles WordWaraq's paragraph kinds are written in (Heading 1–6, Title, Quotations,
 /// Preformatted Text), each with the look of the document's own style: font, size, bold,
 /// italic, colour and the rest of its text formatting, spacing, indents, alignment and keep with
-/// next, written out in full so other programs show them as WriteWaraq does.
+/// next, written out in full so other programs show them as WordWaraq does.
 fn kind_styles(doc: &Document, on_outline: &std::collections::BTreeSet<String>) -> String {
     let mut s = String::new();
     let mut kinds: Vec<(String, String, String, Option<u8>, &str)> =
@@ -161,7 +161,7 @@ fn custom_styles(doc: &Document, named: &std::collections::BTreeSet<String>, on_
         }
         // At the width each side is drawn at, as the paragraph's own borders already are by the
         // time the flow model holds them: ODF has no border that is drawn and takes no room
-        // (waraq-apps/writewaraq#5065).
+        // (waraq-apps/wordwaraq#5065).
         attrs.push_str(&super::writer::border_attrs(pp.borders.map(|b| b.as_drawn())));
         if let Some(bg) = pp.shading {
             attrs.push_str(&format!(" fo:background-color=\"#{}\"", bg.hex().to_ascii_lowercase()));
@@ -370,7 +370,7 @@ fn styles_xml(
     part_styles: &str,
     named: &std::collections::BTreeSet<String>,
 ) -> String {
-    // WriteWaraq's page layouts take another prefix next to the file's own (see `super::kept`).
+    // WordWaraq's page layouts take another prefix next to the file's own (see `super::kept`).
     let pm = if doc.kept.of("odt").is_some() { "wcpm" } else { "pm" };
     // The document defaults: Normal's font, spacing and indents, pair kerning and tab interval.
     let body_font = doc.styles.default_chr.font.clone().unwrap_or_else(|| waraq_wordmodel::styles::BODY_FONT.to_string());
@@ -406,7 +406,7 @@ fn styles_xml(
         },
         tab = pt(tab),
         // The document's language, without which each reader uses its own default: Normal's, as
-        // WriteWaraq has it (a Word file's Normal may state another than its defaults).
+        // WordWaraq has it (a Word file's Normal may state another than its defaults).
         lang = doc.styles.resolve_char(None, &Default::default()).lang.as_deref().map(|l| super::writer::lang_attrs(l, "")).unwrap_or_default(),
         scripts = super::writer::script_attrs(&doc.styles.default_chr)
     ));
@@ -416,7 +416,7 @@ fn styles_xml(
     s.push_str(&kind_styles(doc, &on_outline));
     s.push_str(&outline_style(doc));
     s.push_str(&custom_styles(doc, named, &on_outline));
-    // The note text styles, as WriteWaraq's Footnote Text and Endnote Text: 10 pt, no spacing.
+    // The note text styles, as WordWaraq's Footnote Text and Endnote Text: 10 pt, no spacing.
     for (name, class) in [("Footnote", "extra"), ("Endnote", "extra")] {
         s.push_str(&format!(
             "<style:style style:name=\"{name}\" style:family=\"paragraph\" style:parent-style-name=\"Standard\" style:class=\"{class}\"><style:paragraph-properties fo:margin-top=\"0pt\" fo:margin-bottom=\"0pt\" fo:line-height=\"100%\"/><style:text-properties fo:font-size=\"10pt\"/></style:style>"
@@ -622,14 +622,14 @@ const WORD_COMPAT: &[(&str, bool)] = &[
 ];
 
 /// `settings.xml` (ODF 1.3 §3.10) for `doc`: an ODT's own, kept from opening it, or LibreOffice's
-/// switches for Word's layout. Either way tab stops are measured from the margin, as WriteWaraq
+/// switches for Word's layout. Either way tab stops are measured from the margin, as WordWaraq
 /// writes them (LibreOffice's own default measures them from the paragraph's indent).
-/// `settings.xml`: LibreOffice's layout settings for a document laid out as WriteWaraq lays it
+/// `settings.xml`: LibreOffice's layout settings for a document laid out as WordWaraq lays it
 /// out. The set's name, `ooo:configuration-settings`, is a qualified name: without the `ooo`
 /// namespace declared LibreOffice ignores the whole set (observed).
 fn settings_xml(doc: &Document) -> String {
-    // What WriteWaraq's own layout of the document needs LibreOffice to do the same: tab stops
-    // from the margin (as written), and the space between paragraphs as WriteWaraq lays it out
+    // What WordWaraq's own layout of the document needs LibreOffice to do the same: tab stops
+    // from the margin (as written), and the space between paragraphs as WordWaraq lays it out
     // (ODF leaves it open; LibreOffice's `AddParaTableSpacing` false takes the larger of the two).
     let ours = [("TabsRelativeToIndent", model::tabs_from_indent(doc)), ("AddParaTableSpacing", doc.settings.sum_paragraph_spacing)];
     let item = |name: &str, on: bool| format!("<config:config-item config:name=\"{name}\" config:type=\"boolean\">{on}</config:config-item>");
@@ -649,9 +649,9 @@ fn settings_xml(doc: &Document) -> String {
     let mut s = String::from(
         "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<office:document-settings xmlns:office=\"urn:oasis:names:tc:opendocument:xmlns:office:1.0\" xmlns:config=\"urn:oasis:names:tc:opendocument:xmlns:config:1.0\" xmlns:ooo=\"http://openoffice.org/2004/office\" office:version=\"1.3\"><office:settings><config:config-item-set config:name=\"ooo:configuration-settings\">",
     );
-    // LibreOffice's defaults; Word's layout rules for a document WriteWaraq lays out as Word does
+    // LibreOffice's defaults; Word's layout rules for a document WordWaraq lays out as Word does
     // (one opened from ODF is laid out by ODF's rules, `Settings::odf`, as LibreOffice's
-    // defaults have it); and what WriteWaraq's layout of this document needs.
+    // defaults have it); and what WordWaraq's layout of this document needs.
     let mut all: Vec<(&str, bool)> = LO_DEFAULTS.to_vec();
     let word = if doc.settings.odf.is_none() { WORD_COMPAT } else { &[] };
     for (name, on) in word.iter().copied().chain(ours) {
@@ -693,7 +693,7 @@ fn with_setting(own: &str, name: &str, on: bool, item: &str) -> Option<String> {
 
 fn meta_xml(m: &Meta, core: &waraq_wordmodel::CoreProps, props: &[waraq_wordmodel::CustomProp]) -> String {
     let mut s =
-        format!("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<office:document-meta {NS}><office:meta><meta:generator>WriteWaraq</meta:generator>");
+        format!("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<office:document-meta {NS}><office:meta><meta:generator>WordWaraq</meta:generator>");
     if !m.title.is_empty() {
         s.push_str(&format!("<dc:title>{}</dc:title>", x(&m.title)));
     }
@@ -818,12 +818,12 @@ fn conn_kinds(blocks: &[FBlock]) -> super::HashMap<u32, waraq_wordmodel::para::S
     out
 }
 
-/// What WriteWaraq would write for each child of `office:styles` in `doc`, as hashes by its key.
+/// What WordWaraq would write for each child of `office:styles` in `doc`, as hashes by its key.
 pub(super) fn style_prints(doc: &Document) -> std::collections::BTreeMap<String, u64> {
     super::kept::prints(&model_styles(doc))
 }
 
-/// What WriteWaraq would write of `doc`'s style definitions: all of them, used or not.
+/// What WordWaraq would write of `doc`'s style definitions: all of them, used or not.
 fn model_styles(doc: &Document) -> String {
     let ids = |custom: fn(&Document, &str) -> bool| doc.styles.styles.iter().filter(|s| custom(doc, &s.id)).map(|s| s.id.clone()).collect();
     // The first section, as a save writes the document-wide line numbering from it.
@@ -837,7 +837,7 @@ fn model_styles(doc: &Document) -> String {
 /// `styles` with the file's own style definitions except those `doc` has since changed (see
 /// `super::kept`), and the font faces they name added to those kept paragraphs need (`used`).
 /// Changing one style or list leaves the rest of what the file defines alone: its gradients and
-/// fill pictures, the styles WriteWaraq doesn't model, its default style's settings.
+/// fill pictures, the styles WordWaraq doesn't model, its default style's settings.
 fn styles_as_read(doc: &Document, kept: Option<&waraq_wordmodel::kept::KeptXml>, styles: String, used: &mut super::kept::Needed) -> String {
     let Some(k) = kept else { return styles };
     // With the font faces they name (any of the file's, by its names).
@@ -861,7 +861,7 @@ fn common_changes(
 ) -> (std::collections::BTreeSet<String>, std::collections::BTreeMap<String, Option<String>>) {
     let now = model_styles(doc);
     let changed = super::kept::changed(&k.style_prints, &super::kept::prints(&now));
-    // The name WriteWaraq writes a style id under (`My_20_Custom` was read as `MyCustom`).
+    // The name WordWaraq writes a style id under (`My_20_Custom` was read as `MyCustom`).
     let ours = |id: &str| super::writer::odf_name(id);
     let rewritten = super::kept::rewritten_defs(&now, &k.defs, &changed, &k.style_ids, &ours);
     (changed, rewritten)
@@ -897,7 +897,7 @@ fn with_kept_files(
                 continue;
             }
             // The file's definition is written back as read unless the document changed it: then
-            // WriteWaraq's takes its place, or none does. WriteWaraq's own definition takes a
+            // WordWaraq's takes its place, or none does. WordWaraq's own definition takes a
             // drawing definition's place too. Its href is then no longer used.
             let written = !changed.contains(key) && !(super::kept::drawing_def(d) && super::kept::defined(styles, d));
             if !written {
@@ -968,7 +968,7 @@ fn whole_groups(blocks: &[FBlock]) -> std::collections::HashSet<u32> {
     seen.into_iter().filter(|(_, (n, size))| n == size).map(|(id, _)| id).collect()
 }
 
-/// The prefix of WriteWaraq's own automatic style names in a document with paragraphs kept as
+/// The prefix of WordWaraq's own automatic style names in a document with paragraphs kept as
 /// read (theirs keep the names they were read with).
 const KEPT_PREFIX: &str = "wc";
 
@@ -1029,10 +1029,10 @@ fn with_kept_defs(
     (content, styles)
 }
 
-/// `xml` (a part WriteWaraq wrote) with each font it declares that `faces` declare too (the file's
+/// `xml` (a part WordWaraq wrote) with each font it declares that `faces` declare too (the file's
 /// own `style:font-face` elements) as `faces` has it: under that name, or else of that family (a
-/// face named `F1` of the family `Mystery`, which WriteWaraq names by its family), then keeping
-/// WriteWaraq's name for it.
+/// face named `F1` of the family `Mystery`, which WordWaraq names by its family), then keeping
+/// WordWaraq's name for it.
 fn with_file_faces(xml: &mut String, faces: &[&str]) {
     use super::kept::{attr_text, raw_attr};
     let mut named = std::collections::HashMap::new();
@@ -1050,7 +1050,7 @@ fn with_file_faces(xml: &mut String, faces: &[&str]) {
             }
         }
     }
-    // WriteWaraq's own declarations are empty elements.
+    // WordWaraq's own declarations are empty elements.
     let (kids, _) = super::kept::children(xml, "office:font-face-decls", "font");
     let mut out = String::with_capacity(xml.len());
     let mut done = 0;
@@ -1098,7 +1098,7 @@ fn export_as(doc: &Document, mime: &str) -> Result<Vec<u8>, String> {
         model::FlowOpts { tracked: true, fields: true, notes: true, comments: true, lists: true, chars: true, paras: true, boxes: true },
     );
     let accents = doc.settings.theme_colors.get(4..10).map(<[_]>::to_vec).unwrap_or_default();
-    // Paragraphs kept as read name their own automatic styles: WriteWaraq's take another prefix.
+    // Paragraphs kept as read name their own automatic styles: WordWaraq's take another prefix.
     let kept = doc.kept.of("odt");
     let mut w = if kept.is_some() { Writer::with_prefix(KEPT_PREFIX) } else { Writer::default() };
     w.stacking = super::frames::stacking(doc)?;
@@ -1159,7 +1159,7 @@ fn export_as(doc: &Document, mime: &str) -> Result<Vec<u8>, String> {
         if wrapped {
             w.close_ins(&mut body);
             let n = format!("{}{}", w.prefix, w.section_styles.len() + 1);
-            // Whether its columns end balanced, said so every reader does the same: as WriteWaraq
+            // Whether its columns end balanced, said so every reader does the same: as WordWaraq
             // lays it out (balanced when text follows on the page, or when the section says).
             let next_continuous = sections.get(k + 1).is_some_and(|(s, _)| s.start == SectionStart::Continuous);
             let balanced = match sec.balance_columns {
@@ -1205,7 +1205,7 @@ fn export_as(doc: &Document, mime: &str) -> Result<Vec<u8>, String> {
         format!("<text:sequence-decls>{d}</text:sequence-decls>")
     };
     let user_decls = user_field_decls(&doc.custom_props);
-    // The file's own declarations, with WriteWaraq's added to them; its scripts.
+    // The file's own declarations, with WordWaraq's added to them; its scripts.
     let kept_decl = |el: &str, ours: String| super::kept::merge_decls(kept.and_then(|k| k.defs.get(&format!("decls:{el}"))).map(|d| &**d), ours);
     let var_decls = kept_decl("text:variable-decls", var_decls);
     let user_decls = kept_decl("text:user-field-decls", user_decls);
@@ -1276,7 +1276,7 @@ fn export_as(doc: &Document, mime: &str) -> Result<Vec<u8>, String> {
     w.objects.append(&mut hw.objects);
     w.object_dirs.append(&mut hw.object_dirs);
     let meta = meta_xml(&flow.meta, &doc.core, &doc.custom_props);
-    // With the file's properties WriteWaraq doesn't model.
+    // With the file's properties WordWaraq doesn't model.
     let meta = match kept {
         Some(k) => super::kept::with_kept_meta(meta, &k.defs, &k.order),
         None => meta,
@@ -1300,7 +1300,7 @@ fn export_as(doc: &Document, mime: &str) -> Result<Vec<u8>, String> {
             x(dir)
         ));
     }
-    // The parts WriteWaraq doesn't read, as they were, unless one would take a path written here.
+    // The parts WordWaraq doesn't read, as they were, unless one would take a path written here.
     let (kept_files, kept_entries) = super::parts::kept(doc);
     let dirs: Vec<String> =
         w.objects.iter().map(|(d, _, _)| d).chain(w.object_dirs.iter().map(|(d, _)| d)).map(|d| format!("{}/", d.trim_end_matches('/'))).collect();
@@ -1369,11 +1369,11 @@ fn page_look(doc: &Document, sec: &SectionProps) -> String {
 }
 
 /// Page borders `b` as ODF writes them, and the margins (top, bottom, left, right) of the page
-/// they go round: each border at its distance from the edge (WriteWaraq's), which becomes the
+/// they go round: each border at its distance from the edge (WordWaraq's), which becomes the
 /// margin, with the rest of the way to the text as its padding.
 fn page_borders(b: Option<waraq_wordmodel::props::Borders>, margins: [f32; 4]) -> (String, [f32; 4]) {
     // A page border of width 0 (a DOCX one without `w:sz`) is drawn at the thinnest line: ODF has
-    // no border that is drawn and still takes no room (waraq-apps/writewaraq#5065).
+    // no border that is drawn and still takes no room (waraq-apps/wordwaraq#5065).
     let Some(b) = b.map(|b| b.as_drawn()).filter(|b| b.any_visible()) else { return (String::new(), margins) };
     let mut out = margins;
     let mut attrs = String::new();

@@ -2,7 +2,7 @@
 //! `Prompt`.
 
 use super::host::{DialogResult, FieldRefusal, StackDialog};
-use super::prompt::{Prompt, Reply, apply_to_all, buttons};
+use super::prompt::{Prompt, PromptLook, Reply, apply_to_all, buttons};
 use super::stack::{DialogId, DialogStack, dialog_id};
 use super::words::DialogWords;
 use crate::contract::{Bind, NoValue, Outcome};
@@ -53,12 +53,14 @@ impl Outcome for UnsavedChangesOutput {
 ///
 /// Reverting asks Cancel and Revert, Revert in the danger look; Revert answers `CloseAnswer::DontSave`. Cancel has the
 /// focus first, so Space answers Cancel, Escape answers Cancel, and Enter answers nothing whatever has the focus: only a
-/// click, Revert's letter or Space on Revert reverts.
+/// click, Revert's letter or Space on Revert reverts. [`RevertAnswerLook::Accent`] shows Revert accented and focuses no
+/// button first; the keys stay the same.
 ///
-/// The words, the order and the keys are the same on every platform and in every app, and cannot be restyled. The
+/// The buttons' words, order and keys are the same on every platform and in every app, and cannot be restyled. The
 /// buttons stand Don't Save, Cancel, Save from the start edge (Cancel, Revert when reverting) on Windows, macOS and
-/// Linux alike, while other Waraq dialogs follow the platform's order. Only the save failure (`reason`) and the
-/// documents still to ask about (`remaining`) change what it shows.
+/// Linux alike, while other Waraq dialogs follow the platform's order. Only the app's `title` and `message`, the save
+/// failure (`reason`), a blocked Save (`save_blocked`) and the documents still to ask about (`remaining`) change what
+/// it shows.
 ///
 /// The node has the alert-dialog role (`Role::ALERT_DIALOG`), described by the consequence message and any save
 /// failure reason.
@@ -126,6 +128,49 @@ impl UnsavedChangesDialog<'_> {
         Self { question, open: None }
     }
 
+    /// Names the dialog for automation.
+    #[must_use]
+    pub fn automation_key(mut self, key: impl Into<std::sync::Arc<str>>) -> Self {
+        self.question.automation_key = Some(key.into());
+        self
+    }
+
+    /// Replaces the title ("Unsaved changes") with the app's own, as FilmWaraq's "Save Project". The buttons' words,
+    /// order and keys stay the same in every app.
+    #[must_use]
+    pub fn title(mut self, title: impl Into<Label>) -> Self {
+        self.question.title = Some(title.into());
+        self
+    }
+
+    /// Keeps the question's content at least `width` wide in place of its look's least: a question an app keeps at the
+    /// width its old interface gave it (FilmWaraq's Save Project, 360 points across).
+    #[must_use]
+    pub fn box_width(mut self, width: crate::contract::LeastWidth) -> Self {
+        self.question.box_width = Some(width);
+        self
+    }
+
+    /// Replaces the question with the app's own words (the document's name is the app's to put in).
+    #[must_use]
+    pub fn message(mut self, message: impl Into<Label>) -> Self {
+        self.question.message = Some(message.into());
+        self
+    }
+
+    /// Disables Save with `reason` as its tooltip; while blocked no Save answer comes, `set_json_field("choice",
+    /// "save")` refuses it and `json_fields` lists `saveBlocked`.
+    #[must_use]
+    pub fn save_blocked(mut self, reason: Option<Label>) -> Self {
+        self.set_save_blocked(reason);
+        self
+    }
+
+    /// Sets or clears the reason Save is blocked, as [`save_blocked`](Self::save_blocked) does.
+    pub fn set_save_blocked(&mut self, reason: Option<Label>) {
+        self.question.save_blocked = reason;
+    }
+
     /// Shows why the last save failed, in the bad tone under the message.
     #[must_use]
     pub fn reason(mut self, reason: impl Into<String>) -> Self {
@@ -177,6 +222,11 @@ impl HostedUnsavedChangesDialog {
     pub fn set_answer(&mut self, answer: CloseAnswer) {
         self.question.chosen = Some(answer);
     }
+
+    /// Sets or clears the reason Save is blocked, as [`UnsavedChangesDialog::save_blocked`] does.
+    pub fn set_save_blocked(&mut self, reason: Option<Label>) {
+        self.question.save_blocked = reason;
+    }
 }
 
 impl Question {
@@ -191,16 +241,27 @@ impl Question {
         self.remaining > 1 && self.scope != CloseScope::Revert
     }
 
+    /// Whether Save stands blocked, so no Save answer comes.
+    fn blocks(&self, answer: CloseAnswer) -> bool {
+        answer == CloseAnswer::Save && self.save_blocked.is_some()
+    }
+
     /// The answers in the order they are given: what each means and how it is asked, in the same words on every
     /// platform; the footer stands them at their places (`place`). Cmd+D (Ctrl+D off macOS) also answers Don't Save;
     /// Revert, a destructive answer, has no such chord.
-    fn replies(&self, words: &DialogWords, cancel: Label) -> Vec<(CloseAnswer, Reply)> {
+    fn replies(&self, words: &DialogWords, cancel: Label, revert_look: RevertAnswerLook) -> Vec<(CloseAnswer, Reply)> {
+        let revert_role = match revert_look {
+            RevertAnswerLook::Danger => DialogRole::Destructive,
+            RevertAnswerLook::Accent => DialogRole::Accept,
+        };
         self.offered()
             .iter()
             .map(|&answer| {
                 let reply = match answer {
-                    CloseAnswer::Save => Reply::new(words.unsaved_save.clone(), DialogRole::Accept),
-                    CloseAnswer::DontSave if self.scope == CloseScope::Revert => Reply::new(words.unsaved_revert.clone(), DialogRole::Destructive),
+                    CloseAnswer::Save => {
+                        Reply::new(words.unsaved_save.clone(), DialogRole::Accept).enabled(self.save_blocked.is_none(), self.save_blocked.clone())
+                    }
+                    CloseAnswer::DontSave if self.scope == CloseScope::Revert => Reply::new(words.unsaved_revert.clone(), revert_role),
                     CloseAnswer::DontSave => Reply::new(words.unsaved_dont_save.clone(), DialogRole::Alternate).chord(Chord::new(Mods::CMD, Key::D)),
                     CloseAnswer::Cancel => Reply::new(cancel.clone(), DialogRole::Cancel),
                 };
@@ -250,10 +311,24 @@ impl Question {
         let replies = self.replies(&words, common.cancel.clone());
         let answers: Vec<CloseAnswer> = replies.iter().map(|(answer, _)| *answer).collect();
         let replies: Vec<Reply> = replies.into_iter().map(|(_, reply)| reply).collect();
-        let placed = buttons(&env, replies).into_iter().zip(&answers).map(|(button, &answer)| button.fixed_place(self.place(answer)));
-        let mut prompt = Prompt::new(words.unsaved_title.clone(), message).alert().answers(placed);
+        let title = self.title.clone().unwrap_or_else(|| words.unsaved_title.clone());
+        let message = self.message.clone().unwrap_or_else(|| Label::from(message));
+        // Each button stands at its fixed place and is keyed under the prompt's key by its answer (`<key>.save`,
+        // `.dontSave`, `.cancel`).
+        let placed =
+            buttons(&env, replies).into_iter().zip(&answers).map(|(button, &answer)| button.fixed_place(self.place(answer)).key(answer_name(answer)));
+        let mut prompt = Prompt::new(title, message).alert().answers(placed);
         if self.scope == CloseScope::Revert {
             prompt = prompt.no_default();
+            if revert_look == RevertAnswerLook::Accent {
+                prompt = prompt.no_first_focus();
+            }
+        }
+        if let Some(key) = &self.automation_key {
+            prompt = prompt.automation_key(key.clone());
+        }
+        if let Some(width) = self.box_width {
+            prompt = prompt.box_width(width);
         }
         if let Some(note) = &self.note {
             prompt = prompt.note(note.clone());
@@ -268,8 +343,23 @@ impl Question {
         if let Some(open) = open {
             prompt = prompt.opened(open);
         }
-        let shown = prompt.show(ui);
-        let answer = shown.picked.map(|at| UnsavedAnswer { answer: answers[at], apply_to_all: ticked && self.remaining > 1 });
+        // The revert question is no save question: it keeps the prompt look under either.
+        let look = if self.scope == CloseScope::Revert { SaveQuestionLook::Prompt } else { Env::of(ui).get::<SaveQuestionLook>() };
+        if look == SaveQuestionLook::Dialog {
+            // As the app's form dialogs open: no button focused, while Enter still answers Save.
+            prompt = prompt.no_first_focus();
+        }
+        let shown = match look {
+            SaveQuestionLook::Prompt => prompt.show(ui),
+            SaveQuestionLook::Dialog => crate::runtime::env::with_env(
+                ui,
+                |overrides| {
+                    overrides.values.set(PromptLook::Dialog);
+                },
+                |ui| prompt.show(ui),
+            ),
+        };
+        let answer = shown.picked.and_then(|at| answers.get(at)).map(|&answer| UnsavedAnswer { answer, apply_to_all: ticked && self.remaining > 1 });
         UnsavedChangesOutput { response: shown.response, closed: shown.closed, answer }
     }
 }
@@ -281,6 +371,11 @@ impl StackDialog for HostedUnsavedChangesDialog {
         self.question.id
     }
 
+    /// The automation key the app gave the question (`quit`), so the host lists and keeps its result under it.
+    fn key(&self) -> Option<&str> {
+        self.question.automation_key.as_deref()
+    }
+
     fn show(&mut self, ui: &mut Ui, _: &DialogStack) -> Option<DialogResult<UnsavedAnswer>> {
         self.question.present(ui, true, Some(Bind::bound(&mut self.open))).answer.map(DialogResult::Ok)
     }
@@ -290,7 +385,7 @@ impl StackDialog for HostedUnsavedChangesDialog {
     fn confirm(&mut self, _: &Context) -> Option<UnsavedAnswer> {
         let question = &self.question;
         let chosen = question.chosen();
-        question.offered().contains(&chosen).then(|| question.answer(chosen))
+        (question.offered().contains(&chosen) && !question.blocks(chosen)).then(|| question.answer(chosen))
     }
 
     /// `choice` (`save`, `dontSave` or `cancel`), the answer a programmatic OK gives, and `applyToAll` while the
@@ -304,6 +399,9 @@ impl StackDialog for HostedUnsavedChangesDialog {
         if let Some(reason) = &question.reason {
             fields["reason"] = Value::String(reason.clone());
         }
+        if let Some(reason) = &question.save_blocked {
+            fields["saveBlocked"] = Value::String(reason.as_str().to_owned());
+        }
         Some(fields)
     }
 
@@ -312,6 +410,9 @@ impl StackDialog for HostedUnsavedChangesDialog {
             "choice" => {
                 let answer = self.question.offered().iter().copied().find(|answer| value.as_str() == Some(answer_name(*answer)));
                 let Some(answer) = answer else { return Err(FieldRefusal::Rejects(&value).message(field)) };
+                if self.question.blocks(answer) {
+                    return Err(FieldRefusal::Rejects(&value).message(field));
+                }
                 self.set_answer(answer);
             }
             "applyToAll" if self.question.offers_apply_to_all() => match value.as_bool() {

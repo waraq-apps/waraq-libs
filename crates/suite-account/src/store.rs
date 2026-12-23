@@ -34,12 +34,6 @@ use crate::secret::Secret;
 /// The keychain service name every Waraq App uses. One namespace, one place to revoke.
 pub const KEYCHAIN_SERVICE: &str = "com.waraqapps.waraq.suite-account";
 
-/// The service name builds before the rename used, read once so nobody is signed out by the update.
-/// Spelled backwards: the old name must not appear as text in any file or binary.
-fn legacy_service() -> String {
-    std::hint::black_box("tnuocca-etius.qaraw.relletyrots.ia").chars().rev().collect()
-}
-
 /// Reading and writing one token per account handle.
 pub trait TokenStore {
     /// Whether this machine has a keychain this process can use.

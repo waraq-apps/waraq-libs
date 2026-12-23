@@ -285,7 +285,7 @@ fn save_file(conn: &zbus::blocking::Connection, req: &SaveRequest, cancel: &Canc
 /// A filter as the portal takes it: its label and one `*.ext` glob per pattern (the case-insensitive
 /// patterns [`Filter`] gives rfd).
 fn wire(filter: &Filter) -> (String, Vec<(u32, String)>) {
-    (filter.name.clone(), filter.patterns().iter().map(|p| (0u32, format!("*.{p}"))).collect())
+    (filter.name.clone(), filter.patterns().iter().map(|p| (0u32, if p == "*" { p.clone() } else { format!("*.{p}") })).collect())
 }
 
 /// The `SaveFile` options for `req`.
@@ -352,7 +352,7 @@ fn file_uri_path(uri: &str) -> Option<PathBuf> {
 
 /// Whether a Save answer with no file type picked leaves the format open: several types were
 /// offered and the typed name ends with none of their extensions (`tar.gz` whole).
-// pc: apps/writewaraq/src/portal_save.rs:446 is_ambiguous_filter
+// pc: apps/wordwaraq/src/portal_save.rs:446 is_ambiguous_filter
 fn is_ambiguous(filters: &[Filter], path: &Path) -> bool {
     let name = path.file_name().map(|n| n.to_string_lossy()).unwrap_or_default();
     let listed = filters.iter().any(|f| f.extensions.iter().any(|e| ends_with_extension(&name, e)));
@@ -363,7 +363,7 @@ fn is_ambiguous(filters: &[Filter], path: &Path) -> bool {
 /// file type picked (into `req.filters`); the service settles the name from them. A portal that
 /// can't be reached or can't show the dialog answers [`SaveOutcome::UseRfd`]; an answer whose file
 /// type nothing tells answers [`SaveOutcome::Unavailable`], never a guess.
-// pc: apps/photowaraq/src/portal_save.rs:174 save_as, services.rs:244-280; apps/writewaraq/src/portal_save.rs:471 save_as
+// pc: apps/photowaraq/src/portal_save.rs:174 save_as, services.rs:244-280; apps/wordwaraq/src/portal_save.rs:471 save_as
 pub(crate) fn save_as(req: SaveRequest, cancel: &Cancel) -> SaveOutcome {
     let conn = match zbus::blocking::connection::Builder::session().and_then(|b| b.build()) {
         Ok(conn) => conn,

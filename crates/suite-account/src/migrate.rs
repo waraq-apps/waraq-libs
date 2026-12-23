@@ -1,8 +1,8 @@
 //! Taking over a per-application session file.
 //!
 //! An application that signed in before the suite store existed wrote its own session beside its
-//! own settings, naming the file however it liked. SheetsWaraq's was
-//! `%APPDATA%\SheetsWaraq\legacy-session.json`. Upgrading must not sign anybody out. The application
+//! own settings, naming the file however it liked. GridWaraq's was
+//! `%APPDATA%\GridWaraq\legacy-session.json`. Upgrading must not sign anybody out. The application
 //! therefore hands that session to the suite store once and deletes the file. The token then lives
 //! in the keychain and the whole suite can use it.
 //!

@@ -18,7 +18,7 @@ fn failure<T: DeserializeOwned>(src: &[u8]) -> std::result::Result<Manifest<T>, 
 }
 
 /// Parse `presentation.json`. serde_json writes a NaN or infinite number as `null`, which then
-/// fails to read back as a number ("invalid type: null, expected f64"), so SlidesWaraq could save
+/// fails to read back as a number ("invalid type: null, expected f64"), so DeckWaraq could save
 /// a file it couldn't open. Each such `null` is read as 0 instead (the app then brings the
 /// value into range); anything else that doesn't parse is damage.
 ///

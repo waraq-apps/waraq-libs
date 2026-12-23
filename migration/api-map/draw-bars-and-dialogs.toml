@@ -660,6 +660,7 @@ name = "PenMode"
 old = "waraq_draw::ui::pen::PenMode"
 new = "waraq_draw::ui::pen::PenMode"
 status = "same"
+note = "`Corners` draws corner anchors without pulling handles."
 
 [[setter]]
 type = "PathOptionsPopover"

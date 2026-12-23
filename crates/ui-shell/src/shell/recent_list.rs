@@ -36,7 +36,7 @@ pub enum RecentRemove {
     /// On a hovered or selected row, or while the button has focus: a quiet list.
     #[default]
     Revealed,
-    /// On every row, so the list says at a glance that each file can be taken off it: SlidesWaraq's File page.
+    /// On every row, so the list says at a glance that each file can be taken off it: DeckWaraq's File page.
     Always,
 }
 
@@ -50,6 +50,11 @@ pub enum RecentRows {
     /// One line: the icon, the name in the accent ink and the folder after it on the same line in the detail's look.
     /// The row shows no picture, so a list of them stays one control row per file.
     OneLine,
+    /// One line, as `OneLine` but the name in the row's plain text: the icon, the name, then its folder on the same
+    /// line in the detail's look, smaller and dimmer. A [`RecentList`] of them stands under its heading in the heading
+    /// strength with no rule above it, as the rows read as one block with it. The row shows no picture. FilmWaraq's
+    /// Import page.
+    Inline,
 }
 
 /// The recent files as rows, with the commands of a recent file and its context menu. The files arrive in the order
@@ -115,7 +120,7 @@ impl<'a> RecentList<'a> {
     }
 
     /// The heading in the heading strength with no rule above it, as `StartScreen::heading_sections` shows its
-    /// sections: a list that is a page's own section (SlidesWaraq's Open page). By default the heading is a panel
+    /// sections: a list that is a page's own section (DeckWaraq's Open page). By default the heading is a panel
     /// section's, under a rule.
     pub fn heading_sections(mut self) -> Self {
         self.heading_sections = true;
@@ -165,6 +170,8 @@ impl<'a> RecentList<'a> {
     pub fn show(self, ui: &mut Ui) -> StartOutput {
         let RecentList { recent, heading, controls, max_recent, empty, now, thumbnails, picture, remove, rows, icon, heading_sections } = self;
         let env = Env::of(ui);
+        // An inline list stands under a quiet heading, as the line rows read as one block with it.
+        let heading_sections = heading_sections || rows == RecentRows::Inline;
         let words = env.words::<ShellWords>();
         let actions = RefCell::new(Vec::new());
         let page = Page {
@@ -291,11 +298,15 @@ pub(super) fn recent_body(
             .natural_height(true)
             .show_items(ui, &source, &mut |path, _| {
                 let Some(file) = file_of(path) else { return ListRow::new(Label::Empty) };
-                let row = ListRow::new(Label::from(file.name.clone())).detail(folder_of(&file.path)).tooltip(file.path.display().to_string());
+                let row = ListRow::new(Label::from(file.name.clone())).detail(folder_of(&file.path));
                 let row = match page.recent_rows {
                     RecentRows::TwoLines => row,
+                    // The folder follows the name on its line in the detail's look; the one-line rows differ only in
+                    // the name's ink.
                     RecentRows::OneLine => row.ink(RowInk::Accent).detail_after(),
+                    RecentRows::Inline => row.detail_after(),
                 };
+                let row = row.tooltip(file.path.display().to_string());
                 let detail = page.recent_detail(file);
                 let (face, name) =
                     (TrailingFace::Icon(IconSpec::svg(IconId::new("close"))), words.remove_recent.fill(&[("name", file.name.as_str())]));
@@ -312,7 +323,7 @@ pub(super) fn recent_body(
                             paint_thumb(cx, rect, thumbnails, source, &key, page.paper, &icon);
                         })
                     }
-                    _ => row.icon(IconSpec::svg(icon.clone())),
+                    _ => row.icon(IconSpec::svg(file.icon.clone().unwrap_or_else(|| icon.clone()))),
                 }
             });
         // The revealed remove part reports `RowEvent::Trailing`, which `read_events` does not read.

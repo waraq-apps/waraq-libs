@@ -1,4 +1,4 @@
-//! The picture fill editor's words, English by default (PowerPoint's, as SlidesWaraq copies them).
+//! The picture fill editor's words, English by default (PowerPoint's, as DeckWaraq copies them).
 
 waraq_ui::words! {
     /// The words of [`PictureFillEditor`](super::PictureFillEditor).

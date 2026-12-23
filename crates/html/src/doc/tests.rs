@@ -91,7 +91,7 @@ fn borderless_tables_export_without_cell_borders() {
     }
 }
 
-/// waraq-apps/writewaraq#5065: a DOCX bottom border without `w:sz` is width 0, and Word draws it at
+/// waraq-apps/wordwaraq#5065: a DOCX bottom border without `w:sz` is width 0, and Word draws it at
 /// its thinnest line. An empty paragraph carrying one is the horizontal rule HTML has.
 #[test]
 fn a_blank_paragraph_with_a_width_0_bottom_border_is_still_a_rule() {
@@ -588,14 +588,13 @@ fn table_cell_vertical_alignment() {
 }
 
 #[test]
-fn many_formatted_leading_breaks_trim_quickly() {
+fn many_formatted_leading_breaks_are_trimmed() {
     // #3705: a paragraph opening with alternating bold and italic `<br>` was trimmed one
-    // span at a time with `Vec::remove(0)`.
-    let html = format!("<p>{}x</p>", "<b><br></b><i><br></i>".repeat(100_000));
-    let t = std::time::Instant::now();
+    // span at a time with `Vec::remove(0)`. waraq-flow's
+    // `trim_drops_a_long_run_of_blank_spans_in_linear_time` counts the spans `Para::trim_with`
+    // handles; this checks that the HTML paragraph is trimmed to its text.
+    let html = format!("<p>{}x</p>", "<b><br></b><i><br></i>".repeat(1_000));
     let f = parse(&html);
-    // About a second on a loaded machine; trimming one span at a time ran past 6 minutes.
-    assert!(t.elapsed() < std::time::Duration::from_secs(20), "{:?}", t.elapsed());
     let texts: Vec<String> = f.blocks.iter().filter_map(|b| if let FBlock::Para(p) = b { Some(p.text()) } else { None }).collect();
     assert_eq!(texts, ["x"]);
 }

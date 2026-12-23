@@ -1,4 +1,4 @@
-//! Hostile and generated input, from WriteWaraq's cross-format tests (`crates/formats/src/tests.rs`):
+//! Hostile and generated input, from WordWaraq's cross-format tests (`crates/formats/src/tests.rs`):
 //! nesting, column specs and labels are bounded and linear, the export carries no TeX commands
 //! from the document, and text survives a round trip.
 

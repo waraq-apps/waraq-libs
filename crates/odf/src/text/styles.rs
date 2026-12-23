@@ -392,7 +392,7 @@ fn paragraph_spacing(a: &Attrs, sp: &mut Spacing) {
         sp.line = Some(LineSpacing::AtLeast(h.clamp(0.7, MAX_LEN)));
     }
     // Leading (§20.336: extra space between lines, above each line as LibreOffice draws it) has
-    // no WriteWaraq mode: at least a 12 pt line and the leading, which also puts the extra space
+    // no WordWaraq mode: at least a 12 pt line and the leading, which also puts the extra space
     // above the text.
     // LibreOffice also leaves the leading after the last line: space after the paragraph.
     if let Some(l) = len("style:line-spacing").filter(|l| *l >= 0.0) {
@@ -566,7 +566,7 @@ const MAX_STYLE_ID: usize = 64;
 /// The document style id for an ODF style: its name's letters and digits (LibreOffice's
 /// `Text_20_body` is `Textbody`), at most [`MAX_STYLE_ID`] of them.
 pub(super) fn style_id(odt: &str) -> String {
-    // LibreOffice's index styles are WriteWaraq's TOC styles.
+    // LibreOffice's index styles are WordWaraq's TOC styles.
     if let Some((id, _)) = super::writer::generating_style(odt) {
         return id;
     }
@@ -606,7 +606,7 @@ pub(super) fn parse_border(v: &str) -> Option<Border> {
     }
     // ODF follows XSL/CSS here: no line at no width, whatever style it names. Without this a
     // `0pt solid` side would read as a width-0 border, which is a line Word draws
-    // (waraq-apps/writewaraq#5065).
+    // (waraq-apps/wordwaraq#5065).
     if b.width <= 0.0 {
         b.style = BorderStyle::None;
     }
@@ -1017,7 +1017,7 @@ pub(super) struct ListLevel {
     pub(super) start: u32,
 }
 
-/// ODF number format (`style:num-format`, ODF 1.3 §19.500) → WriteWaraq's; an empty format shows
+/// ODF number format (`style:num-format`, ODF 1.3 §19.500) → WordWaraq's; an empty format shows
 /// no number.
 pub(super) fn num_format(f: &str) -> NumFormat {
     match f.trim() {
@@ -1398,7 +1398,7 @@ impl Styles {
     }
 
     /// Whether paragraph style `name`'s named styles state a size. Those that don't leave the size
-    /// to WriteWaraq's style for its kind, so text of any size isn't known to be the style's.
+    /// to WordWaraq's style for its kind, so text of any size isn't known to be the style's.
     pub(super) fn states_size(&self, name: &str) -> bool {
         self.chain(name).iter().any(|(_, s)| !s.auto && (s.fmt.size.is_some() || s.fmt.size_pct.is_some()))
     }
@@ -1614,7 +1614,7 @@ impl Styles {
     pub(super) fn is_named(&self, odt: &str) -> bool {
         let Some(s) = self.map.get(odt).filter(|s| !s.auto && !s.declared_auto && odt != "Standard") else { return false };
         let lower = |n: &str| n.to_ascii_lowercase().replace("_20_", " ");
-        // The kinds' styles, and the note text styles (WriteWaraq's Footnote Text and Endnote
+        // The kinds' styles, and the note text styles (WordWaraq's Footnote Text and Endnote
         // Text stand for them), are no custom styles.
         let special = |n: &str| kind_named(n).is_some() || matches!(n, "footnote" | "endnote");
         !(special(&lower(odt)) || s.display.as_deref().is_some_and(|d| special(&lower(d))))
@@ -1730,7 +1730,7 @@ impl Styles {
         // the paragraph's own.
         let named_at = chain.iter().take(kind_at).position(|(n, _)| self.is_named(n));
         let named = named_at.and_then(|i| chain.get(i)).map(|(n, _)| n.to_string()).or_else(|| {
-            // An index style the file names but doesn't define (WriteWaraq has its own).
+            // An index style the file names but doesn't define (WordWaraq has its own).
             let undefined = chain.last().map_or(Some(name), |(_, s)| s.parent.as_deref());
             undefined.filter(|n| super::writer::generating_style(n).is_some()).map(String::from)
         });

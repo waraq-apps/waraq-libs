@@ -1,6 +1,6 @@
 //! Geometry of polygons, polylines, paths and regular polygons (ODF 1.3 §10.3.4–10.3.7, §19.1xx
 //! `draw:points`, `svg:d`, `svg:viewBox`): their points, in their view box's coordinates, into
-//! a WriteWaraq freeform (straight segments: curves and arcs are followed by short steps).
+//! a WordWaraq freeform (straight segments: curves and arcs are followed by short steps).
 
 use waraq_wordmodel::freeform::{FreePath, Freeform, MAX_PATHS, MAX_POINTS};
 

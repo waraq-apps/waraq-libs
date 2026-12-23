@@ -1,7 +1,7 @@
 //! Rich Text Format, read into and written from the word model (`waraq_wordmodel::Document`)
 //! through the text formats' flow (`waraq_flow`). Feature `doc`.
 //!
-//! WriteWaraq's RTF reader and writer.
+//! WordWaraq's RTF reader and writer.
 //!
 //! Export: font and colour tables, a small stylesheet (headings with outline levels, Title,
 //! Quote, Code), list tables (`\listtable` / `\listoverridetable` with `\listtext` labels for

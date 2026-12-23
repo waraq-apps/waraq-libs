@@ -5,7 +5,7 @@
 //! list styles, data styles and font faces. They are kept as read, by name: `auto:` for
 //! `content.xml`'s automatic styles, `common:` for `styles.xml`'s common styles, `font:` for
 //! font faces. On save, the ones a written paragraph needs (and what they need in turn) go back
-//! in; WriteWaraq's own automatic styles take another prefix, so names can't meet.
+//! in; WordWaraq's own automatic styles take another prefix, so names can't meet.
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::sync::Arc;
@@ -57,7 +57,7 @@ pub(super) fn defs(xml: &[u8], content: bool) -> Vec<(String, Arc<str>)> {
                     }
                 }
             }
-            // A reference mark (§6.6.2), which `text:reference-ref` names: WriteWaraq reads it as a
+            // A reference mark (§6.6.2), which `text:reference-ref` names: WordWaraq reads it as a
             // bookmark, and writes it as both.
             if content
                 && matches!(q.as_str(), "text:reference-mark" | "text:reference-mark-start")
@@ -191,7 +191,7 @@ fn space(q: &str, family: &str) -> String {
     }
 }
 
-/// Whether `xml` (a part WriteWaraq wrote) already defines what `def` (a kept definition) does:
+/// Whether `xml` (a part WordWaraq wrote) already defines what `def` (a kept definition) does:
 /// an element of its kind by its name (a list style and a paragraph style may share one).
 pub(super) fn defined(xml: &str, def: &str) -> bool {
     let head = def.split('>').next().unwrap_or("");
@@ -227,7 +227,7 @@ pub(super) fn raw_attr<'a>(tag: &'a str, name: &str) -> Option<&'a str> {
     }
 }
 
-/// The children of `container` (a child of the root) in `xml` (a part WriteWaraq wrote): each
+/// The children of `container` (a child of the root) in `xml` (a part WordWaraq wrote): each
 /// one's key in `group` (as [`defs`] gives it) and its markup's byte range; and the range of
 /// the container's content (`None` when there is no such container).
 pub(super) fn children(xml: &str, container: &str, group: &str) -> (Vec<(String, (usize, usize))>, Option<(usize, usize)>) {
@@ -268,9 +268,9 @@ pub(super) fn children(xml: &str, container: &str, group: &str) -> (Vec<(String,
     (out, content)
 }
 
-/// `xml` (a part WriteWaraq wrote) with `container`'s children as read: the file's (those of
-/// `group` in `defs`, in `order`; `pick` may choose WriteWaraq's instead, or neither), then
-/// WriteWaraq's own the file had none of by that key (as `fresh` gives them, by key and markup).
+/// `xml` (a part WordWaraq wrote) with `container`'s children as read: the file's (those of
+/// `group` in `defs`, in `order`; `pick` may choose WordWaraq's instead, or neither), then
+/// WordWaraq's own the file had none of by that key (as `fresh` gives them, by key and markup).
 fn with_as_read(
     xml: &str,
     container: &str,
@@ -303,19 +303,19 @@ fn with_as_read(
     format!("{head}{body}{tail}")
 }
 
-/// Whether a definition (its markup) is a dash, gradient, marker or fill picture: WriteWaraq's
+/// Whether a definition (its markup) is a dash, gradient, marker or fill picture: WordWaraq's
 /// where both have one by that name, as the drawings it writes from the model name theirs. A
 /// graphic style (the `Graphics` and `Frame` styles drawings derive from) is the file's: its
 /// drawings written as read derive from it, and those written from the model derived from it
-/// when read (what WriteWaraq models of it is in theirs).
+/// when read (what WordWaraq models of it is in theirs).
 pub(super) fn drawing_def(xml: &str) -> bool {
     xml.split('>').next().unwrap_or("").starts_with("<draw:")
 }
 
-/// `styles` (a `styles.xml` WriteWaraq wrote) with its `office:styles` as read: every kept
-/// child of the file's, then WriteWaraq's own children the file had no such of. A drawing's
-/// definition both have stays WriteWaraq's (see [`drawing_def`]), as does one in `changed`, which
-/// the document has changed since it was read. One in `changed` that WriteWaraq no longer writes
+/// `styles` (a `styles.xml` WordWaraq wrote) with its `office:styles` as read: every kept
+/// child of the file's, then WordWaraq's own children the file had no such of. A drawing's
+/// definition both have stays WordWaraq's (see [`drawing_def`]), as does one in `changed`, which
+/// the document has changed since it was read. One in `changed` that WordWaraq no longer writes
 /// (a deleted style) goes.
 pub(super) fn with_common_as_read(
     styles: &str,
@@ -329,11 +329,11 @@ pub(super) fn with_common_as_read(
         _ if rewritten.contains_key(k) => rewritten.get(k).cloned().flatten(),
         Some(o) if drawing_def(o) || changed.contains(k) => Some(o.to_string()),
         None if changed.contains(k) => None,
-        // (The default graphic style is the file's: WriteWaraq's drawings say what they need.)
+        // (The default graphic style is the file's: WordWaraq's drawings say what they need.)
         _ => Some(d.to_string()),
     };
-    // A style of WriteWaraq's own derives from (or is followed by) the file's style a style was
-    // read from, under the file's name ([`file_names`]): not WriteWaraq's copy of it, nor an
+    // A style of WordWaraq's own derives from (or is followed by) the file's style a style was
+    // read from, under the file's name ([`file_names`]): not WordWaraq's copy of it, nor an
     // unread namesake.
     let fresh = |k: &str, d: &str| {
         let family = if k.ends_with("|text") { "|text" } else { "" };
@@ -342,14 +342,14 @@ pub(super) fn with_common_as_read(
     with_as_read(styles, "office:styles", "common", defs, order, &pick, &fresh)
 }
 
-/// What becomes of the file's styles (`defs`) that `changed` touches, by their keys: WriteWaraq's
+/// What becomes of the file's styles (`defs`) that `changed` touches, by their keys: WordWaraq's
 /// definition from `now` (all it would write) under the file's names, its parent and next style
 /// included, or `None` for a style it no longer has. `ids` gives the style id the import read a
-/// file's style into ([`KeptXml::style_ids`]), `ours` the name WriteWaraq writes an id under:
-/// paragraphs written as read name the file's. A style the import didn't read is WriteWaraq's only
-/// under its own name, so another of the file's styles WriteWaraq would have under the same id
+/// file's style into ([`KeptXml::style_ids`]), `ours` the name WordWaraq writes an id under:
+/// paragraphs written as read name the file's. A style the import didn't read is WordWaraq's only
+/// under its own name, so another of the file's styles WordWaraq would have under the same id
 /// (`Base_20_Style` beside `BaseStyle`) is left alone, as is one the import didn't read named as
-/// WriteWaraq names one it did (`MyCustom` beside `My_20_Custom`).
+/// WordWaraq names one it did (`MyCustom` beside `My_20_Custom`).
 ///
 /// [`KeptXml::style_ids`]: waraq_wordmodel::kept::KeptXml::style_ids
 pub(super) fn rewritten_defs(
@@ -369,7 +369,7 @@ pub(super) fn rewritten_defs(
             None => (!rest.contains('|')).then(|| (rest.to_string(), "")),
         }
     };
-    // Each of the file's styles, its family and the name WriteWaraq writes it under; and by that
+    // Each of the file's styles, its family and the name WordWaraq writes it under; and by that
     // name and family, the file's name (the first the import read into it).
     let mut styles_of: Vec<(&String, String, &str, String)> = Vec::new();
     let mut theirs: HashMap<(&str, String), String> = HashMap::new();
@@ -387,7 +387,7 @@ pub(super) fn rewritten_defs(
         };
         styles_of.push((key, name, family, mine));
     }
-    // The names WriteWaraq writes the styles the import read under, by family: one of the file's
+    // The names WordWaraq writes the styles the import read under, by family: one of the file's
     // styles the import didn't read but named so (`MyCustom` beside `My_20_Custom`) isn't theirs.
     let read: HashSet<(&str, &str)> =
         styles_of.iter().filter(|(key, ..)| ids.contains_key(*key)).map(|(_, _, family, mine)| (*family, mine.as_str())).collect();
@@ -408,7 +408,7 @@ pub(super) fn rewritten_defs(
         // Rewritten even under its own name: its parent or next style may have another.
         let def = kids.get(&mine).and_then(|(a, b)| now.get(*a..*b)).map(|d| {
             renamed(d, &|attr, v| match attr {
-                // Two of the file's names can be one of WriteWaraq's: a style keeps its own.
+                // Two of the file's names can be one of WordWaraq's: a style keeps its own.
                 "style:name" => Some(name.clone()),
                 _ => theirs.get(&(family, v.to_string())).cloned(),
             })
@@ -418,7 +418,7 @@ pub(super) fn rewritten_defs(
     out
 }
 
-/// The file's names for the styles the import read under another name than WriteWaraq writes them
+/// The file's names for the styles the import read under another name than WordWaraq writes them
 /// under (`ours`): by that name with its family's key suffix (`BaseStyle`, `BaseStyle|text`),
 /// unescaped, the first the import read into it where several were.
 pub(super) fn file_names(ids: &BTreeMap<String, String>, ours: &dyn Fn(&str) -> String) -> std::collections::HashMap<String, String> {
@@ -434,7 +434,7 @@ pub(super) fn file_names(ids: &BTreeMap<String, String>, ours: &dyn Fn(&str) -> 
     out
 }
 
-/// The file's names for the styles the import read whose name as WriteWaraq writes them (`ours`)
+/// The file's names for the styles the import read whose name as WordWaraq writes them (`ours`)
 /// is a style of the file's the import didn't read (`MyCustom` beside `My_20_Custom`): by that
 /// name with its family's key suffix (`MyCustom`, `MyCustom|text`), unescaped. That namesake keeps
 /// its own definition ([`rewritten_defs`]), so markup written from the model names the file's
@@ -457,9 +457,9 @@ pub(super) fn read_names(
     out
 }
 
-/// `def` (markup WriteWaraq wrote) with the values of its `style:name`, `style:parent-style-name`
+/// `def` (markup WordWaraq wrote) with the values of its `style:name`, `style:parent-style-name`
 /// and `style:next-style-name` attributes that `to` gives another name for (by attribute and
-/// value) renamed to that, escaped. One pass: WriteWaraq writes these names unescaped (they are
+/// value) renamed to that, escaped. One pass: WordWaraq writes these names unescaped (they are
 /// letters, digits and `_xNN_`).
 fn renamed(def: &str, to: &dyn Fn(&str, &str) -> Option<String>) -> String {
     const ATTRS: [&str; 3] = ["style:name", "style:parent-style-name", "style:next-style-name"];
@@ -481,7 +481,7 @@ fn renamed(def: &str, to: &dyn Fn(&str, &str) -> Option<String>) -> String {
     out
 }
 
-/// Each child of `office:styles` in `styles` (a `styles.xml` WriteWaraq wrote), as a hash by its
+/// Each child of `office:styles` in `styles` (a `styles.xml` WordWaraq wrote), as a hash by its
 /// key: what to compare to tell which definitions a document has changed since it was read.
 pub(super) fn prints(styles: &str) -> BTreeMap<String, u64> {
     use std::hash::{Hash, Hasher};
@@ -497,7 +497,7 @@ pub(super) fn prints(styles: &str) -> BTreeMap<String, u64> {
 
 /// The keys whose definition differs between `then` and `now` ([`prints`]), and those no longer
 /// in `now` (a deleted style). Standard goes with
-/// the default paragraph style: WriteWaraq writes Normal in the default style, and Standard empty
+/// the default paragraph style: WordWaraq writes Normal in the default style, and Standard empty
 /// over it, so the file's own Standard would hide a change to Normal.
 pub(super) fn changed(then: &BTreeMap<String, u64>, now: &BTreeMap<String, u64>) -> BTreeSet<String> {
     let mut out: BTreeSet<String> = now.iter().filter(|(k, v)| then.get(*k) != Some(*v)).map(|(k, _)| k.clone()).collect();
@@ -508,8 +508,8 @@ pub(super) fn changed(then: &BTreeMap<String, u64>, now: &BTreeMap<String, u64>)
     out
 }
 
-/// `styles` (a `styles.xml` WriteWaraq wrote) with its page layouts, master pages and their
-/// automatic styles as read, WriteWaraq's own added where the file had none by that name. For a
+/// `styles` (a `styles.xml` WordWaraq wrote) with its page layouts, master pages and their
+/// automatic styles as read, WordWaraq's own added where the file had none by that name. For a
 /// document whose page setup is as read.
 pub(super) fn with_pages_as_read(styles: &str, defs: &BTreeMap<String, Arc<str>>, order: &[String]) -> String {
     let keep_file = |_: &str, d: &str, _: Option<&str>| Some(d.to_string());
@@ -613,7 +613,7 @@ fn inside_package(h: &str) -> bool {
     !h.is_empty() && !h.contains(':') && !h.starts_with(['#', '/']) && !h.contains("..")
 }
 
-/// The document properties WriteWaraq writes from its model (§4.3); the file's others are kept.
+/// The document properties WordWaraq writes from its model (§4.3); the file's others are kept.
 const META_MODELLED: [&str; 11] = [
     "meta:generator",
     "dc:title",
@@ -628,7 +628,7 @@ const META_MODELLED: [&str; 11] = [
     "meta:user-defined",
 ];
 
-/// The children of `meta.xml`'s `office:meta` WriteWaraq doesn't model (the template, the
+/// The children of `meta.xml`'s `office:meta` WordWaraq doesn't model (the template, the
 /// statistics, the editing time, the printing…), as read, in order.
 pub(super) fn meta_defs(xml: &[u8]) -> Vec<(String, Arc<str>)> {
     let mut out = Vec::new();
@@ -655,7 +655,7 @@ pub(super) fn meta_defs(xml: &[u8]) -> Vec<(String, Arc<str>)> {
     out
 }
 
-/// `meta` (a `meta.xml` WriteWaraq wrote) with the file's document properties WriteWaraq doesn't
+/// `meta` (a `meta.xml` WordWaraq wrote) with the file's document properties WordWaraq doesn't
 /// model (`defs`' `meta~` ones) added, in their order.
 pub(super) fn with_kept_meta(meta: String, defs: &BTreeMap<String, Arc<str>>, order: &[String]) -> String {
     let kept: String = order.iter().filter(|k| k.starts_with("meta~")).filter_map(|k| defs.get(k)).map(|d| &**d).collect();
@@ -698,8 +698,8 @@ fn children_at(xml: &str, at_depth: usize) -> Vec<(String, Option<String>, &str)
     out
 }
 
-/// Control `ours` (as WriteWaraq writes it) with what the file's control `theirs` had that
-/// WriteWaraq doesn't model and so can't have changed: its other attributes (not its ids) and its
+/// Control `ours` (as WordWaraq writes it) with what the file's control `theirs` had that
+/// WordWaraq doesn't model and so can't have changed: its other attributes (not its ids) and its
 /// properties and event listeners.
 fn with_unmodelled(ours: &str, theirs: &str) -> String {
     let attrs_of = |xml: &str| {
@@ -873,7 +873,7 @@ pub(super) fn merge_forms(orig: Option<&str>, ours: String, radio_forms: &std::c
 }
 
 /// A list of declarations as the file had it (`orig`, a `text:variable-decls` or the like),
-/// with those of WriteWaraq's (`ours`, the same list) it doesn't have by name; `ours` alone when
+/// with those of WordWaraq's (`ours`, the same list) it doesn't have by name; `ours` alone when
 /// the file had none.
 pub(super) fn merge_decls(orig: Option<&str>, ours: String) -> String {
     let Some(orig) = orig else { return ours };
@@ -980,7 +980,7 @@ pub(super) fn sequences(xml: &str) -> BTreeSet<String> {
 
 /// The kept definitions markup naming `start` needs, each once, what they name included:
 /// `(automatic, common, font faces)`, by name (with its name space's suffix, see `space`), as kept. `None` when one of them makes a page
-/// start (`style:master-page-name`): WriteWaraq names its master pages afresh, so such markup is
+/// start (`style:master-page-name`): WordWaraq names its master pages afresh, so such markup is
 /// written from the model instead.
 pub(super) type Needed = (BTreeMap<String, Arc<str>>, BTreeMap<String, Arc<str>>, BTreeMap<String, Arc<str>>);
 

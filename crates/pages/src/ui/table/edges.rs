@@ -123,7 +123,7 @@ impl BorderPreset {
 
     /// The edges after this preset: All, None, Outside and Inside set theirs (Outside and Inside leave the other group
     /// as it is); one edge toggles.
-    // writewaraq: crates/ui-egui/src/dialogs/dialogs_table_style.rs:217 `pick_edges`.
+    // wordwaraq: crates/ui-egui/src/dialogs/dialogs_table_style.rs:217 `pick_edges`.
     pub fn apply(self, edges: BorderEdges) -> BorderEdges {
         let mut out = edges;
         match self {

@@ -470,6 +470,7 @@ pub struct PageView<'a> {
     keep: &'a [usize],
     editor: Option<EditorPurpose>,
     inactive_edits: EditSet,
+    keeps_tab: bool,
     snap: Option<PageSnap>,
     tool_regions: Vec<PageRegion>,
     rulers: bool,
@@ -504,6 +505,7 @@ impl<'a> PageView<'a> {
             keep: &[],
             editor: None,
             inactive_edits: EditSet::NONE,
+            keeps_tab: false,
             snap: None,
             tool_regions: Vec::new(),
             rulers: false,
@@ -618,6 +620,14 @@ impl<'a> PageView<'a> {
         self
     }
 
+    /// While the view has the keyboard it keeps Tab, forwarded to [`Canvas::keeps_tab`]: a word processor's page types a
+    /// tab instead of the focus moving on.
+    #[must_use]
+    pub fn keeps_tab(mut self, keeps: bool) -> Self {
+        self.keeps_tab = keeps;
+        self
+    }
+
     /// The snapping of the coordinates the pointer sets on the view, with its targets in page points. The view places
     /// them on the pages that show this pass, drops those of pages outside the shown row and passes the result to the
     /// inner canvas.
@@ -717,6 +727,7 @@ impl<'a> PageView<'a> {
             keep,
             editor,
             inactive_edits,
+            keeps_tab,
             snap,
             tool_regions,
             rulers,
@@ -772,7 +783,8 @@ impl<'a> PageView<'a> {
             .body_nudges(KeyMoves::NUDGES)
             .pasteboard(pasteboard)
             .tool_regions(regions)
-            .document(frame.document(&geo));
+            .document(frame.document(&geo))
+            .keeps_tab(keeps_tab);
         if let Some(purpose) = editor {
             canvas = canvas.editor(purpose).inactive_edits(inactive_edits);
         }
@@ -1361,7 +1373,7 @@ fn run_pass(
             Some(describer) => pictures.describer(describer).show_at(ui, cx.rect),
             None => pictures.show_at(ui, cx.rect),
         };
-        // Pages scrolled out of reach give their pictures back (WriteWaraq #811: a long scroll held every page it had
+        // Pages scrolled out of reach give their pictures back (WordWaraq #811: a long scroll held every page it had
         // shown). Those drawn, those asked for ahead, the app's and those of the shown row within the reach stay; a
         // part-in-view picture is only of use while its page shows.
         let reach = f64::from(reach);

@@ -59,7 +59,7 @@ bare accent line of boxes, paths and meshes on the canvas. In standard contrast 
 a failing pin is kept and reported, with every component pair it makes fail; in high contrast every colour is fixed, pins included.
 
 An app section selects `ControlDerivation::Distinct` with `"controls": "distinct"` under
-`apps.<id>` (`AppOverrides::controls`). Waraq's SlidesWaraq section selects this option. It derives
+`apps.<id>` (`AppOverrides::controls`). Waraq's DeckWaraq section selects this option. It derives
 `surface.control` from the panel, keeping the resting, hover and pressed fills distinct, and
 includes `line.control_edge` on the panel, raised and sunken surfaces in the contrast pass
 (3:1 standard, 4.5:1 high). It also requires the handle boundary to reach 3:1 in standard
@@ -82,7 +82,7 @@ High contrast and `Distinct` have no preserved-pin exceptions.
 | Module | What it is |
 |---|---|
 | `format` | the `waraq-design-theme` v1 file: `parse`, `write`, `to_file`; every error with its path |
-| `builtins()` | twelve `waraq.*` themes, embedded from `themes/*.json` |
+| `builtins()` | seventeen `waraq.*` themes, embedded from `themes/*.json` |
 | `selection` | `Selection`, `SuiteChoice`, `AppChoice` (an app's own theme, mode and size over the suite's), `AppDefaults` (with the app's `AppSizes`), `resolve_selection`: what the user picked, filled in and resolved against what the OS reports |
 | `ThemeId`, `AppId`, `APP_DEFAULT`, `SUITE_DEFAULT` | ids `[a-z0-9][a-z0-9._-]{1,63}`; `waraq.` is reserved for built-ins |
 

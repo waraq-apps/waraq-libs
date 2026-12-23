@@ -129,14 +129,14 @@ pub(crate) mod tests {
 
     #[trial]
     fn parses_flatpak_list_with_origin_and_spots_flatpark() {
-        let text = "com.waraqapps.photowaraq\t0.19.0\tflatpark\tuser\ncom.waraqapps.cadwaraq\t0.16.0\tcadwaraq-origin\tsystem\ncom.waraqapps.writewaraq\t0.14.0\t\t\n";
+        let text = "com.waraqapps.photowaraq\t0.19.0\tflatpark\tuser\ncom.waraqapps.cadwaraq\t0.16.0\tcadwaraq-origin\tsystem\ncom.waraqapps.wordwaraq\t0.14.0\t\t\n";
         let list = parse_flatpak_list_with_origin(text);
         assert_eq!(
             list,
             [
                 ("com.waraqapps.photowaraq".into(), "0.19.0".into(), Some("flatpark".into()), Some("user".into())),
                 ("com.waraqapps.cadwaraq".into(), "0.16.0".into(), Some("cadwaraq-origin".into()), Some("system".into())),
-                ("com.waraqapps.writewaraq".into(), "0.14.0".into(), None, None),
+                ("com.waraqapps.wordwaraq".into(), "0.14.0".into(), None, None),
             ]
         );
         assert!(is_flatpark_origin("flatpark"));

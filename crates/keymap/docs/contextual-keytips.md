@@ -1,7 +1,7 @@
 # Contextual keytip allocation
 
 `waraq_keymap::keytips::allocate` shares the collision-free letter allocation from
-[WriteWaraq #3855](https://github.com/waraq-apps/writewaraq/pull/3855). It is useful for contextual
+[WordWaraq #3855](https://github.com/waraq-apps/wordwaraq/pull/3855). It is useful for contextual
 ribbon tabs and menus in other Waraq apps while leaving their command catalogs and Alt-key
 handling in each host.
 

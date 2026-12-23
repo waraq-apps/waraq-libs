@@ -58,7 +58,7 @@ pub fn search_dirs(lo_exts: Option<&[String]>) -> Vec<PathBuf> {
 }
 
 /// [`search_dirs`] in two tiers: the dictionaries folders (the one set with
-/// [`set_dictionary_dir`], `WRITEWARAQ_DICTIONARIES` and WriteWaraq's own folder under the user's
+/// [`set_dictionary_dir`], `WORDWARAQ_DICTIONARIES` and WordWaraq's own folder under the user's
 /// application data), then the system's Hunspell and LibreOffice folders. Installed Language
 /// packs ([`crate::packs`]) are searched between the two.
 fn search_tiers(lo_exts: Option<&[String]>) -> (Vec<PathBuf>, Vec<PathBuf>) {
@@ -70,7 +70,7 @@ fn search_tiers(lo_exts: Option<&[String]>) -> (Vec<PathBuf>, Vec<PathBuf>) {
     if cfg!(target_arch = "wasm32") {
         return (dirs, system);
     }
-    if let Some(d) = std::env::var_os("WRITEWARAQ_DICTIONARIES").filter(|v| !v.is_empty()) {
+    if let Some(d) = std::env::var_os("WORDWARAQ_DICTIONARIES").filter(|v| !v.is_empty()) {
         dirs.push(PathBuf::from(d));
     }
     // LibreOffice keeps each language under `…/share/extensions/<dict-xx>`.
@@ -80,7 +80,7 @@ fn search_tiers(lo_exts: Option<&[String]>) -> (Vec<PathBuf>, Vec<PathBuf>) {
     if cfg!(windows) {
         for var in ["LOCALAPPDATA", "APPDATA"] {
             if let Some(base) = std::env::var_os(var).filter(|v| !v.is_empty()).map(PathBuf::from) {
-                dirs.push(base.join("WriteWaraq").join("dictionaries"));
+                dirs.push(base.join("WordWaraq").join("dictionaries"));
                 system.push(base.join("hunspell"));
             }
         }
@@ -92,9 +92,9 @@ fn search_tiers(lo_exts: Option<&[String]>) -> (Vec<PathBuf>, Vec<PathBuf>) {
         system.extend(lo_drive_dirs(lo_exts, || LO_DRIVE_BASES.get_or_init(|| lo_drive_bases(Path::is_dir))));
     } else if cfg!(target_os = "macos") {
         if let Some(h) = &home {
-            // An app started from Finder or the Dock doesn't see `WRITEWARAQ_DICTIONARIES`; this
+            // An app started from Finder or the Dock doesn't see `WORDWARAQ_DICTIONARIES`; this
             // folder needs no setting (#1063).
-            dirs.push(h.join("Library/Application Support/WriteWaraq/dictionaries"));
+            dirs.push(h.join("Library/Application Support/WordWaraq/dictionaries"));
             system.push(h.join("Library/Spelling"));
         }
         system.push(PathBuf::from("/Library/Spelling"));
@@ -104,7 +104,7 @@ fn search_tiers(lo_exts: Option<&[String]>) -> (Vec<PathBuf>, Vec<PathBuf>) {
     } else {
         // Nor does one started from a desktop launcher (#1063).
         if let Some(data) = xdg_data_home(std::env::var_os("XDG_DATA_HOME"), home.as_deref()) {
-            dirs.push(data.join("writewaraq").join("dictionaries"));
+            dirs.push(data.join("wordwaraq").join("dictionaries"));
         }
         if let Some(h) = &home {
             system.push(h.join(".local/share/hunspell"));
@@ -212,23 +212,23 @@ pub fn candidates_exact(names: &[&str]) -> Vec<(PathBuf, PathBuf)> {
     ordered(names, &dirs, &crate::packs::exact_spelling_dirs(names), &system, &[])
 }
 
-/// [`candidates`] in the folders the user keeps dictionaries in for WriteWaraq ([`user_dirs`])
+/// [`candidates`] in the folders the user keeps dictionaries in for WordWaraq ([`user_dirs`])
 /// only, not the system locations.
 pub fn user_candidates(names: &[&str]) -> Vec<(PathBuf, PathBuf)> {
     candidates_in(&user_dirs(), names)
 }
 
-/// The folders of [`search_dirs`] the user keeps dictionaries in for WriteWaraq: the one set with
-/// [`set_dictionary_dir`], `WRITEWARAQ_DICTIONARIES`, and WriteWaraq's own `dictionaries` folder
+/// The folders of [`search_dirs`] the user keeps dictionaries in for WordWaraq: the one set with
+/// [`set_dictionary_dir`], `WORDWARAQ_DICTIONARIES`, and WordWaraq's own `dictionaries` folder
 /// under the user's application data. The rest are the system's (and LibreOffice's).
 pub fn user_dirs() -> Vec<PathBuf> {
     let extra = EXTRA_DIR.read().unwrap_or_else(std::sync::PoisonError::into_inner).clone();
-    let env = std::env::var_os("WRITEWARAQ_DICTIONARIES").filter(|v| !v.is_empty()).map(PathBuf::from);
-    let writewaraq_own = |d: &Path| {
+    let env = std::env::var_os("WORDWARAQ_DICTIONARIES").filter(|v| !v.is_empty()).map(PathBuf::from);
+    let wordwaraq_own = |d: &Path| {
         d.file_name().is_some_and(|n| n == "dictionaries")
-            && d.parent().and_then(Path::file_name).is_some_and(|n| n.eq_ignore_ascii_case("writewaraq"))
+            && d.parent().and_then(Path::file_name).is_some_and(|n| n.eq_ignore_ascii_case("wordwaraq"))
     };
-    search_dirs(None).into_iter().filter(|d| Some(d) == extra.as_ref() || Some(d) == env.as_ref() || writewaraq_own(d)).collect()
+    search_dirs(None).into_iter().filter(|d| Some(d) == extra.as_ref() || Some(d) == env.as_ref() || wordwaraq_own(d)).collect()
 }
 
 /// [`candidates`] in `dirs`.

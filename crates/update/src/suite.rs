@@ -25,16 +25,16 @@ pub const EFFECTWARAQ: App = App::new("effectwaraq", "EffectWaraq", "Motion grap
 pub const DESIGNWARAQ: App = App::new("designwaraq", "DesignWaraq", "Page layout and publishing", "waraq-apps/designwaraq");
 /// FigWaraq, the interface design app.
 pub const FIGWARAQ: App = App::new("figwaraq", "FigWaraq", "Interface design and prototyping", "waraq-apps/figwaraq");
-/// WriteWaraq, the writing and document design app.
-pub const WRITEWARAQ: App = App::new("writewaraq", "WriteWaraq", "Writing and document design", "waraq-apps/writewaraq");
+/// WordWaraq, the writing and document design app.
+pub const WORDWARAQ: App = App::new("wordwaraq", "WordWaraq", "Writing and document design", "waraq-apps/wordwaraq");
 /// SoundWaraq, the audio app.
 pub const SOUNDWARAQ: App = App::new("soundwaraq", "SoundWaraq", "Recording, editing and mixing audio", "waraq-apps/soundwaraq");
-/// SlidesWaraq, the presentation app.
-pub const SLIDESWARAQ: App = App::new("slideswaraq", "SlidesWaraq", "Presentations and slide shows", "waraq-apps/slideswaraq");
+/// DeckWaraq, the presentation app.
+pub const DECKWARAQ: App = App::new("deckwaraq", "DeckWaraq", "Presentations and slide shows", "waraq-apps/deckwaraq");
 /// CADWaraq, the computer-aided design app.
 pub const CADWARAQ: App = App::new("cadwaraq", "CADWaraq", "Computer-aided design and drafting", "waraq-apps/cadwaraq");
-/// SheetsWaraq, the spreadsheet app.
-pub const SHEETSWARAQ: App = App::new("sheetswaraq", "SheetsWaraq", "Spreadsheets and data", "waraq-apps/sheetswaraq");
+/// GridWaraq, the spreadsheet app.
+pub const GRIDWARAQ: App = App::new("gridwaraq", "GridWaraq", "Spreadsheets and data", "waraq-apps/gridwaraq");
 
 /// Waraq Hub, described like a Waraq App so it updates itself with the same machinery
 /// (asset names `waraq-launcher-<ver>-…`, bundle id `com.waraqapps.waraq-launcher`,
@@ -51,11 +51,11 @@ pub const SUITE: [App; 13] = [
     EFFECTWARAQ,
     DESIGNWARAQ,
     FIGWARAQ,
-    WRITEWARAQ,
+    WORDWARAQ,
     SOUNDWARAQ,
-    SLIDESWARAQ,
+    DECKWARAQ,
     CADWARAQ,
-    SHEETSWARAQ,
+    GRIDWARAQ,
 ];
 
 /// The suite's app with this id.

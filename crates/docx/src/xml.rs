@@ -60,7 +60,7 @@ pub const DECORATIVE_NS: &str = "http://schemas.microsoft.com/office/drawing/201
 
 /// Namespaces that only appear in non-body parts, or that the reader reads but never writes.
 const OTHER_NAMESPACES: &[(&str, &str)] = &[
-    // A locked canvas, read into a drawing group (writewaraq#5060).
+    // A locked canvas, read into a drawing group (wordwaraq#5060).
     ("lc", "http://schemas.openxmlformats.org/drawingml/2006/lockedCanvas"),
     ("b", "http://schemas.openxmlformats.org/officeDocument/2006/bibliography"),
     ("rel", "http://schemas.openxmlformats.org/package/2006/relationships"),
@@ -368,7 +368,7 @@ fn parse_with(bytes: &[u8], extra: &[(&'static str, &str)], strict: bool, max: u
     let namespaces: Vec<(&str, &str)> =
         extra.iter().copied().chain(NAMESPACES.iter().copied()).chain(OTHER_NAMESPACES.iter().copied()).chain(STRICT.iter().copied()).collect();
     // The prefix of an element: its namespace's, with two exceptions for Strict documents
-    // (writewaraq#3548): the WordprocessingDrawing namespace reads as Word 2010's several
+    // (wordwaraq#3548): the WordprocessingDrawing namespace reads as Word 2010's several
     // ([`drawing_prefix`]), and Word's `wne:txbxContent` in a shape's text box reads as
     // `w:txbxContent`.
     let element = |n: &waraq_xml::NsName<'_>| -> Option<&'static str> {

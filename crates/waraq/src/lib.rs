@@ -34,6 +34,8 @@ pub use waraq_audio as audio;
 pub use waraq_audio_dsp as audio_dsp;
 #[cfg(feature = "automation")]
 pub use waraq_automation as automation;
+#[cfg(feature = "avid-media-composer")]
+pub use waraq_avid_media_composer as avid_media_composer;
 pub use waraq_behavior as behavior;
 #[cfg(feature = "ber")]
 pub use waraq_ber as ber;
@@ -267,6 +269,8 @@ pub use waraq_metafile as metafile;
 pub use waraq_midi as midi;
 #[cfg(feature = "mime")]
 pub use waraq_mime as mime;
+#[cfg(feature = "nest")]
+pub use waraq_nest as nest;
 #[cfg(feature = "nightly")]
 pub use waraq_nightly as nightly;
 #[cfg(feature = "odf")]
@@ -325,6 +329,8 @@ pub use waraq_print as print;
 pub use waraq_proof as proof;
 #[cfg(feature = "proto")]
 pub use waraq_proto as proto;
+#[cfg(feature = "prproj")]
+pub use waraq_prproj as prproj;
 #[cfg(feature = "ps")]
 pub use waraq_ps as ps;
 #[cfg(feature = "psd")]

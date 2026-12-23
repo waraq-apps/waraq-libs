@@ -36,7 +36,7 @@ waraq-shared-vec = { path = "crates/shared-vec" }
 # The storytold fork at the upstream 0.6.9 commit, so fixes can be carried and sent upstream.
 acadrust = { git = "https://github.com/storytold/acadrust.git", rev = "468b9d8e317755209020d5d3f2f1c8a76210c47f" }
 log = "0.4"
-# internal: add each crate here as `waraq-<name> = { path = "crates/<name>" }`
+# internal: add a crate here as `waraq-<name> = { path = "crates/<name>" }` once another member depends on it
 waraq-plist = { path = "crates/plist" }
 waraq-gpu-device = { path = "crates/gpu-device" }
 waraq-wasm = { path = "crates/wasm" }
@@ -71,12 +71,13 @@ thiserror = "2"
 waraq-gzip = { path = "crates/gzip" }
 waraq-gridwaraq-format = { path = "crates/gridwaraq-format" }
 waraq-aaf = { path = "crates/aaf" }
+waraq-avid-media-composer = { path = "crates/avid-media-composer" }
+waraq-prproj = { path = "crates/prproj" }
 waraq-behavior = { path = "crates/behavior" }
 waraq-atomic = { path = "crates/atomic" }
 # The Waraq Hub's app list for AI agents (waraq-apps/waraq-ai-integrations, crates/app/ai-agents).
 waraq-ai-agents = { path = "external/ai-agents" }
 waraq-dex = { path = "crates/dex" }
-waraq-xtask = { path = "crates/xtask" }
 waraq-captions = { path = "crates/captions" }
 waraq-cfb = { path = "crates/cfb" }
 waraq-codepage = { path = "crates/codepage" }
@@ -95,8 +96,6 @@ waraq-csv = { path = "crates/csv" }
 waraq-dav = { path = "crates/dav" }
 waraq-automation = { path = "crates/automation" }
 waraq-browse = { path = "crates/browse" }
-waraq = { path = "crates/waraq" }
-waraq-design-lint = { path = "crates/design-lint" }
 waraq-dialogs = { path = "crates/dialogs" }
 waraq-doc-binary = { path = "crates/doc-binary" }
 waraq-docx = { path = "crates/docx" }
@@ -181,6 +180,7 @@ waraq-media-testkit = { path = "crates/media-testkit" }
 waraq-midi = { path = "crates/midi" }
 waraq-sf2 = { path = "crates/sf2" }
 waraq-mime = { path = "crates/mime" }
+waraq-nest = { path = "crates/nest" }
 waraq-nightly = { path = "crates/nightly" }
 waraq-odf = { path = "crates/odf" }
 waraq-ods = { path = "crates/ods" }
@@ -227,7 +227,6 @@ waraq-suite-account = { path = "crates/suite-account" }
 waraq-svg = { path = "crates/svg" }
 waraq-stencilwaraq-format = { path = "crates/stencilwaraq-format" }
 waraq-stencilwaraq-document = { path = "crates/stencilwaraq-document" }
-waraq-svg-paths = { path = "crates/svg-paths" }
 waraq-stream-codecs = { path = "crates/stream-codecs" }
 waraq-testkit = { path = "crates/testkit" }
 waraq-geom = { path = "crates/geom" }
@@ -332,21 +331,19 @@ vello_common = { path = "vendor/vello_common" }
 vello_cpu = { path = "vendor/vello_cpu" }
 skrifa = { path = "vendor/skrifa" }
 kurbo = { path = "vendor/kurbo" }
-ecolor = { git = "https://github.com/storytold/egui.git", rev = "6efc317490d9aaac118cd7a2bc9471b0a2eca96d" }
-emath = { git = "https://github.com/storytold/egui.git", rev = "6efc317490d9aaac118cd7a2bc9471b0a2eca96d" }
-epaint = { git = "https://github.com/storytold/egui.git", rev = "6efc317490d9aaac118cd7a2bc9471b0a2eca96d" }
-epaint_default_fonts = { git = "https://github.com/storytold/egui.git", rev = "6efc317490d9aaac118cd7a2bc9471b0a2eca96d" }
-egui = { git = "https://github.com/storytold/egui.git", rev = "6efc317490d9aaac118cd7a2bc9471b0a2eca96d" }
-egui-winit = { git = "https://github.com/storytold/egui.git", rev = "6efc317490d9aaac118cd7a2bc9471b0a2eca96d" }
-egui-wgpu = { git = "https://github.com/storytold/egui.git", rev = "6efc317490d9aaac118cd7a2bc9471b0a2eca96d" }
-egui_glow = { git = "https://github.com/storytold/egui.git", rev = "6efc317490d9aaac118cd7a2bc9471b0a2eca96d" }
-egui_extras = { git = "https://github.com/storytold/egui.git", rev = "6efc317490d9aaac118cd7a2bc9471b0a2eca96d" }
-egui_kittest = { git = "https://github.com/storytold/egui.git", rev = "6efc317490d9aaac118cd7a2bc9471b0a2eca96d" }
-egui_system_font_provider = { git = "https://github.com/storytold/egui.git", rev = "6efc317490d9aaac118cd7a2bc9471b0a2eca96d" }
-eframe = { git = "https://github.com/storytold/egui.git", rev = "6efc317490d9aaac118cd7a2bc9471b0a2eca96d" }
-egui_demo_lib = { git = "https://github.com/storytold/egui.git", rev = "6efc317490d9aaac118cd7a2bc9471b0a2eca96d" }
-egui_inspection = { git = "https://github.com/storytold/egui.git", rev = "6efc317490d9aaac118cd7a2bc9471b0a2eca96d" }
-winit = { git = "https://github.com/storytold/winit.git", rev = "3fd7ae64762f82a73b78bd24f453f82c4291067d" }
+ecolor = { git = "https://github.com/storytold/egui.git", rev = "c4550042e06a4bb43b2c453464b21e247e295dff" }
+emath = { git = "https://github.com/storytold/egui.git", rev = "c4550042e06a4bb43b2c453464b21e247e295dff" }
+epaint = { git = "https://github.com/storytold/egui.git", rev = "c4550042e06a4bb43b2c453464b21e247e295dff" }
+epaint_default_fonts = { git = "https://github.com/storytold/egui.git", rev = "c4550042e06a4bb43b2c453464b21e247e295dff" }
+egui = { git = "https://github.com/storytold/egui.git", rev = "c4550042e06a4bb43b2c453464b21e247e295dff" }
+egui-winit = { git = "https://github.com/storytold/egui.git", rev = "c4550042e06a4bb43b2c453464b21e247e295dff" }
+egui-wgpu = { git = "https://github.com/storytold/egui.git", rev = "c4550042e06a4bb43b2c453464b21e247e295dff" }
+egui_glow = { git = "https://github.com/storytold/egui.git", rev = "c4550042e06a4bb43b2c453464b21e247e295dff" }
+egui_kittest = { git = "https://github.com/storytold/egui.git", rev = "c4550042e06a4bb43b2c453464b21e247e295dff" }
+eframe = { git = "https://github.com/storytold/egui.git", rev = "c4550042e06a4bb43b2c453464b21e247e295dff" }
+# egui-winit at the egui rev above calls `with_tool_window`, which this winit rev adds. Move the two
+# pins together; waraq::egui_fork::{WINIT_GIT, WINIT_REV} must equal this entry.
+winit ={ git = "https://github.com/storytold/winit.git", rev = "3fd7ae64762f82a73b78bd24f453f82c4291067d" }
 
 # symphonia's FLAC decoder restores LPC samples as `residual + (prediction as i32)`. In a valid
 # 32-bit stream the prediction can leave the i32 range while the sum does not, so a debug build

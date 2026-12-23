@@ -1,5 +1,5 @@
 #![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable)]
-//! Speech Dispatcher SSIP wire helpers extracted from WriteWaraq's contributor implementation.
+//! Speech Dispatcher SSIP wire helpers extracted from WordWaraq's contributor implementation.
 //! Socket discovery, deadlines, voice selection, retry and cancellation policy stay in the app.
 use std::io::{self, ErrorKind, Read};
 
@@ -33,7 +33,7 @@ pub fn final_code(line: &str) -> Option<u16> {
 }
 
 /// Incremental replies. At most one read per call lets the app enforce its own deadline.
-/// Invalid UTF-8 retains WriteWaraq's replacement-character behavior. Overlong replies fail,
+/// Invalid UTF-8 retains WordWaraq's replacement-character behavior. Overlong replies fail,
 /// including those whose terminating newline arrives in the same read that exceeds the cap.
 pub struct Lines<R> {
     reader: R,

@@ -182,7 +182,7 @@ pub(crate) mod tests {
     fn profile() -> Profile {
         Profile {
             roots: vec![p(r"C:\Users\Ann"), p(r"C:\Users\Ann\AppData\Local"), p(r"C:\Users\Ann\AppData\Roaming")],
-            defaults: [r"C:\Users\Ann\AppData\Local\Programs\Waraq\SheetsWaraq", r"C:\Users\Ann\AppData\Local\Programs\SheetsWaraq"].map(p).to_vec(),
+            defaults: [r"C:\Users\Ann\AppData\Local\Programs\Waraq\GridWaraq", r"C:\Users\Ann\AppData\Local\Programs\GridWaraq"].map(p).to_vec(),
         }
     }
 
@@ -200,7 +200,7 @@ pub(crate) mod tests {
 
     #[trial]
     fn a_folder_that_only_shares_a_prefix_with_the_profile_is_outside_it() {
-        let old = r"C:\Users\Anna\SheetsWaraq";
-        assert_eq!(plan(user(), &p(old), "SheetsWaraq", &profile(), pf()), moved(old, old));
+        let old = r"C:\Users\Anna\GridWaraq";
+        assert_eq!(plan(user(), &p(old), "GridWaraq", &profile(), pf()), moved(old, old));
     }
 }

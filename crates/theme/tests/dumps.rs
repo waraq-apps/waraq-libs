@@ -191,6 +191,10 @@ const NO_ROOM_FOR_MUTED: &[&str] = &[
     "waraq.waraq Dark on surface.control",
     "waraq.waraq Dark on state.hover",
     "waraq.waraq Dark on state.pressed",
+    "waraq.waraq photowaraq Dark on surface.raised",
+    "waraq.waraq photowaraq Dark on surface.control",
+    "waraq.waraq photowaraq Dark on state.hover",
+    "waraq.waraq photowaraq Dark on state.pressed",
     "waraq.waraq soundwaraq Dark on surface.raised",
     "waraq.waraq soundwaraq Dark on surface.control",
     "waraq.waraq soundwaraq Dark on state.hover",
@@ -203,6 +207,14 @@ const NO_ROOM_FOR_MUTED: &[&str] = &[
     "waraq.solarized-dark Dark on surface.control",
     "waraq.solarized-dark Dark on state.hover",
     "waraq.solarized-dark Dark on state.pressed",
+    "waraq.solarized-dark photowaraq Dark on surface.background",
+    "waraq.solarized-dark photowaraq Dark on surface.panel",
+    "waraq.solarized-dark photowaraq Dark on surface.chrome",
+    "waraq.solarized-dark photowaraq Dark on surface.raised",
+    "waraq.solarized-dark photowaraq Dark on surface.sunken",
+    "waraq.solarized-dark photowaraq Dark on surface.control",
+    "waraq.solarized-dark photowaraq Dark on state.hover",
+    "waraq.solarized-dark photowaraq Dark on state.pressed",
 ];
 
 /// In every built-in at standard contrast, alone and with each app palette it carries, faint text reads at the

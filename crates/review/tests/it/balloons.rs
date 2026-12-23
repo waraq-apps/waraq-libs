@@ -152,7 +152,7 @@ fn selecting_a_card_and_posting_a_reply_report_the_matching_edits() {
     assert!(shown.state.borrow().reply.is_empty(), "a posted reply clears the binding");
 }
 
-/// An edit draft the app could not write back stays when its card is selected again, as the old WriteWaraq kept a
+/// An edit draft the app could not write back stays when its card is selected again, as the old WordWaraq kept a
 /// refused draft for when its balloon was selected again; selecting another card drops it.
 #[trial]
 fn reselecting_a_card_keeps_its_edit_draft() {
@@ -174,7 +174,7 @@ fn reselecting_a_card_keeps_its_edit_draft() {
 }
 
 /// The inline editor takes the keyboard in the pass it opens, so typing needs no second click on its field, as the
-/// old WriteWaraq's balloon took typing once selected. An editor that stays open does not take the keyboard back.
+/// old WordWaraq's balloon took typing once selected. An editor that stays open does not take the keyboard back.
 /// While the edit is open the card offers no reply, so the keyboard goes elsewhere through a field of the host.
 #[trial]
 fn an_edit_that_opens_takes_the_keyboard() {

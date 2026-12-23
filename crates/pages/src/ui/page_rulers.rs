@@ -12,7 +12,7 @@ use waraq_behavior::{
 };
 use waraq_keymap::Mods;
 use waraq_text::ui::DocUnit;
-use waraq_text::ui::ruler::{RulerValues, TabAlign, TextRuler, TextRulerOutput, nudge_size, ruler_text, snap_step, snap_stop};
+use waraq_text::ui::ruler::{MARKER_SCALE, RulerValues, TabAlign, TextRuler, TextRulerOutput, nudge_size, ruler_text, snap_step, snap_stop};
 use waraq_ui::canvas::{RulerTick, Rulers, TickRule};
 use waraq_ui::contract::{
     Access, Bind, Common, Component, Cx, Focus as _, IdSource, Input, MeasureCx, Name, NoValue, Numeric, Outcome, PaintUi, PartsCx, Pointer as _,
@@ -101,6 +101,8 @@ pub struct VerticalRulerStyle {
     pad: f32,
     /// The height of a row grip.
     grip: f32,
+    /// The least height of a row grip's press area, centred on the grip.
+    grab: f32,
     /// The gap between the grip lines.
     grip_gap: f32,
     /// How far a grip line reaches to each side of the grip's middle.
@@ -195,11 +197,12 @@ impl Component for VerticalRuler<'_> {
             tick: cx.color(colors.text.muted),
             marker: cx.color(colors.text.normal),
             label: TextLook::new(TypeRole::Caption, waraq_ui::style::Stateful::new(cx.color(colors.text.muted))),
-            thickness: tokens.typography.get(TypeRole::Caption).line_height,
+            thickness: tokens.typography.get(TypeRole::Body).line_height,
             pad: tokens.space.gap.tight,
-            grip: tokens.size.handle.md,
+            grip: tokens.size.handle.md * MARKER_SCALE,
+            grab: tokens.size.hit.grab,
             grip_gap: tokens.space.gap.tight,
-            grip_reach: tokens.size.handle.sm,
+            grip_reach: tokens.size.handle.sm * MARKER_SCALE,
             length: tokens.size.length.track,
         }
     }
@@ -219,7 +222,7 @@ impl Component for VerticalRuler<'_> {
     fn parts(&mut self, rect: Rect, cx: &mut PartsCx<'_, Self>) {
         let handle = HitPriority::new(HitLevel::Handle, 1);
         for (index, row) in self.rows.iter().enumerate() {
-            cx.part(GRIP.at(index as u64), self.grip_rect(rect, cx.style, *row))
+            cx.part(GRIP.at(index as u64), self.grip_rect(rect, cx.style, *row).expand2(vec2(0.0, (cx.style.grab - cx.style.grip).max(0.0) / 2.0)))
                 .sense(Sense::DRAG)
                 .priority(handle)
                 .cursor(CursorIcon::ResizeVertical)

@@ -572,9 +572,13 @@ fn many_character_runs_are_not_quadratic() {
     let slide = container(rt::SLIDE, 0, &[slide_atom(1, MASTER_ID, 0x7), drawing(None, &[shape])]);
     let (cu, doc, pics) = streams_of(0xE391_C05F, 1, slide, None);
     let bytes = build(&[("Current User", &cu), ("PowerPoint Document", &doc), ("Pictures", &pics)]);
-    let t = std::time::Instant::now();
+    crate::convert::RUN_STARTS_READ.with(|n| n.set(0));
     let p = import(&bytes).unwrap();
-    assert!(t.elapsed() < std::time::Duration::from_secs(20), "{:?}", t.elapsed());
+    // The conversion's work, not its wall time: a scan of the run starts per character compares
+    // about N² / 2 of them; a binary search compares about log2 N per lookup.
+    let read = crate::convert::RUN_STARTS_READ.with(std::cell::Cell::get);
+    let log2 = usize::BITS - N.leading_zeros();
+    assert!(read < 8 * N * log2 as usize, "compared {read} run starts for {N} characters");
     let paragraphs = &p.slides[0].shapes[0].text.as_ref().unwrap().paragraphs;
     // One paragraph, and runs (letters and line breaks) up to the budget.
     assert_eq!((paragraphs.len(), paragraphs[0].runs.len()), (1, crate::text::MAX_TEXT_ITEMS - 1));
@@ -774,7 +778,7 @@ fn a_paragraphs_end_mark_keeps_the_formatting_at_its_cr() {
 }
 
 /// `tests/fixtures/old-talk.pps`: a one-slide `.pps` built here from records, for applications'
-/// tests that need real 97–2003 bytes (SlidesWaraq's show-on-open test). Run this test with
+/// tests that need real 97–2003 bytes (DeckWaraq's show-on-open test). Run this test with
 /// `WARAQ_WRITE_PPT_FIXTURE=1` to rebuild the file after changing the builders.
 #[test]
 fn the_pps_fixture_is_a_built_presentation() {
@@ -868,7 +872,7 @@ fn a_later_edit_replaces_a_slide() {
 }
 
 /// An edit whose "previous edit" points back at itself cuts the older edits off the chain, and
-/// with them the document, master and notes (waraq-apps/slideswaraq#1137 review: such a file opened as an empty deck).
+/// with them the document, master and notes (waraq-apps/deckwaraq#1137 review: such a file opened as an empty deck).
 /// Every edit in the stream is read instead, the newest still winning.
 #[test]
 fn a_broken_edit_chain_is_recovered_from_every_edit() {
@@ -995,7 +999,7 @@ fn open_streams((cu, doc, pics): (Vec<u8>, Vec<u8>, Vec<u8>)) -> Presentation {
     import(&build(&[("Current User", &cu), ("PowerPoint Document", &doc), ("Pictures", &pics)])).unwrap()
 }
 
-/// A picture frame that says nothing about its fill or line draws neither (waraq-apps/slideswaraq#1137 review): the
+/// A picture frame that says nothing about its fill or line draws neither (waraq-apps/deckwaraq#1137 review): the
 /// drawing defaults' fill would cover a picture's transparent parts, or an OLE chart's preview.
 #[test]
 fn a_picture_frame_has_no_fill_or_line_of_its_own() {
@@ -1007,7 +1011,7 @@ fn a_picture_frame_has_no_fill_or_line_of_its_own() {
 }
 
 /// A picture fill whose blip is held in the shape's own `fillBlip` property (complex, with fBid),
-/// as table cells with a picture have it (waraq-apps/slideswaraq#1137 review), shows that picture.
+/// as table cells with a picture have it (waraq-apps/deckwaraq#1137 review), shows that picture.
 #[test]
 fn a_picture_held_in_the_fill_property_is_read() {
     let blip = atom(0xF01E, 0x6E0, &[&[0u8; 17][..], &png()].concat());
@@ -1025,7 +1029,7 @@ fn a_picture_held_in_the_fill_property_is_read() {
     assert!(media.data.starts_with(b"\x89PNG"));
 }
 
-/// The headers and footers the document sets for its slides (waraq-apps/slideswaraq#1137 review: the date, footer and
+/// The headers and footers the document sets for its slides (waraq-apps/deckwaraq#1137 review: the date, footer and
 /// slide number were missing) become the slide's footer placeholders, placed and styled as the
 /// master's are on every layout.
 #[test]
@@ -1074,7 +1078,7 @@ fn headers_and_footers_become_footer_placeholders() {
     }
 }
 
-/// Numbered paragraphs (waraq-apps/slideswaraq#1137 review: drawn with the bullet character) take their numbering from
+/// Numbered paragraphs (waraq-apps/deckwaraq#1137 review: drawn with the bullet character) take their numbering from
 /// the document's `___PPT9` tag: the slide's outline block of that text type, and the entry the
 /// run's `pp9rt` names. The tag's name ends in a NUL here, as some writers add one.
 #[test]

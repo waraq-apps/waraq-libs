@@ -129,7 +129,7 @@ fn a_natural_height_picker_shows_whole_in_a_scrolling_body() {
     assert!(shows(&fixture, "Move") && shows(&fixture, "Eraser"), "every group's cells show in the scrolling body");
 }
 
-/// SlidesWaraq's Bullets: a picker that takes its width from its content asks for the columns it names, so its cells
+/// DeckWaraq's Bullets: a picker that takes its width from its content asks for the columns it names, so its cells
 /// share a row where it would otherwise stand them one per row.
 #[trial]
 fn a_content_sized_picker_asks_for_its_columns() {

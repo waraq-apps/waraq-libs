@@ -51,7 +51,7 @@ pub enum BackLook {
     /// The back glyph and the word Back, a row as wide as the entries under it.
     #[default]
     Labelled,
-    /// The back glyph alone, named and tooltipped Back: SlidesWaraq's File view.
+    /// The back glyph alone, named and tooltipped Back: DeckWaraq's File view.
     Glyph,
 }
 

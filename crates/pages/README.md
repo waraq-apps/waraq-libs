@@ -1,7 +1,7 @@
 # waraq-pages
 
-Pages for the Waraq document apps (PdfWaraq, WriteWaraq, SlidesWaraq, DesignWaraq, VectorWaraq,
-SheetsWaraq). The document, its layout and its rendering stay in each app; this crate has the
+Pages for the Waraq document apps (PdfWaraq, WordWaraq, DeckWaraq, DesignWaraq, VectorWaraq,
+GridWaraq). The document, its layout and its rendering stay in each app; this crate has the
 geometry and the widgets around pages.
 
 | Module | Feature | Provides |
@@ -9,6 +9,8 @@ geometry and the widgets around pages.
 | `layout` | | Page rectangles (single, two-up with a cover, as many as fit; continuous or one row), fit width/page/height, Hide White Space, view defaults |
 | `setup` | | Paper sizes, orientation, margins and Word's presets, the page setup a dialog edits |
 | `range` | | "1-3, 5" page ranges and Acrobat's From/To/Subset ranges |
+| `print_range` | | Ordered print pages with labels, repeated and open-ended ranges, odd/even pages and reverse order |
+| `imposition` | | Page positions for folded booklets and single-sided cut-and-stack jobs, including blank cells |
 | `numbering` | | Page labels in a number style with a section start and prefix |
 | `ui` | `ui` | On waraq-ui: `PageView`, `PageThumbnails`, `PagesAccess`, `PageSetupDialog` and `PageLayoutMenus`, `MarginHandles`, `HeaderFooterZones`, `PageRangeField`, `TextSelectionLayer`, `PagePreview`, `TextFrameMarks`, `ColumnBar`, `ReadingView`, `PageList`, `SyncedViews`, `PageGrids`, and `ui::table` (`EdgePicker`, `TableProperties`, `TableSizePicker`, `CellSelectionOverlay`) |
 | | `serde` | Serde impls of the core types |

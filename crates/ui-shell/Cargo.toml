@@ -18,7 +18,7 @@ workspace = true
 suite = ["testing", "waraq-ui-panels/suite"]
 default = []
 # `shell::app`: the eframe entry point.
-app = ["dep:eframe", "dep:winit"]
+app = ["dep:eframe", "dep:winit", "waraq-host/winit-adapter", "dep:log", "waraq-platform/diagnostics"]
 # `waraq_ui::testing`.
 testing = ["waraq-ui-panels/testing"]
 
@@ -27,6 +27,7 @@ waraq-ui-panels = { workspace = true }
 waraq-behavior = { workspace = true }
 # `open::CAN_REVEAL`: whether the start screen offers Show in Folder.
 waraq-platform = { workspace = true }
+log = { workspace = true, optional = true }
 waraq-theme = { workspace = true }
 waraq-ui-macros = { workspace = true }
 egui = { workspace = true }
@@ -53,6 +54,8 @@ winit = { version = "0.30", default-features = false, optional = true }
 # `AppSpec::new` installs `waraq_window::system::SystemWindows`, which reads AppKit without waraq-window's egui layer.
 [target.'cfg(target_os = "macos")'.dependencies]
 waraq-window = { workspace = true, features = ["appkit"] }
+
+[target.'cfg(any(target_os = "linux", target_os = "freebsd", target_os = "dragonfly", target_os = "netbsd", target_os = "openbsd"))'.dependencies]
 
 [dev-dependencies]
 waraq-ui-shell = { path = ".", features = ["suite", "app"] }

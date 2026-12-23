@@ -14,7 +14,7 @@ pub mod testing {
     use crate::ui::tree::{LayerInfo, LayerPart};
     use egui::accesskit::NodeId;
     use egui::{Context, Rect};
-    use waraq_ui::list::{ThumbTarget, TrailingPart};
+    use waraq_ui::list::{ListRow, ThumbTarget, TrailingPart};
     use waraq_ui::testing::pointer::part_rect_of_node;
 
     #[cfg(feature = "suite")]
@@ -33,5 +33,11 @@ pub mod testing {
     /// is a drag handle, named in the row's description; `None` when the layer has no effects.
     pub fn fx_badge_rect(ctx: &Context, row: NodeId) -> Option<Rect> {
         part_rect_of_node(ctx, row, TrailingPart::new(crate::ui::panel::FX_BADGE).part())
+    }
+
+    /// The rect of the disclosure triangle of the group row whose node is `row`, as the row recorded it last pass;
+    /// `None` when the row is no group.
+    pub fn disclosure_rect(ctx: &Context, row: NodeId) -> Option<Rect> {
+        part_rect_of_node(ctx, row, ListRow::disclosure_part())
     }
 }

@@ -52,6 +52,8 @@ fn crates() -> Vec<(&'static str, Registered)> {
     crates.push(("waraq-theme-store", waraq_theme_store::ui::register));
     #[cfg(feature = "timeline")]
     crates.push(("waraq-timeline", waraq_timeline::testing::register));
+    #[cfg(feature = "audio")]
+    crates.push(("waraq-audio", waraq_audio::testing::register));
     // These do not build for the web, so their stories are in the native gallery only.
     #[cfg(all(feature = "dialogs", not(target_arch = "wasm32")))]
     crates.push(("waraq-dialogs", waraq_dialogs::testing::register));

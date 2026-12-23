@@ -94,7 +94,7 @@ pub struct TextColumns {
     /// Whether a line is drawn between columns.
     pub line_between: Option<bool>,
     /// Word: where the columns apply. `Some` only for a dialog with [`apply_to`](TextColumnsDialog::apply_to),
-    /// which always returns it with the changes (WriteWaraq sends it with every `layout.columns`).
+    /// which always returns it with the changes (WordWaraq sends it with every `layout.columns`).
     pub apply: Option<ColumnsApply>,
 }
 
@@ -262,7 +262,7 @@ impl TextColumnsDialog {
     }
 
     /// `count` equal columns of `spacing` filling `width`, each at least [`MIN_COLUMN_WIDTH`]: the
-    /// spacing gives way when the columns would be narrower (WriteWaraq `even_out`).
+    /// spacing gives way when the columns would be narrower (WordWaraq `even_out`).
     pub fn even_rows(width: f32, spacing: f32, count: u32) -> Vec<(f32, f32)> {
         let room = (width - MIN_COLUMN_WIDTH * count as f32).max(0.0);
         let spacing = if count > 1 { spacing.clamp(0.0, room / (count - 1) as f32) } else { spacing };
@@ -334,7 +334,7 @@ impl TextColumnsDialog {
         rows[row].0 = value;
         if other != row {
             // The neighbour gives the difference up to its minimum; the edited column takes back
-            // what the neighbour could not give (WriteWaraq `rebalance`).
+            // what the neighbour could not give (WordWaraq `rebalance`).
             let wanted = rows[other].0 - (value - old);
             let short = (MIN_COLUMN_WIDTH - wanted).max(0.0);
             rows[other].0 = wanted.max(MIN_COLUMN_WIDTH);

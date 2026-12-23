@@ -507,7 +507,7 @@ pub enum GridCrowding {
     Hide,
     /// Doubles the step, at most 32 times, until the lines fit.
     Thin,
-    /// Draws lines down to 1 screen point apart, a faint wash zoomed out (SlidesWaraq's slide grid), and
+    /// Draws lines down to 1 screen point apart, a faint wash zoomed out (DeckWaraq's slide grid), and
     /// nothing for an axis whose lines come closer.
     Dense,
 }

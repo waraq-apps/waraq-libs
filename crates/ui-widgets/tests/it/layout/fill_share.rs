@@ -6,8 +6,8 @@ use std::cell::Cell;
 use std::rc::Rc;
 use waraq_behavior::ColumnWidth;
 use waraq_ui::buttons::Button;
-use waraq_ui::contract::{Show as _, ShowContainer as _};
-use waraq_ui::layout_components::{Grid, Stack};
+use waraq_ui::contract::{BodyCx, Gap, Show as _, ShowContainer as _};
+use waraq_ui::layout_components::{Grid, Row, Stack};
 use waraq_ui::testing::{Fixture, trial};
 
 const TOLERANCE: f32 = 0.5;
@@ -45,4 +45,43 @@ fn a_fill_child_leaves_room_for_later_siblings() {
     let gap = pane.min.y - grid.max.y;
     assert!(gap >= -TOLERANCE, "the pane starts after the grid: {dump}");
     assert!((grid.height() + gap + pane.height() - stack.height()).abs() <= TOLERANCE, "the grid takes what the pane leaves: {dump}");
+}
+
+/// Every filling child of a `Row` stays within the row's height: the Comparison View's two pictures, a row shown at
+/// the body of a stack with a footer, each fit a cell as tall as that body.
+#[trial]
+fn every_fill_child_of_a_row_stays_within_the_rows_height() {
+    const ROOM: Vec2 = Vec2::new(600.0, 400.0);
+    let seen = Rc::new(Cell::new((Rect::NOTHING, [Rect::NOTHING; 3])));
+    let out = Rc::clone(&seen);
+    let mut fixture = Fixture::new(move |ui| {
+        let out = Rc::clone(&out);
+        let area = ui.max_rect();
+        let bar = |ui: &mut egui::Ui, _: &mut BodyCx<'_>| {
+            let _ = Button::new("Bar").show(ui);
+        };
+        Stack::new().fill().footer(bar).show_at(ui, area, |ui, body| {
+            let cells = Cell::new([Rect::NOTHING; 3]);
+            let row = Row::new().fill().gap(Gap::Tight).show_at(ui, body.rect, |ui, _| {
+                for n in 0..3 {
+                    Stack::new().fill().show(ui, |_, cell| {
+                        let mut all = cells.get();
+                        all[n] = cell.rect;
+                        cells.set(all);
+                    });
+                }
+            });
+            if !ui.is_sizing_pass() {
+                out.set((row.output.rect, cells.get()));
+            }
+        });
+    });
+    fixture.room(ROOM).settle();
+    let (row, cells) = seen.get();
+    assert!(row.height() > 0.0, "the row showed: {row:?}");
+    for (n, cell) in cells.iter().enumerate() {
+        assert!(cell.height() > 0.0, "cell {n} showed: {cells:?}");
+        let inside = cell.top() >= row.top() - TOLERANCE && cell.bottom() <= row.bottom() + TOLERANCE;
+        assert!(inside, "cell {n} {cell:?} stays within the row {row:?}: {cells:?}");
+    }
 }

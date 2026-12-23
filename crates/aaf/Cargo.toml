@@ -16,3 +16,7 @@ waraq-timeline = { workspace = true }
 # WAV and AIFF around embedded PCM essence: the one WAV/AIFF implementation, not a second one here.
 waraq-audio = { workspace = true, features = ["decode-native", "pcm-encode"] }
 thiserror = { workspace = true }
+
+[dev-dependencies]
+waraq-media = { workspace = true, features = ["mxf"] }
+tempfile = "3"

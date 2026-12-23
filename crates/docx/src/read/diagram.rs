@@ -543,7 +543,7 @@ impl Reader<'_> {
         rels.by_id(&id).is_some_and(|r| !r.external && rel_is(&r.kind, rt::DIAGRAM_DRAWING)).then_some(id)
     }
 
-    /// The SmartArt model of a diagram WriteWaraq wrote (its data part exactly as WriteWaraq writes
+    /// The SmartArt model of a diagram WordWaraq wrote (its data part exactly as WordWaraq writes
     /// it); `None` for any other.
     pub(super) fn smart_art_spec(&mut self, gd: &El, rels: &Rels) -> Option<waraq_wordmodel::smart_art::SmartArtSpec> {
         let dm = gd.child("dgm:relIds")?.attr("r:dm")?;

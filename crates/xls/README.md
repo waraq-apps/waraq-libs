@@ -100,7 +100,7 @@ and past it cells keep their saved results. Nothing indexes by a number from the
 
 ## Origin
 
-Moved from SheetsWaraq's `sheetswaraq-xlsx` crate (`crates/xlsx/src/xls.rs` and `xls/`, at
-`5cf52c5f`), where it read straight into SheetsWaraq's workbook model. RString cells come from
-WriteWaraq's mail-merge reader (`crates/formats/src/sheet/xls.rs`), as does the fixture writer
+Moved from GridWaraq's `gridwaraq-xlsx` crate (`crates/xlsx/src/xls.rs` and `xls/`, at
+`5cf52c5f`), where it read straight into GridWaraq's workbook model. RString cells come from
+WordWaraq's mail-merge reader (`crates/formats/src/sheet/xls.rs`), as does the fixture writer
 in `waraq_xls::testing`.

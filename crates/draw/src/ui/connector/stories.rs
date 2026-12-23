@@ -126,7 +126,7 @@ fn share(x: f64, y: f64, w: f64, h: f64) -> Rect {
     Rect::from_origin_size((width * x, height * y), Size::new(width * w, height * h))
 }
 
-/// Three boxes; the third has six numbered sites (two on each long side and one on each short side), as SlidesWaraq's
+/// Three boxes; the third has six numbered sites (two on each long side and one on each short side), as DeckWaraq's
 /// shapes have.
 fn board_targets() -> Vec<ConnectionTarget> {
     let third = share(0.38, 0.62, 0.26, 0.28);

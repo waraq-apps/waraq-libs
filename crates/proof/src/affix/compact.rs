@@ -1,4 +1,4 @@
-//! WriteWaraq's compact byte format: `to_bytes` and `from_bytes`.
+//! WordWaraq's compact byte format: `to_bytes` and `from_bytes`.
 
 use super::build::FlagText;
 use super::parse::{RawRule, Rules, cap_try, push_rep, split_fields, zero_empty};
@@ -7,7 +7,7 @@ use super::{
 };
 
 impl AffixDict {
-    /// Serialize to WriteWaraq's compact format: raw-deflate of `WCAFF2`, a `FLAG` line when flags
+    /// Serialize to WordWaraq's compact format: raw-deflate of `WCAFF2`, a `FLAG` line when flags
     /// aren't one character each, the comments, the tables and rules as text lines, a `WORDS`
     /// line, then one line per stem, front-coded against the previous one (a byte with the shared
     /// prefix length in bytes, the rest of the word, `/` and its flags if any). Flags are written

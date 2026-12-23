@@ -5,8 +5,8 @@ use crate::contract::{
     Animate as _, Bind, BindMut, Common, Component, Cx, Edit as _, EditResponse, MeasureCx, PaintUi, Pointer as _, Role, Styled as _, spec,
 };
 
-use crate::style::{ComponentStyle, FocusLook, StyleCx, SurfaceKind, SurfaceLook, SurfaceStyle};
-use egui::{CornerRadius, Rect, Vec2};
+use crate::style::{ComponentStyle, FocusLook, StyleCx, SurfaceEdge, SurfaceKind, SurfaceLook, SurfaceStyle};
+use egui::{CornerRadius, Rect, Stroke, Vec2};
 use waraq_behavior::{Flow, Metrics, Sense};
 use waraq_theme::{Stateful, States};
 
@@ -60,17 +60,25 @@ impl Component for Switch<'_> {
         let control = cx.control();
         let colors = &cx.tokens.color;
         let radius = CornerRadius::same((control.icon / 2.0).round() as u8);
-        let thumb = SurfaceStyle { radius: CornerRadius::same(u8::MAX), ..cx.surface(SurfaceKind::Knob) };
+        let knob = SurfaceStyle { radius: CornerRadius::same(u8::MAX), ..cx.surface(SurfaceKind::Knob) };
+        let states = |knob: SurfaceStyle| {
+            States::new(knob, knob, knob, knob.disabled(cx.color(colors.state.disabled_fill).egui(), cx.color(colors.line.divider).egui()))
+        };
+        // Under the bare well the knob is the panel's colour: ringed in the muted ink on the dark track while off, flat
+        // on the lit track while on.
+        let (track, thumb) = if cx.env::<super::ChoiceLook>() == super::ChoiceLook::Well {
+            let panel = SurfaceStyle { fill: cx.color(colors.surface.panel).egui(), edge: SurfaceEdge::None, shadow: None, ..knob };
+            let ring = Stroke::new(cx.tokens.stroke.medium, cx.color(colors.text.muted).egui());
+            let ringed = SurfaceStyle { edge: SurfaceEdge::Border(ring), ..panel };
+            (super::lit_track(cx, radius), Stateful::new(ringed).off(states(ringed)).on(states(panel)))
+        } else {
+            (super::indicator(cx, radius), Stateful::new(knob).off(states(knob)))
+        };
         SwitchStyle {
             metrics: Metrics::new().min_size(Vec2::new(0.0, control.height)),
             focus: cx.focus_look(),
-            track: super::indicator(cx, radius),
-            thumb: Stateful::new(thumb).off(States::new(
-                thumb,
-                thumb,
-                thumb,
-                thumb.disabled(cx.color(colors.state.disabled_fill).egui(), cx.color(colors.line.divider).egui()),
-            )),
+            track,
+            thumb,
             width: control.icon * LENGTH_IN_HEIGHTS,
             height: control.icon,
             inset: cx.tokens.space.gap.tight,

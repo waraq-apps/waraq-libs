@@ -72,7 +72,7 @@ pub struct TableSizePickerStyle {
 
 /// The picker inside a menu.
 ///
-/// - The pointer hovers a square only on the square itself; the gap between squares hovers none (WriteWaraq's picker).
+/// - The pointer hovers a square only on the square itself; the gap between squares hovers none (WordWaraq's picker).
 /// - Squares up to the hovered one take the selected fill with an accent outline; the others are sunken wells.
 /// - Keys: the grid is one Tab stop; the arrows move the hovered square, Left and Right on across the rows and Up and
 ///   Down stopping at the first and last rows, and Space or Enter inserts the hovered size. The grid previews a new table in the

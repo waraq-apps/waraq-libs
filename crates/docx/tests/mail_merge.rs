@@ -6,9 +6,9 @@ use quick_xml::events::Event;
 
 const W: &str = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
 const R: &str = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
-const SOURCE: &str = "file:///__writewaraq_missing_source__/recipients%20%26%20names.xlsx";
-const ODSO: &str = "file:///__writewaraq_missing_source__/connection.odc";
-const TEMPLATE: &str = "file:///__writewaraq_missing_source__/letter.dotx";
+const SOURCE: &str = "file:///__wordwaraq_missing_source__/recipients%20%26%20names.xlsx";
+const ODSO: &str = "file:///__wordwaraq_missing_source__/connection.odc";
+const TEMPLATE: &str = "file:///__wordwaraq_missing_source__/letter.dotx";
 
 fn fixture(merge: &str, relationships: &str) -> Vec<u8> {
     let settings = format!(r#"<w:settings xmlns:w="{W}" xmlns:r="{R}"><w:attachedTemplate r:id="template"/>{merge}</w:settings>"#);
@@ -121,8 +121,8 @@ fn assert_sources(bytes: &[u8]) {
 
 #[test]
 fn orphaned_native_mail_merge_bookkeeping_refuses_the_save() {
-    const ORIGINAL: &str = "writewaraq:settings.orig";
-    const RELATIONSHIPS: &str = "writewaraq:settings.mailMerge.rels";
+    const ORIGINAL: &str = "wordwaraq:settings.orig";
+    const RELATIONSHIPS: &str = "wordwaraq:settings.mailMerge.rels";
     let source = fixture(&merge(), &source_rels());
     let imported = waraq_docx::read(&source).unwrap();
     assert!(imported.passthrough.contains_key(RELATIONSHIPS));
@@ -199,7 +199,7 @@ fn header_sources_and_prefix_aliases_survive() {
         .replace("<w:mailMerge>", &format!(r#"<w:mailMerge xmlns:p="{W}" xmlns:rel="{R}">"#))
         .replace("<w:src r:id=\"rId2\"/>", "<p:src rel:id='rId2'/>");
     let rels = format!(
-        r#"{}<Relationship Id="header" Type="{R}/mailMergeHeaderSource" Target="file:///__writewaraq_missing_source__/columns.csv" TargetMode="External"/>"#,
+        r#"{}<Relationship Id="header" Type="{R}/mailMergeHeaderSource" Target="file:///__wordwaraq_missing_source__/columns.csv" TargetMode="External"/>"#,
         source_rels()
     );
     let mut doc = waraq_docx::read(&fixture(&merge, &rels)).unwrap();
@@ -212,7 +212,7 @@ fn header_sources_and_prefix_aliases_survive() {
         let rels = elements(&part(&saved, "word/_rels/settings.xml.rels"), "Relationship");
         let header = rels.iter().find(|r| &r["Id"] == header_id).unwrap();
         assert_eq!(header["Type"], format!("{R}/mailMergeHeaderSource"));
-        assert_eq!(header["Target"], "file:///__writewaraq_missing_source__/columns.csv");
+        assert_eq!(header["Target"], "file:///__wordwaraq_missing_source__/columns.csv");
         assert_eq!(header["TargetMode"], "External");
         let src_id = &elements(&settings, "w:src")[0]["r:id"];
         assert_eq!(rels.iter().find(|r| &r["Id"] == src_id).unwrap()["Target"], ODSO);

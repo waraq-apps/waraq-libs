@@ -1,6 +1,6 @@
 //! Table cell borders and padding (ODF 1.3 §20.183 `fo:border*`, §20.217–20.221 `fo:padding*`).
 //! LibreOffice gives each shared edge to one cell only (left and bottom, the first row's top, the
-//! last column's right); WriteWaraq's cells each have all four sides.
+//! last column's right); WordWaraq's cells each have all four sides.
 
 use crate::text::tests::{NS_T, package};
 use crate::text::{export, import};
@@ -115,9 +115,9 @@ fn only_rows_set_to_repeat_are_written_as_header_rows() {
 
 #[test]
 fn a_table_styles_look_is_written_into_its_cells() {
-    // A WriteWaraq table in a built-in style (blue header row, banded rows, bold header text):
+    // A WordWaraq table in a built-in style (blue header row, banded rows, bold header text):
     // ODF has no table styles of that kind, so each cell gets what the style gives it, and
-    // LibreOffice (and WriteWaraq, reopening it) draws the same table.
+    // LibreOffice (and WordWaraq, reopening it) draws the same table.
     let mut d = Document::new();
     let mut t = waraq_wordmodel::Table::new(3, 2, 288.0);
     t.props.style = Some("GridTable4AccentBlue".into());
@@ -214,7 +214,7 @@ fn set_side(c: &mut waraq_wordmodel::table::Cell, set: impl Fn(&mut Borders)) {
 const HAIR: Border = Border { style: BorderStyle::Single, width: 0.0, color: Some(Rgb(0, 0, 0)), space: 0.0 };
 const NO_LINE: Border = Border { style: BorderStyle::None, width: 0.0, color: None, space: 0.0 };
 
-/// waraq-apps/writewaraq#5764: a DOCX cell border of width 0 (`w:sz="0"`, or no `w:sz`) is a line
+/// waraq-apps/wordwaraq#5764: a DOCX cell border of width 0 (`w:sz="0"`, or no `w:sz`) is a line
 /// Word draws without giving it room. ODF has no such border, so it is saved at the thinnest line
 /// rather than as `none`.
 #[test]

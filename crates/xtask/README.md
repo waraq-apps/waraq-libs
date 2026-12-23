@@ -257,7 +257,7 @@ fn production_display_names_stay_neutral() {
 The source copies differ in a few rules. An app that switches lists the results that change:
 
 - The eight `display_names.rs` tests compare exactly (`MatchCase::Exact`), read byte and C strings
-  like other strings, skip only `#[cfg(test)] mod` (SheetsWaraq skips any `#[cfg(test)]` item up to
+  like other strings, skip only `#[cfg(test)] mod` (GridWaraq skips any `#[cfg(test)]` item up to
   its `}` or `;`), pass `\x` and `\u{…}` through undecoded, can take the quote in `'\"'` as the
   start of a string (LightWaraq, FigWaraq, PhotoWaraq), follow folder links, skip a file root named
   like a test file, and stop with a panic on a file they cannot read (FigWaraq returns the error).
@@ -339,17 +339,17 @@ The source copies differ from this module in a few rules. An app that switches l
 that change, and the files that the 69 extensions newly select:
 
 - Every source copy but LightWaraq accepts a backticked path anywhere in the document, in prose or
-  in any column. SlidesWaraq also takes every backticked span in the document as a pattern. No source
+  in any column. DeckWaraq also takes every backticked span in the document as a pattern. No source
   copy skips code blocks or reads multi-backtick spans.
 - No source copy reports bad entries or case-only near rows, or checks an unmerged file once. Each
   one follows symbolic links to the file and counts it as an asset, and none has a size limit on
   the document.
-- VectorWaraq (`repo_files` in `xtask/src/main.rs`), DesignWaraq, CADWaraq, SheetsWaraq and
+- VectorWaraq (`repo_files` in `xtask/src/main.rs`), DesignWaraq, CADWaraq, GridWaraq and
   LightWaraq list files without `-z`, so Git quotes a name with a non-ASCII letter, a `"`, a `\` or
   a control character such as a newline, and the check passes over it. DesignWaraq, CADWaraq and
-  SlidesWaraq do not check Git's exit status.
-- SlidesWaraq and WriteWaraq replace bytes of a name that is not UTF-8; this module reports an error.
-- SlidesWaraq's patterns have no trailing-`/` folder form. LightWaraq's checker skips table rows
+  DeckWaraq do not check Git's exit status.
+- DeckWaraq and WordWaraq replace bytes of a name that is not UTF-8; this module reports an error.
+- DeckWaraq's patterns have no trailing-`/` folder form. LightWaraq's checker skips table rows
   with fewer than five cells and first-cell spans without a `/`.
 
 ## Lock
@@ -645,22 +645,22 @@ fn version(rest: &[&str]) -> Result<(), String> {
 | `layers`: `Class`, `Dep`, `Crate`, `Violation`, `check`, `from_metadata`, the ordered chains and UI prefixes, and the tests `clean_downward_graph_passes`, `upward_dependency_flagged`, `sideways_dependency_flagged`, `l0_foundation_chain_allowed_one_way`, `self_dev_dependency_ignored`, `upward_dev_dependency_flagged`, `ui_crates_below_l6_flagged`, `unregistered_crate_is_error`, `testkit_only_as_dev_dependency`, `apps_and_xtask_exempt`, `metadata_parsing` | DesignWaraq `xtask/src/layers.rs` at [4bc6f8a](https://github.com/waraq-apps/designwaraq/blob/4bc6f8a730f1f12321f5a442b94f30513d7a3f93/xtask/src/layers.rs) |
 | `layers`: numbered standalone crates and their lists, sideways pairs, UI dev-dependencies, and the tests in `layers::tests::pdfwaraq` | PdfWaraq `xtask/src/layers.rs` at [ee9bf28](https://github.com/waraq-apps/pdfwaraq/blob/ee9bf2812671f9f7b53e631f4f9f8b6543bf7995/xtask/src/layers.rs) |
 | `layers`: standalone exceptions and the tests in `layers::tests::photowaraq` | PhotoWaraq `xtask/src/layers.rs` at [58d11d9](https://github.com/waraq-apps/photowaraq/blob/58d11d91ea46041650058284163008d534431329/xtask/src/layers.rs) |
-| `layers`: format allowlists and the tests in `layers::tests::sheetswaraq` | SheetsWaraq `xtask/src/layers.rs` at [06c2b14](https://github.com/waraq-apps/sheetswaraq/blob/06c2b1440b0134ec184561dcc2275fdb5f18a5af/xtask/src/layers.rs) |
-| `layers`: dev-only exceptions | SlidesWaraq `xtask/src/layers.rs` at [4b93429](https://github.com/waraq-apps/slideswaraq/blob/4b93429c9ec3921042f5d4ff27efa5ae999336fb/xtask/src/layers.rs) |
+| `layers`: format allowlists and the tests in `layers::tests::gridwaraq` | GridWaraq `xtask/src/layers.rs` at [06c2b14](https://github.com/waraq-apps/gridwaraq/blob/06c2b1440b0134ec184561dcc2275fdb5f18a5af/xtask/src/layers.rs) |
+| `layers`: dev-only exceptions | DeckWaraq `xtask/src/layers.rs` at [4b93429](https://github.com/waraq-apps/deckwaraq/blob/4b93429c9ec3921042f5d4ff27efa5ae999336fb/xtask/src/layers.rs) |
 | `layers`: `SameLayer::Allowed` and `sideways` for a flat table (EffectWaraq allows every same-layer dependency in L0 and listed pairs above it) | EffectWaraq `xtask/src/main.rs` at [d4e33b2](https://github.com/waraq-apps/effectwaraq/blob/d4e33b2bda4515d456408b9bd8afb7e536770a40/xtask/src/main.rs) |
-| `names`: the literal lexer, whole-word matching, allowed literals, the tree walk and the tests `production_display_names_stay_neutral`, `guard_distinguishes_labels_from_identifiers_and_comments`, `guard_scans_production_after_test_only_items`, `guard_skips_escaped_character_literals`, `guard_decodes_whitespace_escapes` | CADWaraq `crates/ui-egui/tests/display_names.rs` at [8e69890](https://github.com/waraq-apps/cadwaraq/blob/8e6989022398ff5f79adaab77d19fdd7137591f3/crates/ui-egui/tests/display_names.rs) and SlidesWaraq at [b0c77eb](https://github.com/waraq-apps/slideswaraq/blob/b0c77ebd6a6fe6c9037cfbe1c8a7f397304b2205/crates/ui-egui/tests/display_names.rs) |
+| `names`: the literal lexer, whole-word matching, allowed literals, the tree walk and the tests `production_display_names_stay_neutral`, `guard_distinguishes_labels_from_identifiers_and_comments`, `guard_scans_production_after_test_only_items`, `guard_skips_escaped_character_literals`, `guard_decodes_whitespace_escapes` | CADWaraq `crates/ui-egui/tests/display_names.rs` at [8e69890](https://github.com/waraq-apps/cadwaraq/blob/8e6989022398ff5f79adaab77d19fdd7137591f3/crates/ui-egui/tests/display_names.rs) and DeckWaraq at [b0c77eb](https://github.com/waraq-apps/deckwaraq/blob/b0c77ebd6a6fe6c9037cfbe1c8a7f397304b2205/crates/ui-egui/tests/display_names.rs) |
 | `names`: the test `guard_scans_after_escaped_character_literals` | AniWaraq `crates/engine/tests/display_names.rs` at [3435e98](https://github.com/waraq-apps/aniwaraq/blob/3435e9868150312e54694c0a70082609b2fe8573/crates/engine/tests/display_names.rs) |
 | `names`: read errors returned, and the test `source_read_failures_are_reported` | FigWaraq `crates/mcp/tests/display_names.rs` at [bad07e4](https://github.com/waraq-apps/figwaraq/blob/bad07e4433240cad046589129c084bd2fc36f097/crates/mcp/tests/display_names.rs) |
-| `names`: the tests `guard_scans_production_after_test_only_items_and_parses_raw_labels`, `guard_skips_escaped_character_literals_without_hiding_labels`, and `exceptions` for a group-label prefix | WriteWaraq `crates/ui-egui/tests/display_names.rs` at [323cf78](https://github.com/waraq-apps/writewaraq/blob/323cf78232ff3c07f9dbb7989ed729d5851c9773/crates/ui-egui/tests/display_names.rs) |
+| `names`: the tests `guard_scans_production_after_test_only_items_and_parses_raw_labels`, `guard_skips_escaped_character_literals_without_hiding_labels`, and `exceptions` for a group-label prefix | WordWaraq `crates/ui-egui/tests/display_names.rs` at [323cf78](https://github.com/waraq-apps/wordwaraq/blob/323cf78232ff3c07f9dbb7989ed729d5851c9773/crates/ui-egui/tests/display_names.rs) |
 | `names`: `exceptions` for a message prefix | LightWaraq `crates/ui-egui/tests/display_names.rs` at [6b2b7e6](https://github.com/waraq-apps/lightwaraq/blob/6b2b7e6d1117e683a1701568e56f979d061e4699/crates/ui-egui/tests/display_names.rs) |
-| `names`: a single file as a root | SheetsWaraq `crates/ui-egui/tests/display_names.rs` at [f204433](https://github.com/waraq-apps/sheetswaraq/blob/f2044337c7e195bdf6bec1b3914937a3dd386749/crates/ui-egui/tests/display_names.rs) |
+| `names`: a single file as a root | GridWaraq `crates/ui-egui/tests/display_names.rs` at [f204433](https://github.com/waraq-apps/gridwaraq/blob/f2044337c7e195bdf6bec1b3914937a3dd386749/crates/ui-egui/tests/display_names.rs) |
 | `names`: allowed literals | PhotoWaraq `crates/ui-egui/tests/display_names.rs` at [d6557b9](https://github.com/waraq-apps/photowaraq/blob/d6557b9a8b40f0542a99e7382ec2b5250548e27b/crates/ui-egui/tests/display_names.rs) |
 | `names`: `MatchCase::AsciiInsensitive`, manifest descriptions, text files, the marker and the line above it, the literal's first line, and the tests `rust_literals_skip_comments_identifiers_tests_and_marked_lines`, `whole_words_only`, `docs_packaging_and_manifests`, `scope`, `injected_strings_fail_the_gate`, `the_tree_is_clean` | VectorWaraq `xtask/src/brands.rs` at [107078a](https://github.com/waraq-apps/vectorwaraq/blob/107078ad10870f8a8fdeade9bd5627a3eea34a67/xtask/src/brands.rs) |
 | `stats`: the folder walk that skips directory links, and the table | DesignWaraq `xtask/src/stats.rs` at `dc9eea2695` |
-| `stats`: regular files only, and `a_walk_does_not_follow_directory_links` | WriteWaraq `xtask/src/stats.rs` at `6b163b33dc` |
+| `stats`: regular files only, and `a_walk_does_not_follow_directory_links` | WordWaraq `xtask/src/stats.rs` at `6b163b33dc` |
 | `stats`: the entry budget that returns an error, and its two tests | CADWaraq `xtask/src/stats.rs` at `ca87680fb0` |
-| `stats`: the per-file size limit, and its two tests | SheetsWaraq `xtask/src/stats.rs` at `9e9f13114f` |
-| `icon::ico`: `pack`, `png_size` and the tests `packs_directory_and_payloads`, `rejects_bad_input`, `committed_icon_is_valid` | SlidesWaraq `xtask/src/ico.rs` at [ae9d525](https://github.com/waraq-apps/slideswaraq/blob/ae9d525bce365083bb62b4754bdd346feb2a79b0/xtask/src/ico.rs); CADWaraq's copy differs only in its icon path |
+| `stats`: the per-file size limit, and its two tests | GridWaraq `xtask/src/stats.rs` at `9e9f13114f` |
+| `icon::ico`: `pack`, `png_size` and the tests `packs_directory_and_payloads`, `rejects_bad_input`, `committed_icon_is_valid` | DeckWaraq `xtask/src/ico.rs` at [ae9d525](https://github.com/waraq-apps/deckwaraq/blob/ae9d525bce365083bb62b4754bdd346feb2a79b0/xtask/src/ico.rs); CADWaraq's copy differs only in its icon path |
 | `icon::icns`: `pack`, the slot table and the tests `fills_every_slot_of_each_size`, `rejects_bad_input`, `committed_icon_is_valid`, `packs_icns_elements` | waraq-launcher `xtask/src/icns.rs` at [019330f](https://github.com/waraq-apps/waraq-launcher/blob/019330f99aa90a3d6501e134fc48df8d719e15a2/xtask/src/icns.rs); MaterialWaraq `xtask/src/ico.rs` at [6e952a9](https://github.com/waraq-apps/materialwaraq/blob/6e952a9a10f9bce77f330e430a828c066be6ad9b/xtask/src/ico.rs) |
 | `icon`: the test `rejects_non_png` | VectorWaraq `xtask/src/ico.rs` at [4373205](https://github.com/waraq-apps/vectorwaraq/blob/437320509da102f5d9aca44d411ffb254f071932/xtask/src/ico.rs) |
 | The whole-PNG check, the RGBA check for `.ico`, the size order and duplicate check, `Limits`, the checked lengths and offsets, `read_pngs` and the readers | written here |
@@ -670,12 +670,12 @@ fn version(rest: &[&str]) -> Result<(), String> {
 | `version`: the path dependency pins and the test `moves_the_workspace_crates_pins_with_it` | PdfWaraq `xtask/src/version.rs` at [3e30645](https://github.com/waraq-apps/pdfwaraq/blob/3e3064532f04fd6ec769c6bd7b2c97464757970e/xtask/src/version.rs) |
 | `version`: the `toml_edit` edit that keeps quotes and line endings, the `=OLD` pins, the `Cargo.lock` restore, the size limits, the unchanged-version case and the one-`set`-at-a-time lock | written here |
 | `assets`: `is_asset`, the exact-row check, `run`, the three asset folders and the test `detects_unattributed_assets` | VectorWaraq `xtask/src/assets.rs` at [bada8e1](https://github.com/waraq-apps/vectorwaraq/blob/bada8e17103db9917de44e40a1cead5a7fc71c3c/xtask/src/assets.rs) and DesignWaraq `xtask/src/assets.rs` at [8b169f8](https://github.com/waraq-apps/designwaraq/blob/8b169f8ee7832e60ed1ac4c9f5dd34f954d3a992/xtask/src/assets.rs) |
-| `assets`: the CADWaraq and WriteWaraq extension lists, the `-z` listing, the exit-status check and the tests in `assets::tests::writewaraq` | CADWaraq `xtask/src/assets.rs` at [8e69890](https://github.com/waraq-apps/cadwaraq/blob/8e6989022398ff5f79adaab77d19fdd7137591f3/xtask/src/assets.rs), WriteWaraq `xtask/src/assets.rs` at [42a5df5](https://github.com/waraq-apps/writewaraq/blob/42a5df5f94e03288037f731ffd86dee7c7cf1332/xtask/src/assets.rs) |
-| `assets`: the SlidesWaraq extension list, the pattern table and the tests in `assets::tests::slideswaraq` | SlidesWaraq `xtask/src/assets.rs` at [b0c77eb](https://github.com/waraq-apps/slideswaraq/blob/b0c77ebd6a6fe6c9037cfbe1c8a7f397304b2205/xtask/src/assets.rs) |
-| `assets`: folder-only extensions and the tests in `assets::tests::sheetswaraq` | SheetsWaraq `xtask/src/assets.rs` at [f204433](https://github.com/waraq-apps/sheetswaraq/blob/f2044337c7e195bdf6bec1b3914937a3dd386749/xtask/src/assets.rs) |
+| `assets`: the CADWaraq and WordWaraq extension lists, the `-z` listing, the exit-status check and the tests in `assets::tests::wordwaraq` | CADWaraq `xtask/src/assets.rs` at [8e69890](https://github.com/waraq-apps/cadwaraq/blob/8e6989022398ff5f79adaab77d19fdd7137591f3/xtask/src/assets.rs), WordWaraq `xtask/src/assets.rs` at [42a5df5](https://github.com/waraq-apps/wordwaraq/blob/42a5df5f94e03288037f731ffd86dee7c7cf1332/xtask/src/assets.rs) |
+| `assets`: the DeckWaraq extension list, the pattern table and the tests in `assets::tests::deckwaraq` | DeckWaraq `xtask/src/assets.rs` at [b0c77eb](https://github.com/waraq-apps/deckwaraq/blob/b0c77ebd6a6fe6c9037cfbe1c8a7f397304b2205/xtask/src/assets.rs) |
+| `assets`: folder-only extensions and the tests in `assets::tests::gridwaraq` | GridWaraq `xtask/src/assets.rs` at [f204433](https://github.com/waraq-apps/gridwaraq/blob/f2044337c7e195bdf6bec1b3914937a3dd386749/xtask/src/assets.rs) |
 | `assets`: first-cell rows, folder patterns, forbidden extensions and names, the license column and the tests in `assets::tests::lightwaraq` | LightWaraq `xtask/src/assets.rs` at [25ffe3e](https://github.com/waraq-apps/lightwaraq/blob/25ffe3e5d4ac754829b99dd7368d94185adbf8d5/xtask/src/assets.rs) |
 | `assets`: the policy checks, the cell parser, bad-entry and near-row reports, the size limits, UTF-8 names, skipped folders and the regular-file test | written here |
-| `pins`: exact feature sets, the production walk over normal and build edges, the per-target `cargo tree` feature check, and their five tests | SlidesWaraq `xtask/src/pdf_deps.rs` at `aa3a1baa01` |
+| `pins`: exact feature sets, the production walk over normal and build edges, the per-target `cargo tree` feature check, and their five tests | DeckWaraq `xtask/src/pdf_deps.rs` at `aa3a1baa01` |
 | `pins`: one package per name with an exact version and source, and its three tests | VectorWaraq `xtask/src/pdf_deps.rs` at `34627134fa` |
 | `pins`: required features that allow others, and its five tests | DesignWaraq `xtask/src/pdf_deps.rs` at `18246dddd2` |
 | `pins`: packages forbidden when resolved, and its five tests | EffectWaraq `xtask/src/pdf_deps.rs` at `f31a6b0aef` |
@@ -692,19 +692,19 @@ No app uses this crate yet.
 | App | Status |
 |---|---|
 | DesignWaraq | Planned: `cmd_ci`, `root`, `cargo`, `run`, `cmd_test` and `cmd_doctest` move to `runner`, with `TestMode::PreferNextest`. The step list, `TEST_TARGETS` and the i18n report stay in the app. |
-| DesignWaraq, CADWaraq, VectorWaraq, SlidesWaraq, WriteWaraq, PdfWaraq, PhotoWaraq, SheetsWaraq, EffectWaraq | Planned: `xtask/src/layers.rs` (EffectWaraq: the check in `xtask/src/main.rs`) moves to `layers`. The table, chains, exceptions, UI layer and the tests of the app's own policy stay in the app. |
-| AniWaraq, CADWaraq, SlidesWaraq, FigWaraq, SheetsWaraq, LightWaraq, PhotoWaraq, WriteWaraq | Planned: the lexer and matcher of `display_names.rs` move to `names`, with `MatchCase::Exact`. `BANNED`, `ALLOWED`, `ROOTS`, the prefix exceptions (LightWaraq, WriteWaraq), PhotoWaraq's catalog test and the tests named after them stay in the app. |
+| DesignWaraq, CADWaraq, VectorWaraq, DeckWaraq, WordWaraq, PdfWaraq, PhotoWaraq, GridWaraq, EffectWaraq | Planned: `xtask/src/layers.rs` (EffectWaraq: the check in `xtask/src/main.rs`) moves to `layers`. The table, chains, exceptions, UI layer and the tests of the app's own policy stay in the app. |
+| AniWaraq, CADWaraq, DeckWaraq, FigWaraq, GridWaraq, LightWaraq, PhotoWaraq, WordWaraq | Planned: the lexer and matcher of `display_names.rs` move to `names`, with `MatchCase::Exact`. `BANNED`, `ALLOWED`, `ROOTS`, the prefix exceptions (LightWaraq, WordWaraq), PhotoWaraq's catalog test and the tests named after them stay in the app. |
 | VectorWaraq | Planned: `cargo xtask brands` calls `names::scan` with `MatchCase::AsciiInsensitive`, byte and C strings, `brand-ok` and its desktop entry as `Input::text_mark_above`. The word list, the file selection from `git ls-files` and the message stay in the app. |
 | LightWaraq | Planned: `ci_lock.rs` moves to `lock`, with `LIGHTWARAQ_CI_LOCK` and `LIGHTWARAQ_CI_SLOTS` read by the app. The machine, GPU, corpus and skip report stays in the app. |
-| SlidesWaraq, DesignWaraq, EffectWaraq, VectorWaraq | Planned: `xtask/src/pdf_deps.rs` moves to `pins`. Each app keeps its `pdf-deps` command and its table, and runs `cargo xtask pdf-deps` before and after the switch. |
-| SlidesWaraq | Planned: `xtask/src/ico.rs` moves to `icon::ico`. The `ico` command and `packaging/icons.sh` stay in the app. |
+| DeckWaraq, DesignWaraq, EffectWaraq, VectorWaraq | Planned: `xtask/src/pdf_deps.rs` moves to `pins`. Each app keeps its `pdf-deps` command and its table, and runs `cargo xtask pdf-deps` before and after the switch. |
+| DeckWaraq | Planned: `xtask/src/ico.rs` moves to `icon::ico`. The `ico` command and `packaging/icons.sh` stay in the app. |
 | CADWaraq | Planned: `xtask/src/ico.rs` moves to `icon::ico`. The `ico` command and `packaging/icons.sh` stay in the app. |
 | waraq-launcher | Planned: `xtask/src/ico.rs` and `icns.rs` move to `icon`. The `ico` and `icns` commands stay in the app. |
 | MaterialWaraq | Planned: `pack_ico` and `pack_icns` move to `icon`. The `ico` and `icns` commands stay in the app. |
-| CADWaraq, SlidesWaraq, DesignWaraq, SheetsWaraq, LightWaraq, PhotoWaraq, VectorWaraq, WriteWaraq | Planned: `xtask/src/stats.rs` moves to `stats`. Each app's switch lists its per-crate counts before and after in its pull request. |
+| CADWaraq, DeckWaraq, DesignWaraq, GridWaraq, LightWaraq, PhotoWaraq, VectorWaraq, WordWaraq | Planned: `xtask/src/stats.rs` moves to `stats`. Each app's switch lists its per-crate counts before and after in its pull request. |
 | SoundWaraq, PdfWaraq | Planned: `xtask/src/version.rs` moves to `version`, with the app's root and `CARGO` passed to `run`. `the_real_manifest_has_a_valid_version`, and PdfWaraq's `workspace_rust_version_covers_the_ui_crate`, stay in the app. |
-| VectorWaraq, DesignWaraq, CADWaraq, SlidesWaraq, WriteWaraq, SheetsWaraq, LightWaraq | Planned: `xtask/src/assets.rs` moves to `assets`, each with its own document, folders and row mode; LightWaraq with `RowMode::Patterns`, its forbidden extensions and names, and `license_column: Some(4)`. The `cargo xtask assets` output stays in the app. |
-| LightWaraq, VectorWaraq, PhotoWaraq, DesignWaraq, WriteWaraq | Not switched: each app's own pinned-download code for its test corpora can move to `fetch`. |
+| VectorWaraq, DesignWaraq, CADWaraq, DeckWaraq, WordWaraq, GridWaraq, LightWaraq | Planned: `xtask/src/assets.rs` moves to `assets`, each with its own document, folders and row mode; LightWaraq with `RowMode::Patterns`, its forbidden extensions and names, and `license_column: Some(4)`. The `cargo xtask assets` output stays in the app. |
+| LightWaraq, VectorWaraq, PhotoWaraq, DesignWaraq, WordWaraq | Not switched: each app's own pinned-download code for its test corpora can move to `fetch`. |
 
 Maintainers: the waraq-libs maintainers, until a responsible maintainer or team is agreed in the
 review of this crate's first pull request.

@@ -76,7 +76,7 @@ pub fn inset_from_lights(lights: Lights) -> Option<MacInset> {
 /// The inset for macOS `major` (26 for Tahoe) before a window exists to measure.
 ///
 /// Before 26 the lights are 12 pt, 20 pt apart, 7 pt from the left, in a 28 pt band: 67 / 14.
-/// SlidesWaraq measured macOS 27 at 14 pt, 23 pt apart, 9 pt from the left, in a 32 pt band:
+/// DeckWaraq measured macOS 27 at 14 pt, 23 pt apart, 9 pt from the left, in a 32 pt band:
 /// 78 / 16. macOS 26 has not been measured; it shares 27's redesigned lights, so it uses the same.
 pub fn default_inset(major: u32) -> MacInset {
     let lights = if major >= 26 {
@@ -205,6 +205,27 @@ pub fn set_movable(movable: bool, applied: &mut Option<bool>) {
     }
     #[cfg(not(all(feature = "appkit", target_os = "macos")))]
     let _ = (movable, applied);
+}
+
+/// Orders every visible or minimised app window to the front without activating the app. Returns whether it did: on
+/// macOS with `appkit`, on the main thread; `false` off the main thread and elsewhere.
+pub fn order_front_without_activating() -> bool {
+    #[cfg(all(feature = "appkit", target_os = "macos"))]
+    {
+        use objc2::MainThreadMarker;
+        use objc2_app_kit::NSApplication;
+        let Some(mtm) = MainThreadMarker::new() else { return false };
+        for window in NSApplication::sharedApplication(mtm).windows().iter() {
+            if window.isVisible() || window.isMiniaturized() {
+                window.orderFrontRegardless();
+            }
+        }
+        true
+    }
+    #[cfg(not(all(feature = "appkit", target_os = "macos")))]
+    {
+        false
+    }
 }
 
 /// Sets the opacity (1 is opaque) of the AppKit windows titled `title`. egui has no viewport command for it, so this

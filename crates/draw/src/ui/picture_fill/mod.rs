@@ -1,4 +1,4 @@
-//! [`PictureFillEditor`]: PowerPoint's "Picture or texture fill" pane (SlidesWaraq): the picture's
+//! [`PictureFillEditor`]: PowerPoint's "Picture or texture fill" pane (DeckWaraq): the picture's
 //! source, picked through the host's files, then Stretch offsets or Tile offsets, scale,
 //! alignment and mirror, Rotate with shape and Transparency.
 //!
@@ -92,7 +92,7 @@ impl PictureMode {
         PictureMode::Tile { offset, scale, alignment, mirror }
     }
 
-    /// The smallest tile scale in percent: SlidesWaraq's smallest step (its picture-fill fields show
+    /// The smallest tile scale in percent: DeckWaraq's smallest step (its picture-fill fields show
     /// one decimal), so a scale is never zero or negative. There is no upper limit.
     pub const SCALE: std::ops::RangeInclusive<f64> = 0.1..=f64::INFINITY;
 }

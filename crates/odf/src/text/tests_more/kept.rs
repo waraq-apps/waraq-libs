@@ -1,4 +1,4 @@
-//! What WriteWaraq doesn't model survives a save that doesn't change it: a paragraph nothing
+//! What WordWaraq doesn't model survives a save that doesn't change it: a paragraph nothing
 //! edited is written back as it was read, with the definitions it names (`waraq_wordmodel::kept`,
 //! `odt::kept`).
 //!
@@ -10,8 +10,8 @@ use crate::text::tests::{NS_T, content_of, package, styles_of};
 use crate::text::{export, import};
 use waraq_wordmodel::Pos;
 
-/// A paragraph with an element and an attribute WriteWaraq doesn't read, in automatic styles
-/// naming a common style WriteWaraq doesn't model either, and a font face.
+/// A paragraph with an element and an attribute WordWaraq doesn't read, in automatic styles
+/// naming a common style WordWaraq doesn't model either, and a font face.
 const CONTENT: &str = r#"<office:font-face-decls><style:font-face style:name="Odd Font" svg:font-family="'Odd Font'"/></office:font-face-decls><office:automatic-styles><style:style style:name="P1" style:family="paragraph" style:parent-style-name="Plaque"><style:paragraph-properties fo:margin-left="1in" loext:odd="yes"/></style:style><style:style style:name="T1" style:family="text"><style:text-properties style:font-name="Odd Font" fo:font-weight="bold"/></style:style></office:automatic-styles>"#;
 const PARA: &str = r#"<text:p text:style-name="P1" x:unknown="1">Keep <text:span text:style-name="T1">this</text:span><text:hidden-text text:condition="ooow:1" text:string-value="secret"/> as it is.</text:p>"#;
 
@@ -38,7 +38,7 @@ fn an_unedited_paragraph_is_written_as_it_was_read() {
     assert!(c.contains(r#"style:name="Odd Font""#), "{c}");
     let s = styles_of(&saved);
     assert!(s.contains(r#"style:name="Plaque""#), "{s}");
-    // WriteWaraq's own automatic styles can't take the same names.
+    // WordWaraq's own automatic styles can't take the same names.
     assert!(!c.contains(r#"style:name="P1" style:family="paragraph"><"#) || c.matches(r#"style:name="P1""#).count() == 1, "{c}");
     // And it reads back the same.
     let back = import(&saved).unwrap();
@@ -56,13 +56,13 @@ fn an_edited_paragraph_is_written_from_the_model() {
     assert!(c.contains("Now Keep"), "{c}");
     // The paragraph nobody touched still is as read.
     assert!(c.contains("<text:p>Other.</text:p>"), "{c}");
-    // WriteWaraq's names keep clear of the file's.
+    // WordWaraq's names keep clear of the file's.
     assert!(c.contains(r#"text:style-name="wcP"#) || !c.contains(r#"style:name="P1""#), "{c}");
 }
 
 #[test]
-fn a_style_edited_in_writewaraq_is_written_as_edited() {
-    // A custom style a kept paragraph names: WriteWaraq's version, not the one read.
+fn a_style_edited_in_wordwaraq_is_written_as_edited() {
+    // A custom style a kept paragraph names: WordWaraq's version, not the one read.
     let styles = format!(
         r#"<office:document-styles {NS_T}><office:styles><style:style style:name="Note" style:family="paragraph"><style:text-properties fo:font-size="9pt"/></style:style></office:styles></office:document-styles>"#
     );
@@ -128,7 +128,7 @@ fn unedited_style_definitions_are_written_as_read() {
     assert!(s.contains(r#"x:odd="1""#) && s.contains(r#"xmlns:x="urn:example:x""#), "{s}");
     assert_eq!(s.matches("<text:notes-configuration text:note-class=\"footnote\"").count(), 1, "{s}");
     assert_eq!(s.matches(r#"<style:style style:name="Standard""#).count(), 1, "{s}");
-    // A style changed in WriteWaraq: that one is WriteWaraq's, the others still the file's.
+    // A style changed in WordWaraq: that one is WordWaraq's, the others still the file's.
     if let Some(st) = std::sync::Arc::make_mut(&mut d.styles).styles.iter_mut().find(|s| s.id == "Quote") {
         st.chr.bold = Some(true);
     }
@@ -354,7 +354,7 @@ fn an_unused_namesakes_picture_stays_when_the_used_style_is_edited() {
     assert!(m.contains(r#"manifest:full-path="Pictures/only.png""#), "{m}");
 }
 
-/// A file defining what WriteWaraq doesn't model: a gradient, a paragraph style no text of its
+/// A file defining what WordWaraq doesn't model: a gradient, a paragraph style no text of its
 /// own uses, a default style's writing mode, and a frame style naming them.
 fn file_with_definitions() -> Vec<u8> {
     let ns = crate::text::tests::NS_T;
@@ -376,7 +376,7 @@ fn changing_one_style_leaves_the_files_other_definitions_alone() {
     let as_read = |saved: &[u8]| {
         let s = crate::text::tests::entry(saved, "styles.xml");
         assert!(s.contains(r#"draw:gradient draw:name="Sunset""#), "its gradient: {s}");
-        assert!(s.contains(r#"fo:margin-bottom="7pt""#), "a style WriteWaraq doesn't model: {s}");
+        assert!(s.contains(r#"fo:margin-bottom="7pt""#), "a style WordWaraq doesn't model: {s}");
         assert!(s.contains(r#"style:wrap="dynamic""#), "what its frames derive from: {s}");
         assert!(s.contains(r#"style:writing-mode="page""#) && s.contains(r#"fo:language="de""#), "its default style: {s}");
         s
@@ -388,7 +388,7 @@ fn changing_one_style_leaves_the_files_other_definitions_alone() {
     let s = as_read(&saved);
     assert!(s.contains(r#"fo:font-size="13pt""#), "the change: {s}");
     assert_eq!(crate::text::import(&saved).unwrap().styles.get("Quote").unwrap().chr.size, Some(13.0));
-    // A style the file defined: that one is WriteWaraq's now, the others still the file's.
+    // A style the file defined: that one is WordWaraq's now, the others still the file's.
     let mut d = crate::text::import(&bytes).unwrap();
     Arc::make_mut(&mut d.styles).get_mut("Eigen").unwrap().chr.size = Some(21.0);
     let saved = crate::text::export(&d).unwrap();
@@ -398,18 +398,18 @@ fn changing_one_style_leaves_the_files_other_definitions_alone() {
     let mut d = crate::text::import(&bytes).unwrap();
     Arc::make_mut(&mut d.numbering).add_list(waraq_wordmodel::numbering::ListKind::Bullet);
     as_read(&crate::text::export(&d).unwrap());
-    // Normal changed: the default style and Standard are WriteWaraq's.
+    // Normal changed: the default style and Standard are WordWaraq's.
     let mut d = crate::text::import(&bytes).unwrap();
     Arc::make_mut(&mut d.styles).default_chr.size = Some(15.0);
     let s = crate::text::tests::entry(&crate::text::export(&d).unwrap(), "styles.xml");
     assert!(s.contains(r#"fo:font-size="15pt""#), "{s}");
     assert!(s.contains(r#"draw:gradient draw:name="Sunset""#) && s.contains(r#"fo:margin-bottom="7pt""#), "the rest stays: {s}");
-    // Nothing changed: the file's own, and none of WriteWaraq's over them.
+    // Nothing changed: the file's own, and none of WordWaraq's over them.
     let d = crate::text::import(&bytes).unwrap();
     as_read(&crate::text::export(&d).unwrap());
 }
 
-/// A style deleted in WriteWaraq stays deleted: the file's own definition doesn't come back with
+/// A style deleted in WordWaraq stays deleted: the file's own definition doesn't come back with
 /// the definitions that stay as read.
 #[test]
 fn a_deleted_style_stays_deleted() {
@@ -426,7 +426,7 @@ fn a_deleted_style_stays_deleted() {
     assert!(crate::text::import(&saved).unwrap().styles.get("Eigen").is_none());
 }
 
-/// A file's style whose name has a space (`My_20_Custom`, WriteWaraq's `MyCustom`) is one style. An
+/// A file's style whose name has a space (`My_20_Custom`, WordWaraq's `MyCustom`) is one style. An
 /// edit reaches its definition under the file's name, a deletion removes it, and left alone it
 /// stays as read with no second definition. A style nothing uses any more keeps its edit.
 #[test]
@@ -476,7 +476,7 @@ fn a_style_named_with_a_space_is_the_files_style() {
     assert!(def(&saved, "My_20_Custom").is_some_and(|m| m.contains(r#"fo:font-size="21pt""#)), "{saved}");
 }
 
-/// Two of the file's names WriteWaraq has as one style (`My_20_Custom` and `My_Custom` are both
+/// Two of the file's names WordWaraq has as one style (`My_20_Custom` and `My_Custom` are both
 /// `MyCustom`): edited, each is written under its own name, neither lost nor doubled.
 #[test]
 fn two_names_for_one_style_both_stay_when_it_is_edited() {
@@ -575,7 +575,7 @@ fn an_edited_styles_name_is_written_escaped() {
 }
 
 /// An edited style's parent is the file's style the import read it from, not another of the
-/// file's styles WriteWaraq would have under the same id (`BaseStyle`, `Base_20_Style`).
+/// file's styles WordWaraq would have under the same id (`BaseStyle`, `Base_20_Style`).
 #[test]
 fn a_rewritten_styles_parent_is_the_one_it_was_read_from() {
     use std::sync::Arc;
@@ -592,7 +592,7 @@ fn a_rewritten_styles_parent_is_the_one_it_was_read_from() {
     assert_eq!(back.styles.resolve_char(back.body[0].as_para().unwrap().props.style.as_deref(), &Default::default()).size, 30.0, "inherited");
 }
 
-/// A style nothing in the file uses keeps its own definition when a used one WriteWaraq has
+/// A style nothing in the file uses keeps its own definition when a used one WordWaraq has
 /// under the same id (`My_20_Custom`, `My_Custom`) is edited.
 #[test]
 fn an_unused_style_sharing_an_edited_ones_id_keeps_its_definition() {
@@ -607,11 +607,11 @@ fn an_unused_style_sharing_an_edited_ones_id_keeps_its_definition() {
     assert!(theirs.contains(r#"fo:font-size="30pt""#) && theirs.contains("#ff0000"), "as read: {theirs}");
 }
 
-/// A style nothing in the file uses, named as WriteWaraq names a used one (`MyCustom` beside
-/// `My_20_Custom`, which WriteWaraq has as `MyCustom`), keeps its definition when the used one is
+/// A style nothing in the file uses, named as WordWaraq names a used one (`MyCustom` beside
+/// `My_20_Custom`, which WordWaraq has as `MyCustom`), keeps its definition when the used one is
 /// edited or deleted.
 #[test]
-fn an_unused_style_named_as_writewaraq_names_an_edited_one_keeps_its_definition() {
+fn an_unused_style_named_as_wordwaraq_names_an_edited_one_keeps_its_definition() {
     use std::sync::Arc;
     let s = r##"<style:style style:name="Standard" style:family="paragraph" style:class="text"/><style:style style:name="My_20_Custom" style:family="paragraph" style:parent-style-name="Standard"><style:text-properties fo:font-size="9pt"/></style:style><style:style style:name="MyCustom" style:family="paragraph" style:parent-style-name="Standard"><style:text-properties fo:font-size="30pt" fo:color="#ff0000"/></style:style>"##;
     let as_read = |saved: &str| {
@@ -635,7 +635,7 @@ fn an_unused_style_named_as_writewaraq_names_an_edited_one_keeps_its_definition(
 }
 
 /// A paragraph written from the model names the file's style it was read with (`My_20_Custom`),
-/// not a style of the file's that WriteWaraq's name for it would land on (`MyCustom`, unused).
+/// not a style of the file's that WordWaraq's name for it would land on (`MyCustom`, unused).
 #[test]
 fn an_edited_paragraph_keeps_its_styles_file_name_beside_an_unused_namesake() {
     use std::sync::Arc;
@@ -658,7 +658,7 @@ fn an_edited_paragraph_keeps_its_styles_file_name_beside_an_unused_namesake() {
 }
 
 /// A style made after reading (`NewChild`), based on a file's style beside an unused namesake
-/// (`My_20_Custom`, WriteWaraq's `MyCustom`, beside `MyCustom`), derives from the file's style it
+/// (`My_20_Custom`, WordWaraq's `MyCustom`, beside `MyCustom`), derives from the file's style it
 /// was based on.
 #[test]
 fn a_new_style_based_on_one_beside_an_unused_namesake_derives_from_it() {
@@ -682,8 +682,8 @@ fn a_new_style_based_on_one_beside_an_unused_namesake_derives_from_it() {
     assert_eq!(got, 9.0, "{saved}\n{}", content_of(&bytes));
 }
 
-/// A style made after reading (`NewChild`), based on a file's style WriteWaraq names otherwise
-/// (`Base_20_Style`, WriteWaraq's `BaseStyle`), derives from the file's style, with what WriteWaraq
+/// A style made after reading (`NewChild`), based on a file's style WordWaraq names otherwise
+/// (`Base_20_Style`, WordWaraq's `BaseStyle`), derives from the file's style, with what WordWaraq
 /// doesn't model of it.
 #[test]
 fn a_new_style_based_on_a_renamed_one_derives_from_the_files() {
@@ -722,8 +722,8 @@ fn edited_text_keeps_its_character_styles_file_name_beside_an_unused_namesake() 
     assert!(c.contains(r#"style:parent-style-name="My_20_Accent""#) && !c.contains(r#"="MyAccent""#), "{c}");
 }
 
-/// An edited style the file names as WriteWaraq does (`Eigen`), whose parent WriteWaraq names
-/// otherwise (`Base_20_Style`, WriteWaraq's `BaseStyle`), still derives from the file's parent.
+/// An edited style the file names as WordWaraq does (`Eigen`), whose parent WordWaraq names
+/// otherwise (`Base_20_Style`, WordWaraq's `BaseStyle`), still derives from the file's parent.
 #[test]
 fn an_edited_style_under_its_own_name_keeps_its_parents_file_name() {
     use std::sync::Arc;
@@ -740,7 +740,7 @@ fn an_edited_style_under_its_own_name_keeps_its_parents_file_name() {
     assert_eq!(back.styles.resolve_char(back.body[0].as_para().unwrap().props.style.as_deref(), &Default::default()).size, 30.0, "inherited");
 }
 
-/// A character style WriteWaraq read under another id (`AccentChar`, as a paragraph style has
+/// A character style WordWaraq read under another id (`AccentChar`, as a paragraph style has
 /// `Accent`), edited, is written under the file's name: the text written as read names that.
 #[test]
 fn an_edited_character_style_read_under_another_id_keeps_the_files_name() {
@@ -763,7 +763,7 @@ fn an_edited_character_style_read_under_another_id_keeps_the_files_name() {
     assert!(text.contains(r#"fo:font-size="21pt""#), "{text}");
 }
 
-/// Many of the file's styles WriteWaraq has under one id (`My-Custom`, `My.Custom`…), one edited:
+/// Many of the file's styles WordWaraq has under one id (`My-Custom`, `My.Custom`…), one edited:
 /// editing the shared id rewrites only the definitions that were read into it.
 #[test]
 fn many_styles_sharing_an_id_keep_unedited_definitions() {
@@ -785,7 +785,7 @@ fn many_styles_sharing_an_id_keep_unedited_definitions() {
 
 #[test]
 fn the_files_font_declarations_are_kept() {
-    // A reader without a font picks its substitute by how the file declares it. WriteWaraq's own
+    // A reader without a font picks its substitute by how the file declares it. WordWaraq's own
     // guess at a font's kind replaced the file's, and a document came back from a save with no
     // edits 13 pages shorter in LibreOffice on a computer without its font.
     let ns = NS_T;
@@ -847,7 +847,7 @@ fn a_fonts_name_spelled_another_way_is_declared_once_as_the_file_has_it() {
 }
 
 /// A face named other than its family (`F1`, `Mystery`): text written from the model names the
-/// family, and that declaration says what the file's does, not WriteWaraq's guess at the font's kind.
+/// family, and that declaration says what the file's does, not WordWaraq's guess at the font's kind.
 #[test]
 fn a_face_named_other_than_its_family_gives_the_family_the_files_declaration() {
     let face =
@@ -901,7 +901,7 @@ fn a_face_is_found_and_named_by_its_own_markup() {
     assert!(import(&saved).is_ok());
 }
 
-/// A font declaration in single quotes is the file's too: it replaces WriteWaraq's, and isn't
+/// A font declaration in single quotes is the file's too: it replaces WordWaraq's, and isn't
 /// declared a second time.
 #[test]
 fn a_font_declaration_in_single_quotes_is_kept() {

@@ -10,7 +10,7 @@
 //! tried. [`is_private_dir`] is for an app that keeps a folder of its own between runs and
 //! checks it before use.
 //!
-//! [`TempDir`] removes its folder and everything in it on drop (SlidesWaraq's print previews); a
+//! [`TempDir`] removes its folder and everything in it on drop (DeckWaraq's print previews); a
 //! [`TempFiles`] owns several and removes each when asked or on drop.
 
 use std::fs::{File, Metadata};
@@ -19,7 +19,7 @@ use std::sync::atomic::{AtomicU64, Ordering};
 
 use crate::PlatformText;
 
-/// How many names [`TempDir::new`] tries before giving up: 128 (SlidesWaraq's loop).
+/// How many names [`TempDir::new`] tries before giving up: 128 (DeckWaraq's loop).
 pub const TEMP_ATTEMPTS: usize = 128;
 
 /// An owner-only folder in the system's temporary folder, removed with its contents on drop.
@@ -37,7 +37,7 @@ impl TempDir {
 
     /// [`TempDir::new`] inside `base`. Fails with `AlreadyExists` after [`TEMP_ATTEMPTS`] taken
     /// names, and with any other error at once.
-    // slideswaraq: crates/ui-egui/src/app/files.rs:40 create_private_print_dir
+    // deckwaraq: crates/ui-egui/src/app/files.rs:40 create_private_print_dir
     // cadwaraq: crates/ui-egui/src/control.rs:568 create_private_shot_dir, :584 create_private_dir
     pub fn new_in(base: &Path, prefix: &str) -> std::io::Result<TempDir> {
         static NEXT: AtomicU64 = AtomicU64::new(0);
@@ -84,7 +84,7 @@ impl TempDir {
 }
 
 impl Drop for TempDir {
-    // slideswaraq: crates/ui-egui/src/app/files.rs:36 PrintPreviews::drop
+    // deckwaraq: crates/ui-egui/src/app/files.rs:36 PrintPreviews::drop
     fn drop(&mut self) {
         if !self.keep {
             let _ = std::fs::remove_dir_all(&self.path);
@@ -142,7 +142,7 @@ fn has_private_mode(_meta: &Metadata) -> bool {
 }
 
 /// Temporary folders the app owns until it is done with them: print previews open in the system
-/// viewer stay until the next preview or quit (SlidesWaraq).
+/// viewer stay until the next preview or quit (DeckWaraq).
 #[derive(Debug, Default)]
 pub struct TempFiles {
     dirs: Vec<PathBuf>,
@@ -151,7 +151,7 @@ pub struct TempFiles {
 impl TempFiles {
     /// A new private folder with `prefix`, owned until [`discard`](Self::discard) or
     /// [`cleanup`](Self::cleanup), and the path of `file_name` inside it (not created).
-    // slideswaraq: crates/ui-egui/src/app/files.rs:14 PrintPreviews::create_in
+    // deckwaraq: crates/ui-egui/src/app/files.rs:14 PrintPreviews::create_in
     pub fn create(&mut self, prefix: &str, file_name: &str) -> std::io::Result<PathBuf> {
         check_plain(file_name)?;
         let dir = TempDir::new(prefix)?;
@@ -161,7 +161,7 @@ impl TempFiles {
     }
 
     /// Removes the folder that holds `path`, if this owns it.
-    // slideswaraq: crates/ui-egui/src/app/files.rs:21 PrintPreviews::discard
+    // deckwaraq: crates/ui-egui/src/app/files.rs:21 PrintPreviews::discard
     pub fn discard(&mut self, path: &Path) {
         let Some(dir) = path.parent() else { return };
         if let Some(i) = self.dirs.iter().position(|owned| owned == dir) {
@@ -170,7 +170,7 @@ impl TempFiles {
     }
 
     /// Removes every owned folder.
-    // slideswaraq: crates/ui-egui/src/app/files.rs:28 PrintPreviews::cleanup
+    // deckwaraq: crates/ui-egui/src/app/files.rs:28 PrintPreviews::cleanup
     pub fn cleanup(&mut self) {
         for dir in self.dirs.drain(..) {
             let _ = std::fs::remove_dir_all(dir);

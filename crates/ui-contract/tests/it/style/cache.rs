@@ -1,7 +1,8 @@
 //! The style cache, the env key and app style replacements.
 
+use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering};
-use waraq_theme::{Contrast, ContrastChoice, ControlSize, Mode, ModeChoice, Variant};
+use waraq_theme::{Contrast, ContrastChoice, ControlSize, Mode, ModeChoice, SizeValue, Variant};
 use waraq_ui::runtime::env::{Env, RootEnv, system_appearance, system_text_scale};
 use waraq_ui::style::{ComponentStyle, Metrics, StyleCx, StyleKey};
 use waraq_ui::testing::style::{report_os_contrast, report_os_text_scale, root_token_resolves, style_of, tokens, with_cx};
@@ -49,6 +50,29 @@ fn two_components_sharing_a_style_type_get_their_own_style() {
         }
     });
     assert_eq!(BUILDS.load(Ordering::SeqCst), 2, "each key built once, every later read hit the cache");
+}
+
+#[trial]
+fn fresh_roots_reuse_default_tokens_and_keep_custom_sizes_independent() {
+    let mut frames = Frames::new();
+    frames.frame(vec![], |_| {});
+    let first = root_token_resolves(&frames.ctx);
+    for _ in 0..3 {
+        frames.root(RootEnv::new());
+        frames.frame(vec![], |_| {});
+    }
+    assert_eq!(root_token_resolves(&frames.ctx), first, "new roots with default sizes reuse the cached tokens");
+
+    let mut custom = RootEnv::new();
+    Arc::make_mut(&mut custom.sizes).all.insert("size.control.md".into(), SizeValue::Number(36.0));
+    assert!(RootEnv::new().sizes.is_empty(), "a custom override leaves default roots unchanged");
+    frames.root(custom);
+    frames.frame(vec![], |_| {});
+    assert_eq!(root_token_resolves(&frames.ctx), first + 1, "custom sizes resolve separately");
+
+    frames.root(RootEnv::new());
+    frames.frame(vec![], |_| {});
+    assert_eq!(root_token_resolves(&frames.ctx), first + 1, "the previous default tokens are still cached");
 }
 
 /// The OS's appearance reaches the root tokens through the system reader: the colour scheme egui's integration

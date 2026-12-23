@@ -275,7 +275,7 @@ fn a_runs_font_charset_chooses_its_code_page() {
 }
 
 /// Text in an East Asian code page (a Japanese font, charset 128: Shift-JIS) is refused, not
-/// read a byte at a time into replacement characters (review of writewaraq#6345).
+/// read a byte at a time into replacement characters (review of wordwaraq#6345).
 #[test]
 fn east_asian_text_is_refused_not_lost() {
     let fonts: &[(u8, &str)] = &[(0, "Times New Roman"), (128, "MS Mincho")];

@@ -42,7 +42,7 @@ fn parse_legacy(files: &[waraq_settings::migrate::LegacyInput<'_>]) -> Result<(W
 #[wasm_bindgen_test]
 fn a_store_over_local_storage_round_trips_refuses_over_the_cap_and_imports_the_legacy_item() {
     let storage = web_sys::window().unwrap().local_storage().unwrap().unwrap();
-    for key in ["/web/config.toml", "/web/config.toml.bak", "/fresh/config.toml", "writewaraq.ui"] {
+    for key in ["/web/config.toml", "/web/config.toml.bak", "/fresh/config.toml", "wordwaraq.ui"] {
         storage.remove_item(key).unwrap();
     }
 
@@ -63,8 +63,8 @@ fn a_store_over_local_storage_round_trips_refuses_over_the_cap_and_imports_the_l
     assert!(again.get().dark && again.get().note.is_empty());
 
     // With no settings item yet, the legacy item imports into a fresh store.
-    LocalStorageFiles::new(CAP).write(Path::new("writewaraq.ui"), "dark").unwrap();
-    let legacy = LegacyFile { paths: vec![PathBuf::from("writewaraq.ui")], parse: parse_legacy };
+    LocalStorageFiles::new(CAP).write(Path::new("wordwaraq.ui"), "dark").unwrap();
+    let legacy = LegacyFile { paths: vec![PathBuf::from("wordwaraq.ui")], parse: parse_legacy };
     let (mut fresh, report) = SettingsStore::<Web>::open_with(options("/fresh").legacy(vec![legacy]));
     assert!(fresh.get().dark, "{report:?}");
     assert!(matches!(report.source, Source::Legacy(_)), "{report:?}");

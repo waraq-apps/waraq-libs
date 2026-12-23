@@ -148,7 +148,7 @@ impl Body<'_> {
                     float: float.map(Box::new),
                     source: object.map(std::sync::Arc::new),
                 })),
-                // An object kept whole: shown by its replacement picture when WriteWaraq can show
+                // An object kept whole: shown by its replacement picture when WordWaraq can show
                 // it, else by a placeholder.
                 (None, None) if let Some(mut o) = object => {
                     if o.replacement.is_none() {
@@ -265,7 +265,7 @@ impl Body<'_> {
     }
 
     /// The connectors of paragraph `p` glued to shapes (see [`Self::conn_of`]): each end's glue
-    /// point made WriteWaraq's site of the shape it is glued to (an end glued to a shape not read,
+    /// point made WordWaraq's site of the shape it is glued to (an end glued to a shape not read,
     /// or to a glue point of the shape's own, is unglued); and a connector glued at both ends to
     /// shapes anchored in this paragraph, placed alike, runs between their sites. (A connector's
     /// own coordinates are in LibreOffice's drawing layer, not its anchor's.)
@@ -403,7 +403,7 @@ impl Body<'_> {
     }
 }
 
-/// Whether WriteWaraq can show these bytes as a picture (see the function below).
+/// Whether WordWaraq can show these bytes as a picture (see the function below).
 pub(in crate::text) fn readable_picture(data: &[u8]) -> bool {
     waraq_metafile::is_metafile(data) || model::sniff_image(data).is_some()
 }

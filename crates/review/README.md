@@ -1,6 +1,6 @@
 # waraq-review
 
-Review for Waraq apps, from PdfWaraq (Acrobat), FigWaraq (Figma) and SlidesWaraq (PowerPoint).
+Review for Waraq apps, from PdfWaraq (Acrobat), FigWaraq (Figma) and DeckWaraq (PowerPoint).
 
 The core is egui-free:
 

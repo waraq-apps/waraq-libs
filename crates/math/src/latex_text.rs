@@ -21,7 +21,7 @@ fn linear_reads(n: usize) {
 }
 
 // ---------------------------------------------------------------------------------------------
-// Equations: WriteWaraq keeps them in the linear format (`x=(-b±√(b^2-4ac))/2a`).
+// Equations: WordWaraq keeps them in the linear format (`x=(-b±√(b^2-4ac))/2a`).
 
 /// Symbols with a LaTeX command: (character, command without the backslash).
 const MATH_SYMBOLS: &[(char, &str)] = &[
@@ -672,7 +672,7 @@ mod tests {
     }
 
     /// Unmatched and deeply nested groups convert in linear time; nothing the text says becomes a
-    /// TeX command (from WriteWaraq's cross-format tests).
+    /// TeX command (from WordWaraq's cross-format tests).
     #[test]
     fn hostile_math_is_linear_and_carries_no_commands() {
         assert_eq!(linear_to_latex(&"(".repeat(200_000)).len(), 200_000);

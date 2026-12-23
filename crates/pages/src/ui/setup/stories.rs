@@ -30,7 +30,7 @@ fn gridded() -> PageSetup {
     PageSetup { grid: Some(DocumentGrid::new(GridKind::LinesAndChars, 40, 30)), ..PageSetup::default() }
 }
 
-/// WriteWaraq's Page Setup: a Document Grid with the section direction and the vertical alignment in its box, then
+/// WordWaraq's Page Setup: a Document Grid with the section direction and the vertical alignment in its box, then
 /// Headers and footers; the margins, paper sides and grid counts two to a line.
 #[story(PageSetupDialog<'static>, covers = [], drive = Drive::Never)]
 fn page_setup_word(ui: &mut Ui, data: &mut StoryData) -> StoryOutput {

@@ -74,7 +74,7 @@ Input is hostile. Nothing here panics on any bytes.
 
 ## Provenance
 
-Moved from WriteWaraq (`crates/formats/src/odt/crypt.rs`, `odt/flat.rs`, the package reading and
+Moved from WordWaraq (`crates/formats/src/odt/crypt.rs`, `odt/flat.rs`, the package reading and
 writing in `odt/import.rs` and `odt/package.rs`, and `crates/doc/src/zip_guard.rs`), with
-SheetsWaraq's namespace-aware manifest reading. Written from the OASIS OpenDocument 1.3
+GridWaraq's namespace-aware manifest reading. Written from the OASIS OpenDocument 1.3
 specification, W3C XML Encryption (padding), RFC 2898 (PBKDF2) and PKWARE's APPNOTE.TXT.

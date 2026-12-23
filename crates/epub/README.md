@@ -108,6 +108,6 @@ XML documents are read with waraq-xml's limits (depth 256, 2,000,000 nodes) and 
 
 The writer is DesignWaraq's EPUB export packaging (`crates/epub/src/package.rs`: container,
 package document, nested navigation, fixed layout, identifier), with the metadata, date and
-language checks of WriteWaraq's EPUB export. The reader is WriteWaraq's EPUB import container layer
+language checks of WordWaraq's EPUB export. The reader is WordWaraq's EPUB import container layer
 (container, package document, href resolution, entry budgets), moved onto waraq-xml and extended
 to EPUB 2 packages.

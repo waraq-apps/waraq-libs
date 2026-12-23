@@ -669,6 +669,18 @@ fn findings_empty(ui: &mut Ui, _: &mut StoryData) -> StoryOutput {
     findings_list(ui, &[])
 }
 
+/// FilmWaraq's log lists (`LogListLook::Plain`, set at the app's root): the rows lie on the panel, with no well.
+#[story(FindingsList<'static>, covers = [], drive = Drive::Never, title = "Plain")]
+fn findings_plain(ui: &mut Ui, _: &mut StoryData) -> StoryOutput {
+    with_env(
+        ui,
+        |overrides| {
+            overrides.values.set(super::LogListLook::Plain);
+        },
+        |ui| findings_list(ui, &findings(5)),
+    )
+}
+
 #[story(FindingsSummary<'static>, covers = [Default], drive = Drive::Never)]
 fn findings_summary(ui: &mut Ui, _: &mut StoryData) -> StoryOutput {
     FindingsSummary::new(&findings(3)).show(ui).into()
@@ -728,6 +740,18 @@ fn event_list_empty(ui: &mut Ui, _: &mut StoryData) -> StoryOutput {
     event_list(ui, 0)
 }
 
+/// FilmWaraq's log lists (`LogListLook::Plain`, set at the app's root): the rows lie on the panel, with no well.
+#[story(EventList<'static>, covers = [], drive = Drive::Never, title = "Plain")]
+fn event_list_plain(ui: &mut Ui, _: &mut StoryData) -> StoryOutput {
+    with_env(
+        ui,
+        |overrides| {
+            overrides.values.set(super::LogListLook::Plain);
+        },
+        |ui| event_list(ui, 12),
+    )
+}
+
 /// An undo list of `count` actions, "Step 1" the oldest, starting with `mark`, and its footer as the readout: the
 /// actions a pick undoes, or Cancel while none is marked.
 fn undo_list(ui: &mut Ui, mark: &mut UndoMark, mark_at: ValueAt<'_>, count: usize) -> StoryOutput {
@@ -740,7 +764,7 @@ fn undo_list(ui: &mut Ui, mark: &mut UndoMark, mark_at: ValueAt<'_>, count: usiz
     StoryOutput::from(out).readout(footer.as_str())
 }
 
-/// WriteWaraq's undo list: 30 actions, the newest three marked.
+/// WordWaraq's undo list: 30 actions, the newest three marked.
 #[story(UndoList<'static>, covers = [Default, Many], drive = Drive::Never)]
 fn undo_list_many(ui: &mut Ui, data: &mut StoryData) -> StoryOutput {
     let (mark, mark_at) = data.value_at("mark", UndoMark::at(2));
@@ -754,7 +778,7 @@ fn open_undo_history(fixture: &mut Fixture) {
     }
 }
 
-/// The list as WriteWaraq hosts it: a button opens it in a popover.
+/// The list as WordWaraq hosts it: a button opens it in a popover.
 #[story(UndoList<'static>, covers = [Open], drive = Drive::Custom(open_undo_history))]
 fn undo_list_in_a_popover(ui: &mut Ui, data: &mut StoryData) -> StoryOutput {
     let opener = Button::new("Undo History").show(ui);

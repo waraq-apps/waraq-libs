@@ -28,7 +28,7 @@ use crate::ui::view::PlacedPage;
 /// The edge `EDGE.at(n)` with `n` the edge's index in [`MarginEdge::ALL`].
 const EDGE: PartKey = PartKey::new("edge");
 
-/// The least text width (or height) a margin drag leaves, points: one inch (Word). SheetsWaraq leaves 36 pt; an app sets
+/// The least text width (or height) a margin drag leaves, points: one inch (Word). GridWaraq leaves 36 pt; an app sets
 /// its own with [`MarginHandles::min_text`].
 pub const MIN_TEXT: f64 = 72.0;
 
@@ -273,7 +273,7 @@ pub fn clamp_margin(edge: MarginEdge, points: f64, rules: &MarginRules) -> Margi
 /// The margin a drag of the visible `edge` to `at` points from the page's left (or top) edge gives: snapped to
 /// `rules.snap` (none when 0), never negative, leaving `rules.min_text` between it and the opposite margin (and the
 /// gutter). On an even page of mirrored margins the pointer is reflected across the page and the edge swapped
-/// (WriteWaraq #2914). A header or footer stays within its page margin, and the top and bottom margins stay beyond them.
+/// (WordWaraq #2914). A header or footer stays within its page margin, and the top and bottom margins stay beyond them.
 pub fn dragged_margin(edge: MarginEdge, at: f64, rules: &MarginRules) -> MarginChange {
     let swapped = rules.mirrored_even && matches!(edge, MarginEdge::Left | MarginEdge::Right);
     let (edge, at) = match edge {
@@ -461,14 +461,16 @@ impl Component for MarginHandles<'_> {
         let rules = self.rules(edges, 0.0);
         let (grab, strip) = (cx.style.grab, cx.style.strip);
         let words = cx.words::<MarginHandlesWords>();
-        // A hole round each marker as drawn leaves the marker to the ruler. An edge the holes cut into is widened to three
-        // grabs, so it stays grabbable beside a marker at the margin (indent 0).
-        let holes: Vec<(Pos2, f32)> = self.clear_of.iter().map(|clear| (clear.center(), clear.size().length() / 2.0)).collect();
+        // A hole round each marker's press area leaves the marker to the ruler: a disc as wide as the area's larger side,
+        // so its corners stay the edge's. An edge the holes cut into is widened to a grab past the widest hole on each
+        // side (at least three grabs), so it stays grabbable beside a marker at the margin (indent 0).
+        let holes: Vec<(Pos2, f32)> = self.clear_of.iter().map(|clear| (clear.center(), clear.width().max(clear.height()) / 2.0)).collect();
+        let beside = holes.iter().fold(3.0 * grab, |width, &(_, radius)| width.max(2.0 * (radius + grab)));
         for &visible in self.edges_shown() {
             let mut divider = self.divider(&rules, visible, rect, (grab, strip));
             let bar = Flow::new(rect, cx.flow.is_rtl()).to_physical(divider.bar);
             if holes.iter().any(|&(centre, radius)| bar.distance_to_pos(centre) < radius) {
-                divider = self.divider(&rules, visible, rect, (3.0 * grab, strip));
+                divider = self.divider(&rules, visible, rect, (beside, strip));
             }
             divider::declare_focusing_excluding(cx, rect, EDGE, visible.index(), &divider, holes.clone()).tooltip(visible.name(&words).clone());
         }

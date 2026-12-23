@@ -240,11 +240,11 @@ fn union_holds_every_app_list() {
             "wav",
             "mp3",
         ],
-        // DesignWaraq, CADWaraq and WriteWaraq add these to VectorWaraq's list without `vectorwaraq` and `drawwaraq`.
+        // DesignWaraq, CADWaraq and WordWaraq add these to VectorWaraq's list without `vectorwaraq` and `drawwaraq`.
         &["indd", "idml", "designwaraq", "dxf", "dwg", "docx", "odt", "rtf"],
-        // SlidesWaraq
-        &["slideswaraq", "pptx", "potx", "ppsx", "thmx", "mov", "webm", "m4a", "ogg", "flac"],
-        // SheetsWaraq
+        // DeckWaraq
+        &["deckwaraq", "pptx", "potx", "ppsx", "thmx", "mov", "webm", "m4a", "ogg", "flac"],
+        // GridWaraq
         &["xlsx", "xlsm", "xls"],
         // LightWaraq
         &["avif", "dng", "cr2", "cr3", "nef", "arw", "raf", "orf", "rw2", "rwl", "raw", "pef", "srw", "heic", "jxl", "cube", "xmp"],
@@ -269,7 +269,7 @@ fn oversized_documents_are_errors() {
     assert!(matches!(read_document(dir.path(), "none.md", 64), Err(Error::Document(_))));
 }
 
-mod slideswaraq {
+mod deckwaraq {
     use super::*;
 
     const DECK: Policy<'static> = Policy {
@@ -320,7 +320,7 @@ mod slideswaraq {
     }
 }
 
-mod writewaraq {
+mod wordwaraq {
     use super::*;
 
     #[test]
@@ -346,7 +346,7 @@ mod writewaraq {
     }
 }
 
-mod sheetswaraq {
+mod gridwaraq {
     use super::*;
 
     const GRID: Policy<'static> = Policy {

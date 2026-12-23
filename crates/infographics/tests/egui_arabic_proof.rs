@@ -52,7 +52,9 @@ fn egui_arabic_measurements() {
     let mut last: Vec<(String, f32, f32, f32, f32)> = Vec::new();
     // The fonts are applied at the start of the next pass: measure in the third.
     for pass in 0..3 {
-        let _ = ctx.run(RawInput::default(), |ctx| {
+        let _ = ctx.run_ui(RawInput::default(), |ui| {
+            let ctx = ui.ctx().clone();
+            let ctx = &ctx;
             if pass < 2 {
                 return;
             }

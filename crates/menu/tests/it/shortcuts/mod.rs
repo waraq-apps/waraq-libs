@@ -12,8 +12,8 @@ pub(crate) mod sets;
 pub(crate) mod tabs;
 pub(crate) mod undo_toggle;
 
-use std::cell::Cell;
-use std::rc::Rc;
+use std::sync::Arc;
+use std::sync::atomic::{AtomicBool, Ordering};
 
 use egui::{Key, Modifiers};
 use serde_json::json;
@@ -175,14 +175,14 @@ fn automation_replacement_preserves_the_shortcut_when_the_app_rejects_it() {
 
 #[trial]
 fn confirming_an_automation_replacement_checks_the_current_app_rule() {
-    let accepted = Rc::new(Cell::new(true));
+    let accepted = Arc::new(AtomicBool::new(true));
     let rule = accepted.clone();
     let mut rig = Rig::tuned(Platform::Mac, |options| {
-        options.accept = Some(Box::new(move |_, _| if rule.get() { Ok(()) } else { Err("That shortcut is unavailable".into()) }));
+        options.accept = Some(Box::new(move |_, _| if rule.load(Ordering::SeqCst) { Ok(()) } else { Err("That shortcut is unavailable".into()) }));
     });
     rig.set_json_field("command", json!("file.save")).unwrap();
     rig.set_json_field("replace", json!({"old": "Cmd+S", "new": "Cmd+E"})).unwrap();
-    accepted.set(false);
+    accepted.store(false, Ordering::SeqCst);
     rig.answer("Take It");
     assert_eq!(rig.bindings("file.save"), ["Cmd+S"]);
     assert_eq!(rig.bindings("file.export"), ["Cmd+E"]);

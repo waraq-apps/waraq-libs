@@ -1062,6 +1062,12 @@ impl Panel {
                 });
                 ui.horizontal(|ui| {
                     for (label, a) in [(look.t("فتح في المتصفح", "Open in browser"), WebAct::Browser), (look.t("مفتاح API", "API key"), WebAct::Api)] {
+                        // Two quiet links side by side read as one sentence without a mark between them.
+                        if matches!(a, WebAct::Api) {
+                            ui.add_space(6.0);
+                            ui.label(RichText::new("|").size(11.5).color(look.skin.mute));
+                            ui.add_space(6.0);
+                        }
                         if ui.add(Button::new(RichText::new(label).size(11.5).color(look.skin.mute)).frame(false)).clicked() {
                             act = Some(a);
                         }

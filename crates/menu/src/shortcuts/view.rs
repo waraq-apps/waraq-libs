@@ -26,7 +26,7 @@ use waraq_ui::layout_components::{Grid, Row, Stack};
 use waraq_ui::primitives::IconSpec;
 use waraq_ui::runtime::env::Label;
 use waraq_ui::runtime::motion::Animate as _;
-use waraq_ui::tabs::{Tab, TabKind, TabStrip};
+use waraq_ui::tabs::{DialogTabLook, Tab, TabKind, TabStrip};
 
 use crate::shortcuts::rows::AreaId;
 use crate::shortcuts::state::{DialogState, Env};

@@ -3,6 +3,7 @@
 mod alternate;
 pub mod bar;
 pub(crate) mod edit;
+mod gallery;
 pub(crate) mod icon_row;
 pub(crate) mod item;
 #[doc(hidden)]
@@ -19,6 +20,7 @@ pub use alternate::Alternate;
 pub use bar::{MenuBar, MenuBarOutput, MenuBarStyle, MenuHelp, MenuTitle, MenuTitleLook, MenuTitlePad};
 pub(crate) use edit::text_menu;
 pub use edit::{EditMenu, EditMenuOutput};
+pub use gallery::{GalleryEntry, GallerySection, MenuGallery, MenuGalleryOutput};
 pub use icon_row::{MenuIcon, MenuIconRow, MenuIconRowOutput};
 pub use item::{ContextMenuShortcuts, MenuIcons, MenuItem, MenuItemOutput, MenuItemStyle, MenuShortcut, MenuShortcutType};
 pub use level::ValueMark;

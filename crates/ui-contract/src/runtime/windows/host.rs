@@ -385,6 +385,14 @@ impl WindowHost {
         super::native::native_of(&self.ctx, viewport)?.raw_handle()
     }
 
+    /// The native handle of `viewport`'s own window, for a child (a web view, a driver dialog's owner) that must sit in
+    /// exactly that window: `RawWindowHandle::Win32` with its `HWND`. `None` on other platforms, for a viewport that
+    /// is not open, and while its OS window is not found yet (the lookup repeats each pass, so ask again later).
+    pub fn raw_window_handle(&self, viewport: ViewportId) -> Option<raw_window_handle::RawWindowHandle> {
+        let hwnd = self.native_window_handle(viewport)?;
+        Some(raw_window_handle::RawWindowHandle::Win32(raw_window_handle::Win32WindowHandle::new(hwnd)))
+    }
+
     /// Moves the system pointer to `to` in desktop points; false where the platform cannot.
     pub fn warp_pointer(&self, to: Pos2) -> bool {
         let system = shared(&self.ctx, |shared| shared.system.clone());

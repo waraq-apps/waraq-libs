@@ -7,12 +7,14 @@
 
 use egui::{Id, Key, Modifiers, Ui};
 use std::cell::Cell;
+use std::cell::RefCell;
 use std::rc::Rc;
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::overlay::OpenerEscape;
 use waraq_ui::contract::{Bind, Overlay, Show as _, ShowContainer as _, clicked};
 use waraq_ui::popover::Popover;
 use waraq_ui::runtime::focus::{self, FocusTarget, Initial};
+use waraq_ui::text::TextField;
 use waraq_ui::testing::{Fixture, trial};
 
 /// The group choices popover hanging from a "Group" button, which keeps the focus while the popover is open.

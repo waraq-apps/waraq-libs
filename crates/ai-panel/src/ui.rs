@@ -1022,6 +1022,7 @@ impl Panel {
     /// The panel in its main mode: the provider's own web chat under our bar. `parent` is the app window.
     /// The page is a native child, so everything we draw (bar, preview, note) sits above it, never over it.
     pub fn ui_web(&mut self, ui: &mut Ui, host: &mut dyn Host, lang: Lang, dark: bool, parent: Option<&crate::web::Parent>) -> Events {
+        self.forget_stale_undo(host);
         let look = Look { lang, skin: Skin::of(self.provider, dark), provider: self.provider, dark };
         let mut events = Events::default();
         apply_skin(ui, &look);

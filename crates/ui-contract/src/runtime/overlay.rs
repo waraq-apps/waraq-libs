@@ -1445,6 +1445,14 @@ pub fn is_top_modal(ctx: &Context, id: Id) -> bool {
     pass::live_viewports(ctx).into_iter().any(|viewport| top_modal_in(ctx, viewport).is_some_and(|modal| modal.id == id))
 }
 
+/// Whether a modal is open over the running viewport's window, so that what the app draws in it (not in a modal)
+/// stands behind it: a ribbon draws itself disabled then, whatever its commands allow in dialogs.
+#[doc(hidden)]
+pub fn window_blocked(ctx: &Context) -> bool {
+    let viewport = pass::current_viewport(ctx);
+    crate::runtime::commands::modal_root(ctx, viewport).is_some() || ctx.memory(|memory| memory.top_modal_layer()).is_some()
+}
+
 /// Whether the modal layer whose body is running is the top modal layer: a dialog's own chords reach it, wherever the
 /// focus is inside it.
 #[doc(hidden)]

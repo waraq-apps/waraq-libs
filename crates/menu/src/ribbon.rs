@@ -161,7 +161,10 @@ impl<'a, T: Clone + Eq + Hash + Send + Sync + Debug + 'static> Ribbon<'a, T> {
         let label_of = |key: &T| tabs.iter().find(|tab| tab.key == *key).map_or(Label::Empty, |tab| tab.label.clone());
         let role_of = |key: &T| tabs.iter().find(|tab| tab.key == *key).map_or(TabRole::Standard, |tab| tab.role);
 
+        // Behind a modal the whole ribbon is dimmed, the tab names and a control whose command is allowed in dialogs too.
+        let blocked = waraq_ui::runtime::overlay::window_blocked(ui.ctx());
         let ((strip, region), controls) = inspect::record(ui, id, |ui| {
+            ui.add_enabled_ui(!blocked, |ui| {
             let strip: Option<TabStripOutput<T>> = (!tabs.is_empty()).then(|| {
                 let keys: Vec<T> = tabs.iter().map(|tab| tab.key.clone()).collect();
                 let source = keyed(&keys, |key: &T| key.clone()).with_text(|key: &T| Cow::Owned(label_of(key).as_str().to_owned()));
@@ -191,6 +194,8 @@ impl<'a, T: Clone + Eq + Hash + Send + Sync + Debug + 'static> Ribbon<'a, T> {
                 _ => None,
             };
             (strip, region)
+            })
+            .inner
         });
 
         let mut chosen: Option<T> = None;

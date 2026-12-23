@@ -10,7 +10,7 @@ pub use dialog::{
     HostedPrint, PrintAnswer, PrintDialog, PrintDialogOutput, PrintDialogWords, PrintFinish, PrintLayout, PrintMarks, PrintMode, PrintPresets,
     PrintSection, PrintSheet, SheetContent, SheetPage,
 };
-pub use panel::{Destinations, DriverControls, PrintErrorWords, PrintPanel, PrintPanelLayout, PrintPanelOutput, PrintWords, error_text};
+pub use panel::{Destinations, DriverControls, PrintErrorWords, PrintPanel, PrintPanelLayout, PrintPanelOutput, PrintWords, error_text, status_text};
 
 use egui::{Context, Ui};
 use std::collections::HashMap;

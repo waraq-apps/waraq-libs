@@ -59,6 +59,21 @@ waraq_ui::words! {
         cancelled: "printError.cancelled" = "The print job was cancelled before anything was sent to the printer.";
         /// `{reason}` is the spooler's own text, which no word list can translate.
         other: template "printError.other" = "The print spooler reported: {reason}";
+        offline: "printStatus.offline" = "The printer is offline.";
+        paused: "printStatus.paused" = "The printer is paused.";
+        fault: "printStatus.fault" = "The printer reports a fault.";
+    }
+}
+
+/// What to tell the user about a printer that is not ready, in the language of `env`; `None` when it is ready or its
+/// state is not known (nothing to warn about).
+pub fn status_text(env: &Env, status: crate::PrinterStatus) -> Option<String> {
+    let words = env.words::<PrintErrorWords>();
+    match status {
+        crate::PrinterStatus::Offline => Some(words.offline.as_str().to_owned()),
+        crate::PrinterStatus::Paused => Some(words.paused.as_str().to_owned()),
+        crate::PrinterStatus::Error => Some(words.fault.as_str().to_owned()),
+        _ => None,
     }
 }
 

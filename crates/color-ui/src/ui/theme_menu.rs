@@ -37,6 +37,88 @@ waraq_ui::words! {
         standard_table: template "themeColorMenu.standardTable" = "{label} standard colours";
         /// `{slot}` names the base colour and `{variant}` its tint or shade.
         variant: template "themeColorMenu.variant" = "{slot}, {variant}";
+        /// The first dark scheme colour.
+        dark1: "themeColorMenu.dark1" = "Text/Background - Dark 1";
+        /// The first light scheme colour.
+        light1: "themeColorMenu.light1" = "Text/Background - Light 1";
+        /// The second dark scheme colour.
+        dark2: "themeColorMenu.dark2" = "Text/Background - Dark 2";
+        /// The second light scheme colour.
+        light2: "themeColorMenu.light2" = "Text/Background - Light 2";
+        /// `{n}` is the accent's number, 1 to 6.
+        accent: template "themeColorMenu.accent" = "Accent {n}";
+        /// `{percent}` is how much lighter the tint is than its colour.
+        lighter: template "themeColorMenu.lighter" = "Lighter {percent}%";
+        /// `{percent}` is how much darker the shade is than its colour.
+        darker: template "themeColorMenu.darker" = "Darker {percent}%";
+        /// The standard colour.
+        dark_red: "themeColorMenu.darkRed" = "Dark Red";
+        /// The standard colour.
+        red: "themeColorMenu.red" = "Red";
+        /// The standard colour.
+        orange: "themeColorMenu.orange" = "Orange";
+        /// The standard colour.
+        yellow: "themeColorMenu.yellow" = "Yellow";
+        /// The standard colour.
+        light_green: "themeColorMenu.lightGreen" = "Light Green";
+        /// The standard colour.
+        green: "themeColorMenu.green" = "Green";
+        /// The standard colour.
+        light_blue: "themeColorMenu.lightBlue" = "Light Blue";
+        /// The standard colour.
+        blue: "themeColorMenu.blue" = "Blue";
+        /// The standard colour.
+        dark_blue: "themeColorMenu.darkBlue" = "Dark Blue";
+        /// The standard colour.
+        purple: "themeColorMenu.purple" = "Purple";
+    }
+}
+
+impl ThemeColorMenuWords {
+    /// The name of a scheme colour in the menu's language.
+    fn slot(&self, slot: SchemeSlot) -> String {
+        let accent = |n: &str| self.accent.fill(&[("n", n)]);
+        match slot {
+            SchemeSlot::Dk1 | SchemeSlot::Tx1 => self.dark1.as_str().to_owned(),
+            SchemeSlot::Lt1 | SchemeSlot::Bg1 => self.light1.as_str().to_owned(),
+            SchemeSlot::Dk2 | SchemeSlot::Tx2 => self.dark2.as_str().to_owned(),
+            SchemeSlot::Lt2 | SchemeSlot::Bg2 => self.light2.as_str().to_owned(),
+            SchemeSlot::Accent1 => accent("1"),
+            SchemeSlot::Accent2 => accent("2"),
+            SchemeSlot::Accent3 => accent("3"),
+            SchemeSlot::Accent4 => accent("4"),
+            SchemeSlot::Accent5 => accent("5"),
+            SchemeSlot::Accent6 => accent("6"),
+            other => other.label().to_owned(),
+        }
+    }
+
+    /// A tint or shade's name, from the drawing library's "Lighter 80%" or "Darker 25%".
+    fn tint(&self, label: &str) -> String {
+        for (prefix, template) in [("Lighter ", &self.lighter), ("Darker ", &self.darker)] {
+            if let Some(percent) = label.strip_prefix(prefix).and_then(|rest| rest.strip_suffix('%')) {
+                return template.fill(&[("percent", percent)]);
+            }
+        }
+        label.to_owned()
+    }
+
+    /// A standard colour's name, from the drawing library's English one.
+    fn standard_name(&self, name: &str) -> String {
+        let word = match name {
+            "Dark Red" => &self.dark_red,
+            "Red" => &self.red,
+            "Orange" => &self.orange,
+            "Yellow" => &self.yellow,
+            "Light Green" => &self.light_green,
+            "Green" => &self.green,
+            "Light Blue" => &self.light_blue,
+            "Blue" => &self.blue,
+            "Dark Blue" => &self.dark_blue,
+            "Purple" => &self.purple,
+            other => return other.to_owned(),
+        };
+        word.as_str().to_owned()
     }
 }
 
@@ -134,17 +216,17 @@ impl<'a> ThemeColorMenu<'a> {
         for row in 0..=VARIANT_ROWS {
             for (slot, variants) in slots.iter().zip(&variants) {
                 let (name, color, mods) = if row == 0 {
-                    (Label::from(slot.label()), self.scheme.get(*slot), Vec::new())
+                    (Label::from(words.slot(*slot)), self.scheme.get(*slot), Vec::new())
                 } else {
                     let Some(variant) = variants.get(row - 1) else { continue };
-                    let name = words.variant.fill(&[("slot", slot.label()), ("variant", &variant.label)]);
+                    let name = words.variant.fill(&[("slot", &words.slot(*slot)), ("variant", &words.tint(&variant.label))]);
                     (Label::from(name), variant.color, variant.mods.clone().unwrap_or_default())
                 };
                 theme.push((name, MenuColor::from(color).swatch()));
                 picks.push(ColorPick::Scheme { slot: style_slot(*slot), mods });
             }
         }
-        let standard: Vec<_> = STANDARD_COLORS.iter().map(|(color, name)| (Label::from(*name), MenuColor::from(*color).swatch())).collect();
+        let standard: Vec<_> = STANDARD_COLORS.iter().map(|(color, name)| (Label::from(words.standard_name(name)), MenuColor::from(*color).swatch())).collect();
         let stack = Stack::new().id(cx.id.with("theme-color-menu")).gap(Gap::None).least_width(LeastWidth::Popup);
         let mut shown = stack.show(ui, |ui, _| {
             let mut eyedropper = None;

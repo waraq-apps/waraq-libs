@@ -247,6 +247,9 @@ pub(crate) fn show(ui: &mut Ui, env: &crate::runtime::env::Env, edit: Edit<'_>) 
         super::style::set_hint_color(ui, crate::style::rgba_color(hint_color));
         super::style::set_text_cursor(ui, caret_visible);
         super::style::set_text_selection(ui, crate::style::rgba_color(selection.0), crate::style::rgba_color(selection.1));
+        // A right-to-left placeholder is drawn here, one caret's width in from the start edge, where typed text begins:
+        // egui's own hint starts at the edge itself, under the caret, which hides the first letter.
+        let own_hint = rtl && !end_aligned && !centred && galley.is_none() && !multiline && text.as_str().is_empty() && hint.is_some_and(|hint| !hint.is_empty());
         let mut read = text.as_str();
         macro_rules! build {
             ($buffer:expr) => {{
@@ -266,7 +269,7 @@ pub(crate) fn show(ui: &mut Ui, env: &crate::runtime::env::Env, edit: Edit<'_>) 
                     .return_key(if multiline { Some(egui::KeyboardShortcut::new(line_break, egui::Key::Enter)) } else { None })
                     .layouter(&mut layouter)
                     .align(align);
-                if let Some(hint) = hint_text.clone() {
+                if let Some(hint) = hint_text.clone().filter(|_| !own_hint) {
                     edit = edit.hint_text(hint);
                 }
                 if let Some(limit) = char_limit {
@@ -281,6 +284,13 @@ pub(crate) fn show(ui: &mut Ui, env: &crate::runtime::env::Env, edit: Edit<'_>) 
             let mut tracked = TrackedText { text, edits: &mut edits };
             build!(&mut tracked)
         };
+        if own_hint && let Some(hint) = hint {
+            let color = crate::style::rgba_color(hint_color);
+            let shaped = ui.painter().layout_no_wrap(hint.to_owned(), FontId::proportional(font_id.size), color);
+            let caret = ui.visuals().text_cursor.stroke.width;
+            let at = egui::pos2(placed.right() - caret - shaped.size().x, placed.center().y - shaped.size().y / 2.0);
+            ui.painter().galley(at, shaped, color);
+        }
         // egui gives a widget of a disabled `Ui` no focus stop and drops its focus, and so does one that is not
         // interactive; a disabled part whose reason shows on focus, and a part that leaves the pointer to its
         // component, keep both (as `response::widget` does for a root).

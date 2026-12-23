@@ -215,3 +215,134 @@ fn the_group_reads_back_with_the_same_shapes_boxes_and_words() {
     eprintln!("{report}");
     assert!(problems.is_empty(), "{} problems, first ones: {:#?}", problems.len(), &problems[..problems.len().min(12)]);
 }
+
+// ---------------------------------------------------------------------------------------------
+// P1b: the payload in a shape tag (`p:custDataLst`), the carrier the plan proposes.
+// ---------------------------------------------------------------------------------------------
+
+const TAG_NAME: &str = "waraq.infographic.v1";
+
+/// The deck of the exporter's groups read by `waraq-pptx`, each group given its tag, as the app
+/// would do after inserting one; written again by `waraq-pptx`. `light_only` keeps 82 slides.
+fn tagged_deck(cases: &[Case]) -> (Vec<u8>, Vec<String>) {
+    let (bytes, _) = proof_deck(cases);
+    let mut p = waraq_pptx::import(&bytes, &Plain).expect("import");
+    let payloads: Vec<String> = cases.iter().map(|c| Payload::new(&c.kind.sample(c.rtl), &c.options()).to_json()).collect();
+    for (i, json) in payloads.iter().enumerate() {
+        let slide = Arc::make_mut(&mut p.slides[i]);
+        slide.shapes[0].tags = vec![(TAG_NAME.to_string(), json.clone())];
+    }
+    (waraq_pptx::export(&p, &Plain).expect("export tagged"), payloads)
+}
+
+#[test]
+fn the_tag_on_a_group_survives_reading_and_saving_twice() {
+    let cases = all_cases();
+    let (bytes, payloads) = tagged_deck(&cases);
+    let mut problems = Vec::new();
+    let mut deck = bytes.clone();
+    for round in 1..=2 {
+        let p = waraq_pptx::import(&deck, &Plain).expect("import tagged deck");
+        for (i, case) in cases.iter().enumerate() {
+            let g = &p.slides[i].shapes[0];
+            let n = match &g.kind {
+                ShapeKind::Group { children, .. } => children.len(),
+                _ => 0,
+            };
+            if n == 0 {
+                problems.push(format!("round {round} {}: no longer a group with children", case.name()));
+            }
+            match g.tags.iter().find(|t| t.0 == TAG_NAME) {
+                Some((_, v)) if *v == payloads[i] => {}
+                other => problems.push(format!("round {round} {}: tag is {:?}", case.name(), other.map(|t| t.1.len()))),
+            }
+            // Read through the library's own reader: the payload parses and names the same design.
+            if let Some((_, v)) = g.tags.iter().find(|t| t.0 == TAG_NAME) {
+                match Payload::from_json(v) {
+                    Ok(pl) if pl.kind == case.kind.id() => {}
+                    other => problems.push(format!("round {round} {}: payload reads as {:?}", case.name(), other.map(|p| p.kind))),
+                }
+            }
+        }
+        deck = waraq_pptx::export(&p, &Plain).expect("export again");
+    }
+    let dir = proof_dir();
+    std::fs::write(dir.join("p1b_report.json"), format!("{{\n  \"slides\": {},\n  \"problems\": {}\n}}\n", cases.len(), problems.len()))
+        .expect("report");
+    assert!(problems.is_empty(), "{} problems, first: {:#?}", problems.len(), &problems[..problems.len().min(10)]);
+}
+
+/// A damaged or missing tag must leave a plain, editable group and no error on open.
+#[test]
+fn a_damaged_or_missing_tag_leaves_a_normal_group() {
+    let cases: Vec<Case> = all_cases().into_iter().take(8).collect();
+    let (bytes, _) = tagged_deck(&cases);
+    let tag_parts = |parts: &[(String, Vec<u8>)]| parts.iter().filter(|(n, _)| n.starts_with("ppt/tags/")).count();
+    let parts = read_all(&bytes);
+    assert!(tag_parts(&parts) >= cases.len(), "the tags were not written as parts");
+    let variants: Vec<(&str, Vec<(String, Vec<u8>)>)> = vec![
+        ("garbage", parts.iter().map(|(n, d)| (n.clone(), if n.starts_with("ppt/tags/") { b"\x00\xff not xml <<<".to_vec() } else { d.clone() })).collect()),
+        ("empty", parts.iter().map(|(n, d)| (n.clone(), if n.starts_with("ppt/tags/") { Vec::new() } else { d.clone() })).collect()),
+        ("no value", parts.iter().map(|(n, d)| (n.clone(), if n.starts_with("ppt/tags/") { br#"<?xml version="1.0"?><p:tagLst xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"><p:tag name="waraq.infographic.v1"/></p:tagLst>"#.to_vec() } else { d.clone() })).collect()),
+        ("part removed", parts.iter().filter(|(n, _)| !n.starts_with("ppt/tags/")).cloned().collect()),
+    ];
+    let mut report = String::from("{\n");
+    for (what, v) in variants {
+        let deck = write_all(&v);
+        let p = match waraq_pptx::import(&deck, &Plain) {
+            Ok(p) => p,
+            Err(e) => panic!("{what}: the deck does not open: {e}"),
+        };
+        assert_eq!(p.slides.len(), cases.len(), "{what}: slides");
+        for (i, case) in cases.iter().enumerate() {
+            let g = &p.slides[i].shapes[0];
+            let ShapeKind::Group { children, .. } = &g.kind else { panic!("{what} {}: not a group", case.name()) };
+            assert!(!children.is_empty(), "{what} {}: no children", case.name());
+            // What is left of the tag must not parse as a payload of another design.
+            for (_, val) in g.tags.iter().filter(|t| t.0 == TAG_NAME) {
+                assert!(Payload::from_json(val).is_err(), "{what} {}: a damaged tag still reads as a payload", case.name());
+            }
+        }
+        // It still saves.
+        waraq_pptx::export(&p, &Plain).unwrap_or_else(|e| panic!("{what}: cannot save: {e}"));
+        report.push_str(&format!("  \"{what}\": \"opens as a normal group and saves\",\n"));
+    }
+    report.push_str("  \"ok\": true\n}\n");
+    std::fs::write(proof_dir().join("p1c_damaged_tag_report.json"), report).expect("report");
+}
+
+/// The payload holds the chart's own data and nothing about a person, a file or a machine.
+#[test]
+fn the_payload_holds_only_the_charts_own_data() {
+    const KEYS: [&str; 8] = ["v", "kind", "theme", "lang", "width", "background", "arabic_digits", "data"];
+    let mut bad = Vec::new();
+    for case in all_cases() {
+        let json = Payload::new(&case.kind.sample(case.rtl), &case.options()).to_json();
+        let v: serde_json::Value = serde_json::from_str(&json).expect("json");
+        let obj = v.as_object().expect("object");
+        for k in obj.keys() {
+            if !KEYS.contains(&k.as_str()) {
+                bad.push(format!("{}: unexpected key {k}", case.name()));
+            }
+        }
+        for needle in [":\\", ":/", "/Users/", "\\Users\\", "@", "http://", "https://", "file:"] {
+            if json.contains(needle) {
+                bad.push(format!("{}: contains {needle:?}", case.name()));
+            }
+        }
+    }
+    assert!(bad.is_empty(), "{bad:#?}");
+}
+
+/// The small deck for a person to open in PowerPoint: the 41 designs in English and Arabic
+/// (light), each a tagged group, as the app would save it. Written for the workflow; the test
+/// itself only checks the deck reads back.
+#[test]
+fn write_the_powerpoint_check_deck() {
+    let cases: Vec<Case> = all_cases().into_iter().filter(|c| c.theme.id() == "light").collect();
+    assert_eq!(cases.len(), 82);
+    let (bytes, _) = tagged_deck(&cases);
+    let p = waraq_pptx::import(&bytes, &Plain).expect("the deck reads back");
+    assert_eq!(p.slides.len(), 82);
+    std::fs::write(proof_dir().join("waraq-infographics-powerpoint-check.pptx"), &bytes).expect("write deck");
+}

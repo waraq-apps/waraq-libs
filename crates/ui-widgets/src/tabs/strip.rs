@@ -1258,7 +1258,7 @@ impl<K: Clone + Eq + Hash + Send + Sync + std::fmt::Debug + 'static> Collection 
     /// Where the strip takes its width from its content (a dialog sized by what it holds), every tab fits in a row,
     /// each as wide as it measures itself, after the strip lead, so the strip sends no tab to its overflow menu. Not
     /// every tab as wide as the widest: one long name among short ones took a dialog to the most of the window it may
-    /// have (waraq-apps/wordwaraq#7167).
+    /// have (waraq-apps/writewaraq#7167).
     fn ideal_width(&self, _item: Option<Vec2>, line: f32, cx: &StyleCx<'_>) -> f32 {
         if line > 0.0 { line + strip_lead(self.kind, self.width, cx.tokens) } else { 0.0 }
     }

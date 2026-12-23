@@ -40,7 +40,7 @@ fn pictures_round_trip() {
     assert_eq!(again.cell_pictures, back.cell_pictures);
 }
 
-/// The dynamic-array metadata alone, as GridWaraq writes it.
+/// The dynamic-array metadata alone, as SheetsWaraq writes it.
 #[test]
 fn dynamic_arrays_only() {
     let mut doc = new_doc();

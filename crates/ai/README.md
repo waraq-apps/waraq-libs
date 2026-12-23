@@ -94,7 +94,7 @@ translator walks the document as segments, not raw text:
   placeholders (`{count}`), URLs, citation keys, markup tags.
 - **Translated**: prose runs, captions, headings, table cells.
 - Per-app adapters declare the grammar: TexWaraq protects `\command{…}` and
-  math mode; WordWaraq protects field codes; MatWaraq protects code.
+  math mode; WriteWaraq protects field codes; MatWaraq protects code.
 - Batch-friendly: segments → prompt with numbered items → parse numbered
   output; verify count matches, retry split halves on mismatch.
 - Deterministic options: temperature 0-ish, glossary hook (`HashMap<term,
@@ -141,5 +141,5 @@ First-open flow — the "smooth informed" sequence:
 | A2 | `OpenAiCompat` provider | `translate` a string through Ollama/OpenAI with mocked HTTP tests |
 | A3 | `LocalGguf` on candle | Qwen2.5-0.5B loads and answers on CPU in a test (model fixture fetched in-test, skipped without network) |
 | A4 | `translate` segmentation | LaTeX/code/placeholder round-trip tests — protected spans byte-identical |
-| A5 | AI tab in one pilot app (suggest TexWaraq or WordWaraq) | download → translate document end-to-end, live status UX |
+| A5 | AI tab in one pilot app (suggest TexWaraq or WriteWaraq) | download → translate document end-to-end, live status UX |
 | A6 | Commands + MCP surface | `ai.*` commands reachable via control channel |

@@ -16,7 +16,7 @@ fn the_embedding_app_names_itself_in_app_xml() {
         assert!(output.status.success() && stdout.contains("application name verified"), "{stdout}\n{stderr}");
         return;
     }
-    assert_eq!(waraq_docx::application_name(), "WordWaraq", "the default");
+    assert_eq!(waraq_docx::application_name(), "WriteWaraq", "the default");
     waraq_docx::set_application_name("Example Writer");
     waraq_docx::set_application_name("Other");
     assert_eq!(waraq_docx::application_name(), "Example Writer", "only the first call counts");

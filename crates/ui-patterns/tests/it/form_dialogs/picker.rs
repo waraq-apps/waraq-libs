@@ -1,5 +1,5 @@
 //! A picker form dialog: a category list, a grid of tiles a few rows high and a large preview with its name and a
-//! sentence about it, side by side (WordWaraq's Insert SmartArt). Opening it settles in a frame or two.
+//! sentence about it, side by side (WriteWaraq's Insert SmartArt). Opening it settles in a frame or two.
 
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
@@ -87,7 +87,7 @@ impl PaneContent<u32> for TextPane {
     }
 }
 
-/// WordWaraq's audit: the SmartArt text pane shows beside the page for a few frames, then closes in the frame the
+/// WriteWaraq's audit: the SmartArt text pane shows beside the page for a few frames, then closes in the frame the
 /// picker opens. Every frame from the third after that runs one pass.
 #[trial]
 fn a_picker_dialog_opened_as_a_pane_closes_settles() {

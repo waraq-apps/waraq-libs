@@ -32,7 +32,7 @@ use waraq_theme::variant::Tone;
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 #[non_exhaustive]
 pub enum PreferencesLayout {
-    /// A page list beside the shown page, each row's control in a field named by the row: WordWaraq's preferences.
+    /// A page list beside the shown page, each row's control in a field named by the row: WriteWaraq's preferences.
     #[default]
     Paged,
     /// One scrolling column of cards, a card per listed page with its groups, each row's label then its control on one

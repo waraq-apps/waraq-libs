@@ -353,7 +353,7 @@ pub enum LabelGap {
     #[default]
     Inline,
     /// `space.gap.section`: a page's property list, whose values stand in their own column apart from the names
-    /// (DeckWaraq's Info page).
+    /// (SlidesWaraq's Info page).
     Section,
 }
 

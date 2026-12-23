@@ -97,7 +97,7 @@ fn round_trip_keeps_values_and_unknown_keys() {
     assert_eq!(format::write(&again).unwrap(), text, "writing is stable");
 }
 
-/// An app's own `shape` replaces the theme's for that app only (WordWaraq's rounded-rectangle buttons under
+/// An app's own `shape` replaces the theme's for that app only (WriteWaraq's rounded-rectangle buttons under
 /// Waraq's capsules), and it is written back.
 #[test]
 fn an_apps_own_shape_replaces_the_themes_for_that_app() {

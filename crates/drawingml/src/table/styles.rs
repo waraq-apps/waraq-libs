@@ -45,7 +45,7 @@ pub fn guid(text: &str) -> String {
 
 fn own_guid(style: &str) -> String {
     // The seed is part of the format: files written earlier carry GUIDs made from it.
-    guid(&format!("deckwaraq-table-style:{style}"))
+    guid(&format!("slideswaraq-table-style:{style}"))
 }
 
 /// Is `g` the GUID [`guid_for_style`] makes for one of the styles in [`crate::table::table_styles`]?

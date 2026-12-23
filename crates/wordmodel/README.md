@@ -4,7 +4,7 @@ A word-processing document model: stories, paragraphs, runs, tables, sections, s
 fields, content controls, notes, comments, revisions, floating objects, drawings and math. It is
 what the DOCX, RTF, ODT and other text-format crates read into and write from.
 
-It is WordWaraq's document model (`crates/doc`), moved without its editing code. Module paths,
+It is WriteWaraq's document model (`crates/doc`), moved without its editing code. Module paths,
 type names and serde attributes are as they were, so an app that re-exports the crate keeps its
 native file format.
 

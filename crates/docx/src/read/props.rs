@@ -544,7 +544,7 @@ fn shd_fill(e: &El) -> Option<Rgb> {
 impl PropCtx {
     /// One border (`CT_Border`); its theme colour supersedes `w:color`, as for text. One without
     /// `w:sz` is width 0, as `w:sz="0"`: Word draws both at its thinnest line and gives them no
-    /// room, for paragraph, character and page borders (waraq-apps/wordwaraq#5065).
+    /// room, for paragraph, character and page borders (waraq-apps/writewaraq#5065).
     pub fn border(&self, e: &El) -> Border {
         self.border_or(e, 0.0)
     }
@@ -565,7 +565,7 @@ impl PropCtx {
 
     /// `w:tblBorders`, `w:tcBorders`, and a table style's. A border without `w:sz` is width 0 here
     /// too, as `w:sz="0"`: Word gives neither any room, where `w:sz="1"` takes an eighth of a
-    /// point (waraq-apps/wordwaraq#5764). Read as half a point, every row below a pandoc table's
+    /// point (waraq-apps/writewaraq#5764). Read as half a point, every row below a pandoc table's
     /// header rule moved down half a point.
     pub fn table_borders(&self, e: &El) -> Borders {
         self.borders_or(e, 0.0)

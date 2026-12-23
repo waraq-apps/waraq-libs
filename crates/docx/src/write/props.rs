@@ -32,7 +32,7 @@ impl Drop for ThemeFontsGuard {
 
 /// A Latin theme slot worth writing: it names `font` in the theme being saved. Otherwise (the
 /// font was changed, or the theme was, or no theme is known) it is left out, so Word shows
-/// `font` as WordWaraq does.
+/// `font` as WriteWaraq does.
 fn latin_slot(slot: Option<ThemeFont>, font: Option<&String>) -> Option<&'static str> {
     let (slot, font) = (slot?, font?);
     let names = |(major, minor): &(String, String)| {

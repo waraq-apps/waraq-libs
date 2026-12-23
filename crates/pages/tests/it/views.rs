@@ -954,7 +954,7 @@ fn most_held_scrolling(reach: Option<f32>) -> (usize, usize) {
 
 #[trial]
 fn pages_scrolled_out_of_reach_give_their_pictures_back() {
-    // WordWaraq (#811) kept the textures of the pages within three screens of the view: a 600-point view holds the
+    // WriteWaraq (#811) kept the textures of the pages within three screens of the view: a 600-point view holds the
     // pages over 4'200 points, four or five 1'056-point pages, and the row either side; never the 40 it went past.
     let (held, drawn) = most_held_scrolling(None);
     assert!(drawn > 0, "the view drew pages");
@@ -983,7 +983,7 @@ impl ZoomSeen {
     }
 }
 
-/// WordWaraq's Ctrl + wheel zoom out (#1340): the point under the pointer stays where it is in every frame, the
+/// WriteWaraq's Ctrl + wheel zoom out (#1340): the point under the pointer stays where it is in every frame, the
 /// pages reflow into rows in the frame of the notch that makes room for them, and a frame without input moves
 /// nothing. Pointer in the middle of the area inside the rulers, many pages down, a notch every 8 frames; the pages
 /// pass through a gutter between columns under the pointer on the way.
@@ -993,7 +993,7 @@ fn a_ctrl_wheel_zoom_keeps_the_point_under_the_pointer_and_settles_in_its_own_fr
     ctrl_wheel_zoom_out(vec2(1280.0, 760.0), 40.4 * 1056.0, 30, egui::Vec2::ZERO, 5);
 }
 
-/// The WordWaraq app's case (#1340): a few pages down, the pointer just inside page 3, right of the gutter in the
+/// The WriteWaraq app's case (#1340): a few pages down, the pointer just inside page 3, right of the gutter in the
 /// middle of the view, when the pages reflow from two columns to three, which moves page 3 down a row. The canvas
 /// zooms about the pointer, then keeps the pages (no wider than the view) centred: the place under the pointer, not
 /// the middle of the view, keeps its place, on page 3 and not page 2 across the gutter. Then three columns to four and

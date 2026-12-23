@@ -1287,7 +1287,7 @@ mod tests {
     /// German coordinated compounds with ellipsis (e.g. `Handlungs- und Zustandssatz`,
     /// `Schul- und Universitätsbetrieb`, `Wasserverbrauch und -qualität`, and two-sided
     /// `Textilgroß- und -einzelhandel`) are valid compound forms (§ 98) and must not be flagged
-    /// as spelling errors (waraq-apps/wordwaraq#5903).
+    /// as spelling errors (waraq-apps/writewaraq#5903).
     #[test]
     fn german_coordinated_compounds_with_ellipsis_are_accepted() {
         crate::hold_dictionary_tests();

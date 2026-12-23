@@ -567,16 +567,16 @@ pub const LIST_HOVER_MIN: (f64, f64) = (1.12, 1.12);
 
 // Step 5 controls (S5C-F8).
 
-/// Duration of a text caret's glide, in milliseconds (WordWaraq's `caret_glide.rs`, measured from Word).
+/// Duration of a text caret's glide, in milliseconds (WriteWaraq's `caret_glide.rs`, measured from Word).
 pub const MOTION_CARET_MS: u32 = 100;
 
-/// Easing of a text caret's glide: Word's `cubic-bezier(0, 0, 0, 1)` (WordWaraq's `caret_glide.rs`).
+/// Easing of a text caret's glide: Word's `cubic-bezier(0, 0, 0, 1)` (WriteWaraq's `caret_glide.rs`).
 pub const MOTION_CARET_EASING: Easing = Easing::Enter;
 
-/// Duration of a selection outline's glide, in milliseconds (GridWaraq's `selection_glide.rs`).
+/// Duration of a selection outline's glide, in milliseconds (SheetsWaraq's `selection_glide.rs`).
 pub const MOTION_OUTLINE_MS: u32 = 120;
 
-/// Easing of a selection outline's glide. GridWaraq's `ease_out` is `1 - (1 - t)^3` (0.875 at the
+/// Easing of a selection outline's glide. SheetsWaraq's `ease_out` is `1 - (1 - t)^3` (0.875 at the
 /// half way); `Standard` reaches 0.878 there and is the closest of the three curves.
 pub const MOTION_OUTLINE_EASING: Easing = Easing::Standard;
 
@@ -588,5 +588,5 @@ pub const MOTION_ZOOM_STEP_MS: u32 = 185;
 /// (photowaraq#18683).
 pub const MOTION_ZOOM_STEP_EASING: Easing = Easing::Accelerate;
 
-/// How far switched content slides in, in points (WordWaraq's ribbon `CONTENT_SWITCH_SLIDE`, 14 points).
+/// How far switched content slides in, in points (WriteWaraq's ribbon `CONTENT_SWITCH_SLIDE`, 14 points).
 pub const MOTION_SLIDE_PT: u32 = 14;

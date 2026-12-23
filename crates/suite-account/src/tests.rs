@@ -904,7 +904,7 @@ fn an_oversized_file_error_does_not_name_the_profile_folder_either() {
 
 // ---- taking over a per-application session file ----------------------------
 
-/// What GridWaraq's `legacy-session.json` is read as.
+/// What SheetsWaraq's `legacy-session.json` is read as.
 fn legacy_file(dir: &Path) -> PathBuf {
     let path = dir.join("legacy-session.json");
     let body = format!(r#"{{"service":"{SERVICE}","token":"{TOKEN}","user":"{USER}","display":"Ada Lovelace"}}"#);

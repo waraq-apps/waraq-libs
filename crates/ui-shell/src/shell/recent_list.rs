@@ -36,7 +36,7 @@ pub enum RecentRemove {
     /// On a hovered or selected row, or while the button has focus: a quiet list.
     #[default]
     Revealed,
-    /// On every row, so the list says at a glance that each file can be taken off it: DeckWaraq's File page.
+    /// On every row, so the list says at a glance that each file can be taken off it: SlidesWaraq's File page.
     Always,
 }
 
@@ -120,7 +120,7 @@ impl<'a> RecentList<'a> {
     }
 
     /// The heading in the heading strength with no rule above it, as `StartScreen::heading_sections` shows its
-    /// sections: a list that is a page's own section (DeckWaraq's Open page). By default the heading is a panel
+    /// sections: a list that is a page's own section (SlidesWaraq's Open page). By default the heading is a panel
     /// section's, under a rule.
     pub fn heading_sections(mut self) -> Self {
         self.heading_sections = true;

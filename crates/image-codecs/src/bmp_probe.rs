@@ -288,7 +288,7 @@ mod tests {
         assert!(!is_supported_header(&b));
     }
 
-    // The WordWaraq originals, kept verbatim as the oracle.
+    // The WriteWaraq originals, kept verbatim as the oracle.
     fn oracle_dib_to_bmp(dib: &[u8]) -> Vec<u8> {
         let u16_at = |at: usize| dib.get(at..at + 2).and_then(|b| b.try_into().ok()).map(u16::from_le_bytes);
         let u32_at = |at: usize| dib.get(at..at + 4).and_then(|b| b.try_into().ok()).map(u32::from_le_bytes);
@@ -443,7 +443,7 @@ mod tests {
     }
 
     /// Fixed case 1: a 52- or 56-byte BI_BITFIELDS header holds its masks itself, so `dib_to_bmp`
-    /// no longer adds the 12 appended-mask bytes the WordWaraq original added to the pixel offset.
+    /// no longer adds the 12 appended-mask bytes the WriteWaraq original added to the pixel offset.
     fn bmp_offset_fixed(dib: &[u8]) -> bool {
         matches!(dib_u32(dib, 0).unwrap_or(40), 52 | 56) && dib_u32(dib, 16) == Some(3)
     }
@@ -469,7 +469,7 @@ mod tests {
     }
 
     #[test]
-    fn dib_helpers_match_the_wordwaraq_originals_byte_for_byte() {
+    fn dib_helpers_match_the_writewaraq_originals_byte_for_byte() {
         let (mut total, mut offset_cases, mut exact_cases) = (0usize, 0usize, 0usize);
         for dib in corpus() {
             for n in 0..=dib.len() {

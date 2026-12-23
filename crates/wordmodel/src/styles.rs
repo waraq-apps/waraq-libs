@@ -838,7 +838,7 @@ impl StyleSheet {
     /// style, its table style or the run defaults; a character style saying so, or saying not,
     /// doesn't count (nor does its `w:rtl` change the order of the text). Anywhere else the text takes the run's other font and `w:sz`, Thai included,
     /// whatever its language or `w:hint` (measured in Word for Windows: Thai text at `w:sz` 22 pt,
-    /// `w:szCs` 11 pt is drawn at 22 pt), and the same in a `.doc`. WordWaraq draws Thai, Lao and Indic characters with the
+    /// `w:szCs` 11 pt is drawn at 22 pt), and the same in a `.doc`. WriteWaraq draws Thai, Lao and Indic characters with the
     /// complex-script formatting unless the run says it is not complex script, and counts a character
     /// style's `w:cs`; so a run it would draw otherwise says on itself whether it is complex script
     /// (`w:cs`, which Word reads the same way). A reader calls this on each paragraph it has read. `table` is the run formatting the table style gives

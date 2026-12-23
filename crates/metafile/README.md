@@ -54,7 +54,7 @@ counts are not added.
 
 ### Why this model
 
-The three apps had two output models. WordWaraq's and DeckWaraq's readers produced a picture of
+The three apps had two output models. WriteWaraq's and SlidesWaraq's readers produced a picture of
 paths, bitmaps and text to draw. VectorWaraq's reader built VectorWaraq document nodes directly,
 and kept what an editor needs and a renderer can lose: the pen's caps, joins and dashes, clip
 paths as clips, and the turn of an image. The shared model is the picture, extended with exactly
@@ -251,7 +251,7 @@ The tests parse every prefix of sample files, files with each byte replaced, and
 - Mapping a `Picture` onto the app's document: VectorWaraq builds paths, clipping groups, images
   and point type from the items (joining consecutive lines into one path, dropping a clip that
   covers the whole frame, turning skipped records and hatch and pattern fills into its warnings);
-  WordWaraq and DeckWaraq keep a picture as a picture.
+  WriteWaraq and SlidesWaraq keep a picture as a picture.
 - Drawing: rasterising and PDF output of placed items, font lookup, shaping and glyph drawing
   (`Text` only names a font), caching of parsed pictures.
 - For the writers: walking the document into `write::Op`s. Gradients, pattern fills, type as
@@ -262,38 +262,38 @@ The tests parse every prefix of sample files, files with each byte replaced, and
 
 | Part | From |
 |---|---|
-| The reader (`canvas`, `emf`, `wmf`, `geom`, `place`, `bytes`) | DeckWaraq `crates/metafile` at `cf0d7fbb`, itself ported from WordWaraq at `05679497`. |
-| EMF+ (`emfplus`), clip regions (`clip`, `cliprect`), text (`text`), pattern and hatch brushes | DeckWaraq. |
-| The cropped, depth-once DIB decoder (`dib`), the bitmap side cap, `size`, `crop_window`, the free-slot object table, capacity-based budget charging, the exact reservation for poly-polygon groups | WordWaraq `crates/metafile` at `639b8133`, merged three ways over the common ancestor. |
+| The reader (`canvas`, `emf`, `wmf`, `geom`, `place`, `bytes`) | SlidesWaraq `crates/metafile` at `cf0d7fbb`, itself ported from WriteWaraq at `05679497`. |
+| EMF+ (`emfplus`), clip regions (`clip`, `cliprect`), text (`text`), pattern and hatch brushes | SlidesWaraq. |
+| The cropped, depth-once DIB decoder (`dib`), the bitmap side cap, `size`, `crop_window`, the free-slot object table, capacity-based budget charging, the exact reservation for poly-polygon groups | WriteWaraq `crates/metafile` at `639b8133`, merged three ways over the common ancestor. |
 | `LineStyle`, clip paths, `Item::Bitmap::transform`, `skipped_records`, the records behind them (`EXTCREATEPEN` entries, `SETMITERLIMIT`, `SETARCDIRECTION`, `SCALEVIEWPORTEXTEX`, `SCALEWINDOWEXTEX`, `SELECTCLIPPATH`, `ABORTPATH`), closing figures in `STROKEANDFILLPATH`, the micrometre device size, core-header, JPEG and PNG bitmaps, the per-file decode budget | VectorWaraq `crates/metafile` at `3deafc24` (its reader's behaviour, written anew on this model). |
 | The CGM reader (`cgm`) | Written anew for this crate from the specifications listed in [PROVENANCE.md](PROVENANCE.md). |
 | The EMF and WMF writers (`write::emf`, `write::wmf`) | VectorWaraq `crates/metafile` (`emf.rs`, `wmf.rs`, the encoding half of `dib.rs`, `waraq_vector_geom::flatten`). |
 | The PICT writer (`write::PictWriter`, `write/pict.rs`) | Written for this crate from the opcodes and data layouts of *Imaging With QuickDraw*, appendix A. |
 
-The three code sources (DeckWaraq, WordWaraq and VectorWaraq) are MIT OR Apache-2.0. The tests build every file they read in code; the crate
+The three code sources (SlidesWaraq, WriteWaraq and VectorWaraq) are MIT OR Apache-2.0. The tests build every file they read in code; the crate
 bundles no sample files.
 
 ## Migration
 
-### DeckWaraq (`deckwaraq-metafile`)
+### SlidesWaraq (`slideswaraq-metafile`)
 
 | Before | After |
 |---|---|
-| `deckwaraq_metafile::{parse, is_metafile, Picture, Item, Seg, Tile, Text, Font, HAlign, VAlign, SYMBOL_CHARSET, PlacedItem, MAX_BITMAP_SIDE, Error}` | The same names in `waraq_metafile`. |
+| `slideswaraq_metafile::{parse, is_metafile, Picture, Item, Seg, Tile, Text, Font, HAlign, VAlign, SYMBOL_CHARSET, PlacedItem, MAX_BITMAP_SIDE, Error}` | The same names in `waraq_metafile`. |
 | `Item::Path { segs, fill, stroke, even_odd, region }` | Adds `line` and `clips`. Draw `line` when stroking; clip to each of `clips` as to `region`. |
 | `Item::Bitmap { rect, .. }`, `Item::Pattern { .. }`, `Text` | Add `clips`; `Item::Bitmap` adds `transform` (equal to `rect` unless the bitmap is turned). |
 | `PlacedItem::*` | Add `clips` (`PlacedClip`: a path and its fill rule); `Path` adds `line`; `Bitmap` adds `transform`. |
 | `Picture { width, height, items }` | Adds `skipped_records`. |
 | `Picture::fit` with crops clamped to 95% a side | `crop_window`: each axis keeps at least 0.5%. |
 
-### WordWaraq (`wordwaraq-metafile`)
+### WriteWaraq (`writewaraq-metafile`)
 
 | Before | After |
 |---|---|
 | `parse`, `size`, `is_metafile`, `Picture`, `Seg`, `Error`, `MAX_BITMAP_SIDE`, `crop_window`, `Picture::{has_size, fit, place}`, `Item::take_pixels` | The same names in `waraq_metafile`. |
 | `Item::Path`, `Item::Bitmap` | Add `region`, `clips`, `line`, `transform` as above; new `Item::Pattern` (hatch and pattern brushes now draw). |
-| `Text { text, x, y, size, cell, font, bold, italic, color, angle, halign, valign, dx }` | `Text { transform, text, dx, font: Font { family, height, weight, italic, .. }, color, background, h_align, v_align, clip, region, clips }`. The reference point and angle are in `transform`; `size` is `font.height.abs()` in text units and `cell` is `font.height > 0`; `bold` is `font.weight >= 600`. A height of 0 and an empty family are the file's "default font": WordWaraq's 16-unit Arial default moves to WordWaraq. |
-| `Text::layout`, `TextLayout` | Stay in WordWaraq, over the shared `Text`. |
+| `Text { text, x, y, size, cell, font, bold, italic, color, angle, halign, valign, dx }` | `Text { transform, text, dx, font: Font { family, height, weight, italic, .. }, color, background, h_align, v_align, clip, region, clips }`. The reference point and angle are in `transform`; `size` is `font.height.abs()` in text units and `cell` is `font.height > 0`; `bold` is `font.weight >= 600`. A height of 0 and an empty family are the file's "default font": WriteWaraq's 16-unit Arial default moves to WriteWaraq. |
+| `Text::layout`, `TextLayout` | Stay in WriteWaraq, over the shared `Text`. |
 | `PlacedItem::Text { index, tf }` | `PlacedItem::Text { index, transform, clip, region, clips }`. |
 | Text from `EXTTEXTOUTW` only | Also `EXTTEXTOUTA`, `SMALLTEXTOUT`, WMF text, opaque backgrounds, EMF+ strings. |
 

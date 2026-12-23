@@ -51,9 +51,9 @@ pub const KNOWN_APPS: &[(&str, &str)] = &[
     ("designwaraq", "DesignWaraq"),
     ("vectorwaraq", "VectorWaraq"),
     ("pdfwaraq", "PdfWaraq"),
-    ("wordwaraq", "WordWaraq"),
-    ("deckwaraq", "DeckWaraq"),
-    ("gridwaraq", "GridWaraq"),
+    ("writewaraq", "WriteWaraq"),
+    ("slideswaraq", "SlidesWaraq"),
+    ("sheetswaraq", "SheetsWaraq"),
     ("cadwaraq", "CADWaraq"),
     ("soundwaraq", "SoundWaraq"),
     ("figwaraq", "FigWaraq"),
@@ -302,21 +302,21 @@ mod tests {
 
     #[test]
     fn missing_args_default_to_mcp_and_missing_name_to_the_known_one() {
-        let json = format!(r#"{{"version":1,"apps":[{{"id":"wordwaraq","command":"{}"}}]}}"#, abs("wordwaraq-cli"));
+        let json = format!(r#"{{"version":1,"apps":[{{"id":"writewaraq","command":"{}"}}]}}"#, abs("writewaraq-cli"));
         let (apps, _) = parse(json.as_bytes()).unwrap();
         assert_eq!(apps[0].args, vec!["mcp"]);
-        assert_eq!(apps[0].name, "WordWaraq");
+        assert_eq!(apps[0].name, "WriteWaraq");
     }
 
     #[test]
     fn bad_rows_are_left_out_with_a_reason_and_the_rest_kept() {
-        let ok = abs("gridwaraq-cli");
+        let ok = abs("sheetswaraq-cli");
         let json = format!(
             r#"{{"version":1,"apps":[
                 {{"id":"Bad Id","command":"{ok}"}},
                 {{"id":"relwaraq","command":"relative/cli"}},
-                {{"id":"gridwaraq","command":"{ok}"}},
-                {{"id":"gridwaraq","command":"{ok}"}}]}}"#
+                {{"id":"sheetswaraq","command":"{ok}"}},
+                {{"id":"sheetswaraq","command":"{ok}"}}]}}"#
         );
         let (apps, skipped) = parse(json.as_bytes()).unwrap();
         assert_eq!(apps.len(), 1);

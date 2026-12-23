@@ -21,7 +21,7 @@ const fn paper(name: &'static str, width: f64, height: f64) -> PaperSize {
 }
 
 /// The paper sizes the page apps offer, in Word's order with InDesign's extras after: Word's twelve
-/// (WordWaraq), then A0–A2, A6, ISO B5, Letter - Half, Legal - Half and US Business Card
+/// (WriteWaraq), then A0–A2, A6, ISO B5, Letter - Half, Legal - Half and US Business Card
 /// (DesignWaraq). An app shows the ones it wants ([`crate::ui::setup::PageSetupDialog::papers`]).
 pub const PAPER_SIZES: &[PaperSize] = &[
     paper("Letter", 612.0, 792.0),
@@ -49,7 +49,7 @@ pub const PAPER_SIZES: &[PaperSize] = &[
 /// The paper in `list` that `width` × `height` is, either way round, within half a point (Word's
 /// `paper_name`; DesignWaraq allows 0.6 pt). `None` for a custom size. Where two names share a
 /// size (Statement and Letter - Half), the first in `list` wins.
-// wordwaraq: crates/geom/src/lib.rs:294 `paper_name`; designwaraq:
+// writewaraq: crates/geom/src/lib.rs:294 `paper_name`; designwaraq:
 // crates/ui-egui/src/panels/properties/document.rs:26 `preset_name`.
 pub fn paper_named(list: &[PaperSize], width: f64, height: f64) -> Option<&PaperSize> {
     const TOLERANCE: f64 = 0.5;
@@ -62,7 +62,7 @@ pub const MIN_PAGE_SIDE: f64 = 7.2;
 /// The largest page side, points (22").
 pub const MAX_PAGE_SIDE: f64 = 1584.0;
 
-/// The least text width and height margins leave on a page, points (WordWaraq's
+/// The least text width and height margins leave on a page, points (WriteWaraq's
 /// `MIN_TEXT_ROOM`).
 pub const MIN_TEXT_ROOM: f64 = 36.0;
 
@@ -111,7 +111,7 @@ impl Margins {
     /// Whether the margins and `gutter` leave at least [`MIN_TEXT_ROOM`] across and down on a
     /// page `width` × `height` (Word refuses margins that don't: "The margins don't fit on a page
     /// this size; make the margins smaller first.").
-    // wordwaraq: crates/engine/src/cmd/page.rs:541 `margins_fit`.
+    // writewaraq: crates/engine/src/cmd/page.rs:541 `margins_fit`.
     pub fn fit(&self, width: f64, height: f64, gutter: f64) -> bool {
         self.left + self.right + gutter <= width - MIN_TEXT_ROOM && self.top + self.bottom <= height - MIN_TEXT_ROOM
     }
@@ -132,7 +132,7 @@ pub struct MarginPreset {
 }
 
 /// Word's six Layout › Margins presets, top, bottom, left, right in points.
-// wordwaraq: crates/engine/src/cmd/page.rs:372 `MARGIN_PRESETS`.
+// writewaraq: crates/engine/src/cmd/page.rs:372 `MARGIN_PRESETS`.
 pub const MARGIN_PRESETS: [MarginPreset; 6] = [
     MarginPreset { id: "normal", name: "Normal", margins: Margins::uniform(72.0), mirrored: false },
     MarginPreset { id: "narrow", name: "Narrow", margins: Margins::uniform(36.0), mirrored: false },
@@ -150,7 +150,7 @@ pub const MARGIN_PRESETS: [MarginPreset; 6] = [
 impl MarginPreset {
     /// The preset `margins` match within half a point, with the same mirroring (Word checks the
     /// matching item in Layout › Margins).
-    // wordwaraq: crates/engine/src/cmd/page.rs:383 `margins_preset_at`.
+    // writewaraq: crates/engine/src/cmd/page.rs:383 `margins_preset_at`.
     pub fn matching<'a>(presets: &'a [MarginPreset], margins: &Margins, mirrored: bool) -> Option<&'a MarginPreset> {
         const TOLERANCE: f64 = 0.5;
         let near = |a: f64, b: f64| (a - b).abs() < TOLERANCE;
@@ -283,7 +283,7 @@ impl Default for PageSetup {
 impl PageSetup {
     /// The page size turned to `orientation` (the fields swap, the margins turn with the page as
     /// Word's `layout.orientation` does: going to landscape the top takes the old left, the left the old bottom, the bottom the old right and the right the old top).
-    // wordwaraq: crates/ui-egui/src/dialogs/page_setup.rs:82 `page_paper_group` (the swap rule).
+    // writewaraq: crates/ui-egui/src/dialogs/page_setup.rs:82 `page_paper_group` (the swap rule).
     pub fn set_orientation(&mut self, orientation: Orientation) {
         if orientation == self.orientation {
             return;

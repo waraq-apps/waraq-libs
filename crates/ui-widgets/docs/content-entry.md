@@ -1,7 +1,7 @@
 # Tab content entry
 
 `tabs::ContentEntry` shares the directional content transition from
-[WordWaraq #3781](https://github.com/waraq-apps/wordwaraq/pull/3781). It tracks one region's selected
+[WriteWaraq #3781](https://github.com/waraq-apps/writewaraq/pull/3781). It tracks one region's selected
 tab, stable identity, order and entry clock without retaining or rendering application content.
 
 ```rust

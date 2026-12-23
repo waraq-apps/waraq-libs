@@ -322,7 +322,7 @@ fn edge_to_edge_fitting_fills_within_the_scoped_zoom_room_and_preserves_editor_f
 }
 
 /// A canvas fits its document with the theme's `space.inset.fit` at each side, so an app whose editor kept a wider
-/// margin (DeckWaraq's slide) sets it in its sizes rather than every app taking it.
+/// margin (SlidesWaraq's slide) sets it in its sizes rather than every app taking it.
 #[trial]
 fn a_canvas_fits_its_document_inside_the_themes_fit_inset() {
     let document = Size::new(1600.0, 900.0);

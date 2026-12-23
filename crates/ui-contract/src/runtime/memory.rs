@@ -291,7 +291,7 @@ pub(crate) struct Registry {
 /// Marks a base whose stage was written back, for `appeared`: the frame it appeared in and the last frame it was
 /// shown in. A discard pass repeats the frame, so `appeared` stays true through it. A frame of its viewport that did
 /// not show the base (a page left and opened again before its owner was evicted) makes its next showing an
-/// appearance again, as WordWaraq told a reopened page by a gap in the frames it was drawn in.
+/// appearance again, as WriteWaraq told a reopened page by a gap in the frames it was drawn in.
 #[derive(Clone, Copy)]
 enum Seen {
     /// A copied base has not yet been shown on the destination's own frame timeline.

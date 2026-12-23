@@ -167,7 +167,7 @@ pub(crate) mod tests {
         let mut pins = Pins::load(&path);
         assert_eq!(pins.choice("pdfwaraq"), Choice::Unknown);
         assert_eq!(pins.track("pdfwaraq"), None);
-        pins.set("wordwaraq", &pinned("v1.0.0"));
+        pins.set("writewaraq", &pinned("v1.0.0"));
         pins.save(&path).unwrap();
         let text = std::fs::read_to_string(&path).unwrap();
         assert!(text.contains("Beta") && text.contains("v0.20.0"), "kept: {text}");

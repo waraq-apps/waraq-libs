@@ -222,7 +222,7 @@ mod tests {
     }
 
     /// Tint and shade mix in linear light (as `waraq-drawingml` does, and LibreOffice): half-way
-    /// from black to white is linear 0.5, sRGB 188; WordWaraq's own copy mixed sRGB bytes (128).
+    /// from black to white is linear 0.5, sRGB 188; WriteWaraq's own copy mixed sRGB bytes (128).
     #[test]
     fn tint_and_shade_move_towards_white_and_black() {
         let theme = THEME_COLORS.to_vec();

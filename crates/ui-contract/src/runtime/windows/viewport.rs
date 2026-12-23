@@ -513,7 +513,7 @@ fn note_seen(ctx: &Context, viewport: ViewportId, facts: &viewports::Facts) {
 /// nor while the window is minimized, maximized or full screen, when a caller keeps its normal place: as its latest
 /// facts tell, or as its own pass saw it at its known place. The facts the root's input lists for a child window can
 /// be passes older than the window's own pass; sending a maximized window its normal place on their word moved it, and
-/// winit on Windows takes a window that is moved out of the maximized state (wordwaraq#8838).
+/// winit on Windows takes a window that is moved out of the maximized state (writewaraq#8838).
 fn keep_placed(ctx: &Context, viewport: ViewportId, pos: Option<Pos2>, size: Option<Vec2>) {
     let (known, held) = PerViewport::<Record>::with(ctx, viewport, |record| {
         let state = record.facts.is_some_and(|facts| facts.minimized || facts.maximized || facts.fullscreen);

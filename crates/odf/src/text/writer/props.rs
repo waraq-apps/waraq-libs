@@ -81,7 +81,7 @@ pub(in crate::text) fn props_text(cp: &waraq_wordmodel::props::CharProps) -> Str
         font: cp.font.as_deref().map(std::sync::Arc::from),
         // A style's own properties, with its text border at the width it is drawn at: the flow
         // model does that for direct formatting, and a style does not go through it
-        // (waraq-apps/wordwaraq#5065).
+        // (waraq-apps/writewaraq#5065).
         extra: Some(Box::new(waraq_wordmodel::props::CharProps { border: cp.border.map(|b| b.as_drawn()), ..cp.clone() })),
         ..Default::default()
     };
@@ -240,7 +240,7 @@ pub(in crate::text) fn text_props(f: &Fmt) -> String {
     if let Some(c) = f.background {
         p.push_str(&format!(" fo:background-color=\"#{}\"", c.hex().to_ascii_lowercase()));
     }
-    // One size in WordWaraq's model is every script's in ODF's, as bold is: without these,
+    // One size in WriteWaraq's model is every script's in ODF's, as bold is: without these,
     // LibreOffice shows Asian and complex-script text at the default size whatever was chosen.
     if let Some(s) = f.size {
         p.push_str(&format!(" fo:font-size=\"{0}\" style:font-size-asian=\"{0}\"", pt(s)));
@@ -374,7 +374,7 @@ pub(in crate::text) fn parent_style(k: Kind) -> &'static str {
     }
 }
 
-/// The LibreOffice style (name and display name) standing for WordWaraq's table of contents,
+/// The LibreOffice style (name and display name) standing for WriteWaraq's table of contents,
 /// table of figures and index heading styles, which LibreOffice's indexes are generated in:
 /// TOC 1–9 are Contents 1–9, TOC Heading is Contents Heading, Table of Figures is Figure Index 1.
 pub(in crate::text) fn generated_style(id: &str) -> Option<(String, String)> {
@@ -387,7 +387,7 @@ pub(in crate::text) fn generated_style(id: &str) -> Option<(String, String)> {
     })
 }
 
-/// The WordWaraq style (id and name) a LibreOffice index style `odt` stands for (the reverse
+/// The WriteWaraq style (id and name) a LibreOffice index style `odt` stands for (the reverse
 /// of [`generated_style`]).
 pub(in crate::text) fn generating_style(odt: &str) -> Option<(String, String)> {
     let n = odt.strip_prefix("Contents_20_").and_then(|n| n.parse::<u8>().ok()).filter(|n| (1..=10).contains(n));

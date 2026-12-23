@@ -68,7 +68,7 @@ fn parse_kept(xml: &str) -> Option<El> {
 /// `m:oMathPara`), with nothing around it. The writer copies it verbatim into the host document,
 /// and [`Math::omml`] also comes from documents saved as JSON, so anything else (an unclosed or
 /// mismatched tag, an unknown entity, markup or text after the element, an `m:oMathPara` that
-/// would be nested in a second one) is written from the nodes instead (wordwaraq#6072).
+/// would be nested in a second one) is written from the nodes instead (writewaraq#6072).
 ///
 /// The strict [`waraq_xml`] read bounds the nesting and rejects bad tags, entities and trailing
 /// content, but it is lenient about the rest of XML: names that aren't XML names, undeclared

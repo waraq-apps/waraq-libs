@@ -1,7 +1,7 @@
 # Contextual tab entry and exit
 
 `tabs::TabPresence` shares the contextual tab lifecycle from
-[WordWaraq #3131](https://github.com/waraq-apps/wordwaraq/pull/3131). Each app still decides which
+[WriteWaraq #3131](https://github.com/waraq-apps/writewaraq/pull/3131). Each app still decides which
 tabs apply to its current selection. Supply stable IDs and strip positions to `update`, along
 with monotonic seconds, duration (for example 0.35) and the host's motion setting.
 

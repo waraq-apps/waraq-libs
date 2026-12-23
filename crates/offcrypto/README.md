@@ -74,10 +74,10 @@ dropped (`zeroize`).
 
 ## Origin
 
-Moved from WordWaraq's `crates/docx/src/crypt.rs` (at `07f97737`), the fullest of three copies:
-it reads both schemes, writes agile encryption and has the protection hashes. From GridWaraq's
+Moved from WriteWaraq's `crates/docx/src/crypt.rs` (at `07f97737`), the fullest of three copies:
+it reads both schemes, writes agile encryption and has the protection hashes. From SheetsWaraq's
 `crates/xlsx/src/crypto.rs` (at `5cf52c5f`) come `check`, the naming of unsupported schemes
 (`Error::Unsupported`), rights-managed files, choosing the password key encryptor by its URI,
-and the independent key vectors in the tests. DeckWaraq's `crates/pptx/src/cfb.rs` only
+and the independent key vectors in the tests. SlidesWaraq's `crates/pptx/src/cfb.rs` only
 detected encrypted files, which `is_encrypted` does. The `rc4` module moved from
 `waraq-doc-binary`'s `crypt.rs`, where Word's XOR obfuscation stays.

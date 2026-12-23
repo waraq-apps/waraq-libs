@@ -18,5 +18,5 @@ disabled state. It adds no vertical space or frame. Use it independently or insi
 section. Invalid or negative padding becomes zero; finite padding is capped at one million logical
 points, then at available width, with the left side taking priority.
 
-Extracted from the indentation concern in [WordWaraq #4038](https://github.com/waraq-apps/wordwaraq/pull/4038).
+Extracted from the indentation concern in [WriteWaraq #4038](https://github.com/waraq-apps/writewaraq/pull/4038).
 This also suits property inspectors and settings panels in other Waraq apps. Consumer adoption is separate.

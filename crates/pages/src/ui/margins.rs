@@ -28,7 +28,7 @@ use crate::ui::view::PlacedPage;
 /// The edge `EDGE.at(n)` with `n` the edge's index in [`MarginEdge::ALL`].
 const EDGE: PartKey = PartKey::new("edge");
 
-/// The least text width (or height) a margin drag leaves, points: one inch (Word). GridWaraq leaves 36 pt; an app sets
+/// The least text width (or height) a margin drag leaves, points: one inch (Word). SheetsWaraq leaves 36 pt; an app sets
 /// its own with [`MarginHandles::min_text`].
 pub const MIN_TEXT: f64 = 72.0;
 
@@ -273,7 +273,7 @@ pub fn clamp_margin(edge: MarginEdge, points: f64, rules: &MarginRules) -> Margi
 /// The margin a drag of the visible `edge` to `at` points from the page's left (or top) edge gives: snapped to
 /// `rules.snap` (none when 0), never negative, leaving `rules.min_text` between it and the opposite margin (and the
 /// gutter). On an even page of mirrored margins the pointer is reflected across the page and the edge swapped
-/// (WordWaraq #2914). A header or footer stays within its page margin, and the top and bottom margins stay beyond them.
+/// (WriteWaraq #2914). A header or footer stays within its page margin, and the top and bottom margins stay beyond them.
 pub fn dragged_margin(edge: MarginEdge, at: f64, rules: &MarginRules) -> MarginChange {
     let swapped = rules.mirrored_even && matches!(edge, MarginEdge::Left | MarginEdge::Right);
     let (edge, at) = match edge {

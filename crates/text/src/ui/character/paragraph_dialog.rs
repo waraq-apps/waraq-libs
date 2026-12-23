@@ -40,7 +40,7 @@ use waraq_ui::tabs::{DialogTabLook, Tab, TabStrip};
 use waraq_ui::text::NumberField;
 
 waraq_ui::words! {
-    /// The dialog's words (DeckWaraq's strings).
+    /// The dialog's words (SlidesWaraq's strings).
     #[non_exhaustive]
     pub struct ParagraphDialogWords {
         title: "paragraphDialog.title" = "Paragraph";
@@ -142,7 +142,7 @@ pub enum SpecialIndent {
     Hanging,
 }
 
-/// What a paragraph's spacing before or after counts, as DeckWaraq keeps it (`spaceBeforeKind`
+/// What a paragraph's spacing before or after counts, as SlidesWaraq keeps it (`spaceBeforeKind`
 /// and `spaceAfterKind`, `pts` or `pct`).
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize)]
 #[non_exhaustive]
@@ -150,7 +150,7 @@ pub enum SpacingKind {
     /// A distance in points.
     #[default]
     Points,
-    /// A multiple of the line (DeckWaraq's `pct`: 1 is a single line).
+    /// A multiple of the line (SlidesWaraq's `pct`: 1 is a single line).
     Lines,
 }
 
@@ -213,7 +213,7 @@ pub struct ParagraphFormat {
     /// Points, or lines when [`space_after_kind`](Self::space_after_kind) says so.
     pub space_after: Option<f32>,
     /// What `space_before` counts. The dialog keeps the kind while the value is the one it
-    /// opened with and answers [`Points`](SpacingKind::Points) once the value changes (DeckWaraq
+    /// opened with and answers [`Points`](SpacingKind::Points) once the value changes (SlidesWaraq
     /// `dialogs/paragraph.rs:33`: the kind is kept while the text equals its seed).
     pub space_before_kind: SpacingKind,
     /// What `space_after` counts, kept as `space_before_kind` is.
@@ -307,12 +307,12 @@ pub struct ParagraphAnswer {
 ///   Word adds At least) are `Select`s; Before text, After text and By are number fields in the dialog's unit,
 ///   Spacing before and after number fields in points (PowerPoint and Word both show points there); At is a number
 ///   field (lines or points, by the line spacing). Choosing Exactly with an At of 9.99 or less sets 18 pt; choosing a
-///   multiple with an At above 9.99 sets 1 (DeckWaraq).
+///   multiple with an At above 9.99 sets 1 (SlidesWaraq).
 /// - Lengths in the dialog's unit (inches by default, as PowerPoint). Typed numbers are clamped by their field; text
 ///   that is not a number is not taken (the field marks it, and OK waits until it is fixed or left). Esc in a field's
 ///   gesture restores the value the gesture began from. A format the app hands over with a value out of range shows
 ///   the range message beside its field and OK waits until it is fixed.
-/// - Preview (Word's; DeckWaraq has none): three sample paragraphs, the outer two grey and the middle one in the text
+/// - Preview (Word's; SlidesWaraq has none): three sample paragraphs, the outer two grey and the middle one in the text
 ///   colour, laid out with the values as they are now (Word's Preview box), redrawn as fields change. A typographic
 ///   point is a point of the screen there.
 /// - Keys: Enter is OK, Esc Cancel.
@@ -413,7 +413,7 @@ const MAX_MULTIPLE: f32 = 132.0;
 const MIN_MULTIPLE: f32 = 0.06;
 /// The least an exact distance can be, points (Word).
 const MIN_EXACT: f32 = 0.7;
-/// The most spacing before or after of kind lines (DeckWaraq `write_spacing` clamps `pct` to 10).
+/// The most spacing before or after of kind lines (SlidesWaraq `write_spacing` clamps `pct` to 10).
 const MAX_SPACING_LINES: f32 = 10.0;
 /// Decimals the At field shows.
 const AT_DECIMALS: usize = 2;
@@ -473,7 +473,7 @@ impl LinePreset {
 }
 
 /// The values a spacing before or after of `kind` can take: points up to Word's largest length, lines up to the most
-/// DeckWaraq keeps.
+/// SlidesWaraq keeps.
 fn spacing_bounds(kind: SpacingKind) -> (f32, f32) {
     match kind {
         SpacingKind::Points => (0.0, MAX_POINTS),

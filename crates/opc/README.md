@@ -1,8 +1,8 @@
 # waraq-opc
 
 Open Packaging Conventions (ECMA-376 Part 2): the ZIP container that DOCX, XLSX and PPTX files
-share. It replaces the package layer each Waraq app carried for its own format (WordWaraq's
-`docx::package`, GridWaraq's `xlsx::package`, DeckWaraq's `pptx::opc`).
+share. It replaces the package layer each Waraq app carried for its own format (WriteWaraq's
+`docx::package`, SheetsWaraq's `xlsx::package`, SlidesWaraq's `pptx::opc`).
 
 What the parts hold stays with each format's crate. Parts are read with `zip` and XML with
 `waraq-xml`.
@@ -36,7 +36,7 @@ Two readers, because the apps read in two ways:
 | Borrows the file's bytes | no | yes |
 | A part over a limit | refuses the package, or is left out (`Limits::oversized`) | is that read's error |
 | A damaged entry | left out with a logged warning | is that read's error, and ends the budget (`read_optional_limited`: costs only its own allowance) |
-| Came from | WordWaraq (refuse), DeckWaraq (leave out) | GridWaraq |
+| Came from | WriteWaraq (refuse), SlidesWaraq (leave out) | SheetsWaraq |
 
 Both look parts up without regard to case, leading `/` or `\` for `/`.
 

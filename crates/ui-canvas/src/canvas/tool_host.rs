@@ -1700,7 +1700,7 @@ impl<'a, 't: 'a> Run<'a, 't> {
                 // A pointer that stands still keeps the position its last move gave the tool. One that rests in
                 // the edge band gets a hover at its own position in every pass, since the view scrolls under it. The
                 // first resting pass after a press hovers too: the press dropped the tip, and a pointer that came up
-                // where it went down gets it back (WordWaraq showed a link's tip again after a Ctrl+click on it).
+                // where it went down gets it back (WriteWaraq showed a link's tip again after a Ctrl+click on it).
                 // A resting pass that hovers for a stir is that first hover too, so none is left owed to a later pass.
                 if let Some(pointer) = hover_pointer(frame, *press) {
                     let rehover = std::mem::take(&mut self.state.rehover);

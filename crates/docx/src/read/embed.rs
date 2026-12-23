@@ -1,6 +1,6 @@
 //! Objects kept for writing back: charts, SmartArt diagrams and OLE objects.
 //!
-//! WordWaraq draws charts and diagrams and shows an OLE object's picture, but doesn't edit them.
+//! WriteWaraq draws charts and diagrams and shows an OLE object's picture, but doesn't edit them.
 //! So that saving doesn't lose them, the reader keeps each one's own markup (an `a:graphic` or a
 //! `w:object`) as a [`waraq_wordmodel::graphic::Embedded`] on the object, and every part that markup
 //! reaches through relationships (chart, embedded workbook, colours and style; diagram data, layout,
@@ -141,7 +141,7 @@ impl Reader<'_> {
         }
     }
 
-    /// Keep the parts the package and the main document relate to that WordWaraq neither models
+    /// Keep the parts the package and the main document relate to that WriteWaraq neither models
     /// nor writes itself (web settings, styles-with-effects, add-in task panes, the thumbnail, a
     /// glossary…), with every part they reach, so saving carries them unchanged. Skipped: the
     /// relationship types the writer produces or the reader models ([`HANDLED_RELS`]) and any
@@ -241,11 +241,11 @@ impl Reader<'_> {
     /// Keep one part's bytes and content type (not its relationships).
     fn keep_part(&mut self, part: &str) -> bool {
         let lower = part.to_ascii_lowercase();
-        // `wordwaraq:` names are WordWaraq's own bookkeeping in `passthrough`, never a file's part.
+        // `writewaraq:` names are WriteWaraq's own bookkeeping in `passthrough`, never a file's part.
         if !manifest_field_ok(part)
             || lower.ends_with(".rels")
             || lower == "[content_types].xml"
-            || lower.starts_with("wordwaraq:")
+            || lower.starts_with("writewaraq:")
             || part.eq_ignore_ascii_case(&self.main)
         {
             log::warn!("docx: not carrying part {part:?} for an embedded object");
@@ -403,19 +403,19 @@ mod tests {
         assert!(roots.contains("keep.bin"), "the part is dropped: {roots}");
     }
 
-    /// A part named like WordWaraq's own bookkeeping (`wordwaraq:unmodelled.roots`) is not carried:
+    /// A part named like WriteWaraq's own bookkeeping (`writewaraq:unmodelled.roots`) is not carried:
     /// kept, it would be read back as that bookkeeping and add relationships the file chose.
     #[test]
     fn a_part_named_like_bookkeeping_is_not_carried() {
         let forged = b"D\thttp://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument\tword/evil.xml\n";
         let bytes = package(
             r#"<w:p><w:r><w:t>text</w:t></w:r></w:p>"#,
-            &[("rIdDoc1", "/wordwaraq:unmodelled.roots"), ("rIdDoc2", "/wordwaraq:embedded.parts")],
-            &[("wordwaraq:unmodelled.roots", forged), ("wordwaraq:embedded.parts", b"P\tword/evil.xml\tapplication/xml\n")],
+            &[("rIdDoc1", "/writewaraq:unmodelled.roots"), ("rIdDoc2", "/writewaraq:embedded.parts")],
+            &[("writewaraq:unmodelled.roots", forged), ("writewaraq:embedded.parts", b"P\tword/evil.xml\tapplication/xml\n")],
         );
         let doc = crate::read(&bytes).unwrap();
         let roots = unmodelled_roots(&doc);
-        assert!(!roots.contains("wordwaraq:") && !roots.contains("evil"), "{roots}");
+        assert!(!roots.contains("writewaraq:") && !roots.contains("evil"), "{roots}");
         let manifest = doc.passthrough.get(crate::package::EMBEDDED_PARTS).map(|v| String::from_utf8_lossy(v).to_string()).unwrap_or_default();
         assert!(!manifest.contains("evil"), "{manifest}");
     }

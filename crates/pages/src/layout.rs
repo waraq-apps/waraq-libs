@@ -3,7 +3,7 @@
 //!
 //! Two apps lay pages out today and they differ (fact sheet `S6b-pages-facts.md`): PdfWaraq
 //! shows one page across or a two-page spread (with Acrobat's cover-page rule), continuous or one
-//! row at a time, with a side gutter; WordWaraq flows as many pages across as fit (Word's Print Layout zoomed
+//! row at a time, with a side gutter; WriteWaraq flows as many pages across as fit (Word's Print Layout zoomed
 //! out), with a markup column beside each page and Hide White Space. [`PageDisplay`] holds both,
 //! and [`LayoutOptions`] carries each app's switches ([`LayoutOptions::ACROBAT`],
 //! [`LayoutOptions::WORD`]). The screen spacing ([`PageSpacing`]: gap, margin, side gutter, Hide
@@ -23,7 +23,7 @@ use std::ops::{Range, RangeInclusive};
 use kurbo::{Point, Rect, Size};
 
 /// Screen points per page point at 100 %: 96 dpi, as browsers, Acrobat and Word show a page
-/// (PdfWaraq's `PT`, WordWaraq's `PX_PER_PT`).
+/// (PdfWaraq's `PT`, WriteWaraq's `PX_PER_PT`).
 pub const SCREEN_POINTS_PER_POINT: f64 = 96.0 / 72.0;
 
 /// The zooms a page view shows, 8 % to 6400 % (Acrobat's range; PdfWaraq clamps to it).
@@ -100,7 +100,7 @@ pub struct LayoutOptions {
     /// Pages keep [`PageSpacing::gap`] between them; off joins page edges (PdfWaraq's Show page
     /// gaps off: pages are then sized in whole device pixels so no hairline seams show).
     pub page_gaps: bool,
-    /// Page points beside each page for comment and revision balloons (WordWaraq's markup area,
+    /// Page points beside each page for comment and revision balloons (WriteWaraq's markup area,
     /// 216 pt when shown), or 0.
     pub markup: f64,
     /// [`PageDisplay::Columns`]: at least this many pages across.
@@ -111,7 +111,7 @@ impl LayoutOptions {
     /// PdfWaraq's: single page, continuous, page gaps.
     pub const ACROBAT: LayoutOptions =
         LayoutOptions { display: PageDisplay::Single, cover: false, continuous: true, page_gaps: true, markup: 0.0, min_columns: 1 };
-    /// WordWaraq's: as many across as fit, continuous, page gaps.
+    /// WriteWaraq's: as many across as fit, continuous, page gaps.
     pub const WORD: LayoutOptions =
         LayoutOptions { display: PageDisplay::Columns, cover: false, continuous: true, page_gaps: true, markup: 0.0, min_columns: 1 };
 }
@@ -131,7 +131,7 @@ pub struct PageSpacing {
     /// quick-action bar).
     pub side: f64,
     /// What Hide White Space leaves above and below each page's text area, in points at 100 % zoom:
-    /// it is multiplied by the zoom, as WordWaraq's `WHITE_SPACE_PAD` is (`canvas/geometry.rs:17,40`).
+    /// it is multiplied by the zoom, as WriteWaraq's `WHITE_SPACE_PAD` is (`canvas/geometry.rs:17,40`).
     pub white_space_pad: f64,
     /// The seam Hide White Space draws between pages, in screen points at any zoom.
     pub seam: f64,
@@ -164,10 +164,10 @@ pub struct PagedLayout {
 ///   at least `min_columns`, at most the page count), each slot as wide as the widest page plus
 ///   the markup area; a narrower page is centred in its slot, keeping its markup area beside it.
 ///
-/// Sizes that aren't finite or are below 1 pt count as 72 pt (WordWaraq's `sane_dim`); the scale
+/// Sizes that aren't finite or are below 1 pt count as 72 pt (WriteWaraq's `sane_dim`); the scale
 /// is clamped to [`ZOOM_RANGE`] × [`SCREEN_POINTS_PER_POINT`], so every zoom the view offers lays
 /// out as shown.
-// pdfwaraq: crates/ui-egui/src/canvas/zoom.rs:306 `layout`; wordwaraq:
+// pdfwaraq: crates/ui-egui/src/canvas/zoom.rs:306 `layout`; writewaraq:
 // crates/ui-egui/src/canvas/geometry.rs:126 `columns_for`, :139 `place_pages`.
 pub fn place_pages(sizes: &[Size], scale: f64, viewport: Size, options: &LayoutOptions, spacing: &PageSpacing) -> PagedLayout {
     let scale = sane_scale(scale);
@@ -249,9 +249,9 @@ impl PagedLayout {
     /// between pages. The first page keeps its top and the last its bottom. Rects keep the full
     /// page size, so page coordinates still map as `(p - rect.min) / scale`; neighbouring rects
     /// overlap in the hidden margins. The pad scales with `scale` (page points), the seam does not
-    /// (WordWaraq's `WHITE_SPACE_PAD` times the scale, `SEAM` as is). Only for one column and more than one page; otherwise the
+    /// (WriteWaraq's `WHITE_SPACE_PAD` times the scale, `SEAM` as is). Only for one column and more than one page; otherwise the
     /// layout is unchanged.
-    // wordwaraq: crates/ui-egui/src/canvas/geometry.rs:28 `collapse_white_space` (its
+    // writewaraq: crates/ui-egui/src/canvas/geometry.rs:28 `collapse_white_space` (its
     // `WHITE_SPACE_PAD` and `SEAM` are the spacing's pad and seam).
     pub fn hide_white_space(&mut self, bodies: &[(f64, f64)], scale: f64, viewport_height: f64, spacing: &PageSpacing) {
         let count = self.rects.len();
@@ -281,7 +281,7 @@ impl PagedLayout {
 
     /// Whether `p` (content points) is on the gap between two pages, or on the seam with white
     /// space hidden: a double-click there toggles Hide White Space, as in Word.
-    // wordwaraq: crates/ui-egui/src/canvas/geometry.rs:57 `on_page_gap`.
+    // writewaraq: crates/ui-egui/src/canvas/geometry.rs:57 `on_page_gap`.
     pub fn on_page_gap(&self, p: Point) -> bool {
         self.rects.windows(2).zip(self.bands.windows(2)).any(|(pair, bands)| {
             let (above, below) = (pair[0], pair[1]);
@@ -299,7 +299,7 @@ impl PagedLayout {
 
 /// The page whose shown part contains `p` (content points), if any; the canvas around and between
 /// pages, and margins Hide White Space cuts, are no page.
-// wordwaraq: crates/ui-egui/src/canvas/geometry.rs:72 `on_visible_page`.
+// writewaraq: crates/ui-egui/src/canvas/geometry.rs:72 `on_visible_page`.
 pub fn page_at(layout: &PagedLayout, p: Point) -> Option<usize> {
     layout.rects.iter().zip(&layout.bands).position(|(r, &(top, bottom))| Rect::new(r.x0, r.y0 + top, r.x1, r.y0 + bottom).contains(p))
 }
@@ -313,7 +313,7 @@ pub fn page_at(layout: &PagedLayout, p: Point) -> Option<usize> {
 ///   (2 for spreads); Page: the smaller of that and `(height - 2 × margin) / page height`;
 ///   Height: the second alone. The width is at least 100.
 /// - Clamped to [`ZOOM_RANGE`] × [`SCREEN_POINTS_PER_POINT`].
-// pdfwaraq: crates/ui-egui/src/canvas/zoom.rs:259 `fit_zoom`; wordwaraq:
+// pdfwaraq: crates/ui-egui/src/canvas/zoom.rs:259 `fit_zoom`; writewaraq:
 // crates/ui-egui/src/canvas/geometry.rs:178 (pageWidth, onePage, multiplePages).
 pub fn fit_scale(sizes: &[Size], viewport: Size, fit: Fit, options: &LayoutOptions, spacing: &PageSpacing, current: Option<usize>) -> Option<f64> {
     if fit == Fit::None || sizes.is_empty() {

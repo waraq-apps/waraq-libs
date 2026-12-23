@@ -59,7 +59,7 @@ bare accent line of boxes, paths and meshes on the canvas. In standard contrast 
 a failing pin is kept and reported, with every component pair it makes fail; in high contrast every colour is fixed, pins included.
 
 An app section selects `ControlDerivation::Distinct` with `"controls": "distinct"` under
-`apps.<id>` (`AppOverrides::controls`). Waraq's DeckWaraq section selects this option. It derives
+`apps.<id>` (`AppOverrides::controls`). Waraq's SlidesWaraq section selects this option. It derives
 `surface.control` from the panel, keeping the resting, hover and pressed fills distinct, and
 includes `line.control_edge` on the panel, raised and sunken surfaces in the contrast pass
 (3:1 standard, 4.5:1 high). It also requires the handle boundary to reach 3:1 in standard

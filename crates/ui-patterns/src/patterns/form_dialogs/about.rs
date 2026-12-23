@@ -132,7 +132,7 @@ pub enum AboutLayout {
     /// link and then the other links in their order, the built-with line as a faint caption, the links set apart from
     /// the lines above and below them by the item gap; Close closes.
     Listed,
-    /// One column, as DeckWaraq's About: the mark large, the app's name as a heading and the version muted under it;
+    /// One column, as SlidesWaraq's About: the mark large, the app's name as a heading and the version muted under it;
     /// then each line of the blurb; then the community link and the other links, one to a line; then the built-with
     /// line as a faint caption, the four blocks set apart by the item gap; Close closes. [`AboutColumn`] says how the
     /// column's lines stand.
@@ -349,7 +349,7 @@ impl<'a> AboutDialog<'a> {
         if let Some(open) = open {
             dialog = dialog.opened(open);
         }
-        // The listed layout is a wide dialog, as WordWaraq's About, whose tabs hold the credit tables. The column
+        // The listed layout is a wide dialog, as WriteWaraq's About, whose tabs hold the credit tables. The column
         // layout is narrow on its About tab and as wide on the tabs that hold a table or a license text, as
         // FilmWaraq's production sized it: its body asks for that width in the pass that shows the tab.
         if layout == AboutLayout::Listed {
@@ -364,7 +364,7 @@ impl<'a> AboutDialog<'a> {
                 kept.tab = held;
             }
             let before = kept.tab;
-            // The column layout is as narrow as its About tab, as DeckWaraq's; its credit tables open as wide as the
+            // The column layout is as narrow as its About tab, as SlidesWaraq's; its credit tables open as wide as the
             // listed layout's, so their toolbars and columns show whole.
             let credits = layout == AboutLayout::Column && matches!(kept.tab, AboutTab::Contributors | AboutTab::Models | AboutTab::Licenses);
             let shown = Shown { wide: layout == AboutLayout::Listed || credits, ..shown_at };
@@ -448,7 +448,7 @@ impl Shown<'_> {
         let source = keyed(&tabs[..], |tab: &(AboutTab, Label)| tab.0).with_text(|tab| Cow::Borrowed(tab.1.as_str()));
         let shown = view.borrow().tab;
         // The strip sits in the stack's header, which is as tall as what it holds: it takes its tabs' height. The listed
-        // layout's tabs are a strip of tab faces over a rule, as WordWaraq's About had them; the centred and column
+        // layout's tabs are a strip of tab faces over a rule, as WriteWaraq's About had them; the centred and column
         // layouts' are the app's dialog categories (`DialogTabLook`), as its other tabbed dialogs show them.
         let kind = match self.layout {
             AboutLayout::Listed => TabKind::Panel,
@@ -482,7 +482,7 @@ impl Shown<'_> {
     fn about(&self, ui: &mut Ui) {
         let (words, info) = (self.words, self.info);
         if self.layout == AboutLayout::Listed {
-            // Three blocks set apart by the item gap, as WordWaraq's About spaced them: the name, version and blurb; the
+            // Three blocks set apart by the item gap, as WriteWaraq's About spaced them: the name, version and blurb; the
             // links; the built-with line.
             Stack::new().gap(Gap::Item).show(ui, |ui, _| {
                 Stack::new().show(ui, |ui, _| {

@@ -416,7 +416,7 @@ impl Component for Button<'_> {
             let (text, fill) = side_menu_ink(cx);
             style.text.color = text.clone();
             // A place's icon is the large icon, not a control's standard one, set off from its name by a section gap: a
-            // list of places reads by its icons (WordWaraq's File rail: 18 pt icons, nearest token 20 pt, 12 pt before 14 pt names).
+            // list of places reads by its icons (WriteWaraq's File rail: 18 pt icons, nearest token 20 pt, 12 pt before 14 pt names).
             style.icon = IconLook::new(style.icon.side.max(cx.tokens.size.icon.lg), text);
             // The face paints by its gap and the measure by the metrics', so the two stay one.
             style.face.gap = style.face.gap.max(cx.tokens.space.gap.section);

@@ -1373,7 +1373,7 @@ fn run_pass(
             Some(describer) => pictures.describer(describer).show_at(ui, cx.rect),
             None => pictures.show_at(ui, cx.rect),
         };
-        // Pages scrolled out of reach give their pictures back (WordWaraq #811: a long scroll held every page it had
+        // Pages scrolled out of reach give their pictures back (WriteWaraq #811: a long scroll held every page it had
         // shown). Those drawn, those asked for ahead, the app's and those of the shown row within the reach stay; a
         // part-in-view picture is only of use while its page shows.
         let reach = f64::from(reach);

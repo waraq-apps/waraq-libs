@@ -215,7 +215,7 @@ Hide Others, Show All and Quit, where Quit asks the app first.
 
 ```rust
 #[cfg(target_os = "macos")]
-waraq_menu::mac::install_app_menu(&cc.egui_ctx, "WordWaraq")?;
+waraq_menu::mac::install_app_menu(&cc.egui_ctx, "WriteWaraq")?;
 ```
 
 Its labels are English. `mac::install_app_menu_with` takes a `LayoutOptions` instead, and its
@@ -224,7 +224,7 @@ Its labels are English. `mac::install_app_menu_with` takes a `LayoutOptions` ins
 
 ```rust
 #[cfg(target_os = "macos")]
-waraq_menu::mac::install_app_menu_with(&cc.egui_ctx, &LayoutOptions::new("WordWaraq").label(&translate))?;
+waraq_menu::mac::install_app_menu_with(&cc.egui_ctx, &LayoutOptions::new("WriteWaraq").label(&translate))?;
 ```
 
 waraq-menu owns the process's menu event handler (muda keeps the first one set, in waraq-window), so the

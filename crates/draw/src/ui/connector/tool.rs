@@ -15,7 +15,7 @@ use super::words::ConnectorWords;
 use super::{ConnectionTarget, ConnectorDraft, ConnectorEnd, ConnectorEvent};
 use crate::geometry::connector::{RouteEnd, Routing, route};
 
-/// The Connector tool (FigJam's, as FigWaraq has it; DeckWaraq's glue to numbered sites). The app
+/// The Connector tool (FigJam's, as FigWaraq has it; SlidesWaraq's glue to numbered sites). The app
 /// owns the value, sets the targets near the pointer and the routing each pass, hands it to
 /// `ToolHost::run` and drains [`take_events`](Self::take_events). The tool never changes the
 /// document.

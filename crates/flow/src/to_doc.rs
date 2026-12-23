@@ -419,7 +419,7 @@ impl<'a> Builder<'a> {
                 })
             }
             // Its drawing is made from the chart by the program that opens the document
-            // (`wordwaraq_engine`'s chart drawing), which has the theme's colours.
+            // (`writewaraq_engine`'s chart drawing), which has the theme's colours.
             Inline::Chart(c) => {
                 let (w, h) = (finite_or(c.w, 360.0).clamp(1.0, 1584.0), finite_or(c.h, 216.0).clamp(1.0, 1584.0));
                 let mut spec = (*c.spec).clone();

@@ -24,15 +24,15 @@ use crate::ui::view::PlacedPage;
 /// The section `ZONE.at(n)`: `n` counts a page's header sections, then its footer sections, page by page.
 const ZONE: PartKey = PartKey::new("zone");
 
-/// The header and footer text size, page points (GridWaraq's `hf_font` base).
+/// The header and footer text size, page points (SheetsWaraq's `hf_font` base).
 pub const HEADER_TEXT: f32 = 10.0;
 
-/// The screen sizes header and footer text is kept between at extreme zooms (GridWaraq clamps 4 to 120): limits of
+/// The screen sizes header and footer text is kept between at extreme zooms (SheetsWaraq clamps 4 to 120): limits of
 /// document text drawn at a zoom, not interface sizes.
 pub const HEADER_TEXT_SCREEN: std::ops::RangeInclusive<f32> = 4.0..=120.0;
 
 waraq_ui::words! {
-    /// The zones' words (GridWaraq's strings).
+    /// The zones' words (SheetsWaraq's strings).
     pub struct HeaderFooterZonesWords {
         add_header: "headerFooterZones.addHeader" = "Add header";
         add_footer: "headerFooterZones.addFooter" = "Add footer";
@@ -109,7 +109,7 @@ impl HeaderFooterPage {
 }
 
 /// Where the bands are on each page, page points: the header band from the top edge down to the top margin and the
-/// footer band from the bottom margin to the bottom edge, inset left and right by `sides` (GridWaraq's `hf_sides`).
+/// footer band from the bottom margin to the bottom edge, inset left and right by `sides` (SheetsWaraq's `hf_sides`).
 #[derive(Clone, Copy, Debug, PartialEq)]
 #[non_exhaustive]
 pub struct ZoneBands {

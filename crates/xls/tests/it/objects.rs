@@ -1,6 +1,6 @@
 //! Comments, conditional formats, pictures and the AutoFilter range, each record assembled here
 //! from [MS-XLS] and [MS-ODRAW]; no Excel-produced file is used. Ported from
-//! waraq-apps/gridwaraq#3457, with tests for the fixes its review asked for.
+//! waraq-apps/sheetswaraq#3457, with tests for the fixes its review asked for.
 
 use super::common;
 

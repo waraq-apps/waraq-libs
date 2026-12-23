@@ -800,7 +800,7 @@ mod tests {
     }
 
     /// Digests of every name's outlines as the string dispatch built them (waraq-libs 2b35d243;
-    /// DeckWaraq's fc35ad67 gave other digests for curvedRightArrow and curvedDownArrow), so
+    /// SlidesWaraq's fc35ad67 gave other digests for curvedRightArrow and curvedDownArrow), so
     /// this refactor is proven output-identical: any changed outline fails here. pieWedge,
     /// curvedRightArrow and curvedDownArrow were taken again when [`digest_coord`] began printing
     /// their near-zero residues as `0.000`; their outlines are unchanged.

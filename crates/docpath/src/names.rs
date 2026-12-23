@@ -114,7 +114,7 @@ pub fn is_reserved_device_name(stem: &str) -> bool {
 /// `photo (3).jpg`). With [`Space`](CopyNumbering::Space) a trailing number is part of the name,
 /// as in Finder, which adds its number after the whole stem (`Chapter 1.docx` →
 /// `Chapter 1 2.docx`, `Invoice 2026.pdf` → `Invoice 2026 2.pdf`). Stops after 10 000 tries and returns the last candidate.
-// new: PdfWaraq, DeckWaraq and the export dialog (`numbered_paths`) each number names their own way
+// new: PdfWaraq, SlidesWaraq and the export dialog (`numbered_paths`) each number names their own way
 pub fn unique_file_name(name: &str, style: CopyNumbering, taken: impl Fn(&str) -> bool) -> String {
     const MAX_TRIES: u32 = 10_000;
     if !taken(name) {

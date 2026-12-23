@@ -165,7 +165,7 @@ fn the_callers_defaults_are_written() {
     assert!(part(&waraq_pptx::export(&p, &Plain).unwrap(), "docProps/app.xml").contains("<Application>waraq-pptx</Application>"));
 }
 
-/// From DeckWaraq's `crates/pptx/src/lib.rs`.
+/// From SlidesWaraq's `crates/pptx/src/lib.rs`.
 #[test]
 fn table_direction_and_column_order_survive_two_saves() {
     for rtl in [Some(true), Some(false), None] {
@@ -186,7 +186,7 @@ fn table_direction_and_column_order_survive_two_saves() {
     }
 }
 
-/// From DeckWaraq's `crates/pptx/src/lib.rs`: the theme of a written deck, and of a `.thmx`
+/// From SlidesWaraq's `crates/pptx/src/lib.rs`: the theme of a written deck, and of a `.thmx`
 /// holding that theme part.
 #[test]
 fn reads_the_theme_of_a_pptx_and_of_a_thmx() {
@@ -347,7 +347,7 @@ fn templates_and_shows_differ_in_the_main_content_type() {
 
 /// A link to a place given only as a fragment (`Target="#_ftn1"`, internal) is saved as that
 /// fragment, still internal, not as an external link to the slide's folder; a web link stays
-/// external (waraq-apps/deckwaraq#2362).
+/// external (waraq-apps/slideswaraq#2362).
 #[test]
 fn a_link_to_a_bare_fragment_stays_an_internal_fragment_and_a_web_link_stays_external() {
     use waraq_pptx::text::{Action, Hyperlink};

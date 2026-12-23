@@ -67,7 +67,7 @@
     }
   },
   "apps": {
-    "wordwaraq": {
+    "writewaraq": {
       "shape": {
         "button_radius": 4
       },
@@ -162,7 +162,7 @@
         }
       }
     },
-    "deckwaraq": {
+    "slideswaraq": {
       "controls": "distinct",
       "light": {
         "accent.solid": "#d95a1a",

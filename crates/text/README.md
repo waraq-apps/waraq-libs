@@ -50,7 +50,7 @@ it as raw deflate (zlib level 9, `wbits = -15`).
 
 `waraq_text::segment` finds where a line may break. It takes plain text and returns byte offsets;
 measuring, choosing breaks and hanging punctuation stay in each application's composer.
-Consolidated from vectorwaraq, wordwaraq, deckwaraq and designwaraq.
+Consolidated from vectorwaraq, writewaraq, slideswaraq and designwaraq.
 
 ```rust
 use waraq_text::segment::{Kinsoku, Options, line_breaks};
@@ -89,13 +89,13 @@ opportunity lists.
 | App | App setting | `Kinsoku` | Rules the app keeps |
 | --- | --- | --- | --- |
 | vectorwaraq | Kinsoku set None, Hard, Soft | `None`, `Hard`, `Soft` | none |
-| wordwaraq | `kinsoku` on, off | `Hard`, `None` | `word_wrap` off: Latin words break at any character |
+| writewaraq | `kinsoku` on, off | `Hard`, `None` | `word_wrap` off: Latin words break at any character |
 | designwaraq | no set (the breaker's own rules); Hard Kinsoku | `Hard` | custom document tables, inseparable pairs, bunri-kinshi, rensuuji, roman word break |
 | designwaraq | Soft, Simplified Chinese, Traditional Chinese, Korean Kinsoku | `Soft` | as above |
 | designwaraq | Kinsoku set None | `None` | as above |
 
 Push-in and push-out priority and hanging punctuation decide how a line fits, not where it may
-break, and stay in the composer. deckwaraq has no kinsoku of its own (see below).
+break, and stay in the composer. slideswaraq has no kinsoku of its own (see below).
 
 ### Kinsoku sets for adopters
 
@@ -103,8 +103,8 @@ The sets are vectorwaraq's (`no_line_start`, `soft_line_start`, `no_line_end`), 
 the other apps:
 
 - Can't start a line: 〞 (closing double prime quote), ゛ ゜ ﾞ ﾟ (spacing sound marks), ％ ￠
-  (postfixed abbreviations, JLREQ cl-13). From wordwaraq.
-- Can't end a line: ＄ ￡ ￥ (prefixed abbreviations, JLREQ cl-12). From wordwaraq.
+  (postfixed abbreviations, JLREQ cl-13). From writewaraq.
+- Can't end a line: ＄ ￡ ￥ (prefixed abbreviations, JLREQ cl-12). From writewaraq.
 
 What changes for each app:
 
@@ -112,16 +112,16 @@ What changes for each app:
   character", so `Hard` and `Soft` also keep every break UAX #14 forbids. Kinsoku no longer
   applies between two non-East-Asian characters (a space before an en dash in Latin text may
   break).
-- wordwaraq: its kinsoku on is `Hard`, which also keeps the prolonged sound mark, small kana,
+- writewaraq: its kinsoku on is `Hard`, which also keeps the prolonged sound mark, small kana,
   hyphens (‐ – 〜 ゠), ‼ ⁇ ⁈ ⁉ and the Latin closing marks next to East Asian text off the line
   start, and « ‘ “ ( [ { off the line end. Its kinsoku off is `None`. Breaking Latin words
-  anywhere (`word_wrap` off) and the no-break-after-slash rule stay in wordwaraq.
+  anywhere (`word_wrap` off) and the no-break-after-slash rule stay in writewaraq.
 - designwaraq: its breaker's set is `Hard` without the additions above and without ’ ” 〛 〟 ｠
   〜 ～ ゠ ‐ – ‼ ⁇ ⁈ ⁉ », ゕ ゖ, ㇰ–ㇿ and the half-width forms (can't start), « ‘ “ 〚 〝 ｟ ｢
   (can't end). Its Soft set also lets ゝ ゞ ヽ ヾ 〻 start a line; here they stay forbidden, as in
   InDesign's Soft set. Document kinsoku tables (`Kinsoku` in `doc/cjk.rs`) stay in designwaraq.
   `korean_char_breaks: false` is `korean_words: true`.
-- deckwaraq: `Hard` is its UAX #14 breaks minus those kinsoku forbids. `None` adds breaks between
+- slideswaraq: `Hard` is its UAX #14 breaks minus those kinsoku forbids. `None` adds breaks between
   East Asian characters, so no mode returns plain UAX #14 for East Asian text.
 
 ### Thai, Lao, Khmer and Burmese
@@ -180,9 +180,9 @@ callers.
 
 Text with nothing right to left in a left-to-right or `Auto` paragraph skips the algorithm.
 
-The module started from DeckWaraq's `text::bidi` (levels, rule L1 and L2 over chars). The
+The module started from SlidesWaraq's `text::bidi` (levels, rule L1 and L2 over chars). The
 per-byte levels, the run-level reordering test cases and the hostile-input checks come from
-WordWaraq's layout; overrides and mirroring follow DesignWaraq's composer.
+WriteWaraq's layout; overrides and mirroring follow DesignWaraq's composer.
 ## Line breaking
 
 `waraq_text::linebreak` breaks paragraphs into lines on Knuth and Plass's box/glue/penalty model.

@@ -19,5 +19,5 @@ assert_eq!(waraq_markdown::export(&doc).trim_end(), "# Title\n\nSome *emphasis* 
 Input is hostile. Nesting is bounded, and table cells are capped (`MAX_TABLE_CELLS` in all, plus
 the model's row and column limits), with one warning per kind of thing left out.
 
-Moved from WordWaraq (`crates/formats/src/markdown`, `07f97737`) with its tests; character
+Moved from WriteWaraq (`crates/formats/src/markdown`, `07f97737`) with its tests; character
 references come from waraq-html.

@@ -51,9 +51,9 @@ reader looks at 20,000 characters. Nothing panics on any input.
 ## Provenance
 
 The tree, the linear format, LaTeX, the symbol names, the tree walk, the symbol fonts and `Rgb`
-are WordWaraq's (`crates/doc`), as moved into waraq-wordmodel; OMML is WordWaraq's DOCX reader
+are WriteWaraq's (`crates/doc`), as moved into waraq-wordmodel; OMML is WriteWaraq's DOCX reader
 and writer (`crates/docx/src/read/math.rs`, `write/math.rs`) and MathML its formats crate's
 (`crates/formats/src/mathml.rs`), moved onto waraq-xml. The MathLive command spellings and the
 round-trip corpus in `tests/corpus/` come from equaSHion (waraq-apps/waraq-libs#29). The LaTeX
 colour names are the base colours listed in the xcolor package's manual; the colour, `\pmb`
-and checked-reader rules come from GridWaraq's LaTeX-to-OMML writer (waraq-apps/gridwaraq#3299).
+and checked-reader rules come from SheetsWaraq's LaTeX-to-OMML writer (waraq-apps/sheetswaraq#3299).

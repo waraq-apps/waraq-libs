@@ -1363,14 +1363,14 @@ mod tests {
         assert!(output_error(validate(&m, &Policy { pins: &pins, forbidden: &[] })).contains("not a string"));
     }
 
-    /// Fixtures and tests from DeckWaraq's `xtask/src/pdf_deps.rs`.
-    mod deckwaraq {
+    /// Fixtures and tests from SlidesWaraq's `xtask/src/pdf_deps.rs`.
+    mod slideswaraq {
         use super::super::{CRATES_IO, FeatureRule, Forbidden, Name, Pin, Policy, Scope, Violation, check_target_features, git_source};
         use super::{output_error, validate, violation};
         use serde_json::{Value, json};
 
         const SHARED_REV: &str = "9f75d3dc19b4b514c4f3d4847ed1ec1b0e86b4ef";
-        const FORBIDDEN: &[Forbidden<'static>] = &[Forbidden { name: Name::Family("hayro"), scope: Scope::ProductionFrom("deckwaraq-pdf") }];
+        const FORBIDDEN: &[Forbidden<'static>] = &[Forbidden { name: Name::Family("hayro"), scope: Scope::ProductionFrom("slideswaraq-pdf") }];
 
         fn source() -> String {
             git_source("https://github.com/waraq-apps/waraq-libs", SHARED_REV)
@@ -1394,7 +1394,7 @@ mod tests {
             let source = source();
             json!({
                 "packages": [
-                    {"id":"app", "name":"deckwaraq-pdf"},
+                    {"id":"app", "name":"slideswaraq-pdf"},
                     {"id":"writer", "name":"waraq-pdf", "version":"0.1.0", "source":source},
                     {"id":"backend", "name":"krilla", "version":"0.8.2", "source":source},
                     {"id":"parser", "name":"hayro-syntax", "version":"0.7.2", "source":CRATES_IO}

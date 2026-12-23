@@ -1766,7 +1766,7 @@ fn a_palette_shown_again_on_wayland_asks_no_attention_for_the_main_window() {
     assert_eq!(to_root, 0, "the main window gets no attention request");
 }
 
-/// The root's input can list a child window passes behind the child's own pass (wordwaraq#8838). A palette whose own
+/// The root's input can list a child window passes behind the child's own pass (writewaraq#8838). A palette whose own
 /// pass already saw another palette lose the focus does not read that palette's stale listing as a third window that
 /// took the focus: the shown palette still gives the focus back to the main window.
 #[trial]

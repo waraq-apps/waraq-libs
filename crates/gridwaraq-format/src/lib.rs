@@ -1,7 +1,7 @@
-//! GridWaraq's native workbook file: the workbook as one pretty-printed UTF-8 JSON object,
+//! SheetsWaraq's native workbook file: the workbook as one pretty-printed UTF-8 JSON object,
 //! saved as `.json` (or `.scjson`, its older name).
 //!
-//! GridWaraq owns the workbook model and what happens after a read: rebuilding its indexes,
+//! SheetsWaraq owns the workbook model and what happens after a read: rebuilding its indexes,
 //! dropping cells outside the grid, and reading its macros. This crate owns the bytes: which
 //! extensions name the format, how the JSON is read and written, and how entries kept from a
 //! newer version are written back into a list as the file held them.
@@ -23,7 +23,7 @@ pub fn is_extension(extension: &str) -> bool {
 #[derive(Debug, thiserror::Error)]
 pub enum Error {
     /// The bytes are not a workbook: not JSON, or JSON of another shape.
-    #[error("not a GridWaraq JSON workbook: {0}")]
+    #[error("not a SheetsWaraq JSON workbook: {0}")]
     Read(serde_json::Error),
     /// The workbook could not be written as JSON.
     #[error("{0}")]

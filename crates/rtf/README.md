@@ -1,8 +1,8 @@
 # waraq-rtf
 
 Rich Text Format, read and written. It replaces the RTF code each Waraq app carried: the
-tokenizer, code pages, `\u` handling, dates and escaping come from WordWaraq's reader and
-writer; the small model covers what DesignWaraq's text import, DeckWaraq's outline import and
+tokenizer, code pages, `\u` handling, dates and escaping come from WriteWaraq's reader and
+writer; the small model covers what DesignWaraq's text import, SlidesWaraq's outline import and
 export and PdfWaraq's export read and write.
 
 ```rust
@@ -95,7 +95,7 @@ by Martin Ball and the MailWaraq contributors.
 `waraq_rtf::doc` reads RTF into the word model (`waraq_wordmodel::Document`) and writes it
 back, through the text formats' flow (`waraq_flow`): styles, lists, fields, bookmarks,
 pictures (PNG, JPEG, metafiles; other formats re-encoded as PNG within a bounded decode),
-tables, notes, comments, tracked changes, sections, headers and footers. It is WordWaraq's RTF
+tables, notes, comments, tracked changes, sections, headers and footers. It is WriteWaraq's RTF
 reader and writer, on this crate's code pages, dates and escaping.
 
 - `doc::import(bytes) -> Result<Document, String>`, `doc::parse(bytes) -> Result<Flow, String>`

@@ -42,7 +42,7 @@ pub const ASSET_EXT: &[&str] = &[
     "cr2",
     "cr3",
     "cube",
-    "deckwaraq",
+    "slideswaraq",
     "designwaraq",
     "dng",
     "docx",

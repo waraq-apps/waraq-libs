@@ -1,5 +1,5 @@
 //! A DrawingML locked canvas (`lc:lockedCanvas`, ECMA-376 Part 1 §20.3.2.1): the shapes,
-//! pictures and text Word 2007 writes in a drawing in compatibility mode (wordwaraq#5060). It is a group
+//! pictures and text Word 2007 writes in a drawing in compatibility mode (writewaraq#5060). It is a group
 //! shape in the DrawingML namespace (`a:sp`, `a:pic`, `a:grpSp`, `a:cxnSp`, text in `a:txSp`), so
 //! it is read as the `wpg:wgp` group the reader already knows: each member renamed into its
 //! WordprocessingML drawing form, and its DrawingML text into `w:txbxContent` paragraphs.

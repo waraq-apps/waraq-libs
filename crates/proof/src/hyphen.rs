@@ -164,12 +164,12 @@ fn core_breaks(core: &[char], lang: ProofLang) -> (Vec<usize>, Source) {
         return core_breaks_pl(core);
     }
     // Bulgarian words follow the Bulgarian syllable rules; Latin-script words in a Bulgarian run
-    // (`WordWaraq`, `email`) are hyphenated as English, as in any other language.
+    // (`WriteWaraq`, `email`) are hyphenated as English, as in any other language.
     if lang == ProofLang::Bg && core.iter().all(|&c| crate::bg::is_letter(c)) {
         return (crate::bg::points(core), Source::Rules);
     }
     // Words of the Indic languages break between aksharas ([`crate::indic`]); other words in their runs
-    // (`WordWaraq`) are hyphenated as English.
+    // (`WriteWaraq`) are hyphenated as English.
     if let Some(script) = crate::indic::Script::of(lang)
         && core.iter().all(|&c| script.is_letter(c))
     {

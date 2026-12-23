@@ -45,14 +45,14 @@ const SAME_SIZE: f32 = 0.5;
 /// The column widths Word's View > Column Width offers, page points (Narrow to Wide).
 pub const REQUESTED_WIDTH: std::ops::RangeInclusive<f32> = 144.0..=612.0;
 
-/// The narrowest column a chosen width gives way to on a narrow window, screen points (WordWaraq `reading_size`:
+/// The narrowest column a chosen width gives way to on a narrow window, screen points (WriteWaraq `reading_size`:
 /// `.max(144.0)` pixels, whatever the scale).
 const NARROWEST_FIT: f32 = 144.0;
 
-/// The most columns side by side (WordWaraq).
+/// The most columns side by side (WriteWaraq).
 pub const MAX_COLUMNS: usize = 5;
 
-/// The reading zooms, as Word's View > Column Width offers them (WordWaraq clamps 0.75 to 1.5).
+/// The reading zooms, as Word's View > Column Width offers them (WriteWaraq clamps 0.75 to 1.5).
 pub const READING_ZOOM: std::ops::RangeInclusive<f32> = 0.75..=1.5;
 
 waraq_ui::words! {
@@ -97,8 +97,8 @@ impl ReadingMetrics {
 /// chosen column width (`requested`, within [`REQUESTED_WIDTH`] page points) that width, at most the window less two
 /// gaps; otherwise about one column per `metrics.column_target` screen points, 1 to [`MAX_COLUMNS`], each at least
 /// `metrics.column_min`. A chosen width gives way to a window narrower than it, but not below `NARROWEST_FIT` screen
-/// points. The height leaves the gap and `metrics.nav_bar` (WordWaraq's `READ_NAV_BAR`, #1772).
-// wordwaraq: crates/ui-egui/src/canvas/reading.rs:49 `reading_size`.
+/// points. The height leaves the gap and `metrics.nav_bar` (WriteWaraq's `READ_NAV_BAR`, #1772).
+// writewaraq: crates/ui-egui/src/canvas/reading.rs:49 `reading_size`.
 pub fn reading_size(avail: Vec2, scale: f32, metrics: &ReadingMetrics, requested: Option<f32>) -> (f32, f32) {
     let scale = if scale.is_finite() && scale > 0.0 { scale } else { 1.0 };
     let width = if avail.x.is_finite() { avail.x.max(0.0) } else { 0.0 };
@@ -119,7 +119,7 @@ pub fn reading_size(avail: Vec2, scale: f32, metrics: &ReadingMetrics, requested
 
 /// The part of `full` the columns scroll in: as many whole columns as fit, centred, so none is cut at the right edge
 /// (#1772); half a point of overrun allowed before a column is dropped.
-// wordwaraq: crates/ui-egui/src/canvas/reading.rs:70 `reading_viewport`.
+// writewaraq: crates/ui-egui/src/canvas/reading.rs:70 `reading_viewport`.
 pub fn reading_viewport(full: Rect, column: f32, gap: f32, scale: f32) -> Rect {
     if !column.is_finite() || column <= 0.0 || !full.width().is_finite() {
         return full;

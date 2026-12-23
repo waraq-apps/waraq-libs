@@ -1499,7 +1499,7 @@ fn icon_dialog_width(groups: &'static [&'static str], columns: usize) -> f32 {
     size.get().width()
 }
 
-/// A dialog around an icon picker is as wide as the picker's columns (waraq-apps/wordwaraq#7167): its filter row of
+/// A dialog around an icon picker is as wide as the picker's columns (waraq-apps/writewaraq#7167): its filter row of
 /// one long name among short ones asks for its tabs' own widths, not for every tab as wide as the longest, which took
 /// the dialog to the most of the window it may have.
 #[trial]

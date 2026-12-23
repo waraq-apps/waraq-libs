@@ -164,7 +164,7 @@ fn extra_of(e: &CharProps) -> Option<Box<CharProps>> {
         emboss: set(e.emboss),
         engrave: set(e.engrave),
         // A border of width 0 (a DOCX one without `w:sz`) is drawn at the thinnest line, which is
-        // all a format with no width-0 border can keep of it (waraq-apps/wordwaraq#5065).
+        // all a format with no width-0 border can keep of it (waraq-apps/writewaraq#5065).
         border: e.border.map(|b| b.as_drawn()).filter(|b| b.is_visible()),
         lang: e.lang.clone().filter(|l| !l.is_empty()),
         font_cs: e.font_cs.clone().filter(|f| !f.is_empty()),
@@ -179,7 +179,7 @@ fn extra_of(e: &CharProps) -> Option<Box<CharProps>> {
     (x != CharProps::default()).then(|| Box::new(x))
 }
 
-/// Whether character style `id` of `doc` is one of its own rather than one WordWaraq gives links,
+/// Whether character style `id` of `doc` is one of its own rather than one WriteWaraq gives links,
 /// note and comment marks or placeholders.
 pub fn is_custom_char_style(doc: &Document, id: &str) -> bool {
     let builtin =
@@ -541,7 +541,7 @@ fn flow_paras_in(doc: &Document, p: &Paragraph, opts: FlowOpts, links: &mut Draw
     let list = flow_list(doc, kind, list, p, opts);
     let mut done: Vec<Para> = Vec::new();
     // A side of width 0 (a DOCX border without `w:sz`) is drawn at the thinnest line here: no
-    // format below has a border that is drawn and still takes no room (waraq-apps/wordwaraq#5065).
+    // format below has a border that is drawn and still takes no room (waraq-apps/writewaraq#5065).
     let borders = if kind == Kind::Rule { None } else { p.props.borders.map(|b| b.as_drawn()).filter(|b| b.takes_room()) };
     let mut out = Para {
         kind,

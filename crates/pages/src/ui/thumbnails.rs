@@ -49,7 +49,7 @@ pub const THUMBNAIL_ZOOM: TileZoom = TileZoom::bounded(0.5, 1.5, 0.25, 1.0);
 pub const ORGANIZE_ZOOM: TileZoom = TileZoom::bounded(0.5, 3.0, 0.25, 1.0);
 
 waraq_ui::words! {
-    /// The panel's words, English by default (PdfWaraq's and DeckWaraq's strings).
+    /// The panel's words, English by default (PdfWaraq's and SlidesWaraq's strings).
     pub struct ThumbnailWords {
         pages: "pageThumbnails.title" = "Pages";
         size: "pageThumbnails.size" = "Thumbnail size";
@@ -388,7 +388,7 @@ impl<'a> PageThumbnails<'a> {
         self
     }
 
-    /// The New Slide row after the last thumbnail, a row of the grid (DeckWaraq).
+    /// The New Slide row after the last thumbnail, a row of the grid (SlidesWaraq).
     #[must_use]
     pub fn new_page_row(mut self, on: bool) -> Self {
         self.new_page_row = on;
@@ -397,7 +397,7 @@ impl<'a> PageThumbnails<'a> {
 
     /// Shows the size row and the grid with its New Slide row. Section headers are the grid's group rows; their
     /// keys count on from the last page (`count + section`), so a header never shares a key with a page.
-    // pdfwaraq: crates/ui-egui/src/panels/pages.rs:90 `pages`, :36 `thumbnail_size`, :295 `page_drag`; deckwaraq:
+    // pdfwaraq: crates/ui-egui/src/panels/pages.rs:90 `pages`, :36 `thumbnail_size`, :295 `page_drag`; slideswaraq:
     // crates/ui-egui/src/panels/thumbs.rs:116 `list` (sections, number at the left, hidden and animation marks).
     pub fn show(self, ui: &mut Ui) -> PageThumbnailsOutput {
         let PageThumbnails {

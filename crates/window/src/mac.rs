@@ -76,7 +76,7 @@ pub fn inset_from_lights(lights: Lights) -> Option<MacInset> {
 /// The inset for macOS `major` (26 for Tahoe) before a window exists to measure.
 ///
 /// Before 26 the lights are 12 pt, 20 pt apart, 7 pt from the left, in a 28 pt band: 67 / 14.
-/// DeckWaraq measured macOS 27 at 14 pt, 23 pt apart, 9 pt from the left, in a 32 pt band:
+/// SlidesWaraq measured macOS 27 at 14 pt, 23 pt apart, 9 pt from the left, in a 32 pt band:
 /// 78 / 16. macOS 26 has not been measured; it shares 27's redesigned lights, so it uses the same.
 pub fn default_inset(major: u32) -> MacInset {
     let lights = if major >= 26 {

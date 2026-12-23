@@ -35,7 +35,7 @@ pub struct ConnectionSite {
     pub point: Point,
     /// The side the route leaves by from here.
     pub side: ConnectionSide,
-    /// The site's number on its object (DeckWaraq's connection sites); a side middle's index in
+    /// The site's number on its object (SlidesWaraq's connection sites); a side middle's index in
     /// [`ConnectionSide::ALL`] for the default sites.
     pub index: u32,
 }
@@ -97,7 +97,7 @@ impl ConnectionTarget {
 pub enum ConnectorEnd {
     /// Not glued: a point in the document.
     Free(Point),
-    /// Glued to object `target`: by `side` (FigWaraq), at numbered `site` (DeckWaraq), or at `at`
+    /// Glued to object `target`: by `side` (FigWaraq), at numbered `site` (SlidesWaraq), or at `at`
     /// as fractions of its box placed by hand (FigWaraq's Cmd/Ctrl drag).
     #[non_exhaustive]
     Glued {

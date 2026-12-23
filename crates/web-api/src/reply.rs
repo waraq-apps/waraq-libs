@@ -4,7 +4,7 @@ use serde_json::Value;
 
 /// The names the desktop control protocols give the base64 PNG of a screenshot reply, in the order
 /// they are looked for. VectorWaraq sends `pngBase64` (when asked with `data: true`), SoundWaraq
-/// `png_base64`, WordWaraq `png`, GridWaraq `base64`.
+/// `png_base64`, WriteWaraq `png`, SheetsWaraq `base64`.
 const PNG_FIELDS: [&str; 4] = ["pngBase64", "png_base64", "png", "base64"];
 
 /// A successful `screenshot` reply with the PNG also under `data`, whatever the app calls it, so a

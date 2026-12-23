@@ -3365,7 +3365,7 @@ fn a_hovering_tools_tip_shows_at_the_pointer_and_a_press_hides_it() {
     assert!(!reported.get(), "a press drops the tip");
 }
 
-/// After a handled press comes up, a pointer that rests where it was gets the tool's tip again, as the WordWaraq
+/// After a handled press comes up, a pointer that rests where it was gets the tool's tip again, as the WriteWaraq
 /// canvas showed a link's tip again after a Ctrl+click on it. The press drops the tip and the tool answers only on a
 /// hover, so the host hovers once at the resting pointer when a press ends. Before that, a still pointer never got
 /// the tip back.

@@ -35,14 +35,14 @@ use crate::setup::{
     PageVerticalAlign, PaperSize, paper_named,
 };
 
-/// The margin and paper fields' scrub step, page points (WordWaraq's 0.05 in).
+/// The margin and paper fields' scrub step, page points (WriteWaraq's 0.05 in).
 pub const MARGIN_SCRUB_STEP: f64 = 3.6;
 
 /// The most pages Document Setup takes (InDesign's 9999).
 const MAX_PAGES: u32 = 9999;
 
 waraq_ui::words! {
-    /// The words of the dialog and the layout menus (WordWaraq's strings; DesignWaraq's for the pages row).
+    /// The words of the dialog and the layout menus (WriteWaraq's strings; DesignWaraq's for the pages row).
     pub struct PageSetupDialogWords {
         title: "pageSetupDialog.title" = "Page Setup";
         document_setup: "pageSetupDialog.documentSetup" = "Document Setup";
@@ -336,7 +336,7 @@ impl Rows<'_> {
     fn pages(&self, ui: &mut Ui, form: &mut FormCx<'_, '_>, setup: &mut PageSetup, document_setup: bool, papers: &[PaperSize]) -> bool {
         let words = self.words;
         let title = &words.pages;
-        // The check box stands at the section's start, as WordWaraq's dialog has it: outside the field group, whose
+        // The check box stands at the section's start, as WriteWaraq's dialog has it: outside the field group, whose
         // label column (Paper size:, Width:) would set it in the field column.
         GroupBox::new(title.clone(), None)
             .show(ui, |ui, _| {

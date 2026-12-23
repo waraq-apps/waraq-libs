@@ -22,7 +22,7 @@ pub enum ReplacePiece {
 
 /// Read Replace with text: `^` codes (unless `literal`), `\1`–`\9` with wildcards, and with an
 /// expression also `$n`, `${n}`, `${name}`, `$name`, `$$`, `\n` (paragraph mark), `\t` and `\\`.
-// wordwaraq: crates/engine/src/cmd/find_pattern.rs:384 `parse_replace`.
+// writewaraq: crates/engine/src/cmd/find_pattern.rs:384 `parse_replace`.
 pub fn parse_replacement(with: &str, options: &FindOptions) -> Vec<ReplacePiece> {
     // With an expression, `literal` turns off only the `^` codes; group references still expand.
     if options.literal && !options.regex {
@@ -79,7 +79,7 @@ pub fn parse_replacement(with: &str, options: &FindOptions) -> Vec<ReplacePiece>
 }
 
 /// [`ReplacePiece::Named`] turned into [`ReplacePiece::Group`] where `index` knows the name.
-// wordwaraq: crates/engine/src/cmd/find_pattern.rs:491 `resolve_names`.
+// writewaraq: crates/engine/src/cmd/find_pattern.rs:491 `resolve_names`.
 pub fn resolve_group_names(pieces: Vec<ReplacePiece>, index: &dyn Fn(&str) -> Option<usize>) -> Vec<ReplacePiece> {
     pieces
         .into_iter()
@@ -92,7 +92,7 @@ pub fn resolve_group_names(pieces: Vec<ReplacePiece>, index: &dyn Fn(&str) -> Op
 
 /// The replacement text for one match: `found` is the matched text, `group(n)` its group `n`
 /// (`None` expands to nothing), `clipboard` the clipboard's text.
-// wordwaraq: crates/engine/src/cmd/find_pattern.rs:507 `expand`.
+// writewaraq: crates/engine/src/cmd/find_pattern.rs:507 `expand`.
 pub fn expand_replacement(pieces: &[ReplacePiece], found: &str, group: &dyn Fn(usize) -> Option<String>, clipboard: &str) -> String {
     // A section mark is inserted again as a plain paragraph mark.
     let as_inserted = |s: &str| s.replace(SECTION_MARK, "\r");

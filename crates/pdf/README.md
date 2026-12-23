@@ -273,7 +273,7 @@ checks key derivation against values another implementation wrote; only the numb
 
 Plain `write` retains Krilla raster images without its optional text shaper. Applications
 that supply shaped glyphs do not need that shaper. Adapters that call `draw_text`, such as
-DeckWaraq, also need `write-simple-text` when adopting this revision. `write-pdf` adds
+SlidesWaraq, also need `write-simple-text` when adopting this revision. `write-pdf` adds
 embedded-PDF support independently of text shaping.
 
 The writer pins Krilla 0.8.2, with local unwind-cleanup, print color and optional content patches documented in

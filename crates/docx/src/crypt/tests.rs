@@ -48,7 +48,7 @@ fn legacy_protection_hash_is_verified() {
     assert_eq!(super::check_protection_password(&attrs, "Example"), Correct);
     assert_eq!(super::check_protection_password(&attrs, "example"), Incorrect);
     assert_eq!(super::check_protection_password(&attrs, ""), Incorrect);
-    // MD5 (and the other algorithms WordWaraq lacks), hostile spin counts: refused.
+    // MD5 (and the other algorithms WriteWaraq lacks), hostile spin counts: refused.
     assert_eq!(super::check_protection_password(&legacy("3", KNOWN_LEGACY_SHA1, "100000"), "Example"), Unsupported);
     assert_eq!(super::check_protection_password(&legacy("4", KNOWN_LEGACY_SHA1, "4294967295"), "Example"), Unsupported);
     assert_eq!(super::check_protection_password(&legacy("4", KNOWN_LEGACY_SHA1, "-1"), "Example"), Unsupported);

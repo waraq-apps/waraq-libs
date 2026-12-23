@@ -75,7 +75,7 @@ pub(crate) fn anchor(end: RouteEnd) -> Point {
 pub(crate) fn end_at(targets: &[ConnectionTarget], at: Point, view: &CanvasView, reach: f32, mods: Mods) -> Placed {
     // inv-figwaraq: crates/engine/src/boards/board/tools.rs:98-124 (the side within `ATTACH_PX`
     // :12, else the side the pointer is towards `side_at`, ⌘ glues at the point).
-    // inv-deckwaraq: crates/engine/src/connect.rs:1-45 `sites`, `nearest_site` (a target with
+    // inv-slideswaraq: crates/engine/src/connect.rs:1-45 `sites`, `nearest_site` (a target with
     // numbered sites glues only within the radius of one).
     let free = Placed { end: ConnectorEnd::Free(at), route: RouteEnd::Point(at), target: None, active: None };
     let reach = view.doc_len(reach);

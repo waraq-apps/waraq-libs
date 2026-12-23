@@ -1,5 +1,5 @@
 //! The reader and writer against the cases the apps' RTF code was tested with: DesignWaraq's
-//! text import, DeckWaraq's outline import and export, PdfWaraq's export, and WordWaraq's
+//! text import, SlidesWaraq's outline import and export, PdfWaraq's export, and WriteWaraq's
 //! reader for code pages and `\u`.
 
 use waraq_rtf::{

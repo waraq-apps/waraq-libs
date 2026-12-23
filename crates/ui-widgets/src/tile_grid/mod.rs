@@ -38,7 +38,7 @@ pub enum CaptionPlace {
     /// as the swatch, not on the badge bar.
     BelowInline,
     /// Under the picture, centred on up to two lines: a long name wraps before it is cut. The band keeps room for
-    /// both lines on every tile, so the tiles of a row stay one height (DeckWaraq's New page).
+    /// both lines on every tile, so the tiles of a row stay one height (SlidesWaraq's New page).
     BelowWrapped,
     /// In a column at the picture's reading start, top aligned: the name, crossed by a slash on a hidden tile, and
     /// the tile's marks under it, one per line. The tile is that much wider than its picture.
@@ -54,7 +54,7 @@ pub enum CaptionType {
     /// Small print in the muted ink: a grid of many pictures, where the name only labels the picture.
     #[default]
     Small,
-    /// Body text in the normal ink: a page of a few large choices, each named in reading size (DeckWaraq's New and
+    /// Body text in the normal ink: a page of a few large choices, each named in reading size (SlidesWaraq's New and
     /// Home pages).
     Body,
 }

@@ -81,7 +81,7 @@ mod tests {
     };
     use std::time::Duration;
 
-    /// Ported from WordWaraq (#7317): the worker reads once at startup and waits for `refresh`
+    /// Ported from WriteWaraq (#7317): the worker reads once at startup and waits for `refresh`
     /// before asking the system again, publishing updates and keeping the last answer when a read fails.
     #[test]
     fn the_system_is_asked_once_per_interval() -> Result<(), Box<dyn std::error::Error>> {

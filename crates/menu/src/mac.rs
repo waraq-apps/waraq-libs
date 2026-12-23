@@ -97,7 +97,7 @@ pub fn install_with(ctx: &egui::Context, bar: &MenuBar, options: MacOptions) -> 
 
 /// Replace winit's default macOS app menu with a minimal one whose Quit (⌘Q) asks the app first,
 /// for an app without a [`MenuBar`] of its own: About, Services, Hide, Hide Others, Show All and
-/// Quit, labeled in English with `app_name` ("Quit WordWaraq"). [`install_app_menu_with`] takes
+/// Quit, labeled in English with `app_name` ("Quit WriteWaraq"). [`install_app_menu_with`] takes
 /// the app's translations.
 ///
 /// winit's Quit ends the process without asking, so unsaved work is lost. This Quit has the id

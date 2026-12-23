@@ -316,7 +316,7 @@ pub struct Border {
 
 impl Border {
     /// The thinnest line a border is drawn at, an eighth of a point: Word draws `w:sz="0"`, and
-    /// a DOCX border without `w:sz`, at it (waraq-apps/wordwaraq#5065).
+    /// a DOCX border without `w:sz`, at it (waraq-apps/writewaraq#5065).
     pub const THINNEST: f32 = 0.125;
     pub fn single(width: f32) -> Border {
         Border { style: BorderStyle::Single, width, color: None, space: 0.0 }
@@ -326,7 +326,7 @@ impl Border {
         self.style != BorderStyle::None && self.width > 0.0
     }
     /// The border is drawn: any line but `nil`/`none`, one of width 0 included, which Word draws
-    /// at [`Border::THINNEST`] without giving it any room (waraq-apps/wordwaraq#5065).
+    /// at [`Border::THINNEST`] without giving it any room (waraq-apps/writewaraq#5065).
     pub fn is_drawn(&self) -> bool {
         self.style != BorderStyle::None && self.width.is_finite() && self.width >= 0.0
     }

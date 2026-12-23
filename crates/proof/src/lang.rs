@@ -2,14 +2,14 @@
 //! text. A run's language is its BCP 47 tag (`w:lang` in .docx, `CharProps::lang` in the model),
 //! resolved with [`ProofLang::from_tag`].
 
-/// A language WordWaraq can proof, or [`ProofLang::Other`] for one it can't.
+/// A language WriteWaraq can proof, or [`ProofLang::Other`] for one it can't.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum ProofLang {
     /// American English (`en`, `en-US`, and every region not listed for [`ProofLang::EnGb`], [`ProofLang::EnAu`] or
     /// [`ProofLang::EnCa`]): SCOWL's en-US dictionary ([`crate::scowl`]), the English grammar rules and the
     /// English hyphenation dictionary and patterns. British spellings (`colour`, `centre`,
     /// `organise`) are flagged, with the American form suggested ([`crate::en_variants`]). Also
-    /// text with no language at all (WordWaraq's default editing language is US English, like
+    /// text with no language at all (WriteWaraq's default editing language is US English, like
     /// Word's).
     #[default]
     En,
@@ -124,7 +124,7 @@ impl ProofLang {
     /// The proofing language of a BCP 47 tag (`pl-PL`, `en_GB`, `PL`…). The primary subtag
     /// counts, and for English and Spanish the region too (`ProofLang::english`,
     /// `ProofLang::spanish`), for Portuguese (Portugal and the regions CLDR gives `pt_PT` as
-    /// parent) and for German (`CH`, `LI`). No tag (or an empty one) is English, WordWaraq's
+    /// parent) and for German (`CH`, `LI`). No tag (or an empty one) is English, WriteWaraq's
     /// default editing language. Any other valid language tag is [`ProofLang::Pack`] with its
     /// [`PackLocale`] (liturgical Latin, `la-x-liturgic`, is its own; other `la-x-…` tags are
     /// `la`); `x-none`, `und`, `zxx`, `mul`, `mis` and malformed tags are [`ProofLang::Other`].
@@ -281,7 +281,7 @@ impl ProofLang {
         if let ProofLang::Pack(l) = self { Some(l) } else { None }
     }
 
-    /// Does WordWaraq check spelling in this language? For a [`ProofLang::Pack`] language, German
+    /// Does WriteWaraq check spelling in this language? For a [`ProofLang::Pack`] language, German
     /// and Bulgarian: is a dictionary for it available now (read on first use, cached until the dictionaries folder or
     /// the packs change)?
     pub fn is_proofed(self) -> bool {

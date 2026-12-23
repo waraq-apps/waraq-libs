@@ -62,7 +62,7 @@ fn overscroll_off_below_fit_keeps_the_image_centred() {
 }
 
 /// A slide editor's canvas ([`ScrollBounds::FitMargin`]) scrolls a document larger than its view up to the fit inset
-/// past an edge with Overscroll off, as production DeckWaraq's slide scrolled, so a zoom out about a point near that
+/// past an edge with Overscroll off, as production SlidesWaraq's slide scrolled, so a zoom out about a point near that
 /// edge keeps the point under the pointer; the default stops at the edge.
 #[trial]
 fn fit_margin_bounds_let_a_larger_document_scroll_the_fit_inset_past_its_edge() {

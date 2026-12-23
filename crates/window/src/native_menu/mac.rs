@@ -117,7 +117,7 @@ fn lock<T>(m: &Mutex<T>) -> MutexGuard<'_, T> {
 
 /// A minimal application menu whose Quit item `quit_id` (⌘Q) reports to `handler`: About,
 /// Services, Hide, Hide Others, Show All and Quit, labelled in English with `app_name`
-/// ("Quit WordWaraq"). Replaces the default menu of the windowing library; call it once, early.
+/// ("Quit WriteWaraq"). Replaces the default menu of the windowing library; call it once, early.
 ///
 /// Does nothing when this menu or a full menu bar ([`Installed::install`]) is already installed.
 pub fn install_app_menu(app_name: &str, quit_id: &str, handler: Handler) -> Result<(), Box<dyn std::error::Error + Send + Sync>> {

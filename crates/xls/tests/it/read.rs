@@ -802,7 +802,7 @@ fn reports_the_sheet_it_was_saved_on() {
     assert_eq!(book(&cat(&[&window1(1), &window1(2)])).as_deref(), Some("Sheet1"));
 }
 
-// Encrypted workbooks. Ported from waraq-apps/gridwaraq#847 (RC4) and #3713 (RC4 CryptoAPI).
+// Encrypted workbooks. Ported from waraq-apps/sheetswaraq#847 (RC4) and #3713 (RC4 CryptoAPI).
 
 fn read_pw(file: &[u8], password: &str) -> Result<waraq_xls::Read, Error> {
     waraq_xls::read_with_password(file, Limits::default(), password)

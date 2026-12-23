@@ -442,12 +442,12 @@ fn the_default_language_is_the_files_and_written_back_from_the_model() {
     assert!(default_style(&styles).contains(r#"fo:language="de" fo:country="DE""#), "{styles}");
     assert!(!styles.contains(r#"fo:language="en""#), "no style says English: {styles}");
     assert_eq!(import(&saved).unwrap().styles.default_chr.lang.as_deref(), Some("de-DE"));
-    // Saved as read, the styles WordWaraq adds beside the file's don't say English either.
+    // Saved as read, the styles WriteWaraq adds beside the file's don't say English either.
     let styles = crate::text::tests::entry(&export(&d).unwrap(), "styles.xml");
     assert!(!styles.contains(r#"fo:language="en""#), "{styles}");
 }
 
-/// The document's language as WordWaraq has it is Normal's (a Word file's Normal may state
+/// The document's language as WriteWaraq has it is Normal's (a Word file's Normal may state
 /// another than its defaults): that is what the default style says when written from the model.
 #[test]
 fn the_documents_language_written_is_normals() {
@@ -467,7 +467,7 @@ fn the_documents_language_written_is_normals() {
 #[test]
 fn a_file_stating_no_language_has_none_and_writes_none() {
     let d = import(&with_default_text("", "")).unwrap();
-    assert_eq!(d.styles.default_chr.lang, None, "not the English of WordWaraq's new documents");
+    assert_eq!(d.styles.default_chr.lang, None, "not the English of WriteWaraq's new documents");
     let saved = crate::text::tests::export_model(&d).unwrap();
     assert!(!crate::text::tests::entry(&saved, "styles.xml").contains("fo:language"));
     assert_eq!(import(&saved).unwrap().styles.default_chr.lang, None);
@@ -572,7 +572,7 @@ fn a_style_with_no_parent_has_the_default_styles_language() {
     check(&import(&crate::text::tests::export_model(&d).unwrap()).unwrap());
 }
 
-/// WordWaraq's own documents say their language, so a reader doesn't use its own default.
+/// WriteWaraq's own documents say their language, so a reader doesn't use its own default.
 #[test]
 fn a_new_documents_language_is_stated() {
     let styles = crate::text::tests::entry(&export(&waraq_wordmodel::Document::new()).unwrap(), "styles.xml");

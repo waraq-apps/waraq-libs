@@ -54,7 +54,7 @@ pub struct Embedded {
 impl Embedded {
     /// The root element of an ODF embedded object's markup: its files are kept in
     /// [`crate::Document::passthrough`] for the ODT writer; DOCX shows it as its picture.
-    pub const ODF_OBJECT: &'static str = "<wordwaraq:odf-object";
+    pub const ODF_OBJECT: &'static str = "<writewaraq:odf-object";
 
     /// Is it an ODF embedded object (a spreadsheet in an ODT), not Word markup?
     pub fn is_odf_object(&self) -> bool {

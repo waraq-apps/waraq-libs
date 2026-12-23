@@ -384,7 +384,7 @@ mod tests {
         assert_eq!(p.flag(prop::LINE_BOOLS, 3), None);
     }
 
-    /// A boolean word inherits the flags it doesn't set (waraq-apps/deckwaraq#1137 review): a text box that sets only
+    /// A boolean word inherits the flags it doesn't set (waraq-apps/slideswaraq#1137 review): a text box that sets only
     /// `fNoFillHitTest` (bit 4 is `fFilled`, bit 0 `fNoFillHitTest`) still gets "not filled"
     /// from below, and its own flags win over the inherited ones.
     #[test]

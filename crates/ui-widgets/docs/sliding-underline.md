@@ -1,7 +1,7 @@
 # Sliding selection underlines
 
 `tabs::SlidingUnderline` extracts the selection-marker motion from
-[WordWaraq #3781](https://github.com/waraq-apps/wordwaraq/pull/3781) for ribbons, settings tabs and
+[WriteWaraq #3781](https://github.com/waraq-apps/writewaraq/pull/3781) for ribbons, settings tabs and
 inspector strips. Keep one instance per strip and supply stable tab IDs, target geometry,
 monotonic seconds, duration and the host's motion preference.
 

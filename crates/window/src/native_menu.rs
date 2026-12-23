@@ -293,7 +293,7 @@ pub struct AppMenu {
 
 impl AppMenu {
     /// English titles with `app_name`: the menu is titled `app_name`, and About, Hide and Quit
-    /// name it ("Quit WordWaraq").
+    /// name it ("Quit WriteWaraq").
     pub fn english(app_name: &str) -> AppMenu {
         AppMenu {
             title: app_name.to_owned(),

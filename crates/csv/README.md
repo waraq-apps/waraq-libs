@@ -32,6 +32,6 @@ and at most 1,024 column-width records are kept.
 
 ## Origin
 
-Moved from GridWaraq: `crates/xlsx/src/csv.rs` (decoding, sniffing, the record parser and the
-quoting of its writer) and `crates/engine/src/io/sylk.rs`, at `5cf52c5f`. GridWaraq keeps the
+Moved from SheetsWaraq: `crates/xlsx/src/csv.rs` (decoding, sniffing, the record parser and the
+quoting of its writer) and `crates/engine/src/io/sylk.rs`, at `5cf52c5f`. SheetsWaraq keeps the
 parts that depend on its model: typed values and dates from fields, and the sheet it builds.

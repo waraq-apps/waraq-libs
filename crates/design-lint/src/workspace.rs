@@ -66,11 +66,11 @@ const CLOSED: &[&str] = &[
     "Target",           // built or matched in waraq-ui-canvas
     "TextOptions",      // built or matched in waraq-ui-widgets
     "TransformReach",   // `MoveOnly { points }` is built in PhotoWaraq's type tool
-    "GalleryItem",      // built in WordWaraq's ui-egui, one literal per tile, with its key, label and face
-    "RibbonOutput",     // built in WordWaraq's ui-egui, which reports an empty ribbon output while no ribbon shows
-    "LineBreakOptions", // built field by field in WordWaraq's paragraph dialog, a record of check boxes that mirrors the format
-    "AsianTypography",  // built field by field in WordWaraq's paragraph dialog, a record of check boxes that mirrors the format
-    "GapEdge",          // the start and the end of a column gap: two edges, fixed by meaning, matched in WordWaraq's column ruler
+    "GalleryItem",      // built in WriteWaraq's ui-egui, one literal per tile, with its key, label and face
+    "RibbonOutput",     // built in WriteWaraq's ui-egui, which reports an empty ribbon output while no ribbon shows
+    "LineBreakOptions", // built field by field in WriteWaraq's paragraph dialog, a record of check boxes that mirrors the format
+    "AsianTypography",  // built field by field in WriteWaraq's paragraph dialog, a record of check boxes that mirrors the format
+    "GapEdge",          // the start and the end of a column gap: two edges, fixed by meaning, matched in WriteWaraq's column ruler
     "StrokePlace",      // inside, centred on or outside an edge: three places, fixed by meaning
     "PagerStep",        // back or next: two steps, fixed by meaning, matched in waraq-pages, waraq-print and PdfWaraq
     "PanePager",        // built in waraq-pages, waraq-print and PdfWaraq's print and printer-marks dialogs

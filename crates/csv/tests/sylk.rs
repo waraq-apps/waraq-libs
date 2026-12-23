@@ -118,7 +118,7 @@ fn survives_huge_relative_offsets_and_width_floods() {
 
 #[test]
 fn decodes_excels_character_escapes_in_text() {
-    // waraq-apps/gridwaraq#4321: Excel writes `Größe für Köln` with `ESC N` escapes (ISO 6937 codes
+    // waraq-apps/sheetswaraq#4321: Excel writes `Größe für Köln` with `ESC N` escapes (ISO 6937 codes
     // less 0x80: `H` is the diaeresis, put on the next letter; `{` is ß).
     let file = "ID;PWXL;N;E\r\nC;Y1;X1;K\"Gr\u{1b}NHo\u{1b}N{e f\u{1b}NHur K\u{1b}NHoln\"\r\nC;Y2;X1;K\"Plain ASCII 123\"\r\n\
         C;Y3;X1;K\"\u{1b}NBe \u{1b}NAa \u{1b}NCa \u{1b}NKc \u{1b}NOs \u{1b}NMo \u{1b}NJa \u{1b}NDn\"\r\n\

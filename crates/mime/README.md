@@ -131,9 +131,9 @@ No app uses this crate yet. These tables say what replaces what.
 | `mailto::{Mailto, is_mailto, parse_mailto}` | the same names; `mailto::cut`, which `rich` borrows, stays |
 | `protected`, `signed`, `rich` | stay |
 
-### WordWaraq (`crates/formats/src/mht.rs`)
+### WriteWaraq (`crates/formats/src/mht.rs`)
 
-| WordWaraq | waraq-mime |
+| WriteWaraq | waraq-mime |
 |---|---|
 | `split_headers`, `header` | `parse`, `Headers::get` |
 | `param` | `parse_params` / `Part::content_type` (comments and quoted strings handled the same) |
@@ -145,7 +145,7 @@ No app uses this crate yet. These tables say what replaces what.
 | `html::decode_as(body, charset)` | stays, or `Part::text` |
 | `is_mht`, `import`, `import_on`, the picture budget | stay |
 
-Differences a switch brings to WordWaraq: the header block ends at the first line that is not a
+Differences a switch brings to WriteWaraq: the header block ends at the first line that is not a
 header field (not only at a blank line); a delimiter line must hold nothing after the boundary
 but white space; base64 with junk or missing padding decodes; boundaries longer than 70
 characters are accepted; the limits are the ones above (depth 20, 1000 parts by default, both
@@ -160,10 +160,10 @@ settable).
 | `mailto:` links | MailWaraq `crates/mime` (`mailto.rs`), same commit |
 | Code page labels | MailWaraq `crates/pst` (`codepage.rs`), same commit |
 | Date parsing and formatting | MailWaraq `crates/time` (`text.rs`), same commit; the calendar arithmetic replaced by `chrono` |
-| `multipart/related` lookups, location resolving, comment-aware parameters, the MHT tests | WordWaraq `crates/formats/src/mht.rs` [639b813](https://github.com/waraq-apps/wordwaraq/commit/639b8133ea31efb63aac381a7ced8b8aed32aa30) |
+| `multipart/related` lookups, location resolving, comment-aware parameters, the MHT tests | WriteWaraq `crates/formats/src/mht.rs` [639b813](https://github.com/waraq-apps/writewaraq/commit/639b8133ea31efb63aac381a7ced8b8aed32aa30) |
 
 MailWaraq's implementation is the base: it was the fuller one (the whole message grammar, a
-writer, limits and property tests). From WordWaraq come the parts MailWaraq had no use for
+writer, limits and property tests). From WriteWaraq come the parts MailWaraq had no use for
 (`Content-Location`, `start`, URI resolving) and one fix: a `;` or `"` inside a comment in
 `Content-Type` no longer ends the value or supplies a false `boundary`.
 

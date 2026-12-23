@@ -1,5 +1,5 @@
 //! Binary workbooks: BIFF12 records and packages assembled here from [MS-XLSB].
-//! Adapted from GridWaraq's `crates/xlsx/src/tests/xlsb_tests.rs`.
+//! Adapted from SheetsWaraq's `crates/xlsx/src/tests/xlsb_tests.rs`.
 
 use super::common;
 
@@ -315,7 +315,7 @@ fn declared_counts_and_decoded_text_are_bounded() {
     for col in 0..40 {
         data.extend(cell(6, col, &text));
     }
-    // Many maximal strings fit an allowance sized to them (waraq-apps/gridwaraq#2126: a fixed 64 MiB allowance refused a real file).
+    // Many maximal strings fit an allowance sized to them (waraq-apps/sheetswaraq#2126: a fixed 64 MiB allowance refused a real file).
     let limits = Limits { binary_text: 40 * 32767 + 1000, ..Limits::default() };
     assert_eq!(read_with(&file(&worksheet(&data, &[])), &limits).unwrap().sheets[0].cells.len(), 40);
 }
@@ -353,7 +353,7 @@ fn two_sheets(one: &[u8], two: &[u8]) -> Vec<u8> {
 
 #[test]
 fn more_than_a_million_cells_open() {
-    // waraq-apps/gridwaraq#2126: a million cells over the workbook was a quarter of what `.xls` allows.
+    // waraq-apps/sheetswaraq#2126: a million cells over the workbook was a quarter of what `.xls` allows.
     assert!(Limits::default().binary_cells > 1_000_000);
     // Reading that many cells: nightly only.
     if waraq_testkit::hostile::divisor() > 1 {

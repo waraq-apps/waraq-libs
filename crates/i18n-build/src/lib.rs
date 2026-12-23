@@ -20,7 +20,7 @@
 //!
 //! ```ignore
 //! println!("cargo::rerun-if-changed=build.rs");
-//! match waraq_i18n_build::Catalogs::new("wordwaraq").write("waraq_i18n.rs") {
+//! match waraq_i18n_build::Catalogs::new("writewaraq").write("waraq_i18n.rs") {
 //!     Ok(locales) => { /* locales.iter().flat_map(|l| l.files()) for waraq-fonts-build's subset_to */ }
 //!     Err(e) => println!("cargo::error={e}"),
 //! }

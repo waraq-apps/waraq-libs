@@ -747,7 +747,7 @@ fn a_repeated_auth_is_answered_already_authenticated_without_dispatching() {
     handler.join().expect("handler ran");
 }
 
-/// Ported from WordWaraq (#7317). A request that is complete JSON but ends at EOF with no newline (the client wrote it
+/// Ported from WriteWaraq (#7317). A request that is complete JSON but ends at EOF with no newline (the client wrote it
 /// and shut its end down) still reaches the app and is answered: a client cannot know it was dropped.
 #[trial]
 fn a_complete_json_request_at_eof_can_reach_the_app() {
@@ -769,7 +769,7 @@ fn a_complete_json_request_at_eof_can_reach_the_app() {
     assert!(nothing_more_dispatched(&rx, server, &ended, 1), "it ran exactly once");
 }
 
-/// Ported from WordWaraq (#7317). Connections that never authenticate cannot fill the server: past the limit a new
+/// Ported from WriteWaraq (#7317). Connections that never authenticate cannot fill the server: past the limit a new
 /// one is refused, and a slot freed by a closed connection is admitted again.
 #[trial]
 fn idle_unauthenticated_connections_are_limited() {

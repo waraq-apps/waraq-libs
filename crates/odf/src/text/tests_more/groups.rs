@@ -1,5 +1,5 @@
 //! Groups of drawing shapes and pictures (ODF 1.3 §10.3.15 `draw:g`): the group is anchored and
-//! wraps as one, its members placed by their own positions in it; opened as a WordWaraq group
+//! wraps as one, its members placed by their own positions in it; opened as a WriteWaraq group
 //! and written back as one.
 
 use crate::text::tests::{NS_T, content_of, package};
@@ -114,7 +114,7 @@ fn hostile_groups_do_not_panic() {
 #[test]
 fn a_diagram_is_saved_as_a_group_of_its_drawing() {
     // A SmartArt diagram (ODF has none): saved as a group of its shapes and its text in text
-    // boxes, so every reader draws it; WordWaraq opens it back as a group.
+    // boxes, so every reader draws it; WriteWaraq opens it back as a group.
     use waraq_wordmodel::graphic::{Graphic, GraphicItem, GraphicKind, TextAlign};
     use waraq_wordmodel::props::Rgb;
     let blue = Rgb(0x15, 0x60, 0x82);

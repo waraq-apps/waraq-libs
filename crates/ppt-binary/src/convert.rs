@@ -1235,7 +1235,7 @@ mod tests {
     use super::*;
 
     /// [MS-ODRAW] `fillFocus` is where the back colour sits; LibreOffice draws 0° from the top
-    /// (waraq-apps/deckwaraq#1137 review: the linear gradient's colours were reversed, the radial one inside out).
+    /// (waraq-apps/slideswaraq#1137 review: the linear gradient's colours were reversed, the radial one inside out).
     #[test]
     fn shaded_fills_put_the_back_colour_at_the_focus() {
         let (fg, bg) = (ColorRef::rgb(Rgba::rgb(255, 0, 0)), ColorRef::rgb(Rgba::rgb(0, 0, 255)));

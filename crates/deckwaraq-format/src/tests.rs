@@ -65,7 +65,7 @@ fn the_manifest_is_compact_json_with_its_fields_in_order() {
     let bytes = package(&[]);
     let mut p = Package::open(&bytes).unwrap();
     let json = String::from_utf8(p.read(MANIFEST_ENTRY).unwrap()).unwrap();
-    assert_eq!(json, r#"{"format":"deckwaraq","version":1,"generator":"Test 1","presentation":{"width":960.0,"zoom":null,"shapes":[]}}"#);
+    assert_eq!(json, r#"{"format":"slideswaraq","version":1,"generator":"Test 1","presentation":{"width":960.0,"zoom":null,"shapes":[]}}"#);
 }
 
 #[test]
@@ -81,13 +81,13 @@ fn non_finite_numbers_are_written_as_zero_and_read_back() {
 #[test]
 fn older_manifests_with_null_numbers_parse() {
     let cases: [(&str, Deck); 3] = [
-        (r#"{"format":"deckwaraq","version":1,"generator":"old","presentation":{"width":null}}"#, Deck::default()),
+        (r#"{"format":"slideswaraq","version":1,"generator":"old","presentation":{"width":null}}"#, Deck::default()),
         (
-            r#"{"format":"deckwaraq","version":1,"generator":"old","presentation":{"width":3,"shapes":[{"kind":"Box","x":null,"y":4}]}}"#,
+            r#"{"format":"slideswaraq","version":1,"generator":"old","presentation":{"width":3,"shapes":[{"kind":"Box","x":null,"y":4}]}}"#,
             Deck { width: 3.0, shapes: vec![Shape::Box { x: 0.0, y: 4.0 }], ..Default::default() },
         ),
         (
-            "{\n  \"format\": \"deckwaraq\",\n  \"version\": 1,\n  \"generator\": \"t\",\n  \"presentation\": {\"shapes\": [{\"kind\": \"Line\", \"len\": null}]}\n}",
+            "{\n  \"format\": \"slideswaraq\",\n  \"version\": 1,\n  \"generator\": \"t\",\n  \"presentation\": {\"shapes\": [{\"kind\": \"Line\", \"len\": null}]}\n}",
             Deck { shapes: vec![Shape::Line { len: 0.0 }], ..Default::default() },
         ),
     ];
@@ -100,7 +100,7 @@ fn older_manifests_with_null_numbers_parse() {
 /// Only `null`s where numbers belong are patched: other damage still fails.
 #[test]
 fn other_manifest_damage_is_still_reported() {
-    let ok = br#"{"format": "deckwaraq", "version": 1, "generator": "t", "presentation": {}}"#;
+    let ok = br#"{"format": "slideswaraq", "version": 1, "generator": "t", "presentation": {}}"#;
     assert!(parse_manifest::<Deck>(ok).is_ok());
     let bad = br#"{"format": null, "version": 1, "generator": "t", "presentation": {}}"#;
     assert!(matches!(parse_manifest::<Deck>(bad), Err(FormatError::Damaged(_))));
@@ -110,7 +110,7 @@ fn other_manifest_damage_is_still_reported() {
 #[test]
 fn a_manifest_full_of_nulls_is_refused_within_bounds() {
     let shapes = (0..2000).map(|_| r#"{"kind":"Box","x":1,"y":"not a number"}"#).collect::<Vec<_>>().join(",");
-    let json = format!(r#"{{"format":"deckwaraq","version":1,"generator":"t","presentation":{{"width":null,"shapes":[{shapes}]}}}}"#);
+    let json = format!(r#"{{"format":"slideswaraq","version":1,"generator":"t","presentation":{{"width":null,"shapes":[{shapes}]}}}}"#);
     assert!(matches!(parse_manifest::<Deck>(json.as_bytes()), Err(FormatError::Damaged(_))));
 }
 
@@ -124,12 +124,12 @@ fn what_is_not_a_package_is_not_ours() {
     z.add("mimetype", b"application/zip", waraq_zip::Compression::Stored).unwrap();
     let no_manifest = z.finish().unwrap();
     let err = Package::open_manifest::<Deck>(&no_manifest, MAX_MANIFEST).err().unwrap();
-    assert_eq!(err.to_string(), "not a DeckWaraq file: no presentation.json");
+    assert_eq!(err.to_string(), "not a SlidesWaraq file: no presentation.json");
     let mut z = waraq_zip::Writer::new();
     z.add(MANIFEST_ENTRY, br#"{"format":"other","version":1,"generator":"x","presentation":{}}"#, waraq_zip::Compression::Deflated).unwrap();
     let other = z.finish().unwrap();
     let err = Package::open_manifest::<Deck>(&other, MAX_MANIFEST).err().unwrap();
-    assert_eq!(err.to_string(), "not a DeckWaraq file: other");
+    assert_eq!(err.to_string(), "not a SlidesWaraq file: other");
     // A truncated package is an error, not a panic.
     let mut b = package(&[]);
     b.truncate(b.len() / 2);

@@ -8,7 +8,7 @@ For example:
 
 ```sh
 LIGHTWARAQ_PRETEND_VERSION=0.0.1 cargo run -p lightwaraq
-WORDWARAQ_PRETEND_VERSION=0.0.1 cargo run -p wordwaraq
+WRITEWARAQ_PRETEND_VERSION=0.0.1 cargo run -p writewaraq
 PDFWARAQ_PRETEND_VERSION=0.0.1 cargo run -p pdfwaraq
 ```
 

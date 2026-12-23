@@ -425,7 +425,7 @@ impl HyperlinkDialog {
     }
 
     /// The place (a [`LinkTarget::Place`] index) the place list selects while the link names none, so OK is live as
-    /// soon as the place mode shows: DeckWaraq's first slide. Without it, nothing is selected until the user picks.
+    /// soon as the place mode shows: SlidesWaraq's first slide. Without it, nothing is selected until the user picks.
     /// Set it after [`place_groups`](Self::place_groups); a place outside them is ignored.
     #[must_use]
     pub fn starting_place(mut self, place: usize) -> Self {

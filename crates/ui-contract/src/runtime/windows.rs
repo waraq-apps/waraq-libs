@@ -225,7 +225,7 @@ pub(crate) struct Record {
     /// this one, so a caller that follows the window places it here and sends it nothing.
     known: Option<Rect>,
     /// Whether the window's own pass last saw it minimized, maximized or full screen. Its own pass reads the window
-    /// now; the facts the root's input lists for it can be passes older (wordwaraq#8838), so a known place taken from a
+    /// now; the facts the root's input lists for it can be passes older (writewaraq#8838), so a known place taken from a
     /// maximized window is never read as a normal window that moved.
     known_held: bool,
     /// The place the window's own pass last saw. Where the platform tells no window position (Wayland) its corner is

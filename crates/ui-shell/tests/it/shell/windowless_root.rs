@@ -402,7 +402,7 @@ fn a_windowless_quit_commits_the_draft_an_inactive_document_window_kept() {
 }
 
 /// An absorbing menu (and its companion bar) opened inside a document window closes on a primary click outside
-/// without passing that click through to the window behind it (wordwaraq#8837).
+/// without passing that click through to the window behind it (writewaraq#8837).
 #[trial]
 fn a_menu_inside_a_document_window_closes_on_an_outside_click() {
     use std::cell::Cell;

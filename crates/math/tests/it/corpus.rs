@@ -1,6 +1,6 @@
 //! Round trips over equaSHion's corpus (waraq-apps/waraq-libs#29): its typed LaTeX equations
 //! (`corpus/equations.tsv`), the MathLive-style LaTeX of `corpus/latex.tsv` and its OMML samples
-//! from WordWaraq and DeckWaraq files (`corpus/omml/`).
+//! from WriteWaraq and SlidesWaraq files (`corpus/omml/`).
 
 use waraq_math::{Math, math, math_latex, mathml, omml};
 

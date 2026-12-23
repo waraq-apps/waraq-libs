@@ -91,7 +91,7 @@ impl PartRels {
 const FIRST_Z: u32 = 251_658_240;
 
 /// The `relativeHeight` the objects of `doc` that have none count up from, and the `relativeHeight`
-/// each stored order is written as when it isn't its own (wordwaraq#2638). A stored order
+/// each stored order is written as when it isn't its own (writewaraq#2638). A stored order
 /// ([`waraq_wordmodel::para::Float::z`]) is one more than the file's, and the new objects go above
 /// every stored one. When the stored orders leave no room for them below `u32::MAX` (a file using
 /// values that high; `u32::MAX` itself would read back as the order below it), the stored ones are

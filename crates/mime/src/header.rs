@@ -509,7 +509,7 @@ mod tests {
 
     #[test]
     fn comments_neither_end_the_value_nor_start_a_parameter() {
-        // WordWaraq's MHT reader: a quote or a `;` in a comment must not hide or fake a boundary.
+        // WriteWaraq's MHT reader: a quote or a `;` in a comment must not hide or fake a boundary.
         for comment in [r#"(10" screen)"#, r#"(outer (10" screen); boundary=wrong)"#, r#"(10\)" screen; boundary=wrong)"#] {
             let p = parse_params(&format!("multipart/related {comment}; boundary=\"----=_B\""));
             assert_eq!((p.value.as_str(), p.get("boundary")), ("multipart/related", Some("----=_B")), "{comment}");

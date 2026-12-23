@@ -1,5 +1,5 @@
-//! OMML read into the tree and written as LaTeX means what GridWaraq's direct OMML-to-LaTeX
-//! reader (`crates/xlsx/src/omml.rs`) gave for its test cases, so GridWaraq can read equations in
+//! OMML read into the tree and written as LaTeX means what SheetsWaraq's direct OMML-to-LaTeX
+//! reader (`crates/xlsx/src/omml.rs`) gave for its test cases, so SheetsWaraq can read equations in
 //! drawings through this crate. The LaTeX is compared by what it reads back as, not byte for byte.
 
 use waraq_math::{math, math_latex, omml};
@@ -8,7 +8,7 @@ fn tex(inner: &str) -> String {
     math_latex::to_latex(&omml::read_str(&x).unwrap().nodes)
 }
 #[test]
-fn gridwaraq_omml_cases_mean_the_same_latex() {
+fn sheetswaraq_omml_cases_mean_the_same_latex() {
     let brace = |chr: &str, pos: &str| {
         format!(
             "<m:groupChr><m:groupChrPr><m:chr m:val=\"{chr}\"/><m:pos m:val=\"{pos}\"/></m:groupChrPr><m:e><m:r><m:t>x</m:t></m:r></m:e></m:groupChr>"

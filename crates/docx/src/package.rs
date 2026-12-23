@@ -56,8 +56,8 @@ pub mod rt {
 pub const GLOSSARY_CONTENT_TYPE: &str = "application/vnd.openxmlformats-officedocument.wordprocessingml.document.glossary+xml";
 /// `Document::passthrough` key: a fingerprint of `Document::glossary` as read, so a save can tell
 /// an untouched glossary (written back verbatim) from an edited one (written from the model).
-/// Not a package part: WordWaraq's own bookkeeping.
-pub const GLOSSARY_READ: &str = "wordwaraq:glossary.read";
+/// Not a package part: WriteWaraq's own bookkeeping.
+pub const GLOSSARY_READ: &str = "writewaraq:glossary.read";
 /// Most building blocks read from one glossary.
 pub const MAX_GLOSSARY_ENTRIES: usize = 10_000;
 /// The glossary entry types `w:type` takes (ST_DocPartType); others aren't kept.
@@ -87,16 +87,16 @@ pub fn glossary_fingerprint(glossary: &[waraq_wordmodel::BuildingBlock]) -> Stri
 pub const VBA_PROJECT_PART: &str = "word/vbaProject.bin";
 /// `Document::passthrough` key listing the parts the project relates to (VBA data, signatures…),
 /// one `relationship type \t part name \t content type` line each; each part's bytes are kept
-/// under its part name. Not a package part: WordWaraq's own bookkeeping.
-pub const VBA_RELATED: &str = "wordwaraq:vbaProject.related";
+/// under its part name. Not a package part: WriteWaraq's own bookkeeping.
+pub const VBA_RELATED: &str = "writewaraq:vbaProject.related";
 /// Most parts we carry along with a macro project.
 pub const MAX_VBA_RELATED: usize = 64;
 
 /// `Document::passthrough` key listing the parts that objects read from a file refer to (charts,
 /// SmartArt diagrams, OLE objects: see `waraq_wordmodel::graphic::Embedded`), with their content
 /// types and own relationships, as [`EmbeddedManifest`] lines. Each part's bytes are kept under its
-/// part name. Not a package part: WordWaraq's own bookkeeping.
-pub const EMBEDDED_PARTS: &str = "wordwaraq:embedded.parts";
+/// part name. Not a package part: WriteWaraq's own bookkeeping.
+pub const EMBEDDED_PARTS: &str = "writewaraq:embedded.parts";
 /// The font table kept from a file (read by `Reader::keep_part_tree`), with the fonts it embeds.
 pub const FONT_TABLE_PART: &str = "word/fontTable.xml";
 
@@ -110,31 +110,31 @@ pub fn font_table_key<V>(parts: &BTreeMap<String, V>) -> Option<&str> {
 }
 /// Custom XML roots kept by the package (P) or main document (D): `owner\ttype\tpart`.
 /// Their opaque bytes and related parts use the same bounded manifest as embedded objects.
-pub const CUSTOM_XML_ROOTS: &str = "wordwaraq:customXml.roots";
+pub const CUSTOM_XML_ROOTS: &str = "writewaraq:customXml.roots";
 /// The original `word/settings.xml` when it holds settings the model doesn't (merged into on
-/// save by `write::settings_merge`). Not a package part: WordWaraq's own bookkeeping.
-pub const SETTINGS_ORIG: &str = "wordwaraq:settings.orig";
+/// save by `write::settings_merge`). Not a package part: WriteWaraq's own bookkeeping.
+pub const SETTINGS_ORIG: &str = "writewaraq:settings.orig";
 /// Retained relationship map for mail-merge sources referenced by the original settings.
-pub const MAIL_MERGE_RELS: &str = "wordwaraq:settings.mailMerge.rels";
+pub const MAIL_MERGE_RELS: &str = "writewaraq:settings.mailMerge.rels";
 /// The theme's East Asian, complex-script and per-script fonts (`a:ea`, `a:cs`, `a:font
 /// script="Hans"` in `a:majorFont` / `a:minorFont`), which the model doesn't hold: `major|minor
 /// \tface\tea|cs\ttypeface` and `major|minor\tscript\t<script>\ttypeface` lines (per font, at
 /// most 256 script ids of 8 characters or fewer and 256 longer ones, such as `zh-Hant-TW`). Written back into the theme on save, so the
 /// `w:eastAsiaTheme` and `w:cstheme` slots a save keeps still name a font in Word. Not a package
-/// part: WordWaraq's own bookkeeping.
-pub const THEME_FONTS: &str = "wordwaraq:theme.fonts";
+/// part: WriteWaraq's own bookkeeping.
+pub const THEME_FONTS: &str = "writewaraq:theme.fonts";
 /// Extended properties (`docProps/app.xml`) the model doesn't hold but a save keeps
-/// ([`APP_KEPT_PROPS`]): `name\tvalue` lines. Not a package part: WordWaraq's own bookkeeping.
-pub const APP_KEPT: &str = "wordwaraq:app.kept";
+/// ([`APP_KEPT_PROPS`]): `name\tvalue` lines. Not a package part: WriteWaraq's own bookkeeping.
+pub const APP_KEPT: &str = "writewaraq:app.kept";
 /// The `docProps/app.xml` properties carried over from the file. Counts (pages, lines,
 /// characters, editing time) and the producing application's version are not: they describe
-/// the file Word saved, not the one WordWaraq writes.
+/// the file Word saved, not the one WriteWaraq writes.
 pub const APP_KEPT_PROPS: &[&str] =
     &["Template", "Manager", "Company", "HyperlinkBase", "ScaleCrop", "LinksUpToDate", "SharedDoc", "HyperlinksChanged"];
-/// Parts WordWaraq doesn't model, carried verbatim: `owner\ttype\tpart` lines (owner `P` for
+/// Parts WriteWaraq doesn't model, carried verbatim: `owner\ttype\tpart` lines (owner `P` for
 /// the package, `D` for the main document), with their bytes and relationships in the
-/// [`EmbeddedManifest`]. Not a package part: WordWaraq's own bookkeeping.
-pub const UNMODELLED_ROOTS: &str = "wordwaraq:unmodelled.roots";
+/// [`EmbeddedManifest`]. Not a package part: WriteWaraq's own bookkeeping.
+pub const UNMODELLED_ROOTS: &str = "writewaraq:unmodelled.roots";
 /// Most parts we carry along for a file's embedded objects.
 pub const MAX_EMBEDDED_PARTS: usize = 4096;
 /// Most relationships we keep for one such part.

@@ -1,7 +1,7 @@
 # waraq-pages
 
-Pages for the Waraq document apps (PdfWaraq, WordWaraq, DeckWaraq, DesignWaraq, VectorWaraq,
-GridWaraq). The document, its layout and its rendering stay in each app; this crate has the
+Pages for the Waraq document apps (PdfWaraq, WriteWaraq, SlidesWaraq, DesignWaraq, VectorWaraq,
+SheetsWaraq). The document, its layout and its rendering stay in each app; this crate has the
 geometry and the widgets around pages.
 
 | Module | Feature | Provides |

@@ -1,6 +1,6 @@
 # waraq-table
 
-Spreadsheet widgets for Waraq apps, from GridWaraq (Excel), with LightWaraq's condition builder. A UI-only family: everything is in `waraq_table::ui` behind the `ui` feature.
+Spreadsheet widgets for Waraq apps, from SheetsWaraq (Excel), with LightWaraq's condition builder. A UI-only family: everything is in `waraq_table::ui` behind the `ui` feature.
 
 - `grid`: `CellAt`, `CellRange`, `CellSelection`, `LineIndex` (sizes with prefix sums), `SheetGeometry` (zoom, headers, frozen panes, right-to-left) and the `CellGrid` widget over a `GridModel` the app implements, with Excel's keys.
 - `conditions`: `ConditionBuilder`, rows of field, operator and value with nested groups.

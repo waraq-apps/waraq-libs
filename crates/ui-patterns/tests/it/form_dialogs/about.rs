@@ -180,7 +180,7 @@ fn every_about_layout_sets_its_tabs_apart_from_the_content() {
     }
 }
 
-// The listed layout sets its three blocks apart, as WordWaraq's About: the gap from the blurb to the first link and
+// The listed layout sets its three blocks apart, as WriteWaraq's About: the gap from the blurb to the first link and
 // from the last link to the built-with line is wider than the gap between two lines of one block.
 #[trial]
 fn the_listed_about_sets_its_blocks_apart() {
@@ -237,11 +237,11 @@ fn the_centred_about_sets_its_blocks_apart_and_centres_the_button_and_links() {
     assert!(blurb.left() < chat.left() - 10.0, "the blurb still starts at the start edge");
 }
 
-// The column layout, as DeckWaraq's About: the name, version, each blurb line, the links one to a line and the
+// The column layout, as SlidesWaraq's About: the name, version, each blurb line, the links one to a line and the
 // built-with line stand in that order, every one centred in the dialog, and the button is Close.
 #[trial]
 fn the_column_about_centres_every_line_in_order_and_closes_with_close() {
-    let info = AboutInfo::new("DeckWaraq", "Slides in Rust.\nAn open-source project, not affiliated with anyone.", "1.0")
+    let info = AboutInfo::new("SlidesWaraq", "Slides in Rust.\nAn open-source project, not affiliated with anyone.", "1.0")
         .community(AboutLink::new("Chat", "https://chat.example"))
         .links([AboutLink::new("Website", "https://example.org")])
         .built_with("MIT");
@@ -253,7 +253,7 @@ fn the_column_about_centres_every_line_in_order_and_closes_with_close() {
     let painted = |text: &str| fixture.texts().iter().find(|painted| painted.text == text).map(|painted| painted.rect).expect("the text shows");
     let [chat, website] = ["Chat", "Website"].map(|name| fixture.by_label(name).expect("every link shows").rect);
     let lines = [
-        painted("DeckWaraq"),
+        painted("SlidesWaraq"),
         painted("Version 1.0"),
         painted("Slides in Rust."),
         painted("An open-source project, not affiliated with anyone."),
@@ -268,7 +268,7 @@ fn the_column_about_centres_every_line_in_order_and_closes_with_close() {
     }
 }
 
-/// The listed layout is a wide dialog (`LeastWidth::WideDialog`), as WordWaraq's About: wider than the centred one
+/// The listed layout is a wide dialog (`LeastWidth::WideDialog`), as WriteWaraq's About: wider than the centred one
 /// with the same text.
 #[trial]
 fn the_listed_about_is_a_wide_dialog() {
@@ -284,7 +284,7 @@ fn the_listed_about_is_a_wide_dialog() {
     assert!(listed > centred + 200.0, "the listed About is a wide dialog: {listed} against {centred}");
 }
 
-/// The column layout keeps its About tab narrow, as DeckWaraq's, and opens its credit tables as wide as the listed
+/// The column layout keeps its About tab narrow, as SlidesWaraq's, and opens its credit tables as wide as the listed
 /// layout's, so their toolbars and columns show whole.
 #[trial]
 fn the_column_abouts_credit_tabs_are_wider_than_its_about_tab() {
@@ -331,7 +331,7 @@ fn the_column_abouts_grab_bag_spans_its_wide_tab_on_the_first_frame() {
     assert_eq!(first, settled, "the first frame's lines are the settled ones");
 }
 
-/// The listed layout's tabs are tab faces, as WordWaraq's About's strip: each title is set in from its tab's start edge.
+/// The listed layout's tabs are tab faces, as WriteWaraq's About's strip: each title is set in from its tab's start edge.
 /// The centred layout's are their text alone, starting at the tab's edge.
 #[trial]
 fn the_listed_about_shows_tab_faces() {

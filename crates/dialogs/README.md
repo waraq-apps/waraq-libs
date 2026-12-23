@@ -151,7 +151,7 @@ The menu's label is `FileDialog::format_label`, set from `FilePanels::set_format
 ## Follow-ups
 
 - Linux portal Save (`org.freedesktop.portal.FileChooser.SaveFile`), so the file type the user
-  picks sets the extension (PhotoWaraq, LightWaraq, WordWaraq have it).
+  picks sets the extension (PhotoWaraq, LightWaraq, WriteWaraq have it).
 - Missing-portal probe: tell the user what to install when Linux has no desktop portal and no
   zenity, instead of an empty answer that looks like Cancel.
 - A dialog that never answers (a hung portal) keeps `is_open()` true and the queue waiting. A

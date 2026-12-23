@@ -352,7 +352,7 @@ pub struct Completion {
     pub label: Label,
     /// The text that replaces the range.
     pub insert: String,
-    /// A short mark before the label (GridWaraq's "ƒ" for a function).
+    /// A short mark before the label (SheetsWaraq's "ƒ" for a function).
     pub mark: Option<Label>,
     /// What the candidate is, shown under the list while its row is highlighted.
     pub description: Option<Label>,

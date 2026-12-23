@@ -1,9 +1,9 @@
-//! Package parts WordWaraq doesn't read (ODF 1.3 Part 2 §3: any file a package lists), kept as
+//! Package parts WriteWaraq doesn't read (ODF 1.3 Part 2 §3: any file a package lists), kept as
 //! they are and written back: macros and dialogs (`Basic/`, `Dialogs/`, `Scripts/`),
 //! LibreOffice's interface configuration (`Configurations2/`), metadata (`manifest.rdf`) and
 //! files of other applications.
 //!
-//! Not kept: what WordWaraq reads and writes itself (content, styles, meta, settings, pictures,
+//! Not kept: what WriteWaraq reads and writes itself (content, styles, meta, settings, pictures,
 //! embedded objects), the thumbnail (it would show the document as it was), and digital
 //! signatures (`META-INF/*signatures*.xml`): they sign the package as it was, so a saved, changed
 //! document can't carry them.
@@ -21,7 +21,7 @@ pub(super) const LIST: &str = "odf-parts";
 const MAX_PARTS: usize = 1000;
 const MAX_BYTES: u64 = 64 << 20;
 
-/// Whether package path `name` is one WordWaraq reads or writes itself, or drops.
+/// Whether package path `name` is one WriteWaraq reads or writes itself, or drops.
 fn own(name: &str, manifest: &std::collections::HashMap<String, String>) -> bool {
     const OWN: [&str; 6] = ["mimetype", "content.xml", "styles.xml", "meta.xml", "settings.xml", "META-INF/manifest.xml"];
     if OWN.contains(&name) || name.ends_with('/') {
@@ -58,7 +58,7 @@ fn safe(name: &str) -> bool {
         && !name.chars().any(char::is_control)
 }
 
-/// The parts of a package WordWaraq doesn't read itself: each file's path and bytes, and the
+/// The parts of a package WriteWaraq doesn't read itself: each file's path and bytes, and the
 /// list of their paths with media types (see [`LIST`]).
 #[derive(Default)]
 pub(super) struct Kept {
@@ -78,7 +78,7 @@ impl Kept {
     }
 }
 
-/// Reads the parts of package `z` (entries `entries`) WordWaraq doesn't read itself, with their
+/// Reads the parts of package `z` (entries `entries`) WriteWaraq doesn't read itself, with their
 /// media types from `manifest`.
 pub(super) fn read(z: &mut crate::Package<'_>, entries: &[String], manifest: &std::collections::HashMap<String, String>) -> Kept {
     let mut kept = Kept::default();
@@ -114,7 +114,7 @@ pub(super) fn read(z: &mut crate::Package<'_>, entries: &[String], manifest: &st
 }
 
 /// The parts kept in `doc` to write back: (path, bytes) of each file, and (path, media type) of
-/// each manifest entry (directories too). Paths WordWaraq writes itself are left out.
+/// each manifest entry (directories too). Paths WriteWaraq writes itself are left out.
 pub(super) fn kept(doc: &Document) -> (Vec<(String, Arc<Vec<u8>>)>, Vec<(String, String)>) {
     let mut files = Vec::new();
     let mut entries = Vec::new();

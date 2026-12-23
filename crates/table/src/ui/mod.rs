@@ -1,4 +1,4 @@
-//! The table widgets, for egui. The look follows Excel (GridWaraq), the condition builder
+//! The table widgets, for egui. The look follows Excel (SheetsWaraq), the condition builder
 //! LightWaraq's smart-collection rules.
 //!
 //! - [`grid`] has the cell-selection model, [`LineIndex`], [`SheetGeometry`] and the [`CellGrid`].

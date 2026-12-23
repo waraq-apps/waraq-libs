@@ -52,7 +52,7 @@ const CT_COMMENTS: &str = "application/vnd.openxmlformats-officedocument.present
 
 const CT_AUTHORS: &str = "application/vnd.openxmlformats-officedocument.presentationml.commentAuthors+xml";
 
-/// Modern threaded comments (read by PowerPoint 2021+ and DeckWaraq; the flattened legacy
+/// Modern threaded comments (read by PowerPoint 2021+ and SlidesWaraq; the flattened legacy
 /// part next to it serves older readers).
 pub(crate) const CT_COMMENTS_MODERN: &str = "application/vnd.ms-powerpoint.comments+xml";
 
@@ -711,7 +711,7 @@ pub fn export(p: &Presentation, defaults: &dyn Defaults, main_ct: &str) -> Resul
             so.rels.add("comments", &waraq_opc::relative(&sname, &cname), false);
             x.pkg.xml_part(&cname, CT_COMMENTS, comments_xml(&s.comments, &mut authors, &mut author_map));
             // The modern threaded part next to the flattened legacy one:
-            // PowerPoint 2021+ and DeckWaraq read replies and resolved state from it,
+            // PowerPoint 2021+ and SlidesWaraq read replies and resolved state from it,
             // older readers keep the legacy part.
             let mname = format!("ppt/comments/modernComment{n_comments}.xml");
             let rid = so.rels.add(RT_COMMENTS_MODERN, &waraq_opc::relative(&sname, &mname), false);
@@ -955,7 +955,7 @@ fn modern_comment(
     let author = authors.get(ai).map(|(n, _, _)| n.clone()).unwrap_or_default();
     let dt = if valid_date(&c.date) { c.date.clone() } else { "2024-01-01T00:00:00.000".into() };
     let mut a = A::new()
-        .a("id", waraq_drawingml::table::styles::guid(&format!("deckwaraq-comment:{part}:{ti}")))
+        .a("id", waraq_drawingml::table::styles::guid(&format!("slideswaraq-comment:{part}:{ti}")))
         .a("authorId", author_guid(&author))
         .a("created", dt);
     if c.resolved {
@@ -972,7 +972,7 @@ fn modern_comment(
             let r_author = authors.get(ri_ai).map(|(n, _, _)| n.clone()).unwrap_or_default();
             let rdt = if valid_date(&r.date) { r.date.clone() } else { "2024-01-01T00:00:00.000".into() };
             let mut ra = A::new()
-                .a("id", waraq_drawingml::table::styles::guid(&format!("deckwaraq-comment:{part}:{ti}:{ri}")))
+                .a("id", waraq_drawingml::table::styles::guid(&format!("slideswaraq-comment:{part}:{ti}:{ri}")))
                 .a("authorId", author_guid(&r_author))
                 .a("created", rdt);
             if r.resolved {
@@ -1003,10 +1003,10 @@ fn tx_body(w: &mut Writer, text: &str) {
     w.close();
 }
 
-/// The modern author id for a name: the same GUID the authors part writes. The `deckwaraq-`
+/// The modern author id for a name: the same GUID the authors part writes. The `slideswaraq-`
 /// seeds here and on comment ids are part of the format: files written earlier carry them.
 fn author_guid(name: &str) -> String {
-    waraq_drawingml::table::styles::guid(&format!("deckwaraq-comment-author:{name}"))
+    waraq_drawingml::table::styles::guid(&format!("slideswaraq-comment-author:{name}"))
 }
 
 /// The slide's extension list, plus the modern-comments anchor when the slide has a threaded

@@ -1722,7 +1722,7 @@ fn a_host_canvas_reads_the_clipboard_of_its_edit_set_with_nothing_focused() {
     assert!(!clipboard_with_canvas(KeyUse::CANVAS, chord).1.is_empty(), "a canvas without the command: the chord fires the app's Paste");
 }
 
-/// What a host canvas with GridWaraq's keys saw of a copy and an Escape while it held egui focus: whether the copy
+/// What a host canvas with SheetsWaraq's keys saw of a copy and an Escape while it held egui focus: whether the copy
 /// reached egui's input with no command fired, the keys that reached egui and the window cancels, and egui's focus
 /// after the Escape. `app_focus` gives it egui focus by the app's own request, else by the framework's `request`.
 fn focused_host_canvas_keys(app_focus: bool) -> (bool, (Vec<Key>, usize), Option<Id>) {

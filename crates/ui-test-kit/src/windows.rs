@@ -400,7 +400,7 @@ impl Windows {
     }
 
     /// The window facts the root's input lists for every child from now on, whatever the child's own passes see: eframe's
-    /// listing of a child window can stay passes behind the child's own pass, which reads the window (wordwaraq#8838).
+    /// listing of a child window can stay passes behind the child's own pass, which reads the window (writewaraq#8838).
     /// `None` lists what the children's passes see.
     pub fn child_listed(&self, info: Option<ViewportInfo>) {
         LISTED.with(|kept| *kept.borrow_mut() = info);

@@ -198,7 +198,7 @@ pub enum RadioLayout {
     /// The caption and its options share one line, wrapping when the room is short, so a document dialog stays short.
     #[default]
     Line,
-    /// The caption heads the options, one per line (DeckWaraq's Set Up Show and Paste Special).
+    /// The caption heads the options, one per line (SlidesWaraq's Set Up Show and Paste Special).
     Column,
 }
 

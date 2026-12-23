@@ -27,7 +27,7 @@ report of what an importer leaves out to stay within a limit (`Dropped`, `begin_
 
 ## Provenance
 
-WordWaraq's `crates/formats/src/model` (at `07f97737`), moved as it is onto waraq-wordmodel.
+WriteWaraq's `crates/formats/src/model` (at `07f97737`), moved as it is onto waraq-wordmodel.
 Image decoding for re-encoding (`decode_bounded`) stays with the RTF writer that needs it.
 
 ## Grouped drawing hyperlinks

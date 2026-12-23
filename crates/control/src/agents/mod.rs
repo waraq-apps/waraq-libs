@@ -29,10 +29,10 @@
 //!
 //! # Adding an app
 //!
-//! The app (its id is the one in the Waraq Hub's catalog, `"gridwaraq"`):
+//! The app (its id is the one in the Waraq Hub's catalog, `"sheetswaraq"`):
 //!
 //! 1. At start, [`remove_stale_connection`] in its settings folder, then
-//!    `AgentSwitch::watch("gridwaraq", wake)`, where `wake` asks the UI for a frame.
+//!    `AgentSwitch::watch("sheetswaraq", wake)`, where `wake` asks the UI for a frame.
 //! 2. Agents may connect while `settings.allow_agent_control && switch.allows(legacy)`
 //!    ([`AgentSettings::allow_agent_control`], [`AgentSwitch::allows`]); check it again when the
 //!    launcher's switch wakes the app and when the person changes the setting. When it turns true,
@@ -42,15 +42,15 @@
 //!    the app's process id. No restart, no agents switch of its own. There is one connection file
 //!    per settings folder: an app that runs more than one process on one folder lets only one of
 //!    them accept agents.
-//! 3. The folders agents open from and save to are `settings.folders("GridWaraq")`
-//!    ([`AgentSettings::folders`]): the person's own, otherwise `Documents/Waraq/Agents/GridWaraq`.
+//! 3. The folders agents open from and save to are `settings.folders("SheetsWaraq")`
+//!    ([`AgentSettings::folders`]): the person's own, otherwise `Documents/Waraq/Agents/SheetsWaraq`.
 //!    Its MCP server offers [`FOLDERS_TOOL`] (described by [`FOLDERS_TOOL_DESCRIPTION`] or listed
 //!    as [`folders_tool`]), answered with [`folders_answer`] for the folders it uses.
 //!
-//! Its `gridwaraq-cli mcp`:
+//! Its `sheetswaraq-cli mcp`:
 //!
 //! 1. A [`LiveConfig`] with the app's settings folder; `consent` reads its saved
-//!    [`AgentSettings`] and answers `agents_allowed(mcp_flag(), launcher_allows("gridwaraq"), legacy)`
+//!    [`AgentSettings`] and answers `agents_allowed(mcp_flag(), launcher_allows("sheetswaraq"), legacy)`
 //!    ([`agents_allowed`], [`mcp_flag`], [`launcher_allows`]); `connect` makes the app's client for a
 //!    [`Window`] (its address and token); `headless` makes its session without a window for
 //!    [`HeadlessFolders`]. [`launcher`] starts the app beside the CLI.

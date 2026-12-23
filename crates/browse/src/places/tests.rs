@@ -171,7 +171,7 @@ fn entries_of(entries: Entries<'_>) -> (Vec<(String, bool)>, bool) {
     }
 }
 
-// The listing half of WordWaraq's `listing_filters_sorts_and_caps`: files and folders in one natural order, hidden ones out, a link to a folder is a folder, a limit cuts off and says so.
+// The listing half of WriteWaraq's `listing_filters_sorts_and_caps`: files and folders in one natural order, hidden ones out, a link to a folder is a folder, a limit cuts off and says so.
 #[trial]
 fn a_folder_listing_with_files_skips_hidden_entries_and_counts_links_to_folders() {
     let fake = Arc::new(

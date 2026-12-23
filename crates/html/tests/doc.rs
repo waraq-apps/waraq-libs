@@ -1,4 +1,4 @@
-//! HTML documents (feature `flow`): the HTML parts of WordWaraq's cross-format and MathML tests
+//! HTML documents (feature `flow`): the HTML parts of WriteWaraq's cross-format and MathML tests
 //! (`crates/formats/src/tests.rs`, `mathml.rs`): equations through HTML, hostile input, entities.
 
 use std::time::{Duration, Instant};

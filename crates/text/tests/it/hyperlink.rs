@@ -30,7 +30,7 @@ fn a_grouped_place_answers_its_flat_index() {
     assert_eq!(*answer.borrow(), Some(HyperlinkAnswer::set(Hyperlink::new(LinkTarget::Place(3)), None)));
 }
 
-/// DeckWaraq's first slide: with a starting place, a new link's place mode answers that place on OK with no pick.
+/// SlidesWaraq's first slide: with a starting place, a new link's place mode answers that place on OK with no pick.
 #[trial]
 fn a_starting_place_is_the_answer_until_another_is_picked() {
     let groups = vec![LinkPlaceGroup::new("Slide Titles", vec![LinkPlace::new("1. Intro", 0), LinkPlace::new("2. Method", 0)])];

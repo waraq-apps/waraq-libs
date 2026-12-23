@@ -156,7 +156,7 @@ impl AccessBuilder {
 
     /// A block under `parent` (`None`: under the document). Consecutive list items at one level are grouped into a List
     /// node by the builder.
-    // wordwaraq: crates/ui-egui/src/a11y.rs:239 `Builder::container`, :274 `para_node`.
+    // writewaraq: crates/ui-egui/src/a11y.rs:239 `Builder::container`, :274 `para_node`.
     pub fn block(&mut self, parent: Option<AccessNode>, role: BlockRole) -> Option<AccessNode> {
         let depth = match parent {
             Some(parent) => self.built(parent)?.tables,
@@ -209,7 +209,7 @@ impl AccessBuilder {
     /// A placed picture or chart under `parent`, named by its alt text, at `bounds` on screen: a floating picture's
     /// placed rectangle or the box of the text it is anchored in. A picture with no place on screen is a
     /// [`BlockRole::Image`] block. Bounds that are not finite are left out.
-    // wordwaraq: crates/ui-egui/src/a11y.rs:180-185, :398-406.
+    // writewaraq: crates/ui-egui/src/a11y.rs:180-185, :398-406.
     pub fn image(&mut self, parent: Option<AccessNode>, alt: impl Into<String>, bounds: Rect) -> Option<AccessNode> {
         let at = self.block(parent, BlockRole::Image(alt.into()))?;
         self.built(at)?.bounds = bounds.is_finite().then_some(bounds);
@@ -218,7 +218,7 @@ impl AccessBuilder {
 
     /// One laid-out line's text under `parent`, with each character's screen x and width and the line's screen
     /// rectangle; word starts are worked out from the text.
-    // wordwaraq: crates/ui-egui/src/a11y.rs:431 `Builder::flush`, :501 `push_char`, :515 `word_starts`.
+    // writewaraq: crates/ui-egui/src/a11y.rs:431 `Builder::flush`, :501 `push_char`, :515 `word_starts`.
     pub fn line(&mut self, parent: AccessNode, text: &str, chars: &[(f32, f32)], line: Rect) -> Option<AccessNode> {
         let tables = self.built(parent)?.tables;
         let text: Vec<char> = text.chars().collect();
@@ -325,7 +325,7 @@ fn emit(access: &mut Access, built: &AccessBuilder, at: AccessNode) {
             BlockRole::Paragraph => access.node(part, Role::PARAGRAPH),
             // AccessKit's level is zero-based (`Node::set_level`; its Windows adapter adds one for UI Automation), so
             // outline level 1 to 9 goes in as 0 to 8 and list level 0 to 8 as it is: a Heading 1 reaches a screen
-            // reader as level 1, not 2 (WordWaraq #3173).
+            // reader as level 1, not 2 (WriteWaraq #3173).
             BlockRole::Heading(level) => access.node(part, Role::HEADING).level(usize::from((*level).clamp(1, 9) - 1)),
             BlockRole::ListItem { level, .. } => access.node(part, Role::LIST_ITEM).level(usize::from((*level).min(8))),
             BlockRole::Table => {

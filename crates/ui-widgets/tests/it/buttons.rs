@@ -978,7 +978,7 @@ fn a_side_menus_buttons_are_taller_rows_with_the_large_body_label() {
     assert_eq!(menu.size(), plain.size(), "a stacked button keeps its own look in a side menu");
 }
 
-/// The row of the page shown in a side menu (`selected`) keeps a band, as WordWaraq's File menu marks its current page:
+/// The row of the page shown in a side menu (`selected`) keeps a band, as WriteWaraq's File menu marks its current page:
 /// the brand surface's ink laid thinly over it, a step stronger than the hover's, never the panel's opaque state fill
 /// (which drew a light band with dark text over the brand rail). A selected ghost button elsewhere keeps its own look.
 #[trial]
@@ -1008,7 +1008,7 @@ fn a_side_menus_selected_row_shows_a_band_over_the_brand() {
     assert!(plain.expect("a ghost button has a surface").fill.on.is_none(), "a selected ghost button elsewhere keeps its look");
 }
 
-/// A side menu's row shows its icon at the standard icon side, larger than a control's small one, as WordWaraq's File
+/// A side menu's row shows its icon at the standard icon side, larger than a control's small one, as WriteWaraq's File
 /// rail reads by its page icons; a ghost button elsewhere keeps the control's icon.
 #[trial]
 fn a_side_menus_row_shows_the_standard_icon() {
@@ -1037,9 +1037,9 @@ fn a_side_menus_row_shows_the_standard_icon() {
     assert!(menu > plain, "a side menu's icon is the standard one: {menu} against {plain}");
 }
 
-/// An icon-only button in a side menu (WordWaraq's Back arrow on the File rail) reads in the menu's ink, as a `Button`
+/// An icon-only button in a side menu (WriteWaraq's Back arrow on the File rail) reads in the menu's ink, as a `Button`
 /// row's icon does, not in the dark ghost ink that vanished on the brand surface; elsewhere it keeps its own ink. A side
-/// menu reads in the ink of the surface it stands on: on a chrome rail (DeckWaraq's File rail) that ink still reads
+/// menu reads in the ink of the surface it stands on: on a chrome rail (SlidesWaraq's File rail) that ink still reads
 /// as text on the chrome.
 #[trial]
 fn a_side_menus_icon_button_reads_in_the_menus_ink() {

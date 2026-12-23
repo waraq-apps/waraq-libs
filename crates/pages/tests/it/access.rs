@@ -76,7 +76,7 @@ impl AccessDescriber for Outline {
 
 /// AccessKit's levels are zero-based (its `Node::set_level` doc; the Windows adapter adds one for UI Automation's
 /// level), so a Heading 1 is level 0, a Heading 2 level 1 and a first-level list item level 0: a screen reader says
-/// "heading level 1" for a Heading 1, not level 2 (WordWaraq #3173).
+/// "heading level 1" for a Heading 1, not level 2 (WriteWaraq #3173).
 #[trial]
 fn headings_and_list_items_take_accesskit_zero_based_levels() {
     let pages = DemoPages::new(1);

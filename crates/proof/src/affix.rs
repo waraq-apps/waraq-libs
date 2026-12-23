@@ -8,7 +8,7 @@
 //!
 //! The rules and stems come from a Hunspell `.aff`/`.dic` pair ([`AffixDict::from_hunspell`]),
 //! read at runtime from the dictionaries installed on the system ([`crate::hunspell`]). They can
-//! also be stored in WordWaraq's compact format ([`AffixDict::to_bytes`]): the rules as text
+//! also be stored in WriteWaraq's compact format ([`AffixDict::to_bytes`]): the rules as text
 //! lines and the stems front-coded, raw-deflated together (the Polish dictionary is under 1 MB).
 //!
 //! Supported: one-character flags (any Unicode character — `FLAG UTF-8`), two-character flags

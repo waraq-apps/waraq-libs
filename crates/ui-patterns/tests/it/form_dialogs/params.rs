@@ -1241,7 +1241,7 @@ fn typing_in_a_freshly_opened_parameter_dialog_replaces_its_first_field() {
     assert_eq!(values.borrow().number("radius"), Some(7.0), "typing replaced the radius");
 }
 
-/// DeckWaraq's comment box: a dialog that opens on a multi-line field leaves its text unselected with the caret at the
+/// SlidesWaraq's comment box: a dialog that opens on a multi-line field leaves its text unselected with the caret at the
 /// start, so typing adds before the text instead of replacing it; a full-width multi-line row's field spans the form,
 /// wider than a captioned row's field.
 #[trial]
@@ -1956,7 +1956,7 @@ fn inline_texts(params: Vec<Param>) -> Vec<(String, egui::Rect)> {
     fixture.texts().iter().map(|text| (text.text.clone(), text.rect)).collect()
 }
 
-/// DeckWaraq's Paste Special: under `RadioLayout::Column` a document form's radio row puts its caption over its
+/// SlidesWaraq's Paste Special: under `RadioLayout::Column` a document form's radio row puts its caption over its
 /// options, one per line, where the default line arrangement sets the caption and options on one line.
 #[trial]
 fn a_document_forms_radio_column_heads_its_options_one_per_line() {

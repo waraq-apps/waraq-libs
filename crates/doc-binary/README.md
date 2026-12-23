@@ -1,7 +1,7 @@
 # waraq-doc-binary
 
 Reader and writer for the Word 97-2003 binary file format (`.doc`, [MS-DOC]) and the
-`waraq-wordmodel` document model. It is WordWaraq's reader and writer, on `waraq-cfb` for the
+`waraq-wordmodel` document model. It is WriteWaraq's reader and writer, on `waraq-cfb` for the
 compound file and `waraq-codepage` for 8-bit text.
 
 ```rust

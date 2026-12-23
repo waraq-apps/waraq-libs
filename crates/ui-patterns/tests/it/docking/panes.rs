@@ -213,7 +213,7 @@ fn float_rects(requests: &[PaneRequest<u32>]) -> Vec<Rect> {
         .collect()
 }
 
-/// Float reports the rect the pane floats in with its place, so an app that keeps the float rect (as WordWaraq keeps
+/// Float reports the rect the pane floats in with its place, so an app that keeps the float rect (as WriteWaraq keeps
 /// the Styles pane's) has it from the Float on, not only after a move or resize: a pane with no kept rect reports
 /// where the area draws it, one with a kept rect reports that rect.
 #[trial]

@@ -1,5 +1,5 @@
 //! A DrawingML locked canvas (`lc:lockedCanvas`, ECMA-376 Part 1 §20.3.2.1), as Word 2007 writes
-//! shapes, pictures and WordArt in a drawing in compatibility mode (wordwaraq#5060). Fixtures are
+//! shapes, pictures and WordArt in a drawing in compatibility mode (writewaraq#5060). Fixtures are
 //! hand-written from ECMA-376 Part 1 §20.1 (DrawingML main) and §20.3 (locked canvas).
 
 use std::io::Write;
@@ -59,7 +59,7 @@ fn group(d: &Document) -> (f32, f32, Vec<waraq_wordmodel::para::GroupChild>) {
     }
 }
 
-/// wordwaraq#5060: the locked canvas is a group of its shapes, text, picture and line, each where the
+/// writewaraq#5060: the locked canvas is a group of its shapes, text, picture and line, each where the
 /// canvas (and the group inside it) puts it, and nothing is lost on save.
 #[test]
 fn a_locked_canvas_reads_as_a_group_of_its_members() {
@@ -142,7 +142,7 @@ fn a_locked_canvas_paragraph_takes_its_level_and_the_list_defaults() {
     }
 }
 
-/// Before wordwaraq#5060 only the canvas's first picture showed: the shapes and their text were dropped.
+/// Before writewaraq#5060 only the canvas's first picture showed: the shapes and their text were dropped.
 #[test]
 fn a_locked_canvas_is_not_read_as_its_picture_alone() {
     let d = waraq_docx::read(&docx(&drawing(&[OVAL, PICTURE].concat()))).unwrap();

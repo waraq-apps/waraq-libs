@@ -1,7 +1,7 @@
 # waraq-ppt-binary
 
 Reader for the PowerPoint 97-2003 binary file format (`.ppt`, `.pot` and `.pps`) into the
-`waraq-pptx` presentation model. It is DeckWaraq's reader, on `waraq-cfb` for the compound file.
+`waraq-pptx` presentation model. It is SlidesWaraq's reader, on `waraq-cfb` for the compound file.
 Import only: there is no `.ppt` writer.
 
 | Document | Used for |
@@ -92,7 +92,7 @@ its layouts and placeholders. The file's masters then place and style the placeh
 master has. With `waraq_pptx::Plain` (one blank layout, no placeholders), the slides still read
 with their own boxes.
 
-The reader was written for DeckWaraq (waraq-apps/deckwaraq#1137); the history of
+The reader was written for SlidesWaraq (waraq-apps/slideswaraq#1137); the history of
 `crates/ppt-binary` names its authors. Its tests build `.ppt` files from records; no file made
 by PowerPoint is used. One optional test reads real PowerPoint 95 files from the directory
 `WARAQ_PPT95_SAMPLES` names, and does nothing when it is unset; no such file is in the repository.

@@ -1,5 +1,5 @@
 //! Primary / accent buttons (`accent.strong`) must show hover and press in every built-in theme,
-//! in both modes, without the text on them dropping below the text minimum (wordwaraq#7317 C7-14).
+//! in both modes, without the text on them dropping below the text minimum (writewaraq#7317 C7-14).
 
 use waraq_theme::contrast::contrast_ratio;
 use waraq_theme::{Appearance, Contrast, Mode, Size, TextSize, Variants, builtins, resolve};

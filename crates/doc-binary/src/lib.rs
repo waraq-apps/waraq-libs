@@ -1,4 +1,4 @@
-//! Reader and writer for the Word 97-2003 binary file format (`.doc`, [MS-DOC]), WordWaraq's.
+//! Reader and writer for the Word 97-2003 binary file format (`.doc`, [MS-DOC]), WriteWaraq's.
 //!
 //! [`read`] turns the bytes of a `.doc` file into a [`waraq_wordmodel::Document`], and [`write()`]
 //! turns a document into a Word 97-2003 `.doc` file (the `write` module lists what it keeps).
@@ -146,7 +146,7 @@ impl Work {
     fn log(&self) {
         let dropped = self.dropped();
         for c in &dropped {
-            log::warn!(".doc: the document repeats more than WordWaraq copies ({MAX_WORK} bytes): {}", c.left_out());
+            log::warn!(".doc: the document repeats more than WriteWaraq copies ({MAX_WORK} bytes): {}", c.left_out());
         }
         #[cfg(test)]
         LAST_DROPPED.with(|d| *d.borrow_mut() = dropped);
@@ -182,7 +182,7 @@ pub enum DocbinError {
     /// The password does not open the document.
     #[error("the password is incorrect")]
     WrongPassword,
-    /// The document is encrypted in a way WordWaraq can't read (AES, an external provider, an
+    /// The document is encrypted in a way WriteWaraq can't read (AES, an external provider, an
     /// unknown header).
     #[error("encrypted document: {0}")]
     Encryption(String),

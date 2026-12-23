@@ -28,7 +28,7 @@ pub enum CommentAnchor {
         /// Id of the frame or node that carries the thread, if any.
         node: Option<u64>,
     },
-    /// A slide (DeckWaraq), optionally at a point on it.
+    /// A slide (SlidesWaraq), optionally at a point on it.
     Slide {
         /// Slide index.
         slide: usize,

@@ -27,7 +27,7 @@ pub const PICTURE_FILL_KEY: &str = "picture";
 const OFFSET: RangeInclusive<f64> = f64::NEG_INFINITY..=f64::INFINITY;
 /// The range of the transparency, in percent.
 const TRANSPARENCY: RangeInclusive<f64> = 0.0..=100.0;
-/// The decimals a tile offset or scale keeps (DeckWaraq's fields show one decimal).
+/// The decimals a tile offset or scale keeps (SlidesWaraq's fields show one decimal).
 const TILE_DECIMALS: usize = 1;
 /// The decimals a stretch offset keeps.
 const STRETCH_DECIMALS: usize = 0;
@@ -254,7 +254,7 @@ fn rows(ui: &mut Ui, words: &PictureFillWords, pass: &mut Pass<'_>, modes: &Mode
                 }
             }
             PictureMode::Stretch { offsets } => {
-                // The order of the model and of DeckWaraq's pane: left, top, right, bottom.
+                // The order of the model and of SlidesWaraq's pane: left, top, right, bottom.
                 let labels = [&words.offset_left, &words.offset_top, &words.offset_right, &words.offset_bottom];
                 for (at, label) in labels.into_iter().enumerate() {
                     let event = number(ui, label, ["left", "top", "right", "bottom"][at], offsets[at], UnitKind::Percent, OFFSET, STRETCH_DECIMALS);

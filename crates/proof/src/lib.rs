@@ -1,4 +1,4 @@
-//! Proofing for the Waraq Apps (moved from WordWaraq's `wordwaraq-proof`), per language. A run's language (its BCP 47 tag) picks the tools through
+//! Proofing for the Waraq Apps (moved from WriteWaraq's `writewaraq-proof`), per language. A run's language (its BCP 47 tag) picks the tools through
 //! [`ProofLang`]; the `*_in` functions take it, the older English-only ones remain.
 //!
 //! - **English** ([`ProofLang::En`]; also text with no language): spelling against the SCOWL
@@ -120,7 +120,7 @@ use std::sync::atomic::{AtomicU64, Ordering};
 /// What the spelling check skips (File › Options › Proofing). Word's defaults: all on.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub struct Options {
-    /// Words in capitals (`NASA`, `WORDWARAQ`) are taken as correct.
+    /// Words in capitals (`NASA`, `WRITEWARAQ`) are taken as correct.
     pub ignore_uppercase: bool,
     /// Words containing digits (`B2B`, `mp3`) are taken as correct.
     pub ignore_numbers: bool,
@@ -665,7 +665,7 @@ pub fn is_correct_in_with(word: &str, lang: ProofLang, opts: &Options) -> bool {
     if let Some(l) = lang.spelling_locale() {
         return accepted_by_options(word, opts) || pack_lang::is_correct(word, l, opts);
     }
-    // A language WordWaraq doesn't proof (Bulgarian, German, any other) has no spelling marks.
+    // A language WriteWaraq doesn't proof (Bulgarian, German, any other) has no spelling marks.
     language(lang).is_none_or(|l| accepted_by_options(word, opts) || (l.is_correct)(word, lang, opts))
 }
 
@@ -685,7 +685,7 @@ pub fn suggest_in(word: &str, max: usize, lang: ProofLang) -> Vec<String> {
 /// Grammar issues in a paragraph of text in `lang`: the English rules, the Polish ones
 /// ([`pl::grammar`]), the Portuguese ones ([`pt::grammar`]), the Italian ones ([`it::grammar`]),
 /// the Turkish ones ([`tr::grammar`]), Czech and Indonesian generic checks ([`cs::grammar`], [`id::grammar`]), the Spanish ones
-/// ([`es::grammar`]), or none for a language WordWaraq doesn't proof.
+/// ([`es::grammar`]), or none for a language WriteWaraq doesn't proof.
 pub fn check_grammar_in(text: &str, lang: ProofLang) -> Vec<Issue> {
     grammar_in(text, lang, true)
 }

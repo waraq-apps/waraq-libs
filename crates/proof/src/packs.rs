@@ -195,7 +195,7 @@ const BUILT_IN_MOBY_NOTICE: &str = "The English word list built into waraq-proof
 
 /// The notice of our English supplement (`data/en-extra.txt`, and waraq-i18n's copy).
 const EXTRA_EN_NOTICE: &str = "The English word supplement (en-extra.txt), common words the Moby list lacks, is written by \
-WordWaraq contributors and licensed MIT OR Apache-2.0.";
+WriteWaraq contributors and licensed MIT OR Apache-2.0.";
 
 /// The locales whose upstream Language data is embedded in this build: `en-us`, and by default `de`,
 /// `pl`, `pt`, `it` (until Language packs ship, CP4.4; our own `ru-extra.txt` is embedded but not

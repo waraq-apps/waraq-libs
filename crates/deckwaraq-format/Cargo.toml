@@ -1,6 +1,6 @@
 [package]
 name = "waraq-deckwaraq-format"
-description = "The DeckWaraq .deckwaraq package: identity, manifest envelope, NaN-safe JSON, member names and bounded reads"
+description = "The SlidesWaraq .slideswaraq package: identity, manifest envelope, NaN-safe JSON, member names and bounded reads"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

@@ -54,7 +54,7 @@ fn padding_without_a_border_keeps_its_room() {
     assert_eq!(back.styles.resolve_para(&props(&back)).padding, [36.0; 4]);
 }
 
-/// waraq-apps/wordwaraq#5065: a DOCX paragraph or character border without `w:sz` is width 0 —
+/// waraq-apps/writewaraq#5065: a DOCX paragraph or character border without `w:sz` is width 0 —
 /// Word draws it at its thinnest line, an eighth of a point, and gives it no room. ODF has no
 /// border that is drawn and still takes no room, so it keeps the thinnest line rather than losing
 /// the border. An ODF `0pt` side is no line, as XSL/CSS has it.
@@ -81,7 +81,7 @@ fn a_width_0_border_is_written_as_the_thinnest_line() {
     assert!(!none.borders.and_then(|b| b.bottom).is_some_and(|b| b.is_drawn()), "{:?}", none.borders);
 }
 
-/// waraq-apps/wordwaraq#5065: a width-0 border a named style carries keeps the thinnest line as
+/// waraq-apps/writewaraq#5065: a width-0 border a named style carries keeps the thinnest line as
 /// well, around its paragraph and around its text. The common style is written from the document's
 /// styles rather than from the flow model, so it needs the same conversion direct formatting gets.
 #[test]

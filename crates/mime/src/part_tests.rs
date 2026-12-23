@@ -1,4 +1,4 @@
-//! The reader: MailWaraq's message tests and WordWaraq's MHT tests, at the level of the tree.
+//! The reader: MailWaraq's message tests and WriteWaraq's MHT tests, at the level of the tree.
 
 use super::*;
 

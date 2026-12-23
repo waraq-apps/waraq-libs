@@ -91,7 +91,7 @@ fn borderless_tables_export_without_cell_borders() {
     }
 }
 
-/// waraq-apps/wordwaraq#5065: a DOCX bottom border without `w:sz` is width 0, and Word draws it at
+/// waraq-apps/writewaraq#5065: a DOCX bottom border without `w:sz` is width 0, and Word draws it at
 /// its thinnest line. An empty paragraph carrying one is the horizontal rule HTML has.
 #[test]
 fn a_blank_paragraph_with_a_width_0_bottom_border_is_still_a_rule() {

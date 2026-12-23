@@ -158,9 +158,14 @@ pub fn update_icon(ui: &mut Ui, lang: Lang, state: UpdateState) -> Response {
             // The count on the corner at the end.
             let badge = if lang.is_rtl() { c + vec2(-8.0, -8.0) } else { c + vec2(8.0, -8.0) };
             let text = if n > 9 { "9+".to_string() } else { n.to_string() };
-            ui.painter().circle_filled(badge, 6.5, Color32::WHITE);
-            ui.painter().circle_stroke(badge, 6.5, Stroke::new(1.5, t.color.blue));
-            ui.painter().text(badge, Align2::CENTER_CENTER, text, font(9.0, Weight::Bold), t.color.blue);
+            // The kit's blue badge is white with a blue ring; a program's accent fills it and brings the ink that reads on it.
+            let (fill, ring, ink) = match crate::accent(ui.ctx()) {
+                Some(a) => (a.solid, Color32::WHITE, a.ink),
+                None => (Color32::WHITE, t.color.blue, t.color.blue),
+            };
+            ui.painter().circle_filled(badge, 6.5, fill);
+            ui.painter().circle_stroke(badge, 6.5, Stroke::new(1.5, ring));
+            ui.painter().text(badge, Align2::CENTER_CENTER, text, font(9.0, Weight::Bold), ink);
         }
         UpdateState::Checking => {
             let time = ui.input(|i| i.time) as f32;
@@ -168,7 +173,7 @@ pub fn update_icon(ui: &mut Ui, lang: Lang, state: UpdateState) -> Response {
             let start = time * 4.5;
             let points: Vec<Pos2> =
                 (0..=28).map(|k| start + k as f32 / 28.0 * std::f32::consts::PI * 1.5).map(|a| c + vec2(a.cos(), a.sin()) * 9.0).collect();
-            ui.painter().add(Shape::line(points, Stroke::new(2.0, t.color.blue)));
+            ui.painter().add(Shape::line(points, Stroke::new(2.0, crate::accent(ui.ctx()).map_or(t.color.blue, |a| a.solid))));
         }
     }
     response
@@ -229,7 +234,8 @@ pub fn account_card(ui: &mut Ui, lang: Lang, who: &Account<'_>, action: &str) ->
 fn avatar(ui: &mut Ui, t: &Tokens, name: &str) {
     let (rect, _) = ui.allocate_exact_size(Vec2::splat(AVATAR), Sense::hover());
     let initial: String = name.trim().chars().next().map(|c| c.to_uppercase().collect()).unwrap_or_default();
-    ui.painter().circle_filled(rect.center(), AVATAR / 2.0, t.color.blue);
-    ui.painter().text(rect.center(), Align2::CENTER_CENTER, initial, font(17.0, Weight::SemiBold), t.color.blue_ink);
+    let (fill, ink) = crate::accent(ui.ctx()).map_or((t.color.blue, t.color.blue_ink), |a| (a.solid, a.ink));
+    ui.painter().circle_filled(rect.center(), AVATAR / 2.0, fill);
+    ui.painter().text(rect.center(), Align2::CENTER_CENTER, initial, font(17.0, Weight::SemiBold), ink);
 }
 

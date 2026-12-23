@@ -22,6 +22,7 @@
 //!
 //! [`hand`] holds the rule every program follows: a clickable control shows the hand cursor on hover.
 
+mod accent;
 pub mod controls;
 mod dialog;
 #[cfg(feature = "kit")]
@@ -32,6 +33,7 @@ mod prompt;
 #[cfg(feature = "kit")]
 pub mod shots;
 
+pub use accent::{Accent, LEAST_CONTRAST, accent, clear_accent, contrast, set_accent};
 pub use dialog::{Btn, Dialog, Outcome, form_row};
 pub use icon::load_icon;
 pub use prompt::{Answer, SavePrompt, Words, question, words};

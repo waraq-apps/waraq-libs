@@ -42,3 +42,7 @@ required-features = ["kit"]
 [[test]]
 name = "dialog"
 required-features = ["kit"]
+
+[[test]]
+name = "accents"
+required-features = ["kit"]

@@ -367,6 +367,15 @@ fn known_models(p: Provider) -> &'static [(&'static str, &'static str)] {
     }
 }
 
+/// Gives a model list the name a screen reader reads («النموذج» / "Model"), with the chosen model as its value.
+fn name_picker(response: &egui::Response, look: &Look, chosen: &str) {
+    response.widget_info(|| {
+        let mut info = egui::WidgetInfo::labeled(egui::Role::ComboBox, true, look.t("النموذج", "Model"));
+        info.current_text_value = Some(chosen.to_string());
+        info
+    });
+}
+
 fn setting_consent(p: Provider) -> String {
     format!("ai.consent.{}", p.id())
 }
@@ -541,13 +550,14 @@ impl Panel {
         let name = self.models[i].selected.and_then(|m| self.models[i].list.get(m)).map(|m| m.name.clone());
         if let Some(name) = name {
             let mut chosen = None;
-            egui::ComboBox::from_id_salt(("waraq_ai_model", self.provider.id())).selected_text(name).width(210.0).show_ui(ui, |ui| {
+            let combo = egui::ComboBox::from_id_salt(("waraq_ai_model", self.provider.id())).selected_text(name.clone()).width(210.0).show_ui(ui, |ui| {
                 for (n, m) in self.models[i].list.iter().enumerate() {
                     if ui.selectable_label(self.models[i].selected == Some(n), &m.name).clicked() {
                         chosen = Some(n);
                     }
                 }
             });
+            name_picker(&combo.response, look, &name);
             if let Some(n) = chosen {
                 self.models[i].selected = Some(n);
                 host.set_setting(&setting_model(self.provider), &self.models[i].list[n].id);
@@ -563,17 +573,17 @@ impl Panel {
         let known = known_models(p);
         let current = host.setting(&setting_model(p)).and_then(|id| known.iter().position(|(i, _)| *i == id)).unwrap_or(0);
         let mut chosen = None;
-        egui::ComboBox::from_id_salt(("waraq_ai_key_model", p.id())).selected_text(known[current].1).width(210.0).show_ui(ui, |ui| {
+        let combo = egui::ComboBox::from_id_salt(("waraq_ai_key_model", p.id())).selected_text(known[current].1).width(210.0).show_ui(ui, |ui| {
             for (n, (_, name)) in known.iter().enumerate() {
                 if ui.selectable_label(n == current, *name).clicked() {
                     chosen = Some(n);
                 }
             }
         });
+        name_picker(&combo.response, look, known[current].1);
         if let Some(n) = chosen {
             host.set_setting(&setting_model(p), known[n].0);
         }
-        let _ = look;
     }
 
     fn locked(&mut self, ui: &mut Ui, look: &Look) {

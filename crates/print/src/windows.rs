@@ -108,11 +108,11 @@ fn driver_offers(device: &PrinterDevice) -> ticket::Offered {
 /// The queue the job goes to: the one asked for, else the default. Never another one: a job
 /// for a queue that has gone must not come out of a different printer.
 fn select_device(devices: Vec<PrinterDevice>, requested: Option<&str>, default: Option<&str>) -> Result<PrinterDevice, Error> {
-    let name = requested.or(default).ok_or_else(|| spool_error("there is no default printer; choose a printer"))?;
+    let name = requested.or(default).ok_or(Error::NoPrinter)?;
     devices
         .into_iter()
         .find(|p| p.name() == name)
-        .ok_or_else(|| spool_error(format!("the printer is not available: {name} (reopen Print to refresh the list)")))
+        .ok_or_else(|| Error::PrinterNotFound(name.to_string()))
 }
 
 /// The ticket the driver accepted: [`ticket::ticket_xml_with`] with the driver's own paper option for

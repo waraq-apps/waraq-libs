@@ -48,6 +48,33 @@ waraq_ui::words! {
     }
 }
 
+waraq_ui::words! {
+    /// The words that tell the user why a print job failed.
+    pub struct PrintErrorWords {
+        no_printer: "printError.noPrinter" = "There is no default printer; choose a printer.";
+        /// `{name}` is the printer.
+        not_found: template "printError.notFound" = "The printer {name} is not available. Reopen Print to refresh the list.";
+        /// `{reason}` is the spooler's own text.
+        refused: template "printError.refused" = "The printer refused the print job: {reason}";
+        cancelled: "printError.cancelled" = "The print job was cancelled before anything was sent to the printer.";
+        /// `{reason}` is the spooler's own text, which no word list can translate.
+        other: template "printError.other" = "The print spooler reported: {reason}";
+    }
+}
+
+/// The text that tells the user why `error` stopped a print job, in the language of `env`. Never empty and never silent:
+/// the spooler's own text is kept only where it is the one thing known (`{reason}`).
+pub fn error_text(env: &Env, error: &crate::Error) -> String {
+    let words = env.words::<PrintErrorWords>();
+    match error {
+        crate::Error::NoPrinter => words.no_printer.as_str().to_owned(),
+        crate::Error::PrinterNotFound(name) => words.not_found.fill(&[("name", name.as_str())]),
+        crate::Error::Refused(reason) => words.refused.fill(&[("reason", reason.as_str())]),
+        crate::Error::Cancelled => words.cancelled.as_str().to_owned(),
+        crate::Error::Spool(reason) => words.other.fill(&[("reason", reason.as_str())]),
+    }
+}
+
 /// Which printer-driver controls the panel offers.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 #[non_exhaustive]

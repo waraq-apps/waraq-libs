@@ -54,14 +54,26 @@ pub mod testing {
 
 /// A system spooler failure. Document permissions belong to the caller.
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum Error {
-    /// The spooler failed or refused; the text is its message.
+    /// Any other spooler failure; the text is its message (the "other" kind).
     Spool(String),
+    /// The job names no printer and the system has no default one.
+    NoPrinter,
+    /// The printer the job names is not there (it was removed or renamed since the list was read).
+    PrinterNotFound(String),
+    /// The spooler refused the job; the text is what it said.
+    Refused(String),
+    /// The job was cancelled before anything was sent to the printer.
+    Cancelled,
 }
 impl std::fmt::Display for Error {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            Self::Spool(message) => f.write_str(message),
+            Self::Spool(message) | Self::Refused(message) => f.write_str(message),
+            Self::NoPrinter => f.write_str("there is no default printer; choose a printer"),
+            Self::PrinterNotFound(name) => write!(f, "the printer is not available: {name} (reopen Print to refresh the list)"),
+            Self::Cancelled => f.write_str(CANCELLED_MESSAGE),
         }
     }
 }
@@ -548,7 +560,7 @@ pub(crate) fn dialog_via(
 ) -> Result<bool, Error> {
     let printer = match &job.printer {
         Some(printer) => printer.clone(),
-        None => default.filter(|p| !p.is_empty()).ok_or_else(|| Error::Spool("there is no default printer; choose a printer".into()))?,
+        None => default.filter(|p| !p.is_empty()).ok_or(Error::NoPrinter)?,
     };
     let seed = seed(job, &printer)?;
     match dialog(&printer, &seed.dev_mode) {
@@ -920,7 +932,7 @@ impl Cancel {
         use std::sync::atomic::Ordering::{AcqRel, Acquire};
         match self.0.compare_exchange(PENDING, SENDING, AcqRel, Acquire) {
             Ok(_) | Err(SENDING) => Ok(()),
-            Err(_) => Err(Error::Spool(CANCELLED_MESSAGE.into())),
+            Err(_) => Err(Error::Cancelled),
         }
     }
 }
@@ -1011,7 +1023,7 @@ pub(crate) fn submit_via(mut lp: std::process::Command, pdf: &[u8], job: &Job, c
         // `lp` may refuse before reading the job (an unknown printer); its message says why,
         // and the broken pipe that leaves behind does not.
         let err = String::from_utf8_lossy(&out.stderr).trim().to_string();
-        return Err(Error::Spool(if err.is_empty() { "the print job was refused".into() } else { err }));
+        return Err(Error::Refused(if err.is_empty() { "the print job was refused".into() } else { err }));
     }
     match fed {
         Ok(Ok(())) => Ok(job_message(&out.stdout)),

@@ -330,7 +330,7 @@ pub(crate) fn print_job_at(endpoints: &[Server], pdf: &[u8], job: &Job) -> Resul
         None => discover(endpoints, OPERATION_CUPS_GET_DEFAULT)?
             .into_iter()
             .next()
-            .ok_or_else(|| Error::Spool("the print server has no default printer; choose one in the dialog".into()))?,
+            .ok_or(Error::NoPrinter)?,
     };
     if !is_queue_name(&queue) {
         return Err(Error::Spool(format!("not a printer name: {queue}")));

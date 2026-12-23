@@ -68,7 +68,7 @@ fn a_job_cancels_until_it_starts_reaching_the_spooler() {
     // Pending: cancelling wins, and the job refuses to start sending; cancelling again agrees.
     let pending = Cancel::new();
     assert!(pending.cancel(), "a pending job is never sent");
-    assert_eq!(pending.start_sending(), Err(Error::Spool(CANCELLED_MESSAGE.into())));
+    assert_eq!(pending.start_sending(), Err(Error::Cancelled));
     assert!(pending.cancel(), "still cancelled");
     // Sending: too late to cancel; a job sent as several copies keeps sending.
     let sending = Cancel::new();
@@ -344,7 +344,7 @@ fn a_failed_step_is_named_and_leaves_the_job_unchanged() {
             Ok(None)
         },
     );
-    assert_eq!(result, Err(Error::Spool("there is no default printer; choose a printer".into())));
+    assert_eq!(result, Err(Error::NoPrinter));
     assert!(!asked, "no dialog without a printer");
     assert_eq!(no_printer, job);
 

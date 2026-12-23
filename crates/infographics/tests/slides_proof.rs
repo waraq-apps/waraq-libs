@@ -104,12 +104,12 @@ fn texts_of_xml(xml: &str) -> Vec<String> {
 }
 
 fn boxes_of_xml(xml: &str) -> Vec<[f64; 4]> {
-    // The `a:off` / `a:ext` of each `p:sp`, in points, in document order (the group's own frame
+    // The `a:off` / `a:ext` of each `p:sp` and `p:cxnSp`, in points, in document order (the group's own frame
     // is not a `p:sp`).
     let doc = roxmltree::Document::parse(xml).expect("well-formed group");
     let emu = |n: roxmltree::Node, a: &str| n.attribute(a).and_then(|v| v.parse::<f64>().ok()).unwrap_or(0.0) / 12700.0;
     doc.descendants()
-        .filter(|n| n.tag_name().name() == "sp")
+        .filter(|n| matches!(n.tag_name().name(), "sp" | "cxnSp"))
         .map(|sp| {
             let xf = sp.descendants().find(|n| n.tag_name().name() == "xfrm").expect("xfrm");
             let off = xf.children().find(|n| n.tag_name().name() == "off").expect("off");
@@ -158,7 +158,7 @@ fn the_group_reads_back_with_the_same_shapes_boxes_and_words() {
         }
         let mut flat: Vec<&Shape> = Vec::new();
         leaves(children, &mut flat);
-        // The exporter's invisible frame is the first `p:sp`; every `p:sp` must come back.
+        // The exporter's invisible frame is the first `p:sp`; every `p:sp` and `p:cxnSp` must come back.
         let want = boxes_of_xml(xml);
         if flat.len() != want.len() {
             problems.push(format!("{name}: {} shapes read back, {} written", flat.len(), want.len()));

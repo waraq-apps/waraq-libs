@@ -414,6 +414,17 @@ impl Panel {
         self.clip.offer = Some(text.to_string());
     }
 
+    /// For the app's tests against the real clipboard: one look at time `now` (seconds), and what it offered.
+    #[doc(hidden)]
+    pub fn watch_clipboard_at(&mut self, now: f64, host: &mut dyn Host) {
+        self.watch_step(now, host);
+    }
+
+    #[doc(hidden)]
+    pub fn offered(&self) -> Option<&str> {
+        self.clip.offer.as_deref()
+    }
+
     fn wake(ctx: &egui::Context) -> Arc<dyn Fn() + Send + Sync> {
         let ctx = ctx.clone();
         Arc::new(move || ctx.request_repaint())

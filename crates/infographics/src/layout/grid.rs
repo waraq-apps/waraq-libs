@@ -140,6 +140,31 @@ pub(super) fn treemap(b: &mut B, d: &Treemap) -> f32 {
     let inset = b.sp(1.0);
     // Boxes too small for their words get a number and a line in the key below.
     let mut keyed: Vec<usize> = Vec::new();
+    // A box carries its words when the name and the value fit inside it. Once a box is only
+    // numbered, every smaller one is numbered too, so a bigger box never says less than a smaller.
+    let pad_in = b.sp(5.0);
+    let mut full: Vec<bool> = items
+        .iter()
+        .enumerate()
+        .map(|(i, (name, value, _))| {
+            let (_, _, rw, rh) = rects[i];
+            let tw = rw - 2.0 * pad_in;
+            if rh <= b.sp(36.0) || tw <= b.sp(30.0) {
+                return false;
+            }
+            let longest = name.split_whitespace().max_by_key(|w| w.chars().count()).unwrap_or("");
+            let size = b.fit_size(longest, 11.0, true, tw);
+            let word_fits = text::width(&b.loc(longest), size, true) <= tw * 0.96;
+            let name_fits = text::width(&b.loc(name), size, true) <= 1.8 * tw;
+            let value_fits = text::width(&b.loc(&format!("{}{}", text::num(*value), unit)), b.f(10.0), false) <= tw * 0.96;
+            word_fits && name_fits && value_fits
+        })
+        .collect();
+    if let Some(k) = full.iter().position(|f| !f) {
+        for f in full.iter_mut().skip(k) {
+            *f = false;
+        }
+    }
     b.begin("Treemap");
     for (i, (name, value, note)) in items.iter().enumerate() {
         let (rx, ry, rw, rh) = rects[i];
@@ -148,17 +173,19 @@ pub(super) fn treemap(b: &mut B, d: &Treemap) -> f32 {
         let on = b.pal.on(fill);
         b.begin(&format!("Box {}", i + 1));
         b.fill(rx + inset, ry + inset, (rw - 2.0 * inset).max(0.0), (rh - 2.0 * inset).max(0.0), fill);
-        if rw > b.sp(64.0) && rh > b.sp(36.0) {
-            let tw = rw - b.sp(12.0);
-            let ts_n = Ts { size: b.f(11.0), bold: true, italic: false, color: on, h: HAlign::Left, v: VAlign::Top, max_lines: 2 };
+        if full[i] {
+            let tw = rw - 2.0 * pad_in;
+            let longest = name.split_whitespace().max_by_key(|w| w.chars().count()).unwrap_or("");
+            let size = b.fit_size(longest, 11.0, true, tw);
+            let ts_n = Ts { size, bold: true, italic: false, color: on, h: HAlign::Left, v: VAlign::Top, max_lines: 2 };
             let mut ty = ry + b.sp(6.0);
-            ty += b.text(rx + b.sp(6.0), ty, tw, rh, name, &ts_n);
+            ty += b.text(rx + pad_in, ty, tw, rh, name, &ts_n);
             let ts_v = b.ts(10.0, false, b.on_soft(fill)).lines(1);
             let line2 = format!("{}{}", text::num(*value), unit);
-            ty += b.text(rx + b.sp(6.0), ty, tw, rh, &line2, &ts_v);
-            if !note.is_empty() && ty + b.f(9.0) * LINE < ry + rh {
-                let ts_s = b.ts(9.0, false, b.on_soft(fill)).lines(1);
-                b.text(rx + b.sp(6.0), ty, tw, rh, note, &ts_s);
+            ty += b.text(rx + pad_in, ty, tw, rh, &line2, &ts_v);
+            let ts_s = b.ts(9.0, false, b.on_soft(fill)).lines(1);
+            if !note.is_empty() && ty + b.f(9.0) * LINE < ry + rh && b.width_of(note, &ts_s) / 0.94 <= tw {
+                b.text(rx + pad_in, ty, tw, rh, note, &ts_s);
             }
         } else {
             keyed.push(i);

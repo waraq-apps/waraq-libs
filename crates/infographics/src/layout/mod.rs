@@ -33,6 +33,12 @@ pub(crate) enum Mark {
     Flow(&'static str),
     /// The glyph a status row draws (`done`, `partly`, `none`).
     Status(&'static str),
+    /// A diamond: a date with no start.
+    Diamond(Rgb),
+    /// A dashed outline: something missing or vacant.
+    Dashed(Rgb),
+    /// A word set the way a row label of an outside party is set (italic, muted).
+    Italic,
 }
 
 /// How to lay an infographic out.
@@ -60,7 +66,7 @@ pub const DESIGN_WIDTH: f32 = 720.0;
 /// Line height as a factor of the text size.
 pub const LINE: f32 = 1.32;
 /// Smallest text size in points.
-pub const MIN_TEXT: f32 = 8.0;
+pub const MIN_TEXT: f32 = 9.0;
 
 /// Text style for [`B::text`].
 #[derive(Clone, Copy, Debug)]
@@ -115,8 +121,9 @@ pub(crate) struct B {
 }
 
 impl B {
-    fn new(w: f32, o: &Options) -> B {
-        let s = w / DESIGN_WIDTH;
+    /// `w` is the width the content gets; sizes scale with `frame`, the width of the whole picture.
+    fn new(w: f32, frame: f32, o: &Options) -> B {
+        let s = frame / DESIGN_WIDTH;
         B {
             w,
             s,
@@ -135,7 +142,7 @@ impl B {
         v * self.s
     }
 
-    /// A text size scaled with the frame width (clamped), never below 8 pt.
+    /// A text size scaled with the frame width (clamped), never below 9 pt.
     pub fn f(&self, base: f32) -> f32 {
         (base * self.fsc).max(MIN_TEXT)
     }
@@ -311,7 +318,7 @@ impl B {
         self.block_h(ts, lines.len())
     }
 
-    /// Shrinks a text size until `s` fits on one line of width `w` (not below 8 pt).
+    /// Shrinks a text size until `s` fits on one line of width `w` (not below 9 pt).
     pub fn fit_size(&self, s: &str, base: f32, bold: bool, w: f32) -> f32 {
         let mut size = self.f(base);
         let st = self.loc(s);
@@ -377,7 +384,7 @@ impl B {
         let mut cx = 0.0f32;
         let mut cy = 0.0f32;
         for (mark, label) in items {
-            let dm = if matches!(mark, Mark::Shape(..)) { d * 1.4 } else { d };
+            let dm = if matches!(mark, Mark::Shape(..) | Mark::Flow(_) | Mark::Status(_) | Mark::Diamond(_) | Mark::Italic) { d * 1.5 } else { d };
             let tw = (self.width_of(label, &ts) / 0.94 + 3.0).min(w - dm - 6.0);
             let iw = dm + self.sp(6.0) + tw + self.sp(16.0);
             if cx > 0.0 && cx + iw > w {
@@ -389,8 +396,14 @@ impl B {
                 Mark::Dot(c) => self.dot(mx, my, d, Some(*c), None),
                 Mark::Ring(c) => self.dot(mx, my, d, Some(paper), Some(Stroke::new(*c, 2.0))),
                 Mark::Shape(i, c) => self.shape_mark(mx, my, dm, *i, *c),
-                Mark::Flow(s) => flow::state_glyph(self, mx, my, d, s),
-                Mark::Status(s) => lists::dot_glyph(self, mx, my, d, s),
+                Mark::Flow(s) => flow::state_glyph(self, mx, my, dm, s),
+                Mark::Status(s) => lists::dot_glyph(self, mx, my, dm, s),
+                Mark::Diamond(c) => self.shape_mark(mx, my, dm, 4, *c),
+                Mark::Dashed(c) => self.dot(mx, my, d, None, Some(Stroke::dashed(*c, 1.5))),
+                Mark::Italic => {
+                    let mute = self.pal.mute;
+                    self.text(x + cx, y + cy, dm, row_h, "Ab", &self.ts(10.0, false, mute).lines(1).middle().italic());
+                }
                 Mark::Tick(c) => self.line(mx, my - d * 0.7, mx, my + d * 0.7, Stroke::new(*c, 2.0)),
             }
             self.text(x + cx + dm + self.sp(6.0), y + cy, tw, row_h, label, &ts.middle());
@@ -424,7 +437,7 @@ pub fn layout(info: &Infographic, opts: &Options) -> Scene {
     // An inner margin for every picture, so a stroke on an edge shape is never cut by the frame.
     let pad = if opts.background { 12.0 } else { 4.0 } * width / DESIGN_WIDTH;
     let inner = (width - 2.0 * pad).max(60.0);
-    let mut b = B::new(inner, opts);
+    let mut b = B::new(inner, width, opts);
     let content_h = match info {
         Infographic::KpiCards(d) => numbers::kpi_cards(&mut b, d),
         Infographic::StatRows(d) => numbers::stat_rows(&mut b, d),

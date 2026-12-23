@@ -19,6 +19,16 @@ pub(super) fn clustered_columns(b: &mut B, d: &ClusteredColumns) -> f32 {
     let tone_a = b.tone_or(d.tones.first().map(String::as_str).unwrap_or(""), "muted");
     let tone_b = b.tone_or(d.tones.get(1).map(String::as_str).unwrap_or(""), "blue");
     let mut y = 0.0f32;
+    // What the columns show: the title, with the unit after it.
+    let head = match (d.title.trim(), d.unit.trim()) {
+        ("", "") => String::new(),
+        (t, "") => t.to_string(),
+        ("", u) => u.to_string(),
+        (t, u) => format!("{t} ({u})"),
+    };
+    if !head.is_empty() {
+        y += super::bars::caption(b, y, &head);
+    }
     // Legend (series names), if given.
     let names: Vec<(Rgb, String)> = d
         .legend
@@ -88,7 +98,12 @@ pub(super) fn clustered_columns(b: &mut B, d: &ClusteredColumns) -> f32 {
                     b.rfill(x, base_y - h, colw, h, tone, b.sp(2.0));
                     let t = crate::text::num(v);
                     let tx = x - gap / 2.0;
-                    b.text(tx, base_y - h - b.block_h(&vts, 1) - b.sp(2.0), colw + gap, b.block_h(&vts, 1), &t, &vts);
+                    let (th, ty) = (b.block_h(&vts, 1), base_y - h - b.block_h(&vts, 1) - b.sp(2.0));
+                    // A paper patch keeps a gridline from running through the figure.
+                    let pw = (b.width_of(&t, &vts) / 0.94 + 4.0).min(colw + gap);
+                    let paper = b.pal.paper;
+                    b.fill(tx + (colw + gap - pw) / 2.0, ty, pw, th, paper);
+                    b.text(tx, ty, colw + gap, th, &t, &vts);
                 }
                 None => {
                     b.text(x - gap / 2.0, base_y - b.block_h(&na_ts, 1) - b.sp(2.0), colw + gap, b.block_h(&na_ts, 1), words.na, &na_ts);
@@ -104,6 +119,16 @@ pub(super) fn clustered_columns(b: &mut B, d: &ClusteredColumns) -> f32 {
     b.end();
     base_y + b.sp(6.0) + labels_h + b.sp(2.0)
 }
+
+/// The quadrant of a point, in the order of the quadrant names: top left, top right, bottom left,
+/// bottom right (x grows to the right, y grows upwards).
+fn quadrant_of(p: &crate::model::PmPoint) -> usize {
+    (if p.x >= 50.0 { 1 } else { 0 }) + (if p.y >= 50.0 { 0 } else { 2 })
+}
+
+/// A point without a tone takes the colour of its quadrant, and the quadrant's name is written
+/// next to it in the list, so colour is never the only signal.
+const QUADRANT_TONES: [&str; 4] = ["good", "blue", "sky", "muted"];
 
 pub(super) fn priority_matrix(b: &mut B, d: &crate::model::PriorityMatrix) -> f32 {
     if d.points.is_empty() {
@@ -192,7 +217,7 @@ pub(super) fn priority_matrix(b: &mut B, d: &crate::model::PriorityMatrix) -> f3
     let ts_n = Ts { size: b.f(10.0), bold: true, italic: false, color: ink, h: HAlign::Center, v: VAlign::Top, max_lines: 1 };
     b.begin("Points");
     for (i, p) in pts.iter().enumerate() {
-        let tone = b.tone_or(&p.tone, "blue");
+        let tone = b.tone_or(&p.tone, QUADRANT_TONES[quadrant_of(p)]);
         let on = b.pal.on(tone);
         let (cx, cy) = pos[i];
         let num = if p.n == 0 { i as u32 + 1 } else { p.n };
@@ -211,7 +236,7 @@ pub(super) fn priority_matrix(b: &mut B, d: &crate::model::PriorityMatrix) -> f3
     let sm = b.sp(9.0);
     b.begin("Legend");
     for (i, p) in pts.iter().enumerate() {
-        let tone = b.tone_or(&p.tone, "blue");
+        let tone = b.tone_or(&p.tone, QUADRANT_TONES[quadrant_of(p)]);
         let on = b.pal.on(tone);
         let num = if p.n == 0 { i as u32 + 1 } else { p.n };
         let rr = b.sp(9.0);
@@ -222,7 +247,7 @@ pub(super) fn priority_matrix(b: &mut B, d: &crate::model::PriorityMatrix) -> f3
         let tx = lx + 2.0 * rr + sm;
         let th = b.block_h(&ts_l, 1);
         b.text(tx, ly, lw - (tx - lx), th, &p.label, &ts_l);
-        let qi = (if p.x >= 50.0 { 1 } else { 0 }) + (if p.y >= 50.0 { 0 } else { 2 });
+        let qi = quadrant_of(p);
         if let Some(q) = d.quadrants.get(qi).filter(|q| !q.trim().is_empty()) {
             b.text(tx, ly + th, lw - (tx - lx), b.block_h(&ts_s, 1), q, &ts_s);
         }

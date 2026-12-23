@@ -179,21 +179,11 @@ pub(super) fn timeline(b: &mut B, d: &Timeline) -> f32 {
 
 pub(super) fn state_glyph(b: &mut B, cx: f32, cy: f32, d: f32, state: &str) {
     let (good, bad, paper, strong) = (b.pal.good, b.pal.bad, b.pal.paper, b.pal.line_strong);
+    // The same shapes every status uses: a tick in a disc, a cross in a disc, an empty ring.
     match state {
-        "done" => {
-            b.dot(cx, cy, d, Some(good), None);
-            let on = b.pal.on(good);
-            b.tick(cx, cy, d * 0.42, on);
-        }
-        "block" => {
-            b.dot(cx, cy, d, Some(bad), None);
-            let on = b.pal.on(bad);
-            let ts = bold(b, 11.0, on).center().middle();
-            b.text(cx - d / 2.0, cy - d / 2.0, d, d, "!", &ts);
-        }
-        _ => {
-            b.dot(cx, cy, d, Some(paper), Some(Stroke::new(strong, 1.5)));
-        }
+        "done" => b.shape_mark(cx, cy, d, 0, good),
+        "block" => b.shape_mark(cx, cy, d, 2, bad),
+        _ => b.dot(cx, cy, d, Some(paper), Some(Stroke::new(strong, 1.5))),
     }
 }
 
@@ -363,6 +353,13 @@ pub(super) fn person_row(b: &mut B, d: &PersonRow) -> f32 {
     if count > 12 {
         b.warn("too_many", "person_row");
     }
+    if d.missing as usize > count {
+        b.warn("value_clamped", "person_row missing");
+    }
+    // The labels must match the figures: none are dropped and none left without a name.
+    if !d.labels.is_empty() && d.labels.len() != count {
+        b.warn("labels_mismatch", "person_row");
+    }
     let missing = (d.missing as usize).min(count);
     let w = b.w;
     let pitch = b.sp(80.0);
@@ -391,5 +388,13 @@ pub(super) fn person_row(b: &mut B, d: &PersonRow) -> f32 {
     }
     b.end();
     let rows = count.div_ceil(per);
-    rows as f32 * row_h - b.sp(10.0)
+    let mut h = rows as f32 * row_h - b.sp(10.0);
+    // What the dashed red figures are.
+    if missing > 0 {
+        let words = strings::words(b.rtl);
+        let key = vec![(Mark::Dot(blue), words.filled.to_string()), (Mark::Dashed(bad), words.vacant.to_string())];
+        h += b.sp(10.0);
+        h += b.legend_marks(0.0, h, w, &key);
+    }
+    h
 }

@@ -1,6 +1,6 @@
 //! Range types: range chart (bars between dates), waterfall, range dots.
 
-use super::B;
+use super::{B, Mark};
 use crate::model::{GanttRange, RangeDots, Waterfall};
 use crate::palette::Rgb;
 use crate::scene::Stroke;
@@ -150,6 +150,8 @@ pub(super) fn gantt_range(b: &mut B, d: &GanttRange) -> f32 {
 
     let soon = if d.soon_days.is_finite() && d.soon_days >= 1.0 { d.soon_days } else { 7.0 };
     let (mut u_done, mut u_plan, mut u_soon, mut u_over) = (false, false, false, false);
+    let (mut u_diamond, mut u_ext) = (false, false);
+    let paper = b.pal.paper;
     let ts_lab = b.ts(10.0, false, b.pal.ink).lines(1).middle();
     let ts_note = b.ts(9.0, false, b.pal.mute).lines(1).middle();
     b.begin("Bars");
@@ -159,6 +161,7 @@ pub(super) fn gantt_range(b: &mut B, d: &GanttRange) -> f32 {
         let yc = y + pitch / 2.0;
         let mut ts = ts_lab;
         if r.external {
+            u_ext = true;
             ts = ts.italic();
             ts.color = b.pal.mute;
         }
@@ -207,6 +210,7 @@ pub(super) fn gantt_range(b: &mut B, d: &GanttRange) -> f32 {
                 }
             }
             (None, Some(e)) => {
+                u_diamond = true;
                 let cx = px_clamped(e as f64);
                 let h = b.sp(7.0);
                 let pts = vec![(cx, yb - b.sp(1.0)), (cx + h, yc), (cx, yb + bh + b.sp(1.0)), (cx - h, yc)];
@@ -225,9 +229,13 @@ pub(super) fn gantt_range(b: &mut B, d: &GanttRange) -> f32 {
                 let note = words.end_not_recorded;
                 let nw = (b.width_of(note, &ts_note) / 0.94 + 3.0).max(b.sp(20.0));
                 let gap = b.sp(6.0);
+                // A paper patch keeps the gridlines from running through the words.
+                let ph = b.sp(14.0);
                 if x1 + bw + gap + nw <= w {
+                    b.fill(x1 + bw + gap - 1.0, yc - ph / 2.0, nw + 2.0, ph, paper);
                     b.text(x1 + bw + gap, y, nw, pitch, note, &ts_note);
                 } else if x1 - gap - nw >= tx0 {
+                    b.fill(x1 - gap - nw - 1.0, yc - ph / 2.0, nw + 2.0, ph, paper);
                     b.text(x1 - gap - nw, y, nw, pitch, note, &ts_note.right());
                 }
             }
@@ -253,23 +261,29 @@ pub(super) fn gantt_range(b: &mut B, d: &GanttRange) -> f32 {
         }
     }
 
-    // What the colours mean (only those used).
-    let mut key: Vec<(Rgb, String)> = Vec::new();
+    // What the colours and marks mean (only those used).
+    let mut key: Vec<(Mark, String)> = Vec::new();
     if u_done {
-        key.push((b.pal.good, words.done.to_string()));
+        key.push((Mark::Dot(b.pal.good), words.done.to_string()));
     }
     if u_plan {
-        key.push((b.pal.blue, words.planned.to_string()));
+        key.push((Mark::Dot(b.pal.blue), words.planned.to_string()));
     }
     if u_soon {
-        key.push((b.pal.warn, words.due_soon.to_string()));
+        key.push((Mark::Dot(b.pal.warn), words.due_soon.to_string()));
     }
     if u_over {
-        key.push((b.pal.bad, words.overdue.to_string()));
+        key.push((Mark::Dot(b.pal.bad), words.overdue.to_string()));
+    }
+    if u_diamond {
+        key.push((Mark::Diamond(b.pal.ink), words.date_only.to_string()));
+    }
+    if u_ext {
+        key.push((Mark::Italic, words.outside.to_string()));
     }
     if !key.is_empty() {
         y += b.sp(6.0);
-        y += b.legend(0.0, y, w, &key);
+        y += b.legend_marks(0.0, y, w, &key);
     }
     y
 }
@@ -446,6 +460,17 @@ pub(super) fn waterfall(b: &mut B, d: &Waterfall) -> f32 {
 // Range dots
 // ---------------------------------------------------------------------------------------------
 
+/// The median of some numbers (the mean of the two middle ones for an even count).
+fn median_of(v: &[f64]) -> Option<f64> {
+    if v.is_empty() {
+        return None;
+    }
+    let mut s = v.to_vec();
+    s.sort_by(|a, b| a.total_cmp(b));
+    let k = s.len();
+    Some(if k % 2 == 1 { s[k / 2] } else { (s[k / 2 - 1] + s[k / 2]) / 2.0 })
+}
+
 pub(super) fn range_dots(b: &mut B, d: &RangeDots) -> f32 {
     let n = d.rows.len();
     if n == 0 {
@@ -502,6 +527,9 @@ pub(super) fn range_dots(b: &mut B, d: &RangeDots) -> f32 {
     let ramp = |j: usize, k: usize| -> Rgb { if k <= 1 { accent } else { first.mix(accent, j as f32 / (k - 1) as f32) } };
 
     let mut y = 0.0f32;
+    if !d.title.trim().is_empty() {
+        y += super::bars::caption(b, y, &d.title);
+    }
     if !d.legend.is_empty() {
         let m = d.legend.len();
         let items: Vec<(Rgb, String)> = d.legend.iter().enumerate().map(|(i, l)| (ramp(i, m), l.clone())).collect();
@@ -512,10 +540,13 @@ pub(super) fn range_dots(b: &mut B, d: &RangeDots) -> f32 {
         }
         y += b.legend(0.0, y, w, &items) + b.sp(4.0);
     }
-    let med = d.median.filter(|m| m.is_finite());
+    // A given median wins; otherwise the median of every plotted dot, computed here.
+    let given = d.median.filter(|m| m.is_finite());
+    let med = given.or_else(|| if d.show_median { median_of(&vals) } else { None });
     if let Some(m) = med {
         let ts = b.ts(9.0, true, b.pal.ink).lines(1).center().middle();
-        let label = format!("{} {}", words.median, text::num(m));
+        let name = if given.is_some() { words.median } else { words.median_all };
+        let label = format!("{} {}", name, text::num(m));
         let lw = (b.width_of(&label, &ts) / 0.94 + 6.0).max(b.sp(40.0));
         let lx = (x_of(m) - lw / 2.0).clamp(0.0, (w - lw).max(0.0));
         b.text(lx, y, lw, b.sp(14.0), &label, &ts);

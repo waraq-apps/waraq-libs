@@ -252,7 +252,7 @@ impl Shape {
 /// A problem the layout met and worked around.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Warning {
-    /// `too_many`, `text_cut`, `empty`, `total_zero`, `over_target`, `value_negative`.
+    /// `too_many`, `text_cut`, `empty`, `total_zero`, `over_target`, `value_negative`, `labels_mismatch`.
     pub code: &'static str,
     pub detail: String,
 }

@@ -173,6 +173,7 @@ pub(super) fn table(b: &mut B, d: &DataTable) -> f32 {
     let line = b.pal.line;
     let dm = b.sp(13.0);
     let last = rows.len().saturating_sub(1);
+    let mut used = [false; 3];
     for (ri, r) in rows.into_iter().enumerate() {
         let total = d.total_row && ri == last && ri > 0;
         let mut meas: Vec<Vec<String>> = Vec::new();
@@ -194,9 +195,18 @@ pub(super) fn table(b: &mut B, d: &DataTable) -> f32 {
             let cx = dot_w / 2.0;
             let cy = y + rh / 2.0;
             match r.tone.trim() {
-                "good" => b.shape_mark(cx, cy, dm, 0, b.pal.good),
-                "warn" => b.shape_mark(cx, cy, dm, 1, b.pal.warn),
-                "bad" => b.shape_mark(cx, cy, dm, 2, b.pal.bad),
+                "good" => {
+                    used[0] = true;
+                    b.shape_mark(cx, cy, dm, 0, b.pal.good)
+                }
+                "warn" => {
+                    used[1] = true;
+                    b.shape_mark(cx, cy, dm, 1, b.pal.warn)
+                }
+                "bad" => {
+                    used[2] = true;
+                    b.shape_mark(cx, cy, dm, 2, b.pal.bad)
+                }
                 other => {
                     let c = if other.is_empty() { b.pal.muted } else { b.pal.tone(other) };
                     b.dot(cx, cy, dm * 0.8, Some(c), None);
@@ -214,6 +224,24 @@ pub(super) fn table(b: &mut B, d: &DataTable) -> f32 {
         b.end();
         y += rh;
         b.line(0.0, y, w, y, Stroke::new(line, 1.0));
+    }
+    // What the status marks mean (only those used).
+    if d.status {
+        let words = crate::strings::words(b.rtl);
+        let mut key: Vec<(super::Mark, String)> = Vec::new();
+        if used[0] {
+            key.push((super::Mark::Shape(0, b.pal.good), words.sev_good.to_string()));
+        }
+        if used[1] {
+            key.push((super::Mark::Shape(1, b.pal.warn), words.sev_warn.to_string()));
+        }
+        if used[2] {
+            key.push((super::Mark::Shape(2, b.pal.bad), words.sev_bad.to_string()));
+        }
+        if !key.is_empty() {
+            y += b.sp(8.0);
+            y += b.legend_marks(0.0, y, w, &key);
+        }
     }
     y
 }

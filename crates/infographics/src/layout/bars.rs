@@ -264,8 +264,16 @@ pub(super) fn variance_bars(b: &mut B, d: &VarianceBars) -> f32 {
     let ts_lab = b.ts(11.0, true, b.pal.ink).lines(2).middle();
     let ts_plan = b.ts(10.0, false, b.pal.mute).lines(1).center().middle();
     let ts_act = b.ts(10.0, true, b.pal.ink).lines(1).center().middle();
+    let (mut u_over, mut u_under) = (false, false);
     b.begin("Bars");
     for r in &d.rows {
+        if r.tone.trim().is_empty() {
+            if r.pct > 0.0 {
+                u_over = true;
+            } else {
+                u_under = true;
+            }
+        }
         b.text(0.0, y, labw, pitch, &r.label, &ts_lab);
         b.text(labw, y, numw, pitch, &text::num(r.plan), &ts_plan);
         b.text(labw + numw, y, numw, pitch, &text::num(r.actual), &ts_act);
@@ -286,6 +294,18 @@ pub(super) fn variance_bars(b: &mut B, d: &VarianceBars) -> f32 {
         y += pitch;
     }
     b.end();
+    // What the two colours mean (rows with a tone of their own are the author's to explain).
+    let mut key: Vec<(Mark, String)> = Vec::new();
+    if u_over {
+        key.push((Mark::Dot(b.pal.bad), words.over_plan.to_string()));
+    }
+    if u_under {
+        key.push((Mark::Dot(b.pal.good), words.under_plan.to_string()));
+    }
+    if !key.is_empty() {
+        y += b.sp(8.0);
+        y += b.legend_marks(0.0, y, w, &key);
+    }
     y
 }
 

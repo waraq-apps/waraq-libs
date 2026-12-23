@@ -578,6 +578,8 @@ pub struct RangeDots {
     /// A note under the figure: what it covers (population, period, rule). Empty is flagged `no_caveat`.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub caveat: String,
+    /// What the dots measure (a heading above the figure).
+    pub title: String,
     /// `linear` (default) or `log`.
     pub scale: String,
     pub min: Option<f64>,
@@ -586,7 +588,10 @@ pub struct RangeDots {
     pub ticks: f64,
     /// Names of the first and last dot (and any between).
     pub legend: Vec<String>,
+    /// A median line at this value. Empty with `show_median`: the median of every plotted dot.
     pub median: Option<f64>,
+    /// Draw a median line, computed from the plotted dots when `median` is empty.
+    pub show_median: bool,
     /// Headings of the aligned number columns at the right (at most three).
     pub col_heads: Vec<String>,
     /// Legend name of a dot drawn in a row's own tone (empty: not listed).
@@ -609,6 +614,8 @@ pub struct ClusteredColumns {
     /// A note under the figure: what it covers (population, period, rule). Empty is flagged `no_caveat`.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub caveat: String,
+    /// What the columns show (a heading above the figure).
+    pub title: String,
     pub unit: String,
     /// Names of series A and B.
     pub legend: Vec<String>,

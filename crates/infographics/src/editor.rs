@@ -414,11 +414,13 @@ static SCALES: &[&str] = &["linear", "log"];
 static RANGEDOTS: Schema = Schema {
     fields: &[
         cv(),
+        tx("title", "What the dots measure", "ما الذي تقيسه النقاط"),
         c("scale", "Scale", "المقياس", ColKind::Status(SCALES)),
         c("min", "Minimum", "الأدنى", ColKind::OptNumber),
         c("max", "Maximum", "الأعلى", ColKind::OptNumber),
         c("ticks", "Gridline intervals", "فواصل الخطوط", ColKind::Number),
-        c("median", "Median line", "خط الوسيط", ColKind::OptNumber),
+        c("show_median", "Median line (of all dots)", "خط الوسيط (لكل النقاط)", ColKind::Bool),
+        c("median", "Median value (empty: computed)", "قيمة الوسيط (فارغة: تُحسب)", ColKind::OptNumber),
         tx("highlight", "Name of the highlighted dot", "اسم النقطة المميّزة"),
     ],
     tables: &[
@@ -458,7 +460,7 @@ static VARIANCE: Schema = Schema {
 };
 
 static CLUSTERED: Schema = Schema {
-    fields: &[cv(), tx("unit", "Unit", "الوحدة"), c("max", "Scale maximum", "أعلى المقياس", ColKind::OptNumber)],
+    fields: &[cv(), TITLE, tx("unit", "Unit", "الوحدة"), c("max", "Scale maximum", "أعلى المقياس", ColKind::OptNumber)],
     tables: &[
         table("legend", "Series names (A, B)", "اسما السلسلتين (أ، ب)", &[tx("", "Text", "النص")], 0, 2),
         table(
@@ -727,7 +729,7 @@ pub fn status_name(id: &str, rtl: bool) -> &'static str {
     match id {
         "done" => w.done,
         "partly" => w.partly,
-        "none" => w.not_measured,
+        "none" => w.not_started,
         "block" => w.blocked,
         "todo" => w.todo,
         "total" => w.total,

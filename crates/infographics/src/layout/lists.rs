@@ -65,21 +65,11 @@ pub(super) fn status_table(b: &mut B, d: &StatusTable) -> f32 {
 
 pub(super) fn dot_glyph(b: &mut B, cx: f32, cy: f32, d: f32, status: &str) {
     let (good, warn, paper, strong) = (b.pal.good, b.pal.warn, b.pal.paper, b.pal.line_strong);
+    // One shape per status in every design: tick in a disc, half disc, empty ring.
     match status {
-        "done" => {
-            b.dot(cx, cy, d, Some(good), None);
-            let on = b.pal.on(good);
-            b.tick(cx, cy, d * 0.42, on);
-        }
-        "partly" => {
-            b.dot(cx, cy, d, Some(warn), None);
-            let on = b.pal.on(warn);
-            let r = d * 0.26;
-            b.polyline(vec![(cx - r, cy), (cx + r, cy)], Stroke::new(on, (d * 0.12).max(1.5)), true);
-        }
-        _ => {
-            b.dot(cx, cy, d, Some(paper), Some(Stroke::new(strong, 1.5)));
-        }
+        "done" => b.shape_mark(cx, cy, d, 0, good),
+        "partly" => b.shape_mark(cx, cy, d, 1, warn),
+        _ => b.dot(cx, cy, d, Some(paper), Some(Stroke::new(strong, 1.5))),
     }
 }
 
@@ -126,7 +116,7 @@ pub(super) fn status_dots(b: &mut B, d: &StatusDots) -> f32 {
     let labels: Vec<String> = if d.legend.len() >= 3 {
         d.legend.iter().take(3).cloned().collect()
     } else {
-        vec![words.done.to_string(), words.partly.to_string(), words.not_measured.to_string()]
+        vec![words.done.to_string(), words.partly.to_string(), words.not_started.to_string()]
     };
     let items =
         vec![(Mark::Status("done"), labels[0].clone()), (Mark::Status("partly"), labels[1].clone()), (Mark::Status("none"), labels[2].clone())];

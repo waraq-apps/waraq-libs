@@ -232,6 +232,7 @@ fn detail(ui: &mut Ui, st: &mut GalleryState, env: &GalleryEnv, w: &Words, resul
             let msg = match warn.code {
                 "text_cut" => w.warning_cut,
                 "too_many" => w.warning_many,
+                "labels_mismatch" => w.warning_labels,
                 _ => "",
             };
             if !msg.is_empty() {

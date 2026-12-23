@@ -35,7 +35,7 @@ fn text_lines_fit_their_boxes() {
         let s = case.scene();
         for sh in s.flat() {
             if let Shape::Text(t) = sh {
-                assert!(t.size >= 8.0, "{}: text below 8 pt", case.name());
+                assert!(t.size >= 9.0 - 1e-3, "{}: text below 9 pt", case.name());
                 for line in &t.lines {
                     let w = text::width(line, t.size, t.bold);
                     assert!(w <= t.rect.w * 1.05 + 2.0, "{}: line {line:?} is {w:.1} wide in a {:.1} box", case.name(), t.rect.w);
@@ -786,5 +786,247 @@ fn range_dots_name_their_columns_and_their_highlighted_dot() {
         for h in d.col_heads.iter().chain(std::iter::once(&d.highlight)) {
             assert!(texts.iter().any(|t| t == h), "range_dots (rtl={rtl}): {h:?} is not drawn");
         }
+    }
+}
+
+// ---------------------------------------------------------------------------------------------
+// Review gate, round 2: names, keys and figures that must agree with each other
+// ---------------------------------------------------------------------------------------------
+
+fn texts_in(scene: &waraq_infographics::Scene) -> Vec<String> {
+    scene.flat().iter().filter_map(|x| if let Shape::Text(t) = x { Some(text::strip_isolates(&t.text)) } else { None }).collect()
+}
+
+#[test]
+fn no_text_is_smaller_than_nine_points() {
+    for case in all_cases() {
+        for sh in case.scene().flat() {
+            if let Shape::Text(t) = sh {
+                assert!(t.size >= 9.0 - 1e-3, "{}: text of {} pt", case.name(), t.size);
+            }
+        }
+    }
+}
+
+#[test]
+fn priority_matrix_names_a_point_by_the_quadrant_its_axes_put_it_in() {
+    // x is the cost, growing to the right; y is the benefit, growing upwards.
+    let quadrants = ["Alpha", "Bravo", "Charlie", "Delta"];
+    let cases = [((10.0, 90.0), 0), ((90.0, 90.0), 1), ((10.0, 10.0), 2), ((90.0, 10.0), 3)];
+    for rtl in [false, true] {
+        for ((x, y), want) in cases {
+            let s = scene_of(
+                json!({"kind":"priority_matrix","data":{"caveat":"n","x_label":"Cost","y_label":"Benefit","quadrants":quadrants,
+                    "points":[{"n":1,"label":"One","x":x,"y":y}]}}),
+                rtl,
+            );
+            let texts = texts_in(&s);
+            for (k, q) in quadrants.iter().enumerate() {
+                // The corner names are upper case; the list under a point keeps the name as written.
+                assert_eq!(texts.iter().any(|t| t == q), k == want, "rtl={rtl} ({x},{y}): {q} listed wrongly");
+            }
+        }
+    }
+}
+
+#[test]
+fn the_priority_matrix_sample_calls_cheap_and_useful_a_quick_win() {
+    for rtl in [false, true] {
+        let Infographic::PriorityMatrix(d) = Kind::PriorityMatrix.sample(rtl) else { panic!() };
+        assert_eq!(d.quadrants.len(), 4);
+        let en = ["Quick wins", "Plan", "Low priority", "Skip"];
+        let ar = ["مكاسب سريعة", "تخطيط", "أولوية منخفضة", "تجاهل"];
+        let want = if rtl { ar } else { en };
+        for (k, q) in d.quadrants.iter().enumerate() {
+            assert_eq!(q, want[k], "quadrant {k} (rtl={rtl})");
+        }
+        // Every quadrant holds at least one point, so every name is used.
+        for k in 0..4 {
+            let n = d.points.iter().filter(|p| (if p.x >= 50.0 { 1 } else { 0 }) + (if p.y >= 50.0 { 0 } else { 2 }) == k).count();
+            assert!(n > 0, "no point in quadrant {k}");
+        }
+    }
+}
+
+fn median(v: &mut Vec<f64>) -> f64 {
+    v.sort_by(|a, b| a.total_cmp(b));
+    let k = v.len();
+    if k % 2 == 1 { v[k / 2] } else { (v[k / 2 - 1] + v[k / 2]) / 2.0 }
+}
+
+#[test]
+fn range_dots_median_is_computed_from_the_dots_and_the_figure_says_what_it_measures() {
+    for rtl in [false, true] {
+        let Infographic::RangeDots(d) = Kind::RangeDots.sample(rtl) else { panic!() };
+        assert!(d.show_median && d.median.is_none(), "the sample leaves the median to the code");
+        assert!(!d.title.trim().is_empty(), "the sample says what the dots measure");
+        let mut all: Vec<f64> = d.rows.iter().flat_map(|r| r.values.iter().copied()).collect();
+        let m = median(&mut all);
+        let words = waraq_infographics::strings::words(rtl);
+        let texts = texts_of(Kind::RangeDots, rtl);
+        let want = format!("{} {}", words.median_all, text::num(m));
+        assert!(texts.iter().any(|t| *t == want), "range_dots (rtl={rtl}): {want:?} is not drawn; got {texts:?}");
+        assert!(texts.iter().any(|t| t.to_uppercase() == d.title.to_uppercase()), "range_dots (rtl={rtl}): the title is not drawn");
+    }
+}
+
+#[test]
+fn a_median_given_by_hand_is_kept() {
+    let s = scene_of(
+        json!({"kind":"range_dots","data":{"caveat":"n","median":3.0,"show_median":true,"legend":["a","b"],
+            "rows":[{"label":"r","values":[1.0,9.0],"end_label":"","cols":[]}]}}),
+        false,
+    );
+    let words = waraq_infographics::strings::words(false);
+    assert!(texts_in(&s).iter().any(|t| *t == format!("{} 3", words.median)));
+}
+
+#[test]
+fn person_row_explains_its_dashed_figures() {
+    for rtl in [false, true] {
+        let Infographic::PersonRow(d) = Kind::PersonRow.sample(rtl) else { panic!() };
+        assert!(d.missing > 0 && d.missing <= d.count);
+        assert_eq!(d.labels.len() as u32, d.count, "the sample names every figure");
+        let words = waraq_infographics::strings::words(rtl);
+        let texts = texts_of(Kind::PersonRow, rtl);
+        for w in [words.filled, words.vacant] {
+            assert!(texts.iter().any(|t| t == w), "person_row (rtl={rtl}): the key lacks {w:?}");
+        }
+        for l in &d.labels {
+            assert!(texts.iter().any(|t| t == l), "person_row (rtl={rtl}): label {l:?} is not drawn");
+        }
+    }
+}
+
+#[test]
+fn person_row_flags_labels_that_do_not_match_the_figures() {
+    let data = |count: u32, labels: &[&str]| json!({"kind":"person_row","data":{"caveat":"n","count":count,"missing":1,"labels":labels}});
+    let seven = ["a", "b", "c", "d", "e", "f", "g"];
+    for rtl in [false, true] {
+        let too_many = scene_of(data(5, &seven), rtl);
+        assert!(too_many.warnings.iter().any(|w| w.code == "labels_mismatch"), "labels beyond the figures are dropped without a word");
+        let too_few = scene_of(data(7, &seven[..4]), rtl);
+        assert!(too_few.warnings.iter().any(|w| w.code == "labels_mismatch"), "figures left without a name go unflagged");
+        let right = scene_of(data(7, &seven), rtl);
+        assert!(right.warnings.is_empty(), "{:?}", right.warnings);
+        let none = scene_of(data(7, &[]), rtl);
+        assert!(none.warnings.iter().all(|w| w.code != "labels_mismatch"), "no labels at all is allowed");
+    }
+}
+
+#[test]
+fn status_legend_and_rows_use_the_same_words() {
+    for rtl in [false, true] {
+        let Infographic::StatusDots(d) = Kind::StatusDots.sample(rtl) else { panic!() };
+        let words = waraq_infographics::strings::words(rtl);
+        let texts = texts_of(Kind::StatusDots, rtl);
+        for w in [words.done, words.partly, words.not_started] {
+            assert!(texts.iter().any(|t| t == w), "status_dots (rtl={rtl}): the key lacks {w:?}");
+        }
+        for r in d.rows.iter().filter(|r| r.status == "none") {
+            assert_eq!(r.note, words.not_started, "status_dots (rtl={rtl}): a row says one thing, the key another");
+        }
+    }
+}
+
+#[test]
+fn blocked_is_a_cross_in_every_design_not_an_exclamation_mark() {
+    for kind in [Kind::Chain, Kind::Tracker, Kind::WbsTree, Kind::Table] {
+        for rtl in [false, true] {
+            assert!(!texts_of(kind, rtl).iter().any(|t| t == "!"), "{} (rtl={rtl}) still draws an exclamation mark", kind.id());
+        }
+    }
+}
+
+#[test]
+fn colours_come_with_a_key() {
+    for rtl in [false, true] {
+        let words = waraq_infographics::strings::words(rtl);
+        let has = |kind: Kind, w: &str| texts_of(kind, rtl).iter().any(|t| t == w);
+        for w in [words.over_plan, words.under_plan] {
+            assert!(has(Kind::VarianceBars, w), "variance_bars (rtl={rtl}) lacks {w:?}");
+        }
+        for w in [words.sev_good, words.sev_warn, words.sev_bad] {
+            assert!(has(Kind::Table, w), "table (rtl={rtl}) lacks {w:?}");
+        }
+        for w in [words.date_only, words.outside, words.done, words.planned] {
+            assert!(has(Kind::GanttRange, w), "gantt_range (rtl={rtl}) lacks {w:?}");
+        }
+    }
+}
+
+#[test]
+fn heat_table_percentages_are_possible_for_the_size_of_each_column() {
+    for rtl in [false, true] {
+        let Infographic::HeatTable(d) = Kind::HeatTable.sample(rtl) else { panic!() };
+        for r in &d.rows {
+            for (j, v) in r.values.iter().enumerate() {
+                let (Some(v), Some(n)) = (v, d.counts.get(j)) else { continue };
+                let k = (v * n / 100.0).round();
+                assert!((100.0 * k / n).round() == v.round(), "heat_table (rtl={rtl}): {v}% is not a whole number of {n} people ({})", r.label);
+            }
+        }
+    }
+}
+
+#[test]
+fn stacked_100_rows_add_up_and_agree_with_the_bars_of_the_same_loans() {
+    for rtl in [false, true] {
+        let Infographic::Stacked100(d) = Kind::Stacked100.sample(rtl) else { panic!() };
+        let Infographic::HBars(h) = Kind::HBars.sample(rtl) else { panic!() };
+        for r in &d.rows {
+            let sum: f64 = r.counts.iter().sum();
+            let stated: f64 = r.right[0].trim().parse().expect("a number");
+            assert_eq!(sum, stated, "stacked_100 (rtl={rtl}) {}: the parts add up to {sum}, the row says {stated}", r.label);
+            assert!(h.rows.iter().any(|b| b.value == stated), "stacked_100 (rtl={rtl}) {}: {stated} loans appear nowhere in h_bars", r.label);
+        }
+    }
+}
+
+#[test]
+fn scenario_cards_count_in_one_period() {
+    for rtl in [false, true] {
+        let Infographic::ScenarioCards(d) = Kind::ScenarioCards.sample(rtl) else { panic!() };
+        for k in 0..2 {
+            let units: Vec<&str> = d.cards.iter().map(|c| c.numbers[k].text.as_str()).collect();
+            assert!(units.windows(2).all(|w| w[0] == w[1]), "scenario_cards (rtl={rtl}): number {k} is counted in {units:?}");
+        }
+    }
+}
+
+#[test]
+fn a_bigger_treemap_box_never_says_less_than_a_smaller_one() {
+    for rtl in [false, true] {
+        let scene = layout(&Kind::Treemap.sample(rtl), &Options { rtl, ..Options::default() });
+        let mut said: Vec<usize> = Vec::new();
+        for i in 1..=12 {
+            let mut g = Vec::new();
+            groups_named(&scene.shapes, &format!("Box {i}"), &mut g);
+            let Some(Shape::Group { children, .. }) = g.first().copied() else { break };
+            said.push(children.iter().filter(|c| matches!(c, Shape::Text(_))).count());
+        }
+        assert!(said.len() >= 4);
+        for w in said.windows(2) {
+            assert!(w[0] >= w[1].min(2), "treemap (rtl={rtl}): a smaller box says more than a bigger one: {said:?}");
+        }
+        let words_boxes = said.iter().filter(|n| **n >= 2).count();
+        assert!(words_boxes >= 3, "treemap (rtl={rtl}): too few boxes carry their words: {said:?}");
+    }
+}
+
+#[test]
+fn clustered_columns_say_what_they_count() {
+    for rtl in [false, true] {
+        let Infographic::ClusteredColumns(d) = Kind::ClusteredColumns.sample(rtl) else { panic!() };
+        assert!(!d.title.trim().is_empty());
+        assert!(texts_of(Kind::ClusteredColumns, rtl).iter().any(|t| t.to_uppercase() == d.title.to_uppercase()), "the title is not drawn");
+    }
+}
+
+#[test]
+fn quarter_tiles_name_their_quarters_in_the_language_of_the_figure() {
+    let Infographic::QuarterTiles(d) = Kind::QuarterTiles.sample(true) else { panic!() };
+    for t in &d.tiles {
+        assert!(!t.period.chars().any(|c| c.is_ascii_alphabetic()), "Latin letters in the Arabic period {:?}", t.period);
     }
 }

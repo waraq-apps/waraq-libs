@@ -504,7 +504,9 @@ impl Component for Tab<'_> {
         let marker = MarkerStyle::of(cx);
         TabStyle {
             surface,
-            metrics: Metrics::new().padding(Insets::new(pad_x, pad_x, 0.0, 0.0)).min_size(Vec2::new(0.0, height)).gap(sizes.gap),
+            // A ribbon tab's underline sits at the bottom edge: the label is lifted by the bar and a point so the dots and tails
+            // of Arabic letters below the baseline stay clear of it (padding below centres the label higher by half of it).
+            metrics: Metrics::new().padding(Insets::new(pad_x, pad_x, 0.0, if ribbon && text_only { 2.0 * (stroke.thick + 1.0) } else { 0.0 })).min_size(Vec2::new(0.0, height)).gap(sizes.gap),
             label: TextLook::new(role, label_ink.clone()),
             idle_role,
             detail: TextLook::new(TypeRole::Caption, ink(colors.text.faint, colors.text.faint)),

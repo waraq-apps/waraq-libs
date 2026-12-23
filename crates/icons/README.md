@@ -272,6 +272,9 @@ program's group. A drawing that is missing is asked for by id and purpose, never
 | `full_screen` | ملء الشاشة | Full screen |  |
 | `gridlines` | عرض خطوط الشبكة | View gridlines |  |
 | `help` | مساعدة | Help |  |
+| `ai_claude` | كلود | Claude | AI panel mark (neutral shape, not a logo) |
+| `ai_chatgpt` | شات جي بي تي | ChatGPT | AI panel mark (neutral shape, not a logo) |
+| `ai_gemini` | جيميناي | Gemini | AI panel mark (neutral shape, not a logo) |
 | `highlight_no_color` | بلا تمييز | No highlight |  |
 | `immersive` | القارئ الغامر | Immersive reader |  |
 | `indent_left` | المسافة البادئة قبل | Indent before | yes |

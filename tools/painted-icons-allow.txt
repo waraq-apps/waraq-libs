@@ -1,0 +1,17 @@
+# Paths (prefixes) that may hold painted pictures, with the reason. Keep this short: a picture that is missing from
+# waraq-icons is asked for (id and purpose), not painted in code. Spinners, badges, focus rings and avatars are not icons.
+crates/ui-contract/src/primitives/icon.rs   # the icon painter itself: draws the set's pictures and the Glyph trait
+crates/save-prompt/src/controls.rs          # paint_icon draws waraq-icons' pictures
+crates/cloud-ui/src/cloud/app.rs            # the app's own file-type picture hook (apps answer from waraq-icons)
+crates/text/                                # type samples: font glyphs and character cells, not icons
+crates/draw/src/ui/shape_presets.rs         # the document's own shapes (content)
+crates/draw/src/ui/pen/tool.rs              # the pen's close cue on the canvas (a cursor mark, not a command icon)
+# To review (reported to the coordinator, not yet decided): pair swatch glyph, status badge, window caption marks,
+# disclosure chevron, scroll-bar arrows, dock chevron, tile glyph.
+crates/color-ui/src/ui/pair.rs
+crates/browse/src/ui/relink/badge.rs
+crates/ui-shell/src/shell/caption_button.rs
+crates/ui-widgets/src/controls/disclosure.rs
+crates/ui-canvas/src/canvas/scrollbars/mod.rs
+crates/ui-panels/src/docking/dock_column/bar.rs
+crates/ui-widgets/src/tile_grid/tile.rs

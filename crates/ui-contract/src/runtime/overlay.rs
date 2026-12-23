@@ -897,6 +897,11 @@ pub(crate) fn absorb_presses(ctx: &Context, input: &mut crate::runtime::egui::in
             .iter()
             .any(|(rect, layer)| rect.contains(pos) && areas::layer_at(ctx, pos).is_none_or(|at| at == *layer || at.order == egui::Order::Background))
     };
+    for event in &input.events {
+        if let egui::Event::PointerButton { pos, pressed: true, .. } = event {
+            eprintln!("DIAG press {pos:?} at {:?} zone {zone:?} openers {openers:?}", areas::layer_at(ctx, *pos));
+        }
+    }
     let before = input.events.len();
     let mut first = None;
     input.events.retain(|event| match event {

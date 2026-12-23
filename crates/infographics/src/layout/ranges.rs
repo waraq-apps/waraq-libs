@@ -522,12 +522,12 @@ pub(super) fn range_dots(b: &mut B, d: &RangeDots) -> f32 {
         y += b.sp(16.0);
     }
     if d.col_heads.iter().any(|h| !h.trim().is_empty()) {
-        let ts_head = b.ts(9.0, true, b.pal.mute).lines(1).middle().right();
+        let ts_head = b.ts(9.0, true, b.pal.mute).lines(2).middle().right();
         for (j, h) in d.col_heads.iter().take(ncols).enumerate() {
             let x = w - (ncols - j) as f32 * colw;
-            b.text(x, y, colw - b.sp(4.0), b.sp(14.0), h, &ts_head);
+            b.text(x, y, colw - b.sp(4.0), b.sp(24.0), h, &ts_head);
         }
-        y += b.sp(16.0);
+        y += b.sp(26.0);
     }
 
     let pitch = b.sp(32.0);

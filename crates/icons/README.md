@@ -33,6 +33,23 @@ and regenerate the `svg/` files and `src/table.rs` with the Waraq icon tool.
 
 Gradient ids inside each SVG come from the icon id; do not inline two themes of one icon into the same document.
 
+## Shared commands: one id in every program
+
+These commands look the same in every Waraq program. Apps and the shared controls
+(`waraq-save-prompt`) use exactly these ids; nobody draws their own or picks another.
+
+| command | id | note |
+|---|---|---|
+| Theme toggle | `dark_mode` in the light theme, `light_mode` in the dark theme | full colour |
+| Check for updates | `refresh` | normal colours when idle (it can be clicked); a count badge when an update is waiting, a spinner while checking |
+| Comments panel | `comment` | one lined bubble |
+| Search | `find` | |
+| Settings | `settings` | |
+
+An icon only one program needs still goes into this set, in the same style, under that
+program's group. A drawing that is missing is asked for by id and purpose, never painted in code
+(`tools/no-painted-icons.sh` in waraq-libs fails a shared crate that does).
+
 ## Icons
 
 | id | Arabic | English | mirrors in RTL |

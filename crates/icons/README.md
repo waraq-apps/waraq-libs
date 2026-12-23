@@ -45,6 +45,7 @@ These commands look the same in every Waraq program. Apps and the shared control
 | Comments panel | `comment` | one lined bubble |
 | Search | `find` | |
 | Settings | `settings` | |
+| Align text to the physical left / right edge | `align_left` / `align_right` | never mirrored; `align_start` / `align_end` are the logical pair and mirror in right-to-left |
 
 An icon only one program needs still goes into this set, in the same style, under that
 program's group. A drawing that is missing is asked for by id and purpose, never painted in code
@@ -67,6 +68,7 @@ program's group. A drawing that is missing is asked for by id and purpose, never
 | `italic` | مائل | Italic |  |
 | `underline` | تسطير | Underline |  |
 | `align_start` | محاذاة للبداية | Align start | yes |
+| `align_left` | محاذاة لليسار | Align left |  |
 | `bullets` | تعداد نقطي | Bullets | yes |
 | `numbering` | ترقيم | Numbering | yes |
 | `table` | جدول | Table |  |
@@ -107,6 +109,7 @@ program's group. A drawing that is missing is asked for by id and purpose, never
 | `eye` | عرض | View |  |
 | `align_center` | توسيط | Align center |  |
 | `align_end` | محاذاة للنهاية | Align end | yes |
+| `align_right` | محاذاة لليمين | Align right |  |
 | `justify` | ضبط | Justify |  |
 | `indent` | زيادة المسافة البادئة | Increase indent | yes |
 | `outdent` | إنقاص المسافة البادئة | Decrease indent | yes |

@@ -1,0 +1,98 @@
+name: Infographics
+
+# Builds and tests `waraq-infographics` with every feature (the egui painter and gallery are not
+# in the default build), draws every picture on the CI machine and publishes the contact sheets.
+# Nothing here opens a window: pictures come from the SVG engine, not from a screen.
+#
+# Run it by hand with `update_golden` = true to rewrite `crates/infographics/tests/golden/`
+# (download the `golden` artifact and commit it).
+on:
+  push:
+    branches: ["**"]
+    paths:
+      - "crates/infographics/**"
+      - ".github/workflows/infographics.yml"
+      - "Cargo.lock"
+  workflow_dispatch:
+    inputs:
+      update_golden:
+        description: "Rewrite the golden files instead of comparing"
+        type: boolean
+        default: false
+
+concurrency:
+  group: infographics-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+
+jobs:
+  infographics:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    env:
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      CARGO_INCREMENTAL: "0"
+    steps:
+      - run: |
+          git config --global core.longpaths true
+          git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: waraq-libs
+          cache-on-failure: true
+      - name: Check every feature
+        run: cargo check -p waraq-infographics --all-features --all-targets --locked
+      - name: Lints
+        run: cargo clippy -p waraq-infographics --all-features --all-targets --locked -- -D warnings
+        continue-on-error: true
+      - name: Unit tests
+        run: cargo test -p waraq-infographics --all-features --locked --lib
+      - name: Documentation tests
+        run: cargo test -p waraq-infographics --all-features --locked --doc
+      - name: Rewrite the golden files
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.update_golden }}
+        shell: bash
+        env:
+          WARAQ_UPDATE_GOLDEN: "1"
+        run: cargo test -p waraq-infographics --all-features --locked --test golden
+      - name: Rules, exporters and golden pictures
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.update_golden) }}
+        shell: bash
+        env:
+          WARAQ_RENDER_DIR: ${{ github.workspace }}/target/render
+        run: cargo test -p waraq-infographics --all-features --locked --no-fail-fast --test rules --test golden
+      - name: Render for the contact sheet
+        if: ${{ always() && github.event_name == 'workflow_dispatch' && inputs.update_golden }}
+        shell: bash
+        env:
+          WARAQ_RENDER_DIR: ${{ github.workspace }}/target/render
+        run: cargo test -p waraq-infographics --all-features --locked --test golden rasters_match_the_manifest
+      - name: Contact sheets
+        if: always()
+        shell: bash
+        run: |
+          python -m pip install --quiet pillow
+          python crates/infographics/tools/contact_sheet.py target/render target/sheets
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: contact-sheets
+          path: target/sheets
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pictures
+          path: target/render
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.update_golden }}
+        with:
+          name: golden
+          path: crates/infographics/tests/golden
+          if-no-files-found: error

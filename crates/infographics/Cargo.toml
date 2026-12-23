@@ -1,0 +1,32 @@
+[package]
+name = "waraq-infographics"
+description = "Data-driven infographics for the Waraq apps: 41 designs as pure layout (data to vector shapes), with SVG and DrawingML writers, an egui painter and a gallery with a data editor. Arabic first-class (full mirroring)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+default = []
+# `paint`, `gallery`: the egui painter and the gallery widget (Insert > Infographic).
+egui = ["dep:egui"]
+
+# Files of other crates that this crate's tests read.
+[package.metadata.waraq]
+reads = []
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+egui = { workspace = true, optional = true }
+
+[dev-dependencies]
+# Golden pictures: the SVG is drawn with the text engine of the shared SVG crate.
+waraq-svg = { workspace = true, features = ["tree-render"] }
+# The pictures of the golden tests are written as PNG for the contact sheet.
+waraq-png = { workspace = true }
+roxmltree = "0.21.2"

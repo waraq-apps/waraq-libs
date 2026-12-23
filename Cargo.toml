@@ -23,6 +23,7 @@ waraq-xfdf = { path = "crates/xfdf" }
 waraq-jsonc = { path = "crates/jsonc" }
 waraq-palette = { path = "crates/palette" }
 waraq-icons = { path = "crates/icons" }
+waraq-infographics = { path = "crates/infographics" }
 waraq-score = { path = "crates/score" }
 waraq-sqlite = { path = "crates/sqlite" }
 waraq-shx = { path = "crates/shx" }

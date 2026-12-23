@@ -78,7 +78,7 @@ fn samples_have_no_company_words() {
 
 /// Types whose picture draws no fixed words of the library, so the Arabic scene is the exact
 /// mirror of the English one for the same data.
-const WORD_FREE: [Kind; 11] = [
+const WORD_FREE: [Kind; 10] = [
     Kind::KpiCards,
     Kind::StatRows,
     Kind::ProcessCards,
@@ -88,7 +88,6 @@ const WORD_FREE: [Kind; 11] = [
     Kind::NumberedPoints,
     Kind::StatusTable,
     Kind::StatusPills,
-    Kind::PersonRow,
     Kind::DotRow,
 ];
 

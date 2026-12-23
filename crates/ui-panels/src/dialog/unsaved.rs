@@ -16,6 +16,36 @@ use waraq_keymap::{Chord, Key, Mods};
 use waraq_quit::{CloseAnswer, CloseScope};
 use waraq_theme::variant::Tone;
 
+/// How the unsaved-changes question looks. An app sets it once at its root (`RootEnv::values`); the default is the
+/// app's prompt look.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, crate::runtime::env::EnvValue, crate::contract::MemoProps)]
+#[env(style)]
+#[non_exhaustive]
+pub enum SaveQuestionLook {
+    /// As the app's other prompts ([`PromptLook`]).
+    #[default]
+    Prompt,
+    /// As one of the app's form dialogs ([`PromptLook::Dialog`]: their title alignment, frame margin and line
+    /// spacing), where its other prompts are message boxes apart from them. FilmWaraq's, whose save question was one
+    /// of its dialogs, which opened with no button focused. The revert question keeps the prompt look.
+    Dialog,
+}
+
+/// How the revert question shows its Revert answer. An app sets it once at its root (`RootEnv::values`); the default
+/// is the danger look. Under either look Enter answers nothing and Escape answers Cancel: only a click, Revert's
+/// letter or Space on Revert reverts.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, crate::runtime::env::EnvValue, crate::contract::MemoProps)]
+#[env(style)]
+#[non_exhaustive]
+pub enum RevertAnswerLook {
+    /// Revert in the danger look, with the focus first on Cancel.
+    #[default]
+    Danger,
+    /// Revert as the question's accented answer beside a plain Cancel, with no button focused first: the look of the
+    /// app's other confirmations. FilmWaraq's, whose revert question was its plain No and accented Yes.
+    Accent,
+}
+
 /// The answer for one document, with whether it applies to the rest.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 #[non_exhaustive]
@@ -109,6 +139,14 @@ struct Question {
     kind: Option<String>,
     /// A consequence line under the message ("Your changes will be lost if you don't save them.").
     note: Option<String>,
+    /// The app's title, replacing "Unsaved changes" (FilmWaraq's "Save Project").
+    title: Option<Label>,
+    /// The app's question, replacing the catalog's (the document's name is the app's to put in).
+    message: Option<Label>,
+    save_blocked: Option<Label>,
+    automation_key: Option<std::sync::Arc<str>>,
+    /// The least width of the question's content in place of its look's (`Prompt::box_width`).
+    box_width: Option<crate::contract::LeastWidth>,
 }
 
 impl UnsavedChangesDialog<'_> {
@@ -124,6 +162,11 @@ impl UnsavedChangesDialog<'_> {
             reason: None,
             kind: None,
             note: None,
+            title: None,
+            message: None,
+            save_blocked: None,
+            automation_key: None,
+            box_width: None,
         };
         Self { question, open: None }
     }
@@ -171,13 +214,6 @@ impl UnsavedChangesDialog<'_> {
         self.question.save_blocked = reason;
     }
 
-    /// Shows why the last save failed, in the bad tone under the message.
-    #[must_use]
-    pub fn reason(mut self, reason: impl Into<String>) -> Self {
-        self.question.reason = Some(reason.into());
-        self
-    }
-
     /// Names the kind of document in the message ("presentation", "workbook", "document"), in the app's own words:
     /// "… the changes you made to the presentation “name” before closing?".
     #[must_use]
@@ -190,6 +226,13 @@ impl UnsavedChangesDialog<'_> {
     #[must_use]
     pub fn note(mut self, note: impl Into<String>) -> Self {
         self.question.note = Some(note.into());
+        self
+    }
+
+    /// Shows why the last save failed, in the bad tone under the message.
+    #[must_use]
+    pub fn reason(mut self, reason: impl Into<String>) -> Self {
+        self.question.reason = Some(reason.into());
         self
     }
 
@@ -308,7 +351,8 @@ impl Question {
             (Some(kind), CloseScope::Quit) => words.unsaved_quitting_kind.fill(&[("kind", kind.as_str()), ("name", self.name.as_str())]),
             (Some(kind), CloseScope::Revert) => words.unsaved_reverting_kind.fill(&[("kind", kind.as_str()), ("name", self.name.as_str())]),
         };
-        let replies = self.replies(&words, common.cancel.clone());
+        let revert_look = env.get::<RevertAnswerLook>();
+        let replies = self.replies(&words, common.cancel.clone(), revert_look);
         let answers: Vec<CloseAnswer> = replies.iter().map(|(answer, _)| *answer).collect();
         let replies: Vec<Reply> = replies.into_iter().map(|(_, reply)| reply).collect();
         let title = self.title.clone().unwrap_or_else(|| words.unsaved_title.clone());

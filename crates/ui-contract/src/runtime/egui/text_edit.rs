@@ -260,7 +260,13 @@ pub(crate) fn show(ui: &mut Ui, env: &crate::runtime::env::Env, edit: Edit<'_>) 
         super::style::set_text_selection(ui, crate::style::rgba_color(selection.0), crate::style::rgba_color(selection.1));
         // A right-to-left placeholder is drawn here, one caret's width in from the start edge, where typed text begins:
         // egui's own hint starts at the edge itself, under the caret, which hides the first letter.
-        let own_hint = rtl && !end_aligned && !centred && galley.is_none() && !multiline && text.as_str().is_empty() && hint.is_some_and(|hint| !hint.is_empty());
+        let own_hint = rtl
+            && !end_aligned
+            && !centred
+            && galley.is_none()
+            && !multiline
+            && text.as_str().is_empty()
+            && hint.is_some_and(|hint| !hint.is_empty());
         let mut read = text.as_str();
         macro_rules! build {
             ($buffer:expr) => {{

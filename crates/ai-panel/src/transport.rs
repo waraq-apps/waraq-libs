@@ -7,10 +7,11 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::{Receiver, channel};
 use std::thread;
 
-use crate::provider::{
-    Failure, FailureKind, HttpRequest, Item, ModelInfo, Provider, Route, StreamParser, chat_request, failure_from_status, models_request, parse_models,
-};
 use crate::provider::Message;
+use crate::provider::{
+    Failure, FailureKind, HttpRequest, Item, ModelInfo, Provider, Route, StreamParser, chat_request, failure_from_status, models_request,
+    parse_models,
+};
 
 /// The answer's first line: status and any `Retry-After`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -55,29 +56,25 @@ pub fn stream_chat(transport: &dyn Transport, ask: &Ask<'_>, cancel: &AtomicBool
     let mut parser = StreamParser::new(provider);
     let mut error_body: Vec<u8> = Vec::new();
     let mut stopped = false;
-    let result = transport.send(
-        &req,
-        &mut |h| head.set(Some(h)),
-        &mut |chunk| {
-            if cancel.load(Ordering::Relaxed) {
-                stopped = true;
-                return false;
-            }
-            match head.get() {
-                Some(h) if (200..300).contains(&h.status) => {
-                    for item in parser.feed(chunk) {
-                        emit(item);
-                    }
-                }
-                _ => {
-                    if error_body.len() < ERROR_BODY_LIMIT {
-                        error_body.extend_from_slice(chunk);
-                    }
+    let result = transport.send(&req, &mut |h| head.set(Some(h)), &mut |chunk| {
+        if cancel.load(Ordering::Relaxed) {
+            stopped = true;
+            return false;
+        }
+        match head.get() {
+            Some(h) if (200..300).contains(&h.status) => {
+                for item in parser.feed(chunk) {
+                    emit(item);
                 }
             }
-            true
-        },
-    );
+            _ => {
+                if error_body.len() < ERROR_BODY_LIMIT {
+                    error_body.extend_from_slice(chunk);
+                }
+            }
+        }
+        true
+    });
     if stopped || cancel.load(Ordering::Relaxed) {
         return;
     }
@@ -110,16 +107,12 @@ pub fn fetch_models(transport: &dyn Transport, provider: Provider, route: &Route
     let head: Cell<Option<Head>> = Cell::new(None);
     let mut body: Vec<u8> = Vec::new();
     transport
-        .send(
-            &req,
-            &mut |h| head.set(Some(h)),
-            &mut |chunk| {
-                if body.len() < 4 * 1024 * 1024 {
-                    body.extend_from_slice(chunk);
-                }
-                true
-            },
-        )
+        .send(&req, &mut |h| head.set(Some(h)), &mut |chunk| {
+            if body.len() < 4 * 1024 * 1024 {
+                body.extend_from_slice(chunk);
+            }
+            true
+        })
         .map_err(net_failure)?;
     match head.get() {
         Some(h) if (200..300).contains(&h.status) => parse_models(provider, &body),
@@ -361,7 +354,10 @@ mod tests {
 
     #[test]
     fn a_job_delivers_items_to_the_poller() {
-        let t: Arc<dyn Transport> = Arc::new(Mock::ok(&["data: {\"type\":\"response.output_text.delta\",\"delta\":\"A\"}\n\n", "data: {\"type\":\"response.completed\"}\n\n"]));
+        let t: Arc<dyn Transport> = Arc::new(Mock::ok(&[
+            "data: {\"type\":\"response.output_text.delta\",\"delta\":\"A\"}\n\n",
+            "data: {\"type\":\"response.completed\"}\n\n",
+        ]));
         let job = Job::spawn(t, Provider::ChatGpt, route(Provider::ChatGpt), "m".into(), "s".into(), vec![Message::user("x")], Arc::new(|| {}));
         let mut got = Vec::new();
         for _ in 0..200 {

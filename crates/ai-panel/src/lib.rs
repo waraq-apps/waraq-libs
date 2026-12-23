@@ -10,24 +10,22 @@ pub mod keystore;
 pub mod provider;
 pub mod sse;
 pub mod transport;
-#[cfg(all(feature = "ui", feature = "web"))]
-pub mod web;
 #[cfg(feature = "ui")]
 pub mod ui;
+#[cfg(all(feature = "ui", feature = "web"))]
+pub mod web;
 
 pub use chat::{Context, MAX_DOCUMENT_CHARS, Outgoing, Share, Summary, build};
 pub use host::Host;
 pub use keystore::{KeyStore, MemoryStore};
-pub use provider::{
-    Failure, FailureKind, Item, Key, Message, ModelInfo, Provider, Role, Route, default_model,
-};
+pub use provider::{Failure, FailureKind, Item, Key, Message, ModelInfo, Provider, Role, Route, default_model};
 pub use transport::{Job, ModelsJob, Transport};
 
 #[cfg(all(windows, feature = "keystore"))]
 pub use keystore::CredentialStore;
 #[cfg(feature = "net")]
 pub use transport::UreqTransport;
-#[cfg(all(feature = "ui", feature = "web"))]
-pub use web::Parent;
 #[cfg(feature = "ui")]
 pub use ui::{Events, Lang, MarkPainter, Panel, Skin, plain, ribbon_group};
+#[cfg(all(feature = "ui", feature = "web"))]
+pub use web::Parent;

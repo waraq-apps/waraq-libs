@@ -28,10 +28,8 @@ fn read_request(stream: &mut TcpStream) -> Seen {
         buf.push(byte[0]);
     }
     let head = String::from_utf8_lossy(&buf).to_string();
-    let len = head
-        .lines()
-        .find_map(|l| l.to_ascii_lowercase().strip_prefix("content-length:").and_then(|v| v.trim().parse::<usize>().ok()))
-        .unwrap_or(0);
+    let len =
+        head.lines().find_map(|l| l.to_ascii_lowercase().strip_prefix("content-length:").and_then(|v| v.trim().parse::<usize>().ok())).unwrap_or(0);
     let mut body = vec![0u8; len];
     stream.read_exact(&mut body).ok();
     Seen { head, body: String::from_utf8_lossy(&body).to_string() }
@@ -89,7 +87,10 @@ fn a_streamed_answer_arrives_piece_by_piece_with_the_key_in_the_header_only() {
 
 #[test]
 fn the_other_two_providers_use_their_own_paths_and_headers() {
-    let (base, seen, h) = serve("200 OK", vec!["data: {\"type\":\"response.output_text.delta\",\"delta\":\"ok\"}\n\ndata: {\"type\":\"response.completed\"}\n\n".into()]);
+    let (base, seen, h) = serve(
+        "200 OK",
+        vec!["data: {\"type\":\"response.output_text.delta\",\"delta\":\"ok\"}\n\ndata: {\"type\":\"response.completed\"}\n\n".into()],
+    );
     let route = Route::direct_at(&base, key());
     let msgs = [Message::user("hi")];
     let mut out = Vec::new();
@@ -100,7 +101,8 @@ fn the_other_two_providers_use_their_own_paths_and_headers() {
     assert!(s.head.starts_with("POST /v1/responses "));
     assert!(s.head.to_ascii_lowercase().contains("authorization: bearer sk-mock-key"));
 
-    let (base, seen, h) = serve("200 OK", vec!["data: {\"candidates\":[{\"content\":{\"parts\":[{\"text\":\"hey\"}]},\"finishReason\":\"STOP\"}]}\n\n".into()]);
+    let (base, seen, h) =
+        serve("200 OK", vec!["data: {\"candidates\":[{\"content\":{\"parts\":[{\"text\":\"hey\"}]},\"finishReason\":\"STOP\"}]}\n\n".into()]);
     let route = Route::direct_at(&base, key());
     let mut out = Vec::new();
     stream_chat(&UreqTransport::new(), &ask_with(Provider::Gemini, &route, &msgs), &AtomicBool::new(false), &mut |i| out.push(i));
@@ -125,7 +127,10 @@ fn a_refusal_is_one_failure_with_the_providers_words() {
 
 #[test]
 fn the_model_list_is_fetched_and_read() {
-    let (base, seen, h) = serve("200 OK", vec!["{\"data\":[{\"id\":\"claude-fable-5-2\",\"display_name\":\"Claude Fable 5.2\",\"lifecycle\":\"active\",\"line\":\"fable\"}]}".into()]);
+    let (base, seen, h) = serve(
+        "200 OK",
+        vec!["{\"data\":[{\"id\":\"claude-fable-5-2\",\"display_name\":\"Claude Fable 5.2\",\"lifecycle\":\"active\",\"line\":\"fable\"}]}".into()],
+    );
     let route = Route::direct_at(&base, key());
     let m = fetch_models(&UreqTransport::new(), Provider::Claude, &route).unwrap();
     h.join().unwrap();

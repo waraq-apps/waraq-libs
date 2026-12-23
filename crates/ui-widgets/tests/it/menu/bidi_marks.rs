@@ -55,11 +55,7 @@ fn xs_of(fixture: &mut Fixture, marker: &str, want: &str) -> Vec<f32> {
 /// one another to the right.
 #[trial]
 fn a_file_type_stays_left_to_right_inside_parentheses_in_a_right_to_left_row() {
-    let labels: [&'static str; 3] = [
-        "مصنّف (\u{200E}.xlsx)",
-        "مصنّف (\u{2066}.xlsx\u{2069})",
-        "مصنّف \u{200E}(.xlsx)\u{200E}",
-    ];
+    let labels: [&'static str; 3] = ["مصنّف (\u{200E}.xlsx)", "مصنّف (\u{2066}.xlsx\u{2069})", "مصنّف \u{200E}(.xlsx)\u{200E}"];
     for label in labels {
         let mut fixture = open_row(Direction::Rtl, label);
         // `x` appears twice in "xlsx": take the characters by position with their own first match from the end, so the
@@ -96,9 +92,14 @@ fn a_small_menu_is_as_wide_as_its_rows_in_both_directions() {
         let mut fixture = Fixture::new(move |ui| {
             let room = ui.max_rect();
             let spot = if at_left { room.left_top() + egui::vec2(10.0, 10.0) } else { room.right_top() + egui::vec2(-90.0, 10.0) };
-            let opener = ui.scope_builder(egui::UiBuilder::new().max_rect(egui::Rect::from_min_size(spot, egui::vec2(80.0, 30.0))), |ui| Button::new("Share").show(ui)).inner;
+            let opener = ui
+                .scope_builder(egui::UiBuilder::new().max_rect(egui::Rect::from_min_size(spot, egui::vec2(80.0, 30.0))), |ui| {
+                    Button::new("Share").show(ui)
+                })
+                .inner;
             Menu::new("Share").opened_by(&opener, Trigger::Click).show(ui, |ui, _| {
-                for label in ["Export a PDF…", "حفظ نسخة كمصنّف (\u{200E}.xlsx)…", "تصدير بصيغة CSV…", "تصدير كصفحة ويب (\u{200E}.html)…"] {
+                for label in ["Export a PDF…", "حفظ نسخة كمصنّف (\u{200E}.xlsx)…", "تصدير بصيغة CSV…", "تصدير كصفحة ويب (\u{200E}.html)…"]
+                {
                     let _ = MenuItem::new(label).show(ui);
                 }
             });

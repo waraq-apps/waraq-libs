@@ -19,22 +19,20 @@ use crate::ui::length::{DocUnit, length_field, shown};
 use egui::{Rect, Response, Ui, Vec2, pos2, vec2};
 use waraq_behavior::{Axis, EditEvent, Metrics, Mixed, NumberCodec, SelectionChange, keyed};
 use waraq_theme::variant::Tone;
-use waraq_ui::choice::{Checkbox, Radio, RadioGroup};
 use waraq_ui::buttons::{Button, IconButton};
+use waraq_ui::choice::{Checkbox, Radio, RadioGroup};
 use waraq_ui::contract::{
     Bind, CollectionEvent, Common, Component, Cx, Entry, FieldLayout, MeasureCx, PaintUi, Props as _, Role, Show as _, ShowCollection as _,
     ShowContainer as _, SideLabel,
 };
-use waraq_ui::dialog::{
-    Dialog, DialogId, DialogResult, DialogStack, HeldAnswer, HeldOk, StackDialog, dialog_id, serde_fields, set_serde_field,
-};
+use waraq_ui::dialog::{Dialog, DialogId, DialogResult, DialogStack, HeldAnswer, HeldOk, StackDialog, dialog_id, serde_fields, set_serde_field};
 use waraq_ui::display::Text;
 use waraq_ui::form::{Field, FieldGroup, Help};
 use waraq_ui::layout_components::{Row as Line, Stack};
 use waraq_ui::pickers::Select;
 use waraq_ui::primitives::PaintShape;
-use waraq_ui::runtime::overlay::CloseReason;
 use waraq_ui::runtime::env::{Env, Label, UnitKind, Units};
+use waraq_ui::runtime::overlay::CloseReason;
 use waraq_ui::runtime::words::CommonWords;
 use waraq_ui::sections::{DialogRole, FooterButton, GroupBox};
 use waraq_ui::style::{ComponentStyle, Corners, StyleColor, StyleCx, SurfaceKind, TypeRole};

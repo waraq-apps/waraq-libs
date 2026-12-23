@@ -248,8 +248,23 @@ pub struct ModelInfo {
 }
 
 const SKIP: [&str; 17] = [
-    "embedding", "embed", "tts", "image", "audio", "live", "realtime", "transcribe", "whisper", "moderation", "imagen", "veo", "aqa", "robotics",
-    "dall-e", "sora", "computer-use",
+    "embedding",
+    "embed",
+    "tts",
+    "image",
+    "audio",
+    "live",
+    "realtime",
+    "transcribe",
+    "whisper",
+    "moderation",
+    "imagen",
+    "veo",
+    "aqa",
+    "robotics",
+    "dall-e",
+    "sora",
+    "computer-use",
 ];
 
 fn usable(id: &str) -> bool {
@@ -287,13 +302,8 @@ pub fn parse_models(provider: Provider, body: &[u8]) -> Result<Vec<ModelInfo>, F
                 }
             }
             // The list has no order: newest first by the `created` stamp.
-            let created = |id: &str| {
-                v["data"]
-                    .as_array()
-                    .and_then(|a| a.iter().find(|m| m["id"] == id))
-                    .and_then(|m| m["created"].as_i64())
-                    .unwrap_or(0)
-            };
+            let created =
+                |id: &str| v["data"].as_array().and_then(|a| a.iter().find(|m| m["id"] == id)).and_then(|m| m["created"].as_i64()).unwrap_or(0);
             out.sort_by_key(|m| std::cmp::Reverse(created(&m.id)));
         }
         Provider::Gemini => {
@@ -431,7 +441,9 @@ pub fn failure_from_status(status: u16, body: &[u8], retry_after: Option<u64>) -
 pub enum Item {
     Text(String),
     /// The answer is complete; `truncated` when the provider stopped at its length limit.
-    Done { truncated: bool },
+    Done {
+        truncated: bool,
+    },
     Failed(Failure),
 }
 
@@ -678,7 +690,11 @@ data: {\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"text\":\"t
 
     #[test]
     fn errors_inside_a_stream_are_failures() {
-        let c = drain(Provider::Claude, "event: error\ndata: {\"type\":\"error\",\"error\":{\"type\":\"overloaded_error\",\"message\":\"Overloaded\"}}\n\n", 5);
+        let c = drain(
+            Provider::Claude,
+            "event: error\ndata: {\"type\":\"error\",\"error\":{\"type\":\"overloaded_error\",\"message\":\"Overloaded\"}}\n\n",
+            5,
+        );
         assert!(matches!(&c[0], Item::Failed(f) if f.kind == FailureKind::Busy && f.retryable()));
         let o = drain(Provider::ChatGpt, "data: {\"type\":\"error\",\"code\":\"rate_limit_exceeded\",\"message\":\"slow\"}\n\n", 5);
         assert!(matches!(&o[0], Item::Failed(f) if f.kind == FailureKind::Limit));
@@ -775,7 +791,10 @@ data: {\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"text\":\"t
         let f = failure_from_status(429, br#"{"error":{"message":"slow down","code":"slow_down"}}"#, Some(7));
         assert!(f.kind == FailureKind::Limit && f.retryable());
         assert_eq!(failure_from_status(503, b"oops", None).kind, FailureKind::Busy);
-        assert_eq!(failure_from_status(400, br#"{"error":{"code":400,"message":"bad","status":"INVALID_ARGUMENT"}}"#, None).kind, FailureKind::Refused);
+        assert_eq!(
+            failure_from_status(400, br#"{"error":{"code":400,"message":"bad","status":"INVALID_ARGUMENT"}}"#, None).kind,
+            FailureKind::Refused
+        );
     }
 
     #[test]

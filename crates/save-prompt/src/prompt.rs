@@ -1,11 +1,12 @@
 //! The card: the program's icon, a bold question, a lighter second line and the three answers.
 
 use egui::{
-    Align, Align2, Area, Color32, Context, CornerRadius, Frame, Id, Key, Layout, Margin, Order, Rect, Response, Sense, Shadow, Stroke,
-    TextureId, Ui, Vec2, WidgetInfo, WidgetType,
-    text::{LayoutJob, TextFormat},
+    Align, Align2, Area, Color32, Context, CornerRadius, Frame, Id, Key, Layout, Margin, Order, Rect, Response, Sense, Shadow, Stroke, TextureId, Ui,
+    Vec2, WidgetInfo, WidgetType,
     load::SizedTexture,
-    pos2, vec2,
+    pos2,
+    text::{LayoutJob, TextFormat},
+    vec2,
 };
 use waraq_egui_kit::{
     Tokens,

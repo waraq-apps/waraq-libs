@@ -41,11 +41,16 @@ fn header(ui: &mut Ui, lang: Lang, state: &mut Demo, update: UpdateState) {
 
 fn card(ui: &mut Ui, title: &str, line: &str) {
     let t = Tokens::of(ui);
-    Frame::new().fill(t.color.panel).stroke(egui::Stroke::new(1.0, t.color.line)).corner_radius(t.corner("r-lg")).inner_margin(Margin::same(14)).show(ui, |ui| {
-        ui.set_width(ui.available_width());
-        ui.label(rich(title, 14.5, Weight::SemiBold, t.color.ink));
-        ui.label(rich(line, 12.5, Weight::Regular, t.color.mute));
-    });
+    Frame::new()
+        .fill(t.color.panel)
+        .stroke(egui::Stroke::new(1.0, t.color.line))
+        .corner_radius(t.corner("r-lg"))
+        .inner_margin(Margin::same(14))
+        .show(ui, |ui| {
+            ui.set_width(ui.available_width());
+            ui.label(rich(title, 14.5, Weight::SemiBold, t.color.ink));
+            ui.label(rich(line, 12.5, Weight::Regular, t.color.mute));
+        });
     ui.add_space(8.0);
 }
 
@@ -70,7 +75,15 @@ fn draw(ctx: &Context, ui: &mut Ui, lang: Lang, state: &mut Demo) {
             // A narrow column: the long name and e-mail are cut off with an ellipsis, the button stays in place.
             ui.scope(|ui| {
                 ui.set_max_width(330.0);
-                account_card(ui, lang, &Account { name: lang.pick("Khaled Ibrahim Abdulaziz Al-Mansour", "خالد إبراهيم عبدالعزيز المنصور"), email: "khaled.almansour.long.address@example-company.com" }, action);
+                account_card(
+                    ui,
+                    lang,
+                    &Account {
+                        name: lang.pick("Khaled Ibrahim Abdulaziz Al-Mansour", "خالد إبراهيم عبدالعزيز المنصور"),
+                        email: "khaled.almansour.long.address@example-company.com",
+                    },
+                    action,
+                );
             });
             ui.add_space(8.0);
             account_card(ui, lang, &Account { name: lang.pick("Sara", "سارة"), email: "sara@example.com" }, action);
@@ -98,7 +111,11 @@ fn draw(ctx: &Context, ui: &mut Ui, lang: Lang, state: &mut Demo) {
         "update" => {
             header(ui, lang, state, UpdateState::Checking);
             ui.add_space(16.0);
-            for (name, s) in [(lang.pick("Up to date", "محدّث"), UpdateState::None), (lang.pick("Update available", "يتوفر تحديث"), UpdateState::Available(3)), (lang.pick("Checking", "جارٍ التحقق"), UpdateState::Checking)] {
+            for (name, s) in [
+                (lang.pick("Up to date", "محدّث"), UpdateState::None),
+                (lang.pick("Update available", "يتوفر تحديث"), UpdateState::Available(3)),
+                (lang.pick("Checking", "جارٍ التحقق"), UpdateState::Checking),
+            ] {
                 ui.allocate_ui_with_layout(vec2(ui.available_width(), 36.0), lang.row_layout(Align::Center), |ui| {
                     let _ = update_icon(ui, lang, s);
                     ui.label(name);

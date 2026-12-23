@@ -105,7 +105,14 @@ pub fn build(app: &str, provider: Provider, ctx: &Context, share: Share, history
     Outgoing {
         system,
         messages,
-        summary: Summary { provider, document_chars, document_cut, selection_chars, typed_chars: typed.chars().count(), earlier_turns: history.len() },
+        summary: Summary {
+            provider,
+            document_chars,
+            document_cut,
+            selection_chars,
+            typed_chars: typed.chars().count(),
+            earlier_turns: history.len(),
+        },
     }
 }
 

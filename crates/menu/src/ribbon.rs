@@ -165,35 +165,35 @@ impl<'a, T: Clone + Eq + Hash + Send + Sync + Debug + 'static> Ribbon<'a, T> {
         let blocked = waraq_ui::runtime::overlay::window_blocked(ui.ctx());
         let ((strip, region), controls) = inspect::record(ui, id, |ui| {
             ui.add_enabled_ui(!blocked, |ui| {
-            let strip: Option<TabStripOutput<T>> = (!tabs.is_empty()).then(|| {
-                let keys: Vec<T> = tabs.iter().map(|tab| tab.key.clone()).collect();
-                let source = keyed(&keys, |key: &T| key.clone()).with_text(|key: &T| Cow::Owned(label_of(key).as_str().to_owned()));
-                let strip: TabStrip<'_, T> = TabStrip::new(strip_label).kind(TabKind::Ribbon).roles(role_of);
-                // PLAN: `TabStrip::trailing(&[StripEnd])` is rb.R3 (ribbon-w1) and is not in this tree yet; this call compiles once it lands.
-                let mut strip = strip.trailing(trailing);
-                if let Some(key) = current.clone() {
-                    strip = strip.shown(key);
-                }
-                // The look reaches the strip too: its tabs' ink and underline (`RibbonLook::tabs`).
-                waraq_ui::runtime::env::with_env(
-                    ui,
-                    |overrides| {
-                        overrides.values.set(icons);
-                    },
-                    |ui| strip.show_items(ui, &source, &mut |key: &T, _| Tab::new(label_of(key)).role(role_of(key))),
-                )
-            });
-            let region = match (&current, minimised) {
-                (Some(key), false) => Some(waraq_ui::runtime::env::with_env(
-                    ui,
-                    |overrides| {
-                        overrides.values.set(icons);
-                    },
-                    |ui| show_row(ui, id, tabs, key, (icons, &launcher), &mut body),
-                )),
-                _ => None,
-            };
-            (strip, region)
+                let strip: Option<TabStripOutput<T>> = (!tabs.is_empty()).then(|| {
+                    let keys: Vec<T> = tabs.iter().map(|tab| tab.key.clone()).collect();
+                    let source = keyed(&keys, |key: &T| key.clone()).with_text(|key: &T| Cow::Owned(label_of(key).as_str().to_owned()));
+                    let strip: TabStrip<'_, T> = TabStrip::new(strip_label).kind(TabKind::Ribbon).roles(role_of);
+                    // PLAN: `TabStrip::trailing(&[StripEnd])` is rb.R3 (ribbon-w1) and is not in this tree yet; this call compiles once it lands.
+                    let mut strip = strip.trailing(trailing);
+                    if let Some(key) = current.clone() {
+                        strip = strip.shown(key);
+                    }
+                    // The look reaches the strip too: its tabs' ink and underline (`RibbonLook::tabs`).
+                    waraq_ui::runtime::env::with_env(
+                        ui,
+                        |overrides| {
+                            overrides.values.set(icons);
+                        },
+                        |ui| strip.show_items(ui, &source, &mut |key: &T, _| Tab::new(label_of(key)).role(role_of(key))),
+                    )
+                });
+                let region = match (&current, minimised) {
+                    (Some(key), false) => Some(waraq_ui::runtime::env::with_env(
+                        ui,
+                        |overrides| {
+                            overrides.values.set(icons);
+                        },
+                        |ui| show_row(ui, id, tabs, key, (icons, &launcher), &mut body),
+                    )),
+                    _ => None,
+                };
+                (strip, region)
             })
             .inner
         });

@@ -252,7 +252,9 @@ impl<'a> CommandPalette<'a> {
     }
 
     fn show_dialog(self, ui: &mut Ui) -> PaletteOutput {
-        let CommandPalette { label, entries, index, open, state, uses, mut recents, placeholder, suggested, fallback, least_width, search_glyph, .. } = self;
+        let CommandPalette {
+            label, entries, index, open, state, uses, mut recents, placeholder, suggested, fallback, least_width, search_glyph, ..
+        } = self;
         let bound = RefCell::new(state);
         let shared = RefCell::new(None::<PaletteState>);
         let initial = RefCell::new(None::<PaletteState>);

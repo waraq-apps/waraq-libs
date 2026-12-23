@@ -336,10 +336,7 @@ pub fn print_job(pdf: &[u8], job: &Job) -> Result<String, Error> {
 pub(crate) fn print_job_at(endpoints: &[Server], pdf: &[u8], job: &Job) -> Result<String, Error> {
     let queue = match &job.printer {
         Some(name) => name.clone(),
-        None => discover(endpoints, OPERATION_CUPS_GET_DEFAULT)?
-            .into_iter()
-            .next()
-            .ok_or(Error::NoPrinter)?,
+        None => discover(endpoints, OPERATION_CUPS_GET_DEFAULT)?.into_iter().next().ok_or(Error::NoPrinter)?,
     };
     if !is_queue_name(&queue) {
         return Err(Error::Spool(format!("not a printer name: {queue}")));

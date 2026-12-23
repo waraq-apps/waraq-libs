@@ -15,17 +15,14 @@ fn setup(open: Rc<Cell<bool>>, checked: Rc<Cell<bool>>) -> Fixture {
     Fixture::new(move |ui| {
         let entries = [Entry::new(1u8, "Print"), Entry::new(2u8, "Web")];
         let mut shown = open.get();
-        Dialog::new("Document Setup")
-            .opened(Bind::bound(&mut shown))
-            .buttons([FooterButton::new("Cancel", DialogRole::Cancel)])
-            .show(ui, |ui, _| {
-                Select::new("Intent", Bind::given(1u8), &entries).show(ui);
-                // Room below, so the list does not cover the check box.
-                ui.add_space(160.0);
-                let mut now = checked.get();
-                Checkbox::new(Bind::bound(&mut now)).label("Facing Pages").show(ui);
-                checked.set(now);
-            });
+        Dialog::new("Document Setup").opened(Bind::bound(&mut shown)).buttons([FooterButton::new("Cancel", DialogRole::Cancel)]).show(ui, |ui, _| {
+            Select::new("Intent", Bind::given(1u8), &entries).show(ui);
+            // Room below, so the list does not cover the check box.
+            ui.add_space(160.0);
+            let mut now = checked.get();
+            Checkbox::new(Bind::bound(&mut now)).label("Facing Pages").show(ui);
+            checked.set(now);
+        });
         open.set(shown);
     })
 }

@@ -43,8 +43,29 @@ pub struct Options {
 }
 
 /// Units and file formats that may stay in Latin script in the Arabic UI.
-pub const DEFAULT_LATIN: &[&str] =
-    &["Waraq", "waraq", "waraqapps.com", "px", "pt", "dpi", "ppi", "MB", "KB", "GB", "ms", "fps", "Hz", "RGB", "CMYK", "PDF", "PNG", "JPG", "JPEG", "SVG", "ICC"];
+pub const DEFAULT_LATIN: &[&str] = &[
+    "Waraq",
+    "waraq",
+    "waraqapps.com",
+    "px",
+    "pt",
+    "dpi",
+    "ppi",
+    "MB",
+    "KB",
+    "GB",
+    "ms",
+    "fps",
+    "Hz",
+    "RGB",
+    "CMYK",
+    "PDF",
+    "PNG",
+    "JPG",
+    "JPEG",
+    "SVG",
+    "ICC",
+];
 
 /// A node of the screen: its role, its text and its rectangle (in points).
 #[derive(Clone, Debug)]
@@ -54,7 +75,8 @@ pub struct Item {
     pub rect: Rect,
 }
 
-const CLICKABLE: &[&str] = &["Button", "Link", "Tab", "MenuItem", "MenuItemCheckBox", "MenuItemRadio", "CheckBox", "RadioButton", "Switch", "ToggleButton"];
+const CLICKABLE: &[&str] =
+    &["Button", "Link", "Tab", "MenuItem", "MenuItemCheckBox", "MenuItemRadio", "CheckBox", "RadioButton", "Switch", "ToggleButton"];
 const SKIP_TEXT: &[&str] = &["TextInput", "MultilineTextInput", "SearchInput", "PasswordInput", "TextRun", "Window", "GenericContainer", "Unknown"];
 
 /// Every node of the rendered screen that has a rectangle.
@@ -82,7 +104,10 @@ fn short(text: &str) -> String {
 fn layout(all: &[Item], screen: Rect) -> Vec<Violation> {
     let mut out = Vec::new();
     for it in all.iter().filter(|i| i.rect.is_positive() && !matches!(i.role.as_str(), "Window" | "GenericContainer" | "Unknown")) {
-        let outside = it.rect.min.x < screen.min.x - 2.0 || it.rect.min.y < screen.min.y - 2.0 || it.rect.max.x > screen.max.x + 2.0 || it.rect.max.y > screen.max.y + 2.0;
+        let outside = it.rect.min.x < screen.min.x - 2.0
+            || it.rect.min.y < screen.min.y - 2.0
+            || it.rect.max.x > screen.max.x + 2.0
+            || it.rect.max.y > screen.max.y + 2.0;
         if outside {
             out.push(Violation { rule: "overflow", detail: format!("{} sticks out of the window ({:?})", short(&it.text), it.rect) });
         }
@@ -109,8 +134,12 @@ fn layout(all: &[Item], screen: Rect) -> Vec<Violation> {
 /// Rule 2: the hand cursor, by hovering each clickable control.
 fn hand<S>(h: &mut Harness<'_, S>, all: &[Item], region: Option<Rect>) -> Vec<Violation> {
     let mut out = Vec::new();
-    let targets: Vec<(&Item, Pos2)> =
-        all.iter().filter(|i| CLICKABLE.contains(&i.role.as_str()) && i.rect.is_positive()).filter(|i| region.is_none_or(|r| r.contains_rect(i.rect))).map(|i| (i, i.rect.center())).collect();
+    let targets: Vec<(&Item, Pos2)> = all
+        .iter()
+        .filter(|i| CLICKABLE.contains(&i.role.as_str()) && i.rect.is_positive())
+        .filter(|i| region.is_none_or(|r| r.contains_rect(i.rect)))
+        .map(|i| (i, i.rect.center()))
+        .collect();
     for (item, at) in targets {
         h.hover_at(at);
         h.step();
@@ -220,10 +249,20 @@ pub fn assert_clean<S>(h: &mut Harness<'_, S>, lang: Lang, options: &Options) {
 #[must_use]
 pub fn native_dialogs(root: &Path) -> Vec<Violation> {
     // Written in pieces so that this file does not match itself.
-    let patterns: Vec<String> = [("Message", "BoxW"), ("Message", "BoxA"), ("Message", "BoxExW"), ("Message", "BoxIndirect"), ("Message", "Box.Show"), ("rfd::", "MessageDialog"), ("native_dialog::", "MessageDialog"), ("tinyfd_", "messageBox"), ("msgbox", "::")]
-        .iter()
-        .map(|(a, b)| format!("{a}{b}"))
-        .collect();
+    let patterns: Vec<String> = [
+        ("Message", "BoxW"),
+        ("Message", "BoxA"),
+        ("Message", "BoxExW"),
+        ("Message", "BoxIndirect"),
+        ("Message", "Box.Show"),
+        ("rfd::", "MessageDialog"),
+        ("native_dialog::", "MessageDialog"),
+        ("tinyfd_", "messageBox"),
+        ("msgbox", "::"),
+    ]
+    .iter()
+    .map(|(a, b)| format!("{a}{b}"))
+    .collect();
     let mut out = Vec::new();
     let mut stack: Vec<PathBuf> = vec![root.to_path_buf()];
     while let Some(dir) = stack.pop() {

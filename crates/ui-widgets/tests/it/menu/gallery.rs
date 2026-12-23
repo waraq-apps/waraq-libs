@@ -4,9 +4,9 @@
 use egui::Rect;
 use std::cell::RefCell;
 use std::rc::Rc;
-use waraq_ui::buttons::Button;
 use waraq_i18n::Direction;
 use waraq_theme::{Contrast, Mode, Rgba, contrast_ratio};
+use waraq_ui::buttons::Button;
 use waraq_ui::contract::{Show as _, ShowContainer as _, Trigger};
 use waraq_ui::list::ThumbAspect;
 use waraq_ui::menu::{GalleryEntry, GallerySection, Menu, MenuGallery, MenuItem};
@@ -131,7 +131,10 @@ fn the_heading_and_the_more_row_read_on_a_dark_menu() {
         assert!(heading_ratio >= 4.5, "{contrast:?}: the heading reads at {heading_ratio:.2}:1 ({heading:?} on {surface:?})");
         let (more, surface) = on_surface("More Styles…");
         let more_ratio = contrast_ratio(more, surface);
-        assert!(more_ratio >= 4.5 && more_ratio >= heading_ratio, "{contrast:?}: the More row reads at {more_ratio:.2}:1, the heading at {heading_ratio:.2}:1");
+        assert!(
+            more_ratio >= 4.5 && more_ratio >= heading_ratio,
+            "{contrast:?}: the More row reads at {more_ratio:.2}:1, the heading at {heading_ratio:.2}:1"
+        );
     }
 }
 

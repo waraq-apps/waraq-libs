@@ -226,7 +226,8 @@ impl<'a> ThemeColorMenu<'a> {
                 picks.push(ColorPick::Scheme { slot: style_slot(*slot), mods });
             }
         }
-        let standard: Vec<_> = STANDARD_COLORS.iter().map(|(color, name)| (Label::from(words.standard_name(name)), MenuColor::from(*color).swatch())).collect();
+        let standard: Vec<_> =
+            STANDARD_COLORS.iter().map(|(color, name)| (Label::from(words.standard_name(name)), MenuColor::from(*color).swatch())).collect();
         let stack = Stack::new().id(cx.id.with("theme-color-menu")).gap(Gap::None).least_width(LeastWidth::Popup);
         let mut shown = stack.show(ui, |ui, _| {
             let mut eyedropper = None;

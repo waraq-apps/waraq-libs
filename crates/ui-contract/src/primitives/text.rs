@@ -294,12 +294,8 @@ pub(crate) struct TextEnv<'a> {
 
 /// Lays `run` out in the scope `env` describes with a paragraph of `direction`: the call behind `text_layout::layout`.
 pub(crate) fn layout_in(ctx: &Context, env: &crate::runtime::env::Env, run: &TextRun<'_>, direction: Direction, max_width: f32) -> TextLayout {
-    let text_env = TextEnv {
-        tokens: &env.tokens,
-        direction,
-        ink: crate::style::ink_color(&env.tokens, env.ink),
-        fonts: crate::fonts::stack_facts(ctx),
-    };
+    let text_env =
+        TextEnv { tokens: &env.tokens, direction, ink: crate::style::ink_color(&env.tokens, env.ink), fonts: crate::fonts::stack_facts(ctx) };
     run.layout(ctx, &text_env, max_width)
 }
 

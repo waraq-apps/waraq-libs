@@ -321,7 +321,11 @@ mod tests {
         let root = out.viewport_output.get(&ViewportId::ROOT).expect("the root's output");
         assert!(root.commands.contains(&ViewportCommand::CancelClose), "the close is cancelled so the prompt can ask");
         assert!(root.commands.contains(&ViewportCommand::Focus), "the window comes forward for the prompt");
-        assert_eq!(root.repaint_delay, std::time::Duration::ZERO, "a repaint is forced: a title bar click sends no pointer event, so the prompt would wait for the next click");
+        assert_eq!(
+            root.repaint_delay,
+            std::time::Duration::ZERO,
+            "a repaint is forced: a title bar click sends no pointer event, so the prompt would wait for the next click"
+        );
     }
 
     #[test]

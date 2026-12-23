@@ -7,8 +7,8 @@
 use std::sync::Arc;
 
 use egui::{
-    Align, Button, Color32, CornerRadius, Frame, Id, Key, Layout, Margin, Modifiers, Rect, RichText, ScrollArea, Sense, Shape, Stroke, TextEdit, Ui, pos2,
-    vec2,
+    Align, Button, Color32, CornerRadius, Frame, Id, Key, Layout, Margin, Modifiers, Rect, RichText, ScrollArea, Sense, Shape, Stroke, TextEdit, Ui,
+    pos2, vec2,
 };
 
 use crate::chat::{self, Share, Summary};
@@ -206,7 +206,12 @@ pub fn glyph(ui: &Ui, rect: Rect, color: Color32, provider: Provider) {
         Provider::ChatGpt => {
             let (w, h) = (rect.width(), rect.height());
             for min in [rect.min, pos2(rect.min.x + w * 0.3, rect.min.y + h * 0.3)] {
-                painter.rect_stroke(Rect::from_min_size(min, vec2(w * 0.7, h * 0.6)), CornerRadius::same((h * 0.2) as u8), Stroke::new(h * 0.1, color), egui::StrokeKind::Middle);
+                painter.rect_stroke(
+                    Rect::from_min_size(min, vec2(w * 0.7, h * 0.6)),
+                    CornerRadius::same((h * 0.2) as u8),
+                    Stroke::new(h * 0.1, color),
+                    egui::StrokeKind::Middle,
+                );
             }
         }
         Provider::Gemini => {
@@ -232,7 +237,12 @@ fn apply_skin(ui: &mut Ui, look: &Look) {
     v.widgets.noninteractive.bg_fill = s.bg;
     v.widgets.noninteractive.fg_stroke = Stroke::new(1.0, s.ink);
     v.widgets.noninteractive.bg_stroke = Stroke::new(1.0, s.line);
-    for (w, fill) in [(&mut v.widgets.inactive, s.card), (&mut v.widgets.hovered, mix(s.card, s.accent, 0.12)), (&mut v.widgets.active, s.bubble), (&mut v.widgets.open, s.bubble)] {
+    for (w, fill) in [
+        (&mut v.widgets.inactive, s.card),
+        (&mut v.widgets.hovered, mix(s.card, s.accent, 0.12)),
+        (&mut v.widgets.active, s.bubble),
+        (&mut v.widgets.open, s.bubble),
+    ] {
         w.bg_fill = fill;
         w.weak_bg_fill = fill;
         w.fg_stroke = Stroke::new(1.0, s.ink);
@@ -371,9 +381,18 @@ fn setting_model(p: Provider) -> String {
 fn known_models(p: Provider) -> &'static [(&'static str, &'static str)] {
     // Checked against each provider's model pages on 23 Dec 2026; the provider's own list replaces these once a key works.
     match p {
-        Provider::Claude => &[("claude-fable-5-2", "Claude Fable 5.2"), ("claude-opus-5-6", "Claude Opus 5.6"), ("claude-sonnet-5-6", "Claude Sonnet 5.6"), ("claude-haiku-5-5", "Claude Haiku 5.5")],
-        Provider::ChatGpt => &[("gpt-6.3-astra", "GPT-6.3 Astra"), ("gpt-6.2-sol", "GPT-6.2 Sol"), ("gpt-6.1-terra", "GPT-6.1 Terra"), ("gpt-6-luna", "GPT-6 Luna")],
-        Provider::Gemini => &[("gemini-4-carbon", "Gemini 4 Carbon"), ("gemini-4-neon", "Gemini 4 Neon"), ("gemini-3.5-flash-lite", "Gemini 3.5 Flash-Lite")],
+        Provider::Claude => &[
+            ("claude-fable-5-2", "Claude Fable 5.2"),
+            ("claude-opus-5-6", "Claude Opus 5.6"),
+            ("claude-sonnet-5-6", "Claude Sonnet 5.6"),
+            ("claude-haiku-5-5", "Claude Haiku 5.5"),
+        ],
+        Provider::ChatGpt => {
+            &[("gpt-6.3-astra", "GPT-6.3 Astra"), ("gpt-6.2-sol", "GPT-6.2 Sol"), ("gpt-6.1-terra", "GPT-6.1 Terra"), ("gpt-6-luna", "GPT-6 Luna")]
+        }
+        Provider::Gemini => {
+            &[("gemini-4-carbon", "Gemini 4 Carbon"), ("gemini-4-neon", "Gemini 4 Neon"), ("gemini-3.5-flash-lite", "Gemini 3.5 Flash-Lite")]
+        }
     }
 }
 
@@ -539,7 +558,15 @@ impl Panel {
         chat.live.clear();
         chat.truncated = false;
         chat.last_sent = Some(out.summary);
-        chat.job = Some(Job::spawn(self.transport.clone(), self.provider, Route::direct(self.provider, key), model, out.system, out.messages, Self::wake(ctx)));
+        chat.job = Some(Job::spawn(
+            self.transport.clone(),
+            self.provider,
+            Route::direct(self.provider, key),
+            model,
+            out.system,
+            out.messages,
+            Self::wake(ctx),
+        ));
     }
 
     /// Draws the panel. `focus` puts the cursor in the box when the panel opens.
@@ -576,7 +603,14 @@ impl Panel {
         // The advanced mode (web build): the way back to the provider's own chat sits in the header.
         #[cfg(feature = "web")]
         {
-            if self.api && ui.add(Button::new(RichText::new(look.t("→ المحادثة على موقع المزوّد", "← The provider's own chat")).color(look.skin.accent)).frame(false)).clicked() {
+            if self.api
+                && ui
+                    .add(
+                        Button::new(RichText::new(look.t("→ المحادثة على موقع المزوّد", "← The provider's own chat")).color(look.skin.accent))
+                            .frame(false),
+                    )
+                    .clicked()
+            {
                 self.api = false;
             }
         }
@@ -597,13 +631,14 @@ impl Panel {
             let mut chosen = None;
             ui.allocate_ui_with_layout(vec2(ui.available_width(), 24.0), look.row(), |ui| {
                 model_label(ui, look);
-                let combo = egui::ComboBox::from_id_salt(("waraq_ai_model", self.provider.id())).selected_text(name.clone()).width(210.0).show_ui(ui, |ui| {
-                    for (n, m) in self.models[i].list.iter().enumerate() {
-                        if ui.selectable_label(self.models[i].selected == Some(n), &m.name).clicked() {
-                            chosen = Some(n);
+                let combo =
+                    egui::ComboBox::from_id_salt(("waraq_ai_model", self.provider.id())).selected_text(name.clone()).width(210.0).show_ui(ui, |ui| {
+                        for (n, m) in self.models[i].list.iter().enumerate() {
+                            if ui.selectable_label(self.models[i].selected == Some(n), &m.name).clicked() {
+                                chosen = Some(n);
+                            }
                         }
-                    }
-                });
+                    });
                 name_picker(&combo.response, look, &name);
             });
             if let Some(n) = chosen {
@@ -640,7 +675,10 @@ impl Panel {
     fn locked(&mut self, ui: &mut Ui, look: &Look) {
         card(ui, look, |ui| {
             ui.label(RichText::new(look.t("المساعدات الذكية إضافة مدفوعة", "The AI assistants are a paid add-on")).strong().color(look.skin.ink));
-            ui.label(RichText::new(look.t("فعّلها من موقع ورق ثم أعد فتح التطبيق.", "Add it from the Waraq site, then reopen the app.")).color(look.skin.mute));
+            ui.label(
+                RichText::new(look.t("فعّلها من موقع ورق ثم أعد فتح التطبيق.", "Add it from the Waraq site, then reopen the app."))
+                    .color(look.skin.mute),
+            );
             if ui.add(Button::new(look.t("افتح waraqapps.com", "Open waraqapps.com"))).clicked() {
                 ui.ctx().open_url(egui::OpenUrl::new_tab("https://waraqapps.com"));
             }
@@ -650,7 +688,11 @@ impl Panel {
     fn key_form(&mut self, ui: &mut Ui, look: &Look, host: &mut dyn Host) {
         let p = self.provider;
         card(ui, look, |ui| {
-            ui.label(RichText::new(look.t(&format!("أدخل مفتاح {} الخاص بك", p.name()), &format!("Enter your own {} API key", p.name()))).strong().color(look.skin.ink));
+            ui.label(
+                RichText::new(look.t(&format!("أدخل مفتاح {} الخاص بك", p.name()), &format!("Enter your own {} API key", p.name())))
+                    .strong()
+                    .color(look.skin.ink),
+            );
             ui.label(
                 RichText::new(look.t(
                     "يُحفظ المفتاح في مدير بيانات اعتماد ويندوز فقط، ولا يُكتب في أي ملف.",
@@ -674,7 +716,10 @@ impl Panel {
             ui.add_space(6.0);
             ui.allocate_ui_with_layout(vec2(ui.available_width(), 28.0), look.row(), |ui| {
                 ui.spacing_mut().button_padding = vec2(14.0, 5.0);
-                if (ui.add(Button::new(RichText::new(look.t("حفظ المفتاح", "Save key")).color(look.skin.send_ink)).fill(look.skin.send)).clicked() || enter) && !self.key_input.trim().is_empty() {
+                if (ui.add(Button::new(RichText::new(look.t("حفظ المفتاح", "Save key")).color(look.skin.send_ink)).fill(look.skin.send)).clicked()
+                    || enter)
+                    && !self.key_input.trim().is_empty()
+                {
                     match ApiKey::new(&self.key_input) {
                         Some(k) => match self.store.save(p, &k) {
                             Ok(()) => {
@@ -685,12 +730,20 @@ impl Panel {
                             }
                             Err(_) => self.key_error = Some(look.t("تعذّر حفظ المفتاح في ويندوز.", "Windows could not store the key.").to_string()),
                         },
-                        None => self.key_error = Some(look.t("المفتاح غير صالح: نص بلا مسافات.", "That is not a valid key: plain text, no spaces.").to_string()),
+                        None => {
+                            self.key_error =
+                                Some(look.t("المفتاح غير صالح: نص بلا مسافات.", "That is not a valid key: plain text, no spaces.").to_string())
+                        }
                     }
                 }
             });
             ui.add_space(6.0);
-            if ui.add(Button::new(RichText::new(look.t("أين أجد المفتاح؟", "Where do I find a key?")).color(look.skin.accent).underline()).frame(false)).clicked() {
+            if ui
+                .add(
+                    Button::new(RichText::new(look.t("أين أجد المفتاح؟", "Where do I find a key?")).color(look.skin.accent).underline()).frame(false),
+                )
+                .clicked()
+            {
                 ui.ctx().open_url(egui::OpenUrl::new_tab(p.key_page()));
             }
             if let Some(e) = &self.key_error {
@@ -703,15 +756,25 @@ impl Panel {
         let p = self.provider;
         let ctx = host.context();
         card(ui, look, |ui| {
-            ui.label(RichText::new(look.t(&format!("ما الذي سيُرسل إلى {}؟", p.company()), &format!("What will be sent to {}?", p.company()))).strong().color(look.skin.ink));
+            ui.label(
+                RichText::new(look.t(&format!("ما الذي سيُرسل إلى {}؟", p.company()), &format!("What will be sent to {}?", p.company())))
+                    .strong()
+                    .color(look.skin.ink),
+            );
             ui.label(RichText::new(look.t("• ما تكتبه في المحادثة", "• What you type in the chat")).color(look.skin.ink));
             ui.checkbox(
                 &mut self.share.document,
-                look.t(&format!("المستند المفتوح ({} حرفًا)", ctx.document.chars().count()), &format!("The open document ({} characters)", ctx.document.chars().count())),
+                look.t(
+                    &format!("المستند المفتوح ({} حرفًا)", ctx.document.chars().count()),
+                    &format!("The open document ({} characters)", ctx.document.chars().count()),
+                ),
             );
             ui.checkbox(
                 &mut self.share.selection,
-                look.t(&format!("النص المحدد ({} حرفًا)", ctx.selection.chars().count()), &format!("The selected text ({} characters)", ctx.selection.chars().count())),
+                look.t(
+                    &format!("النص المحدد ({} حرفًا)", ctx.selection.chars().count()),
+                    &format!("The selected text ({} characters)", ctx.selection.chars().count()),
+                ),
             );
             ui.label(
                 RichText::new(look.t(
@@ -734,45 +797,54 @@ impl Panel {
         let height = (ui.available_height() - self.tail).max(0.0);
         let has_selection = !host.context().selection.is_empty();
         let mut apply: Option<(Apply, String)> = None;
-        ScrollArea::vertical().id_salt(("waraq_ai_chat", self.provider.id())).max_height(height).auto_shrink([false, false]).stick_to_bottom(true).show(ui, |ui| {
-            ui.with_layout(look.column(), |ui| {
-                if self.chats[i].turns.is_empty() && !busy {
-                    greeting(ui, look);
-                }
-                let last = self.chats[i].turns.len().saturating_sub(1);
-                for (n, m) in self.chats[i].turns.iter().enumerate() {
-                    match m.role {
-                        Role::User => bubble(ui, look, &m.text),
-                        Role::Assistant => {
-                            reply(ui, look, &m.text);
-                            if n == last
-                                && !busy
-                                && let Some(a) = actions(ui, look, has_selection)
-                            {
-                                apply = Some((a, m.text.clone()));
+        ScrollArea::vertical()
+            .id_salt(("waraq_ai_chat", self.provider.id()))
+            .max_height(height)
+            .auto_shrink([false, false])
+            .stick_to_bottom(true)
+            .show(ui, |ui| {
+                ui.with_layout(look.column(), |ui| {
+                    if self.chats[i].turns.is_empty() && !busy {
+                        greeting(ui, look);
+                    }
+                    let last = self.chats[i].turns.len().saturating_sub(1);
+                    for (n, m) in self.chats[i].turns.iter().enumerate() {
+                        match m.role {
+                            Role::User => bubble(ui, look, &m.text),
+                            Role::Assistant => {
+                                reply(ui, look, &m.text);
+                                if n == last
+                                    && !busy
+                                    && let Some(a) = actions(ui, look, has_selection)
+                                {
+                                    apply = Some((a, m.text.clone()));
+                                }
                             }
                         }
+                        ui.add_space(6.0);
                     }
-                    ui.add_space(6.0);
-                }
-                if busy {
-                    if self.chats[i].live.is_empty() {
-                        ui.label(RichText::new(look.t("…", "…")).color(look.skin.mute));
-                    } else {
-                        reply(ui, look, &self.chats[i].live);
+                    if busy {
+                        if self.chats[i].live.is_empty() {
+                            ui.label(RichText::new(look.t("…", "…")).color(look.skin.mute));
+                        } else {
+                            reply(ui, look, &self.chats[i].live);
+                        }
                     }
-                }
-                if self.chats[i].truncated {
-                    ui.label(RichText::new(look.t("توقف الرد عند حدّ الطول.", "The reply stopped at its length limit.")).size(12.0).color(look.skin.mute));
-                }
-                if let Some(f) = &self.chats[i].error {
-                    ui.label(RichText::new(failure_text(look, f)).color(Color32::from_rgb(0xc0, 0x39, 0x2b)));
-                    if f.kind == FailureKind::Key && ui.add(Button::new(look.t("غيّر المفتاح", "Change key")).frame(false)).clicked() {
-                        let _ = self.store.delete(self.provider);
+                    if self.chats[i].truncated {
+                        ui.label(
+                            RichText::new(look.t("توقف الرد عند حدّ الطول.", "The reply stopped at its length limit."))
+                                .size(12.0)
+                                .color(look.skin.mute),
+                        );
                     }
-                }
+                    if let Some(f) = &self.chats[i].error {
+                        ui.label(RichText::new(failure_text(look, f)).color(Color32::from_rgb(0xc0, 0x39, 0x2b)));
+                        if f.kind == FailureKind::Key && ui.add(Button::new(look.t("غيّر المفتاح", "Change key")).frame(false)).clicked() {
+                            let _ = self.store.delete(self.provider);
+                        }
+                    }
+                });
             });
-        });
         if let Some((Apply::Copy, text)) = &apply {
             host.copy(&plain(text));
             self.toast = Some(look.t("نُسخ.", "Copied.").to_string());
@@ -812,7 +884,8 @@ impl Panel {
             }
             ScrollArea::vertical().id_salt("waraq_ai_preview").max_height(room).show(ui, |ui| {
                 // The person can put the text right before it goes into the document.
-                let edit = TextEdit::multiline(&mut p.text).desired_width(f32::INFINITY).desired_rows(3).text_color(look.skin.ink).align(look.align());
+                let edit =
+                    TextEdit::multiline(&mut p.text).desired_width(f32::INFINITY).desired_rows(3).text_color(look.skin.ink).align(look.align());
                 let name = look.t("النص الذي سيدخل المستند", "Text that will go into the document");
                 let response = ui.add(edit);
                 response.widget_info(|| egui::WidgetInfo::labeled(egui::Role::TextInput, true, name));
@@ -837,7 +910,11 @@ impl Panel {
                         Apply::Replace => host.replace_selection(&p.text),
                         Apply::Copy => true,
                     };
-                    self.toast = Some(if done { look.t("تمّ.", "Done.").to_string() } else { look.t("لا يوجد نص محدد.", "Nothing is selected.").to_string() });
+                    self.toast = Some(if done {
+                        look.t("تمّ.", "Done.").to_string()
+                    } else {
+                        look.t("لا يوجد نص محدد.", "Nothing is selected.").to_string()
+                    });
                 }
             }
             Some(false) => self.pending = None,
@@ -880,7 +957,11 @@ impl Panel {
         };
         ui.horizontal_wrapped(|ui| {
             ui.label(RichText::new(line).size(11.0).color(look.skin.mute));
-            if (doc + sel > 0) && ui.add(Button::new(RichText::new(look.t("إيقاف المشاركة", "Stop sharing")).size(11.0).color(look.skin.accent)).frame(false)).clicked() {
+            if (doc + sel > 0)
+                && ui
+                    .add(Button::new(RichText::new(look.t("إيقاف المشاركة", "Stop sharing")).size(11.0).color(look.skin.accent)).frame(false))
+                    .clicked()
+            {
                 self.share = Share { document: false, selection: false };
             }
         });
@@ -888,51 +969,54 @@ impl Panel {
         #[allow(deprecated)]
         let id = Id::new(("waraq_ai_input", self.provider.id()));
         let mut send_now = false;
-        Frame::NONE.fill(look.skin.input).stroke(Stroke::new(1.0, look.skin.line)).corner_radius(14).inner_margin(Margin::symmetric(10, 6)).show(ui, |ui| {
-            ui.allocate_ui_with_layout(vec2(ui.available_width(), 44.0), look.end(), |ui| {
-                let (rect, response) = ui.allocate_exact_size(vec2(30.0, 30.0), Sense::click());
-                ui.painter().circle_filled(rect.center(), 15.0, look.skin.send);
-                let ink = look.skin.send_ink;
-                if busy {
-                    ui.painter().rect_filled(Rect::from_center_size(rect.center(), vec2(10.0, 10.0)), CornerRadius::same(2), ink);
-                } else {
-                    let c = rect.center();
-                    ui.painter().line_segment([pos2(c.x, c.y + 7.0), pos2(c.x, c.y - 7.0)], Stroke::new(2.0, ink));
-                    ui.painter().line_segment([pos2(c.x - 5.0, c.y - 2.0), pos2(c.x, c.y - 7.0)], Stroke::new(2.0, ink));
-                    ui.painter().line_segment([pos2(c.x + 5.0, c.y - 2.0), pos2(c.x, c.y - 7.0)], Stroke::new(2.0, ink));
-                }
-                if response.clicked() {
+        Frame::NONE.fill(look.skin.input).stroke(Stroke::new(1.0, look.skin.line)).corner_radius(14).inner_margin(Margin::symmetric(10, 6)).show(
+            ui,
+            |ui| {
+                ui.allocate_ui_with_layout(vec2(ui.available_width(), 44.0), look.end(), |ui| {
+                    let (rect, response) = ui.allocate_exact_size(vec2(30.0, 30.0), Sense::click());
+                    ui.painter().circle_filled(rect.center(), 15.0, look.skin.send);
+                    let ink = look.skin.send_ink;
                     if busy {
-                        if let Some(j) = &self.chats[i].job {
-                            j.cancel();
-                        }
-                        self.chats[i].job = None;
-                        let live = std::mem::take(&mut self.chats[i].live);
-                        if !live.trim().is_empty() {
-                            self.chats[i].turns.push(Message::assistant(&live));
-                        }
+                        ui.painter().rect_filled(Rect::from_center_size(rect.center(), vec2(10.0, 10.0)), CornerRadius::same(2), ink);
                     } else {
+                        let c = rect.center();
+                        ui.painter().line_segment([pos2(c.x, c.y + 7.0), pos2(c.x, c.y - 7.0)], Stroke::new(2.0, ink));
+                        ui.painter().line_segment([pos2(c.x - 5.0, c.y - 2.0), pos2(c.x, c.y - 7.0)], Stroke::new(2.0, ink));
+                        ui.painter().line_segment([pos2(c.x + 5.0, c.y - 2.0), pos2(c.x, c.y - 7.0)], Stroke::new(2.0, ink));
+                    }
+                    if response.clicked() {
+                        if busy {
+                            if let Some(j) = &self.chats[i].job {
+                                j.cancel();
+                            }
+                            self.chats[i].job = None;
+                            let live = std::mem::take(&mut self.chats[i].live);
+                            if !live.trim().is_empty() {
+                                self.chats[i].turns.push(Message::assistant(&live));
+                            }
+                        } else {
+                            send_now = true;
+                        }
+                    }
+                    let hint = placeholder(look);
+                    let edit = TextEdit::multiline(&mut self.chats[i].input)
+                        .id(id)
+                        .desired_rows(2)
+                        .hint_text(RichText::new(hint).color(look.skin.mute))
+                        .frame(Frame::NONE)
+                        .align(look.align())
+                        .desired_width(f32::INFINITY);
+                    // Enter sends, Shift+Enter makes a new line.
+                    if ui.memory(|m| m.has_focus(id)) && ui.input_mut(|inp| inp.consume_key(Modifiers::NONE, Key::Enter)) {
                         send_now = true;
                     }
-                }
-                let hint = placeholder(look);
-                let edit = TextEdit::multiline(&mut self.chats[i].input)
-                    .id(id)
-                    .desired_rows(2)
-                    .hint_text(RichText::new(hint).color(look.skin.mute))
-                    .frame(Frame::NONE)
-                    .align(look.align())
-                    .desired_width(f32::INFINITY);
-                // Enter sends, Shift+Enter makes a new line.
-                if ui.memory(|m| m.has_focus(id)) && ui.input_mut(|inp| inp.consume_key(Modifiers::NONE, Key::Enter)) {
-                    send_now = true;
-                }
-                let typed = ui.add(edit);
-                if focus {
-                    typed.request_focus();
-                }
-            });
-        });
+                    let typed = ui.add(edit);
+                    if focus {
+                        typed.request_focus();
+                    }
+                });
+            },
+        );
         if send_now && !busy {
             self.send(&ui.ctx().clone(), host, key);
         }
@@ -999,7 +1083,10 @@ fn actions(ui: &mut Ui, look: &Look, has_selection: bool) -> Option<Apply> {
         (look.t("استبدال المحدد", "Replace selection"), Some(Apply::Replace)),
         (look.t("نسخ", "Copy"), Some(Apply::Copy)),
     ] {
-        let b = Button::new(RichText::new(label).color(look.skin.ink)).fill(look.skin.card).stroke(Stroke::new(1.0, look.skin.line)).min_size(vec2(ui.available_width().min(260.0), 28.0));
+        let b = Button::new(RichText::new(label).color(look.skin.ink))
+            .fill(look.skin.card)
+            .stroke(Stroke::new(1.0, look.skin.line))
+            .min_size(vec2(ui.available_width().min(260.0), 28.0));
         if ui.add_enabled(has_selection || kind != Some(Apply::Replace), b).clicked() {
             out = kind;
         }
@@ -1047,13 +1134,20 @@ impl Panel {
                 // One main button; while the offer card is up it does what the two clipboard buttons do, so they go.
                 let offered = self.clip.offer.is_some();
                 ui.horizontal_wrapped(|ui| {
-                    let main = Button::new(RichText::new(look.t("نسخ المحدد للمحادثة", "Copy selection for the chat")).strong().color(look.skin.send_ink)).fill(look.skin.send);
+                    let main =
+                        Button::new(RichText::new(look.t("نسخ المحدد للمحادثة", "Copy selection for the chat")).strong().color(look.skin.send_ink))
+                            .fill(look.skin.send);
                     if ui.add(main).clicked() {
                         act = Some(WebAct::Send);
                     }
                     if !offered {
-                        for (label, a) in [(look.t("إدراج من الحافظة", "Insert from clipboard"), WebAct::Insert), (look.t("استبدال المحدد من الحافظة", "Replace selection from clipboard"), WebAct::Replace)] {
-                            let b = Button::new(RichText::new(label).size(12.0).color(look.skin.ink)).fill(look.skin.card).stroke(Stroke::new(1.0, look.skin.line));
+                        for (label, a) in [
+                            (look.t("إدراج من الحافظة", "Insert from clipboard"), WebAct::Insert),
+                            (look.t("استبدال المحدد من الحافظة", "Replace selection from clipboard"), WebAct::Replace),
+                        ] {
+                            let b = Button::new(RichText::new(label).size(12.0).color(look.skin.ink))
+                                .fill(look.skin.card)
+                                .stroke(Stroke::new(1.0, look.skin.line));
                             if ui.add(b).clicked() {
                                 act = Some(a);
                             }
@@ -1061,7 +1155,8 @@ impl Panel {
                     }
                 });
                 ui.horizontal(|ui| {
-                    for (label, a) in [(look.t("فتح في المتصفح", "Open in browser"), WebAct::Browser), (look.t("مفتاح API", "API key"), WebAct::Api)] {
+                    for (label, a) in [(look.t("فتح في المتصفح", "Open in browser"), WebAct::Browser), (look.t("مفتاح API", "API key"), WebAct::Api)]
+                    {
                         if ui.add(Button::new(RichText::new(label).size(11.5).color(look.skin.mute)).frame(false)).clicked() {
                             act = Some(a);
                         }
@@ -1069,7 +1164,11 @@ impl Panel {
                 });
                 if self.hint {
                     // The next step, in normal-size text.
-                    ui.label(RichText::new(look.t("اضغط في مربع المحادثة، ثم Ctrl+V ثم Enter", "Click the chat box, press Ctrl+V, then Enter")).strong().color(look.skin.ink));
+                    ui.label(
+                        RichText::new(look.t("اضغط في مربع المحادثة، ثم Ctrl+V ثم Enter", "Click the chat box, press Ctrl+V, then Enter"))
+                            .strong()
+                            .color(look.skin.ink),
+                    );
                 }
             });
         });
@@ -1095,8 +1194,15 @@ impl Panel {
                 let replace = matches!(act, Some(WebAct::Replace));
                 let old = if replace { host.context().selection } else { String::new() };
                 match host.clipboard().map(|t| plain(&t)).filter(|t| !t.trim().is_empty()) {
-                    None => self.toast = Some(look.t("الحافظة فارغة. انسخ الرد من المحادثة أولًا.", "The clipboard is empty. Copy the reply from the chat first.").to_string()),
-                    Some(_) if replace && old.is_empty() => self.toast = Some(look.t("حدّد نصًا في المستند أولًا.", "Select some text in the document first.").to_string()),
+                    None => {
+                        self.toast = Some(
+                            look.t("الحافظة فارغة. انسخ الرد من المحادثة أولًا.", "The clipboard is empty. Copy the reply from the chat first.")
+                                .to_string(),
+                        )
+                    }
+                    Some(_) if replace && old.is_empty() => {
+                        self.toast = Some(look.t("حدّد نصًا في المستند أولًا.", "Select some text in the document first.").to_string())
+                    }
                     Some(text) => self.pending = Some(Pending { apply: if replace { Apply::Replace } else { Apply::Insert }, text, old }),
                 }
             }
@@ -1123,7 +1229,13 @@ impl Panel {
             None => Err(String::new()),
         };
         if shown.is_err() {
-            ui.painter().text(free.center(), egui::Align2::CENTER_CENTER, look.t("تعذّر عرض الصفحة هنا. استخدم «فتح في المتصفح».", "The page can't be shown here. Use “Open in browser”."), egui::FontId::proportional(14.0), look.skin.ink);
+            ui.painter().text(
+                free.center(),
+                egui::Align2::CENTER_CENTER,
+                look.t("تعذّر عرض الصفحة هنا. استخدم «فتح في المتصفح».", "The page can't be shown here. Use “Open in browser”."),
+                egui::FontId::proportional(14.0),
+                look.skin.ink,
+            );
         }
         events
     }
@@ -1204,7 +1316,14 @@ impl Panel {
         let n = text.split_whitespace().count();
         let mut choice = None;
         card(ui, look, |ui| {
-            ui.label(RichText::new(look.t(&format!("نسخت نصًا ({n} كلمة). ماذا نفعل به؟"), &format!("You copied some text ({n} words). What would you like to do with it?"))).strong().color(look.skin.ink));
+            ui.label(
+                RichText::new(look.t(
+                    &format!("نسخت نصًا ({n} كلمة). ماذا نفعل به؟"),
+                    &format!("You copied some text ({n} words). What would you like to do with it?"),
+                ))
+                .strong()
+                .color(look.skin.ink),
+            );
             let peek = if self.clip.peek { look.t("إخفاء", "Hide") } else { look.t("معاينة", "Preview") };
             if ui.add(Button::new(RichText::new(peek).size(12.0).color(look.skin.accent).underline()).frame(false)).clicked() {
                 self.clip.peek = !self.clip.peek;
@@ -1213,10 +1332,25 @@ impl Panel {
                 ui.label(RichText::new(clip(&text, 110)).size(12.0).color(look.skin.mute));
             }
             ui.horizontal_wrapped(|ui| {
-                if ui.add(Button::new(RichText::new(look.t("استبدال المحدد بالرد", "Replace selection with reply")).size(12.0).color(look.skin.send_ink)).fill(look.skin.send)).clicked() {
+                if ui
+                    .add(
+                        Button::new(
+                            RichText::new(look.t("استبدال المحدد بالرد", "Replace selection with reply")).size(12.0).color(look.skin.send_ink),
+                        )
+                        .fill(look.skin.send),
+                    )
+                    .clicked()
+                {
                     choice = Some(Apply::Replace);
                 }
-                if ui.add(Button::new(RichText::new(look.t("إدراج بعد المحدد", "Insert after selection")).size(12.0).color(look.skin.ink)).fill(look.skin.card).stroke(Stroke::new(1.0, look.skin.line))).clicked() {
+                if ui
+                    .add(
+                        Button::new(RichText::new(look.t("إدراج بعد المحدد", "Insert after selection")).size(12.0).color(look.skin.ink))
+                            .fill(look.skin.card)
+                            .stroke(Stroke::new(1.0, look.skin.line)),
+                    )
+                    .clicked()
+                {
                     choice = Some(Apply::Insert);
                 }
                 if ui.add(Button::new(RichText::new(look.t("تجاهل", "Dismiss")).size(12.0).color(look.skin.ink))).clicked() {
@@ -1281,7 +1415,12 @@ mod tests {
 
     struct NoNet;
     impl crate::transport::Transport for NoNet {
-        fn send(&self, _: &crate::provider::HttpRequest, _: &mut dyn FnMut(crate::transport::Head), _: &mut dyn FnMut(&[u8]) -> bool) -> Result<(), crate::transport::NetError> {
+        fn send(
+            &self,
+            _: &crate::provider::HttpRequest,
+            _: &mut dyn FnMut(crate::transport::Head),
+            _: &mut dyn FnMut(&[u8]) -> bool,
+        ) -> Result<(), crate::transport::NetError> {
             Err(crate::transport::NetError("no network in tests".into()))
         }
     }

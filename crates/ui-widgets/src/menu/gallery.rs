@@ -105,7 +105,17 @@ impl ItemSource<usize> for Positions {}
 impl<'a> MenuGallery<'a> {
     /// A gallery named `label`, four square thumbnails a row.
     pub fn new(label: impl Into<Label>, sections: &'a [GallerySection<'a>]) -> Self {
-        MenuGallery { label: label.into(), sections, columns: 4, aspect: ThumbAspect::SQUARE, more: None, more_icon: None, current: None, side: PICTURE_SIDE, captions_as_tooltips: false }
+        MenuGallery {
+            label: label.into(),
+            sections,
+            columns: 4,
+            aspect: ThumbAspect::SQUARE,
+            more: None,
+            more_icon: None,
+            current: None,
+            side: PICTURE_SIDE,
+            captions_as_tooltips: false,
+        }
     }
 
     /// Thumbnails in a row, at least 1.
@@ -205,16 +215,17 @@ impl<'a> MenuGallery<'a> {
             let shown = ui.push_id(section, |ui| {
                 // A wider menu (a longer heading or row) must not spread the tiles: the grid is as wide as its columns of
                 // tiles, and sits at the start of the menu, the reading side.
-                at_start(ui, cards, rtl, |ui| grid.show_items(ui, &Positions(part.entries.len()), &mut |key, _| match part.entries.get(*key) {
-                    Some(entry) => {
-                        let paint = entry.paint;
-                        let picture =
-                            Picture::painter(Label::default(), aspect, move |cx: &ContentPainterCx<'_>, rect: Rect| paint(cx, rect));
-                        let tile = Tile::new(entry.label.clone()).picture(aspect, picture);
-                        if tips { tile.tooltip(TooltipSpec::new(entry.label.clone()).at(TooltipAt::Beside)) } else { tile }
-                    }
-                    None => Tile::new(Label::default()),
-                }))
+                at_start(ui, cards, rtl, |ui| {
+                    grid.show_items(ui, &Positions(part.entries.len()), &mut |key, _| match part.entries.get(*key) {
+                        Some(entry) => {
+                            let paint = entry.paint;
+                            let picture = Picture::painter(Label::default(), aspect, move |cx: &ContentPainterCx<'_>, rect: Rect| paint(cx, rect));
+                            let tile = Tile::new(entry.label.clone()).picture(aspect, picture);
+                            if tips { tile.tooltip(TooltipSpec::new(entry.label.clone()).at(TooltipAt::Beside)) } else { tile }
+                        }
+                        None => Tile::new(Label::default()),
+                    })
+                })
             });
             for event in shown.inner.response.events {
                 if let CollectionEvent::Activate(key) = event {

@@ -25,8 +25,12 @@ pub fn outgoing(app: &str, arabic: bool, ctx: &Context) -> (String, usize) {
     let lead = match (arabic, what) {
         (true, "selection") => format!("حسّن صياغة هذا النص المحدد من {app} مع إبقاء المعنى واللغة. أجب بالنص المعدَّل فقط، دون شرح ودون مقدمة:"),
         (true, _) => format!("حسّن صياغة نص هذا المستند المفتوح في {app} مع إبقاء المعنى واللغة. أجب بالنص المعدَّل فقط، دون شرح ودون مقدمة:"),
-        (false, "selection") => format!("Improve the wording of this selection from {app}, keeping its meaning and language. Reply with the revised text only, no explanation and no introduction:"),
-        (false, _) => format!("Improve the wording of this document open in {app}, keeping its meaning and language. Reply with the revised text only, no explanation and no introduction:"),
+        (false, "selection") => format!(
+            "Improve the wording of this selection from {app}, keeping its meaning and language. Reply with the revised text only, no explanation and no introduction:"
+        ),
+        (false, _) => format!(
+            "Improve the wording of this document open in {app}, keeping its meaning and language. Reply with the revised text only, no explanation and no introduction:"
+        ),
     };
     let n = body.chars().count();
     (format!("{lead}\n\n{body}"), n)
@@ -134,8 +138,21 @@ mod tests {
     /// The page is never read or scripted: no script call, no init script, no cookie access in this crate's source.
     #[test]
     fn the_pages_are_never_scripted_and_no_cookie_is_read() {
-        let banned = [["evaluate", "_script"].concat(), ["with_initialization", "_script"].concat(), ["add_init", "ialization_script"].concat(), ["cook", "ies"].concat(), ["with_ipc", "_handler"].concat(), ["with_navigation", "_handler"].concat()];
-        for (name, text) in [("web", include_str!("web.rs").split("#[cfg(test)]").next().unwrap_or("")), ("ui", include_str!("ui.rs")), ("provider", include_str!("provider.rs")), ("transport", include_str!("transport.rs")), ("chat", include_str!("chat.rs"))] {
+        let banned = [
+            ["evaluate", "_script"].concat(),
+            ["with_initialization", "_script"].concat(),
+            ["add_init", "ialization_script"].concat(),
+            ["cook", "ies"].concat(),
+            ["with_ipc", "_handler"].concat(),
+            ["with_navigation", "_handler"].concat(),
+        ];
+        for (name, text) in [
+            ("web", include_str!("web.rs").split("#[cfg(test)]").next().unwrap_or("")),
+            ("ui", include_str!("ui.rs")),
+            ("provider", include_str!("provider.rs")),
+            ("transport", include_str!("transport.rs")),
+            ("chat", include_str!("chat.rs")),
+        ] {
             let code: String = text.lines().filter(|l| !l.trim_start().starts_with("//")).collect::<Vec<_>>().join("\n");
             for word in &banned {
                 assert!(!code.contains(word.as_str()), "{name} uses {word}");

@@ -198,22 +198,15 @@ pub fn account_card(ui: &mut Ui, lang: Lang, who: &Account<'_>, action: &str) ->
     let t = &Tokens::of(ui);
     let outer = ui.available_width();
     let mut result = None;
-    Frame::new()
-        .fill(t.color.panel)
-        .stroke(Stroke::new(1.0, t.color.line))
-        .corner_radius(t.corner("r-lg"))
-        .inner_margin(Margin::same(14))
-        .show(ui, |ui| {
+    Frame::new().fill(t.color.panel).stroke(Stroke::new(1.0, t.color.line)).corner_radius(t.corner("r-lg")).inner_margin(Margin::same(14)).show(
+        ui,
+        |ui| {
             ui.set_width(outer - 28.0);
             let width = ui.available_width();
             ui.allocate_ui_with_layout(vec2(width, AVATAR), lang.row_layout(Align::Center), |ui| {
                 ui.spacing_mut().item_spacing.x = 12.0;
                 avatar(ui, t, who.name);
-                let label_w = ui
-                    .painter()
-                    .layout_no_wrap(action.to_string(), font(13.5, Weight::Medium), Color32::WHITE)
-                    .size()
-                    .x;
+                let label_w = ui.painter().layout_no_wrap(action.to_string(), font(13.5, Weight::Medium), Color32::WHITE).size().x;
                 let button_w = (label_w + 32.0).max(88.0);
                 let text_w = (ui.available_width() - button_w - 12.0).max(40.0);
                 ui.allocate_ui_with_layout(vec2(text_w, AVATAR), lang.column_layout(), |ui| {
@@ -227,7 +220,8 @@ pub fn account_card(ui: &mut Ui, lang: Lang, who: &Account<'_>, action: &str) ->
                 }
                 result = Some(button(ui, t, action, None, Style::Plain));
             });
-        });
+        },
+    );
     result.expect("the card always draws its button")
 }
 
@@ -238,4 +232,3 @@ fn avatar(ui: &mut Ui, t: &Tokens, name: &str) {
     ui.painter().circle_filled(rect.center(), AVATAR / 2.0, fill);
     ui.painter().text(rect.center(), Align2::CENTER_CENTER, initial, font(17.0, Weight::SemiBold), ink);
 }
-

@@ -893,9 +893,9 @@ pub(crate) fn absorb_presses(ctx: &Context, input: &mut crate::runtime::egui::in
     let Some(zone) = zone else { return false };
     // An opener under another layer (a dialog over it) is not what the press lands on.
     let opener_at = |pos: Pos2| {
-        openers.iter().any(|(rect, layer)| {
-            rect.contains(pos) && areas::layer_at(ctx, pos).is_none_or(|at| at == *layer || at.order == egui::Order::Background)
-        })
+        openers
+            .iter()
+            .any(|(rect, layer)| rect.contains(pos) && areas::layer_at(ctx, pos).is_none_or(|at| at == *layer || at.order == egui::Order::Background))
     };
     let before = input.events.len();
     let mut first = None;

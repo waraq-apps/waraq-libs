@@ -48,13 +48,7 @@ pub(crate) fn paragraph_job(direction: Direction, ltr: bool, wrap: TextWrapping)
     } else {
         TextDirection::Auto
     };
-    LayoutJob {
-        direction,
-        halign: Align::LEFT,
-        halign_min_is_start: false,
-        wrap,
-        ..LayoutJob::default()
-    }
+    LayoutJob { direction, halign: Align::LEFT, halign_min_is_start: false, wrap, ..LayoutJob::default() }
 }
 
 /// The width of `text` set on one line in the face of `role`.

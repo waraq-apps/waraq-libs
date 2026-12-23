@@ -1283,7 +1283,8 @@ impl<K: Clone + Eq + Hash + Send + Sync + std::fmt::Debug + 'static> Collection 
             .filter(|(shown, _, _)| shown == &self.shown)
             .and_then(|(_, first, _)| first);
         let end_pad = if self.kind == TabKind::Ribbon && !self.trailing.is_empty() { strip_lead(self.kind, cx.tokens) } else { 0.0 };
-        let fitting = Fitting { first, selected, mode: self.kind.fit_mode_in(look), kept, ends, gap: cx.tokens.space.gap.inline, end_pad, ghosts, departed };
+        let fitting =
+            Fitting { first, selected, mode: self.kind.fit_mode_in(look), kept, ends, gap: cx.tokens.space.gap.inline, end_pad, ghosts, departed };
         // Shrinking document tabs stand apart by the inline gap; the other kinds and looks touch.
         let tab_gap = if self.kind.shrinks_in(look) { cx.tokens.space.gap.inline } else { 0.0 };
         StripLayout::new(count, Vec2::new(width, cx.tokens.size.bar.tab), tab_gap, fitting, self.report.clone(), cx.frame_ctx().clone())

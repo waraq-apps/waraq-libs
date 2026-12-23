@@ -93,10 +93,10 @@ impl std::fmt::Display for Error {
 impl std::error::Error for Error {}
 impl Error {
     /// The kind a submission failure has: a cancelled job, a job the spooler refused before taking it, or any other.
-    pub(crate) fn from_failure(failure: &Failure) -> Self {
+    pub(crate) fn from_failure(failure: &submission::Failure) -> Self {
         match failure {
-            Failure::NotSubmitted { message, .. } if message.contains(CANCELLED_MESSAGE) => Self::Cancelled,
-            Failure::NotSubmitted { message, .. } => Self::Refused(message.clone()),
+            submission::Failure::NotSubmitted { message, .. } if message.contains(CANCELLED_MESSAGE) => Self::Cancelled,
+            submission::Failure::NotSubmitted { message, .. } => Self::Refused(message.clone()),
             other => Self::Spool(other.to_string()),
         }
     }

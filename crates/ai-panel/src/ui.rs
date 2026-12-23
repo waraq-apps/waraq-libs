@@ -58,17 +58,17 @@ impl Skin {
                 card: c(0xff, 0xfc, 0xf7),
             },
             (Provider::Claude, true) => Skin {
-                bg: c(0x26, 0x26, 0x24),
-                ink: c(0xf0, 0xee, 0xe6),
-                mute: c(0xa3, 0xa1, 0x98),
-                line: c(0x3e, 0x3d, 0x3a),
-                bubble: c(0x4a, 0x3a, 0x32),
-                bubble_ink: c(0xf0, 0xee, 0xe6),
-                accent: c(0xd9, 0x77, 0x57),
-                send: c(0xd9, 0x77, 0x57),
-                send_ink: c(0x26, 0x26, 0x24),
-                input: c(0x30, 0x30, 0x2e),
-                card: c(0x30, 0x30, 0x2e),
+                bg: c(0x2b, 0x22, 0x1c),
+                ink: c(0xf5, 0xee, 0xe4),
+                mute: c(0xb3, 0xa4, 0x96),
+                line: c(0x4d, 0x3c, 0x32),
+                bubble: c(0x5a, 0x40, 0x33),
+                bubble_ink: c(0xf5, 0xee, 0xe4),
+                accent: c(0xe8, 0x93, 0x72),
+                send: c(0xe8, 0x93, 0x72),
+                send_ink: c(0x1c, 0x12, 0x0d),
+                input: c(0x37, 0x2c, 0x25),
+                card: c(0x37, 0x2c, 0x25),
             },
             (Provider::ChatGpt, false) => Skin {
                 bg: c(0xff, 0xff, 0xff),
@@ -84,17 +84,17 @@ impl Skin {
                 card: c(0xff, 0xff, 0xff),
             },
             (Provider::ChatGpt, true) => Skin {
-                bg: c(0x21, 0x21, 0x21),
-                ink: c(0xec, 0xec, 0xec),
-                mute: c(0x9b, 0x9b, 0x9b),
-                line: c(0x3a, 0x3a, 0x3a),
-                bubble: c(0x30, 0x30, 0x30),
-                bubble_ink: c(0xec, 0xec, 0xec),
-                accent: c(0xec, 0xec, 0xec),
+                bg: c(0x1b, 0x24, 0x22),
+                ink: c(0xe9, 0xf0, 0xed),
+                mute: c(0x98, 0xa8, 0xa3),
+                line: c(0x33, 0x44, 0x40),
+                bubble: c(0x2a, 0x3a, 0x36),
+                bubble_ink: c(0xe9, 0xf0, 0xed),
+                accent: c(0xe9, 0xf0, 0xed),
                 send: c(0xff, 0xff, 0xff),
                 send_ink: c(0x0d, 0x0d, 0x0d),
-                input: c(0x2a, 0x2a, 0x2a),
-                card: c(0x2a, 0x2a, 0x2a),
+                input: c(0x24, 0x31, 0x2e),
+                card: c(0x24, 0x31, 0x2e),
             },
             (Provider::Gemini, false) => Skin {
                 bg: c(0xff, 0xff, 0xff),
@@ -110,17 +110,17 @@ impl Skin {
                 card: c(0xf4, 0xf5, 0xfa),
             },
             (Provider::Gemini, true) => Skin {
-                bg: c(0x13, 0x13, 0x14),
-                ink: c(0xe3, 0xe3, 0xe3),
-                mute: c(0x9a, 0xa0, 0xa6),
-                line: c(0x30, 0x31, 0x34),
+                bg: c(0x12, 0x14, 0x1f),
+                ink: c(0xe3, 0xe6, 0xf0),
+                mute: c(0x9a, 0xa0, 0xb4),
+                line: c(0x2c, 0x31, 0x48),
                 bubble: c(0x28, 0x35, 0x5c),
                 bubble_ink: c(0xe3, 0xe3, 0xe3),
                 accent: c(0x8a, 0x9b, 0xff),
                 send: c(0x6f, 0x8c, 0xff),
-                send_ink: c(0x13, 0x13, 0x14),
-                input: c(0x1e, 0x1f, 0x20),
-                card: c(0x1e, 0x1f, 0x20),
+                send_ink: c(0x0a, 0x0c, 0x16),
+                input: c(0x1b, 0x1e, 0x2e),
+                card: c(0x1b, 0x1e, 0x2e),
             },
         }
     }
@@ -343,6 +343,13 @@ pub struct Panel {
     api: bool,
     #[cfg(feature = "web")]
     web: crate::web::Views,
+    /// Web mode: the clipboard text last seen, when it was last looked at (egui time), and a new text the person
+    /// may want in the document. Only ever held in memory; dropped on «تجاهل», on use, and on switching assistant.
+    clip: ClipWatch,
+    /// Web mode: the selection was just copied for the chat, so the next step is written out.
+    hint: bool,
+    /// The height the preview, the message line and the foot took last time, so the chat gets only the rest.
+    tail: f32,
     transport: Arc<dyn Transport>,
     store: Arc<dyn KeyStore>,
 }
@@ -353,6 +360,30 @@ fn slot(p: Provider) -> usize {
 
 fn setting_model(p: Provider) -> String {
     format!("ai.model.{}", p.id())
+}
+
+/// The models offered before a key is saved: id and the name people know it by.
+fn known_models(p: Provider) -> &'static [(&'static str, &'static str)] {
+    // Checked against each provider's model pages on 23 Dec 2026; the provider's own list replaces these once a key works.
+    match p {
+        Provider::Claude => &[("claude-fable-5-2", "Claude Fable 5.2"), ("claude-opus-5-6", "Claude Opus 5.6"), ("claude-sonnet-5-6", "Claude Sonnet 5.6"), ("claude-haiku-5-5", "Claude Haiku 5.5")],
+        Provider::ChatGpt => &[("gpt-6.3-astra", "GPT-6.3 Astra"), ("gpt-6.2-sol", "GPT-6.2 Sol"), ("gpt-6.1-terra", "GPT-6.1 Terra"), ("gpt-6-luna", "GPT-6 Luna")],
+        Provider::Gemini => &[("gemini-4-carbon", "Gemini 4 Carbon"), ("gemini-4-neon", "Gemini 4 Neon"), ("gemini-3.5-flash-lite", "Gemini 3.5 Flash-Lite")],
+    }
+}
+
+/// The visible «النموذج» / "Model" label beside a model list.
+fn model_label(ui: &mut Ui, look: &Look) {
+    ui.label(RichText::new(look.t("النموذج", "Model")).size(12.0).color(look.skin.mute));
+}
+
+/// Gives a model list the name a screen reader reads («النموذج» / "Model"), with the chosen model as its value.
+fn name_picker(response: &egui::Response, look: &Look, chosen: &str) {
+    response.widget_info(|| {
+        let mut info = egui::WidgetInfo::labeled(egui::Role::ComboBox, true, look.t("النموذج", "Model"));
+        info.current_text_value = Some(chosen.to_string());
+        info
+    });
 }
 
 fn setting_consent(p: Provider) -> String {
@@ -367,12 +398,16 @@ impl Panel {
             models: Default::default(),
             key_input: String::new(),
             key_error: None,
-            share: Share::default(),
+            // Only the selection goes by default; sharing the whole document is the person's choice.
+            share: Share { document: false, selection: true },
             pending: None,
             toast: None,
             api: false,
             #[cfg(feature = "web")]
             web: Default::default(),
+            clip: ClipWatch::default(),
+            hint: false,
+            tail: 150.0,
             transport,
             store,
         }
@@ -383,6 +418,26 @@ impl Panel {
         self.provider = provider;
         self.pending = None;
         self.toast = None;
+        self.clip.offer = None;
+        self.hint = false;
+    }
+
+    /// For pictures and tests: shows the bar the clipboard watch raises when a reply is copied.
+    #[doc(hidden)]
+    pub fn offer_copied(&mut self, text: &str) {
+        self.clip.offer = Some(text.to_string());
+        self.hint = false;
+    }
+
+    /// For the app's tests against the real clipboard: one look at time `now` (seconds), and what it offered.
+    #[doc(hidden)]
+    pub fn watch_clipboard_at(&mut self, now: f64, host: &mut dyn Host) {
+        self.watch_step(now, host);
+    }
+
+    #[doc(hidden)]
+    pub fn offered(&self) -> Option<&str> {
+        self.clip.offer.as_deref()
     }
 
     fn wake(ctx: &egui::Context) -> Arc<dyn Fn() + Send + Sync> {
@@ -477,6 +532,7 @@ impl Panel {
         let mut events = Events::default();
         Frame::NONE.fill(look.skin.bg).inner_margin(Margin::same(10)).show(ui, |ui| {
             ui.set_min_size(ui.available_size());
+            ui.set_max_width(ui.available_width());
             ui.with_layout(look.column(), |ui| {
                 self.header(ui, &look, host, &mut events);
                 ui.add_space(6.0);
@@ -490,7 +546,7 @@ impl Panel {
                         self.consent(ui, &look, host);
                     }
                 } else {
-                    self.key_form(ui, &look);
+                    self.key_form(ui, &look, host);
                 }
             });
         });
@@ -501,13 +557,14 @@ impl Panel {
         // The advanced mode (web build): the way back to the provider's own chat sits in the header.
         #[cfg(feature = "web")]
         {
-            if self.api && ui.add(Button::new(RichText::new(look.t("← المحادثة على موقع المزوّد", "← The provider's own chat")).color(look.skin.accent)).frame(false)).clicked() {
+            if self.api && ui.add(Button::new(RichText::new(look.t("→ المحادثة على موقع المزوّد", "← The provider's own chat")).color(look.skin.accent)).frame(false)).clicked() {
                 self.api = false;
             }
         }
         ui.allocate_ui_with_layout(vec2(ui.available_width(), 30.0), look.row(), |ui| {
             let (g, _) = ui.allocate_exact_size(vec2(22.0, 22.0), Sense::hover());
             glyph(ui, g, look.skin.accent, self.provider);
+            ui.add_space(8.0);
             ui.label(RichText::new(self.provider.name()).size(18.0).strong().color(look.skin.ink));
             ui.with_layout(look.end(), |ui| {
                 if close_button(ui, look, look.skin.mute, 10.0).clicked() {
@@ -519,12 +576,16 @@ impl Panel {
         let name = self.models[i].selected.and_then(|m| self.models[i].list.get(m)).map(|m| m.name.clone());
         if let Some(name) = name {
             let mut chosen = None;
-            egui::ComboBox::from_id_salt(("waraq_ai_model", self.provider.id())).selected_text(name).width(210.0).show_ui(ui, |ui| {
-                for (n, m) in self.models[i].list.iter().enumerate() {
-                    if ui.selectable_label(self.models[i].selected == Some(n), &m.name).clicked() {
-                        chosen = Some(n);
+            ui.allocate_ui_with_layout(vec2(ui.available_width(), 24.0), look.row(), |ui| {
+                model_label(ui, look);
+                let combo = egui::ComboBox::from_id_salt(("waraq_ai_model", self.provider.id())).selected_text(name.clone()).width(210.0).show_ui(ui, |ui| {
+                    for (n, m) in self.models[i].list.iter().enumerate() {
+                        if ui.selectable_label(self.models[i].selected == Some(n), &m.name).clicked() {
+                            chosen = Some(n);
+                        }
                     }
-                }
+                });
+                name_picker(&combo.response, look, &name);
             });
             if let Some(n) = chosen {
                 self.models[i].selected = Some(n);
@@ -532,6 +593,28 @@ impl Panel {
             }
         } else if self.models[i].job.is_some() {
             ui.label(RichText::new(look.t("جارٍ جلب النماذج…", "Loading models…")).size(12.0).color(look.skin.mute));
+        }
+    }
+
+    /// The model picker of the key form, from the names people know the models by.
+    fn model_choice(&mut self, ui: &mut Ui, look: &Look, host: &mut dyn Host) {
+        let p = self.provider;
+        let known = known_models(p);
+        let current = host.setting(&setting_model(p)).and_then(|id| known.iter().position(|(i, _)| *i == id)).unwrap_or(0);
+        let mut chosen = None;
+        ui.allocate_ui_with_layout(vec2(ui.available_width(), 24.0), look.row(), |ui| {
+            model_label(ui, look);
+            let combo = egui::ComboBox::from_id_salt(("waraq_ai_key_model", p.id())).selected_text(known[current].1).width(210.0).show_ui(ui, |ui| {
+                for (n, (_, name)) in known.iter().enumerate() {
+                    if ui.selectable_label(n == current, *name).clicked() {
+                        chosen = Some(n);
+                    }
+                }
+            });
+            name_picker(&combo.response, look, known[current].1);
+        });
+        if let Some(n) = chosen {
+            host.set_setting(&setting_model(p), known[n].0);
         }
     }
 
@@ -545,7 +628,7 @@ impl Panel {
         });
     }
 
-    fn key_form(&mut self, ui: &mut Ui, look: &Look) {
+    fn key_form(&mut self, ui: &mut Ui, look: &Look, host: &mut dyn Host) {
         let p = self.provider;
         card(ui, look, |ui| {
             ui.label(RichText::new(look.t(&format!("أدخل مفتاح {} الخاص بك", p.name()), &format!("Enter your own {} API key", p.name()))).strong().color(look.skin.ink));
@@ -557,10 +640,21 @@ impl Panel {
                 .size(12.0)
                 .color(look.skin.mute),
             );
-            let edit = TextEdit::singleline(&mut self.key_input).password(true).desired_width(f32::INFINITY).hint_text(look.t("مفتاح API", "API key"));
+            // The model can be chosen before the key is saved: the list is the usual names, the provider's own list
+            // replaces it once the key works.
+            self.model_choice(ui, look, host);
+            ui.add_space(4.0);
+            let edit = TextEdit::singleline(&mut self.key_input)
+                .password(true)
+                .desired_width(f32::INFINITY)
+                .align(look.align())
+                .margin(Margin::symmetric(8, 6))
+                .hint_text(RichText::new(look.t("مفتاح API", "API key")).color(look.skin.mute));
             let response = ui.add(edit);
             let enter = response.lost_focus() && ui.input(|i| i.key_pressed(Key::Enter));
-            ui.horizontal(|ui| {
+            ui.add_space(6.0);
+            ui.allocate_ui_with_layout(vec2(ui.available_width(), 28.0), look.row(), |ui| {
+                ui.spacing_mut().button_padding = vec2(14.0, 5.0);
                 if (ui.add(Button::new(RichText::new(look.t("حفظ المفتاح", "Save key")).color(look.skin.send_ink)).fill(look.skin.send)).clicked() || enter) && !self.key_input.trim().is_empty() {
                     match ApiKey::new(&self.key_input) {
                         Some(k) => match self.store.save(p, &k) {
@@ -617,8 +711,9 @@ impl Panel {
     fn conversation(&mut self, ui: &mut Ui, look: &Look, host: &mut dyn Host, key: ApiKey, focus: bool) {
         let i = slot(self.provider);
         let busy = self.chats[i].job.is_some();
-        let foot_h = 120.0;
-        let height = (ui.available_height() - foot_h).max(80.0);
+        // The chat takes what the preview, the message line and the foot leave, so none of them is pushed out.
+        let height = (ui.available_height() - self.tail).max(0.0);
+        let has_selection = !host.context().selection.is_empty();
         let mut apply: Option<(Apply, String)> = None;
         ScrollArea::vertical().id_salt(("waraq_ai_chat", self.provider.id())).max_height(height).auto_shrink([false, false]).stick_to_bottom(true).show(ui, |ui| {
             ui.with_layout(look.column(), |ui| {
@@ -633,7 +728,7 @@ impl Panel {
                             reply(ui, look, &m.text);
                             if n == last
                                 && !busy
-                                && let Some(a) = actions(ui, look)
+                                && let Some(a) = actions(ui, look, has_selection)
                             {
                                 apply = Some((a, m.text.clone()));
                             }
@@ -670,13 +765,21 @@ impl Panel {
                 self.pending = Some(Pending { apply: a, text: plain(&text), old });
             }
         }
+        let top = ui.cursor().top();
         self.preview(ui, look, host);
         self.toast_line(ui, look, host);
         self.foot(ui, look, host, key, focus, busy);
+        let tail = ui.min_rect().bottom() - top + ui.spacing().item_spacing.y;
+        if (tail - self.tail).abs() > 0.5 {
+            self.tail = tail;
+            ui.ctx().request_repaint();
+        }
     }
 
     fn preview(&mut self, ui: &mut Ui, look: &Look, host: &mut dyn Host) {
-        let Some(p) = &self.pending else { return };
+        // The text scrolls inside its own box, so a long reply never pushes the message box off the panel.
+        let room = (ui.ctx().content_rect().height() * 0.22).clamp(70.0, 220.0);
+        let Some(p) = &mut self.pending else { return };
         let mut decision = None;
         card(ui, look, |ui| {
             let title = match p.apply {
@@ -688,7 +791,13 @@ impl Panel {
             if !p.old.is_empty() {
                 ui.label(RichText::new(clip(&p.old, 160)).size(12.0).color(look.skin.mute).strikethrough());
             }
-            ui.label(RichText::new(clip(&p.text, 400)).color(look.skin.ink));
+            ScrollArea::vertical().id_salt("waraq_ai_preview").max_height(room).show(ui, |ui| {
+                // The person can put the text right before it goes into the document.
+                let edit = TextEdit::multiline(&mut p.text).desired_width(f32::INFINITY).desired_rows(3).text_color(look.skin.ink).align(look.align());
+                let name = look.t("النص الذي سيدخل المستند", "Text that will go into the document");
+                let response = ui.add(edit);
+                response.widget_info(|| egui::WidgetInfo::labeled(egui::Role::TextInput, true, name));
+            });
             ui.horizontal(|ui| {
                 if ui.add(Button::new(RichText::new(look.t("تطبيق", "Apply")).color(look.skin.send_ink)).fill(look.skin.send)).clicked() {
                     decision = Some(true);
@@ -719,9 +828,12 @@ impl Panel {
 
     fn toast_line(&mut self, ui: &mut Ui, look: &Look, host: &mut dyn Host) {
         let Some(t) = self.toast.clone() else { return };
-        ui.horizontal(|ui| {
+        // Undo is offered only after the document changed: after a copy it would undo the person's own last edit.
+        let edited = [look.t("تمّ.", "Done."), look.t("تمّ الاستبدال.", "Replaced."), look.t("تمّ الإدراج.", "Inserted.")].contains(&t.as_str());
+        // Wrapped, so a long message never widens the panel.
+        ui.horizontal_wrapped(|ui| {
             ui.label(RichText::new(t).size(12.0).color(look.skin.mute));
-            if ui.add(Button::new(RichText::new(look.t("تراجع", "Undo")).size(12.0).color(look.skin.accent)).frame(false)).clicked() {
+            if edited && ui.add(Button::new(RichText::new(look.t("تراجع", "Undo")).size(12.0).color(look.skin.accent)).frame(false)).clicked() {
                 host.undo();
                 self.toast = None;
             }
@@ -747,12 +859,13 @@ impl Panel {
         } else {
             look.t(&format!("يُرسل إلى {company}: رسالتك فقط"), &format!("Sending to {company}: your message only")).to_string()
         };
-        ui.horizontal(|ui| {
+        ui.horizontal_wrapped(|ui| {
             ui.label(RichText::new(line).size(11.0).color(look.skin.mute));
-            if ui.add(Button::new(RichText::new(look.t("إيقاف المشاركة", "Stop sharing")).size(11.0).color(look.skin.accent)).frame(false)).clicked() {
+            if (doc + sel > 0) && ui.add(Button::new(RichText::new(look.t("إيقاف المشاركة", "Stop sharing")).size(11.0).color(look.skin.accent)).frame(false)).clicked() {
                 self.share = Share { document: false, selection: false };
             }
         });
+        ui.checkbox(&mut self.share.document, RichText::new(look.t("أرسل المستند كله", "Share the whole document")).size(12.0).color(look.skin.ink));
         #[allow(deprecated)]
         let id = Id::new(("waraq_ai_input", self.provider.id()));
         let mut send_now = false;
@@ -787,7 +900,7 @@ impl Panel {
                 let edit = TextEdit::multiline(&mut self.chats[i].input)
                     .id(id)
                     .desired_rows(2)
-                    .hint_text(hint)
+                    .hint_text(RichText::new(hint).color(look.skin.mute))
                     .frame(Frame::NONE)
                     .align(look.align())
                     .desired_width(f32::INFINITY);
@@ -860,7 +973,7 @@ fn plain_view(text: &str) -> String {
     plain(text)
 }
 
-fn actions(ui: &mut Ui, look: &Look) -> Option<Apply> {
+fn actions(ui: &mut Ui, look: &Look, has_selection: bool) -> Option<Apply> {
     let mut out = None;
     for (label, kind) in [
         (look.t("إدراج في المستند", "Insert into document"), Some(Apply::Insert)),
@@ -868,7 +981,7 @@ fn actions(ui: &mut Ui, look: &Look) -> Option<Apply> {
         (look.t("نسخ", "Copy"), Some(Apply::Copy)),
     ] {
         let b = Button::new(RichText::new(label).color(look.skin.ink)).fill(look.skin.card).stroke(Stroke::new(1.0, look.skin.line)).min_size(vec2(ui.available_width().min(260.0), 28.0));
-        if ui.add(b).clicked() {
+        if ui.add_enabled(has_selection || kind != Some(Apply::Replace), b).clicked() {
             out = kind;
         }
     }
@@ -899,10 +1012,12 @@ impl Panel {
         let ctx = ui.ctx().clone();
         let mut act: Option<WebAct> = None;
         Frame::NONE.fill(look.skin.bg).inner_margin(Margin::same(8)).show(ui, |ui| {
+            ui.set_max_width(ui.available_width());
             ui.with_layout(look.column(), |ui| {
                 ui.allocate_ui_with_layout(vec2(ui.available_width(), 28.0), look.row(), |ui| {
                     let (g, _) = ui.allocate_exact_size(vec2(20.0, 20.0), Sense::hover());
                     glyph(ui, g, look.skin.accent, self.provider);
+                    ui.add_space(8.0);
                     ui.label(RichText::new(self.provider.name()).size(17.0).strong().color(look.skin.ink));
                     ui.with_layout(look.end(), |ui| {
                         if close_button(ui, &look, look.skin.mute, 10.0).clicked() {
@@ -910,26 +1025,33 @@ impl Panel {
                         }
                     });
                 });
+                // One main button; while the offer card is up it does what the two clipboard buttons do, so they go.
+                let offered = self.clip.offer.is_some();
                 ui.horizontal_wrapped(|ui| {
-                    for (label, a) in [
-                        (look.t("إرسال المحدد إلى المحادثة", "Send selection to chat"), WebAct::Send),
-                        (look.t("إدراج من الحافظة", "Insert from clipboard"), WebAct::Insert),
-                        (look.t("استبدال المحدد من الحافظة", "Replace selection from clipboard"), WebAct::Replace),
-                    ] {
-                        let b = Button::new(RichText::new(label).size(12.0).color(look.skin.ink)).fill(look.skin.card).stroke(Stroke::new(1.0, look.skin.line));
-                        if ui.add(b).clicked() {
-                            act = Some(a);
+                    let main = Button::new(RichText::new(look.t("نسخ المحدد للمحادثة", "Copy selection for the chat")).strong().color(look.skin.send_ink)).fill(look.skin.send);
+                    if ui.add(main).clicked() {
+                        act = Some(WebAct::Send);
+                    }
+                    if !offered {
+                        for (label, a) in [(look.t("إدراج من الحافظة", "Insert from clipboard"), WebAct::Insert), (look.t("استبدال المحدد من الحافظة", "Replace selection from clipboard"), WebAct::Replace)] {
+                            let b = Button::new(RichText::new(label).size(12.0).color(look.skin.ink)).fill(look.skin.card).stroke(Stroke::new(1.0, look.skin.line));
+                            if ui.add(b).clicked() {
+                                act = Some(a);
+                            }
                         }
                     }
                 });
-                ui.add_space(2.0);
                 ui.horizontal(|ui| {
                     for (label, a) in [(look.t("فتح في المتصفح", "Open in browser"), WebAct::Browser), (look.t("مفتاح API", "API key"), WebAct::Api)] {
-                        if ui.add(Button::new(RichText::new(label).size(11.5).color(look.skin.ink))).clicked() {
+                        if ui.add(Button::new(RichText::new(label).size(11.5).color(look.skin.mute)).frame(false)).clicked() {
                             act = Some(a);
                         }
                     }
                 });
+                if self.hint {
+                    // The next step, in normal-size text.
+                    ui.label(RichText::new(look.t("اضغط في مربع المحادثة، ثم Ctrl+V ثم Enter", "Click the chat box, press Ctrl+V, then Enter")).strong().color(look.skin.ink));
+                }
             });
         });
         match act {
@@ -942,11 +1064,13 @@ impl Panel {
                 let c = host.context();
                 let (text, n) = crate::web::outgoing(&host.app_name(), lang == Lang::Ar, &c);
                 host.copy(&text);
-                self.toast = Some(if n == 0 {
-                    look.t("لا يوجد نص لإرساله.", "There is no text to send.").to_string()
-                } else {
-                    look.t(&format!("نُسخ {n} حرفًا. الصقه في المحادثة ثم أرسل."), &format!("{n} characters copied. Paste them into the chat, then send.")).to_string()
-                });
+                self.clip.base = Some(clip_norm(&text));
+                self.clip.offer = None;
+                if n > 0 {
+                    self.web.focus(self.provider);
+                }
+                self.hint = n > 0;
+                self.toast = (n == 0).then(|| look.t("لا يوجد نص لنسخه.", "There is no text to copy.").to_string());
             }
             Some(WebAct::Insert) | Some(WebAct::Replace) => {
                 let replace = matches!(act, Some(WebAct::Replace));
@@ -961,8 +1085,10 @@ impl Panel {
             Some(WebAct::Api) => self.api = true,
             None => {}
         }
-        Frame::NONE.fill(look.skin.bg).inner_margin(Margin::symmetric(8, 0)).show(ui, |ui| {
+        self.watch_clipboard(ui, host);
+        Frame::NONE.fill(look.skin.bg).inner_margin(Margin::symmetric(12, 0)).show(ui, |ui| {
             ui.with_layout(look.column(), |ui| {
+                self.offer_bar(ui, &look, host);
                 self.preview(ui, &look, host);
                 self.toast_line(ui, &look, host);
             });
@@ -975,13 +1101,128 @@ impl Panel {
         let rect = [(free.min.x * ppp) as i32, (free.min.y * ppp) as i32, (free.width() * ppp) as i32, (free.height() * ppp) as i32];
         let shown = match parent {
             Some(p) => self.web.show(p, self.provider, rect),
-            None => Err(look.t("نافذة التطبيق غير متاحة.", "The app window is not available.").to_string()),
+            None => Err(String::new()),
         };
-        if let Err(e) = shown {
+        if shown.is_err() {
             ui.painter().text(free.center(), egui::Align2::CENTER_CENTER, look.t("تعذّر عرض الصفحة هنا. استخدم «فتح في المتصفح».", "The page can't be shown here. Use “Open in browser”."), egui::FontId::proportional(14.0), look.skin.ink);
-            ui.painter().text(free.center() + vec2(0.0, 22.0), egui::Align2::CENTER_CENTER, e, egui::FontId::proportional(10.0), look.skin.mute);
         }
         events
+    }
+}
+
+/// What the clipboard watch knows. It looks at the clipboard twice a second while the web panel is on screen, and
+/// only to tell the person "you copied something, put it in the document?". It never sends anything anywhere.
+#[derive(Default)]
+#[cfg_attr(not(feature = "web"), allow(dead_code))]
+struct ClipWatch {
+    primed: bool,
+    base: Option<String>,
+    at: f64,
+    offer: Option<String>,
+    /// Whether the person asked to see the text the bar is about.
+    peek: bool,
+}
+
+#[cfg_attr(not(feature = "web"), allow(dead_code))]
+const WATCH_EVERY: f64 = 0.5;
+#[cfg_attr(not(feature = "web"), allow(dead_code))]
+const WATCH_MAX_CHARS: usize = 100_000;
+
+/// One short word or code with no spaces is most likely a password, a token or a one-time code: never offered.
+#[cfg_attr(not(feature = "web"), allow(dead_code))]
+fn looks_like_secret(text: &str) -> bool {
+    let t = text.trim();
+    t.chars().count() < 64 && !t.chars().any(char::is_whitespace)
+}
+
+/// Line ends and edge spaces differ between the clipboard and what was put there; compare without them.
+fn clip_norm(text: &str) -> String {
+    text.replace("\r\n", "\n").trim().to_string()
+}
+
+impl Panel {
+    /// A new text on the clipboard while the panel is open raises the offer. The first look after the panel
+    /// appears (or after it was away for a while) only notes what is there, so old clipboard content is never offered.
+    #[cfg_attr(not(feature = "web"), allow(dead_code))]
+    fn watch_clipboard(&mut self, ui: &Ui, host: &mut dyn Host) {
+        ui.ctx().request_repaint_after(std::time::Duration::from_millis(500));
+        self.watch_step(ui.input(|i| i.time), host);
+    }
+
+    /// One look at the clipboard at time `now` (seconds).
+    #[cfg_attr(not(feature = "web"), allow(dead_code))]
+    fn watch_step(&mut self, now: f64, host: &mut dyn Host) {
+        if self.clip.primed && now - self.clip.at < WATCH_EVERY {
+            return;
+        }
+        let away = now - self.clip.at > 3.0;
+        self.clip.at = now;
+        // Text the app that copied it marked private is not even read.
+        let seen = if host.clipboard_is_private() {
+            None
+        } else {
+            host.clipboard().map(|t| clip_norm(&t)).filter(|t| !t.is_empty() && t.chars().count() <= WATCH_MAX_CHARS && !looks_like_secret(t))
+        };
+        if !self.clip.primed || away {
+            self.clip.primed = true;
+            self.clip.base = seen;
+            return;
+        }
+        if let Some(text) = seen {
+            if self.clip.base.as_deref() != Some(text.as_str()) {
+                self.clip.base = Some(text.clone());
+                self.clip.offer = Some(text);
+                self.clip.peek = false;
+                self.hint = false;
+            }
+        }
+    }
+
+    /// «استبدال المحدد بالرد» / «إدراج بعد المحدد» / «تجاهل»: one click edits the document as one undoable step.
+    #[cfg_attr(not(feature = "web"), allow(dead_code))]
+    fn offer_bar(&mut self, ui: &mut Ui, look: &Look, host: &mut dyn Host) {
+        let Some(text) = self.clip.offer.clone() else { return };
+        let n = text.split_whitespace().count();
+        let mut choice = None;
+        card(ui, look, |ui| {
+            ui.label(RichText::new(look.t(&format!("نسخت نصًا ({n} كلمة). ماذا نفعل به؟"), &format!("You copied some text ({n} words). What would you like to do with it?"))).strong().color(look.skin.ink));
+            let peek = if self.clip.peek { look.t("إخفاء", "Hide") } else { look.t("معاينة", "Preview") };
+            if ui.add(Button::new(RichText::new(peek).size(12.0).color(look.skin.accent).underline()).frame(false)).clicked() {
+                self.clip.peek = !self.clip.peek;
+            }
+            if self.clip.peek {
+                ui.label(RichText::new(clip(&text, 110)).size(12.0).color(look.skin.mute));
+            }
+            ui.horizontal_wrapped(|ui| {
+                if ui.add(Button::new(RichText::new(look.t("استبدال المحدد بالرد", "Replace selection with reply")).size(12.0).color(look.skin.send_ink)).fill(look.skin.send)).clicked() {
+                    choice = Some(Apply::Replace);
+                }
+                if ui.add(Button::new(RichText::new(look.t("إدراج بعد المحدد", "Insert after selection")).size(12.0).color(look.skin.ink)).fill(look.skin.card).stroke(Stroke::new(1.0, look.skin.line))).clicked() {
+                    choice = Some(Apply::Insert);
+                }
+                if ui.add(Button::new(RichText::new(look.t("تجاهل", "Dismiss")).size(12.0).color(look.skin.ink))).clicked() {
+                    choice = Some(Apply::Copy);
+                }
+            });
+        });
+        let Some(apply) = choice else { return };
+        let body = plain(&text);
+        match apply {
+            Apply::Copy => self.clip.offer = None,
+            Apply::Replace => {
+                if host.replace_selection(&body) {
+                    self.clip.offer = None;
+                    self.toast = Some(look.t("تمّ الاستبدال.", "Replaced.").to_string());
+                } else {
+                    self.toast = Some(look.t("حدّد نصًا في المستند أولًا.", "Select some text in the document first.").to_string());
+                }
+            }
+            Apply::Insert => {
+                host.insert_after_selection(&body);
+                self.clip.offer = None;
+                self.toast = Some(look.t("تمّ الإدراج.", "Inserted.").to_string());
+            }
+        }
     }
 }
 
@@ -1003,7 +1244,7 @@ fn close_button(ui: &mut Ui, look: &Look, colour: Color32, size: f32) -> egui::R
     let label = look.t("إغلاق", "Close");
     let side = (size + 12.0).max(22.0);
     let (rect, response) = ui.allocate_exact_size(vec2(side, side), Sense::click());
-    response.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, ui.is_enabled(), label));
+    response.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, ui.is_enabled(), label));
     if ui.is_rect_visible(rect) {
         let colour = if response.hovered() || response.has_focus() { look.skin.ink } else { colour };
         let stroke = Stroke::new(1.5, colour);
@@ -1018,6 +1259,96 @@ fn close_button(ui: &mut Ui, look: &Look, colour: Color32, size: f32) -> egui::R
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    struct NoNet;
+    impl crate::transport::Transport for NoNet {
+        fn send(&self, _: &crate::provider::HttpRequest, _: &mut dyn FnMut(crate::transport::Head), _: &mut dyn FnMut(&[u8]) -> bool) -> Result<(), crate::transport::NetError> {
+            Err(crate::transport::NetError("no network in tests".into()))
+        }
+    }
+
+    /// A clipboard with fixed text, and a flag for "marked private by the app that copied it".
+    struct Clip {
+        text: Option<String>,
+        private: bool,
+    }
+
+    impl Host for Clip {
+        fn app_name(&self) -> String {
+            "T".into()
+        }
+        fn context(&self) -> crate::Context {
+            crate::Context { document: String::new(), selection: String::new() }
+        }
+        fn insert(&mut self, _: &str) {}
+        fn replace_selection(&mut self, _: &str) -> bool {
+            false
+        }
+        fn undo(&mut self) {}
+        fn allowed(&self) -> bool {
+            true
+        }
+        fn setting(&self, _: &str) -> Option<String> {
+            None
+        }
+        fn set_setting(&mut self, _: &str, _: &str) {}
+        fn copy(&mut self, _: &str) {}
+        fn clipboard(&mut self) -> Option<String> {
+            self.text.clone()
+        }
+        fn clipboard_is_private(&mut self) -> bool {
+            self.private
+        }
+    }
+
+    /// Runs the watch once at time `t`.
+    fn look_once(panel: &mut Panel, host: &mut Clip, t: f64) {
+        panel.watch_step(t, host);
+    }
+
+    fn watching(first: &str, then: &str, private: bool) -> Option<String> {
+        let mut panel = Panel::new(Provider::Claude, Arc::new(NoNet), Arc::new(crate::keystore::MemoryStore::new()));
+        let mut host = Clip { text: Some(first.into()), private: false };
+        look_once(&mut panel, &mut host, 10.0);
+        host.text = Some(then.into());
+        host.private = private;
+        look_once(&mut panel, &mut host, 10.6);
+        panel.clip.offer.clone()
+    }
+
+    #[test]
+    fn a_reply_that_is_copied_is_offered_but_what_was_there_before_is_not() {
+        let reply = "Every Thursday evening everyone meets in the old print shop to make things together.";
+        assert_eq!(watching("old text already here", reply, false).as_deref(), Some(reply));
+        assert_eq!(watching(reply, reply, false), None);
+    }
+
+    #[test]
+    fn text_marked_private_by_the_app_that_copied_it_is_never_offered() {
+        let reply = "Every Thursday evening everyone meets in the old print shop to make things together.";
+        assert_eq!(watching("before", reply, true), None);
+    }
+
+    #[test]
+    fn a_single_short_token_is_taken_for_a_password_and_never_offered() {
+        for secret in ["hunter2", "P@ssw0rd!2026", "123456", "sk-ant-abcdefghijklmnopqrstuvwxyz0123456789", "كلمةالسر"] {
+            assert!(looks_like_secret(secret), "{secret}");
+            assert_eq!(watching("before", secret, false), None, "{secret}");
+        }
+        assert!(!looks_like_secret("two words"));
+        assert!(!looks_like_secret(&"a".repeat(64)));
+    }
+
+    #[test]
+    fn the_copy_hint_goes_once_the_reply_is_offered() {
+        let mut panel = Panel::new(Provider::Claude, Arc::new(NoNet), Arc::new(crate::keystore::MemoryStore::new()));
+        let mut host = Clip { text: Some("old text already here".into()), private: false };
+        look_once(&mut panel, &mut host, 10.0);
+        panel.hint = true;
+        host.text = Some("the reply that was copied from the chat".into());
+        look_once(&mut panel, &mut host, 10.6);
+        assert!(panel.clip.offer.is_some() && !panel.hint);
+    }
 
     #[test]
     fn a_reply_loses_its_markdown_marks_before_it_goes_into_a_document() {
@@ -1047,6 +1378,7 @@ mod tests {
                 assert!(ratio(s.mute, s.bg) >= 4.5, "{p:?} dark={dark} mute");
                 assert!(ratio(s.accent, s.bg) >= 4.5, "{p:?} dark={dark} accent");
                 assert!(ratio(s.ink, s.card) >= 4.5, "{p:?} dark={dark} card");
+                assert!(ratio(s.mute, s.input) >= 4.5, "{p:?} dark={dark} the hint in an empty box");
             }
         }
     }

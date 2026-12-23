@@ -43,6 +43,11 @@ jobs:
         env:
           WARAQ_PROOF_DIR: ${{ github.workspace }}/target/proofs
         run: cargo test -p waraq-infographics --all-features --locked --test slides_proof -- --nocapture
+      - name: P4, what egui does with Arabic
+        shell: bash
+        env:
+          WARAQ_PROOF_DIR: ${{ github.workspace }}/target/proofs
+        run: cargo test -p waraq-infographics --all-features --locked --test egui_arabic_proof -- --nocapture
       - uses: actions/upload-artifact@v4
         if: always()
         with:

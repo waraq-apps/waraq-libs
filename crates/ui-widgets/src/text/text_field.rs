@@ -119,6 +119,16 @@ impl<'a> TextField<'a, PlainText> {
         field
     }
 
+    /// The search field's glyph: the picture the app draws for it (the shared icon set's `find`) instead of the pack's
+    /// `search`. A field that is not a search field keeps its adornments.
+    #[must_use]
+    pub fn search_glyph(mut self, icon: impl Into<IconSpec<'static>>) -> Self {
+        if self.search && !self.leading.is_empty() {
+            self.leading[0] = Adornment::glyph(icon);
+        }
+        self
+    }
+
     /// A search field: a search glyph before the text, a clear part after it while there is text, and Escape
     /// clears the text and commits it; Escape on an empty field goes on to the host.
     pub fn search(label: impl Into<Label>, value: Bind<'a, String>) -> Self {

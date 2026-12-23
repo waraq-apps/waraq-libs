@@ -294,6 +294,10 @@ impl Rows<'_> {
                 side_cells(ui, "right", right.clone(), |s| s.margins.right, |s, v| s.margins.right = v);
                 if !document_setup {
                     side_cells(ui, "gutter", words.gutter.clone(), |s| s.gutter, |s, v| s.gutter = v);
+                    // The row is as long as the others: a short last row would measure the fourth column from its
+                    // two cells and cut the Bottom and Right fields above it.
+                    waraq_ui::layout::empty_cell(ui);
+                    waraq_ui::layout::empty_cell(ui);
                 }
             });
             valid && self.fit_notice(ui, setup)

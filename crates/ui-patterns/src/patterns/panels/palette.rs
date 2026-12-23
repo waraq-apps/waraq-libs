@@ -194,11 +194,23 @@ pub struct CommandPalette<'a> {
     /// The least width of the dialog face's content, from a size role; the box stays within its share of the window.
     #[prop]
     least_width: LeastWidth,
+    /// The glyph of the search field, in the dialog face and the in-place face: the app's picture for it (the shared
+    /// icon set's `find`). Unset, the field shows the icon pack's `search`.
+    #[prop]
+    search_glyph: Option<IconSpec<'static>>,
     /// The least width of the in-place face's result list, in points. The list is as wide as the search field, or this
     /// when the field is narrower, so a narrow field keeps each row's path and shortcut. Unset, the list is the
     /// field's width.
     #[prop(quantity = "least width of the in-place result list, in points")]
     popup_min_width: Option<f32>,
+}
+
+/// `field` with the app's search glyph, if it gave one.
+fn glyphed<'f>(field: TextField<'f>, glyph: &Option<IconSpec<'static>>) -> TextField<'f> {
+    match glyph {
+        Some(glyph) => field.search_glyph(glyph.clone()),
+        None => field,
+    }
 }
 
 impl<'a> CommandPalette<'a> {
@@ -219,6 +231,7 @@ impl<'a> CommandPalette<'a> {
             suggested: None,
             fallback: None,
             least_width: LeastWidth::Palette,
+            search_glyph: None,
             popup_min_width: None,
         }
     }
@@ -239,7 +252,7 @@ impl<'a> CommandPalette<'a> {
     }
 
     fn show_dialog(self, ui: &mut Ui) -> PaletteOutput {
-        let CommandPalette { label, entries, index, open, state, uses, mut recents, placeholder, suggested, fallback, least_width, .. } = self;
+        let CommandPalette { label, entries, index, open, state, uses, mut recents, placeholder, suggested, fallback, least_width, search_glyph, .. } = self;
         let bound = RefCell::new(state);
         let shared = RefCell::new(None::<PaletteState>);
         let initial = RefCell::new(None::<PaletteState>);
@@ -292,7 +305,7 @@ impl<'a> CommandPalette<'a> {
                             incoming = PaletteState::default();
                         }
                         let before = incoming.query.clone();
-                        TextField::search(words.palette_search.clone(), Bind::bound(&mut incoming.query))
+                        glyphed(TextField::search(words.palette_search.clone(), Bind::bound(&mut incoming.query)), &search_glyph)
                             .placeholder(hint.clone())
                             .drives(list_id)
                             .sizing(Sizing::FillWidth)
@@ -366,6 +379,7 @@ impl<'a> CommandPalette<'a> {
             suggested,
             fallback,
             popup_min_width,
+            search_glyph,
             ..
         } = self;
         let ctx = ui.ctx().clone();
@@ -386,7 +400,7 @@ impl<'a> CommandPalette<'a> {
             // The closed face is the search field's own look at its own size, so what sits beside it does not shift on open.
             let closed_face = !is_open
                 && clicked(
-                    &TextField::search(label.clone(), Bind::given(String::new()))
+                    &glyphed(TextField::search(label.clone(), Bind::given(String::new())), &search_glyph)
                         .look(look)
                         .placeholder(face_hint.clone())
                         .id(field_id)
@@ -421,7 +435,7 @@ impl<'a> CommandPalette<'a> {
                 }
                 let session = inner.memory::<Session>();
                 let query_before = shared.query.clone();
-                let field = TextField::search(label.clone(), Bind::bound(&mut shared.query))
+                let field = glyphed(TextField::search(label.clone(), Bind::bound(&mut shared.query)), &search_glyph)
                     .look(look)
                     .placeholder(face_hint.clone())
                     .id(field_id)

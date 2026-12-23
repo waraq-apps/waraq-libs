@@ -232,6 +232,9 @@ struct Fitting {
     ends: Vec<FitItem>,
     /// The gap between end items, and between the tabs and the first end item.
     gap: f32,
+    /// The room left between the last end item and the strip's end edge: a ribbon strip's regular pad, as its first label
+    /// has at the start edge, so the last item does not touch the window's edge. 0 for the other kinds.
+    end_pad: f32,
     /// The slots kept for the contextual tabs fading out.
     ghosts: Vec<Reserved>,
     /// How many contextual tabs are fading out, those without a slot included.
@@ -284,14 +287,14 @@ impl StripLayout {
     /// leave and drop their labels from the last one first (`fit_items`, rb.R4); they are `Pinned`, so once every one
     /// is short they keep that room and the tabs overflow instead.
     fn fit_ends(&self) -> (f32, Vec<EndSlot>) {
-        let Fitting { ends, gap, ghosts, .. } = &self.fitting;
+        let Fitting { ends, gap, ghosts, end_pad, .. } = &self.fitting;
         if ends.is_empty() {
             return (0.0, Vec::new());
         }
         let places = self.ideal.len() + ghosts.len();
         let natural =
             self.ideal.iter().sum::<f32>() + ghosts.iter().map(|ghost| ghost.width).sum::<f32>() + self.tab_gap * places.saturating_sub(1) as f32;
-        let fit = fit_items(ends, self.width - natural - gap, *gap, *gap, 0.0);
+        let fit = fit_items(ends, self.width - natural - gap - end_pad, *gap, *gap, 0.0);
         let sized: Vec<(usize, f32, bool)> = fit
             .shown
             .iter()
@@ -302,7 +305,7 @@ impl StripLayout {
             })
             .collect();
         let run = sized.iter().map(|&(_, width, _)| width).sum::<f32>() + gap * sized.len().saturating_sub(1) as f32;
-        let mut start = self.width - run;
+        let mut start = self.width - end_pad - run;
         let slots = sized
             .into_iter()
             .map(|(item, width, short)| {
@@ -311,7 +314,7 @@ impl StripLayout {
                 slot
             })
             .collect();
-        (run + gap, slots)
+        (run + gap + end_pad, slots)
     }
 
     /// Places the tabs the fit keeps from the start edge; the others are not listed as visible, so they are not built.
@@ -1192,7 +1195,8 @@ impl<K: Clone + Eq + Hash + Send + Sync + std::fmt::Debug + 'static> Collection 
             .map(|id| crate::runtime::memory::with_session(cx.frame_ctx(), id, |kept: &mut Browsed<K>| kept.clone()))
             .filter(|(shown, _, _)| shown == &self.shown)
             .and_then(|(_, first, _)| first);
-        let fitting = Fitting { first, selected, mode: self.kind.fit_mode_in(look), kept, ends, gap: cx.tokens.space.gap.inline, ghosts, departed };
+        let end_pad = if self.kind == TabKind::Ribbon && !self.trailing.is_empty() { strip_lead(self.kind, cx.tokens) } else { 0.0 };
+        let fitting = Fitting { first, selected, mode: self.kind.fit_mode_in(look), kept, ends, gap: cx.tokens.space.gap.inline, end_pad, ghosts, departed };
         // Shrinking document tabs stand apart by the inline gap; the other kinds and looks touch.
         let tab_gap = if self.kind.shrinks_in(look) { cx.tokens.space.gap.inline } else { 0.0 };
         StripLayout::new(count, Vec2::new(width, cx.tokens.size.bar.tab), tab_gap, fitting, self.report.clone(), cx.frame_ctx().clone())

@@ -6,12 +6,14 @@ crates/cloud-ui/src/cloud/app.rs            # the app's own file-type picture ho
 crates/text/                                # type samples: font glyphs and character cells, not icons
 crates/draw/src/ui/shape_presets.rs         # the document's own shapes (content)
 crates/draw/src/ui/pen/tool.rs              # the pen's close cue on the canvas (a cursor mark, not a command icon)
-# To review (reported to the coordinator, not yet decided): pair swatch glyph, status badge, window caption marks,
-# disclosure chevron, scroll-bar arrows, dock chevron, tile glyph.
-crates/color-ui/src/ui/pair.rs
-crates/browse/src/ui/relink/badge.rs
-crates/ui-shell/src/shell/caption_button.rs
-crates/ui-widgets/src/controls/disclosure.rs
-crates/ui-canvas/src/canvas/scrollbars/mod.rs
-crates/ui-panels/src/docking/dock_column/bar.rs
+# Permanent exceptions (coordinator decision, 23 Dec): neutral interface marks that follow the text colour, drawn once
+# for every program. Apps must not draw their own versions: their copy of this script keeps the patterns on.
+crates/ui-shell/src/shell/caption_button.rs     # window minimise / maximise / close marks
+crates/ui-widgets/src/controls/disclosure.rs    # the disclosure chevron
+crates/ui-canvas/src/canvas/scrollbars/mod.rs   # scroll-bar arrows
+crates/ui-panels/src/docking/dock_column/bar.rs # the dock column's chevrons
+crates/color-ui/src/ui/pair.rs                  # the colour pair swatch shows the person's live colours
+# Still to review: tile_grid paint_glyph (keep only if it paints an icon handed to it), the relink status badge (check,
+# warning and missing-link signs come from waraq-icons).
 crates/ui-widgets/src/tile_grid/tile.rs
+crates/browse/src/ui/relink/badge.rs

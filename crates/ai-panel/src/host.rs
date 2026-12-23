@@ -17,6 +17,12 @@ pub trait Host {
     }
     /// Replaces the selection as one undoable step; `false` when nothing is selected.
     fn replace_selection(&mut self, text: &str) -> bool;
+    /// Which document is open and its revision. The panel hides its «Undo» as soon as this differs from what it
+    /// was right after the panel's own edit, since undo would then take back something else. An app that keeps the
+    /// default never hides it.
+    fn document_state(&mut self) -> (u64, u64) {
+        (0, 0)
+    }
     /// Undoes the last insert or replace the panel made.
     fn undo(&mut self);
     /// Whether the AI add-on is licensed (the `ai` feature); the owner always is.

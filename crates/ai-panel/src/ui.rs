@@ -355,6 +355,8 @@ pub struct Panel {
     /// The height the preview, the message line and the foot took last time, so the chat gets only the rest.
     tail: f32,
     mark: Option<MarkPainter>,
+    /// The document right after the panel's last edit, while its «Undo» is offered.
+    done: Option<(u64, u64)>,
     transport: Arc<dyn Transport>,
     store: Arc<dyn KeyStore>,
 }
@@ -414,6 +416,7 @@ impl Panel {
             hint: false,
             tail: 150.0,
             mark: None,
+            done: None,
             transport,
             store,
         }
@@ -544,6 +547,7 @@ impl Panel {
 
     /// Draws the panel. `focus` puts the cursor in the box when the panel opens.
     pub fn ui(&mut self, ui: &mut Ui, host: &mut dyn Host, lang: Lang, dark: bool, focus: bool) -> Events {
+        self.forget_stale_undo(host);
         let look = Look { lang, skin: Skin::of(self.provider, dark), provider: self.provider, dark };
         let ctx = ui.ctx().clone();
         self.poll(&ctx, host);
@@ -837,6 +841,7 @@ impl Panel {
                         Apply::Replace => host.replace_selection(&p.text),
                         Apply::Copy => true,
                     };
+                    self.done = done.then(|| host.document_state());
                     self.toast = Some(if done { look.t("تمّ.", "Done.").to_string() } else { look.t("لا يوجد نص محدد.", "Nothing is selected.").to_string() });
                 }
             }
@@ -1176,6 +1181,13 @@ impl Panel {
 
     /// One look at the clipboard at time `now` (seconds).
     #[cfg_attr(not(feature = "web"), allow(dead_code))]
+    fn forget_stale_undo(&mut self, host: &mut dyn Host) {
+        if self.done.is_some_and(|d| d != host.document_state()) {
+            self.done = None;
+            self.toast = None;
+        }
+    }
+
     fn watch_step(&mut self, now: f64, host: &mut dyn Host) {
         if self.clip.primed && now - self.clip.at < WATCH_EVERY {
             return;
@@ -1237,6 +1249,7 @@ impl Panel {
             Apply::Replace => {
                 if host.replace_selection(&body) {
                     self.clip.offer = None;
+                    self.done = Some(host.document_state());
                     self.toast = Some(look.t("تمّ الاستبدال.", "Replaced.").to_string());
                 } else {
                     self.toast = Some(look.t("حدّد نصًا في المستند أولًا.", "Select some text in the document first.").to_string());
@@ -1245,6 +1258,7 @@ impl Panel {
             Apply::Insert => {
                 host.insert_after_selection(&body);
                 self.clip.offer = None;
+                self.done = Some(host.document_state());
                 self.toast = Some(look.t("تمّ الإدراج.", "Inserted.").to_string());
             }
         }

@@ -156,6 +156,13 @@ fn page_setup_rows_stand_two_to_a_line() {
     same_line("Characters per line", "Lines per page");
     same_line("Left-to-right", "Right-to-left");
     assert!(rect("Top").max.y < rect("Left").min.y, "Left and Right are on the line under Top and Bottom");
+    // The fourth column holds Bottom, Right and Height: the short Gutter row under them does not narrow it.
+    let (bottom, right, height) = (rect("Bottom"), rect("Right"), rect("Height"));
+    assert!(
+        (bottom.width() - height.width()).abs() < 1.0 && (right.width() - height.width()).abs() < 1.0,
+        "Bottom, Right and Height are as wide as each other: {bottom:?} {right:?} {height:?}"
+    );
+    assert!((bottom.max.x - height.max.x).abs() < 1.0 && (right.max.x - height.max.x).abs() < 1.0, "the fourth column ends at one edge");
     assert!(rect("No grid").max.y <= rect("Text snaps to characters").min.y, "the last grid kind wraps onto a second line");
     let first = rect("Different First Page");
     assert!((rect("Mirror margins").min.x - first.min.x).abs() < 1.0, "Mirror margins stands at its section's start");

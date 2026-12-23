@@ -805,6 +805,25 @@ impl<'a, K: Clone + Eq + Hash + Send + Sync + std::fmt::Debug + 'static> TabStri
         crate::runtime::memory::with_session(&ctx, id, |kept: &mut Browsed<K>| *kept = (self.shown.clone(), first, carry));
     }
 
+    /// The width the strip takes to show every tab of `tabs` whole, side by side at its ideal width after the room
+    /// before the first: a measure that runs nothing and allocates nothing, so a host that shares a line with the strip
+    /// can size its neighbours before the strip runs. The tabs are dressed as the strip dresses its items; end items are
+    /// not counted.
+    pub fn ideal_width<'r>(&self, ui: &egui::Ui, tabs: impl IntoIterator<Item = Tab<'r>>) -> f32 {
+        let env = crate::runtime::env::Env::of(ui);
+        let gap = tab_gap(self.kind, self.width, env.get::<super::DocumentTabLook>(), &env.tokens);
+        let mut width = strip_lead(self.kind, self.width, &env.tokens);
+        let (mut count, mut sum, mut widest) = (0usize, 0.0_f32, 0.0_f32);
+        for tab in tabs {
+            let each = Collection::dress(self, tab, &RowState::default()).measure_in(ui, waraq_behavior::Proposal::Ideal).x;
+            sum += each;
+            widest = widest.max(each);
+            count += 1;
+        }
+        width += if even(self.kind, self.width) { widest * count as f32 } else { sum };
+        width + gap * count.saturating_sub(1) as f32
+    }
+
     /// With `wheel_selects`, the wheel's whole notches step the shown tab through the tabs in the source's order:
     /// down to later tabs, up to earlier ones. The scroll short of a notch is kept for the next pass, so a trackpad's
     /// small deltas add up; it is dropped when the scroll reverses, when the strip stops at an end, and when the
@@ -1282,12 +1301,28 @@ impl<K: Clone + Eq + Hash + Send + Sync + std::fmt::Debug + 'static> Collection 
             .map(|id| crate::runtime::memory::with_session(cx.frame_ctx(), id, |kept: &mut Browsed<K>| kept.clone()))
             .filter(|(shown, _, _)| shown == &self.shown)
             .and_then(|(_, first, _)| first);
-        let end_pad = if self.kind == TabKind::Ribbon && !self.trailing.is_empty() { strip_lead(self.kind, cx.tokens) } else { 0.0 };
-        let fitting =
-            Fitting { first, selected, mode: self.kind.fit_mode_in(look), kept, ends, gap: cx.tokens.space.gap.inline, end_pad, ghosts, departed };
-        // Shrinking document tabs stand apart by the inline gap; the other kinds and looks touch.
-        let tab_gap = if self.kind.shrinks_in(look) { cx.tokens.space.gap.inline } else { 0.0 };
-        StripLayout::new(count, Vec2::new(width, cx.tokens.size.bar.tab), tab_gap, fitting, self.report.clone(), cx.frame_ctx().clone())
+        let fitting = Fitting {
+            first,
+            selected,
+            mode: self.kind.fit_mode_for(look, self.panel_look),
+            align: self.align,
+            kept,
+            ends,
+            gap: cx.tokens.space.gap.inline,
+            ghosts,
+            departed,
+        };
+        let gap = tab_gap(self.kind, self.width, look, cx.tokens);
+        let measuring = crate::runtime::measure::active(cx.frame_ctx());
+        let mut layout = StripLayout::new(count, Vec2::new(width, cx.tokens.size.bar.tab), gap, fitting, self.report.clone(), measuring);
+        if even(self.kind, self.width) {
+            // Every tab takes the widest measured width, so a tab not yet measured counts for nothing (not the even
+            // share of the row a natural strip starts from).
+            layout.even = true;
+            layout.ideal.iter_mut().for_each(|ideal| *ideal = 0.0);
+            layout.refit();
+        }
+        layout
     }
 
     /// The tab the keyboard is on shows the focus ring, not the whole strip.

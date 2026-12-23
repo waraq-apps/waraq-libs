@@ -8,7 +8,7 @@ use crate::contract::{
 use crate::display::StatusCard;
 use crate::runtime::drag;
 use crate::runtime::env::Label;
-use crate::style::{ComponentStyle, Corners, Insets, Stateful, StyleCx, SurfaceKind, SurfaceLook, TypeRole, UiTokens};
+use crate::style::{ComponentStyle, Corners, StyleCx, SurfaceKind};
 use egui::{Rect, Response, Ui};
 use std::sync::{Arc, Mutex, PoisonError};
 use waraq_behavior::{Metrics, Proposal, Sense};

@@ -25,7 +25,9 @@ use crate::style::{
     TextLook, UiTokens,
 };
 use egui::{Color32, CornerRadius, Pos2, Rect, Response, Vec2};
-use waraq_behavior::{AccessAction, AccessData, Flow, IconId, Insets, Metrics, Mixed, NavShape, PartKey, PressPhase, Proposal, Roving, Sense};
+use waraq_behavior::{
+    AccessAction, AccessData, Flow, IconId, Insets, Metrics, Mixed, NavShape, PartKey, PartRef, PressPhase, Proposal, Roving, Sense,
+};
 use waraq_keymap::Mods;
 use waraq_theme::variant::{Emphasis, Tone};
 use waraq_theme::{Opacity, Rgba, Srgba, Stateful, States, TypeRole, Variant, over};
@@ -1770,19 +1772,13 @@ impl Tile<'_> {
         let look = if failed { &style.name_failed } else { &style.name };
         let ink = cx.resolve(&look.color);
         let mut name_bottom = placed.name.bottom();
-        if !self.renaming {
-            let lines = style.sizes.name_lines;
-            let run = TextRun::new(cx.resolved.label).role(look.role).color(ink);
-            // Lines break between words only: a name with a word wider than the tile is elided instead.
-            let fits = |word: &str| draw.layout(&TextRun::new(word).role(look.role), f32::INFINITY).size().x <= placed.name.width();
-            let wraps = lines > 1 && cx.resolved.label.split_whitespace().all(fits);
-            let run = if wraps {
-                run.wrap(Wrap::Clamp(lines)).align(HAlign::Center)
-            } else if lines > 1 {
-                run.wrap(Wrap::Elide).align(HAlign::Center)
-            } else {
-                run.wrap(Wrap::ElideMiddle)
-            };
+        if let (Some(color), Some(rect)) = (self.label_color, placed.swatch) {
+            draw.data_fill(&PaintShape::Rect(rect, style.plate_radius), DataColor::new(Color32::from(color)));
+        }
+        if !self.renaming
+            && let Some((_, run)) = self.name_run(cx.style, cx.resolved.label, cx.flow.is_rtl(), placed)
+        {
+            let run = run.color(ink);
             let layout = draw.layout(&run, placed.name.width());
             let at = Pos2::new(Self::text_x(placed.name, layout.size().x, cx), placed.name.top());
             draw.galley(at, &layout);

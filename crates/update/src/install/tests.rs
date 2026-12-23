@@ -91,13 +91,13 @@ fn quiet_self_update_keeps_logs_context_and_required_permission_ui() {
 #[trial]
 fn a_release_without_a_checksum_is_refused_before_anything_is_fetched() {
     use crate::http::tests::{Reply, body, serve};
-    let base = App::by_id("wordwaraq").unwrap();
-    let wordwaraq = App { icon_png: Some(b"\x89PNG\r\n\x1a\nfake-png-bytes"), ..*base };
-    let app = &wordwaraq;
+    let base = App::by_id("writewaraq").unwrap();
+    let writewaraq = App { icon_png: Some(b"\x89PNG\r\n\x1a\nfake-png-bytes"), ..*base };
+    let app = &writewaraq;
     let (body, _) = body();
     let (url, requests) = serve(body.clone(), vec![Reply::Full]);
     // Neither a per-file digest nor a SHA256SUMS.txt in the release.
-    let asset = Asset { name: "wordwaraq-0.3.1-test.pkg".into(), size: body.len() as u64, url, sha256: None };
+    let asset = Asset { name: "writewaraq-0.3.1-test.pkg".into(), size: body.len() as u64, url, sha256: None };
     let release = Release { assets: vec![asset.clone()], ..Release::default() };
     let dir = tempfile::tempdir().unwrap();
     let paths = Paths::under(dir.path());
@@ -148,15 +148,15 @@ fn remove_files_refuses_escaping_paths() {
 #[trial]
 fn a_tarball_binary_that_is_a_symlink_out_of_the_tree_is_refused() {
     use std::os::unix::fs::PermissionsExt;
-    let base = App::by_id("wordwaraq").unwrap();
-    let wordwaraq = App { icon_png: Some(b"\x89PNG\r\n\x1a\nfake-png-bytes"), ..*base };
-    let app = &wordwaraq;
+    let base = App::by_id("writewaraq").unwrap();
+    let writewaraq = App { icon_png: Some(b"\x89PNG\r\n\x1a\nfake-png-bytes"), ..*base };
+    let app = &writewaraq;
     let dir = tempfile::tempdir().unwrap();
     let paths = Paths::under(dir.path());
 
     // A working install the rejected update must leave untouched.
-    let good = dir.path().join("wordwaraq-0.3.0-linux-x86_64.tar.gz");
-    tarball(&good, &["wordwaraq-0.3.0-linux-x86_64/bin/wordwaraq"]);
+    let good = dir.path().join("writewaraq-0.3.0-linux-x86_64.tar.gz");
+    tarball(&good, &["writewaraq-0.3.0-linux-x86_64/bin/writewaraq"]);
     let bin = linux::install_tree(app, &good, &paths).unwrap();
     assert_eq!(std::fs::read_to_string(&bin).unwrap(), "hi");
 
@@ -165,7 +165,7 @@ fn a_tarball_binary_that_is_a_symlink_out_of_the_tree_is_refused() {
     std::fs::write(&outside, b"secret").unwrap();
     std::fs::set_permissions(&outside, std::fs::Permissions::from_mode(0o600)).unwrap();
 
-    // A tarball whose bin/wordwaraq is a symlink to that external file.
+    // A tarball whose bin/writewaraq is a symlink to that external file.
     let file = dir.path().join("evil.tar.gz");
     let f = std::fs::File::create(&file).unwrap();
     let mut b = tar::Builder::new(flate2::write::GzEncoder::new(f, flate2::Compression::fast()));
@@ -174,13 +174,13 @@ fn a_tarball_binary_that_is_a_symlink_out_of_the_tree_is_refused() {
     link.set_size(0);
     link.set_mode(0o777);
     link.set_cksum();
-    b.append_link(&mut link, "wordwaraq-0.3.0-linux-x86_64/bin/wordwaraq", &outside).unwrap();
+    b.append_link(&mut link, "writewaraq-0.3.0-linux-x86_64/bin/writewaraq", &outside).unwrap();
     // A second real file so the top folder is detected.
     let mut reg = tar::Header::new_gnu();
     reg.set_size(2);
     reg.set_mode(0o644);
     reg.set_cksum();
-    b.append_data(&mut reg, "wordwaraq-0.3.0-linux-x86_64/share/applications/com.waraqapps.wordwaraq.desktop", &b"hi"[..]).unwrap();
+    b.append_data(&mut reg, "writewaraq-0.3.0-linux-x86_64/share/applications/com.waraqapps.writewaraq.desktop", &b"hi"[..]).unwrap();
     b.into_inner().unwrap().finish().unwrap();
 
     let result = linux::install_tree(app, &file, &paths);
@@ -574,7 +574,7 @@ fn an_oversized_pax_record_is_refused_before_tar_buffers_it() {
     gz.write_all(header.as_bytes()).unwrap();
     gz.write_all(&vec![b'a'; (1 << 20) + 512]).unwrap();
     gz.finish().unwrap();
-    let err = tree::unpack(App::by_id("wordwaraq").unwrap(), &file, &dir.path().join("staging")).unwrap_err();
+    let err = tree::unpack(App::by_id("writewaraq").unwrap(), &file, &dir.path().join("staging")).unwrap_err();
     assert!(err.contains("oversized metadata"), "{err}");
 }
 

@@ -272,6 +272,7 @@ program's group. A drawing that is missing is asked for by id and purpose, never
 | `full_screen` | ملء الشاشة | Full screen |  |
 | `gridlines` | عرض خطوط الشبكة | View gridlines |  |
 | `help` | مساعدة | Help |  |
+| `blocked` | محظور | Blocked | Circle with a slash, red; never mirrored. For a refused or not-followed status |
 | `pen_nib` | قلم بلا لون | Pen (colour from the mark) | `pen` without its blue ink line and blue body, for a pen whose ink colour is shown as a bar under the icon (like `font_color`) |
 | `highlighter_pen_nib` | قلم تمييز بلا لون | Highlighter (colour from the mark) | `highlighter_pen` without its yellow line and body, same use |
 | `ai_claude` | كلود | Claude | AI panel mark (neutral shape, not a logo) |

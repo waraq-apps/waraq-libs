@@ -450,8 +450,10 @@ fn nested_menu_states(fixture: &Fixture) -> (bool, bool, bool) {
     (fixture.by_label("Open nested popover").is_some(), fixture.by_label("Inside popover").is_some(), fixture.by_label("Nested action").is_some())
 }
 
+/// A popover takes outside presses (`Overlay::popover`), so the popover and the menus above and below it are one
+/// absorbing chain: a press inside the popover is inside that chain and closes none of it.
 #[trial]
-fn a_press_in_a_nested_popover_closes_only_its_inner_menu() {
+fn a_press_in_a_nested_popover_keeps_the_chain_open() {
     let mut fixture = nested_absorbing_menus();
     let at = fixture.by_label("Inside popover").expect("the popover control").center();
     let popover = fixture.by_role(Role::DIALOG).first().expect("the popover layer").rect;
@@ -462,7 +464,7 @@ fn a_press_in_a_nested_popover_closes_only_its_inner_menu() {
     fixture.frame(vec![pointer::moved(at), pointer::press(at)]).settle();
     let states = nested_menu_states(&fixture);
     eprintln!("inside B outside C: A={}, B={}, C={}", states.0, states.1, states.2);
-    assert_eq!(states, (true, true, false), "only the inner absorbing menu closes");
+    assert_eq!(states, (true, true, true), "the press is inside the absorbing chain");
 }
 
 #[trial]

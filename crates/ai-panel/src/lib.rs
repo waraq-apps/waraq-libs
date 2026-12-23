@@ -30,4 +30,4 @@ pub use transport::UreqTransport;
 #[cfg(all(feature = "ui", feature = "web"))]
 pub use web::Parent;
 #[cfg(feature = "ui")]
-pub use ui::{Events, Lang, Panel, Skin, plain, ribbon_group};
+pub use ui::{Events, Lang, MarkPainter, Panel, Skin, plain, ribbon_group};

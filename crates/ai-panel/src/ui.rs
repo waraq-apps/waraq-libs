@@ -184,7 +184,7 @@ fn placeholder(look: &Look) -> String {
 
 /// A neutral mark in the provider's accent colour, a different shape for each of the three. They are placeholders for
 /// the marks the design route supplies: waraq-icons ids `ai_claude`, `ai_chatgpt` and `ai_gemini`, drawn as neutral marks, never as
-/// the companies' logos (owner's decision). Until they exist: a speech bubble, a ring with a dot and a diamond. The shapes differ,
+/// the companies' logos (owner's decision). Without the app's set: a speech bubble, two bubbles and a diamond. The shapes differ,
 /// not only the colours, so they read apart at 16, 20 and 32 px and for colour-blind people.
 pub fn glyph(ui: &Ui, rect: Rect, color: Color32, provider: Provider) {
     let painter = ui.painter();
@@ -204,9 +204,10 @@ pub fn glyph(ui: &Ui, rect: Rect, color: Color32, provider: Provider) {
             }
         }
         Provider::ChatGpt => {
-            let r = rect.width().min(rect.height()) * 0.5;
-            painter.circle_stroke(rect.center(), r - 1.5, Stroke::new(rect.height() * 0.14, color));
-            painter.circle_filled(rect.center(), r * 0.26, color);
+            let (w, h) = (rect.width(), rect.height());
+            for min in [rect.min, pos2(rect.min.x + w * 0.3, rect.min.y + h * 0.3)] {
+                painter.rect_stroke(Rect::from_min_size(min, vec2(w * 0.7, h * 0.6)), CornerRadius::same((h * 0.2) as u8), Stroke::new(h * 0.1, color), egui::StrokeKind::Middle);
+            }
         }
         Provider::Gemini => {
             let (c, r) = (rect.center(), rect.width().min(rect.height()) * 0.5);
@@ -328,6 +329,9 @@ pub struct Events {
     pub close: bool,
 }
 
+/// How the app paints a provider's mark (from the family's icon set): the square to fill, and whether it is dark.
+pub type MarkPainter = fn(&Ui, Rect, Provider, bool);
+
 /// The panel's state: one conversation and one model list per provider.
 pub struct Panel {
     pub provider: Provider,
@@ -350,6 +354,7 @@ pub struct Panel {
     hint: bool,
     /// The height the preview, the message line and the foot took last time, so the chat gets only the rest.
     tail: f32,
+    mark: Option<MarkPainter>,
     transport: Arc<dyn Transport>,
     store: Arc<dyn KeyStore>,
 }
@@ -408,6 +413,7 @@ impl Panel {
             clip: ClipWatch::default(),
             hint: false,
             tail: 150.0,
+            mark: None,
             transport,
             store,
         }
@@ -420,6 +426,19 @@ impl Panel {
         self.toast = None;
         self.clip.offer = None;
         self.hint = false;
+    }
+
+    /// Uses the app's mark for each provider in the header, in place of the plain shapes of [`glyph`].
+    pub fn set_mark(&mut self, painter: MarkPainter) {
+        self.mark = Some(painter);
+    }
+
+    /// The mark beside the provider's name.
+    fn paint_mark(&self, ui: &Ui, rect: Rect, look: &Look) {
+        match self.mark {
+            Some(paint) => paint(ui, rect, self.provider, look.dark),
+            None => glyph(ui, rect, look.skin.accent, self.provider),
+        }
     }
 
     /// For pictures and tests: shows the bar the clipboard watch raises when a reply is copied.
@@ -563,7 +582,7 @@ impl Panel {
         }
         ui.allocate_ui_with_layout(vec2(ui.available_width(), 30.0), look.row(), |ui| {
             let (g, _) = ui.allocate_exact_size(vec2(22.0, 22.0), Sense::hover());
-            glyph(ui, g, look.skin.accent, self.provider);
+            self.paint_mark(ui, g, look);
             ui.add_space(8.0);
             ui.label(RichText::new(self.provider.name()).size(18.0).strong().color(look.skin.ink));
             ui.with_layout(look.end(), |ui| {
@@ -1016,7 +1035,7 @@ impl Panel {
             ui.with_layout(look.column(), |ui| {
                 ui.allocate_ui_with_layout(vec2(ui.available_width(), 28.0), look.row(), |ui| {
                     let (g, _) = ui.allocate_exact_size(vec2(20.0, 20.0), Sense::hover());
-                    glyph(ui, g, look.skin.accent, self.provider);
+                    self.paint_mark(ui, g, &look);
                     ui.add_space(8.0);
                     ui.label(RichText::new(self.provider.name()).size(17.0).strong().color(look.skin.ink));
                     ui.with_layout(look.end(), |ui| {

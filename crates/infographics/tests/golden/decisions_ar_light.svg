@@ -1,22 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="352.05" viewBox="0 0 720 352.05" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="355.92" viewBox="0 0 720 355.92" role="img">
 <title>Waraq infographic: decisions</title>
 <desc>لوحة القرارات: الخطوات التالية، قرارات مطلوبة من مجلس المكتبة، 01، اعتماد الفتح أيام الأحد لتجربة مدتها ستة أشهر.، 02، شراء مصباحَي قراءة إضافيين لكل فرع.، 03، نقل ساعة القصة إلى فترة الصباح الهادئة.، 04، دعوة المتطوعين إلى مسح فهرس البطاقات القديم.، 05، مراجعة استبيان الزوار في كل فصل.، تغييرات صغيرة ومنتظمة في كل فصل تفيد أكثر من مشروع كبير واحد.، أرقام تجريبية للتوضيح فقط.</desc>
 <g data-name="Decisions">
-<rect x="4" y="4" width="712" height="319.45" rx="9.89" fill="#2c2c2c"/>
-<text x="690.29" y="38.7" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#5aa9fa" text-anchor="end" font-weight="700" direction="rtl">‏الخطوات التالية‏</text>
-<text x="690.29" y="71.34" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="21.76" fill="#ffffff" text-anchor="end" font-weight="700" direction="rtl">‏قرارات مطلوبة من مجلس المكتبة‏</text>
-<text x="690.29" y="109.89" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="15.82" fill="#5aa9fa" text-anchor="end" font-weight="700" direction="rtl">‏⁦01⁩‏</text>
-<text x="656.67" y="105.9" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11.87" fill="#ffffff" text-anchor="end" direction="rtl">‏اعتماد الفتح أيام الأحد لتجربة مدتها ستة أشهر.‏</text>
-<text x="690.29" y="142.64" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="15.82" fill="#5aa9fa" text-anchor="end" font-weight="700" direction="rtl">‏⁦02⁩‏</text>
-<text x="656.67" y="138.65" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11.87" fill="#ffffff" text-anchor="end" direction="rtl">‏شراء مصباحَي قراءة إضافيين لكل فرع.‏</text>
-<text x="690.29" y="175.39" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="15.82" fill="#5aa9fa" text-anchor="end" font-weight="700" direction="rtl">‏⁦03⁩‏</text>
-<text x="656.67" y="171.4" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11.87" fill="#ffffff" text-anchor="end" direction="rtl">‏نقل ساعة القصة إلى فترة الصباح الهادئة.‏</text>
-<text x="690.29" y="208.15" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="15.82" fill="#5aa9fa" text-anchor="end" font-weight="700" direction="rtl">‏⁦04⁩‏</text>
-<text x="656.67" y="204.15" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11.87" fill="#ffffff" text-anchor="end" direction="rtl">‏دعوة المتطوعين إلى مسح فهرس البطاقات القديم.‏</text>
-<text x="690.29" y="240.9" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="15.82" fill="#5aa9fa" text-anchor="end" font-weight="700" direction="rtl">‏⁦05⁩‏</text>
-<text x="656.67" y="236.9" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11.87" fill="#ffffff" text-anchor="end" direction="rtl">‏مراجعة استبيان الزوار في كل فصل.‏</text>
-<line x1="690.29" y1="263.6" x2="29.71" y2="263.6" stroke="#6b6b6b" stroke-width="1"/>
-<text x="690.29" y="288.43" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10.88" fill="#c0c0c0" text-anchor="end" direction="rtl">‏تغييرات صغيرة ومنتظمة في كل فصل تفيد أكثر من مشروع كبير واحد.‏</text>
+<rect x="4" y="4" width="712" height="323.04" rx="10" fill="#2c2c2c"/>
+<text x="690" y="39.09" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9" fill="#5aa9fa" text-anchor="end" font-weight="700" direction="rtl">‏الخطوات التالية‏</text>
+<text x="690" y="72.1" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="22" fill="#ffffff" text-anchor="end" font-weight="700" direction="rtl">‏قرارات مطلوبة من مجلس المكتبة‏</text>
+<text x="690" y="111.08" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="16" fill="#5aa9fa" text-anchor="end" font-weight="700" direction="rtl">‏⁦01⁩‏</text>
+<text x="656" y="107.04" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="12" fill="#ffffff" text-anchor="end" direction="rtl">‏اعتماد الفتح أيام الأحد لتجربة مدتها ستة أشهر.‏</text>
+<text x="690" y="144.2" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="16" fill="#5aa9fa" text-anchor="end" font-weight="700" direction="rtl">‏⁦02⁩‏</text>
+<text x="656" y="140.16" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="12" fill="#ffffff" text-anchor="end" direction="rtl">‏شراء مصباحَي قراءة إضافيين لكل فرع.‏</text>
+<text x="690" y="177.32" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="16" fill="#5aa9fa" text-anchor="end" font-weight="700" direction="rtl">‏⁦03⁩‏</text>
+<text x="656" y="173.28" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="12" fill="#ffffff" text-anchor="end" direction="rtl">‏نقل ساعة القصة إلى فترة الصباح الهادئة.‏</text>
+<text x="690" y="210.44" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="16" fill="#5aa9fa" text-anchor="end" font-weight="700" direction="rtl">‏⁦04⁩‏</text>
+<text x="656" y="206.4" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="12" fill="#ffffff" text-anchor="end" direction="rtl">‏دعوة المتطوعين إلى مسح فهرس البطاقات القديم.‏</text>
+<text x="690" y="243.56" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="16" fill="#5aa9fa" text-anchor="end" font-weight="700" direction="rtl">‏⁦05⁩‏</text>
+<text x="656" y="239.52" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="12" fill="#ffffff" text-anchor="end" direction="rtl">‏مراجعة استبيان الزوار في كل فصل.‏</text>
+<line x1="690" y1="266.52" x2="30" y2="266.52" stroke="#6b6b6b" stroke-width="1"/>
+<text x="690" y="291.63" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11" fill="#c0c0c0" text-anchor="end" direction="rtl">‏تغييرات صغيرة ومنتظمة في كل فصل تفيد أكثر من مشروع كبير واحد.‏</text>
 </g>
-<text x="716" y="342.33" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="end" direction="rtl">‏أرقام تجريبية للتوضيح فقط.‏</text>
+<text x="716" y="346.13" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="end" direction="rtl">‏أرقام تجريبية للتوضيح فقط.‏</text>
 </svg>

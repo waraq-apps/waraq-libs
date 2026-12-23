@@ -1,67 +1,68 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="273.89" viewBox="0 0 720 273.89" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="296.76" viewBox="0 0 720 296.76" role="img">
 <title>Waraq infographic: range_dots</title>
-<desc>Range Dots: Last year, This year, Fell since last year, Median 4.6, Before, Now, 0, 3, 6, 9, Central, +2.6, 51, 69, Riverside, -0.4, 73, 68, Hillview, +5.9, 29, 33, Eastgate, +1.3, 46, 59, Oakfield, +2.3, 88, 91, Sample figures, for illustration only.</desc>
-<ellipse cx="8.94" cy="13.89" rx="4.94" ry="4.94" fill="#a3abc0"/>
-<text x="19.82" y="17.35" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#a3abc0" text-anchor="start">Last year</text>
-<ellipse cx="90.09" cy="13.89" rx="4.94" ry="4.94" fill="#5aa9fa"/>
-<text x="100.97" y="17.35" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#a3abc0" text-anchor="start">This year</text>
-<ellipse cx="170.39" cy="13.89" rx="4.94" ry="4.94" fill="#ff7b72"/>
-<text x="181.27" y="17.35" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#a3abc0" text-anchor="start">Fell since last year</text>
-<text x="394.33" y="37.77" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#e6e9f2" text-anchor="middle" font-weight="700">Median 4.6</text>
-<text x="658.64" y="58.54" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#a3abc0" text-anchor="end" font-weight="700">Before</text>
-<text x="712.04" y="58.54" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#a3abc0" text-anchor="end" font-weight="700">Now</text>
+<desc>Range Dots: BOOKS PER MEMBER (DOTS) AND ACTIVE MEMBERS, % (COLUMNS), Last year, This year, Fell since last year, Median of all dots 5.4, Before, Now, 0, 3, 6, 9, Central, +2.6, 51, 69, Riverside, -0.4, 73, 68, Hillview, +5.9, 29, 33, Eastgate, +1.3, 46, 59, Oakfield, +2.3, 88, 91, Sample figures, for illustration only.</desc>
+<text x="4" y="13.09" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#a3abc0" text-anchor="start" font-weight="700">BOOKS PER MEMBER (DOTS) AND ACTIVE MEMBERS, % (COLUMNS)</text>
+<ellipse cx="9" cy="33.88" rx="5" ry="5" fill="#a3abc0"/>
+<text x="20" y="37.38" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#a3abc0" text-anchor="start">Last year</text>
+<ellipse cx="91.02" cy="33.88" rx="5" ry="5" fill="#5aa9fa"/>
+<text x="102.02" y="37.38" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#a3abc0" text-anchor="start">This year</text>
+<ellipse cx="172.19" cy="33.88" rx="5" ry="5" fill="#ff7b72"/>
+<text x="183.19" y="37.38" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#a3abc0" text-anchor="start">Fell since last year</text>
+<text x="422.64" y="58.03" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#e6e9f2" text-anchor="middle" font-weight="700">Median of all dots 5.4</text>
+<text x="658" y="79.03" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#a3abc0" text-anchor="end" font-weight="700">Before</text>
+<text x="712" y="79.03" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#a3abc0" text-anchor="end" font-weight="700">Now</text>
 <g data-name="Grid">
-<line x1="225.51" y1="69.27" x2="225.51" y2="227.49" stroke="#39425a" stroke-width="1"/>
-<text x="225.51" y="239.5" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#a3abc0" text-anchor="middle">0</text>
-<line x1="335.61" y1="69.27" x2="335.61" y2="227.49" stroke="#39425a" stroke-width="1"/>
-<text x="335.61" y="239.5" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#a3abc0" text-anchor="middle">3</text>
-<line x1="445.7" y1="69.27" x2="445.7" y2="227.49" stroke="#39425a" stroke-width="1"/>
-<text x="445.7" y="239.5" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#a3abc0" text-anchor="middle">6</text>
-<line x1="555.8" y1="69.27" x2="555.8" y2="227.49" stroke="#39425a" stroke-width="1"/>
-<text x="555.8" y="239.5" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#a3abc0" text-anchor="middle">9</text>
+<line x1="225.6" y1="89.88" x2="225.6" y2="249.88" stroke="#39425a" stroke-width="1"/>
+<text x="225.6" y="262.03" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#a3abc0" text-anchor="middle">0</text>
+<line x1="335.07" y1="89.88" x2="335.07" y2="249.88" stroke="#39425a" stroke-width="1"/>
+<text x="335.07" y="262.03" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#a3abc0" text-anchor="middle">3</text>
+<line x1="444.53" y1="89.88" x2="444.53" y2="249.88" stroke="#39425a" stroke-width="1"/>
+<text x="444.53" y="262.03" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#a3abc0" text-anchor="middle">6</text>
+<line x1="554" y1="89.88" x2="554" y2="249.88" stroke="#39425a" stroke-width="1"/>
+<text x="554" y="262.03" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#a3abc0" text-anchor="middle">9</text>
 </g>
-<line x1="394.33" y1="67.29" x2="394.33" y2="228.48" stroke="#e6e9f2" stroke-width="1.2" stroke-dasharray="4.8 3.6"/>
+<line x1="422.64" y1="87.88" x2="422.64" y2="250.88" stroke="#e6e9f2" stroke-width="1.2" stroke-dasharray="4.8 3.6"/>
 <g data-name="Rows">
-<text x="4" y="88.55" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#e6e9f2" text-anchor="start" font-weight="700">Central</text>
-<rect x="364.97" y="83.61" width="95.42" height="2.97" fill="#4b5366"/>
-<ellipse cx="364.97" cy="85.09" rx="4.45" ry="4.45" fill="#a3abc0" stroke="#171b26" stroke-width="1.5"/>
-<ellipse cx="460.38" cy="85.09" rx="5.44" ry="5.44" fill="#5aa9fa" stroke="#171b26" stroke-width="1.5"/>
-<rect x="469.27" y="78.17" width="29.19" height="13.84" fill="#171b26"/>
-<text x="470.27" y="88.55" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#e6e9f2" text-anchor="start" font-weight="700">+2.6</text>
-<text x="658.64" y="88.55" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#e6e9f2" text-anchor="end">51</text>
-<text x="712.04" y="88.55" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#e6e9f2" text-anchor="end">69</text>
-<text x="4" y="120.19" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#e6e9f2" text-anchor="start" font-weight="700">Riverside</text>
-<rect x="398" y="115.25" width="14.68" height="2.97" fill="#4b5366"/>
-<ellipse cx="412.67" cy="116.73" rx="4.45" ry="4.45" fill="#a3abc0" stroke="#171b26" stroke-width="1.5"/>
-<ellipse cx="398" cy="116.73" rx="5.44" ry="5.44" fill="#ff7b72" stroke="#171b26" stroke-width="1.5"/>
-<rect x="421.56" y="109.81" width="26.52" height="13.84" fill="#171b26"/>
-<text x="422.56" y="120.19" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#e6e9f2" text-anchor="start" font-weight="700">-0.4</text>
-<text x="658.64" y="120.19" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#e6e9f2" text-anchor="end">73</text>
-<text x="712.04" y="120.19" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#e6e9f2" text-anchor="end">68</text>
-<text x="4" y="151.84" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#e6e9f2" text-anchor="start" font-weight="700">Hillview</text>
-<rect x="295.24" y="146.89" width="216.52" height="2.97" fill="#4b5366"/>
-<ellipse cx="295.24" cy="148.38" rx="4.45" ry="4.45" fill="#a3abc0" stroke="#171b26" stroke-width="1.5"/>
-<ellipse cx="511.76" cy="148.38" rx="5.44" ry="5.44" fill="#5aa9fa" stroke="#171b26" stroke-width="1.5"/>
-<rect x="520.65" y="141.46" width="29.19" height="13.84" fill="#171b26"/>
-<text x="521.65" y="151.84" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#e6e9f2" text-anchor="start" font-weight="700">+5.9</text>
-<text x="658.64" y="151.84" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#e6e9f2" text-anchor="end">29</text>
-<text x="712.04" y="151.84" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#e6e9f2" text-anchor="end">33</text>
-<text x="4" y="183.48" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#e6e9f2" text-anchor="start" font-weight="700">Eastgate</text>
-<rect x="386.99" y="178.54" width="47.71" height="2.97" fill="#4b5366"/>
-<ellipse cx="386.99" cy="180.02" rx="4.45" ry="4.45" fill="#a3abc0" stroke="#171b26" stroke-width="1.5"/>
-<ellipse cx="434.69" cy="180.02" rx="5.44" ry="5.44" fill="#5aa9fa" stroke="#171b26" stroke-width="1.5"/>
-<rect x="443.58" y="173.1" width="29.19" height="13.84" fill="#171b26"/>
-<text x="444.58" y="183.48" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#e6e9f2" text-anchor="start" font-weight="700">+1.3</text>
-<text x="658.64" y="183.48" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#e6e9f2" text-anchor="end">46</text>
-<text x="712.04" y="183.48" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#e6e9f2" text-anchor="end">59</text>
-<text x="4" y="215.13" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#e6e9f2" text-anchor="start" font-weight="700">Oakfield</text>
-<rect x="449.37" y="210.18" width="84.41" height="2.97" fill="#4b5366"/>
-<ellipse cx="449.37" cy="211.67" rx="4.45" ry="4.45" fill="#a3abc0" stroke="#171b26" stroke-width="1.5"/>
-<ellipse cx="533.78" cy="211.67" rx="5.44" ry="5.44" fill="#5aa9fa" stroke="#171b26" stroke-width="1.5"/>
-<rect x="542.67" y="204.74" width="29.19" height="13.84" fill="#171b26"/>
-<text x="543.67" y="215.13" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#e6e9f2" text-anchor="start" font-weight="700">+2.3</text>
-<text x="658.64" y="215.13" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#e6e9f2" text-anchor="end">88</text>
-<text x="712.04" y="215.13" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#e6e9f2" text-anchor="end">91</text>
+<text x="4" y="109.38" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#e6e9f2" text-anchor="start" font-weight="700">Central</text>
+<rect x="364.26" y="104.38" width="94.87" height="3" fill="#4b5366"/>
+<ellipse cx="364.26" cy="105.88" rx="4.5" ry="4.5" fill="#a3abc0" stroke="#171b26" stroke-width="1.5"/>
+<ellipse cx="459.13" cy="105.88" rx="5.5" ry="5.5" fill="#5aa9fa" stroke="#171b26" stroke-width="1.5"/>
+<rect x="468.13" y="98.88" width="29.46" height="14" fill="#171b26"/>
+<text x="469.13" y="109.38" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#e6e9f2" text-anchor="start" font-weight="700">+2.6</text>
+<text x="658" y="109.38" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#e6e9f2" text-anchor="end">51</text>
+<text x="712" y="109.38" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#e6e9f2" text-anchor="end">69</text>
+<text x="4" y="141.38" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#e6e9f2" text-anchor="start" font-weight="700">Riverside</text>
+<rect x="397.1" y="136.38" width="14.6" height="3" fill="#4b5366"/>
+<ellipse cx="411.69" cy="137.88" rx="4.5" ry="4.5" fill="#a3abc0" stroke="#171b26" stroke-width="1.5"/>
+<ellipse cx="397.1" cy="137.88" rx="5.5" ry="5.5" fill="#ff7b72" stroke="#171b26" stroke-width="1.5"/>
+<rect x="420.69" y="130.88" width="26.75" height="14" fill="#171b26"/>
+<text x="421.69" y="141.38" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#e6e9f2" text-anchor="start" font-weight="700">-0.4</text>
+<text x="658" y="141.38" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#e6e9f2" text-anchor="end">73</text>
+<text x="712" y="141.38" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#e6e9f2" text-anchor="end">68</text>
+<text x="4" y="173.38" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#e6e9f2" text-anchor="start" font-weight="700">Hillview</text>
+<rect x="294.93" y="168.38" width="215.28" height="3" fill="#4b5366"/>
+<ellipse cx="294.93" cy="169.88" rx="4.5" ry="4.5" fill="#a3abc0" stroke="#171b26" stroke-width="1.5"/>
+<ellipse cx="510.21" cy="169.88" rx="5.5" ry="5.5" fill="#5aa9fa" stroke="#171b26" stroke-width="1.5"/>
+<rect x="519.21" y="162.88" width="29.46" height="14" fill="#171b26"/>
+<text x="520.21" y="173.38" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#e6e9f2" text-anchor="start" font-weight="700">+5.9</text>
+<text x="658" y="173.38" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#e6e9f2" text-anchor="end">29</text>
+<text x="712" y="173.38" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#e6e9f2" text-anchor="end">33</text>
+<text x="4" y="205.38" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#e6e9f2" text-anchor="start" font-weight="700">Eastgate</text>
+<rect x="386.15" y="200.38" width="47.44" height="3" fill="#4b5366"/>
+<ellipse cx="386.15" cy="201.88" rx="4.5" ry="4.5" fill="#a3abc0" stroke="#171b26" stroke-width="1.5"/>
+<ellipse cx="433.59" cy="201.88" rx="5.5" ry="5.5" fill="#5aa9fa" stroke="#171b26" stroke-width="1.5"/>
+<rect x="442.59" y="194.88" width="29.46" height="14" fill="#171b26"/>
+<text x="443.59" y="205.38" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#e6e9f2" text-anchor="start" font-weight="700">+1.3</text>
+<text x="658" y="205.38" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#e6e9f2" text-anchor="end">46</text>
+<text x="712" y="205.38" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#e6e9f2" text-anchor="end">59</text>
+<text x="4" y="237.38" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#e6e9f2" text-anchor="start" font-weight="700">Oakfield</text>
+<rect x="448.18" y="232.38" width="83.92" height="3" fill="#4b5366"/>
+<ellipse cx="448.18" cy="233.88" rx="4.5" ry="4.5" fill="#a3abc0" stroke="#171b26" stroke-width="1.5"/>
+<ellipse cx="532.11" cy="233.88" rx="5.5" ry="5.5" fill="#5aa9fa" stroke="#171b26" stroke-width="1.5"/>
+<rect x="541.11" y="226.88" width="29.46" height="14" fill="#171b26"/>
+<text x="542.11" y="237.38" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#e6e9f2" text-anchor="start" font-weight="700">+2.3</text>
+<text x="658" y="237.38" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#e6e9f2" text-anchor="end">88</text>
+<text x="712" y="237.38" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#e6e9f2" text-anchor="end">91</text>
 </g>
-<text x="4" y="264.17" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#a3abc0" text-anchor="start" font-style="italic">Sample figures, for illustration only.</text>
+<text x="4" y="286.97" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#a3abc0" text-anchor="start" font-style="italic">Sample figures, for illustration only.</text>
 </svg>

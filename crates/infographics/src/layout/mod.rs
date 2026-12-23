@@ -384,7 +384,11 @@ impl B {
         let mut cx = 0.0f32;
         let mut cy = 0.0f32;
         for (mark, label) in items {
-            let dm = if matches!(mark, Mark::Shape(..) | Mark::Flow(_) | Mark::Status(_) | Mark::Diamond(_) | Mark::Italic) { d * 1.5 } else { d };
+            let dm = if matches!(mark, Mark::Shape(..) | Mark::Flow(_) | Mark::Status(_) | Mark::Diamond(_) | Mark::Dashed(_) | Mark::Italic) {
+                d * 1.5
+            } else {
+                d
+            };
             let tw = (self.width_of(label, &ts) / 0.94 + 3.0).min(w - dm - 6.0);
             let iw = dm + self.sp(6.0) + tw + self.sp(16.0);
             if cx > 0.0 && cx + iw > w {
@@ -399,10 +403,13 @@ impl B {
                 Mark::Flow(s) => flow::state_glyph(self, mx, my, dm, s),
                 Mark::Status(s) => lists::dot_glyph(self, mx, my, dm, s),
                 Mark::Diamond(c) => self.shape_mark(mx, my, dm, 4, *c),
-                Mark::Dashed(c) => self.dot(mx, my, d, None, Some(Stroke::dashed(*c, 1.5))),
+                Mark::Dashed(c) => self.dot(mx, my, dm * 0.85, None, Some(Stroke::dashed(*c, 1.5))),
                 Mark::Italic => {
                     let mute = self.pal.mute;
-                    self.text(x + cx, y + cy, dm, row_h, "Ab", &self.ts(10.0, false, mute).lines(1).middle().italic());
+                    // Arabic has no italic: the sample word is only muted.
+                    let (word, ts) = (if self.rtl { "أب" } else { "Ab" }, self.ts(10.0, false, mute).lines(1).middle());
+                    let ts = if self.rtl { ts } else { ts.italic() };
+                    self.text(x + cx, y + cy, dm, row_h, word, &ts);
                 }
                 Mark::Tick(c) => self.line(mx, my - d * 0.7, mx, my + d * 0.7, Stroke::new(*c, 2.0)),
             }

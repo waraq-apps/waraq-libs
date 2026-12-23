@@ -39,7 +39,7 @@ pub(super) fn clustered_columns(b: &mut B, d: &ClusteredColumns) -> f32 {
         .map(|(i, n)| (if i == 0 { tone_a } else { tone_b }, n.clone()))
         .collect();
     if !names.is_empty() {
-        y += b.legend(0.0, 0.0, w, &names) + b.sp(8.0);
+        y += b.legend(0.0, y, w, &names) + b.sp(8.0);
     }
     let n = d.cats.len().min(24);
     let mut vmax = d.max.filter(|m| m.is_finite() && *m > 0.0).unwrap_or(0.0);

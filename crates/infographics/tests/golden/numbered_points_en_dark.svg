@@ -1,37 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="238.09" viewBox="0 0 720 238.09" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="240.68" viewBox="0 0 720 240.68" role="img">
 <title>Waraq infographic: numbered_points</title>
-<desc>Numbered Points: 1, Weekends fill first., Saturday brings 29% of the week&apos;s visits, and the study desks are full by noon., 2, Mornings are quiet., Only 1 visit in 5 happens before noon; the reading rooms stay half empty., 3, Families stay longest., A visit with children lasts twice as long as a visit alone., 4, One shelf does a lot of work., Fiction accounts for about a third of all loans., 5, Reminders work., Members who get a message return their books 3 days sooner., Sample figures, for illustration only.</desc>
+<desc>Numbered Points: 1, Weekends fill first., Saturday brings 29% of the week&apos;s visits, and the study desks are full by noon., 2, Mornings are quiet., Only 1 visit in 5 happens before noon; the reading rooms stay half empty., 3, Families stay longest., A visit with children lasts twice as long as a visit alone., 4, One shelf does a lot of work., Fiction is the most borrowed category, at about a quarter of all loans., 5, Reminders work., Members who get a message return their books 3 days sooner., Sample figures, for illustration only.</desc>
 <g data-name="Points">
 <g data-name="Point 1">
-<ellipse cx="17.84" cy="17.84" rx="13.84" ry="13.84" fill="#ff7b72"/>
-<text x="17.84" y="22" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11.87" fill="#0f1219" text-anchor="middle" font-weight="700">1</text>
-<text x="45.53" y="15.99" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11.87" fill="#e6e9f2" text-anchor="start" font-weight="700">Weekends fill first.</text>
-<text x="45.53" y="30.65" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.88" fill="#a3abc0" text-anchor="start">Saturday brings 29% of the week&apos;s visits, and the study desks are full by noon.</text>
+<ellipse cx="18" cy="18" rx="14" ry="14" fill="#5aa9fa"/>
+<text x="18" y="22.2" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="12" fill="#0f1219" text-anchor="middle" font-weight="700">1</text>
+<text x="46" y="16.12" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="12" fill="#e6e9f2" text-anchor="start" font-weight="700">Weekends fill first.</text>
+<text x="46" y="30.95" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#a3abc0" text-anchor="start">Saturday brings 29% of the week&apos;s visits, and the study desks are full by noon.</text>
 </g>
 <g data-name="Point 2">
-<ellipse cx="17.84" cy="61.71" rx="13.84" ry="13.84" fill="#4cc38a"/>
-<text x="17.84" y="65.86" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11.87" fill="#0f1219" text-anchor="middle" font-weight="700">2</text>
-<text x="45.53" y="59.85" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11.87" fill="#e6e9f2" text-anchor="start" font-weight="700">Mornings are quiet.</text>
-<text x="45.53" y="74.52" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.88" fill="#a3abc0" text-anchor="start">Only 1 visit in 5 happens before noon; the reading rooms stay half empty.</text>
+<ellipse cx="18" cy="62.36" rx="14" ry="14" fill="#5aa9fa"/>
+<text x="18" y="66.56" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="12" fill="#0f1219" text-anchor="middle" font-weight="700">2</text>
+<text x="46" y="60.48" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="12" fill="#e6e9f2" text-anchor="start" font-weight="700">Mornings are quiet.</text>
+<text x="46" y="75.31" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#a3abc0" text-anchor="start">Only 1 visit in 5 happens before noon; the reading rooms stay half empty.</text>
 </g>
 <g data-name="Point 3">
-<ellipse cx="17.84" cy="105.58" rx="13.84" ry="13.84" fill="#4cc38a"/>
-<text x="17.84" y="109.73" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11.87" fill="#0f1219" text-anchor="middle" font-weight="700">3</text>
-<text x="45.53" y="103.72" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11.87" fill="#e6e9f2" text-anchor="start" font-weight="700">Families stay longest.</text>
-<text x="45.53" y="118.38" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.88" fill="#a3abc0" text-anchor="start">A visit with children lasts twice as long as a visit alone.</text>
+<ellipse cx="18" cy="106.72" rx="14" ry="14" fill="#5aa9fa"/>
+<text x="18" y="110.92" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="12" fill="#0f1219" text-anchor="middle" font-weight="700">3</text>
+<text x="46" y="104.84" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="12" fill="#e6e9f2" text-anchor="start" font-weight="700">Families stay longest.</text>
+<text x="46" y="119.67" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#a3abc0" text-anchor="start">A visit with children lasts twice as long as a visit alone.</text>
 </g>
 <g data-name="Point 4">
-<ellipse cx="17.84" cy="149.45" rx="13.84" ry="13.84" fill="#ff7b72"/>
-<text x="17.84" y="153.6" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11.87" fill="#0f1219" text-anchor="middle" font-weight="700">4</text>
-<text x="45.53" y="147.59" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11.87" fill="#e6e9f2" text-anchor="start" font-weight="700">One shelf does a lot of work.</text>
-<text x="45.53" y="162.25" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.88" fill="#a3abc0" text-anchor="start">Fiction accounts for about a third of all loans.</text>
+<ellipse cx="18" cy="151.08" rx="14" ry="14" fill="#5aa9fa"/>
+<text x="18" y="155.28" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="12" fill="#0f1219" text-anchor="middle" font-weight="700">4</text>
+<text x="46" y="149.2" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="12" fill="#e6e9f2" text-anchor="start" font-weight="700">One shelf does a lot of work.</text>
+<text x="46" y="164.03" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#a3abc0" text-anchor="start">Fiction is the most borrowed category, at about a quarter of all loans.</text>
 </g>
 <g data-name="Point 5">
-<ellipse cx="17.84" cy="193.31" rx="13.84" ry="13.84" fill="#4cc38a"/>
-<text x="17.84" y="197.47" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11.87" fill="#0f1219" text-anchor="middle" font-weight="700">5</text>
-<text x="45.53" y="191.45" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11.87" fill="#e6e9f2" text-anchor="start" font-weight="700">Reminders work.</text>
-<text x="45.53" y="206.12" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.88" fill="#a3abc0" text-anchor="start">Members who get a message return their books 3 days sooner.</text>
+<ellipse cx="18" cy="195.44" rx="14" ry="14" fill="#5aa9fa"/>
+<text x="18" y="199.64" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="12" fill="#0f1219" text-anchor="middle" font-weight="700">5</text>
+<text x="46" y="193.56" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="12" fill="#e6e9f2" text-anchor="start" font-weight="700">Reminders work.</text>
+<text x="46" y="208.39" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#a3abc0" text-anchor="start">Members who get a message return their books 3 days sooner.</text>
 </g>
 </g>
-<text x="4" y="228.37" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#a3abc0" text-anchor="start" font-style="italic">Sample figures, for illustration only.</text>
+<text x="4" y="230.89" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#a3abc0" text-anchor="start" font-style="italic">Sample figures, for illustration only.</text>
 </svg>

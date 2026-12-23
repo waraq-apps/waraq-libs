@@ -1,46 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="275.75" viewBox="0 0 720 275.75" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="278.76" viewBox="0 0 720 278.76" role="img">
 <title>Waraq infographic: bullet_bars</title>
 <desc>أشرطة الفعلي والخطة: يبدأ المقياس من 50%، المركزي، 87.4%، الخطة 89%، -1.6، الضفة، 91%، الخطة 89%، +2، التلة، 68%، الخطة 77%، -9، الشرقي، 89%، الخطة 88%، +1، البستان، 74%، الخطة 79%، -5، عند الخطة أو فوقها، ضمن 5 نقاط، أقل بأكثر من 5، الخطة، أرقام تجريبية للتوضيح فقط.</desc>
-<text x="716" y="12.99" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#a3abc0" text-anchor="end" font-weight="700" direction="rtl">‏يبدأ المقياس من ⁦50%⁩‏</text>
+<text x="716" y="13.09" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9" fill="#a3abc0" text-anchor="end" font-weight="700" direction="rtl">‏يبدأ المقياس من ⁦50%⁩‏</text>
 <g data-name="Bars">
-<text x="716" y="47.24" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10.88" fill="#e6e9f2" text-anchor="end" font-weight="700" direction="rtl">‏المركزي‏</text>
-<rect x="236.19" y="36.51" width="315.26" height="13.84" rx="2.97" fill="#2e364b"/>
-<rect x="315.64" y="36.51" width="235.81" height="13.84" rx="2.97" fill="#5aa9fa"/>
-<line x1="305.55" y1="31.57" x2="305.55" y2="55.3" stroke="#e6e9f2" stroke-width="2"/>
-<text x="228.28" y="47.24" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.88" fill="#e6e9f2" text-anchor="end" font-weight="700" direction="rtl">‏⁦87.4%⁩‏</text>
-<text x="174.88" y="46.9" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9.89" fill="#a3abc0" text-anchor="end" direction="rtl">‏الخطة ⁦89%⁩، ⁦-1.6⁩‏</text>
-<text x="716" y="86.8" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10.88" fill="#e6e9f2" text-anchor="end" font-weight="700" direction="rtl">‏الضفة‏</text>
-<rect x="236.19" y="76.07" width="315.26" height="13.84" rx="2.97" fill="#2e364b"/>
-<rect x="292.94" y="76.07" width="258.51" height="13.84" rx="2.97" fill="#4cc38a"/>
-<line x1="305.55" y1="71.13" x2="305.55" y2="94.86" stroke="#e6e9f2" stroke-width="2"/>
-<text x="228.28" y="86.8" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.88" fill="#e6e9f2" text-anchor="end" font-weight="700" direction="rtl">‏⁦91%⁩‏</text>
-<text x="174.88" y="86.45" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9.89" fill="#a3abc0" text-anchor="end" direction="rtl">‏الخطة ⁦89%⁩، ⁦+2⁩‏</text>
-<text x="716" y="126.36" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10.88" fill="#e6e9f2" text-anchor="end" font-weight="700" direction="rtl">‏التلة‏</text>
-<rect x="236.19" y="115.63" width="315.26" height="13.84" rx="2.97" fill="#2e364b"/>
-<rect x="437.96" y="115.63" width="113.49" height="13.84" rx="2.97" fill="#ff7b72"/>
-<line x1="381.21" y1="110.68" x2="381.21" y2="134.41" stroke="#e6e9f2" stroke-width="2"/>
-<text x="228.28" y="126.36" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.88" fill="#e6e9f2" text-anchor="end" font-weight="700" direction="rtl">‏⁦68%⁩‏</text>
-<text x="174.88" y="126.01" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9.89" fill="#a3abc0" text-anchor="end" direction="rtl">‏الخطة ⁦77%⁩، ⁦-9⁩‏</text>
-<text x="716" y="165.91" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10.88" fill="#e6e9f2" text-anchor="end" font-weight="700" direction="rtl">‏الشرقي‏</text>
-<rect x="236.19" y="155.18" width="315.26" height="13.84" rx="2.97" fill="#2e364b"/>
-<rect x="305.55" y="155.18" width="245.9" height="13.84" rx="2.97" fill="#4cc38a"/>
-<line x1="311.85" y1="150.24" x2="311.85" y2="173.97" stroke="#e6e9f2" stroke-width="2"/>
-<text x="228.28" y="165.91" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.88" fill="#e6e9f2" text-anchor="end" font-weight="700" direction="rtl">‏⁦89%⁩‏</text>
-<text x="174.88" y="165.56" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9.89" fill="#a3abc0" text-anchor="end" direction="rtl">‏الخطة ⁦88%⁩، ⁦+1⁩‏</text>
-<text x="716" y="205.47" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10.88" fill="#e6e9f2" text-anchor="end" font-weight="700" direction="rtl">‏البستان‏</text>
-<rect x="236.19" y="194.74" width="315.26" height="13.84" rx="2.97" fill="#2e364b"/>
-<rect x="400.13" y="194.74" width="151.32" height="13.84" rx="2.97" fill="#5aa9fa"/>
-<line x1="368.6" y1="189.79" x2="368.6" y2="213.53" stroke="#e6e9f2" stroke-width="2"/>
-<text x="228.28" y="205.47" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.88" fill="#e6e9f2" text-anchor="end" font-weight="700" direction="rtl">‏⁦74%⁩‏</text>
-<text x="174.88" y="205.12" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9.89" fill="#a3abc0" text-anchor="end" direction="rtl">‏الخطة ⁦79%⁩، ⁦-5⁩‏</text>
+<text x="716" y="47.73" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11" fill="#e6e9f2" text-anchor="end" font-weight="700" direction="rtl">‏المركزي‏</text>
+<rect x="236.88" y="36.88" width="314.48" height="14" rx="3" fill="#2e364b"/>
+<rect x="316.13" y="36.88" width="235.23" height="14" rx="3" fill="#5aa9fa"/>
+<line x1="306.07" y1="31.88" x2="306.07" y2="55.88" stroke="#e6e9f2" stroke-width="2"/>
+<text x="228.88" y="47.73" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#e6e9f2" text-anchor="end" font-weight="700" direction="rtl">‏⁦87.4%⁩‏</text>
+<text x="174.88" y="47.38" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#a3abc0" text-anchor="end" direction="rtl">‏الخطة ⁦89%⁩، ⁦-1.6⁩‏</text>
+<text x="716" y="87.73" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11" fill="#e6e9f2" text-anchor="end" font-weight="700" direction="rtl">‏الضفة‏</text>
+<rect x="236.88" y="76.88" width="314.48" height="14" rx="3" fill="#2e364b"/>
+<rect x="293.49" y="76.88" width="257.87" height="14" rx="3" fill="#4cc38a"/>
+<line x1="306.07" y1="71.88" x2="306.07" y2="95.88" stroke="#e6e9f2" stroke-width="2"/>
+<text x="228.88" y="87.73" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#e6e9f2" text-anchor="end" font-weight="700" direction="rtl">‏⁦91%⁩‏</text>
+<text x="174.88" y="87.38" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#a3abc0" text-anchor="end" direction="rtl">‏الخطة ⁦89%⁩، ⁦+2⁩‏</text>
+<text x="716" y="127.73" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11" fill="#e6e9f2" text-anchor="end" font-weight="700" direction="rtl">‏التلة‏</text>
+<rect x="236.88" y="116.88" width="314.48" height="14" rx="3" fill="#2e364b"/>
+<rect x="438.15" y="116.88" width="113.21" height="14" rx="3" fill="#ff7b72"/>
+<line x1="381.54" y1="111.88" x2="381.54" y2="135.88" stroke="#e6e9f2" stroke-width="2"/>
+<text x="228.88" y="127.73" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#e6e9f2" text-anchor="end" font-weight="700" direction="rtl">‏⁦68%⁩‏</text>
+<text x="174.88" y="127.38" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#a3abc0" text-anchor="end" direction="rtl">‏الخطة ⁦77%⁩، ⁦-9⁩‏</text>
+<text x="716" y="167.73" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11" fill="#e6e9f2" text-anchor="end" font-weight="700" direction="rtl">‏الشرقي‏</text>
+<rect x="236.88" y="156.88" width="314.48" height="14" rx="3" fill="#2e364b"/>
+<rect x="306.07" y="156.88" width="245.29" height="14" rx="3" fill="#4cc38a"/>
+<line x1="312.36" y1="151.88" x2="312.36" y2="175.88" stroke="#e6e9f2" stroke-width="2"/>
+<text x="228.88" y="167.73" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#e6e9f2" text-anchor="end" font-weight="700" direction="rtl">‏⁦89%⁩‏</text>
+<text x="174.88" y="167.38" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#a3abc0" text-anchor="end" direction="rtl">‏الخطة ⁦88%⁩، ⁦+1⁩‏</text>
+<text x="716" y="207.73" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11" fill="#e6e9f2" text-anchor="end" font-weight="700" direction="rtl">‏البستان‏</text>
+<rect x="236.88" y="196.88" width="314.48" height="14" rx="3" fill="#2e364b"/>
+<rect x="400.41" y="196.88" width="150.95" height="14" rx="3" fill="#5aa9fa"/>
+<line x1="368.96" y1="191.88" x2="368.96" y2="215.88" stroke="#e6e9f2" stroke-width="2"/>
+<text x="228.88" y="207.73" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#e6e9f2" text-anchor="end" font-weight="700" direction="rtl">‏⁦74%⁩‏</text>
+<text x="174.88" y="207.38" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#a3abc0" text-anchor="end" direction="rtl">‏الخطة ⁦79%⁩، ⁦-5⁩‏</text>
 </g>
-<ellipse cx="711.06" cy="237.26" rx="4.94" ry="4.94" fill="#4cc38a"/>
-<text x="700.18" y="240.72" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9.89" fill="#a3abc0" text-anchor="end" direction="rtl">‏عند الخطة أو فوقها‏</text>
-<ellipse cx="588.99" cy="237.26" rx="4.94" ry="4.94" fill="#5aa9fa"/>
-<text x="578.11" y="240.72" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9.89" fill="#a3abc0" text-anchor="end" direction="rtl">‏ضمن ⁦5⁩ نقاط‏</text>
-<ellipse cx="505.53" cy="237.26" rx="4.94" ry="4.94" fill="#ff7b72"/>
-<text x="494.65" y="240.72" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9.89" fill="#a3abc0" text-anchor="end" direction="rtl">‏أقل بأكثر من ⁦5⁩‏</text>
-<line x1="403.45" y1="230.34" x2="403.45" y2="244.18" stroke="#e6e9f2" stroke-width="2"/>
-<text x="392.58" y="240.72" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9.89" fill="#a3abc0" text-anchor="end" direction="rtl">‏الخطة‏</text>
-<text x="716" y="266.03" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#a3abc0" text-anchor="end" direction="rtl">‏أرقام تجريبية للتوضيح فقط.‏</text>
+<ellipse cx="711" cy="239.88" rx="5" ry="5" fill="#4cc38a"/>
+<text x="700" y="243.38" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#a3abc0" text-anchor="end" direction="rtl">‏عند الخطة أو فوقها‏</text>
+<ellipse cx="587.6" cy="239.88" rx="5" ry="5" fill="#5aa9fa"/>
+<text x="576.6" y="243.38" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#a3abc0" text-anchor="end" direction="rtl">‏ضمن ⁦5⁩ نقاط‏</text>
+<ellipse cx="503.23" cy="239.88" rx="5" ry="5" fill="#ff7b72"/>
+<text x="492.23" y="243.38" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#a3abc0" text-anchor="end" direction="rtl">‏أقل بأكثر من ⁦5⁩‏</text>
+<line x1="400.04" y1="232.88" x2="400.04" y2="246.88" stroke="#e6e9f2" stroke-width="2"/>
+<text x="389.04" y="243.38" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#a3abc0" text-anchor="end" direction="rtl">‏الخطة‏</text>
+<text x="716" y="268.97" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9" fill="#a3abc0" text-anchor="end" direction="rtl">‏أرقام تجريبية للتوضيح فقط.‏</text>
 </svg>

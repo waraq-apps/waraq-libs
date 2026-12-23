@@ -1,38 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="146.76" viewBox="0 0 720 146.76" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="148.32" viewBox="0 0 720 148.32" role="img">
 <title>Waraq infographic: kv_cards</title>
 <desc>بطاقات الحقائق: الإعارة، مواد معارة، 1486، أُعيدت اليوم، 213، متأخرة، 69، الأعضاء، نشطون، 2210، جدد هذا الشهر، 214، منقطعون، 87، الفعاليات، محجوزة، 36، حضرها الأعضاء، 29، في قائمة الانتظار، 7، أرقام تجريبية للتوضيح فقط.</desc>
 <g data-name="Card">
-<rect x="486.58" y="4" width="229.42" height="114.16" rx="7.91" fill="#ffffff" stroke="#e1e1e1" stroke-width="1"/>
-<text x="702.16" y="26.83" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="end" font-weight="700" direction="rtl">‏الإعارة‏</text>
-<line x1="702.16" y1="34.54" x2="500.42" y2="34.54" stroke="#e1e1e1" stroke-width="1"/>
-<text x="702.16" y="54.42" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10.88" fill="#5e5e5e" text-anchor="end" direction="rtl">‏مواد معارة‏</text>
-<text x="500.42" y="54.77" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11.87" fill="#2c2c2c" text-anchor="start" font-weight="700" direction="rtl">‏⁦1486⁩‏</text>
-<text x="702.16" y="76.69" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10.88" fill="#5e5e5e" text-anchor="end" direction="rtl">‏أُعيدت اليوم‏</text>
-<text x="500.42" y="77.04" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11.87" fill="#2c2c2c" text-anchor="start" font-weight="700" direction="rtl">‏⁦213⁩‏</text>
-<text x="702.16" y="98.96" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10.88" fill="#5e5e5e" text-anchor="end" direction="rtl">‏متأخرة‏</text>
-<text x="500.42" y="99.31" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11.87" fill="#2c2c2c" text-anchor="start" font-weight="700" direction="rtl">‏⁦69⁩‏</text>
+<rect x="486.67" y="4" width="229.33" height="115.44" rx="8" fill="#ffffff" stroke="#e1e1e1" stroke-width="1"/>
+<text x="702" y="27.09" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="end" font-weight="700" direction="rtl">‏الإعارة‏</text>
+<line x1="702" y1="34.88" x2="500.67" y2="34.88" stroke="#e1e1e1" stroke-width="1"/>
+<text x="702" y="54.99" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11" fill="#5e5e5e" text-anchor="end" direction="rtl">‏مواد معارة‏</text>
+<text x="500.67" y="55.34" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="12" fill="#2c2c2c" text-anchor="start" font-weight="700" direction="rtl">‏⁦1486⁩‏</text>
+<text x="702" y="77.51" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11" fill="#5e5e5e" text-anchor="end" direction="rtl">‏أُعيدت اليوم‏</text>
+<text x="500.67" y="77.86" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="12" fill="#2c2c2c" text-anchor="start" font-weight="700" direction="rtl">‏⁦213⁩‏</text>
+<text x="702" y="100.03" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11" fill="#5e5e5e" text-anchor="end" direction="rtl">‏متأخرة‏</text>
+<text x="500.67" y="100.38" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="12" fill="#2c2c2c" text-anchor="start" font-weight="700" direction="rtl">‏⁦69⁩‏</text>
 </g>
 <g data-name="Card">
-<rect x="245.29" y="4" width="229.42" height="114.16" rx="7.91" fill="#ffffff" stroke="#e1e1e1" stroke-width="1"/>
-<text x="460.87" y="26.83" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="end" font-weight="700" direction="rtl">‏الأعضاء‏</text>
-<line x1="460.87" y1="34.54" x2="259.13" y2="34.54" stroke="#e1e1e1" stroke-width="1"/>
-<text x="460.87" y="54.42" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10.88" fill="#5e5e5e" text-anchor="end" direction="rtl">‏نشطون‏</text>
-<text x="259.13" y="54.77" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11.87" fill="#2c2c2c" text-anchor="start" font-weight="700" direction="rtl">‏⁦2210⁩‏</text>
-<text x="460.87" y="76.69" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10.88" fill="#5e5e5e" text-anchor="end" direction="rtl">‏جدد هذا الشهر‏</text>
-<text x="259.13" y="77.04" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11.87" fill="#2c2c2c" text-anchor="start" font-weight="700" direction="rtl">‏⁦214⁩‏</text>
-<text x="460.87" y="98.96" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10.88" fill="#5e5e5e" text-anchor="end" direction="rtl">‏منقطعون‏</text>
-<text x="259.13" y="99.31" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11.87" fill="#2c2c2c" text-anchor="start" font-weight="700" direction="rtl">‏⁦87⁩‏</text>
+<rect x="245.33" y="4" width="229.33" height="115.44" rx="8" fill="#ffffff" stroke="#e1e1e1" stroke-width="1"/>
+<text x="460.67" y="27.09" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="end" font-weight="700" direction="rtl">‏الأعضاء‏</text>
+<line x1="460.67" y1="34.88" x2="259.33" y2="34.88" stroke="#e1e1e1" stroke-width="1"/>
+<text x="460.67" y="54.99" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11" fill="#5e5e5e" text-anchor="end" direction="rtl">‏نشطون‏</text>
+<text x="259.33" y="55.34" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="12" fill="#2c2c2c" text-anchor="start" font-weight="700" direction="rtl">‏⁦2210⁩‏</text>
+<text x="460.67" y="77.51" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11" fill="#5e5e5e" text-anchor="end" direction="rtl">‏جدد هذا الشهر‏</text>
+<text x="259.33" y="77.86" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="12" fill="#2c2c2c" text-anchor="start" font-weight="700" direction="rtl">‏⁦214⁩‏</text>
+<text x="460.67" y="100.03" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11" fill="#5e5e5e" text-anchor="end" direction="rtl">‏منقطعون‏</text>
+<text x="259.33" y="100.38" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="12" fill="#2c2c2c" text-anchor="start" font-weight="700" direction="rtl">‏⁦87⁩‏</text>
 </g>
 <g data-name="Card">
-<rect x="4" y="4" width="229.42" height="114.16" rx="7.91" fill="#ffffff" stroke="#e1e1e1" stroke-width="1"/>
-<text x="219.58" y="26.83" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="end" font-weight="700" direction="rtl">‏الفعاليات‏</text>
-<line x1="219.58" y1="34.54" x2="17.84" y2="34.54" stroke="#e1e1e1" stroke-width="1"/>
-<text x="219.58" y="54.42" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10.88" fill="#5e5e5e" text-anchor="end" direction="rtl">‏محجوزة‏</text>
-<text x="17.84" y="54.77" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11.87" fill="#2c2c2c" text-anchor="start" font-weight="700" direction="rtl">‏⁦36⁩‏</text>
-<text x="219.58" y="76.69" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10.88" fill="#5e5e5e" text-anchor="end" direction="rtl">‏حضرها الأعضاء‏</text>
-<text x="17.84" y="77.04" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11.87" fill="#2c2c2c" text-anchor="start" font-weight="700" direction="rtl">‏⁦29⁩‏</text>
-<text x="219.58" y="98.96" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10.88" fill="#5e5e5e" text-anchor="end" direction="rtl">‏في قائمة الانتظار‏</text>
-<text x="17.84" y="99.31" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11.87" fill="#2c2c2c" text-anchor="start" font-weight="700" direction="rtl">‏⁦7⁩‏</text>
+<rect x="4" y="4" width="229.33" height="115.44" rx="8" fill="#ffffff" stroke="#e1e1e1" stroke-width="1"/>
+<text x="219.33" y="27.09" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="end" font-weight="700" direction="rtl">‏الفعاليات‏</text>
+<line x1="219.33" y1="34.88" x2="18" y2="34.88" stroke="#e1e1e1" stroke-width="1"/>
+<text x="219.33" y="54.99" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11" fill="#5e5e5e" text-anchor="end" direction="rtl">‏محجوزة‏</text>
+<text x="18" y="55.34" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="12" fill="#2c2c2c" text-anchor="start" font-weight="700" direction="rtl">‏⁦36⁩‏</text>
+<text x="219.33" y="77.51" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11" fill="#5e5e5e" text-anchor="end" direction="rtl">‏حضرها الأعضاء‏</text>
+<text x="18" y="77.86" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="12" fill="#2c2c2c" text-anchor="start" font-weight="700" direction="rtl">‏⁦29⁩‏</text>
+<text x="219.33" y="100.03" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11" fill="#5e5e5e" text-anchor="end" direction="rtl">‏في قائمة الانتظار‏</text>
+<text x="18" y="100.38" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="12" fill="#2c2c2c" text-anchor="start" font-weight="700" direction="rtl">‏⁦7⁩‏</text>
 </g>
-<text x="716" y="137.04" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="end" direction="rtl">‏أرقام تجريبية للتوضيح فقط.‏</text>
+<text x="716" y="138.53" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="end" direction="rtl">‏أرقام تجريبية للتوضيح فقط.‏</text>
 </svg>

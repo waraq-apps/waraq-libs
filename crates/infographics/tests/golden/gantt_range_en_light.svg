@@ -1,48 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="248.18" viewBox="0 0 720 248.18" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="250.88" viewBox="0 0 720 250.88" role="img">
 <title>Waraq infographic: gantt_range</title>
-<desc>Range Chart: 1 Mar, 15 Mar, 29 Mar, 12 Apr, 26 Apr, 10 May, 24 May, Shelf survey, Catalogue check, Repaint reading rooms, Furniture delivery, Supplier visit, Staff training, end not recorded, Fire inspection, Today, Done, Planned, Due soon, Overdue, Sample figures, for illustration only.</desc>
+<desc>Range Chart: 1 Mar, 15 Mar, 29 Mar, 12 Apr, 26 Apr, 10 May, 24 May, Shelf survey, Catalogue check, Repaint reading rooms, Furniture delivery, Supplier visit, Staff training, end not recorded, Fire inspection, Today, Done, Planned, Due soon, Overdue, Due date only, Ab, Outside party, Sample figures, for illustration only.</desc>
 <g data-name="Grid">
-<text x="266.28" y="15.03" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="middle">1 Mar</text>
-<line x1="266.28" y1="21.8" x2="266.28" y2="176.07" stroke="#e1e1e1" stroke-width="1"/>
-<text x="334.57" y="15.03" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="middle">15 Mar</text>
-<line x1="334.57" y1="21.8" x2="334.57" y2="176.07" stroke="#e1e1e1" stroke-width="1"/>
-<text x="402.86" y="15.03" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="middle">29 Mar</text>
-<line x1="402.86" y1="21.8" x2="402.86" y2="176.07" stroke="#e1e1e1" stroke-width="1"/>
-<text x="471.15" y="15.03" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="middle">12 Apr</text>
-<line x1="471.15" y1="21.8" x2="471.15" y2="176.07" stroke="#e1e1e1" stroke-width="1"/>
-<text x="539.44" y="15.03" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="middle">26 Apr</text>
-<line x1="539.44" y1="21.8" x2="539.44" y2="176.07" stroke="#e1e1e1" stroke-width="1"/>
-<text x="607.73" y="15.03" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="middle">10 May</text>
-<line x1="607.73" y1="21.8" x2="607.73" y2="176.07" stroke="#e1e1e1" stroke-width="1"/>
-<text x="676.02" y="15.03" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="middle">24 May</text>
-<line x1="676.02" y1="21.8" x2="676.02" y2="176.07" stroke="#e1e1e1" stroke-width="1"/>
+<text x="266.36" y="15.15" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="middle">1 Mar</text>
+<line x1="266.36" y1="22" x2="266.36" y2="178" stroke="#e1e1e1" stroke-width="1"/>
+<text x="334.59" y="15.15" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="middle">15 Mar</text>
+<line x1="334.59" y1="22" x2="334.59" y2="178" stroke="#e1e1e1" stroke-width="1"/>
+<text x="402.81" y="15.15" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="middle">29 Mar</text>
+<line x1="402.81" y1="22" x2="402.81" y2="178" stroke="#e1e1e1" stroke-width="1"/>
+<text x="471.04" y="15.15" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="middle">12 Apr</text>
+<line x1="471.04" y1="22" x2="471.04" y2="178" stroke="#e1e1e1" stroke-width="1"/>
+<text x="539.27" y="15.15" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="middle">26 Apr</text>
+<line x1="539.27" y1="22" x2="539.27" y2="178" stroke="#e1e1e1" stroke-width="1"/>
+<text x="607.49" y="15.15" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="middle">10 May</text>
+<line x1="607.49" y1="22" x2="607.49" y2="178" stroke="#e1e1e1" stroke-width="1"/>
+<text x="675.72" y="15.15" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="middle">24 May</text>
+<line x1="675.72" y1="22" x2="675.72" y2="178" stroke="#e1e1e1" stroke-width="1"/>
 </g>
 <g data-name="Bars">
-<text x="4" y="38.12" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#2c2c2c" text-anchor="start">Shelf survey</text>
-<rect x="300.43" y="28.72" width="102.43" height="11.87" rx="5.93" fill="#1b7f4a"/>
-<text x="4" y="59.87" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#2c2c2c" text-anchor="start">Catalogue check</text>
-<rect x="334.57" y="50.48" width="87.8" height="11.87" rx="5.93" fill="#b3191f"/>
-<text x="4" y="81.63" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#2c2c2c" text-anchor="start">Repaint reading rooms</text>
-<rect x="417.5" y="72.23" width="39.02" height="11.87" rx="5.93" fill="#d97706"/>
-<text x="4" y="103.38" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#2c2c2c" text-anchor="start">Furniture delivery</text>
-<rect x="471.15" y="93.99" width="87.8" height="11.87" rx="5.93" fill="#1473e6"/>
-<text x="4" y="125.14" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#5e5e5e" text-anchor="start" font-style="italic">Supplier visit</text>
-<polygon points="490.66,114.76 497.58,121.68 490.66,128.6 483.74,121.68" fill="#1473e6"/>
-<text x="4" y="146.89" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#2c2c2c" text-anchor="start">Staff training</text>
-<rect x="505.3" y="137.5" width="39.56" height="11.87" rx="5.93" fill="none" stroke="#5e5e5e" stroke-width="1.5"/>
-<text x="550.78" y="146.55" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="start">end not recorded</text>
-<text x="4" y="168.65" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#5e5e5e" text-anchor="start" font-style="italic">Fire inspection</text>
-<rect x="573.59" y="159.26" width="68.29" height="11.87" rx="5.93" fill="#1473e6"/>
+<text x="4" y="38.5" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#2c2c2c" text-anchor="start">Shelf survey</text>
+<rect x="300.47" y="29" width="102.34" height="12" rx="6" fill="#1b7f4a"/>
+<text x="4" y="60.5" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#2c2c2c" text-anchor="start">Catalogue check</text>
+<rect x="334.59" y="51" width="87.72" height="12" rx="6" fill="#b3191f"/>
+<text x="4" y="82.5" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#2c2c2c" text-anchor="start">Repaint reading rooms</text>
+<rect x="417.43" y="73" width="38.99" height="12" rx="6" fill="#d97706"/>
+<text x="4" y="104.5" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#2c2c2c" text-anchor="start">Furniture delivery</text>
+<rect x="471.04" y="95" width="87.72" height="12" rx="6" fill="#1473e6"/>
+<text x="4" y="126.5" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#5e5e5e" text-anchor="start" font-style="italic">Supplier visit</text>
+<polygon points="490.53,116 497.53,123 490.53,130 483.53,123" fill="#1473e6"/>
+<text x="4" y="148.5" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#2c2c2c" text-anchor="start">Staff training</text>
+<rect x="505.15" y="139" width="40" height="12" rx="6" fill="none" stroke="#5e5e5e" stroke-width="1.5"/>
+<rect x="550.15" y="138" width="78.44" height="14" fill="#ffffff"/>
+<text x="551.15" y="148.15" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="start">end not recorded</text>
+<text x="4" y="170.5" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#5e5e5e" text-anchor="start" font-style="italic">Fire inspection</text>
+<rect x="573.38" y="161" width="68.23" height="12" rx="6" fill="#1473e6"/>
 </g>
-<line x1="437.01" y1="20.81" x2="437.01" y2="178.04" stroke="#2c2c2c" stroke-width="2"/>
-<text x="437.01" y="189.07" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#2c2c2c" text-anchor="middle" font-weight="700">Today</text>
-<ellipse cx="8.94" cy="209.69" rx="4.94" ry="4.94" fill="#1b7f4a"/>
-<text x="19.82" y="213.15" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#5e5e5e" text-anchor="start">Done</text>
-<ellipse cx="68.1" cy="209.69" rx="4.94" ry="4.94" fill="#1473e6"/>
-<text x="78.98" y="213.15" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#5e5e5e" text-anchor="start">Planned</text>
-<ellipse cx="141.77" cy="209.69" rx="4.94" ry="4.94" fill="#d97706"/>
-<text x="152.65" y="213.15" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#5e5e5e" text-anchor="start">Due soon</text>
-<ellipse cx="221.13" cy="209.69" rx="4.94" ry="4.94" fill="#b3191f"/>
-<text x="232.01" y="213.15" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#5e5e5e" text-anchor="start">Overdue</text>
-<text x="4" y="238.46" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="start" font-style="italic">Sample figures, for illustration only.</text>
+<line x1="436.93" y1="21" x2="436.93" y2="180" stroke="#2c2c2c" stroke-width="2"/>
+<text x="436.93" y="191.15" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#2c2c2c" text-anchor="middle" font-weight="700">Today</text>
+<ellipse cx="9" cy="212" rx="5" ry="5" fill="#1b7f4a"/>
+<text x="20" y="215.5" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#5e5e5e" text-anchor="start">Done</text>
+<ellipse cx="68.79" cy="212" rx="5" ry="5" fill="#1473e6"/>
+<text x="79.79" y="215.5" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#5e5e5e" text-anchor="start">Planned</text>
+<ellipse cx="143.26" cy="212" rx="5" ry="5" fill="#d97706"/>
+<text x="154.26" y="215.5" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#5e5e5e" text-anchor="start">Due soon</text>
+<ellipse cx="223.47" cy="212" rx="5" ry="5" fill="#b3191f"/>
+<text x="234.47" y="215.5" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#5e5e5e" text-anchor="start">Overdue</text>
+<polygon points="301.29,204.5 308.79,212 301.29,219.5 293.79,212" fill="#2c2c2c"/>
+<text x="314.79" y="215.5" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#5e5e5e" text-anchor="start">Due date only</text>
+<text x="400.38" y="215.5" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#5e5e5e" text-anchor="start" font-style="italic">Ab</text>
+<text x="421.38" y="215.5" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#5e5e5e" text-anchor="start">Outside party</text>
+<text x="4" y="241.09" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="start" font-style="italic">Sample figures, for illustration only.</text>
 </svg>

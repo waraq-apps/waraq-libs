@@ -1,53 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="366.73" viewBox="0 0 720 366.73" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="370.76" viewBox="0 0 720 370.76" role="img">
 <title>Waraq infographic: flow_rows</title>
 <desc>صفوف التدفق: الموضوع، الواقع، النتيجة، الإعارات المتأخرة، خطر، 69 مادة تأخرت أكثر من أسبوع، إرسال تذكير يوم الجمعة، مقاعد الدراسة، مراقبة، المقاعد ممتلئة بعد الثالثة عصرًا، فتح القاعة الجانبية في أيام الأسبوع، ركن الأطفال، على المسار، ساعة القصة محجوزة بالكامل، الإبقاء على الخطة الحالية، الفهرس القديم، جديد، وصل الماسح الضوئي هذا الأسبوع، تسمية متطوّع لمسحه، أرقام تجريبية للتوضيح فقط.</desc>
-<text x="716" y="12.99" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="end" font-weight="700" direction="rtl">‏الموضوع‏</text>
-<text x="504.77" y="12.99" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="end" font-weight="700" direction="rtl">‏الواقع‏</text>
-<text x="233.03" y="12.99" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="end" font-weight="700" direction="rtl">‏النتيجة‏</text>
+<text x="716" y="13.09" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="end" font-weight="700" direction="rtl">‏الموضوع‏</text>
+<text x="504.64" y="13.09" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="end" font-weight="700" direction="rtl">‏الواقع‏</text>
+<text x="232.56" y="13.09" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="end" font-weight="700" direction="rtl">‏النتيجة‏</text>
 <g data-name="Row">
-<rect x="516.64" y="23.66" width="199.36" height="71.2" rx="7.91" fill="#ffffff" stroke="#e1e1e1" stroke-width="1"/>
-<rect x="711.06" y="31.57" width="3.96" height="55.38" rx="1.98" fill="#b3191f"/>
-<text x="700.18" y="51.61" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11.87" fill="#2c2c2c" text-anchor="end" font-weight="700" direction="rtl">‏الإعارات المتأخرة‏</text>
-<rect x="671.28" y="61.22" width="28.9" height="17.68" rx="8.84" fill="#b3191f"/>
-<text x="685.73" y="73.17" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#ffffff" text-anchor="middle" font-weight="700" direction="rtl">‏خطر‏</text>
-<text x="504.77" y="63.41" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11.87" fill="#2c2c2c" text-anchor="end" direction="rtl">‏⁦69⁩ مادة تأخرت أكثر من أسبوع‏</text>
-<polygon points="256.76,56.29 246.97,56.29 246.97,53.33 238.96,59.26 246.97,65.19 246.97,62.23 256.76,62.23" fill="#5e5e5e"/>
-<rect x="4" y="23.66" width="229.03" height="71.2" rx="7.91" fill="#f6e3e4"/>
-<text x="221.16" y="63.41" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11.87" fill="#2c2c2c" text-anchor="end" font-weight="700" direction="rtl">‏إرسال تذكير يوم الجمعة‏</text>
+<rect x="516.64" y="23.88" width="199.36" height="72" rx="8" fill="#ffffff" stroke="#e1e1e1" stroke-width="1"/>
+<rect x="711" y="31.88" width="4" height="56" rx="2" fill="#b3191f"/>
+<text x="700" y="52.14" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="12" fill="#2c2c2c" text-anchor="end" font-weight="700" direction="rtl">‏الإعارات المتأخرة‏</text>
+<rect x="670.78" y="61.86" width="29.22" height="17.88" rx="8.94" fill="#b3191f"/>
+<text x="685.39" y="73.95" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9" fill="#ffffff" text-anchor="middle" font-weight="700" direction="rtl">‏خطر‏</text>
+<text x="504.64" y="64.08" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="12" fill="#2c2c2c" text-anchor="end" direction="rtl">‏⁦69⁩ مادة تأخرت أكثر من أسبوع‏</text>
+<polygon points="256.56,56.88 246.66,56.88 246.66,53.88 238.56,59.88 246.66,65.88 246.66,62.88 256.56,62.88" fill="#5e5e5e"/>
+<rect x="4" y="23.88" width="228.56" height="72" rx="8" fill="#f6e3e4"/>
+<text x="220.56" y="64.08" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="12" fill="#2c2c2c" text-anchor="end" font-weight="700" direction="rtl">‏إرسال تذكير يوم الجمعة‏</text>
 </g>
 <g data-name="Row">
-<rect x="516.64" y="104.75" width="199.36" height="71.2" rx="7.91" fill="#ffffff" stroke="#e1e1e1" stroke-width="1"/>
-<rect x="711.06" y="112.66" width="3.96" height="55.38" rx="1.98" fill="#d97706"/>
-<text x="700.18" y="132.69" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11.87" fill="#2c2c2c" text-anchor="end" font-weight="700" direction="rtl">‏مقاعد الدراسة‏</text>
-<rect x="656.22" y="142.31" width="43.95" height="17.68" rx="8.84" fill="#d97706"/>
-<text x="678.2" y="154.26" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#0f1219" text-anchor="middle" font-weight="700" direction="rtl">‏مراقبة‏</text>
-<text x="504.77" y="144.5" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11.87" fill="#2c2c2c" text-anchor="end" direction="rtl">‏المقاعد ممتلئة بعد الثالثة عصرًا‏</text>
-<polygon points="256.76,137.38 246.97,137.38 246.97,134.41 238.96,140.35 246.97,146.28 246.97,143.31 256.76,143.31" fill="#5e5e5e"/>
-<rect x="4" y="104.75" width="229.03" height="71.2" rx="7.91" fill="#faefe1"/>
-<text x="221.16" y="136.67" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11.87" fill="#2c2c2c" text-anchor="end" font-weight="700" direction="rtl">‏فتح القاعة الجانبية في أيام‏</text>
-<text x="221.16" y="152.33" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11.87" fill="#2c2c2c" text-anchor="end" font-weight="700" direction="rtl">‏الأسبوع‏</text>
+<rect x="516.64" y="105.88" width="199.36" height="72" rx="8" fill="#ffffff" stroke="#e1e1e1" stroke-width="1"/>
+<rect x="711" y="113.88" width="4" height="56" rx="2" fill="#d97706"/>
+<text x="700" y="134.14" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="12" fill="#2c2c2c" text-anchor="end" font-weight="700" direction="rtl">‏مقاعد الدراسة‏</text>
+<rect x="655.55" y="143.86" width="44.45" height="17.88" rx="8.94" fill="#d97706"/>
+<text x="677.78" y="155.95" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9" fill="#0f1219" text-anchor="middle" font-weight="700" direction="rtl">‏مراقبة‏</text>
+<text x="504.64" y="146.08" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="12" fill="#2c2c2c" text-anchor="end" direction="rtl">‏المقاعد ممتلئة بعد الثالثة عصرًا‏</text>
+<polygon points="256.56,138.88 246.66,138.88 246.66,135.88 238.56,141.88 246.66,147.88 246.66,144.88 256.56,144.88" fill="#5e5e5e"/>
+<rect x="4" y="105.88" width="228.56" height="72" rx="8" fill="#faefe1"/>
+<text x="220.56" y="138.16" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="12" fill="#2c2c2c" text-anchor="end" font-weight="700" direction="rtl">‏فتح القاعة الجانبية في أيام‏</text>
+<text x="220.56" y="154" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="12" fill="#2c2c2c" text-anchor="end" font-weight="700" direction="rtl">‏الأسبوع‏</text>
 </g>
 <g data-name="Row">
-<rect x="516.64" y="185.84" width="199.36" height="71.2" rx="7.91" fill="#ffffff" stroke="#e1e1e1" stroke-width="1"/>
-<rect x="711.06" y="193.75" width="3.96" height="55.38" rx="1.98" fill="#1b7f4a"/>
-<text x="700.18" y="213.78" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11.87" fill="#2c2c2c" text-anchor="end" font-weight="700" direction="rtl">‏ركن الأطفال‏</text>
-<rect x="638.46" y="223.39" width="61.72" height="17.68" rx="8.84" fill="#1b7f4a"/>
-<text x="669.32" y="235.35" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#ffffff" text-anchor="middle" font-weight="700" direction="rtl">‏على المسار‏</text>
-<text x="504.77" y="225.59" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11.87" fill="#2c2c2c" text-anchor="end" direction="rtl">‏ساعة القصة محجوزة بالكامل‏</text>
-<polygon points="256.76,218.47 246.97,218.47 246.97,215.5 238.96,221.44 246.97,227.37 246.97,224.4 256.76,224.4" fill="#5e5e5e"/>
-<rect x="4" y="185.84" width="229.03" height="71.2" rx="7.91" fill="#e4f0e9"/>
-<text x="221.16" y="225.59" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11.87" fill="#2c2c2c" text-anchor="end" font-weight="700" direction="rtl">‏الإبقاء على الخطة الحالية‏</text>
+<rect x="516.64" y="187.88" width="199.36" height="72" rx="8" fill="#ffffff" stroke="#e1e1e1" stroke-width="1"/>
+<rect x="711" y="195.88" width="4" height="56" rx="2" fill="#1b7f4a"/>
+<text x="700" y="216.14" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="12" fill="#2c2c2c" text-anchor="end" font-weight="700" direction="rtl">‏ركن الأطفال‏</text>
+<rect x="637.59" y="225.86" width="62.41" height="17.88" rx="8.94" fill="#1b7f4a"/>
+<text x="668.79" y="237.95" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9" fill="#ffffff" text-anchor="middle" font-weight="700" direction="rtl">‏على المسار‏</text>
+<text x="504.64" y="228.08" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="12" fill="#2c2c2c" text-anchor="end" direction="rtl">‏ساعة القصة محجوزة بالكامل‏</text>
+<polygon points="256.56,220.88 246.66,220.88 246.66,217.88 238.56,223.88 246.66,229.88 246.66,226.88 256.56,226.88" fill="#5e5e5e"/>
+<rect x="4" y="187.88" width="228.56" height="72" rx="8" fill="#e4f0e9"/>
+<text x="220.56" y="228.08" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="12" fill="#2c2c2c" text-anchor="end" font-weight="700" direction="rtl">‏الإبقاء على الخطة الحالية‏</text>
 </g>
 <g data-name="Row">
-<rect x="516.64" y="266.93" width="199.36" height="71.2" rx="7.91" fill="#ffffff" stroke="#e1e1e1" stroke-width="1"/>
-<rect x="711.06" y="274.84" width="3.96" height="55.38" rx="1.98" fill="#1473e6"/>
-<text x="700.18" y="294.87" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11.87" fill="#2c2c2c" text-anchor="end" font-weight="700" direction="rtl">‏الفهرس القديم‏</text>
-<rect x="666.26" y="304.48" width="33.92" height="17.68" rx="8.84" fill="#1473e6"/>
-<text x="683.22" y="316.44" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#ffffff" text-anchor="middle" font-weight="700" direction="rtl">‏جديد‏</text>
-<text x="504.77" y="306.68" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11.87" fill="#2c2c2c" text-anchor="end" direction="rtl">‏وصل الماسح الضوئي هذا الأسبوع‏</text>
-<polygon points="256.76,299.56 246.97,299.56 246.97,296.59 238.96,302.53 246.97,308.46 246.97,305.49 256.76,305.49" fill="#5e5e5e"/>
-<rect x="4" y="266.93" width="229.03" height="71.2" rx="7.91" fill="#e3eefc"/>
-<text x="221.16" y="306.68" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11.87" fill="#2c2c2c" text-anchor="end" font-weight="700" direction="rtl">‏تسمية متطوّع لمسحه‏</text>
+<rect x="516.64" y="269.88" width="199.36" height="72" rx="8" fill="#ffffff" stroke="#e1e1e1" stroke-width="1"/>
+<rect x="711" y="277.88" width="4" height="56" rx="2" fill="#1473e6"/>
+<text x="700" y="298.14" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="12" fill="#2c2c2c" text-anchor="end" font-weight="700" direction="rtl">‏الفهرس القديم‏</text>
+<rect x="665.7" y="307.86" width="34.3" height="17.88" rx="8.94" fill="#1473e6"/>
+<text x="682.85" y="319.95" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9" fill="#ffffff" text-anchor="middle" font-weight="700" direction="rtl">‏جديد‏</text>
+<text x="504.64" y="310.08" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="12" fill="#2c2c2c" text-anchor="end" direction="rtl">‏وصل الماسح الضوئي هذا الأسبوع‏</text>
+<polygon points="256.56,302.88 246.66,302.88 246.66,299.88 238.56,305.88 246.66,311.88 246.66,308.88 256.56,308.88" fill="#5e5e5e"/>
+<rect x="4" y="269.88" width="228.56" height="72" rx="8" fill="#e3eefc"/>
+<text x="220.56" y="310.08" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="12" fill="#2c2c2c" text-anchor="end" font-weight="700" direction="rtl">‏تسمية متطوّع لمسحه‏</text>
 </g>
-<text x="716" y="357" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="end" direction="rtl">‏أرقام تجريبية للتوضيح فقط.‏</text>
+<text x="716" y="360.97" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="end" direction="rtl">‏أرقام تجريبية للتوضيح فقط.‏</text>
 </svg>

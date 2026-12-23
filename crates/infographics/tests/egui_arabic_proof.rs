@@ -73,7 +73,10 @@ fn egui_arabic_measurements() {
         let joined = *whole < letters - 0.5;
         let rtl = sx > ex;
         joined_all &= joined;
-        rtl_all &= rtl;
+        // The ligature is one glyph: its two cursors sit on the same spot, which says nothing.
+        if w.as_str() != "لا" {
+            rtl_all &= rtl;
+        }
         json.push_str(&format!("  \"{w}\": {{\"width\": {whole:.2}, \"letters_alone\": {letters:.2}, \"start_x\": {sx:.2}, \"end_x\": {ex:.2}, \"joined\": {joined}, \"rtl\": {rtl}}},\n"));
     }
     let lam_alef = last.iter().find(|r| r.0 == "لا").map(|r| r.1 < r.2 - 0.5).unwrap_or(false);

@@ -1079,6 +1079,9 @@ impl Panel {
                         }
                     }
                 });
+                // Some accounts refuse to sign in inside an application. The panel never changes what the page sees of
+                // the browser; it says which ways stay open.
+                ui.label(RichText::new(look.t("إن رُفض الدخول بحساب خارجي، ادخل بالبريد الإلكتروني ورمز التحقق، أو استخدم «فتح في المتصفح».", "If signing in with another account is refused here, use your email and a code, or “Open in browser”.")).size(11.5).color(look.skin.mute));
                 if self.hint {
                     // The next step, in normal-size text.
                     ui.label(RichText::new(look.t("اضغط في مربع المحادثة، ثم Ctrl+V ثم Enter", "Click the chat box, press Ctrl+V, then Enter")).strong().color(look.skin.ink));

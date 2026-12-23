@@ -51,8 +51,16 @@ pub(super) fn status_table(b: &mut B, d: &StatusTable) -> f32 {
         b.text_lines(pad, y + (rh - ha) / 2.0, w1 - 2.0 * pad, ha, &r.action, la, &ts_a);
         let cell_pad = b.sp(6.0);
         let ch = (rh - 2.0 * cell_pad).min(b.sp(26.0)).max(b.sp(18.0));
-        b.rfill(xs[1] + pad / 2.0, y + (rh - ch) / 2.0, w2 - pad, ch, tone, b.sp(4.0));
-        let on = b.pal.on(tone);
+        // "Not started" is the grey outline every design uses for it; the others are filled.
+        let outline = r.tone.trim().is_empty() || r.tone.trim() == "muted";
+        let paper = b.pal.paper;
+        let strong = b.pal.line_strong;
+        if outline {
+            b.rect(xs[1] + pad / 2.0, y + (rh - ch) / 2.0, w2 - pad, ch, Some(paper), Some(Stroke::new(strong, 1.5)), b.sp(4.0));
+        } else {
+            b.rfill(xs[1] + pad / 2.0, y + (rh - ch) / 2.0, w2 - pad, ch, tone, b.sp(4.0));
+        }
+        let on = if outline { b.pal.ink } else { b.pal.on(tone) };
         let ts_s = bold(b, 9.0, on).center().middle();
         b.text(xs[1] + pad / 2.0, y + (rh - ch) / 2.0, w2 - pad, ch, &r.status, &ts_s);
         b.text_lines(xs[2] + pad, y + (rh - he) / 2.0, w3 - 2.0 * pad, he, &r.evidence, le, &ts_e);

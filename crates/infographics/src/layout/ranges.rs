@@ -152,6 +152,9 @@ pub(super) fn gantt_range(b: &mut B, d: &GanttRange) -> f32 {
     let (mut u_done, mut u_plan, mut u_soon, mut u_over) = (false, false, false, false);
     let (mut u_diamond, mut u_ext) = (false, false);
     let paper = b.pal.paper;
+    let mut diamond_c: Option<Rgb> = None;
+    // Room for the status glyph in front of every row label.
+    let gw = b.sp(14.0);
     let ts_lab = b.ts(10.0, false, b.pal.ink).lines(1).middle();
     let ts_note = b.ts(9.0, false, b.pal.mute).lines(1).middle();
     b.begin("Bars");
@@ -165,7 +168,7 @@ pub(super) fn gantt_range(b: &mut B, d: &GanttRange) -> f32 {
             ts = ts.italic();
             ts.color = b.pal.mute;
         }
-        b.text(0.0, y, labw, pitch, &r.label, &ts);
+        b.text(gw + b.sp(4.0), y, labw - gw - b.sp(4.0), pitch, &r.label, &ts);
 
         let (from, to) = rows[i];
         // The tone: the row's own, else from the state and the end date.
@@ -191,6 +194,13 @@ pub(super) fn gantt_range(b: &mut B, d: &GanttRange) -> f32 {
             }
         };
         let c = b.pal.tone(&name);
+        // The status is also a shape, so it does not rest on colour alone.
+        match name.as_str() {
+            "good" => b.shape_mark(gw / 2.0, yc, gw * 0.85, 0, c),
+            "bad" => b.shape_mark(gw / 2.0, yc, gw * 0.85, 2, c),
+            "warn" => b.shape_mark(gw / 2.0, yc, gw * 0.85, 1, c),
+            _ => b.shape_mark(gw / 2.0, yc, gw * 0.85, 3, c),
+        }
         match (from, to) {
             (Some(f), Some(e)) => {
                 let (f, e) = if e < f { (e, f) } else { (f, e) };
@@ -211,6 +221,7 @@ pub(super) fn gantt_range(b: &mut B, d: &GanttRange) -> f32 {
             }
             (None, Some(e)) => {
                 u_diamond = true;
+                diamond_c = Some(c);
                 let cx = px_clamped(e as f64);
                 let h = b.sp(7.0);
                 let pts = vec![(cx, yb - b.sp(1.0)), (cx + h, yc), (cx, yb + bh + b.sp(1.0)), (cx - h, yc)];
@@ -264,19 +275,19 @@ pub(super) fn gantt_range(b: &mut B, d: &GanttRange) -> f32 {
     // What the colours and marks mean (only those used).
     let mut key: Vec<(Mark, String)> = Vec::new();
     if u_done {
-        key.push((Mark::Dot(b.pal.good), words.done.to_string()));
+        key.push((Mark::Shape(0, b.pal.good), words.done.to_string()));
     }
     if u_plan {
-        key.push((Mark::Dot(b.pal.blue), words.planned.to_string()));
+        key.push((Mark::Shape(3, b.pal.blue), words.planned.to_string()));
     }
     if u_soon {
-        key.push((Mark::Dot(b.pal.warn), words.due_soon.to_string()));
+        key.push((Mark::Shape(1, b.pal.warn), words.due_soon.to_string()));
     }
     if u_over {
-        key.push((Mark::Dot(b.pal.bad), words.overdue.to_string()));
+        key.push((Mark::Shape(2, b.pal.bad), words.overdue.to_string()));
     }
     if u_diamond {
-        key.push((Mark::Diamond(b.pal.ink), words.date_only.to_string()));
+        key.push((Mark::Diamond(diamond_c.unwrap_or(b.pal.blue)), words.date_only.to_string()));
     }
     if u_ext {
         key.push((Mark::Italic, words.outside.to_string()));

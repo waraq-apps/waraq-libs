@@ -1029,3 +1029,20 @@ fn quarter_tiles_name_their_quarters_in_the_language_of_the_figure() {
         assert!(!t.period.chars().any(|c| c.is_ascii_alphabetic()), "Latin letters in the Arabic period {:?}", t.period);
     }
 }
+
+#[test]
+fn the_gantt_key_names_outside_parties_in_words_and_never_with_a_sample_word() {
+    for rtl in [false, true] {
+        let texts = texts_of(Kind::GanttRange, rtl);
+        assert!(!texts.iter().any(|t| t == "Ab" || t == "أب"), "gantt_range (rtl={rtl}) still draws a sample word in its key");
+    }
+}
+
+#[test]
+fn the_clustered_columns_sample_is_on_the_scale_of_the_other_visit_figures() {
+    // Elsewhere the samples say 3,480 visits in a month; the columns are in hundreds.
+    for rtl in [false, true] {
+        let big = texts_of(Kind::ClusteredColumns, rtl).iter().filter_map(|t| t.parse::<f64>().ok()).fold(0.0f64, f64::max);
+        assert!(big * 100.0 < 5000.0 && big * 100.0 > 2500.0, "clustered_columns (rtl={rtl}): largest column is {big} hundreds");
+    }
+}

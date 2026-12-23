@@ -384,13 +384,19 @@ impl B {
         let mut cx = 0.0f32;
         let mut cy = 0.0f32;
         for (mark, label) in items {
-            let dm = if matches!(mark, Mark::Shape(..) | Mark::Flow(_) | Mark::Status(_) | Mark::Diamond(_) | Mark::Dashed(_) | Mark::Italic) {
+            // An outside-party key has no mark: the words are set the way the row labels are.
+            let plain = matches!(mark, Mark::Italic);
+            let dm = if plain {
+                0.0
+            } else if matches!(mark, Mark::Shape(..) | Mark::Flow(_) | Mark::Status(_) | Mark::Diamond(_) | Mark::Dashed(_)) {
                 d * 1.5
             } else {
                 d
             };
-            let tw = (self.width_of(label, &ts) / 0.94 + 3.0).min(w - dm - 6.0);
-            let iw = dm + self.sp(6.0) + tw + self.sp(16.0);
+            let gap = if plain { 0.0 } else { self.sp(6.0) };
+            let tsl = if plain { ts.italic() } else { ts };
+            let tw = (self.width_of(label, &tsl) / 0.94 + 3.0).min(w - dm - 6.0);
+            let iw = dm + gap + tw + self.sp(16.0);
             if cx > 0.0 && cx + iw > w {
                 cx = 0.0;
                 cy += row_h;
@@ -404,16 +410,10 @@ impl B {
                 Mark::Status(s) => lists::dot_glyph(self, mx, my, dm, s),
                 Mark::Diamond(c) => self.shape_mark(mx, my, dm, 4, *c),
                 Mark::Dashed(c) => self.dot(mx, my, dm * 0.85, None, Some(Stroke::dashed(*c, 1.5))),
-                Mark::Italic => {
-                    let mute = self.pal.mute;
-                    // Arabic has no italic: the sample word is only muted.
-                    let (word, ts) = (if self.rtl { "أب" } else { "Ab" }, self.ts(10.0, false, mute).lines(1).middle());
-                    let ts = if self.rtl { ts } else { ts.italic() };
-                    self.text(x + cx, y + cy, dm, row_h, word, &ts);
-                }
+                Mark::Italic => {}
                 Mark::Tick(c) => self.line(mx, my - d * 0.7, mx, my + d * 0.7, Stroke::new(*c, 2.0)),
             }
-            self.text(x + cx + dm + self.sp(6.0), y + cy, tw, row_h, label, &ts.middle());
+            self.text(x + cx + dm + gap, y + cy, tw, row_h, label, &tsl.middle());
             cx += iw;
         }
         cy + row_h

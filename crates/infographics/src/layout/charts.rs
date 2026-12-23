@@ -78,9 +78,45 @@ pub(super) fn clustered_columns(b: &mut B, d: &ClusteredColumns) -> f32 {
     b.begin("Columns");
     // Gridlines at a third, two thirds and the top of the scale.
     let line = b.pal.line;
+    // Where the value labels sit: (left, right, top, bottom).
+    let mut zones: Vec<(f32, f32, f32, f32)> = Vec::new();
+    for (i, c) in d.cats.iter().take(n).enumerate() {
+        let x0 = i as f32 * pitch + (pitch - pairw) / 2.0;
+        for (k, val) in [c.a, c.b].into_iter().enumerate() {
+            if let Some(v) = val.filter(|v| v.is_finite()) {
+                let x = x0 + k as f32 * (colw + gap);
+                let h = (ph * (v.max(0.0) / vmax) as f32).min(ph);
+                let th = b.block_h(&vts, 1);
+                let ty = base_y - h - th - b.sp(2.0);
+                let tw = (b.width_of(&crate::text::num(v), &vts) / 0.94 + 4.0).min(colw + gap);
+                let cx = x - gap / 2.0 + (colw + gap) / 2.0;
+                zones.push((cx - tw / 2.0, cx + tw / 2.0, ty - b.sp(1.0), ty + th + b.sp(1.0)));
+            }
+        }
+    }
+    // A gridline stops where a label sits and leaves no short stub between two labels.
+    let min_seg = b.sp(28.0);
+    let margin = b.sp(5.0);
     for k in 1..=3 {
         let gy = base_y - ph * k as f32 / 3.0;
-        b.line(0.0, gy, w, gy, Stroke::new(line, 1.0));
+        let mut cuts: Vec<(f32, f32)> = zones.iter().filter(|z| gy >= z.2 && gy <= z.3).map(|z| (z.0 - margin, z.1 + margin)).collect();
+        cuts.sort_by(|p, q| p.0.total_cmp(&q.0));
+        let mut x = 0.0f32;
+        let mut segs: Vec<(f32, f32)> = Vec::new();
+        for (l, r) in cuts {
+            if l > x {
+                segs.push((x, l));
+            }
+            x = x.max(r);
+        }
+        if x < w {
+            segs.push((x, w));
+        }
+        for (l, r) in segs {
+            if r - l >= min_seg {
+                b.line(l, gy, r, gy, Stroke::new(line, 1.0));
+            }
+        }
     }
     let na_ts = Ts { size: b.f(9.0), bold: false, italic: false, color: b.pal.mute, h: HAlign::Center, v: VAlign::Top, max_lines: 1 };
     let cts = Ts { size: b.f(10.0), bold: false, italic: false, color: b.pal.mute, h: HAlign::Center, v: VAlign::Top, max_lines: 2 };

@@ -95,7 +95,7 @@ pub(super) fn clustered_columns(b: &mut B, d: &ClusteredColumns) -> f32 {
         }
     }
     // A gridline stops where a label sits and leaves no short stub between two labels.
-    let min_seg = b.sp(28.0);
+    let min_seg = b.sp(90.0);
     let margin = b.sp(5.0);
     for k in 1..=3 {
         let gy = base_y - ph * k as f32 / 3.0;

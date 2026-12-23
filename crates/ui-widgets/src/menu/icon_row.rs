@@ -9,8 +9,9 @@ use crate::primitives::IconSpec;
 use crate::runtime::env::Label;
 use crate::runtime::focus::FocusTarget;
 use crate::runtime::frame;
-use crate::style::{ComponentStyle, FocusLook, IconLook, StyleCx, SurfaceLook};
+use crate::style::{ComponentStyle, FocusLook, IconLook, Stateful, StyleCx, SurfaceLook};
 use egui::{Context, Id, Rect, Response, Vec2};
+use waraq_theme::Rgba;
 use waraq_behavior::{Arrows, Flow, Insets, Metrics, NavShape, PartKey, PartRef, Roving, Sense};
 
 /// The part of each icon cell, indexed by the icon's place in the row.

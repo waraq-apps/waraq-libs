@@ -781,9 +781,12 @@ impl Panel {
 
     fn toast_line(&mut self, ui: &mut Ui, look: &Look, host: &mut dyn Host) {
         let Some(t) = self.toast.clone() else { return };
-        ui.horizontal(|ui| {
+        // Undo is offered only after the document changed: after a copy it would undo the person's own last edit.
+        let edited = [look.t("تمّ.", "Done."), look.t("تمّ الاستبدال.", "Replaced."), look.t("تمّ الإدراج.", "Inserted.")].contains(&t.as_str());
+        // Wrapped, so a long message never widens the panel.
+        ui.horizontal_wrapped(|ui| {
             ui.label(RichText::new(t).size(12.0).color(look.skin.mute));
-            if ui.add(Button::new(RichText::new(look.t("تراجع", "Undo")).size(12.0).color(look.skin.accent)).frame(false)).clicked() {
+            if edited && ui.add(Button::new(RichText::new(look.t("تراجع", "Undo")).size(12.0).color(look.skin.accent)).frame(false)).clicked() {
                 host.undo();
                 self.toast = None;
             }
@@ -809,7 +812,7 @@ impl Panel {
         } else {
             look.t(&format!("يُرسل إلى {company}: رسالتك فقط"), &format!("Sending to {company}: your message only")).to_string()
         };
-        ui.horizontal(|ui| {
+        ui.horizontal_wrapped(|ui| {
             ui.label(RichText::new(line).size(11.0).color(look.skin.mute));
             if ui.add(Button::new(RichText::new(look.t("إيقاف المشاركة", "Stop sharing")).size(11.0).color(look.skin.accent)).frame(false)).clicked() {
                 self.share = Share { document: false, selection: false };

@@ -1,7 +1,7 @@
 //! Making the app the system's default for its file types, and reading the paths the system
 //! hands it when it is (N10.04).
 //!
-//! The installers register an app for its types without taking over the defaults (WordWaraq's
+//! The installers register an app for its types without taking over the defaults (WriteWaraq's
 //! `.wxs`, the `.desktop` file's `MimeType=`, `Info.plist`). [`make_default`] is the button in
 //! Preferences that does it when the user asks:
 //!
@@ -16,7 +16,7 @@
 //!   and the app's Preferences explain Finder's Get Info › Change All.
 //!
 //! Only a button may call it, never a command: nothing programmatic (automation, macros) changes
-//! system defaults (WordWaraq's rule).
+//! system defaults (WriteWaraq's rule).
 //!
 //! [`path_from_arg`] and [`rejoin_split_paths`] read what a launcher passes once the app is the
 //! default (`file://` URIs from GNOME Files, unquoted paths with spaces from Windows programs).
@@ -28,13 +28,13 @@ use crate::PlatformText;
 /// Who the app is to the system.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct AppIdentity {
-    /// The name under `HKLM\Software\RegisteredApplications` (Windows), e.g. `WordWaraq`.
+    /// The name under `HKLM\Software\RegisteredApplications` (Windows), e.g. `WriteWaraq`.
     pub registered_name: String,
-    /// The freedesktop desktop entry, e.g. `com.waraqapps.wordwaraq.desktop`; also the
+    /// The freedesktop desktop entry, e.g. `com.waraqapps.writewaraq.desktop`; also the
     /// Flatpak's app id without `.desktop`.
     pub desktop_id: String,
     /// The MIME types to take over on Linux and BSD, every one listed in the desktop entry's
-    /// `MimeType=` (WordWaraq: Word documents and templates, RTF, ODT).
+    /// `MimeType=` (WriteWaraq: Word documents and templates, RTF, ODT).
     pub mime_types: Vec<String>,
 }
 
@@ -60,7 +60,7 @@ pub enum DefaultAppError {
     XdgMimeMissing,
     /// Windows: Settings didn't open; the system's reason, cut to 200 characters.
     SettingsFailed(String),
-    /// What the system said, cut to 200 characters (WordWaraq's `MAX_ERROR`).
+    /// What the system said, cut to 200 characters (WriteWaraq's `MAX_ERROR`).
     Failed(String),
 }
 
@@ -83,7 +83,7 @@ impl DefaultAppError {
 
 /// Makes the app the default for its types, or opens the system page that does. Blocks for the
 /// `xdg-mime` run (well under a second); call it from the button's click.
-// wordwaraq: apps/wordwaraq/src/default_apps.rs:23 hook, :90 open_default_apps, :107 make_default
+// writewaraq: apps/writewaraq/src/default_apps.rs:23 hook, :90 open_default_apps, :107 make_default
 pub fn make_default(app: &AppIdentity) -> Result<DefaultApp, DefaultAppError> {
     if cfg!(windows) {
         let uri = settings_uri(&app.registered_name);
@@ -147,7 +147,7 @@ fn xdg_make_default(app: &AppIdentity) -> Result<DefaultApp, DefaultAppError> {
 /// The `applications` folders the desktop looks for entries in, from `XDG_DATA_HOME` (default
 /// `~/.local/share`) and `XDG_DATA_DIRS` (default `/usr/local/share:/usr/share`). Relative paths
 /// are ignored, as the XDG Base Directory spec says.
-// wordwaraq: apps/wordwaraq/src/default_apps.rs:66 application_dirs
+// writewaraq: apps/writewaraq/src/default_apps.rs:66 application_dirs
 pub fn application_dirs(data_home: Option<&str>, data_dirs: Option<&str>, home: Option<&str>) -> Vec<PathBuf> {
     use std::path::Path;
     let absolute = |s: &&str| Path::new(s).is_absolute();

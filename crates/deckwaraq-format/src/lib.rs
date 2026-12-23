@@ -1,9 +1,9 @@
-//! The native `.deckwaraq` package: a ZIP holding a stored `mimetype`, `presentation.json` (the
+//! The native `.slideswaraq` package: a ZIP holding a stored `mimetype`, `presentation.json` (the
 //! manifest: format name, version, generator and the presentation, minus media bytes), and
 //! `media/<id>` and `chart-parts/<index>` binary members. Readers ignore unknown fields, so newer
 //! files open in older builds with what those builds understand.
 //!
-//! DeckWaraq owns the presentation model and its mapping: which media and chart parts become
+//! SlidesWaraq owns the presentation model and its mapping: which media and chart parts become
 //! members, and how a loaded deck is repaired. This crate owns the bytes: the package identity,
 //! the manifest envelope, the NaN-safe JSON writer, the reader that opens files with NaN saved as
 //! `null`, member names and compression, and the bounded member reads and their budgets.
@@ -21,12 +21,12 @@ use std::io::{Cursor, Read};
 pub use finite::Finite;
 pub use manifest::parse_manifest;
 
-pub const MIMETYPE: &str = "application/vnd.waraqapps.deckwaraq+zip";
-/// Files written before the SlideWaraq → DeckWaraq rename (`.slidewaraq`) are still read.
+pub const MIMETYPE: &str = "application/vnd.waraqapps.slideswaraq+zip";
+/// Files written before the SlideWaraq → SlidesWaraq rename (`.slidewaraq`) are still read.
 pub const LEGACY_MIMETYPE: &str = concat!("application/vnd.waraqapps.", "slide", "waraq+zip");
-pub const EXTENSION: &str = "deckwaraq";
+pub const EXTENSION: &str = "slideswaraq";
 /// The manifest's `format`.
-pub const FORMAT: &str = "deckwaraq";
+pub const FORMAT: &str = "slideswaraq";
 /// Format version written into the manifest.
 pub const VERSION: u32 = 1;
 /// The stored member naming the package type.
@@ -35,7 +35,7 @@ pub const MIMETYPE_ENTRY: &str = "mimetype";
 pub const MANIFEST_ENTRY: &str = "presentation.json";
 /// Largest entry we will inflate (guards against zip bombs).
 pub const MAX_ENTRY: u64 = 2 << 30;
-/// All embedded media and chart sidecars together, inflated (waraq-apps/deckwaraq#393).
+/// All embedded media and chart sidecars together, inflated (waraq-apps/slideswaraq#393).
 pub const MAX_TOTAL_MEDIA: u64 = 4 << 30;
 /// Media items and chart sidecar parts one file may list.
 pub const MAX_MEDIA_ITEMS: usize = 100_000;
@@ -72,7 +72,7 @@ impl Budget {
 
 #[derive(Debug, thiserror::Error)]
 pub enum FormatError {
-    #[error("not a DeckWaraq file: {0}")]
+    #[error("not a SlidesWaraq file: {0}")]
     NotOurs(String),
     #[error("damaged file: {0}")]
     Damaged(String),
@@ -117,7 +117,7 @@ pub fn is_compressed(content_type: &str) -> bool {
         || content_type.contains("zip")
 }
 
-/// Does this look like a `.deckwaraq` file?
+/// Does this look like a `.slideswaraq` file?
 pub fn sniff(bytes: &[u8]) -> bool {
     bytes.starts_with(b"PK") && [MIMETYPE, LEGACY_MIMETYPE].iter().any(|m| bytes.windows(m.len()).take(200).any(|w| w == m.as_bytes()))
 }

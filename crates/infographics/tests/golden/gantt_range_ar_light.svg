@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="248.18" viewBox="0 0 720 248.18" role="img">
+<title>Waraq infographic: gantt_range</title>
+<desc>مخطط المدد: 1 مارس، 15 مارس، 29 مارس، 12 أبريل، 26 أبريل، 10 مايو، 24 مايو، مسح الرفوف، مراجعة الفهرس، طلاء قاعات القراءة، توريد الأثاث، زيارة المورّد، تدريب الموظفين، لم يُسجَّل تاريخ الانتهاء، فحص السلامة، اليوم، تم، مخطط، يستحق قريبًا، متأخر، أرقام تجريبية للتوضيح فقط.</desc>
+<g data-name="Grid">
+<text x="453.72" y="15.03" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="middle" direction="rtl">‏⁦1⁩ مارس‏</text>
+<line x1="453.72" y1="21.8" x2="453.72" y2="176.07" stroke="#e1e1e1" stroke-width="1"/>
+<text x="385.43" y="15.03" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="middle" direction="rtl">‏⁦15⁩ مارس‏</text>
+<line x1="385.43" y1="21.8" x2="385.43" y2="176.07" stroke="#e1e1e1" stroke-width="1"/>
+<text x="317.14" y="15.03" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="middle" direction="rtl">‏⁦29⁩ مارس‏</text>
+<line x1="317.14" y1="21.8" x2="317.14" y2="176.07" stroke="#e1e1e1" stroke-width="1"/>
+<text x="248.85" y="15.03" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="middle" direction="rtl">‏⁦12⁩ أبريل‏</text>
+<line x1="248.85" y1="21.8" x2="248.85" y2="176.07" stroke="#e1e1e1" stroke-width="1"/>
+<text x="180.56" y="15.03" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="middle" direction="rtl">‏⁦26⁩ أبريل‏</text>
+<line x1="180.56" y1="21.8" x2="180.56" y2="176.07" stroke="#e1e1e1" stroke-width="1"/>
+<text x="112.27" y="15.03" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="middle" direction="rtl">‏⁦10⁩ مايو‏</text>
+<line x1="112.27" y1="21.8" x2="112.27" y2="176.07" stroke="#e1e1e1" stroke-width="1"/>
+<text x="43.98" y="15.03" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="middle" direction="rtl">‏⁦24⁩ مايو‏</text>
+<line x1="43.98" y1="21.8" x2="43.98" y2="176.07" stroke="#e1e1e1" stroke-width="1"/>
+</g>
+<g data-name="Bars">
+<text x="716" y="38.12" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9.89" fill="#2c2c2c" text-anchor="end" direction="rtl">‏مسح الرفوف‏</text>
+<rect x="317.14" y="28.72" width="102.43" height="11.87" rx="5.93" fill="#1b7f4a"/>
+<text x="716" y="59.87" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9.89" fill="#2c2c2c" text-anchor="end" direction="rtl">‏مراجعة الفهرس‏</text>
+<rect x="297.63" y="50.48" width="87.8" height="11.87" rx="5.93" fill="#b3191f"/>
+<text x="716" y="81.63" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9.89" fill="#2c2c2c" text-anchor="end" direction="rtl">‏طلاء قاعات القراءة‏</text>
+<rect x="263.48" y="72.23" width="39.02" height="11.87" rx="5.93" fill="#d97706"/>
+<text x="716" y="103.38" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9.89" fill="#2c2c2c" text-anchor="end" direction="rtl">‏توريد الأثاث‏</text>
+<rect x="161.05" y="93.99" width="87.8" height="11.87" rx="5.93" fill="#1473e6"/>
+<text x="716" y="125.14" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9.89" fill="#5e5e5e" text-anchor="end" direction="rtl">‏زيارة المورّد‏</text>
+<polygon points="229.34,114.76 222.42,121.68 229.34,128.6 236.26,121.68" fill="#1473e6"/>
+<text x="716" y="146.89" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9.89" fill="#2c2c2c" text-anchor="end" direction="rtl">‏تدريب الموظفين‏</text>
+<rect x="175.15" y="137.5" width="39.56" height="11.87" rx="5.93" fill="none" stroke="#5e5e5e" stroke-width="1.5"/>
+<text x="169.22" y="146.55" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="end" direction="rtl">‏لم يُسجَّل تاريخ الانتهاء‏</text>
+<text x="716" y="168.65" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9.89" fill="#5e5e5e" text-anchor="end" direction="rtl">‏فحص السلامة‏</text>
+<rect x="78.13" y="159.26" width="68.29" height="11.87" rx="5.93" fill="#1473e6"/>
+</g>
+<line x1="282.99" y1="20.81" x2="282.99" y2="178.04" stroke="#2c2c2c" stroke-width="2"/>
+<text x="282.99" y="189.07" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#2c2c2c" text-anchor="middle" font-weight="700" direction="rtl">‏اليوم‏</text>
+<ellipse cx="711.06" cy="209.69" rx="4.94" ry="4.94" fill="#1b7f4a"/>
+<text x="700.18" y="213.15" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9.89" fill="#5e5e5e" text-anchor="end" direction="rtl">‏تم‏</text>
+<ellipse cx="665.89" cy="209.69" rx="4.94" ry="4.94" fill="#1473e6"/>
+<text x="655.01" y="213.15" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9.89" fill="#5e5e5e" text-anchor="end" direction="rtl">‏مخطط‏</text>
+<ellipse cx="610.21" cy="209.69" rx="4.94" ry="4.94" fill="#d97706"/>
+<text x="599.33" y="213.15" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9.89" fill="#5e5e5e" text-anchor="end" direction="rtl">‏يستحق قريبًا‏</text>
+<ellipse cx="520.12" cy="209.69" rx="4.94" ry="4.94" fill="#b3191f"/>
+<text x="509.24" y="213.15" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9.89" fill="#5e5e5e" text-anchor="end" direction="rtl">‏متأخر‏</text>
+<text x="716" y="238.46" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="end" direction="rtl">‏أرقام تجريبية للتوضيح فقط.‏</text>
+</svg>

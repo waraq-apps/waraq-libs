@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="104.67" viewBox="0 0 720 104.67" role="img">
+<title>Waraq infographic: callout_band</title>
+<desc>Callout Band: WHAT IT MEANS, About half of our visitors come for the study desks, not the books. Eight more desks in the quiet room would serve them without moving a single shelf., Sample figures, for illustration only.</desc>
+<g data-name="Callout">
+<rect x="4" y="4" width="712" height="72.07" fill="#1d2f32"/>
+<rect x="4" y="4" width="3.96" height="72.07" fill="#4cc38a"/>
+<text x="23.78" y="25.85" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#e6e9f2" text-anchor="start" font-weight="700">WHAT IT MEANS</text>
+<text x="23.78" y="44.86" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11.87" fill="#e6e9f2" text-anchor="start">About half of our visitors come for the study desks, not the books. Eight more desks in the quiet room would serve</text>
+<text x="23.78" y="60.52" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11.87" fill="#e6e9f2" text-anchor="start">them without moving a single shelf.</text>
+</g>
+<text x="4" y="94.95" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#a3abc0" text-anchor="start" font-style="italic">Sample figures, for illustration only.</text>
+</svg>

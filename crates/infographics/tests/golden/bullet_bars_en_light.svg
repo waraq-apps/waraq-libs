@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="275.75" viewBox="0 0 720 275.75" role="img">
+<title>Waraq infographic: bullet_bars</title>
+<desc>Bullet Bars: SCALE STARTS AT 50%, Central, 87.4%, Plan 89%, -1.6, Riverside, 91%, Plan 89%, +2, Hillview, 68%, Plan 77%, -9, Eastgate, 89%, Plan 88%, +1, Oakfield, 74%, Plan 79%, -5, At or above plan, Within 5 points, More than 5 below, Plan, Sample figures, for illustration only.</desc>
+<text x="4" y="12.99" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="start" font-weight="700">SCALE STARTS AT 50%</text>
+<g data-name="Bars">
+<text x="4" y="47.24" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.88" fill="#2c2c2c" text-anchor="start" font-weight="700">Central</text>
+<rect x="168.55" y="36.51" width="315.26" height="13.84" rx="2.97" fill="#ebebeb"/>
+<rect x="168.55" y="36.51" width="235.81" height="13.84" rx="2.97" fill="#1473e6"/>
+<line x1="414.45" y1="31.57" x2="414.45" y2="55.3" stroke="#2c2c2c" stroke-width="2"/>
+<text x="491.72" y="47.24" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.88" fill="#2c2c2c" text-anchor="start" font-weight="700">87.4%</text>
+<text x="545.12" y="46.9" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#5e5e5e" text-anchor="start">Plan 89%, -1.6</text>
+<text x="4" y="86.8" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.88" fill="#2c2c2c" text-anchor="start" font-weight="700">Riverside</text>
+<rect x="168.55" y="76.07" width="315.26" height="13.84" rx="2.97" fill="#ebebeb"/>
+<rect x="168.55" y="76.07" width="258.51" height="13.84" rx="2.97" fill="#1b7f4a"/>
+<line x1="414.45" y1="71.13" x2="414.45" y2="94.86" stroke="#2c2c2c" stroke-width="2"/>
+<text x="491.72" y="86.8" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.88" fill="#2c2c2c" text-anchor="start" font-weight="700">91%</text>
+<text x="545.12" y="86.45" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#5e5e5e" text-anchor="start">Plan 89%, +2</text>
+<text x="4" y="126.36" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.88" fill="#2c2c2c" text-anchor="start" font-weight="700">Hillview</text>
+<rect x="168.55" y="115.63" width="315.26" height="13.84" rx="2.97" fill="#ebebeb"/>
+<rect x="168.55" y="115.63" width="113.49" height="13.84" rx="2.97" fill="#b3191f"/>
+<line x1="338.79" y1="110.68" x2="338.79" y2="134.41" stroke="#2c2c2c" stroke-width="2"/>
+<text x="491.72" y="126.36" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.88" fill="#2c2c2c" text-anchor="start" font-weight="700">68%</text>
+<text x="545.12" y="126.01" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#5e5e5e" text-anchor="start">Plan 77%, -9</text>
+<text x="4" y="165.91" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.88" fill="#2c2c2c" text-anchor="start" font-weight="700">Eastgate</text>
+<rect x="168.55" y="155.18" width="315.26" height="13.84" rx="2.97" fill="#ebebeb"/>
+<rect x="168.55" y="155.18" width="245.9" height="13.84" rx="2.97" fill="#1b7f4a"/>
+<line x1="408.15" y1="150.24" x2="408.15" y2="173.97" stroke="#2c2c2c" stroke-width="2"/>
+<text x="491.72" y="165.91" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.88" fill="#2c2c2c" text-anchor="start" font-weight="700">89%</text>
+<text x="545.12" y="165.56" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#5e5e5e" text-anchor="start">Plan 88%, +1</text>
+<text x="4" y="205.47" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.88" fill="#2c2c2c" text-anchor="start" font-weight="700">Oakfield</text>
+<rect x="168.55" y="194.74" width="315.26" height="13.84" rx="2.97" fill="#ebebeb"/>
+<rect x="168.55" y="194.74" width="151.32" height="13.84" rx="2.97" fill="#1473e6"/>
+<line x1="351.4" y1="189.79" x2="351.4" y2="213.53" stroke="#2c2c2c" stroke-width="2"/>
+<text x="491.72" y="205.47" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.88" fill="#2c2c2c" text-anchor="start" font-weight="700">74%</text>
+<text x="545.12" y="205.12" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#5e5e5e" text-anchor="start">Plan 79%, -5</text>
+</g>
+<ellipse cx="8.94" cy="237.26" rx="4.94" ry="4.94" fill="#1b7f4a"/>
+<text x="19.82" y="240.72" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#5e5e5e" text-anchor="start">At or above plan</text>
+<ellipse cx="121.86" cy="237.26" rx="4.94" ry="4.94" fill="#1473e6"/>
+<text x="132.74" y="240.72" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#5e5e5e" text-anchor="start">Within 5 points</text>
+<ellipse cx="228.67" cy="237.26" rx="4.94" ry="4.94" fill="#b3191f"/>
+<text x="239.55" y="240.72" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#5e5e5e" text-anchor="start">More than 5 below</text>
+<line x1="353.05" y1="230.34" x2="353.05" y2="244.18" stroke="#2c2c2c" stroke-width="2"/>
+<text x="363.93" y="240.72" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#5e5e5e" text-anchor="start">Plan</text>
+<text x="4" y="266.03" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="start" font-style="italic">Sample figures, for illustration only.</text>
+</svg>

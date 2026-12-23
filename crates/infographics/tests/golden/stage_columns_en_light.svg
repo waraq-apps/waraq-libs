@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="237.11" viewBox="0 0 720 237.11" role="img">
+<title>Waraq infographic: stage_columns</title>
+<desc>Stages with Conversion: 560, Invited, 428, Registered, 351, Attended, 273, Finished, 196, Rated it, 76%, 82%, 78%, 72%, 132 did not register, 77 registered, did not come, 78 left early, 77 finished, no rating, Sample figures, for illustration only.</desc>
+<g data-name="Columns">
+<g data-name="Stage 1">
+<rect x="4" y="34.06" width="113.92" height="128.56" fill="#1473e6"/>
+<text x="60.96" y="25.95" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="19.78" fill="#2c2c2c" text-anchor="middle" font-weight="700">560</text>
+<text x="60.96" y="179.54" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.88" fill="#2c2c2c" text-anchor="middle" font-weight="700">Invited</text>
+</g>
+<g data-name="Stage 2">
+<rect x="153.52" y="64.36" width="113.92" height="98.25" fill="#438feb"/>
+<text x="210.48" y="56.26" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="19.78" fill="#2c2c2c" text-anchor="middle" font-weight="700">428</text>
+<text x="210.48" y="179.54" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.88" fill="#2c2c2c" text-anchor="middle" font-weight="700">Registered</text>
+</g>
+<g data-name="Stage 3">
+<rect x="303.04" y="82.04" width="113.92" height="80.58" fill="#72abf0"/>
+<text x="360" y="73.93" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="19.78" fill="#2c2c2c" text-anchor="middle" font-weight="700">351</text>
+<text x="360" y="179.54" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.88" fill="#2c2c2c" text-anchor="middle" font-weight="700">Attended</text>
+</g>
+<g data-name="Stage 4">
+<rect x="452.56" y="99.95" width="113.92" height="62.67" fill="#a1c7f5"/>
+<text x="509.52" y="91.84" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="19.78" fill="#2c2c2c" text-anchor="middle" font-weight="700">273</text>
+<text x="509.52" y="179.54" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.88" fill="#2c2c2c" text-anchor="middle" font-weight="700">Finished</text>
+</g>
+<g data-name="Stage 5">
+<rect x="602.08" y="117.62" width="113.92" height="44.99" fill="#1b7f4a"/>
+<text x="659.04" y="109.51" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="19.78" fill="#2c2c2c" text-anchor="middle" font-weight="700">196</text>
+<text x="659.04" y="179.54" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.88" fill="#2c2c2c" text-anchor="middle" font-weight="700">Rated it</text>
+</g>
+<polygon points="121.88,135.42 137.1,135.42 137.1,131.96 149.56,138.88 137.1,145.81 137.1,142.35 121.88,142.35" fill="#c1c1c1"/>
+<text x="135.72" y="126.13" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#1b7f4a" text-anchor="middle" font-weight="700">76%</text>
+<polygon points="271.4,135.42 286.62,135.42 286.62,131.96 299.08,138.88 286.62,145.81 286.62,142.35 271.4,142.35" fill="#c1c1c1"/>
+<text x="285.24" y="126.13" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#1b7f4a" text-anchor="middle" font-weight="700">82%</text>
+<polygon points="420.92,135.42 436.14,135.42 436.14,131.96 448.6,138.88 436.14,145.81 436.14,142.35 420.92,142.35" fill="#c1c1c1"/>
+<text x="434.76" y="126.13" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#1b7f4a" text-anchor="middle" font-weight="700">78%</text>
+<polygon points="570.44,135.42 585.66,135.42 585.66,131.96 598.12,138.88 585.66,145.81 585.66,142.35 570.44,142.35" fill="#c1c1c1"/>
+<text x="584.28" y="126.13" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#1b7f4a" text-anchor="middle" font-weight="700">72%</text>
+</g>
+<g data-name="Left at each step">
+<text x="135.72" y="205.74" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="middle">132 did not register</text>
+<text x="285.24" y="205.74" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="middle">77 registered, did not come</text>
+<text x="434.76" y="205.74" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="middle">78 left early</text>
+<text x="584.28" y="205.74" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="middle">77 finished, no rating</text>
+</g>
+<text x="4" y="227.38" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="start" font-style="italic">Sample figures, for illustration only.</text>
+</svg>

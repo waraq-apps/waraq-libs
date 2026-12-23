@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="264.04" viewBox="0 0 720 264.04" role="img">
+<title>Waraq infographic: value_target</title>
+<desc>Value vs Target: TARGET: 250 K, 117, 33, 51, Donated, Promised, not yet paid, In final talks, 29K, Town fund, Decision on 3 April, 9K, Local shop, Offer made in March, 6K, School fair, Date to be set, 7K, Book sale, Planned for May, Even if all four arrive, 49K is still missing: more fundraising is needed., Sample figures, for illustration only.</desc>
+<text x="4" y="12.99" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="start" font-weight="700">TARGET: 250 K</text>
+<g data-name="Bar">
+<rect x="4" y="23.66" width="712" height="43.51" fill="#ebebeb"/>
+<rect x="4" y="23.66" width="332.22" height="43.51" fill="#1473e6"/>
+<text x="170.61" y="50.26" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="13.84" fill="#ffffff" text-anchor="middle" font-weight="700">117</text>
+<rect x="337.22" y="23.66" width="92.98" height="43.51" fill="#1b7f4a"/>
+<text x="384.21" y="50.26" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="13.84" fill="#ffffff" text-anchor="middle" font-weight="700">33</text>
+<rect x="431.2" y="23.66" width="145.25" height="43.51" fill="#57606a"/>
+<text x="503.82" y="50.26" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="13.84" fill="#ffffff" text-anchor="middle" font-weight="700">51</text>
+</g>
+<text x="170.61" y="83.09" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#5e5e5e" text-anchor="middle">Donated</text>
+<text x="384.21" y="111.18" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#5e5e5e" text-anchor="middle">Promised, not yet</text>
+<text x="384.21" y="124.23" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#5e5e5e" text-anchor="middle">paid</text>
+<text x="503.82" y="83.09" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#5e5e5e" text-anchor="middle">In final talks</text>
+<g data-name="Card 1">
+<rect x="4" y="141.14" width="170.58" height="70.05" rx="7.91" fill="#ffffff" stroke="#e1e1e1" stroke-width="1"/>
+<text x="13.89" y="169.01" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="17.8" fill="#2c2c2c" text-anchor="start" font-weight="700">29K</text>
+<text x="13.89" y="184.51" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#2c2c2c" text-anchor="start" font-weight="700">Town fund</text>
+<text x="13.89" y="198.54" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="start">Decision on 3 April</text>
+</g>
+<g data-name="Card 2">
+<rect x="184.47" y="141.14" width="170.58" height="70.05" rx="7.91" fill="#ffffff" stroke="#e1e1e1" stroke-width="1"/>
+<text x="194.36" y="169.01" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="17.8" fill="#2c2c2c" text-anchor="start" font-weight="700">9K</text>
+<text x="194.36" y="184.51" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#2c2c2c" text-anchor="start" font-weight="700">Local shop</text>
+<text x="194.36" y="198.54" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="start">Offer made in March</text>
+</g>
+<g data-name="Card 3">
+<rect x="364.94" y="141.14" width="170.58" height="70.05" rx="7.91" fill="#ffffff" stroke="#e1e1e1" stroke-width="1"/>
+<text x="374.83" y="169.01" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="17.8" fill="#2c2c2c" text-anchor="start" font-weight="700">6K</text>
+<text x="374.83" y="184.51" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#2c2c2c" text-anchor="start" font-weight="700">School fair</text>
+<text x="374.83" y="198.54" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="start">Date to be set</text>
+</g>
+<g data-name="Card 4">
+<rect x="545.42" y="141.14" width="170.58" height="70.05" rx="7.91" fill="#ffffff" stroke="#e1e1e1" stroke-width="1"/>
+<text x="555.31" y="169.01" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="17.8" fill="#2c2c2c" text-anchor="start" font-weight="700">7K</text>
+<text x="555.31" y="184.51" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#2c2c2c" text-anchor="start" font-weight="700">Book sale</text>
+<text x="555.31" y="198.54" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="start">Planned for May</text>
+</g>
+<text x="4" y="232.07" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.88" fill="#b3191f" text-anchor="start" font-weight="700">Even if all four arrive, 49K is still missing: more fundraising is needed.</text>
+<text x="4" y="254.32" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="start" font-style="italic">Sample figures, for illustration only.</text>
+</svg>

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="221.56" viewBox="0 0 720 221.56" role="img">
+<title>Waraq infographic: dot_matrix</title>
+<desc>مصفوفة النقاط: الطلب، الاستلام، الفهرسة، الترفيف، العنوان أ، بانتظار الترفيف، العنوان ب، لم يُفهرس بعد، العنوان ج، التوصيل معلّق، العنوان د، على الرف، العنوان هـ، لم يُطلب، تم، لم يتم بعد، أرقام تجريبية للتوضيح فقط.</desc>
+<text x="463.83" y="12.99" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="middle" font-weight="700" direction="rtl">‏الطلب‏</text>
+<text x="410.43" y="12.99" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="middle" font-weight="700" direction="rtl">‏الاستلام‏</text>
+<text x="357.03" y="12.99" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="middle" font-weight="700" direction="rtl">‏الفهرسة‏</text>
+<text x="303.63" y="12.99" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="middle" font-weight="700" direction="rtl">‏الترفيف‏</text>
+<line x1="716" y1="21.68" x2="4" y2="21.68" stroke="#e1e1e1" stroke-width="1"/>
+<g data-name="Row">
+<text x="716" y="40.32" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10.88" fill="#2c2c2c" text-anchor="end" font-weight="700" direction="rtl">‏العنوان أ‏</text>
+<ellipse cx="463.83" cy="36.51" rx="7.42" ry="7.42" fill="#1473e6"/>
+<polyline points="460.1,36.64 462.77,39.32 467.26,34.02" fill="none" stroke="#ffffff" stroke-width="1.74" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="410.43" cy="36.51" rx="7.42" ry="7.42" fill="#1473e6"/>
+<polyline points="406.7,36.64 409.37,39.32 413.86,34.02" fill="none" stroke="#ffffff" stroke-width="1.74" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="357.03" cy="36.51" rx="7.42" ry="7.42" fill="#1473e6"/>
+<polyline points="353.3,36.64 355.97,39.32 360.46,34.02" fill="none" stroke="#ffffff" stroke-width="1.74" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="307.59" y1="36.51" x2="299.68" y2="36.51" stroke="#57606a" stroke-width="2"/>
+<text x="265.07" y="39.98" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9.89" fill="#5e5e5e" text-anchor="end" direction="rtl">‏بانتظار الترفيف‏</text>
+</g>
+<line x1="716" y1="51.35" x2="4" y2="51.35" stroke="#e1e1e1" stroke-width="1"/>
+<g data-name="Row">
+<text x="716" y="69.99" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10.88" fill="#2c2c2c" text-anchor="end" font-weight="700" direction="rtl">‏العنوان ب‏</text>
+<ellipse cx="463.83" cy="66.18" rx="7.42" ry="7.42" fill="#1473e6"/>
+<polyline points="460.1,66.31 462.77,68.98 467.26,63.69" fill="none" stroke="#ffffff" stroke-width="1.74" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="410.43" cy="66.18" rx="7.42" ry="7.42" fill="#1473e6"/>
+<polyline points="406.7,66.31 409.37,68.98 413.86,63.69" fill="none" stroke="#ffffff" stroke-width="1.74" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="360.99" y1="66.18" x2="353.08" y2="66.18" stroke="#57606a" stroke-width="2"/>
+<line x1="307.59" y1="66.18" x2="299.68" y2="66.18" stroke="#57606a" stroke-width="2"/>
+<text x="265.07" y="69.64" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9.89" fill="#5e5e5e" text-anchor="end" direction="rtl">‏لم يُفهرس بعد‏</text>
+</g>
+<line x1="716" y1="81.01" x2="4" y2="81.01" stroke="#e1e1e1" stroke-width="1"/>
+<g data-name="Row">
+<text x="716" y="99.66" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10.88" fill="#2c2c2c" text-anchor="end" font-weight="700" direction="rtl">‏العنوان ج‏</text>
+<ellipse cx="463.83" cy="95.85" rx="7.42" ry="7.42" fill="#1473e6"/>
+<polyline points="460.1,95.97 462.77,98.65 467.26,93.36" fill="none" stroke="#ffffff" stroke-width="1.74" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="414.39" y1="95.85" x2="406.48" y2="95.85" stroke="#57606a" stroke-width="2"/>
+<line x1="360.99" y1="95.85" x2="353.08" y2="95.85" stroke="#57606a" stroke-width="2"/>
+<line x1="307.59" y1="95.85" x2="299.68" y2="95.85" stroke="#57606a" stroke-width="2"/>
+<text x="265.07" y="99.31" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9.89" fill="#5e5e5e" text-anchor="end" direction="rtl">‏التوصيل معلّق‏</text>
+</g>
+<line x1="716" y1="110.68" x2="4" y2="110.68" stroke="#e1e1e1" stroke-width="1"/>
+<g data-name="Row">
+<text x="716" y="129.32" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10.88" fill="#2c2c2c" text-anchor="end" font-weight="700" direction="rtl">‏العنوان د‏</text>
+<ellipse cx="463.83" cy="125.51" rx="7.42" ry="7.42" fill="#1b7f4a"/>
+<polyline points="460.1,125.64 462.77,128.32 467.26,123.02" fill="none" stroke="#ffffff" stroke-width="1.74" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="410.43" cy="125.51" rx="7.42" ry="7.42" fill="#1b7f4a"/>
+<polyline points="406.7,125.64 409.37,128.32 413.86,123.02" fill="none" stroke="#ffffff" stroke-width="1.74" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="357.03" cy="125.51" rx="7.42" ry="7.42" fill="#1b7f4a"/>
+<polyline points="353.3,125.64 355.97,128.32 360.46,123.02" fill="none" stroke="#ffffff" stroke-width="1.74" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="303.63" cy="125.51" rx="7.42" ry="7.42" fill="#1b7f4a"/>
+<polyline points="299.9,125.64 302.57,128.32 307.06,123.02" fill="none" stroke="#ffffff" stroke-width="1.74" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="265.07" y="128.98" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9.89" fill="#5e5e5e" text-anchor="end" direction="rtl">‏على الرف‏</text>
+</g>
+<line x1="716" y1="140.35" x2="4" y2="140.35" stroke="#e1e1e1" stroke-width="1"/>
+<g data-name="Row">
+<text x="716" y="158.99" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10.88" fill="#2c2c2c" text-anchor="end" font-weight="700" direction="rtl">‏العنوان هـ‏</text>
+<line x1="467.79" y1="155.18" x2="459.88" y2="155.18" stroke="#57606a" stroke-width="2"/>
+<line x1="414.39" y1="155.18" x2="406.48" y2="155.18" stroke="#57606a" stroke-width="2"/>
+<line x1="360.99" y1="155.18" x2="353.08" y2="155.18" stroke="#57606a" stroke-width="2"/>
+<line x1="307.59" y1="155.18" x2="299.68" y2="155.18" stroke="#57606a" stroke-width="2"/>
+<text x="265.07" y="158.64" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9.89" fill="#5e5e5e" text-anchor="end" direction="rtl">‏لم يُطلب‏</text>
+</g>
+<line x1="716" y1="170.01" x2="4" y2="170.01" stroke="#e1e1e1" stroke-width="1"/>
+<ellipse cx="709.57" cy="186.43" rx="6.43" ry="6.43" fill="#1473e6"/>
+<polyline points="706.33,186.54 708.65,188.86 712.54,184.27" fill="none" stroke="#ffffff" stroke-width="1.51" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="697.21" y="189.89" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9.89" fill="#5e5e5e" text-anchor="end" direction="rtl">‏تم‏</text>
+<line x1="664.9" y1="186.43" x2="654.02" y2="186.43" stroke="#57606a" stroke-width="2"/>
+<text x="647.1" y="189.89" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9.89" fill="#5e5e5e" text-anchor="end" direction="rtl">‏لم يتم بعد‏</text>
+<text x="716" y="211.83" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="end" direction="rtl">‏أرقام تجريبية للتوضيح فقط.‏</text>
+</svg>

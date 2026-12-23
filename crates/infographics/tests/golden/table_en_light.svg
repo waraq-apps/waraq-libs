@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="178.96" viewBox="0 0 720 178.96" role="img">
+<title>Waraq infographic: table</title>
+<desc>Table: Item, What we saw, What to do, Returns slot, Jams on busy days, Fit a wider slot, Door sensor, Counts visitors twice, Re-calibrate it in April, Story corner, Nothing to report, Keep the current routine, Atlas shelf, No owner named, Pick someone to look after it, Sample figures, for illustration only.</desc>
+<g data-name="Header">
+<rect x="4" y="4" width="712" height="27.69" fill="#2c2c2c"/>
+<text x="37.62" y="21.31" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#ffffff" text-anchor="start" font-weight="700">Item</text>
+<text x="232.74" y="21.31" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#ffffff" text-anchor="start" font-weight="700">What we saw</text>
+<text x="474.96" y="21.31" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#ffffff" text-anchor="start" font-weight="700">What to do</text>
+</g>
+<g data-name="Row">
+<ellipse cx="16.86" cy="46.52" rx="6.43" ry="6.43" fill="#b3191f"/>
+<line x1="14.03" y1="43.69" x2="19.68" y2="49.35" stroke="#ffffff" stroke-width="1.8"/>
+<line x1="14.03" y1="49.35" x2="19.68" y2="43.69" stroke="#ffffff" stroke-width="1.8"/>
+<text x="37.62" y="50.33" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.88" fill="#2c2c2c" text-anchor="start" font-weight="700">Returns slot</text>
+<text x="232.74" y="50.33" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.88" fill="#2c2c2c" text-anchor="start">Jams on busy days</text>
+<text x="474.96" y="50.33" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.88" fill="#2c2c2c" text-anchor="start">Fit a wider slot</text>
+</g>
+<line x1="4" y1="61.36" x2="716" y2="61.36" stroke="#e1e1e1" stroke-width="1"/>
+<g data-name="Row">
+<ellipse cx="16.86" cy="76.19" rx="6.43" ry="6.43" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+<polygon points="16.86,81.62 15.45,81.43 14.14,80.89 13.02,80.03 12.15,78.9 11.61,77.59 11.43,76.19 11.61,74.78 12.15,73.48 13.02,72.35 14.14,71.49 15.45,70.95 16.86,70.76" fill="#d97706"/>
+<text x="37.62" y="80" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.88" fill="#2c2c2c" text-anchor="start" font-weight="700">Door sensor</text>
+<text x="232.74" y="80" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.88" fill="#2c2c2c" text-anchor="start">Counts visitors twice</text>
+<text x="474.96" y="80" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.88" fill="#2c2c2c" text-anchor="start">Re-calibrate it in April</text>
+</g>
+<line x1="4" y1="91.02" x2="716" y2="91.02" stroke="#e1e1e1" stroke-width="1"/>
+<g data-name="Row">
+<ellipse cx="16.86" cy="105.86" rx="6.43" ry="6.43" fill="#1b7f4a"/>
+<polyline points="13.89,105.96 16.21,108.29 20.1,103.7" fill="none" stroke="#ffffff" stroke-width="1.51" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="37.62" y="109.66" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.88" fill="#2c2c2c" text-anchor="start" font-weight="700">Story corner</text>
+<text x="232.74" y="109.66" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.88" fill="#2c2c2c" text-anchor="start">Nothing to report</text>
+<text x="474.96" y="109.66" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.88" fill="#2c2c2c" text-anchor="start">Keep the current routine</text>
+</g>
+<line x1="4" y1="120.69" x2="716" y2="120.69" stroke="#e1e1e1" stroke-width="1"/>
+<g data-name="Row">
+<ellipse cx="16.86" cy="135.52" rx="6.43" ry="6.43" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+<polygon points="16.86,140.95 15.45,140.77 14.14,140.22 13.02,139.36 12.15,138.24 11.61,136.93 11.43,135.52 11.61,134.12 12.15,132.81 13.02,131.68 14.14,130.82 15.45,130.28 16.86,130.09" fill="#d97706"/>
+<text x="37.62" y="139.33" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.88" fill="#2c2c2c" text-anchor="start" font-weight="700">Atlas shelf</text>
+<text x="232.74" y="139.33" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.88" fill="#2c2c2c" text-anchor="start">No owner named</text>
+<text x="474.96" y="139.33" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.88" fill="#2c2c2c" text-anchor="start">Pick someone to look after it</text>
+</g>
+<line x1="4" y1="150.36" x2="716" y2="150.36" stroke="#e1e1e1" stroke-width="1"/>
+<text x="4" y="169.23" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="start" font-style="italic">Sample figures, for illustration only.</text>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="206.65" viewBox="0 0 720 206.65" role="img">
+<title>Waraq infographic: stacked_count</title>
+<desc>Count Bars: Class 3A, 9 books, 5 returned, Class 3B, 8 books, none returned, Class 4A, 6 books, 4 returned, Class 4B, 7 books, 3 returned, Class 5A, 6 books, 2 returned, Returned, Overdue, Still out, Sample figures, for illustration only.</desc>
+<g data-name="Bars">
+<text x="4" y="22.64" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.88" fill="#e6e9f2" text-anchor="start" font-weight="700">Class 3A</text>
+<rect x="182.79" y="10.92" width="107.78" height="15.82" fill="#4cc38a"/>
+<rect x="291.57" y="10.92" width="20.76" height="15.82" fill="#ff7b72"/>
+<rect x="313.32" y="10.92" width="64.27" height="15.82" fill="#a3abc0"/>
+<text x="386.5" y="22.29" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#a3abc0" text-anchor="start">9 books, 5 returned</text>
+<text x="4" y="52.31" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.88" fill="#e6e9f2" text-anchor="start" font-weight="700">Class 3B</text>
+<rect x="182.79" y="40.59" width="173.04" height="15.82" fill="#a3abc0"/>
+<text x="364.75" y="51.96" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#a3abc0" text-anchor="start">8 books, none returned</text>
+<text x="4" y="81.97" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.88" fill="#e6e9f2" text-anchor="start" font-weight="700">Class 4A</text>
+<rect x="182.79" y="70.26" width="86.02" height="15.82" fill="#4cc38a"/>
+<rect x="269.81" y="70.26" width="42.51" height="15.82" fill="#ff7b72"/>
+<text x="321.24" y="81.63" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#a3abc0" text-anchor="start">6 books, 4 returned</text>
+<text x="4" y="111.64" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.88" fill="#e6e9f2" text-anchor="start" font-weight="700">Class 4B</text>
+<rect x="182.79" y="99.92" width="64.27" height="15.82" fill="#4cc38a"/>
+<rect x="248.06" y="99.92" width="86.02" height="15.82" fill="#a3abc0"/>
+<text x="342.99" y="111.29" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#a3abc0" text-anchor="start">7 books, 3 returned</text>
+<text x="4" y="141.31" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.88" fill="#e6e9f2" text-anchor="start" font-weight="700">Class 5A</text>
+<rect x="182.79" y="129.59" width="42.51" height="15.82" fill="#4cc38a"/>
+<rect x="226.3" y="129.59" width="64.27" height="15.82" fill="#ff7b72"/>
+<rect x="291.57" y="129.59" width="20.76" height="15.82" fill="#a3abc0"/>
+<text x="321.24" y="140.96" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#a3abc0" text-anchor="start">6 books, 2 returned</text>
+</g>
+<ellipse cx="187.74" cy="168.16" rx="4.94" ry="4.94" fill="#4cc38a"/>
+<text x="198.61" y="171.62" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#a3abc0" text-anchor="start">Returned</text>
+<ellipse cx="266.04" cy="168.16" rx="4.94" ry="4.94" fill="#ff7b72"/>
+<text x="276.92" y="171.62" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#a3abc0" text-anchor="start">Overdue</text>
+<ellipse cx="340.55" cy="168.16" rx="4.94" ry="4.94" fill="#a3abc0"/>
+<text x="351.43" y="171.62" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#a3abc0" text-anchor="start">Still out</text>
+<text x="4" y="196.92" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#a3abc0" text-anchor="start" font-style="italic">Sample figures, for illustration only.</text>
+</svg>

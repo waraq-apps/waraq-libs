@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="351.42" viewBox="0 0 720 351.42" role="img">
+<title>Waraq infographic: hub_spoke</title>
+<desc>المحور والفروع: برنامج القراءة، الأطفال، ساعة القصة وصباحات الكتب المصوّرة، المراهقون، نادي الأفلام ومجموعة الكتابة، البالغون، أندية القراءة ولقاءات المؤلفين، كبار السن، ركن الخط الكبير وعصريات الشاي، المدارس، زيارات الصفوف وصناديق الكتب، أرقام تجريبية للتوضيح فقط.</desc>
+<g data-name="Spokes">
+<line x1="360" y1="163.41" x2="360" y2="36.63" stroke="#8f8f8f" stroke-width="3"/>
+<line x1="360" y1="163.41" x2="113.22" y2="124.23" stroke="#8f8f8f" stroke-width="3"/>
+<line x1="360" y1="163.41" x2="207.48" y2="265.97" stroke="#8f8f8f" stroke-width="3"/>
+<line x1="360" y1="163.41" x2="512.52" y2="265.97" stroke="#8f8f8f" stroke-width="3"/>
+<line x1="360" y1="163.41" x2="606.78" y2="124.23" stroke="#8f8f8f" stroke-width="3"/>
+</g>
+<g data-name="Hub">
+<ellipse cx="360" cy="163.41" rx="78.32" ry="78.32" fill="#2c2c2c"/>
+<text x="360" y="167.56" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11.87" fill="#ffffff" text-anchor="middle" font-weight="700" direction="rtl">‏برنامج القراءة‏</text>
+</g>
+<g data-name="Node">
+<rect x="267.44" y="4" width="185.12" height="65.27" rx="7.91" fill="#ffffff" stroke="#e1e1e1" stroke-width="1"/>
+<rect x="267.44" y="4" width="185.12" height="26.23" rx="7.91" fill="#1473e6"/>
+<rect x="267.44" y="17.11" width="185.12" height="13.11" fill="#1473e6"/>
+<text x="444.65" y="20.92" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10.88" fill="#ffffff" text-anchor="end" font-weight="700" direction="rtl">‏الأطفال‏</text>
+<text x="444.65" y="46.15" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9.89" fill="#2c2c2c" text-anchor="end" direction="rtl">‏ساعة القصة وصباحات الكتب المصوّرة‏</text>
+</g>
+<g data-name="Node">
+<rect x="20.66" y="91.6" width="185.12" height="65.27" rx="7.91" fill="#ffffff" stroke="#e1e1e1" stroke-width="1"/>
+<rect x="20.66" y="91.6" width="185.12" height="26.23" rx="7.91" fill="#0f766e"/>
+<rect x="20.66" y="104.71" width="185.12" height="13.11" fill="#0f766e"/>
+<text x="197.86" y="108.52" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10.88" fill="#ffffff" text-anchor="end" font-weight="700" direction="rtl">‏المراهقون‏</text>
+<text x="197.86" y="133.75" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9.89" fill="#2c2c2c" text-anchor="end" direction="rtl">‏نادي الأفلام ومجموعة الكتابة‏</text>
+</g>
+<g data-name="Node">
+<rect x="114.92" y="233.34" width="185.12" height="65.27" rx="7.91" fill="#ffffff" stroke="#e1e1e1" stroke-width="1"/>
+<rect x="114.92" y="233.34" width="185.12" height="26.23" rx="7.91" fill="#1b7f4a"/>
+<rect x="114.92" y="246.45" width="185.12" height="13.11" fill="#1b7f4a"/>
+<text x="292.13" y="250.26" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10.88" fill="#ffffff" text-anchor="end" font-weight="700" direction="rtl">‏البالغون‏</text>
+<text x="292.13" y="275.49" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9.89" fill="#2c2c2c" text-anchor="end" direction="rtl">‏أندية القراءة ولقاءات المؤلفين‏</text>
+</g>
+<g data-name="Node">
+<rect x="419.96" y="233.34" width="185.12" height="65.27" rx="7.91" fill="#ffffff" stroke="#e1e1e1" stroke-width="1"/>
+<rect x="419.96" y="233.34" width="185.12" height="26.23" rx="7.91" fill="#7c3aed"/>
+<rect x="419.96" y="246.45" width="185.12" height="13.11" fill="#7c3aed"/>
+<text x="597.17" y="250.26" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10.88" fill="#ffffff" text-anchor="end" font-weight="700" direction="rtl">‏كبار السن‏</text>
+<text x="597.17" y="275.49" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9.89" fill="#2c2c2c" text-anchor="end" direction="rtl">‏ركن الخط الكبير وعصريات الشاي‏</text>
+</g>
+<g data-name="Node">
+<rect x="514.22" y="91.6" width="185.12" height="65.27" rx="7.91" fill="#ffffff" stroke="#e1e1e1" stroke-width="1"/>
+<rect x="514.22" y="91.6" width="185.12" height="26.23" rx="7.91" fill="#c2467f"/>
+<rect x="514.22" y="104.71" width="185.12" height="13.11" fill="#c2467f"/>
+<text x="691.43" y="108.52" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10.88" fill="#ffffff" text-anchor="end" font-weight="700" direction="rtl">‏المدارس‏</text>
+<text x="691.43" y="133.75" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9.89" fill="#2c2c2c" text-anchor="end" direction="rtl">‏زيارات الصفوف وصناديق الكتب‏</text>
+</g>
+<text x="716" y="341.7" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="end" direction="rtl">‏أرقام تجريبية للتوضيح فقط.‏</text>
+</svg>

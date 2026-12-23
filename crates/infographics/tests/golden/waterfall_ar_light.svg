@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="267.84" viewBox="0 0 720 267.84" role="img">
+<title>Waraq infographic: waterfall</title>
+<desc>الجسر التراكمي: 3120، +540، -210، +180، 3630، الهدف 4000، مخزون يناير، كتب جديدة، مسحوبة، مُهداة، الآن، أرقام تجريبية للتوضيح فقط.</desc>
+<g data-name="Columns">
+<rect x="594.96" y="61.16" width="99.68" height="146.55" fill="#1473e6"/>
+<text x="644.8" y="56.71" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#2c2c2c" text-anchor="middle" font-weight="700" direction="rtl">‏⁦3120⁩‏</text>
+<rect x="452.56" y="35.79" width="99.68" height="25.36" fill="#1b7f4a"/>
+<text x="502.4" y="31.34" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#2c2c2c" text-anchor="middle" font-weight="700" direction="rtl">‏⁦+540⁩‏</text>
+<rect x="310.16" y="35.79" width="99.68" height="9.86" fill="#b3191f"/>
+<text x="360" y="58.02" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#2c2c2c" text-anchor="middle" font-weight="700" direction="rtl">‏⁦-210⁩‏</text>
+<rect x="167.76" y="37.2" width="99.68" height="8.46" fill="#1b7f4a"/>
+<text x="217.6" y="32.75" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#2c2c2c" text-anchor="middle" font-weight="700" direction="rtl">‏⁦+180⁩‏</text>
+<rect x="25.36" y="37.2" width="99.68" height="170.51" fill="#1473e6"/>
+<text x="75.2" y="32.75" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#2c2c2c" text-anchor="middle" font-weight="700" direction="rtl">‏⁦3630⁩‏</text>
+</g>
+<g data-name="Connectors">
+<line x1="594.96" y1="61.16" x2="552.24" y2="61.16" stroke="#8f8f8f" stroke-width="1"/>
+<line x1="452.56" y1="35.79" x2="409.84" y2="35.79" stroke="#8f8f8f" stroke-width="1"/>
+<line x1="310.16" y1="45.66" x2="267.44" y2="45.66" stroke="#8f8f8f" stroke-width="1"/>
+<line x1="167.76" y1="37.2" x2="125.04" y2="37.2" stroke="#8f8f8f" stroke-width="1"/>
+</g>
+<line x1="716" y1="207.71" x2="4" y2="207.71" stroke="#8f8f8f" stroke-width="1"/>
+<line x1="716" y1="19.82" x2="4" y2="19.82" stroke="#5e5e5e" stroke-width="1.2" stroke-dasharray="4.8 3.6"/>
+<text x="716" y="16.02" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="end" font-weight="700" direction="rtl">‏الهدف ⁦4000⁩‏</text>
+<text x="644.8" y="236.48" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="middle" direction="rtl">‏مخزون يناير‏</text>
+<text x="502.4" y="236.48" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="middle" direction="rtl">‏كتب جديدة‏</text>
+<text x="360" y="236.48" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="middle" direction="rtl">‏مسحوبة‏</text>
+<text x="217.6" y="236.48" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="middle" direction="rtl">‏مُهداة‏</text>
+<text x="75.2" y="236.48" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="middle" direction="rtl">‏الآن‏</text>
+<text x="716" y="258.11" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="end" direction="rtl">‏أرقام تجريبية للتوضيح فقط.‏</text>
+</svg>

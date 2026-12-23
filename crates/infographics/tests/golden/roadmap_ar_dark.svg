@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="226.43" viewBox="0 0 720 226.43" role="img">
+<title>Waraq infographic: roadmap</title>
+<desc>خارطة الطريق: هذا الأسبوع، هذا الشهر، هذا الفصل، لاحقًا، تسمية مسؤول لكل مهمة، تجربة الفتح أيام الأحد، إضافة ثمانية مقاعد دراسة، افتتاح الفرع الجديد، مراجعة ملصقات الرفوف، تدريب مكتب الاستقبال، أرقام تجريبية للتوضيح فقط.</desc>
+<g data-name="Column head">
+<rect x="549.87" y="4" width="166.13" height="29.67" rx="14.83" fill="#5aa9fa"/>
+<text x="632.93" y="22.64" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10.88" fill="#0f1219" text-anchor="middle" font-weight="700" direction="rtl">‏هذا الأسبوع‏</text>
+</g>
+<g data-name="Column head">
+<rect x="367.91" y="4" width="166.13" height="29.67" rx="14.83" fill="#4cc38a"/>
+<text x="450.98" y="22.64" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10.88" fill="#0f1219" text-anchor="middle" font-weight="700" direction="rtl">‏هذا الشهر‏</text>
+</g>
+<g data-name="Column head">
+<rect x="185.96" y="4" width="166.13" height="29.67" rx="14.83" fill="#5eead4"/>
+<text x="269.02" y="22.64" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10.88" fill="#0f1219" text-anchor="middle" font-weight="700" direction="rtl">‏هذا الفصل‏</text>
+</g>
+<g data-name="Column head">
+<rect x="4" y="4" width="166.13" height="29.67" rx="14.83" fill="#7cc8f2"/>
+<text x="87.07" y="22.64" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10.88" fill="#0f1219" text-anchor="middle" font-weight="700" direction="rtl">‏لاحقًا‏</text>
+</g>
+<g data-name="Card">
+<rect x="549.87" y="45.53" width="166.13" height="71.2" rx="7.91" fill="#171b26" stroke="#39425a" stroke-width="1"/>
+<text x="706.11" y="84.94" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10.88" fill="#e6e9f2" text-anchor="end" direction="rtl">‏تسمية مسؤول لكل مهمة‏</text>
+</g>
+<g data-name="Card">
+<rect x="367.91" y="45.53" width="166.13" height="71.2" rx="7.91" fill="#171b26" stroke="#39425a" stroke-width="1"/>
+<text x="524.16" y="84.94" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10.88" fill="#e6e9f2" text-anchor="end" direction="rtl">‏تجربة الفتح أيام الأحد‏</text>
+</g>
+<g data-name="Card">
+<rect x="185.96" y="45.53" width="166.13" height="71.2" rx="7.91" fill="#171b26" stroke="#39425a" stroke-width="1"/>
+<text x="342.2" y="84.94" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10.88" fill="#e6e9f2" text-anchor="end" direction="rtl">‏إضافة ثمانية مقاعد دراسة‏</text>
+</g>
+<g data-name="Card">
+<rect x="4" y="45.53" width="166.13" height="71.2" rx="7.91" fill="#171b26" stroke="#39425a" stroke-width="1"/>
+<text x="160.24" y="84.94" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10.88" fill="#e6e9f2" text-anchor="end" direction="rtl">‏افتتاح الفرع الجديد‏</text>
+</g>
+<g data-name="Card">
+<rect x="549.87" y="126.62" width="166.13" height="71.2" rx="7.91" fill="#171b26" stroke="#39425a" stroke-width="1"/>
+<text x="706.11" y="166.03" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10.88" fill="#e6e9f2" text-anchor="end" direction="rtl">‏مراجعة ملصقات الرفوف‏</text>
+</g>
+<g data-name="Card">
+<rect x="367.91" y="126.62" width="166.13" height="71.2" rx="7.91" fill="#171b26" stroke="#39425a" stroke-width="1"/>
+<text x="524.16" y="166.03" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10.88" fill="#e6e9f2" text-anchor="end" direction="rtl">‏تدريب مكتب الاستقبال‏</text>
+</g>
+<text x="716" y="216.7" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#a3abc0" text-anchor="end" direction="rtl">‏أرقام تجريبية للتوضيح فقط.‏</text>
+</svg>

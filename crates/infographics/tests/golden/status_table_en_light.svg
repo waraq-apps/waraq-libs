@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="230.38" viewBox="0 0 720 230.38" role="img">
+<title>Waraq infographic: status_table</title>
+<desc>Status Table: Task, Status, Note, Label every reading-room shelf, Done, All six rooms finished, Replace the entrance door sensor, Done, Tested twice in March, Update the opening-hours sign, In progress, Draft approved, print pending, Move the atlas collection upstairs, In progress, Two of five shelves moved, Install the new returns locker, Not yet, Waiting for the supplier, Sample figures, for illustration only.</desc>
+<g data-name="Header">
+<rect x="4" y="4" width="712" height="29.67" fill="#2c2c2c"/>
+<text x="13.89" y="22.29" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#ffffff" text-anchor="start" font-weight="700">Task</text>
+<text x="312.93" y="22.29" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#ffffff" text-anchor="start" font-weight="700">Status</text>
+<text x="426.85" y="22.29" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#ffffff" text-anchor="start" font-weight="700">Note</text>
+</g>
+<g data-name="Rows">
+<text x="13.89" y="54.29" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.88" fill="#2c2c2c" text-anchor="start" font-weight="700">Label every reading-room shelf</text>
+<rect x="307.98" y="39.6" width="104.03" height="21.76" rx="3.96" fill="#1b7f4a"/>
+<text x="360" y="53.59" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#ffffff" text-anchor="middle" font-weight="700">Done</text>
+<text x="426.85" y="53.94" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#5e5e5e" text-anchor="start">All six rooms finished</text>
+<line x1="4" y1="67.29" x2="716" y2="67.29" stroke="#e1e1e1" stroke-width="1"/>
+<text x="13.89" y="87.91" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.88" fill="#2c2c2c" text-anchor="start" font-weight="700">Replace the entrance door sensor</text>
+<rect x="307.98" y="73.22" width="104.03" height="21.76" rx="3.96" fill="#1b7f4a"/>
+<text x="360" y="87.22" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#ffffff" text-anchor="middle" font-weight="700">Done</text>
+<text x="426.85" y="87.56" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#5e5e5e" text-anchor="start">Tested twice in March</text>
+<line x1="4" y1="100.91" x2="716" y2="100.91" stroke="#e1e1e1" stroke-width="1"/>
+<text x="13.89" y="121.53" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.88" fill="#2c2c2c" text-anchor="start" font-weight="700">Update the opening-hours sign</text>
+<rect x="307.98" y="106.84" width="104.03" height="21.76" rx="3.96" fill="#d97706"/>
+<text x="360" y="120.84" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#0f1219" text-anchor="middle" font-weight="700">In progress</text>
+<text x="426.85" y="121.18" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#5e5e5e" text-anchor="start">Draft approved, print pending</text>
+<line x1="4" y1="134.53" x2="716" y2="134.53" stroke="#e1e1e1" stroke-width="1"/>
+<text x="13.89" y="155.15" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.88" fill="#2c2c2c" text-anchor="start" font-weight="700">Move the atlas collection upstairs</text>
+<rect x="307.98" y="140.47" width="104.03" height="21.76" rx="3.96" fill="#d97706"/>
+<text x="360" y="154.46" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#0f1219" text-anchor="middle" font-weight="700">In progress</text>
+<text x="426.85" y="154.81" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#5e5e5e" text-anchor="start">Two of five shelves moved</text>
+<line x1="4" y1="168.16" x2="716" y2="168.16" stroke="#e1e1e1" stroke-width="1"/>
+<text x="13.89" y="188.77" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.88" fill="#2c2c2c" text-anchor="start" font-weight="700">Install the new returns locker</text>
+<rect x="307.98" y="174.09" width="104.03" height="21.76" rx="3.96" fill="#b3191f"/>
+<text x="360" y="188.08" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#ffffff" text-anchor="middle" font-weight="700">Not yet</text>
+<text x="426.85" y="188.43" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#5e5e5e" text-anchor="start">Waiting for the supplier</text>
+<line x1="4" y1="201.78" x2="716" y2="201.78" stroke="#e1e1e1" stroke-width="1"/>
+</g>
+<text x="4" y="220.66" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="start" font-style="italic">Sample figures, for illustration only.</text>
+</svg>

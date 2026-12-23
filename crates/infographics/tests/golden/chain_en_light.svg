@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="168.63" viewBox="0 0 380 168.63" role="img">
+<title>Waraq infographic: chain</title>
+<desc>Step Chain: OPENING A NEW BRANCH, Site chosen, Plan approved, !, Fire check still open, Shelving ordered, Staff hired, Doors open, Done, !, Blocked, To do, Sample figures, for illustration only.</desc>
+<g data-name="Chain">
+<rect x="2.11" y="2.11" width="375.78" height="131.67" rx="4.18" fill="#ffffff" stroke="#e1e1e1" stroke-width="1"/>
+<text x="7.33" y="15.92" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.5" fill="#5e5e5e" text-anchor="start" font-weight="700">OPENING A NEW BRANCH</text>
+<line x1="12.55" y1="36.76" x2="12.55" y2="43.97" stroke="#8f8f8f" stroke-width="1.5"/>
+<ellipse cx="12.55" cy="31.55" rx="5.22" ry="5.22" fill="#1b7f4a"/>
+<polyline points="10.14,31.63 12.02,33.52 15.18,29.79" fill="none" stroke="#ffffff" stroke-width="1.23" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="22.99" y="35.12" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.2" fill="#2c2c2c" text-anchor="start">Site chosen</text>
+<line x1="12.55" y1="54.4" x2="12.55" y2="61.6" stroke="#8f8f8f" stroke-width="1.5"/>
+<ellipse cx="12.55" cy="49.18" rx="5.22" ry="5.22" fill="#1b7f4a"/>
+<polyline points="10.14,49.27 12.02,51.16 15.18,47.43" fill="none" stroke="#ffffff" stroke-width="1.23" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="22.99" y="52.75" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.2" fill="#2c2c2c" text-anchor="start">Plan approved</text>
+<line x1="12.55" y1="72.04" x2="12.55" y2="79.24" stroke="#8f8f8f" stroke-width="1.5"/>
+<ellipse cx="12.55" cy="66.82" rx="5.22" ry="5.22" fill="#b3191f"/>
+<text x="12.55" y="70.1" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.35" fill="#ffffff" text-anchor="middle" font-weight="700">!</text>
+<text x="22.99" y="70.39" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.2" fill="#2c2c2c" text-anchor="start">Fire check still open</text>
+<line x1="12.55" y1="89.68" x2="12.55" y2="96.88" stroke="#8f8f8f" stroke-width="1.5"/>
+<ellipse cx="12.55" cy="84.46" rx="5.22" ry="5.22" fill="#ffffff" stroke="#8f8f8f" stroke-width="1.5"/>
+<text x="22.99" y="88.03" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.2" fill="#2c2c2c" text-anchor="start">Shelving ordered</text>
+<line x1="12.55" y1="107.32" x2="12.55" y2="114.52" stroke="#8f8f8f" stroke-width="1.5"/>
+<ellipse cx="12.55" cy="102.1" rx="5.22" ry="5.22" fill="#ffffff" stroke="#8f8f8f" stroke-width="1.5"/>
+<text x="22.99" y="105.67" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.2" fill="#2c2c2c" text-anchor="start">Staff hired</text>
+<ellipse cx="12.55" cy="119.74" rx="5.22" ry="5.22" fill="#ffffff" stroke="#8f8f8f" stroke-width="1.5"/>
+<text x="22.99" y="123.31" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.2" fill="#2c2c2c" text-anchor="start">Doors open</text>
+</g>
+<ellipse cx="4.72" cy="143.57" rx="2.61" ry="2.61" fill="#1b7f4a"/>
+<polyline points="3.52,143.61 4.46,144.55 6.04,142.69" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="10.46" y="146.54" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.5" fill="#5e5e5e" text-anchor="start">Done</text>
+<ellipse cx="45.49" cy="143.57" rx="2.61" ry="2.61" fill="#b3191f"/>
+<text x="45.49" y="146.84" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.35" fill="#ffffff" text-anchor="middle" font-weight="700">!</text>
+<text x="51.23" y="146.54" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.5" fill="#5e5e5e" text-anchor="start">Blocked</text>
+<ellipse cx="98.74" cy="143.57" rx="2.61" ry="2.61" fill="#ffffff" stroke="#8f8f8f" stroke-width="1.5"/>
+<text x="104.48" y="146.54" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.5" fill="#5e5e5e" text-anchor="start">To do</text>
+<text x="2.11" y="162.48" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8" fill="#5e5e5e" text-anchor="start" font-style="italic">Sample figures, for illustration only.</text>
+</svg>

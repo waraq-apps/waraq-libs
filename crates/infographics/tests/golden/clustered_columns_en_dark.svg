@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="267.03" viewBox="0 0 720 267.03" role="img">
+<title>Waraq infographic: clustered_columns</title>
+<desc>Clustered Columns: Last year, This year, 118, 124, Jan, 109, 115, Feb, 131, 138, Mar, 126, 134, Apr, 141, 150, May, 152, 166, Jun, 163, 171, Jul, 149, 158, Aug, 137, 144, Sep, 128, 136, Oct, 121, 129, Nov, 133, 146, Dec, Sample figures, for illustration only.</desc>
+<ellipse cx="8.94" cy="13.89" rx="4.94" ry="4.94" fill="#a3abc0"/>
+<text x="19.82" y="17.35" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#a3abc0" text-anchor="start">Last year</text>
+<ellipse cx="90.09" cy="13.89" rx="4.94" ry="4.94" fill="#5aa9fa"/>
+<text x="100.97" y="17.35" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#a3abc0" text-anchor="start">This year</text>
+<g data-name="Columns">
+<line x1="4" y1="161.42" x2="716" y2="161.42" stroke="#39425a" stroke-width="1"/>
+<line x1="4" y1="105.39" x2="716" y2="105.39" stroke="#39425a" stroke-width="1"/>
+<line x1="4" y1="49.35" x2="716" y2="49.35" stroke="#39425a" stroke-width="1"/>
+<rect x="10.33" y="101.46" width="21.36" height="116.01" rx="1.98" fill="#a3abc0"/>
+<text x="21.01" y="96.26" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.38" fill="#e6e9f2" text-anchor="middle" font-weight="700">118</text>
+<rect x="35.64" y="95.56" width="21.36" height="121.91" rx="1.98" fill="#5aa9fa"/>
+<text x="46.32" y="90.36" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.38" fill="#e6e9f2" text-anchor="middle" font-weight="700">124</text>
+<text x="33.67" y="233.38" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#a3abc0" text-anchor="middle">Jan</text>
+<rect x="69.66" y="110.3" width="21.36" height="107.16" rx="1.98" fill="#a3abc0"/>
+<text x="80.34" y="105.11" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.38" fill="#e6e9f2" text-anchor="middle" font-weight="700">109</text>
+<rect x="94.98" y="104.4" width="21.36" height="113.06" rx="1.98" fill="#5aa9fa"/>
+<text x="105.66" y="99.21" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.38" fill="#e6e9f2" text-anchor="middle" font-weight="700">115</text>
+<text x="93" y="233.38" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#a3abc0" text-anchor="middle">Feb</text>
+<rect x="129" y="88.67" width="21.36" height="128.79" rx="1.98" fill="#a3abc0"/>
+<text x="139.68" y="83.48" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.38" fill="#e6e9f2" text-anchor="middle" font-weight="700">131</text>
+<rect x="154.31" y="81.79" width="21.36" height="135.67" rx="1.98" fill="#5aa9fa"/>
+<text x="164.99" y="76.6" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.38" fill="#e6e9f2" text-anchor="middle" font-weight="700">138</text>
+<text x="152.33" y="233.38" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#a3abc0" text-anchor="middle">Mar</text>
+<rect x="188.33" y="93.59" width="21.36" height="123.87" rx="1.98" fill="#a3abc0"/>
+<text x="199.01" y="88.39" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.38" fill="#e6e9f2" text-anchor="middle" font-weight="700">126</text>
+<rect x="213.64" y="85.73" width="21.36" height="131.74" rx="1.98" fill="#5aa9fa"/>
+<text x="224.32" y="80.53" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.38" fill="#e6e9f2" text-anchor="middle" font-weight="700">134</text>
+<text x="211.67" y="233.38" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#a3abc0" text-anchor="middle">Apr</text>
+<rect x="247.66" y="78.84" width="21.36" height="138.62" rx="1.98" fill="#a3abc0"/>
+<text x="258.34" y="73.65" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.38" fill="#e6e9f2" text-anchor="middle" font-weight="700">141</text>
+<rect x="272.98" y="70" width="21.36" height="147.47" rx="1.98" fill="#5aa9fa"/>
+<text x="283.66" y="64.8" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.38" fill="#e6e9f2" text-anchor="middle" font-weight="700">150</text>
+<text x="271" y="233.38" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#a3abc0" text-anchor="middle">May</text>
+<rect x="307" y="68.03" width="21.36" height="149.43" rx="1.98" fill="#a3abc0"/>
+<text x="317.68" y="62.83" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.38" fill="#e6e9f2" text-anchor="middle" font-weight="700">152</text>
+<rect x="332.31" y="54.27" width="21.36" height="163.2" rx="1.98" fill="#5aa9fa"/>
+<text x="342.99" y="49.07" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.38" fill="#e6e9f2" text-anchor="middle" font-weight="700">166</text>
+<text x="330.33" y="233.38" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#a3abc0" text-anchor="middle">Jun</text>
+<rect x="366.33" y="57.22" width="21.36" height="160.25" rx="1.98" fill="#a3abc0"/>
+<text x="377.01" y="52.02" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.38" fill="#e6e9f2" text-anchor="middle" font-weight="700">163</text>
+<rect x="391.64" y="49.35" width="21.36" height="168.11" rx="1.98" fill="#5aa9fa"/>
+<text x="402.32" y="44.15" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.38" fill="#e6e9f2" text-anchor="middle" font-weight="700">171</text>
+<text x="389.67" y="233.38" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#a3abc0" text-anchor="middle">Jul</text>
+<rect x="425.66" y="70.98" width="21.36" height="146.48" rx="1.98" fill="#a3abc0"/>
+<text x="436.34" y="65.78" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.38" fill="#e6e9f2" text-anchor="middle" font-weight="700">149</text>
+<rect x="450.98" y="62.13" width="21.36" height="155.33" rx="1.98" fill="#5aa9fa"/>
+<text x="461.66" y="56.93" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.38" fill="#e6e9f2" text-anchor="middle" font-weight="700">158</text>
+<text x="449" y="233.38" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#a3abc0" text-anchor="middle">Aug</text>
+<rect x="485" y="82.78" width="21.36" height="134.69" rx="1.98" fill="#a3abc0"/>
+<text x="495.68" y="77.58" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.38" fill="#e6e9f2" text-anchor="middle" font-weight="700">137</text>
+<rect x="510.31" y="75.89" width="21.36" height="141.57" rx="1.98" fill="#5aa9fa"/>
+<text x="520.99" y="70.7" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.38" fill="#e6e9f2" text-anchor="middle" font-weight="700">144</text>
+<text x="508.33" y="233.38" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#a3abc0" text-anchor="middle">Sep</text>
+<rect x="544.33" y="91.62" width="21.36" height="125.84" rx="1.98" fill="#a3abc0"/>
+<text x="555.01" y="86.43" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.38" fill="#e6e9f2" text-anchor="middle" font-weight="700">128</text>
+<rect x="569.64" y="83.76" width="21.36" height="133.7" rx="1.98" fill="#5aa9fa"/>
+<text x="580.32" y="78.56" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.38" fill="#e6e9f2" text-anchor="middle" font-weight="700">136</text>
+<text x="567.67" y="233.38" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#a3abc0" text-anchor="middle">Oct</text>
+<rect x="603.66" y="98.51" width="21.36" height="118.96" rx="1.98" fill="#a3abc0"/>
+<text x="614.34" y="93.31" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.38" fill="#e6e9f2" text-anchor="middle" font-weight="700">121</text>
+<rect x="628.98" y="90.64" width="21.36" height="126.82" rx="1.98" fill="#5aa9fa"/>
+<text x="639.66" y="85.44" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.38" fill="#e6e9f2" text-anchor="middle" font-weight="700">129</text>
+<text x="627" y="233.38" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#a3abc0" text-anchor="middle">Nov</text>
+<rect x="663" y="86.71" width="21.36" height="130.75" rx="1.98" fill="#a3abc0"/>
+<text x="673.68" y="81.51" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.38" fill="#e6e9f2" text-anchor="middle" font-weight="700">133</text>
+<rect x="688.31" y="73.93" width="21.36" height="143.53" rx="1.98" fill="#5aa9fa"/>
+<text x="698.99" y="68.73" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.38" fill="#e6e9f2" text-anchor="middle" font-weight="700">146</text>
+<text x="686.33" y="233.38" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#a3abc0" text-anchor="middle">Dec</text>
+<line x1="4" y1="217.46" x2="716" y2="217.46" stroke="#76809a" stroke-width="1.2"/>
+</g>
+<text x="4" y="257.3" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#a3abc0" text-anchor="start" font-style="italic">Sample figures, for illustration only.</text>
+</svg>

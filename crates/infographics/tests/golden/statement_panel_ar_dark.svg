@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="219.46" viewBox="0 0 720 219.46" role="img">
+<title>Waraq infographic: statement_panel</title>
+<desc>لوحة العبارة: الفكرة الرئيسة، ساعات الهدوء أثمن ما تملكه المكتبة.، سطر داعم يذكر السبب أو الرقم الذي يقف خلف الفكرة.، استبيان الزوار، فصل الربيع، أرقام تجريبية للتوضيح فقط.</desc>
+<g data-name="Statement">
+<rect x="4" y="4" width="712" height="186.86" rx="11.87" fill="#343843"/>
+<text x="688.31" y="41.68" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9.89" fill="#5aa9fa" text-anchor="end" font-weight="700" direction="rtl">‏الفكرة الرئيسة‏</text>
+<text x="688.31" y="74.61" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="19.78" fill="#e6e9f2" text-anchor="end" font-weight="700" direction="rtl">‏ساعات الهدوء أثمن ما تملكه المكتبة.‏</text>
+<rect x="648.76" y="94.58" width="39.56" height="2.97" fill="#5aa9fa"/>
+<text x="688.31" y="122.4" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="12.86" fill="#b1b4be" text-anchor="end" direction="rtl">‏سطر داعم يذكر السبب أو الرقم الذي يقف خلف الفكرة.‏</text>
+<line x1="688.31" y1="142.21" x2="31.69" y2="142.21" stroke="#61646f" stroke-width="1"/>
+<text x="688.31" y="160.11" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9.89" fill="#b1b4be" text-anchor="end" direction="rtl">‏استبيان الزوار، فصل الربيع‏</text>
+</g>
+<text x="716" y="209.74" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#a3abc0" text-anchor="end" direction="rtl">‏أرقام تجريبية للتوضيح فقط.‏</text>
+</svg>

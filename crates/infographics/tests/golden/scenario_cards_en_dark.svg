@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="189.09" viewBox="0 0 720 189.09" role="img">
+<title>Waraq infographic: scenario_cards</title>
+<desc>Scenario Cards: Keep current hours, Open 6 days, closing at 5 pm, 3480, visits a month, 214, new members a year, Open on Sundays, Open 7 days, same hours, 3860, visits a month, 9, extra members a month, Late close on Thursdays, Open until 8 pm once a week, 3710, visits a month, 6, extra members a month, Sample figures, for illustration only.</desc>
+<g data-name="Card 1">
+<rect x="4" y="4" width="228.1" height="156.48" rx="7.91" fill="#171b26" stroke="#39425a" stroke-width="1"/>
+<rect x="4" y="4" width="228.1" height="3.96" fill="#a3abc0"/>
+<text x="17.84" y="34.78" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="12.86" fill="#e6e9f2" text-anchor="start" font-weight="700">Keep current hours</text>
+<text x="17.84" y="49.74" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#a3abc0" text-anchor="start">Open 6 days, closing at 5 pm</text>
+<text x="17.84" y="92.35" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="29.67" fill="#a3abc0" text-anchor="start" font-weight="700">3480</text>
+<text x="103.21" y="85.43" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#a3abc0" text-anchor="start">visits a month</text>
+<text x="17.84" y="137.44" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="29.67" fill="#e6e9f2" text-anchor="start" font-weight="700">214</text>
+<text x="84.34" y="130.52" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#a3abc0" text-anchor="start">new members a year</text>
+</g>
+<g data-name="Card 2">
+<rect x="245.95" y="4" width="228.1" height="156.48" rx="7.91" fill="#171b26" stroke="#39425a" stroke-width="1"/>
+<rect x="245.95" y="4" width="228.1" height="3.96" fill="#5aa9fa"/>
+<text x="259.79" y="34.78" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="12.86" fill="#e6e9f2" text-anchor="start" font-weight="700">Open on Sundays</text>
+<text x="259.79" y="49.74" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#a3abc0" text-anchor="start">Open 7 days, same hours</text>
+<text x="259.79" y="92.35" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="29.67" fill="#5aa9fa" text-anchor="start" font-weight="700">3860</text>
+<text x="345.15" y="85.43" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#a3abc0" text-anchor="start">visits a month</text>
+<text x="259.79" y="137.44" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="29.67" fill="#e6e9f2" text-anchor="start" font-weight="700">9</text>
+<text x="288.55" y="130.52" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#a3abc0" text-anchor="start">extra members a month</text>
+</g>
+<g data-name="Card 3">
+<rect x="487.9" y="4" width="228.1" height="156.48" rx="7.91" fill="#171b26" stroke="#39425a" stroke-width="1"/>
+<rect x="487.9" y="4" width="228.1" height="3.96" fill="#4cc38a"/>
+<text x="501.74" y="34.78" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="12.86" fill="#e6e9f2" text-anchor="start" font-weight="700">Late close on Thursdays</text>
+<text x="501.74" y="49.74" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#a3abc0" text-anchor="start">Open until 8 pm once a week</text>
+<text x="501.74" y="92.35" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="29.67" fill="#4cc38a" text-anchor="start" font-weight="700">3710</text>
+<text x="587.1" y="85.43" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#a3abc0" text-anchor="start">visits a month</text>
+<text x="501.74" y="137.44" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="29.67" fill="#e6e9f2" text-anchor="start" font-weight="700">6</text>
+<text x="530.5" y="130.52" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#a3abc0" text-anchor="start">extra members a month</text>
+</g>
+<text x="4" y="179.36" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#a3abc0" text-anchor="start" font-style="italic">Sample figures, for illustration only.</text>
+</svg>

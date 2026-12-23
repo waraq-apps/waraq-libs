@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="92.29" viewBox="0 0 560 92.29" role="img">
+<title>Waraq infographic: person_row</title>
+<desc>صف الفريق: الإدارة، الإعارة، المراجع، الرقمي، الفعاليات، أرقام تجريبية للتوضيح فقط.</desc>
+<g data-name="Team">
+<g data-name="Person 1">
+<ellipse cx="526.12" cy="10.03" rx="6.92" ry="6.92" fill="#5aa9fa"/>
+<rect x="513.82" y="19.26" width="24.61" height="22.3" rx="10" fill="#5aa9fa"/>
+<text x="526.12" y="54.77" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.5" fill="#e6e9f2" text-anchor="middle" direction="rtl">‏الإدارة‏</text>
+</g>
+<g data-name="Person 2">
+<ellipse cx="464.59" cy="10.03" rx="6.92" ry="6.92" fill="#5aa9fa"/>
+<rect x="452.29" y="19.26" width="24.61" height="22.3" rx="10" fill="#5aa9fa"/>
+<text x="464.59" y="54.77" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.5" fill="#e6e9f2" text-anchor="middle" direction="rtl">‏الإعارة‏</text>
+</g>
+<g data-name="Person 3">
+<ellipse cx="403.06" cy="10.03" rx="6.92" ry="6.92" fill="#5aa9fa"/>
+<rect x="390.76" y="19.26" width="24.61" height="22.3" rx="10" fill="#5aa9fa"/>
+<text x="403.06" y="54.77" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.5" fill="#e6e9f2" text-anchor="middle" direction="rtl">‏المراجع‏</text>
+</g>
+<g data-name="Person 4">
+<ellipse cx="341.53" cy="10.03" rx="6.92" ry="6.92" fill="none" stroke="#ff7b72" stroke-width="1.5" stroke-dasharray="6 4.5"/>
+<rect x="329.22" y="19.26" width="24.61" height="22.3" rx="10" fill="none" stroke="#ff7b72" stroke-width="1.5" stroke-dasharray="6 4.5"/>
+<text x="341.53" y="54.77" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.5" fill="#e6e9f2" text-anchor="middle" direction="rtl">‏الرقمي‏</text>
+</g>
+<g data-name="Person 5">
+<ellipse cx="280" cy="10.03" rx="6.92" ry="6.92" fill="none" stroke="#ff7b72" stroke-width="1.5" stroke-dasharray="6 4.5"/>
+<rect x="267.69" y="19.26" width="24.61" height="22.3" rx="10" fill="none" stroke="#ff7b72" stroke-width="1.5" stroke-dasharray="6 4.5"/>
+<text x="280" y="54.77" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.5" fill="#e6e9f2" text-anchor="middle" direction="rtl">‏الفعاليات‏</text>
+</g>
+</g>
+<text x="556.89" y="84.39" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8" fill="#a3abc0" text-anchor="end" direction="rtl">‏أرقام تجريبية للتوضيح فقط.‏</text>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="89.01" viewBox="0 0 720 89.01" role="img">
+<title>Waraq infographic: callout_band</title>
+<desc>شريط الملاحظة: ما يعنيه ذلك، نحو نصف زوارنا يأتون لمقاعد الدراسة لا للكتب. ثمانية مقاعد إضافية في القاعة الهادئة تخدمهم دون نقل أي رفّ.، أرقام تجريبية للتوضيح فقط.</desc>
+<g data-name="Callout">
+<rect x="4" y="4" width="712" height="56.41" fill="#1d2f32"/>
+<rect x="712.04" y="4" width="3.96" height="56.41" fill="#4cc38a"/>
+<text x="696.22" y="25.85" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9.89" fill="#e6e9f2" text-anchor="end" font-weight="700" direction="rtl">‏ما يعنيه ذلك‏</text>
+<text x="696.22" y="44.86" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11.87" fill="#e6e9f2" text-anchor="end" direction="rtl">‏نحو نصف زوارنا يأتون لمقاعد الدراسة لا للكتب. ثمانية مقاعد إضافية في القاعة الهادئة تخدمهم دون نقل أي رفّ.‏</text>
+</g>
+<text x="716" y="79.28" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#a3abc0" text-anchor="end" direction="rtl">‏أرقام تجريبية للتوضيح فقط.‏</text>
+</svg>

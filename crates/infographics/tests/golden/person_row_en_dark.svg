@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="92.29" viewBox="0 0 560 92.29" role="img">
+<title>Waraq infographic: person_row</title>
+<desc>Team Row: Head, Lending, Reference, Digital, Events, Sample figures, for illustration only.</desc>
+<g data-name="Team">
+<g data-name="Person 1">
+<ellipse cx="33.88" cy="10.03" rx="6.92" ry="6.92" fill="#5aa9fa"/>
+<rect x="21.57" y="19.26" width="24.61" height="22.3" rx="10" fill="#5aa9fa"/>
+<text x="33.88" y="54.77" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.5" fill="#e6e9f2" text-anchor="middle">Head</text>
+</g>
+<g data-name="Person 2">
+<ellipse cx="95.41" cy="10.03" rx="6.92" ry="6.92" fill="#5aa9fa"/>
+<rect x="83.1" y="19.26" width="24.61" height="22.3" rx="10" fill="#5aa9fa"/>
+<text x="95.41" y="54.77" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.5" fill="#e6e9f2" text-anchor="middle">Lending</text>
+</g>
+<g data-name="Person 3">
+<ellipse cx="156.94" cy="10.03" rx="6.92" ry="6.92" fill="#5aa9fa"/>
+<rect x="144.63" y="19.26" width="24.61" height="22.3" rx="10" fill="#5aa9fa"/>
+<text x="156.94" y="54.77" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.5" fill="#e6e9f2" text-anchor="middle">Reference</text>
+</g>
+<g data-name="Person 4">
+<ellipse cx="218.47" cy="10.03" rx="6.92" ry="6.92" fill="none" stroke="#ff7b72" stroke-width="1.5" stroke-dasharray="6 4.5"/>
+<rect x="206.16" y="19.26" width="24.61" height="22.3" rx="10" fill="none" stroke="#ff7b72" stroke-width="1.5" stroke-dasharray="6 4.5"/>
+<text x="218.47" y="54.77" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.5" fill="#e6e9f2" text-anchor="middle">Digital</text>
+</g>
+<g data-name="Person 5">
+<ellipse cx="280" cy="10.03" rx="6.92" ry="6.92" fill="none" stroke="#ff7b72" stroke-width="1.5" stroke-dasharray="6 4.5"/>
+<rect x="267.69" y="19.26" width="24.61" height="22.3" rx="10" fill="none" stroke="#ff7b72" stroke-width="1.5" stroke-dasharray="6 4.5"/>
+<text x="280" y="54.77" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.5" fill="#e6e9f2" text-anchor="middle">Events</text>
+</g>
+</g>
+<text x="3.11" y="84.39" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8" fill="#a3abc0" text-anchor="start" font-style="italic">Sample figures, for illustration only.</text>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="168.63" viewBox="0 0 380 168.63" role="img">
+<title>Waraq infographic: chain</title>
+<desc>سلسلة الخطوات: افتتاح فرع جديد، اختيار الموقع، اعتماد المخطط، !، فحص السلامة ما زال مفتوحًا، طلب الأرفف، توظيف العاملين، فتح الأبواب، تم، !، متعثر، لم يبدأ، أرقام تجريبية للتوضيح فقط.</desc>
+<g data-name="Chain">
+<rect x="2.11" y="2.11" width="375.78" height="131.67" rx="4.18" fill="#ffffff" stroke="#e1e1e1" stroke-width="1"/>
+<text x="372.67" y="15.92" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.5" fill="#5e5e5e" text-anchor="end" font-weight="700" direction="rtl">‏افتتاح فرع جديد‏</text>
+<line x1="367.45" y1="36.76" x2="367.45" y2="43.97" stroke="#8f8f8f" stroke-width="1.5"/>
+<ellipse cx="367.45" cy="31.55" rx="5.22" ry="5.22" fill="#1b7f4a"/>
+<polyline points="364.82,31.63 366.71,33.52 369.86,29.79" fill="none" stroke="#ffffff" stroke-width="1.23" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="357.01" y="35.12" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10.2" fill="#2c2c2c" text-anchor="end" direction="rtl">‏اختيار الموقع‏</text>
+<line x1="367.45" y1="54.4" x2="367.45" y2="61.6" stroke="#8f8f8f" stroke-width="1.5"/>
+<ellipse cx="367.45" cy="49.18" rx="5.22" ry="5.22" fill="#1b7f4a"/>
+<polyline points="364.82,49.27 366.71,51.16 369.86,47.43" fill="none" stroke="#ffffff" stroke-width="1.23" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="357.01" y="52.75" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10.2" fill="#2c2c2c" text-anchor="end" direction="rtl">‏اعتماد المخطط‏</text>
+<line x1="367.45" y1="72.04" x2="367.45" y2="79.24" stroke="#8f8f8f" stroke-width="1.5"/>
+<ellipse cx="367.45" cy="66.82" rx="5.22" ry="5.22" fill="#b3191f"/>
+<text x="367.45" y="70.1" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.35" fill="#ffffff" text-anchor="middle" font-weight="700" direction="rtl">‏!‏</text>
+<text x="357.01" y="70.39" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10.2" fill="#2c2c2c" text-anchor="end" direction="rtl">‏فحص السلامة ما زال مفتوحًا‏</text>
+<line x1="367.45" y1="89.68" x2="367.45" y2="96.88" stroke="#8f8f8f" stroke-width="1.5"/>
+<ellipse cx="367.45" cy="84.46" rx="5.22" ry="5.22" fill="#ffffff" stroke="#8f8f8f" stroke-width="1.5"/>
+<text x="357.01" y="88.03" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10.2" fill="#2c2c2c" text-anchor="end" direction="rtl">‏طلب الأرفف‏</text>
+<line x1="367.45" y1="107.32" x2="367.45" y2="114.52" stroke="#8f8f8f" stroke-width="1.5"/>
+<ellipse cx="367.45" cy="102.1" rx="5.22" ry="5.22" fill="#ffffff" stroke="#8f8f8f" stroke-width="1.5"/>
+<text x="357.01" y="105.67" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10.2" fill="#2c2c2c" text-anchor="end" direction="rtl">‏توظيف العاملين‏</text>
+<ellipse cx="367.45" cy="119.74" rx="5.22" ry="5.22" fill="#ffffff" stroke="#8f8f8f" stroke-width="1.5"/>
+<text x="357.01" y="123.31" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10.2" fill="#2c2c2c" text-anchor="end" direction="rtl">‏فتح الأبواب‏</text>
+</g>
+<ellipse cx="375.28" cy="143.57" rx="2.61" ry="2.61" fill="#1b7f4a"/>
+<polyline points="373.96,143.61 374.91,144.55 376.48,142.69" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="369.54" y="146.54" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.5" fill="#5e5e5e" text-anchor="end" direction="rtl">‏تم‏</text>
+<ellipse cx="346.54" cy="143.57" rx="2.61" ry="2.61" fill="#b3191f"/>
+<text x="346.54" y="146.84" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.35" fill="#ffffff" text-anchor="middle" font-weight="700" direction="rtl">‏!‏</text>
+<text x="340.79" y="146.54" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.5" fill="#5e5e5e" text-anchor="end" direction="rtl">‏متعثر‏</text>
+<ellipse cx="304.23" cy="143.57" rx="2.61" ry="2.61" fill="#ffffff" stroke="#8f8f8f" stroke-width="1.5"/>
+<text x="298.49" y="146.54" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.5" fill="#5e5e5e" text-anchor="end" direction="rtl">‏لم يبدأ‏</text>
+<text x="377.89" y="162.48" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8" fill="#5e5e5e" text-anchor="end" direction="rtl">‏أرقام تجريبية للتوضيح فقط.‏</text>
+</svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="279.83" viewBox="0 0 720 279.83" role="img">
+<title>Waraq infographic: timeline</title>
+<desc>خط زمني: مارس، أبريل، 3 مارس، الملصق، طُبع، 9 مارس، التسجيل، يبدأ، 29 مارس، لقاء مع مؤلف، القاعة الرئيسة، 5 أبريل، تبادل الكتب، كل الفروع، 25 أبريل، حفل الختام، مع العائلات، اليوم، أرقام تجريبية للتوضيح فقط.</desc>
+<g data-name="Axis">
+<line x1="680.4" y1="114.76" x2="39.6" y2="114.76" stroke="#8f8f8f" stroke-width="2"/>
+<line x1="672.49" y1="110.8" x2="672.49" y2="118.71" stroke="#8f8f8f" stroke-width="1.5"/>
+<text x="672.49" y="129.68" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="middle" direction="rtl">‏مارس‏</text>
+<line x1="338.45" y1="110.8" x2="338.45" y2="118.71" stroke="#8f8f8f" stroke-width="1.5"/>
+<text x="338.45" y="129.68" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="middle" direction="rtl">‏أبريل‏</text>
+</g>
+<g data-name="Events">
+<g data-name="Event 1">
+<line x1="650.94" y1="109.81" x2="650.94" y2="96.96" stroke="#8f8f8f" stroke-width="1"/>
+<ellipse cx="650.94" cy="114.76" rx="5.44" ry="5.44" fill="#1b7f4a"/>
+<text x="650.94" y="66.39" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="middle" direction="rtl">‏⁦3⁩ مارس‏</text>
+<text x="650.94" y="79.14" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9.89" fill="#2c2c2c" text-anchor="middle" font-weight="700" direction="rtl">‏الملصق‏</text>
+<text x="650.94" y="91.19" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="middle" direction="rtl">‏طُبع‏</text>
+</g>
+<g data-name="Event 2">
+<line x1="586.29" y1="109.81" x2="586.29" y2="53.44" stroke="#8f8f8f" stroke-width="1"/>
+<ellipse cx="586.29" cy="114.76" rx="5.44" ry="5.44" fill="#1b7f4a"/>
+<text x="586.29" y="22.88" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="middle" direction="rtl">‏⁦9⁩ مارس‏</text>
+<text x="586.29" y="35.62" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9.89" fill="#2c2c2c" text-anchor="middle" font-weight="700" direction="rtl">‏التسجيل‏</text>
+<text x="586.29" y="47.68" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="middle" direction="rtl">‏يبدأ‏</text>
+</g>
+<g data-name="Event 3">
+<line x1="370.78" y1="119.7" x2="370.78" y2="144.42" stroke="#8f8f8f" stroke-width="1"/>
+<ellipse cx="370.78" cy="114.76" rx="5.44" ry="5.44" fill="#ffffff" stroke="#1473e6" stroke-width="2"/>
+<text x="370.78" y="153.41" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="middle" direction="rtl">‏⁦29⁩ مارس‏</text>
+<text x="370.78" y="166.16" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9.89" fill="#2c2c2c" text-anchor="middle" font-weight="700" direction="rtl">‏لقاء مع مؤلف‏</text>
+<text x="370.78" y="178.21" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="middle" direction="rtl">‏القاعة الرئيسة‏</text>
+</g>
+<g data-name="Event 4">
+<line x1="295.35" y1="119.7" x2="295.35" y2="187.93" stroke="#8f8f8f" stroke-width="1"/>
+<ellipse cx="295.35" cy="114.76" rx="5.44" ry="5.44" fill="#ffffff" stroke="#1473e6" stroke-width="2"/>
+<text x="295.35" y="196.92" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="middle" direction="rtl">‏⁦5⁩ أبريل‏</text>
+<text x="295.35" y="209.67" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9.89" fill="#2c2c2c" text-anchor="middle" font-weight="700" direction="rtl">‏تبادل الكتب‏</text>
+<text x="295.35" y="221.72" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="middle" direction="rtl">‏كل الفروع‏</text>
+</g>
+<g data-name="Event 5">
+<line x1="79.84" y1="119.7" x2="79.84" y2="144.42" stroke="#8f8f8f" stroke-width="1"/>
+<ellipse cx="79.84" cy="114.76" rx="5.44" ry="5.44" fill="#ffffff" stroke="#1473e6" stroke-width="2"/>
+<text x="79.84" y="153.41" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="middle" direction="rtl">‏⁦25⁩ أبريل‏</text>
+<text x="79.84" y="166.16" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9.89" fill="#2c2c2c" text-anchor="middle" font-weight="700" direction="rtl">‏حفل الختام‏</text>
+<text x="79.84" y="178.21" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="middle" direction="rtl">‏مع العائلات‏</text>
+</g>
+</g>
+<g data-name="Today">
+<line x1="435.43" y1="4" x2="435.43" y2="235.4" stroke="#b3191f" stroke-width="1.5" stroke-dasharray="6 4.5"/>
+<text x="435.43" y="245.38" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#b3191f" text-anchor="middle" font-weight="700" direction="rtl">‏اليوم‏</text>
+</g>
+<text x="716" y="270.1" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="end" direction="rtl">‏أرقام تجريبية للتوضيح فقط.‏</text>
+</svg>

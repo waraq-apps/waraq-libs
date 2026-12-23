@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="178.96" viewBox="0 0 720 178.96" role="img">
+<title>Waraq infographic: table</title>
+<desc>جدول: البند، ما لاحظناه، ما ينبغي فعله، فتحة الإعادة، تنحشر في أيام الازدحام، تركيب فتحة أوسع، حسّاس الباب، يعدّ الزائر مرتين، إعادة ضبطه في أبريل، ركن القصص، لا شيء يستدعي الذكر، الإبقاء على الروتين الحالي، رفّ الأطالس، لم يُسمَّ مسؤول، اختيار من يتولّى أمره، أرقام تجريبية للتوضيح فقط.</desc>
+<g data-name="Header">
+<rect x="4" y="4" width="712" height="27.69" fill="#2c2c2c"/>
+<text x="682.38" y="21.31" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9.89" fill="#ffffff" text-anchor="end" font-weight="700" direction="rtl">‏البند‏</text>
+<text x="487.26" y="21.31" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9.89" fill="#ffffff" text-anchor="end" font-weight="700" direction="rtl">‏ما لاحظناه‏</text>
+<text x="245.04" y="21.31" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9.89" fill="#ffffff" text-anchor="end" font-weight="700" direction="rtl">‏ما ينبغي فعله‏</text>
+</g>
+<g data-name="Row">
+<ellipse cx="703.14" cy="46.52" rx="6.43" ry="6.43" fill="#b3191f"/>
+<line x1="705.97" y1="43.69" x2="700.32" y2="49.35" stroke="#ffffff" stroke-width="1.8"/>
+<line x1="705.97" y1="49.35" x2="700.32" y2="43.69" stroke="#ffffff" stroke-width="1.8"/>
+<text x="682.38" y="50.33" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10.88" fill="#2c2c2c" text-anchor="end" font-weight="700" direction="rtl">‏فتحة الإعادة‏</text>
+<text x="487.26" y="50.33" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10.88" fill="#2c2c2c" text-anchor="end" direction="rtl">‏تنحشر في أيام الازدحام‏</text>
+<text x="245.04" y="50.33" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10.88" fill="#2c2c2c" text-anchor="end" direction="rtl">‏تركيب فتحة أوسع‏</text>
+</g>
+<line x1="716" y1="61.36" x2="4" y2="61.36" stroke="#e1e1e1" stroke-width="1"/>
+<g data-name="Row">
+<ellipse cx="703.14" cy="76.19" rx="6.43" ry="6.43" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+<polygon points="703.14,81.62 704.55,81.43 705.86,80.89 706.98,80.03 707.85,78.9 708.39,77.59 708.57,76.19 708.39,74.78 707.85,73.48 706.98,72.35 705.86,71.49 704.55,70.95 703.14,70.76" fill="#d97706"/>
+<text x="682.38" y="80" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10.88" fill="#2c2c2c" text-anchor="end" font-weight="700" direction="rtl">‏حسّاس الباب‏</text>
+<text x="487.26" y="80" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10.88" fill="#2c2c2c" text-anchor="end" direction="rtl">‏يعدّ الزائر مرتين‏</text>
+<text x="245.04" y="80" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10.88" fill="#2c2c2c" text-anchor="end" direction="rtl">‏إعادة ضبطه في أبريل‏</text>
+</g>
+<line x1="716" y1="91.02" x2="4" y2="91.02" stroke="#e1e1e1" stroke-width="1"/>
+<g data-name="Row">
+<ellipse cx="703.14" cy="105.86" rx="6.43" ry="6.43" fill="#1b7f4a"/>
+<polyline points="699.9,105.96 702.23,108.29 706.11,103.7" fill="none" stroke="#ffffff" stroke-width="1.51" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="682.38" y="109.66" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10.88" fill="#2c2c2c" text-anchor="end" font-weight="700" direction="rtl">‏ركن القصص‏</text>
+<text x="487.26" y="109.66" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10.88" fill="#2c2c2c" text-anchor="end" direction="rtl">‏لا شيء يستدعي الذكر‏</text>
+<text x="245.04" y="109.66" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10.88" fill="#2c2c2c" text-anchor="end" direction="rtl">‏الإبقاء على الروتين الحالي‏</text>
+</g>
+<line x1="716" y1="120.69" x2="4" y2="120.69" stroke="#e1e1e1" stroke-width="1"/>
+<g data-name="Row">
+<ellipse cx="703.14" cy="135.52" rx="6.43" ry="6.43" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+<polygon points="703.14,140.95 704.55,140.77 705.86,140.22 706.98,139.36 707.85,138.24 708.39,136.93 708.57,135.52 708.39,134.12 707.85,132.81 706.98,131.68 705.86,130.82 704.55,130.28 703.14,130.09" fill="#d97706"/>
+<text x="682.38" y="139.33" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10.88" fill="#2c2c2c" text-anchor="end" font-weight="700" direction="rtl">‏رفّ الأطالس‏</text>
+<text x="487.26" y="139.33" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10.88" fill="#2c2c2c" text-anchor="end" direction="rtl">‏لم يُسمَّ مسؤول‏</text>
+<text x="245.04" y="139.33" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10.88" fill="#2c2c2c" text-anchor="end" direction="rtl">‏اختيار من يتولّى أمره‏</text>
+</g>
+<line x1="716" y1="150.36" x2="4" y2="150.36" stroke="#e1e1e1" stroke-width="1"/>
+<text x="716" y="169.23" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="end" direction="rtl">‏أرقام تجريبية للتوضيح فقط.‏</text>
+</svg>

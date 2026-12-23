@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="479.86" viewBox="0 0 720 479.86" role="img">
+<title>Waraq infographic: priority_matrix</title>
+<desc>مصفوفة الأولويات: الفائدة للزوار، تخطيط، ابدأ بها، تجاهل، مكاسب سريعة، مرتفع، منخفض، منخفض، مرتفع، تكلفة المعالجة، 1، 2، 3، 4، 5، 6، 7، 8، 1، فتحة إعادة أوسع، تخطيط، 2، مقاعد دراسة جديدة، ابدأ بها، 3، لافتات أوضح، تجاهل، 4، ركن المقهى، مكاسب سريعة، 5، ساعات دوام أطول، ابدأ بها، 6، تحسين الواي فاي المجاني، تخطيط، 7، إعادة طلاء البهو، مكاسب سريعة، 8، رف الخط الكبير، تخطيط، أرقام تجريبية للتوضيح فقط.</desc>
+<text x="716" y="13.99" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9.89" fill="#e6e9f2" text-anchor="end" font-weight="700" direction="rtl">‏الفائدة للزوار‏</text>
+<g data-name="Plot">
+<rect x="286.82" y="24.96" width="395.56" height="395.56" fill="#171b26" stroke="#39425a" stroke-width="1"/>
+<line x1="484.6" y1="24.96" x2="484.6" y2="420.52" stroke="#76809a" stroke-width="1"/>
+<line x1="682.38" y1="222.74" x2="286.82" y2="222.74" stroke="#76809a" stroke-width="1"/>
+<text x="676.44" y="38.9" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#a3abc0" text-anchor="end" font-weight="700" direction="rtl">‏تخطيط‏</text>
+<text x="292.76" y="38.9" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#a3abc0" text-anchor="start" font-weight="700" direction="rtl">‏ابدأ بها‏</text>
+<text x="676.44" y="412.82" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#a3abc0" text-anchor="end" font-weight="700" direction="rtl">‏تجاهل‏</text>
+<text x="292.76" y="412.82" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#a3abc0" text-anchor="start" font-weight="700" direction="rtl">‏مكاسب سريعة‏</text>
+<text x="716" y="33.95" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#a3abc0" text-anchor="end" direction="rtl">‏مرتفع‏</text>
+<text x="716" y="417.76" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#a3abc0" text-anchor="end" direction="rtl">‏منخفض‏</text>
+<text x="682.38" y="433.46" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#a3abc0" text-anchor="end" direction="rtl">‏منخفض‏</text>
+<text x="286.82" y="433.46" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#a3abc0" text-anchor="start" direction="rtl">‏مرتفع‏</text>
+<text x="484.6" y="448.19" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9.89" fill="#e6e9f2" text-anchor="middle" font-weight="700" direction="rtl">‏تكلفة المعالجة‏</text>
+</g>
+<g data-name="Points">
+<ellipse cx="646.78" cy="92.21" rx="10.88" ry="10.88" fill="#4cc38a" stroke="#171b26" stroke-width="1.5"/>
+<text x="646.78" y="95.67" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#0f1219" text-anchor="middle" font-weight="700" direction="rtl">‏⁦1⁩‏</text>
+<ellipse cx="413.4" cy="108.03" rx="10.88" ry="10.88" fill="#f5b14a" stroke="#171b26" stroke-width="1.5"/>
+<text x="413.4" y="111.49" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#0f1219" text-anchor="middle" font-weight="700" direction="rtl">‏⁦2⁩‏</text>
+<ellipse cx="654.69" cy="226.7" rx="10.88" ry="10.88" fill="#5aa9fa" stroke="#171b26" stroke-width="1.5"/>
+<text x="654.69" y="230.16" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#0f1219" text-anchor="middle" font-weight="700" direction="rtl">‏⁦3⁩‏</text>
+<ellipse cx="369.89" cy="305.81" rx="10.88" ry="10.88" fill="#a3abc0" stroke="#171b26" stroke-width="1.5"/>
+<text x="369.89" y="309.27" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#0f1219" text-anchor="middle" font-weight="700" direction="rtl">‏⁦4⁩‏</text>
+<ellipse cx="433.18" cy="163.41" rx="10.88" ry="10.88" fill="#f5b14a" stroke="#171b26" stroke-width="1.5"/>
+<text x="433.18" y="166.87" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#0f1219" text-anchor="middle" font-weight="700" direction="rtl">‏⁦5⁩‏</text>
+<ellipse cx="536.02" cy="127.81" rx="10.88" ry="10.88" fill="#4cc38a" stroke="#171b26" stroke-width="1.5"/>
+<text x="536.02" y="131.27" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#0f1219" text-anchor="middle" font-weight="700" direction="rtl">‏⁦6⁩‏</text>
+<ellipse cx="476.69" cy="388.88" rx="10.88" ry="10.88" fill="#a3abc0" stroke="#171b26" stroke-width="1.5"/>
+<text x="476.69" y="392.34" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#0f1219" text-anchor="middle" font-weight="700" direction="rtl">‏⁦7⁩‏</text>
+<ellipse cx="551.84" cy="191.1" rx="10.88" ry="10.88" fill="#5aa9fa" stroke="#171b26" stroke-width="1.5"/>
+<text x="551.84" y="194.56" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#0f1219" text-anchor="middle" font-weight="700" direction="rtl">‏⁦8⁩‏</text>
+</g>
+<g data-name="Legend">
+<ellipse cx="252.21" cy="34.85" rx="8.9" ry="8.9" fill="#4cc38a"/>
+<text x="252.21" y="37.97" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#0f1219" text-anchor="middle" font-weight="700" direction="rtl">‏⁦1⁩‏</text>
+<text x="234.41" y="35.95" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10.88" fill="#e6e9f2" text-anchor="end" direction="rtl">‏فتحة إعادة أوسع‏</text>
+<text x="234.41" y="48.31" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#a3abc0" text-anchor="end" direction="rtl">‏تخطيط‏</text>
+<ellipse cx="252.21" cy="68.87" rx="8.9" ry="8.9" fill="#f5b14a"/>
+<text x="252.21" y="71.99" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#0f1219" text-anchor="middle" font-weight="700" direction="rtl">‏⁦2⁩‏</text>
+<text x="234.41" y="69.97" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10.88" fill="#e6e9f2" text-anchor="end" direction="rtl">‏مقاعد دراسة جديدة‏</text>
+<text x="234.41" y="82.33" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#a3abc0" text-anchor="end" direction="rtl">‏ابدأ بها‏</text>
+<ellipse cx="252.21" cy="102.89" rx="8.9" ry="8.9" fill="#5aa9fa"/>
+<text x="252.21" y="106" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#0f1219" text-anchor="middle" font-weight="700" direction="rtl">‏⁦3⁩‏</text>
+<text x="234.41" y="103.99" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10.88" fill="#e6e9f2" text-anchor="end" direction="rtl">‏لافتات أوضح‏</text>
+<text x="234.41" y="116.35" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#a3abc0" text-anchor="end" direction="rtl">‏تجاهل‏</text>
+<ellipse cx="252.21" cy="136.91" rx="8.9" ry="8.9" fill="#a3abc0"/>
+<text x="252.21" y="140.02" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#0f1219" text-anchor="middle" font-weight="700" direction="rtl">‏⁦4⁩‏</text>
+<text x="234.41" y="138" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10.88" fill="#e6e9f2" text-anchor="end" direction="rtl">‏ركن المقهى‏</text>
+<text x="234.41" y="150.37" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#a3abc0" text-anchor="end" direction="rtl">‏مكاسب سريعة‏</text>
+<ellipse cx="252.21" cy="170.92" rx="8.9" ry="8.9" fill="#f5b14a"/>
+<text x="252.21" y="174.04" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#0f1219" text-anchor="middle" font-weight="700" direction="rtl">‏⁦5⁩‏</text>
+<text x="234.41" y="172.02" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10.88" fill="#e6e9f2" text-anchor="end" direction="rtl">‏ساعات دوام أطول‏</text>
+<text x="234.41" y="184.38" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#a3abc0" text-anchor="end" direction="rtl">‏ابدأ بها‏</text>
+<ellipse cx="252.21" cy="204.94" rx="8.9" ry="8.9" fill="#4cc38a"/>
+<text x="252.21" y="208.06" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#0f1219" text-anchor="middle" font-weight="700" direction="rtl">‏⁦6⁩‏</text>
+<text x="234.41" y="206.04" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10.88" fill="#e6e9f2" text-anchor="end" direction="rtl">‏تحسين الواي فاي المجاني‏</text>
+<text x="234.41" y="218.4" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#a3abc0" text-anchor="end" direction="rtl">‏تخطيط‏</text>
+<ellipse cx="252.21" cy="238.96" rx="8.9" ry="8.9" fill="#a3abc0"/>
+<text x="252.21" y="242.08" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#0f1219" text-anchor="middle" font-weight="700" direction="rtl">‏⁦7⁩‏</text>
+<text x="234.41" y="240.06" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10.88" fill="#e6e9f2" text-anchor="end" direction="rtl">‏إعادة طلاء البهو‏</text>
+<text x="234.41" y="252.42" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#a3abc0" text-anchor="end" direction="rtl">‏مكاسب سريعة‏</text>
+<ellipse cx="252.21" cy="272.98" rx="8.9" ry="8.9" fill="#5aa9fa"/>
+<text x="252.21" y="276.09" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#0f1219" text-anchor="middle" font-weight="700" direction="rtl">‏⁦8⁩‏</text>
+<text x="234.41" y="274.08" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10.88" fill="#e6e9f2" text-anchor="end" direction="rtl">‏رف الخط الكبير‏</text>
+<text x="234.41" y="286.44" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#a3abc0" text-anchor="end" direction="rtl">‏تخطيط‏</text>
+</g>
+<text x="716" y="470.13" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#a3abc0" text-anchor="end" direction="rtl">‏أرقام تجريبية للتوضيح فقط.‏</text>
+</svg>

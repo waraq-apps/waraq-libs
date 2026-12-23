@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="279.83" viewBox="0 0 720 279.83" role="img">
+<title>Waraq infographic: timeline</title>
+<desc>Timeline: Mar, Apr, 3 Mar, Poster, printed, 9 Mar, Sign-up, opens, 29 Mar, Author talk, main hall, 5 Apr, Book swap, all branches, 25 Apr, Closing party, with families, Today, Sample figures, for illustration only.</desc>
+<g data-name="Axis">
+<line x1="39.6" y1="114.76" x2="680.4" y2="114.76" stroke="#76809a" stroke-width="2"/>
+<line x1="47.51" y1="110.8" x2="47.51" y2="118.71" stroke="#76809a" stroke-width="1.5"/>
+<text x="47.51" y="129.68" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#a3abc0" text-anchor="middle">Mar</text>
+<line x1="381.55" y1="110.8" x2="381.55" y2="118.71" stroke="#76809a" stroke-width="1.5"/>
+<text x="381.55" y="129.68" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#a3abc0" text-anchor="middle">Apr</text>
+</g>
+<g data-name="Events">
+<g data-name="Event 1">
+<line x1="69.06" y1="109.81" x2="69.06" y2="96.96" stroke="#76809a" stroke-width="1"/>
+<ellipse cx="69.06" cy="114.76" rx="5.44" ry="5.44" fill="#4cc38a"/>
+<text x="69.06" y="66.39" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#a3abc0" text-anchor="middle">3 Mar</text>
+<text x="69.06" y="79.14" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#e6e9f2" text-anchor="middle" font-weight="700">Poster</text>
+<text x="69.06" y="91.19" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#a3abc0" text-anchor="middle">printed</text>
+</g>
+<g data-name="Event 2">
+<line x1="133.71" y1="109.81" x2="133.71" y2="53.44" stroke="#76809a" stroke-width="1"/>
+<ellipse cx="133.71" cy="114.76" rx="5.44" ry="5.44" fill="#4cc38a"/>
+<text x="133.71" y="22.88" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#a3abc0" text-anchor="middle">9 Mar</text>
+<text x="133.71" y="35.62" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#e6e9f2" text-anchor="middle" font-weight="700">Sign-up</text>
+<text x="133.71" y="47.68" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#a3abc0" text-anchor="middle">opens</text>
+</g>
+<g data-name="Event 3">
+<line x1="349.22" y1="119.7" x2="349.22" y2="144.42" stroke="#76809a" stroke-width="1"/>
+<ellipse cx="349.22" cy="114.76" rx="5.44" ry="5.44" fill="#171b26" stroke="#5aa9fa" stroke-width="2"/>
+<text x="349.22" y="153.41" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#a3abc0" text-anchor="middle">29 Mar</text>
+<text x="349.22" y="166.16" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#e6e9f2" text-anchor="middle" font-weight="700">Author talk</text>
+<text x="349.22" y="178.21" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#a3abc0" text-anchor="middle">main hall</text>
+</g>
+<g data-name="Event 4">
+<line x1="424.65" y1="119.7" x2="424.65" y2="187.93" stroke="#76809a" stroke-width="1"/>
+<ellipse cx="424.65" cy="114.76" rx="5.44" ry="5.44" fill="#171b26" stroke="#5aa9fa" stroke-width="2"/>
+<text x="424.65" y="196.92" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#a3abc0" text-anchor="middle">5 Apr</text>
+<text x="424.65" y="209.67" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#e6e9f2" text-anchor="middle" font-weight="700">Book swap</text>
+<text x="424.65" y="221.72" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#a3abc0" text-anchor="middle">all branches</text>
+</g>
+<g data-name="Event 5">
+<line x1="640.16" y1="119.7" x2="640.16" y2="144.42" stroke="#76809a" stroke-width="1"/>
+<ellipse cx="640.16" cy="114.76" rx="5.44" ry="5.44" fill="#171b26" stroke="#5aa9fa" stroke-width="2"/>
+<text x="640.16" y="153.41" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#a3abc0" text-anchor="middle">25 Apr</text>
+<text x="640.16" y="166.16" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#e6e9f2" text-anchor="middle" font-weight="700">Closing party</text>
+<text x="640.16" y="178.21" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#a3abc0" text-anchor="middle">with families</text>
+</g>
+</g>
+<g data-name="Today">
+<line x1="284.57" y1="4" x2="284.57" y2="235.4" stroke="#ff7b72" stroke-width="1.5" stroke-dasharray="6 4.5"/>
+<text x="284.57" y="245.38" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#ff7b72" text-anchor="middle" font-weight="700">Today</text>
+</g>
+<text x="4" y="270.1" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#a3abc0" text-anchor="start" font-style="italic">Sample figures, for illustration only.</text>
+</svg>

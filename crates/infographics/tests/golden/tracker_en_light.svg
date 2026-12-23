@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="244.23" viewBox="0 0 720 244.23" role="img">
+<title>Waraq infographic: tracker</title>
+<desc>Stage Tracker: Ordered, Received, Catalogued, On shelf, Title A, On the shelf, Title B, !, Waiting for the catalogue record, Title C, In the cataloguing queue, Title D, !, Delivery delayed, Done, !, Blocked, To do, Sample figures, for illustration only.</desc>
+<text x="211.07" y="20.96" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="middle" font-weight="700">Ordered</text>
+<text x="296.12" y="20.96" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="middle" font-weight="700">Received</text>
+<text x="381.16" y="20.96" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="middle" font-weight="700">Catalogued</text>
+<text x="466.21" y="20.96" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="middle" font-weight="700">On shelf</text>
+<g data-name="Rows">
+<text x="4" y="55.27" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.88" fill="#2c2c2c" text-anchor="start" font-weight="700">Title A</text>
+<line x1="211.07" y1="51.47" x2="466.21" y2="51.47" stroke="#e1e1e1" stroke-width="2"/>
+<ellipse cx="211.07" cy="51.47" rx="9.89" ry="9.89" fill="#1b7f4a"/>
+<polyline points="206.5,51.63 210.08,55.2 216.06,48.14" fill="none" stroke="#ffffff" stroke-width="2.33" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="296.12" cy="51.47" rx="9.89" ry="9.89" fill="#1b7f4a"/>
+<polyline points="291.55,51.63 295.12,55.2 301.1,48.14" fill="none" stroke="#ffffff" stroke-width="2.33" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="381.16" cy="51.47" rx="9.89" ry="9.89" fill="#1b7f4a"/>
+<polyline points="376.59,51.63 380.17,55.2 386.15,48.14" fill="none" stroke="#ffffff" stroke-width="2.33" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="466.21" cy="51.47" rx="9.89" ry="9.89" fill="#1b7f4a"/>
+<polyline points="461.64,51.63 465.21,55.2 471.19,48.14" fill="none" stroke="#ffffff" stroke-width="2.33" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="516.64" y="54.93" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#5e5e5e" text-anchor="start">On the shelf</text>
+<text x="4" y="94.83" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.88" fill="#2c2c2c" text-anchor="start" font-weight="700">Title B</text>
+<line x1="211.07" y1="91.02" x2="466.21" y2="91.02" stroke="#e1e1e1" stroke-width="2"/>
+<ellipse cx="211.07" cy="91.02" rx="9.89" ry="9.89" fill="#1b7f4a"/>
+<polyline points="206.5,91.19 210.08,94.76 216.06,87.7" fill="none" stroke="#ffffff" stroke-width="2.33" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="296.12" cy="91.02" rx="9.89" ry="9.89" fill="#1b7f4a"/>
+<polyline points="291.55,91.19 295.12,94.76 301.1,87.7" fill="none" stroke="#ffffff" stroke-width="2.33" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="381.16" cy="91.02" rx="9.89" ry="9.89" fill="#b3191f"/>
+<text x="381.16" y="94.83" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.88" fill="#ffffff" text-anchor="middle" font-weight="700">!</text>
+<ellipse cx="466.21" cy="91.02" rx="9.89" ry="9.89" fill="#ffffff" stroke="#8f8f8f" stroke-width="1.5"/>
+<text x="516.64" y="94.48" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#5e5e5e" text-anchor="start">Waiting for the catalogue record</text>
+<text x="4" y="134.38" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.88" fill="#2c2c2c" text-anchor="start" font-weight="700">Title C</text>
+<line x1="211.07" y1="130.58" x2="466.21" y2="130.58" stroke="#e1e1e1" stroke-width="2"/>
+<ellipse cx="211.07" cy="130.58" rx="9.89" ry="9.89" fill="#1b7f4a"/>
+<polyline points="206.5,130.74 210.08,134.32 216.06,127.26" fill="none" stroke="#ffffff" stroke-width="2.33" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="296.12" cy="130.58" rx="9.89" ry="9.89" fill="#1b7f4a"/>
+<polyline points="291.55,130.74 295.12,134.32 301.1,127.26" fill="none" stroke="#ffffff" stroke-width="2.33" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="381.16" cy="130.58" rx="9.89" ry="9.89" fill="#ffffff" stroke="#8f8f8f" stroke-width="1.5"/>
+<ellipse cx="466.21" cy="130.58" rx="9.89" ry="9.89" fill="#ffffff" stroke="#8f8f8f" stroke-width="1.5"/>
+<text x="516.64" y="134.04" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#5e5e5e" text-anchor="start">In the cataloguing queue</text>
+<text x="4" y="173.94" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.88" fill="#2c2c2c" text-anchor="start" font-weight="700">Title D</text>
+<line x1="211.07" y1="170.13" x2="466.21" y2="170.13" stroke="#e1e1e1" stroke-width="2"/>
+<ellipse cx="211.07" cy="170.13" rx="9.89" ry="9.89" fill="#1b7f4a"/>
+<polyline points="206.5,170.3 210.08,173.87 216.06,166.81" fill="none" stroke="#ffffff" stroke-width="2.33" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="296.12" cy="170.13" rx="9.89" ry="9.89" fill="#b3191f"/>
+<text x="296.12" y="173.94" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.88" fill="#ffffff" text-anchor="middle" font-weight="700">!</text>
+<ellipse cx="381.16" cy="170.13" rx="9.89" ry="9.89" fill="#ffffff" stroke="#8f8f8f" stroke-width="1.5"/>
+<ellipse cx="466.21" cy="170.13" rx="9.89" ry="9.89" fill="#ffffff" stroke="#8f8f8f" stroke-width="1.5"/>
+<text x="516.64" y="173.59" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#5e5e5e" text-anchor="start">Delivery delayed</text>
+</g>
+<ellipse cx="8.94" cy="205.73" rx="4.94" ry="4.94" fill="#1b7f4a"/>
+<polyline points="6.66,205.82 8.45,207.6 11.44,204.07" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="19.82" y="209.19" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#5e5e5e" text-anchor="start">Done</text>
+<ellipse cx="68.1" cy="205.73" rx="4.94" ry="4.94" fill="#b3191f"/>
+<text x="68.1" y="209.54" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.88" fill="#ffffff" text-anchor="middle" font-weight="700">!</text>
+<text x="78.98" y="209.19" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#5e5e5e" text-anchor="start">Blocked</text>
+<ellipse cx="141.77" cy="205.73" rx="4.94" ry="4.94" fill="#ffffff" stroke="#8f8f8f" stroke-width="1.5"/>
+<text x="152.65" y="209.19" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#5e5e5e" text-anchor="start">To do</text>
+<text x="4" y="234.5" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="start" font-style="italic">Sample figures, for illustration only.</text>
+</svg>

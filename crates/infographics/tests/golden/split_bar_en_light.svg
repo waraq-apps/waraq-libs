@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="117.53" viewBox="0 0 720 117.53" role="img">
+<title>Waraq infographic: split_bar</title>
+<desc>Split Bar (100%): STATUS OF THE 534 LOANS IN PROGRESS, 212, 143, 69, 74, 36, On loan, Due this week, Overdue, Reserved, Renewed, Sample figures, for illustration only.</desc>
+<text x="4" y="12.99" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="start" font-weight="700">STATUS OF THE 534 LOANS IN PROGRESS</text>
+<g data-name="Bar">
+<rect x="4" y="23.66" width="712" height="35.6" fill="#ebebeb"/>
+<rect x="4" y="23.66" width="281.67" height="35.6" fill="#1473e6"/>
+<text x="145.33" y="45.27" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.88" fill="#ffffff" text-anchor="middle" font-weight="700">212</text>
+<rect x="286.67" y="23.66" width="189.67" height="35.6" fill="#d97706"/>
+<text x="382" y="45.27" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.88" fill="#0f1219" text-anchor="middle" font-weight="700">143</text>
+<rect x="477.33" y="23.66" width="91" height="35.6" fill="#b3191f"/>
+<text x="523.33" y="45.27" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.88" fill="#ffffff" text-anchor="middle" font-weight="700">69</text>
+<rect x="569.33" y="23.66" width="97.67" height="35.6" fill="#4fb3e8"/>
+<text x="618.67" y="45.27" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.88" fill="#0f1219" text-anchor="middle" font-weight="700">74</text>
+<rect x="668" y="23.66" width="48" height="35.6" fill="#1b7f4a"/>
+<text x="692" y="45.27" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.88" fill="#ffffff" text-anchor="middle" font-weight="700">36</text>
+</g>
+<ellipse cx="8.94" cy="79.04" rx="4.94" ry="4.94" fill="#1473e6"/>
+<text x="19.82" y="82.5" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#5e5e5e" text-anchor="start">On loan</text>
+<ellipse cx="79.67" cy="79.04" rx="4.94" ry="4.94" fill="#d97706"/>
+<text x="90.55" y="82.5" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#5e5e5e" text-anchor="start">Due this week</text>
+<ellipse cx="183.43" cy="79.04" rx="4.94" ry="4.94" fill="#b3191f"/>
+<text x="194.31" y="82.5" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#5e5e5e" text-anchor="start">Overdue</text>
+<ellipse cx="257.95" cy="79.04" rx="4.94" ry="4.94" fill="#4fb3e8"/>
+<text x="268.83" y="82.5" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#5e5e5e" text-anchor="start">Reserved</text>
+<ellipse cx="338.25" cy="79.04" rx="4.94" ry="4.94" fill="#1b7f4a"/>
+<text x="349.13" y="82.5" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#5e5e5e" text-anchor="start">Renewed</text>
+<text x="4" y="107.8" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#5e5e5e" text-anchor="start" font-style="italic">Sample figures, for illustration only.</text>
+</svg>

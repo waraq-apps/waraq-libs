@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="112.51" viewBox="0 0 720 112.51" role="img">
+<title>Waraq infographic: kpi_cards</title>
+<desc>بطاقات المؤشرات: 3480، زيارة للمكتبة هذا الشهر، 1926، كتابًا مُستعارًا، 214، عضوًا جديدًا انضم، 87%، من الإعارات أُعيدت في موعدها، أرقام تجريبية للتوضيح فقط.</desc>
+<g data-name="Card 1">
+<rect x="546.9" y="4" width="169.1" height="79.9" rx="7.91" fill="#171b26" stroke="#39425a" stroke-width="1"/>
+<text x="704.13" y="45.83" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="29.67" fill="#e6e9f2" text-anchor="end" font-weight="700" direction="rtl">‏⁦3480⁩‏</text>
+<text x="704.13" y="68.97" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9.89" fill="#a3abc0" text-anchor="end" direction="rtl">‏زيارة للمكتبة هذا الشهر‏</text>
+</g>
+<g data-name="Card 2">
+<rect x="365.93" y="4" width="169.1" height="79.9" rx="7.91" fill="#171b26" stroke="#39425a" stroke-width="1"/>
+<text x="523.17" y="45.83" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="29.67" fill="#e6e9f2" text-anchor="end" font-weight="700" direction="rtl">‏⁦1926⁩‏</text>
+<text x="523.17" y="68.97" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9.89" fill="#a3abc0" text-anchor="end" direction="rtl">‏كتابًا مُستعارًا‏</text>
+</g>
+<g data-name="Card 3">
+<rect x="184.97" y="4" width="169.1" height="79.9" rx="7.91" fill="#171b26" stroke="#39425a" stroke-width="1"/>
+<text x="342.2" y="45.83" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="29.67" fill="#4cc38a" text-anchor="end" font-weight="700" direction="rtl">‏⁦214⁩‏</text>
+<text x="342.2" y="68.97" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9.89" fill="#a3abc0" text-anchor="end" direction="rtl">‏عضوًا جديدًا انضم‏</text>
+</g>
+<g data-name="Card 4">
+<rect x="4" y="4" width="169.1" height="79.9" rx="7.91" fill="#171b26" stroke="#39425a" stroke-width="1"/>
+<text x="161.23" y="45.83" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="29.67" fill="#4cc38a" text-anchor="end" font-weight="700" direction="rtl">‏⁦87%⁩‏</text>
+<text x="161.23" y="68.97" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9.89" fill="#a3abc0" text-anchor="end" direction="rtl">‏من الإعارات أُعيدت في موعدها‏</text>
+</g>
+<text x="716" y="102.78" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="8.9" fill="#a3abc0" text-anchor="end" direction="rtl">‏أرقام تجريبية للتوضيح فقط.‏</text>
+</svg>

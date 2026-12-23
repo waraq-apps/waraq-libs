@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="219.46" viewBox="0 0 720 219.46" role="img">
+<title>Waraq infographic: statement_panel</title>
+<desc>Statement Panel: KEY POINT, Quiet hours are the library&apos;s best-kept resource., A supporting line gives the reason, or the figure behind it., Visitor survey, spring term, Sample figures, for illustration only.</desc>
+<g data-name="Statement">
+<rect x="4" y="4" width="712" height="186.86" rx="11.87" fill="#343843"/>
+<text x="31.69" y="41.68" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#5aa9fa" text-anchor="start" font-weight="700">KEY POINT</text>
+<text x="31.69" y="74.61" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="19.78" fill="#e6e9f2" text-anchor="start" font-weight="700">Quiet hours are the library&apos;s best-kept resource.</text>
+<rect x="31.69" y="94.58" width="39.56" height="2.97" fill="#5aa9fa"/>
+<text x="31.69" y="122.4" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="12.86" fill="#b1b4be" text-anchor="start">A supporting line gives the reason, or the figure behind it.</text>
+<line x1="31.69" y1="142.21" x2="688.31" y2="142.21" stroke="#61646f" stroke-width="1"/>
+<text x="31.69" y="160.11" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9.89" fill="#b1b4be" text-anchor="start">Visitor survey, spring term</text>
+</g>
+<text x="4" y="209.74" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="8.9" fill="#a3abc0" text-anchor="start" font-style="italic">Sample figures, for illustration only.</text>
+</svg>

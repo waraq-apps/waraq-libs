@@ -213,6 +213,19 @@ pub fn printers() -> Result<Vec<Printer>> {
     Err(PrintError::Unsupported)
 }
 
+/// The spooler's status bits and attribute bits for a printer (`PRINTER_INFO_2`'s `Status` and `Attributes`).
+pub fn status_bits(printer: &str) -> Result<(u32, u32)> {
+    #[cfg(windows)]
+    {
+        windows::status_bits(printer)
+    }
+    #[cfg(not(windows))]
+    {
+        let _ = printer;
+        Err(PrintError::Unsupported)
+    }
+}
+
 /// The default printer's name.
 pub fn default_printer() -> Result<Option<String>> {
     #[cfg(windows)]

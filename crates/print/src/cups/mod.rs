@@ -419,6 +419,23 @@ pub fn default_at(endpoints: &[Server]) -> Result<Option<String>, Error> {
     Ok(parsed.names.into_iter().next())
 }
 
+/// The status of the queue `name`, from the scheduler's own state: stopped or not accepting jobs is `Paused`.
+pub fn queue_status(name: &str) -> crate::PrinterStatus {
+    queue_status_at(&endpoints(), name)
+}
+
+pub(crate) fn queue_status_at(endpoints: &[Server], name: &str) -> crate::PrinterStatus {
+    match queues_at(endpoints, false) {
+        Ok(queues) => queues.iter().find(|queue| queue.name == name).map_or(crate::PrinterStatus::Unknown, status_of_queue),
+        Err(_) => crate::PrinterStatus::Unknown,
+    }
+}
+
+/// IPP `printer-state`: 3 idle and 4 processing take jobs, 5 is stopped.
+fn status_of_queue(queue: &Queue) -> crate::PrinterStatus {
+    if queue.state == 5 || !queue.accepting_jobs { crate::PrinterStatus::Paused } else { crate::PrinterStatus::Ready }
+}
+
 /// Metadata from one CUPS printer group, without losing which fields belong together.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Queue {

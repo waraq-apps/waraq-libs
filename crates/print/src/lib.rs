@@ -94,6 +94,67 @@ pub struct Printer {
     pub two_sided: Option<bool>,
 }
 
+/// Whether a printer can take a job now, as the spooler reports it. A job sent to a printer that is not `Ready` is
+/// still accepted into the queue (Windows does it for an offline printer), so the caller says so before sending.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
+#[non_exhaustive]
+pub enum PrinterStatus {
+    /// Idle or printing: a job goes through.
+    Ready,
+    /// Switched off, unplugged or not reachable.
+    Offline,
+    /// Paused, or the queue does not accept jobs.
+    Paused,
+    /// A fault that needs a person: a paper jam, no paper, an open door, a driver error.
+    Error,
+    /// The spooler gave no state (or the platform has none).
+    #[default]
+    Unknown,
+}
+
+/// The status a Windows printer's `Status` and `Attributes` bits (`PRINTER_INFO_2`) mean.
+#[cfg_attr(not(any(test, windows)), allow(dead_code))]
+pub(crate) fn status_from_windows(status: u32, attributes: u32) -> PrinterStatus {
+    const PAUSED: u32 = 0x1;
+    const ERROR: u32 = 0x2;
+    const PENDING_DELETION: u32 = 0x4;
+    const PAPER_JAM: u32 = 0x8;
+    const PAPER_OUT: u32 = 0x10;
+    const PAPER_PROBLEM: u32 = 0x40;
+    const OFFLINE: u32 = 0x80;
+    const NOT_AVAILABLE: u32 = 0x1000;
+    const USER_INTERVENTION: u32 = 0x10_0000;
+    const DOOR_OPEN: u32 = 0x40_0000;
+    const WORK_OFFLINE: u32 = 0x400;
+    if status & (OFFLINE | NOT_AVAILABLE) != 0 || attributes & WORK_OFFLINE != 0 {
+        PrinterStatus::Offline
+    } else if status & PAUSED != 0 {
+        PrinterStatus::Paused
+    } else if status & (ERROR | PENDING_DELETION | PAPER_JAM | PAPER_OUT | PAPER_PROBLEM | USER_INTERVENTION | DOOR_OPEN) != 0 {
+        PrinterStatus::Error
+    } else {
+        PrinterStatus::Ready
+    }
+}
+
+/// The status of the printer called `name`, asked of the spooler now. It may wait on the printer (a network one), so
+/// call it off the interface thread, for the printer the user chose rather than for the whole list.
+pub fn printer_status(name: &str) -> PrinterStatus {
+    #[cfg(windows)]
+    {
+        rgb::status_bits(name).map_or(PrinterStatus::Unknown, |(status, attributes)| status_from_windows(status, attributes))
+    }
+    #[cfg(all(unix, not(target_arch = "wasm32")))]
+    {
+        cups::queue_status(name)
+    }
+    #[cfg(not(any(windows, all(unix, not(target_arch = "wasm32")))))]
+    {
+        let _ = name;
+        PrinterStatus::Unknown
+    }
+}
+
 /// Two-sided printing.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
 pub enum Duplex {

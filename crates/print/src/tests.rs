@@ -456,3 +456,26 @@ fn each_scaling_reaches_cups_as_exactly_these_options() {
         assert_eq!(lp_args(&Job { scaling, ..Job::default() }).iter().filter(|a| a.starts_with("print-scaling=")).count(), 1);
     }
 }
+
+#[trial]
+fn windows_status_bits_become_a_printer_status() {
+    use crate::{PrinterStatus, status_from_windows};
+    assert_eq!(status_from_windows(0, 0), PrinterStatus::Ready);
+    assert_eq!(status_from_windows(0x80, 0), PrinterStatus::Offline, "PRINTER_STATUS_OFFLINE");
+    assert_eq!(status_from_windows(0x1000, 0), PrinterStatus::Offline, "PRINTER_STATUS_NOT_AVAILABLE");
+    assert_eq!(status_from_windows(0, 0x400), PrinterStatus::Offline, "PRINTER_ATTRIBUTE_WORK_OFFLINE");
+    assert_eq!(status_from_windows(0x1, 0), PrinterStatus::Paused);
+    assert_eq!(status_from_windows(0x8, 0), PrinterStatus::Error, "paper jam");
+    assert_eq!(status_from_windows(0x10, 0), PrinterStatus::Error, "paper out");
+    assert_eq!(status_from_windows(0x40_0000, 0), PrinterStatus::Error, "door open");
+    assert_eq!(status_from_windows(0x1 | 0x80, 0), PrinterStatus::Offline, "offline wins over paused");
+    assert_eq!(status_from_windows(0x400, 0), PrinterStatus::Ready, "an I/O-active printer is working, not faulty");
+}
+
+#[trial]
+fn the_errors_name_their_kind_and_keep_the_old_words() {
+    assert_eq!(Error::NoPrinter.to_string(), "there is no default printer; choose a printer");
+    assert_eq!(Error::Cancelled.to_string(), CANCELLED_MESSAGE);
+    assert_eq!(Error::Refused("lp: no".into()).to_string(), "lp: no");
+    assert_eq!(Error::PrinterNotFound("Office".into()).to_string(), "the printer is not available: Office (reopen Print to refresh the list)");
+}

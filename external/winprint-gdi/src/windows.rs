@@ -13,8 +13,8 @@ use windows_sys::Win32::Graphics::Gdi::{
     StretchDIBits, VERTRES,
 };
 use windows_sys::Win32::Graphics::Printing::{
-    ClosePrinter, DocumentPropertiesW, EnumPrintersW, GetDefaultPrinterW, OpenPrinterW, PRINTER_ENUM_CONNECTIONS, PRINTER_ENUM_LOCAL, PRINTER_HANDLE,
-    PRINTER_INFO_4W,
+    ClosePrinter, DocumentPropertiesW, EnumPrintersW, GetDefaultPrinterW, GetPrinterW, OpenPrinterW, PRINTER_ENUM_CONNECTIONS, PRINTER_ENUM_LOCAL,
+    PRINTER_HANDLE, PRINTER_INFO_2W, PRINTER_INFO_4W,
 };
 use windows_sys::Win32::Storage::Xps::{AbortDoc, DOCINFOW, EndDoc, EndPage, StartDocW, StartPage};
 use windows_sys::Win32::UI::ColorSystem::{ICM_DONE_OUTSIDEDC, ICM_OFF, SetICMMode};
@@ -90,6 +90,30 @@ pub fn printers() -> Result<Vec<Printer>> {
         }
     }
     Ok(out)
+}
+
+/// The spooler's status and attribute bits for one printer (`PRINTER_INFO_2`), read when asked: opening a network
+/// printer can take a while, so the printer list does not do it for every entry.
+pub fn status_bits(printer: &str) -> Result<(u32, u32)> {
+    let name = wide(printer)?;
+    let handle = OpenPrinter::open(&name)?;
+    let mut needed = 0u32;
+    // SAFETY: a size query: no buffer (null, 0 bytes); `needed` is a valid local; the handle is open.
+    unsafe { GetPrinterW(handle.0, 2, null_mut(), 0, &mut needed) };
+    if needed == 0 {
+        return Err(last_error("reading the printer's state"));
+    }
+    let mut buf = aligned(needed as usize);
+    // SAFETY: `buf` holds at least `needed` writable bytes, aligned for PRINTER_INFO_2W.
+    if unsafe { GetPrinterW(handle.0, 2, buf.as_mut_ptr().cast(), needed, &mut needed) } == 0 {
+        return Err(last_error("reading the printer's state"));
+    }
+    if (needed as usize) < std::mem::size_of::<PRINTER_INFO_2W>() {
+        return Err(PrintError::System("the spooler gave no printer state".into()));
+    }
+    // SAFETY: the system wrote one PRINTER_INFO_2W at the start of `buf`, which is large enough and aligned.
+    let info = unsafe { &*buf.as_ptr().cast::<PRINTER_INFO_2W>() };
+    Ok((info.Status, info.Attributes))
 }
 
 pub fn default_printer() -> Result<Option<String>> {

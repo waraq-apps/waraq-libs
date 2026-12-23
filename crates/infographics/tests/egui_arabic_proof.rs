@@ -52,7 +52,7 @@ fn egui_arabic_measurements() {
     let mut last: Vec<(String, f32, f32, f32, f32)> = Vec::new();
     // The fonts are applied at the start of the next pass: measure in the third.
     for pass in 0..3 {
-        let _ = ctx.run_ui(RawInput::default(), |ui| {
+        let mut output = ctx.run_ui(RawInput::default(), |ui| {
             let ctx = ui.ctx().clone();
             let ctx = &ctx;
             if pass < 2 {
@@ -64,6 +64,7 @@ fn egui_arabic_measurements() {
                 last.push((w.to_string(), whole.width, letters, whole.start_x, whole.end_x));
             }
         });
+        output.textures_delta.clear();
     }
     assert_eq!(last.len(), words.len(), "egui laid nothing out");
     let mut joined_all = true;

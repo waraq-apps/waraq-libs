@@ -86,6 +86,9 @@ pub struct Gallery<'a, K: Clone + Eq + Hash + Send + Sync + 'static> {
     /// `None` (the default) and `Start` show no name. The name stays each tile's accessible name either way.
     #[prop]
     caption: CaptionPlace,
+    /// Whether a captioned tile keeps the picture's width and wraps a long name onto its two caption lines, instead of
+    /// widening to the longest name. The whole name stays the tile's accessible name.
+    wrap_names: bool,
     /// Each shown tile's rect.
     laid: Vec<Rect>,
     /// The column of stepper buttons, if shown.
@@ -122,6 +125,7 @@ impl<'a, K: Clone + Eq + Hash + Send + Sync + 'static> Gallery<'a, K> {
             aspect: ThumbAspect::SQUARE,
             thumb_size: ThumbSize::Medium,
             caption: CaptionPlace::None,
+            wrap_names: false,
             laid: Vec::new(),
             column: Rect::NOTHING,
             picked: None,
@@ -134,6 +138,14 @@ impl<'a, K: Clone + Eq + Hash + Send + Sync + 'static> Gallery<'a, K> {
     pub fn tiles(mut self, full: u8, compact: u8) -> Self {
         self.full = full.max(1);
         self.compact = compact.max(1);
+        self
+    }
+
+    /// A captioned tile keeps the width of its picture and a name longer than that wraps onto the tile's two caption
+    /// lines, instead of every tile widening to the longest name: a gallery with long built-in names then keeps the
+    /// ribbon room for its neighbours.
+    pub fn wrap_names(mut self) -> Self {
+        self.wrap_names = true;
         self
     }
 
@@ -194,8 +206,8 @@ impl<'a, K: Clone + Eq + Hash + Send + Sync + 'static> Gallery<'a, K> {
         let words = cx.env.words::<GalleryWords>();
         let button = cx.face(IconButton::new(IconId::new("more")).label(words.more.clone()).glyphs(GlyphRole::Compact));
         let mut tile = cx.face(GalleryTile::blank(self.aspect, self.thumb_size, self.captioned()));
-        // Names are never cut: the tiles widen to the longest one.
-        if self.captioned() {
+        // Names are never cut: the tiles widen to the longest one, unless the gallery wraps names under narrow tiles.
+        if self.captioned() && !self.wrap_names {
             for item in self.items {
                 let name = cx.env.resolve(&item.label);
                 let width = cx.layout(&TextRun::new(name.as_str()).role(CAPTION)).size().x;

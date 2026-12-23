@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="232.88" viewBox="0 0 720 232.88" role="img">
 <title>Waraq infographic: status_table</title>
-<desc>Status Table: Task, Status, Note, Label every reading-room shelf, Done, All six rooms finished, Replace the entrance door sensor, Done, Tested twice in March, Update the opening-hours sign, In progress, Draft approved, print pending, Move the atlas collection upstairs, In progress, Two of five shelves moved, Install the new returns locker, Not yet, Waiting for the supplier, Sample figures, for illustration only.</desc>
+<desc>Status Table: Task, Status, Note, Label every reading-room shelf, Done, All six rooms finished, Replace the entrance door sensor, Done, Tested twice in March, Update the opening-hours sign, In progress, Draft approved, print pending, Move the atlas collection upstairs, In progress, Two of five shelves moved, Install the new returns locker, Not started, Waiting for the supplier, Sample figures, for illustration only.</desc>
 <g data-name="Header">
 <rect x="4" y="4" width="712" height="30" fill="#343843"/>
 <text x="14" y="22.5" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#e6e9f2" text-anchor="start" font-weight="700">Task</text>
@@ -29,8 +29,8 @@
 <text x="426.96" y="156.5" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#a3abc0" text-anchor="start">Two of five shelves moved</text>
 <line x1="4" y1="170" x2="716" y2="170" stroke="#39425a" stroke-width="1"/>
 <text x="14" y="190.85" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#e6e9f2" text-anchor="start" font-weight="700">Install the new returns locker</text>
-<rect x="308.04" y="176" width="103.92" height="22" rx="4" fill="#ff7b72"/>
-<text x="360" y="190.15" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#0f1219" text-anchor="middle" font-weight="700">Not yet</text>
+<rect x="308.04" y="176" width="103.92" height="22" rx="4" fill="#171b26" stroke="#76809a" stroke-width="1.5"/>
+<text x="360" y="190.15" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#e6e9f2" text-anchor="middle" font-weight="700">Not started</text>
 <text x="426.96" y="190.5" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#a3abc0" text-anchor="start">Waiting for the supplier</text>
 <line x1="4" y1="204" x2="716" y2="204" stroke="#39425a" stroke-width="1"/>
 </g>

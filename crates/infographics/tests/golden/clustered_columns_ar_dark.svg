@@ -1,98 +1,99 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="289.82" viewBox="0 0 720 289.82" role="img">
 <title>Waraq infographic: clustered_columns</title>
-<desc>أعمدة مجمّعة: زيارات المكتبة في الشهر، بالمئات، العام الماضي، هذا العام، 118، 124، يناير، 109، 115، فبراير، 131، 138، مارس، 126، 134، أبريل، 141، 150، مايو، 152، 166، يونيو، 163، 171، يوليو، 149، 158، أغسطس، 137، 144، سبتمبر، 128، 136، أكتوبر، 121، 129، نوفمبر، 133، 146، ديسمبر، أرقام تجريبية للتوضيح فقط.</desc>
+<desc>أعمدة مجمّعة: زيارات المكتبة في الشهر، بالمئات، العام الذي قبله، العام الماضي، 27، 29، يناير، 25، 27، فبراير، 30، 32، مارس، 29، 31، أبريل، 32، 34، مايو، 35، 38، يونيو، 37، 40، يوليو، 34، 37، أغسطس، 31، 33، سبتمبر، 29، 31، أكتوبر، 27، 29، نوفمبر، 30، 33، ديسمبر، أرقام تجريبية للتوضيح فقط.</desc>
 <text x="716" y="13.09" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9" fill="#a3abc0" text-anchor="end" font-weight="700" direction="rtl">‏زيارات المكتبة في الشهر، بالمئات‏</text>
 <ellipse cx="711" cy="33.88" rx="5" ry="5" fill="#a3abc0"/>
-<text x="700" y="37.38" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#a3abc0" text-anchor="end" direction="rtl">‏العام الماضي‏</text>
-<ellipse cx="614.62" cy="33.88" rx="5" ry="5" fill="#5aa9fa"/>
-<text x="603.62" y="37.38" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#a3abc0" text-anchor="end" direction="rtl">‏هذا العام‏</text>
+<text x="700" y="37.38" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#a3abc0" text-anchor="end" direction="rtl">‏العام الذي قبله‏</text>
+<ellipse cx="601.11" cy="33.88" rx="5" ry="5" fill="#5aa9fa"/>
+<text x="590.11" y="37.38" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#a3abc0" text-anchor="end" direction="rtl">‏العام الماضي‏</text>
 <g data-name="Columns">
 <line x1="716" y1="183.07" x2="4" y2="183.07" stroke="#39425a" stroke-width="1"/>
-<line x1="716" y1="126.41" x2="4" y2="126.41" stroke="#39425a" stroke-width="1"/>
-<line x1="716" y1="69.74" x2="4" y2="69.74" stroke="#39425a" stroke-width="1"/>
-<rect x="688.33" y="122.43" width="21.36" height="117.31" rx="2" fill="#a3abc0"/>
-<rect x="686.36" y="106.57" width="25.31" height="13.86" fill="#171b26"/>
-<text x="699.01" y="117.18" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.5" fill="#e6e9f2" text-anchor="middle" font-weight="700" direction="rtl">‏⁦118⁩‏</text>
-<rect x="662.97" y="116.47" width="21.36" height="123.27" rx="2" fill="#5aa9fa"/>
-<rect x="661" y="100.61" width="25.31" height="13.86" fill="#171b26"/>
-<text x="673.65" y="111.21" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.5" fill="#e6e9f2" text-anchor="middle" font-weight="700" direction="rtl">‏⁦124⁩‏</text>
+<line x1="625.58" y1="126.41" x2="4" y2="126.41" stroke="#39425a" stroke-width="1"/>
+<line x1="716" y1="69.74" x2="391.09" y2="69.74" stroke="#39425a" stroke-width="1"/>
+<line x1="244.22" y1="69.74" x2="4" y2="69.74" stroke="#39425a" stroke-width="1"/>
+<rect x="688.33" y="124.99" width="21.36" height="114.75" rx="2" fill="#a3abc0"/>
+<rect x="689.91" y="109.13" width="18.21" height="13.86" fill="#171b26"/>
+<text x="699.01" y="119.74" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.5" fill="#e6e9f2" text-anchor="middle" font-weight="700" direction="rtl">‏⁦27⁩‏</text>
+<rect x="662.97" y="116.49" width="21.36" height="123.25" rx="2" fill="#5aa9fa"/>
+<rect x="664.55" y="100.63" width="18.21" height="13.86" fill="#171b26"/>
+<text x="673.65" y="111.24" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.5" fill="#e6e9f2" text-anchor="middle" font-weight="700" direction="rtl">‏⁦29⁩‏</text>
 <text x="686.33" y="255.84" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#a3abc0" text-anchor="middle" direction="rtl">‏يناير‏</text>
-<rect x="629" y="131.38" width="21.36" height="108.36" rx="2" fill="#a3abc0"/>
-<rect x="627.02" y="115.52" width="25.31" height="13.86" fill="#171b26"/>
-<text x="639.68" y="126.12" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.5" fill="#e6e9f2" text-anchor="middle" font-weight="700" direction="rtl">‏⁦109⁩‏</text>
-<rect x="603.64" y="125.41" width="21.36" height="114.33" rx="2" fill="#5aa9fa"/>
-<rect x="601.66" y="109.55" width="25.31" height="13.86" fill="#171b26"/>
-<text x="614.32" y="120.16" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.5" fill="#e6e9f2" text-anchor="middle" font-weight="700" direction="rtl">‏⁦115⁩‏</text>
+<rect x="629" y="133.49" width="21.36" height="106.25" rx="2" fill="#a3abc0"/>
+<rect x="630.58" y="117.63" width="18.21" height="13.86" fill="#171b26"/>
+<text x="639.68" y="128.24" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.5" fill="#e6e9f2" text-anchor="middle" font-weight="700" direction="rtl">‏⁦25⁩‏</text>
+<rect x="603.64" y="124.99" width="21.36" height="114.75" rx="2" fill="#5aa9fa"/>
+<rect x="605.22" y="109.13" width="18.21" height="13.86" fill="#171b26"/>
+<text x="614.32" y="119.74" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.5" fill="#e6e9f2" text-anchor="middle" font-weight="700" direction="rtl">‏⁦27⁩‏</text>
 <text x="627" y="255.84" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#a3abc0" text-anchor="middle" direction="rtl">‏فبراير‏</text>
-<rect x="569.67" y="109.51" width="21.36" height="130.23" rx="2" fill="#a3abc0"/>
-<rect x="567.69" y="93.65" width="25.31" height="13.86" fill="#171b26"/>
-<text x="580.35" y="104.25" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.5" fill="#e6e9f2" text-anchor="middle" font-weight="700" direction="rtl">‏⁦131⁩‏</text>
-<rect x="544.31" y="102.55" width="21.36" height="137.19" rx="2" fill="#5aa9fa"/>
-<rect x="542.33" y="86.69" width="25.31" height="13.86" fill="#171b26"/>
-<text x="554.99" y="97.29" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.5" fill="#e6e9f2" text-anchor="middle" font-weight="700" direction="rtl">‏⁦138⁩‏</text>
+<rect x="569.67" y="112.24" width="21.36" height="127.5" rx="2" fill="#a3abc0"/>
+<rect x="571.24" y="96.38" width="18.21" height="13.86" fill="#171b26"/>
+<text x="580.35" y="106.99" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.5" fill="#e6e9f2" text-anchor="middle" font-weight="700" direction="rtl">‏⁦30⁩‏</text>
+<rect x="544.31" y="103.74" width="21.36" height="136" rx="2" fill="#5aa9fa"/>
+<rect x="545.88" y="87.88" width="18.21" height="13.86" fill="#171b26"/>
+<text x="554.99" y="98.49" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.5" fill="#e6e9f2" text-anchor="middle" font-weight="700" direction="rtl">‏⁦32⁩‏</text>
 <text x="567.67" y="255.84" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#a3abc0" text-anchor="middle" direction="rtl">‏مارس‏</text>
-<rect x="510.33" y="114.48" width="21.36" height="125.26" rx="2" fill="#a3abc0"/>
-<rect x="508.36" y="98.62" width="25.31" height="13.86" fill="#171b26"/>
-<text x="521.01" y="109.22" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.5" fill="#e6e9f2" text-anchor="middle" font-weight="700" direction="rtl">‏⁦126⁩‏</text>
-<rect x="484.97" y="106.52" width="21.36" height="133.22" rx="2" fill="#5aa9fa"/>
-<rect x="483" y="90.66" width="25.31" height="13.86" fill="#171b26"/>
-<text x="495.65" y="101.27" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.5" fill="#e6e9f2" text-anchor="middle" font-weight="700" direction="rtl">‏⁦134⁩‏</text>
+<rect x="510.33" y="116.49" width="21.36" height="123.25" rx="2" fill="#a3abc0"/>
+<rect x="511.91" y="100.63" width="18.21" height="13.86" fill="#171b26"/>
+<text x="521.01" y="111.24" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.5" fill="#e6e9f2" text-anchor="middle" font-weight="700" direction="rtl">‏⁦29⁩‏</text>
+<rect x="484.97" y="107.99" width="21.36" height="131.75" rx="2" fill="#5aa9fa"/>
+<rect x="486.55" y="92.13" width="18.21" height="13.86" fill="#171b26"/>
+<text x="495.65" y="102.74" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.5" fill="#e6e9f2" text-anchor="middle" font-weight="700" direction="rtl">‏⁦31⁩‏</text>
 <text x="508.33" y="255.84" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#a3abc0" text-anchor="middle" direction="rtl">‏أبريل‏</text>
-<rect x="451" y="99.56" width="21.36" height="140.18" rx="2" fill="#a3abc0"/>
-<rect x="449.02" y="83.7" width="25.31" height="13.86" fill="#171b26"/>
-<text x="461.68" y="94.31" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.5" fill="#e6e9f2" text-anchor="middle" font-weight="700" direction="rtl">‏⁦141⁩‏</text>
-<rect x="425.64" y="90.62" width="21.36" height="149.12" rx="2" fill="#5aa9fa"/>
-<rect x="423.66" y="74.76" width="25.31" height="13.86" fill="#171b26"/>
-<text x="436.32" y="85.36" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.5" fill="#e6e9f2" text-anchor="middle" font-weight="700" direction="rtl">‏⁦150⁩‏</text>
+<rect x="451" y="103.74" width="21.36" height="136" rx="2" fill="#a3abc0"/>
+<rect x="452.58" y="87.88" width="18.21" height="13.86" fill="#171b26"/>
+<text x="461.68" y="98.49" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.5" fill="#e6e9f2" text-anchor="middle" font-weight="700" direction="rtl">‏⁦32⁩‏</text>
+<rect x="425.64" y="95.24" width="21.36" height="144.5" rx="2" fill="#5aa9fa"/>
+<rect x="427.22" y="79.38" width="18.21" height="13.86" fill="#171b26"/>
+<text x="436.32" y="89.99" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.5" fill="#e6e9f2" text-anchor="middle" font-weight="700" direction="rtl">‏⁦34⁩‏</text>
 <text x="449" y="255.84" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#a3abc0" text-anchor="middle" direction="rtl">‏مايو‏</text>
-<rect x="391.67" y="88.63" width="21.36" height="151.11" rx="2" fill="#a3abc0"/>
-<rect x="389.69" y="72.77" width="25.31" height="13.86" fill="#171b26"/>
-<text x="402.35" y="83.37" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.5" fill="#e6e9f2" text-anchor="middle" font-weight="700" direction="rtl">‏⁦152⁩‏</text>
-<rect x="366.31" y="74.71" width="21.36" height="165.03" rx="2" fill="#5aa9fa"/>
-<rect x="364.33" y="58.85" width="25.31" height="13.86" fill="#171b26"/>
-<text x="376.99" y="69.46" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.5" fill="#e6e9f2" text-anchor="middle" font-weight="700" direction="rtl">‏⁦166⁩‏</text>
+<rect x="391.67" y="90.99" width="21.36" height="148.75" rx="2" fill="#a3abc0"/>
+<rect x="393.24" y="75.13" width="18.21" height="13.86" fill="#171b26"/>
+<text x="402.35" y="85.74" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.5" fill="#e6e9f2" text-anchor="middle" font-weight="700" direction="rtl">‏⁦35⁩‏</text>
+<rect x="366.31" y="78.24" width="21.36" height="161.5" rx="2" fill="#5aa9fa"/>
+<rect x="367.88" y="62.38" width="18.21" height="13.86" fill="#171b26"/>
+<text x="376.99" y="72.99" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.5" fill="#e6e9f2" text-anchor="middle" font-weight="700" direction="rtl">‏⁦38⁩‏</text>
 <text x="389.67" y="255.84" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#a3abc0" text-anchor="middle" direction="rtl">‏يونيو‏</text>
-<rect x="332.33" y="77.69" width="21.36" height="162.05" rx="2" fill="#a3abc0"/>
-<rect x="330.36" y="61.83" width="25.31" height="13.86" fill="#171b26"/>
-<text x="343.01" y="72.44" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.5" fill="#e6e9f2" text-anchor="middle" font-weight="700" direction="rtl">‏⁦163⁩‏</text>
+<rect x="332.33" y="82.49" width="21.36" height="157.25" rx="2" fill="#a3abc0"/>
+<rect x="333.91" y="66.63" width="18.21" height="13.86" fill="#171b26"/>
+<text x="343.01" y="77.24" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.5" fill="#e6e9f2" text-anchor="middle" font-weight="700" direction="rtl">‏⁦37⁩‏</text>
 <rect x="306.97" y="69.74" width="21.36" height="170" rx="2" fill="#5aa9fa"/>
-<rect x="305" y="53.88" width="25.31" height="13.86" fill="#171b26"/>
-<text x="317.65" y="64.49" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.5" fill="#e6e9f2" text-anchor="middle" font-weight="700" direction="rtl">‏⁦171⁩‏</text>
+<rect x="308.55" y="53.88" width="18.21" height="13.86" fill="#171b26"/>
+<text x="317.65" y="64.49" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.5" fill="#e6e9f2" text-anchor="middle" font-weight="700" direction="rtl">‏⁦40⁩‏</text>
 <text x="330.33" y="255.84" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#a3abc0" text-anchor="middle" direction="rtl">‏يوليو‏</text>
-<rect x="273" y="91.61" width="21.36" height="148.13" rx="2" fill="#a3abc0"/>
-<rect x="271.02" y="75.75" width="25.31" height="13.86" fill="#171b26"/>
-<text x="283.68" y="86.36" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.5" fill="#e6e9f2" text-anchor="middle" font-weight="700" direction="rtl">‏⁦149⁩‏</text>
-<rect x="247.64" y="82.66" width="21.36" height="157.08" rx="2" fill="#5aa9fa"/>
-<rect x="245.66" y="66.8" width="25.31" height="13.86" fill="#171b26"/>
-<text x="258.32" y="77.41" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.5" fill="#e6e9f2" text-anchor="middle" font-weight="700" direction="rtl">‏⁦158⁩‏</text>
+<rect x="273" y="95.24" width="21.36" height="144.5" rx="2" fill="#a3abc0"/>
+<rect x="274.58" y="79.38" width="18.21" height="13.86" fill="#171b26"/>
+<text x="283.68" y="89.99" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.5" fill="#e6e9f2" text-anchor="middle" font-weight="700" direction="rtl">‏⁦34⁩‏</text>
+<rect x="247.64" y="82.49" width="21.36" height="157.25" rx="2" fill="#5aa9fa"/>
+<rect x="249.22" y="66.63" width="18.21" height="13.86" fill="#171b26"/>
+<text x="258.32" y="77.24" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.5" fill="#e6e9f2" text-anchor="middle" font-weight="700" direction="rtl">‏⁦37⁩‏</text>
 <text x="271" y="255.84" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#a3abc0" text-anchor="middle" direction="rtl">‏أغسطس‏</text>
-<rect x="213.67" y="103.54" width="21.36" height="136.2" rx="2" fill="#a3abc0"/>
-<rect x="211.69" y="87.68" width="25.31" height="13.86" fill="#171b26"/>
-<text x="224.35" y="98.29" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.5" fill="#e6e9f2" text-anchor="middle" font-weight="700" direction="rtl">‏⁦137⁩‏</text>
-<rect x="188.31" y="96.58" width="21.36" height="143.16" rx="2" fill="#5aa9fa"/>
-<rect x="186.33" y="80.72" width="25.31" height="13.86" fill="#171b26"/>
-<text x="198.99" y="91.33" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.5" fill="#e6e9f2" text-anchor="middle" font-weight="700" direction="rtl">‏⁦144⁩‏</text>
+<rect x="213.67" y="107.99" width="21.36" height="131.75" rx="2" fill="#a3abc0"/>
+<rect x="215.24" y="92.13" width="18.21" height="13.86" fill="#171b26"/>
+<text x="224.35" y="102.74" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.5" fill="#e6e9f2" text-anchor="middle" font-weight="700" direction="rtl">‏⁦31⁩‏</text>
+<rect x="188.31" y="99.49" width="21.36" height="140.25" rx="2" fill="#5aa9fa"/>
+<rect x="189.88" y="83.63" width="18.21" height="13.86" fill="#171b26"/>
+<text x="198.99" y="94.24" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.5" fill="#e6e9f2" text-anchor="middle" font-weight="700" direction="rtl">‏⁦33⁩‏</text>
 <text x="211.67" y="255.84" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#a3abc0" text-anchor="middle" direction="rtl">‏سبتمبر‏</text>
-<rect x="154.33" y="112.49" width="21.36" height="127.25" rx="2" fill="#a3abc0"/>
-<rect x="152.36" y="96.63" width="25.31" height="13.86" fill="#171b26"/>
-<text x="165.01" y="107.23" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.5" fill="#e6e9f2" text-anchor="middle" font-weight="700" direction="rtl">‏⁦128⁩‏</text>
-<rect x="128.97" y="104.54" width="21.36" height="135.2" rx="2" fill="#5aa9fa"/>
-<rect x="127" y="88.68" width="25.31" height="13.86" fill="#171b26"/>
-<text x="139.65" y="99.28" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.5" fill="#e6e9f2" text-anchor="middle" font-weight="700" direction="rtl">‏⁦136⁩‏</text>
+<rect x="154.33" y="116.49" width="21.36" height="123.25" rx="2" fill="#a3abc0"/>
+<rect x="155.91" y="100.63" width="18.21" height="13.86" fill="#171b26"/>
+<text x="165.01" y="111.24" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.5" fill="#e6e9f2" text-anchor="middle" font-weight="700" direction="rtl">‏⁦29⁩‏</text>
+<rect x="128.97" y="107.99" width="21.36" height="131.75" rx="2" fill="#5aa9fa"/>
+<rect x="130.55" y="92.13" width="18.21" height="13.86" fill="#171b26"/>
+<text x="139.65" y="102.74" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.5" fill="#e6e9f2" text-anchor="middle" font-weight="700" direction="rtl">‏⁦31⁩‏</text>
 <text x="152.33" y="255.84" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#a3abc0" text-anchor="middle" direction="rtl">‏أكتوبر‏</text>
-<rect x="95" y="119.45" width="21.36" height="120.29" rx="2" fill="#a3abc0"/>
-<rect x="93.02" y="103.59" width="25.31" height="13.86" fill="#171b26"/>
-<text x="105.68" y="114.19" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.5" fill="#e6e9f2" text-anchor="middle" font-weight="700" direction="rtl">‏⁦121⁩‏</text>
-<rect x="69.64" y="111.49" width="21.36" height="128.25" rx="2" fill="#5aa9fa"/>
-<rect x="67.66" y="95.63" width="25.31" height="13.86" fill="#171b26"/>
-<text x="80.32" y="106.24" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.5" fill="#e6e9f2" text-anchor="middle" font-weight="700" direction="rtl">‏⁦129⁩‏</text>
+<rect x="95" y="124.99" width="21.36" height="114.75" rx="2" fill="#a3abc0"/>
+<rect x="96.58" y="109.13" width="18.21" height="13.86" fill="#171b26"/>
+<text x="105.68" y="119.74" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.5" fill="#e6e9f2" text-anchor="middle" font-weight="700" direction="rtl">‏⁦27⁩‏</text>
+<rect x="69.64" y="116.49" width="21.36" height="123.25" rx="2" fill="#5aa9fa"/>
+<rect x="71.22" y="100.63" width="18.21" height="13.86" fill="#171b26"/>
+<text x="80.32" y="111.24" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.5" fill="#e6e9f2" text-anchor="middle" font-weight="700" direction="rtl">‏⁦29⁩‏</text>
 <text x="93" y="255.84" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#a3abc0" text-anchor="middle" direction="rtl">‏نوفمبر‏</text>
-<rect x="35.67" y="107.52" width="21.36" height="132.22" rx="2" fill="#a3abc0"/>
-<rect x="33.69" y="91.66" width="25.31" height="13.86" fill="#171b26"/>
-<text x="46.35" y="102.26" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.5" fill="#e6e9f2" text-anchor="middle" font-weight="700" direction="rtl">‏⁦133⁩‏</text>
-<rect x="10.31" y="94.59" width="21.36" height="145.15" rx="2" fill="#5aa9fa"/>
-<rect x="8.33" y="78.73" width="25.31" height="13.86" fill="#171b26"/>
-<text x="20.99" y="89.34" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.5" fill="#e6e9f2" text-anchor="middle" font-weight="700" direction="rtl">‏⁦146⁩‏</text>
+<rect x="35.67" y="112.24" width="21.36" height="127.5" rx="2" fill="#a3abc0"/>
+<rect x="37.24" y="96.38" width="18.21" height="13.86" fill="#171b26"/>
+<text x="46.35" y="106.99" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.5" fill="#e6e9f2" text-anchor="middle" font-weight="700" direction="rtl">‏⁦30⁩‏</text>
+<rect x="10.31" y="99.49" width="21.36" height="140.25" rx="2" fill="#5aa9fa"/>
+<rect x="11.88" y="83.63" width="18.21" height="13.86" fill="#171b26"/>
+<text x="20.99" y="94.24" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.5" fill="#e6e9f2" text-anchor="middle" font-weight="700" direction="rtl">‏⁦33⁩‏</text>
 <text x="33.67" y="255.84" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#a3abc0" text-anchor="middle" direction="rtl">‏ديسمبر‏</text>
 <line x1="716" y1="239.74" x2="4" y2="239.74" stroke="#76809a" stroke-width="1.2"/>
 </g>

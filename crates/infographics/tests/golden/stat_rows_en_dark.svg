@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="380" height="175.41" viewBox="0 0 380 175.41" role="img">
 <title>Waraq infographic: stat_rows</title>
-<desc>Stat Rows: 58%, of members borrow at least once a month, 6.6, books per member over the year, 73, reading-club seats still free, Sample figures, for illustration only.</desc>
+<desc>Stat Rows: 58%, of members borrow at least once a month, 6.6, books per member over the year, 73, reading-club seats still open, Sample figures, for illustration only.</desc>
 <g data-name="Row 1">
 <text x="2.11" y="37.63" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="28.9" fill="#e6e9f2" text-anchor="start" font-weight="700">58%</text>
 <text x="80.86" y="31.09" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.2" fill="#a3abc0" text-anchor="start">of members borrow at least once a month</text>
@@ -13,7 +13,7 @@
 <line x1="2.11" y1="103.74" x2="377.89" y2="103.74" stroke="#39425a" stroke-width="1"/>
 <g data-name="Row 3">
 <text x="2.11" y="139.26" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="28.9" fill="#f5b14a" text-anchor="start" font-weight="700">73</text>
-<text x="80.86" y="132.72" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.2" fill="#a3abc0" text-anchor="start">reading-club seats still free</text>
+<text x="80.86" y="132.72" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10.2" fill="#a3abc0" text-anchor="start">reading-club seats still open</text>
 </g>
 <text x="2.11" y="168.92" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#a3abc0" text-anchor="start" font-style="italic">Sample figures, for illustration only.</text>
 </svg>

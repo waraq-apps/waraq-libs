@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="250.88" viewBox="0 0 720 250.88" role="img">
 <title>Waraq infographic: gantt_range</title>
-<desc>مخطط المدد: 1 مارس، 15 مارس، 29 مارس، 12 أبريل، 26 أبريل، 10 مايو، 24 مايو، مسح الرفوف، مراجعة الفهرس، طلاء قاعات القراءة، توريد الأثاث، زيارة المورّد، تدريب الموظفين، لم يُسجَّل تاريخ الانتهاء، فحص السلامة، اليوم، تم، مخطط، يستحق قريبًا، متأخر، موعد الاستحقاق فقط، Ab، جهة خارجية، أرقام تجريبية للتوضيح فقط.</desc>
+<desc>مخطط المدد: 1 مارس، 15 مارس، 29 مارس، 12 أبريل، 26 أبريل، 10 مايو، 24 مايو، مسح الرفوف، مراجعة الفهرس، طلاء قاعات القراءة، توريد الأثاث، زيارة المورّد، تدريب الموظفين، لم يُسجَّل تاريخ الانتهاء، فحص السلامة، اليوم، تم، مخطط، يستحق قريبًا، متأخر، موعد الاستحقاق فقط، أب، جهة خارجية، أرقام تجريبية للتوضيح فقط.</desc>
 <g data-name="Grid">
 <text x="453.64" y="15.15" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="middle" direction="rtl">‏⁦1⁩ مارس‏</text>
 <line x1="453.64" y1="22" x2="453.64" y2="178" stroke="#e1e1e1" stroke-width="1"/>
@@ -47,7 +47,7 @@
 <text x="507.02" y="215.5" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#5e5e5e" text-anchor="end" direction="rtl">‏متأخر‏</text>
 <polygon points="453.93,204.5 446.43,212 453.93,219.5 461.43,212" fill="#2c2c2c"/>
 <text x="440.43" y="215.5" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#5e5e5e" text-anchor="end" direction="rtl">‏موعد الاستحقاق فقط‏</text>
-<text x="330.57" y="215.5" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#5e5e5e" text-anchor="end" direction="rtl">‏Ab‏</text>
+<text x="330.57" y="215.5" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#5e5e5e" text-anchor="end" direction="rtl">‏أب‏</text>
 <text x="309.57" y="215.5" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#5e5e5e" text-anchor="end" direction="rtl">‏جهة خارجية‏</text>
 <text x="716" y="241.09" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="end" direction="rtl">‏أرقام تجريبية للتوضيح فقط.‏</text>
 </svg>

@@ -40,7 +40,7 @@
 </g>
 <ellipse cx="553" cy="85.98" rx="3.89" ry="3.89" fill="#1473e6"/>
 <text x="544.44" y="89.13" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="end" direction="rtl">‏مشغول‏</text>
-<ellipse cx="501.17" cy="85.98" rx="3.89" ry="3.89" fill="none" stroke="#b3191f" stroke-width="1.5" stroke-dasharray="6 4.5"/>
-<text x="492.62" y="89.13" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="end" direction="rtl">‏شاغر‏</text>
+<ellipse cx="499.23" cy="85.98" rx="4.96" ry="4.96" fill="none" stroke="#b3191f" stroke-width="1.5" stroke-dasharray="6 4.5"/>
+<text x="488.73" y="89.13" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="end" direction="rtl">‏شاغر‏</text>
 <text x="556.89" y="110.63" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="end" direction="rtl">‏أرقام تجريبية للتوضيح فقط.‏</text>
 </svg>

@@ -40,7 +40,7 @@
 </g>
 <ellipse cx="7" cy="85.98" rx="3.89" ry="3.89" fill="#1473e6"/>
 <text x="15.56" y="89.13" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="start">Filled</text>
-<ellipse cx="59.97" cy="85.98" rx="3.89" ry="3.89" fill="none" stroke="#b3191f" stroke-width="1.5" stroke-dasharray="6 4.5"/>
-<text x="68.53" y="89.13" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="start">Vacant</text>
+<ellipse cx="61.92" cy="85.98" rx="4.96" ry="4.96" fill="none" stroke="#b3191f" stroke-width="1.5" stroke-dasharray="6 4.5"/>
+<text x="72.42" y="89.13" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="start">Vacant</text>
 <text x="3.11" y="110.63" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="start" font-style="italic">Sample figures, for illustration only.</text>
 </svg>

@@ -2,10 +2,10 @@
 <title>Waraq infographic: clustered_columns</title>
 <desc>أعمدة مجمّعة: زيارات المكتبة في الشهر، بالمئات، العام الماضي، هذا العام، 118، 124، يناير، 109، 115، فبراير، 131، 138، مارس، 126، 134، أبريل، 141، 150، مايو، 152، 166، يونيو، 163، 171، يوليو، 149، 158، أغسطس، 137، 144، سبتمبر، 128، 136، أكتوبر، 121، 129، نوفمبر، 133، 146، ديسمبر، أرقام تجريبية للتوضيح فقط.</desc>
 <text x="716" y="13.09" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9" fill="#a3abc0" text-anchor="end" font-weight="700" direction="rtl">‏زيارات المكتبة في الشهر، بالمئات‏</text>
-<ellipse cx="711" cy="14" rx="5" ry="5" fill="#a3abc0"/>
-<text x="700" y="17.5" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#a3abc0" text-anchor="end" direction="rtl">‏العام الماضي‏</text>
-<ellipse cx="614.62" cy="14" rx="5" ry="5" fill="#5aa9fa"/>
-<text x="603.62" y="17.5" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#a3abc0" text-anchor="end" direction="rtl">‏هذا العام‏</text>
+<ellipse cx="711" cy="33.88" rx="5" ry="5" fill="#a3abc0"/>
+<text x="700" y="37.38" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#a3abc0" text-anchor="end" direction="rtl">‏العام الماضي‏</text>
+<ellipse cx="614.62" cy="33.88" rx="5" ry="5" fill="#5aa9fa"/>
+<text x="603.62" y="37.38" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#a3abc0" text-anchor="end" direction="rtl">‏هذا العام‏</text>
 <g data-name="Columns">
 <line x1="716" y1="183.07" x2="4" y2="183.07" stroke="#39425a" stroke-width="1"/>
 <line x1="716" y1="126.41" x2="4" y2="126.41" stroke="#39425a" stroke-width="1"/>

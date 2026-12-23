@@ -20,6 +20,10 @@ egui = { version = "0.37", default-features = false }
 png = "0.17"
 egui_kittest = { version = "0.37", optional = true, features = ["wgpu"] }
 image = { version = "0.25", optional = true, default-features = false, features = ["png"] }
+# The shared icon set: the controls draw its pictures, none of their own.
+waraq-icons = { git = "https://github.com/waraq-apps/waraq-libs", tag = "v1.7.0" }
+# Rasterises the set's SVG drawings; the version the apps already use.
+resvg = { version = "=0.48.1", default-features = false }
 waraq-egui-kit = { git = "https://github.com/waraq-apps/waraq-egui-kit", rev = "fe1395d277924f547645a684bf6e339e0a69ff33" }
 
 [dev-dependencies]

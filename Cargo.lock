@@ -12635,6 +12635,11 @@ dependencies = [
 ]
 
 [[package]]
+name = "waraq-icons"
+version = "0.1.0"
+source = "git+https://github.com/waraq-apps/waraq-libs?tag=v1.7.0#96e956cadf61370853655492b873d1e21903cc33"
+
+[[package]]
 name = "waraq-idml"
 version = "0.1.0"
 dependencies = [
@@ -13665,7 +13670,9 @@ dependencies = [
  "egui_kittest",
  "image",
  "png 0.17.16",
+ "resvg 0.48.1",
  "waraq-egui-kit",
+ "waraq-icons",
 ]
 
 [[package]]

@@ -368,9 +368,21 @@ fn show_tip(call: TipCall<'_>) {
         // the control may sit in a sub-layer of it); else the control's own layer.
         let to_layer = areas::layer_to_screen(ctx, rect_layer).inverse();
         let screen = areas::layer_to_screen(ctx, rect_layer) * rect;
+        // A popup opened inside a floating window's body shows in the window tier (`Order::Middle`), so the order alone
+        // is no test: the control's own layer and the layers it is nested in count whatever their order.
+        let family: Vec<egui::LayerId> = {
+            let mut chain = vec![rect_layer];
+            while let Some(parent) = ctx.memory(|memory| memory.areas().parent_layer(*chain.last().unwrap_or(&rect_layer))) {
+                if chain.contains(&parent) {
+                    break;
+                }
+                chain.push(parent);
+            }
+            chain
+        };
         let outer = areas::interactive_layers(ctx, None)
             .into_iter()
-            .filter(|(layer, area)| layer.order == egui::Order::Foreground && area.contains_rect(screen))
+            .filter(|(layer, area)| (layer.order == egui::Order::Foreground || family.contains(layer)) && area.contains_rect(screen))
             .map(|(_, area)| area)
             .max_by(|a, b| a.area().total_cmp(&b.area()))
             .or_else(|| areas::layer_rect(ctx, rect_layer.id));

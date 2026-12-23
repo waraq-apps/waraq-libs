@@ -91,6 +91,16 @@ impl std::fmt::Display for Error {
     }
 }
 impl std::error::Error for Error {}
+impl Error {
+    /// The kind a submission failure has: a cancelled job, a job the spooler refused before taking it, or any other.
+    pub(crate) fn from_failure(failure: &Failure) -> Self {
+        match failure {
+            Failure::NotSubmitted { message, .. } if message.contains(CANCELLED_MESSAGE) => Self::Cancelled,
+            Failure::NotSubmitted { message, .. } => Self::Refused(message.clone()),
+            other => Self::Spool(other.to_string()),
+        }
+    }
+}
 
 /// A printer the system knows.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -105,6 +115,51 @@ pub struct Printer {
     pub default: bool,
     /// Whether the Windows driver reports duplex support; None when unknown (CUPS).
     pub two_sided: Option<bool>,
+}
+
+/// A paper size a printer's driver offers, as the driver names it, with its sides in points.
+#[derive(Clone, Debug, PartialEq)]
+pub struct PrinterPaper {
+    /// The driver's display name, else the standard name of the size, else its size in points.
+    pub name: String,
+    /// The width the driver lists, in points.
+    pub width: f64,
+    /// The height the driver lists, in points.
+    pub height: f64,
+}
+
+/// One paper offered by a Windows queue, with an identity when the driver has a distinct named option.
+#[derive(Clone, Debug, PartialEq)]
+pub struct WindowsPaperChoice {
+    /// The paper's name and size as the driver lists them.
+    pub paper: PrinterPaper,
+    /// An unnamed or ambiguous driver option can only be used by physical size.
+    pub form: Option<WindowsPaperForm>,
+}
+
+/// A named `PageMediaSize` option from one Windows queue's PrintCapabilities.
+/// Use it only with that queue. Refresh the catalog after a driver or form change.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct WindowsPaperForm {
+    printer: String,
+    namespace: String,
+    name: String,
+    #[cfg(windows)]
+    display_name: Option<String>,
+    #[cfg(windows)]
+    size: (u32, u32),
+}
+
+impl WindowsPaperForm {
+    /// An opaque key for distinguishing options within the selected queue.
+    pub fn id(&self) -> String {
+        format!("{}:{}{}", self.namespace.len(), self.namespace, self.name)
+    }
+
+    /// The queue that offered this form.
+    pub fn printer(&self) -> &str {
+        &self.printer
+    }
 }
 
 /// Whether a printer can take a job now, as the spooler reports it. A job sent to a printer that is not `Ready` is
@@ -1122,7 +1177,7 @@ impl Cancel {
 
     #[cfg(any(test, windows))]
     pub(crate) fn check_cancelled(&self) -> Result<(), Error> {
-        if self.0.load(std::sync::atomic::Ordering::Acquire) == CANCELLED { Err(Error::Spool(CANCELLED_MESSAGE.into())) } else { Ok(()) }
+        if self.0.load(std::sync::atomic::Ordering::Acquire) == CANCELLED { Err(Error::Cancelled) } else { Ok(()) }
     }
 
     /// The last point before anything reaches the spooler: the job is being sent from here on,
@@ -1163,7 +1218,7 @@ pub fn submit_to_windows_form_cancellable(
     #[cfg(windows)]
     return windows::submit_with_progress(pdf, job, Some(form), progress, cancel)
         .map(|receipt| receipt.message)
-        .map_err(|error| Error::Spool(error.to_string()));
+        .map_err(|error| Error::from_failure(&error));
     #[cfg(not(windows))]
     {
         let _ = (pdf, job, form, progress, cancel);
@@ -1191,7 +1246,7 @@ pub fn submit_with_progress(pdf: &[u8], job: &Job, progress: &mut dyn FnMut(usiz
 /// PrintTicket provider, on macOS and Linux before `lp` starts. A cancelled job returns an error
 /// and nothing is sent.
 pub fn submit_cancellable(pdf: &[u8], job: &Job, progress: &mut dyn FnMut(usize, usize), cancel: &Cancel) -> Result<String, Error> {
-    submit_cancellable_with_receipt(pdf, job, progress, cancel).map(|receipt| receipt.message).map_err(|error| Error::Spool(error.to_string()))
+    submit_cancellable_with_receipt(pdf, job, progress, cancel).map(|receipt| receipt.message).map_err(|error| Error::from_failure(&error))
 }
 
 // Log where the application receives the terminal result. The isolated Windows helper runs
@@ -1231,7 +1286,7 @@ pub(crate) fn send_to_spooler(pdf: &[u8], job: &Job, progress: &mut dyn FnMut(us
 /// reads it.
 #[cfg(test)]
 pub(crate) fn submit_via(lp: std::process::Command, pdf: &[u8], job: &Job, cancel: &Cancel) -> Result<String, Error> {
-    submit_via_with_receipt(lp, pdf, job, cancel).map(|receipt| receipt.message).map_err(|error| Error::Spool(error.to_string()))
+    submit_via_with_receipt(lp, pdf, job, cancel).map(|receipt| receipt.message).map_err(|error| Error::from_failure(&error))
 }
 
 #[cfg(any(test, all(unix, not(target_arch = "wasm32"))))]
@@ -1275,10 +1330,11 @@ pub(crate) fn submit_via_with_receipt(mut lp: std::process::Command, pdf: &[u8],
     let mut receipt = Receipt::cups(job_message(&out.stdout));
     let confirmed = receipt.job_id.is_some().then_some(receipt.clone());
     if !out.status.success() {
-        // `lp` may refuse before reading the job (an unknown printer); its message says why,
-        // and the broken pipe that leaves behind does not.
-        let err = String::from_utf8_lossy(&out.stderr).trim().to_string();
-        return Err(Error::Refused(if err.is_empty() { "the print job was refused".into() } else { err }));
+        // A nonzero process exit alone cannot show where the print request failed. A request id
+        // printed before it failed is still evidence that the queue received the job.
+        let error = String::from_utf8_lossy(&out.stderr);
+        let message = if error.trim().is_empty() { "the print command failed".to_owned() } else { error.trim().to_owned() };
+        return Err(Failure::OutcomeUnknown { message, status, receipt: confirmed });
     }
     match fed {
         Ok(Ok(())) => {

@@ -214,7 +214,10 @@ fn driver_offers(device: &PrinterDevice) -> ticket::Offered {
 /// for a queue that has gone must not come out of a different printer.
 fn select_device(devices: Vec<PrinterDevice>, requested: Option<&str>, default: Option<&str>) -> Result<PrinterDevice, Error> {
     let name = requested.or(default).ok_or(Error::NoPrinter)?;
-    devices.into_iter().find(|p| p.name() == name).ok_or_else(|| Error::PrinterNotFound(name.to_string()))
+    devices
+        .into_iter()
+        .find(|p| p.name() == name)
+        .ok_or_else(|| Error::PrinterNotFound(name.to_string()))
 }
 
 /// At most one bounded set of media and margin queries per catalog, as in CadWaraq #2171.

@@ -4,6 +4,7 @@
 use super::*;
 use crate as spool;
 use crate::cups::{self as ipp, Server};
+use crate::submission::{Failure, JobId, NativeStatus, Receipt};
 use std::cell::{Cell, RefCell};
 use std::collections::VecDeque;
 use std::io::{Read, Write};

@@ -655,6 +655,21 @@ fn each_scaling_reaches_cups_as_exactly_these_options() {
     }
 }
 
+/// A saved printer preset can contain old scaling options. They must not override the job
+/// after its explicit IPP option has been added; CUPS compares these names case-insensitively.
+#[trial]
+fn saved_driver_options_cannot_override_job_scaling() {
+    for scaling in [Scaling::Exact, Scaling::ShrinkToFit] {
+        let options = vec![("Print-Scaling".into(), "auto".into()), ("FIT-TO-PAGE".into(), "true".into()), ("MediaType".into(), "Glossy".into())];
+        let args = lp_args(&Job { scaling, options, ..Job::default() });
+        let scaling_options: Vec<_> = args.iter().filter(|a| a.to_ascii_lowercase().starts_with("print-scaling=")).collect();
+        let wanted = if matches!(scaling, Scaling::Exact) { "print-scaling=none" } else { "print-scaling=auto-fit" };
+        assert_eq!(scaling_options, [wanted]);
+        assert!(!args.iter().any(|a| a.eq_ignore_ascii_case("fit-to-page=true")));
+        assert!(args.iter().any(|a| a == "MediaType=Glossy"));
+    }
+}
+
 #[trial]
 fn windows_status_bits_become_a_printer_status() {
     use crate::{PrinterStatus, status_from_windows};

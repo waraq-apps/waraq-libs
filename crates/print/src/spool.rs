@@ -315,7 +315,7 @@ impl SpoolBackend for SystemBackend {
         }
         #[cfg(not(target_arch = "wasm32"))]
         self.prepare_with_receipt(pdf, job)
-            .map(|result| result.map(|receipt| receipt.message).map_err(|error| crate::Error::Spool(error.to_string())))
+            .map(|result| result.map(|receipt| receipt.message).map_err(|error| crate::Error::from_failure(&error)))
     }
 
     fn prepare_with_receipt(&self, pdf: Vec<u8>, job: Job) -> Pending<Outcome> {

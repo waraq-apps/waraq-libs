@@ -17,7 +17,7 @@ use std::cell::Cell;
 
 use crate::ui::length::{DocUnit, length_field, shown};
 use egui::{Rect, Response, Ui, Vec2, pos2, vec2};
-use waraq_behavior::{Axis, EditEvent, Metrics, Mixed, NumberCodec, SelectionChange, keyed};
+use waraq_behavior::{Axis, EditEvent, IconId, Metrics, Mixed, NumberCodec, SelectionChange, keyed};
 use waraq_theme::variant::Tone;
 use waraq_ui::buttons::{Button, IconButton};
 use waraq_ui::choice::{Checkbox, Radio, RadioGroup};

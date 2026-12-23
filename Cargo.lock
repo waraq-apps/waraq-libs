@@ -11455,7 +11455,9 @@ dependencies = [
  "serde",
  "serde_json",
  "waraq-png",
+ "waraq-pptx",
  "waraq-svg",
+ "waraq-zip",
 ]
 
 [[package]]

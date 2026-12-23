@@ -29,4 +29,7 @@ egui = { workspace = true, optional = true }
 waraq-svg = { workspace = true, features = ["tree-render"] }
 # The pictures of the golden tests are written as PNG for the contact sheet.
 waraq-png = { workspace = true }
+# The Slides proofs (tests/slides_proof.rs): the exporter's group inside a .pptx, read back.
+waraq-pptx = { workspace = true }
+waraq-zip = { workspace = true }
 roxmltree = "0.21.2"

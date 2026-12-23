@@ -1,0 +1,108 @@
+name: Infographics in slides (proofs)
+
+# The proofs of the Slides plan: the exporter's group inside a .pptx.
+#   P0  the Open XML SDK validator accepts the decks (schema),
+#   P1  waraq-pptx reads the group back with the same shapes, boxes and words,
+#   P2  LibreOffice draws the decks (a second renderer, not PowerPoint).
+# Real PowerPoint is not on a hosted runner: see the plan for what stays unproven.
+# Nothing here opens a window on anyone's PC; every picture is made on the runner.
+on:
+  push:
+    branches: ["infographics-slides-proofs"]
+    paths:
+      - "crates/infographics/**"
+      - ".github/workflows/infographics-slides-proofs.yml"
+      - "Cargo.lock"
+  workflow_dispatch:
+
+concurrency:
+  group: infographics-slides-proofs-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+
+jobs:
+  decks:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    env:
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      CARGO_INCREMENTAL: "0"
+    steps:
+      - run: |
+          git config --global core.longpaths true
+          git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: waraq-libs
+          cache-on-failure: true
+      - name: P1, write the decks and read the group back
+        shell: bash
+        env:
+          WARAQ_PROOF_DIR: ${{ github.workspace }}/target/proofs
+        run: cargo test -p waraq-infographics --all-features --locked --test slides_proof -- --nocapture
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: proof-decks
+          path: target/proofs
+          if-no-files-found: warn
+
+  schema:
+    needs: decks
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: proof-decks
+          path: proofs
+      - name: P0, Open XML SDK validator
+        shell: bash
+        run: |
+          dotnet run --project crates/infographics/tools/validate_pptx -c Release -- proofs/proof_exporter.pptx proofs/proof_resaved.pptx | tee validator.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: proof-schema
+          path: validator.txt
+
+  libreoffice:
+    needs: decks
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: proof-decks
+          path: proofs
+      - name: Install LibreOffice and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libreoffice-impress poppler-utils fonts-noto-core fonts-noto-ui-core fonts-dejavu-core
+      - name: P2, draw the decks
+        shell: bash
+        run: |
+          mkdir -p renders
+          cd proofs
+          for f in proof_exporter proof_resaved; do
+            soffice --headless --convert-to pdf --outdir ../renders "$f.pptx"
+          done
+          cd ../renders
+          for f in proof_exporter proof_resaved; do
+            pdfinfo "$f.pdf" | grep -E "Pages|Page size" | tee "$f.info.txt"
+            pdftotext -layout "$f.pdf" "$f.txt"
+            pdftoppm -r 40 -png "$f.pdf" "$f"
+          done
+          # Arabic words of the Arabic slides must be in the text layer.
+          for w in "الربع" "فعاليات" "الإعارات"; do
+            printf '%s: ' "$w"; grep -c "$w" proof_exporter.txt || true
+          done | tee arabic_text_layer.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: proof-renders
+          path: renders

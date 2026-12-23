@@ -44,9 +44,20 @@ jobs:
       - run: cargo check --workspace --all-targets --locked
       - name: Tests of the shared app crates
         shell: bash
+        env:
+          # The icons' contact sheet (crates/icons/tests/contact_sheet.rs) is written here and uploaded below.
+          WARAQ_SHEET_DIR: ${{ github.workspace }}/icon-sheets
         run: |
           args=""
           for c in i18n ui update automation control dialogs nightly fonts-build svg print cms icons; do
             [ -d "crates/$c" ] && args="$args -p waraq-$c"
           done
           cargo test --locked --no-fail-fast $args
+      - name: Icon contact sheet
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: icon-contact-sheet
+          path: icon-sheets
+          if-no-files-found: ignore
+          retention-days: 7

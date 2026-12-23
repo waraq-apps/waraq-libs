@@ -24,6 +24,7 @@ waraq-jsonc = { path = "crates/jsonc" }
 waraq-palette = { path = "crates/palette" }
 waraq-icons = { path = "crates/icons" }
 waraq-infographics = { path = "crates/infographics" }
+waraq-infographics-pptx = { path = "crates/infographics-pptx" }
 waraq-score = { path = "crates/score" }
 waraq-sqlite = { path = "crates/sqlite" }
 waraq-shx = { path = "crates/shx" }

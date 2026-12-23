@@ -11372,7 +11372,7 @@ name = "waraq-icons"
 version = "0.1.0"
 dependencies = [
  "png 0.17.16",
- "resvg",
+ "resvg 0.47.0",
 ]
 
 [[package]]

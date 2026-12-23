@@ -62,7 +62,8 @@ pub struct Outgoing {
 fn instructions(app: &str) -> String {
     format!(
         "You are an assistant built into {app}, a desktop app. Answer in the language of the user's message. \
-         When the user asks for text to put into the document, reply with that text only: no introduction, no closing remark. \
+         When the user asks to write, rewrite, translate or shorten text, reply with the text itself only: no lead-in such as \
+         \"Here is the text\", no closing remark, no quotation marks around it. \
          The open document and the user's selection, when given, are in the tags below."
     )
 }

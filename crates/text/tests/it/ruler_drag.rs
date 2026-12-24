@@ -178,3 +178,41 @@ fn a_hosted_text_box_ruler_drags_its_first_line_marker() {
     }
     assert!(failures.is_empty(), "{} wrong:\n{}", failures.len(), failures.join("\n"));
 }
+
+/// A ruler at the top of its clip, as a slide editor shows it: the clip cuts off what the press areas reach above the
+/// strip. Each indent marker, pressed at the centre of its named rect, moves as itself.
+#[trial]
+fn each_indent_marker_moves_as_itself_when_the_ruler_is_at_the_top_of_its_clip() {
+    let mut failures = Vec::new();
+    // The name pressed, then the left and first-line indents a 36 pt drag leaves.
+    let wanted = [("First Line Indent", 0.0_f32, 36.0_f32), ("Hanging Indent", 36.0, -36.0), ("Left Indent", 36.0, 0.0)];
+    for scale in [1.0, 1.25, 1.5] {
+        for (name, left, first) in wanted {
+            let model = Rc::new(RefCell::new(RulerValues::default()));
+            let shown = model.clone();
+            let mut fixture = Fixture::new(move |ui| {
+                let full = ui.available_rect_before_wrap();
+                let strip = egui::Rect::from_min_size(pos2(full.min.x + 18.0, full.min.y + 40.0), Vec2::new(600.0, 18.0));
+                ui.set_clip_rect(egui::Rect::from_min_max(pos2(full.min.x, strip.min.y), full.max));
+                let values = shown.borrow().clone();
+                let out = TextRuler::new("Ruler", Bind::given(values), WIDTH)
+                    .model(ParagraphModel::TextBox)
+                    .origin(full.min.x + 120.0)
+                    .show_at(ui, strip);
+                for event in &out.edit.events {
+                    if let EditEvent::Commit { after, .. } | EditEvent::Set { after, .. } = event {
+                        *shown.borrow_mut() = after.clone();
+                    }
+                }
+            });
+            fixture.pixels_per_point(scale).idle(6);
+            let marker = fixture.by_label(name).expect("the marker is a part").rect;
+            fixture.drag_at(marker.center(), Vec2::new(36.0, 0.0)).idle(4);
+            let after = model.borrow().clone();
+            if (after.left_indent - left).abs() > 7.0 || (after.first_line_indent - first).abs() > 7.0 {
+                failures.push(format!("{scale}x {name} at {marker:?}: left {} first {}", after.left_indent, after.first_line_indent));
+            }
+        }
+    }
+    assert!(failures.is_empty(), "{} wrong:\n{}", failures.len(), failures.join("\n"));
+}

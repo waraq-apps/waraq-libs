@@ -12111,6 +12111,28 @@ dependencies = [
 ]
 
 [[package]]
+name = "waraq-infographics"
+version = "0.1.0"
+dependencies = [
+ "egui",
+ "roxmltree 0.21.2",
+ "serde",
+ "serde_json",
+ "waraq-png",
+ "waraq-svg",
+]
+
+[[package]]
+name = "waraq-infographics-pptx"
+version = "0.1.0"
+dependencies = [
+ "serde_json",
+ "waraq-infographics",
+ "waraq-pptx",
+ "waraq-zip",
+]
+
+[[package]]
 name = "waraq-ipc"
 version = "0.1.0"
 dependencies = [

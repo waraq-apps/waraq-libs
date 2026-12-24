@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="483.88" viewBox="0 0 720 483.88" role="img">
+<title>Waraq infographic: priority_matrix</title>
+<desc>Priority Matrix: Benefit to visitors, QUICK WINS, PLAN, LOW PRIORITY, SKIP, high, low, low, high, Cost to fix, 1, 2, 3, 4, 5, 6, 7, 8, 1, Wider returns slot, Quick wins, 2, New study desks, Plan, 3, Brighter signs, Low priority, 4, Café corner, Skip, 5, Longer opening hours, Plan, 6, Faster internet, Quick wins, 7, Repaint the lobby, Skip, 8, Large-print shelf, Quick wins, Sample figures, for illustration only.</desc>
+<text x="4" y="14.1" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#2c2c2c" text-anchor="start" font-weight="700">Benefit to visitors</text>
+<g data-name="Plot">
+<rect x="38" y="25.2" width="398.72" height="398.72" fill="#ffffff" stroke="#e1e1e1" stroke-width="1"/>
+<line x1="237.36" y1="25.2" x2="237.36" y2="423.92" stroke="#8f8f8f" stroke-width="1"/>
+<line x1="38" y1="224.56" x2="436.72" y2="224.56" stroke="#8f8f8f" stroke-width="1"/>
+<text x="44" y="39.29" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="start" font-weight="700">QUICK WINS</text>
+<text x="430.72" y="39.29" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="end" font-weight="700">PLAN</text>
+<text x="44" y="416.13" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="start" font-weight="700">LOW PRIORITY</text>
+<text x="430.72" y="416.13" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="end" font-weight="700">SKIP</text>
+<text x="4" y="34.29" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="start">high</text>
+<text x="4" y="421.13" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="start">low</text>
+<text x="38" y="437.01" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="start">low</text>
+<text x="436.72" y="437.01" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="end">high</text>
+<text x="237.36" y="451.9" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#2c2c2c" text-anchor="middle" font-weight="700">Cost to fix</text>
+</g>
+<g data-name="Points">
+<ellipse cx="73.88" cy="92.98" rx="11" ry="11" fill="#1b7f4a" stroke="#ffffff" stroke-width="1.5"/>
+<text x="73.88" y="96.48" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#ffffff" text-anchor="middle" font-weight="700">1</text>
+<ellipse cx="309.13" cy="108.93" rx="11" ry="11" fill="#1473e6" stroke="#ffffff" stroke-width="1.5"/>
+<text x="309.13" y="112.43" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#ffffff" text-anchor="middle" font-weight="700">2</text>
+<ellipse cx="93.82" cy="272.41" rx="11" ry="11" fill="#4fb3e8" stroke="#ffffff" stroke-width="1.5"/>
+<text x="93.82" y="275.91" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#0f1219" text-anchor="middle" font-weight="700">3</text>
+<ellipse cx="352.99" cy="308.29" rx="11" ry="11" fill="#57606a" stroke="#ffffff" stroke-width="1.5"/>
+<text x="352.99" y="311.79" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#ffffff" text-anchor="middle" font-weight="700">4</text>
+<ellipse cx="289.19" cy="164.75" rx="11" ry="11" fill="#1473e6" stroke="#ffffff" stroke-width="1.5"/>
+<text x="289.19" y="168.25" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#ffffff" text-anchor="middle" font-weight="700">5</text>
+<ellipse cx="185.53" cy="128.87" rx="11" ry="11" fill="#1b7f4a" stroke="#ffffff" stroke-width="1.5"/>
+<text x="185.53" y="132.37" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#ffffff" text-anchor="middle" font-weight="700">6</text>
+<ellipse cx="245.33" cy="392.02" rx="11" ry="11" fill="#57606a" stroke="#ffffff" stroke-width="1.5"/>
+<text x="245.33" y="395.52" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#ffffff" text-anchor="middle" font-weight="700">7</text>
+<ellipse cx="169.58" cy="192.66" rx="11" ry="11" fill="#1b7f4a" stroke="#ffffff" stroke-width="1.5"/>
+<text x="169.58" y="196.16" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#ffffff" text-anchor="middle" font-weight="700">8</text>
+</g>
+<g data-name="Legend">
+<ellipse cx="471.72" cy="35.2" rx="9" ry="9" fill="#1b7f4a"/>
+<text x="471.72" y="38.35" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#ffffff" text-anchor="middle" font-weight="700">1</text>
+<text x="489.72" y="36.31" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#2c2c2c" text-anchor="start">Wider returns slot</text>
+<text x="489.72" y="48.81" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="start">Quick wins</text>
+<ellipse cx="471.72" cy="69.6" rx="9" ry="9" fill="#1473e6"/>
+<text x="471.72" y="72.75" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#ffffff" text-anchor="middle" font-weight="700">2</text>
+<text x="489.72" y="70.71" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#2c2c2c" text-anchor="start">New study desks</text>
+<text x="489.72" y="83.21" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="start">Plan</text>
+<ellipse cx="471.72" cy="104" rx="9" ry="9" fill="#4fb3e8"/>
+<text x="471.72" y="107.15" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#0f1219" text-anchor="middle" font-weight="700">3</text>
+<text x="489.72" y="105.11" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#2c2c2c" text-anchor="start">Brighter signs</text>
+<text x="489.72" y="117.61" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="start">Low priority</text>
+<ellipse cx="471.72" cy="138.4" rx="9" ry="9" fill="#57606a"/>
+<text x="471.72" y="141.55" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#ffffff" text-anchor="middle" font-weight="700">4</text>
+<text x="489.72" y="139.51" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#2c2c2c" text-anchor="start">Café corner</text>
+<text x="489.72" y="152.01" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="start">Skip</text>
+<ellipse cx="471.72" cy="172.8" rx="9" ry="9" fill="#1473e6"/>
+<text x="471.72" y="175.95" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#ffffff" text-anchor="middle" font-weight="700">5</text>
+<text x="489.72" y="173.91" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#2c2c2c" text-anchor="start">Longer opening hours</text>
+<text x="489.72" y="186.41" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="start">Plan</text>
+<ellipse cx="471.72" cy="207.2" rx="9" ry="9" fill="#1b7f4a"/>
+<text x="471.72" y="210.35" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#ffffff" text-anchor="middle" font-weight="700">6</text>
+<text x="489.72" y="208.31" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#2c2c2c" text-anchor="start">Faster internet</text>
+<text x="489.72" y="220.81" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="start">Quick wins</text>
+<ellipse cx="471.72" cy="241.6" rx="9" ry="9" fill="#57606a"/>
+<text x="471.72" y="244.75" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#ffffff" text-anchor="middle" font-weight="700">7</text>
+<text x="489.72" y="242.71" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#2c2c2c" text-anchor="start">Repaint the lobby</text>
+<text x="489.72" y="255.21" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="start">Skip</text>
+<ellipse cx="471.72" cy="276" rx="9" ry="9" fill="#1b7f4a"/>
+<text x="471.72" y="279.15" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#ffffff" text-anchor="middle" font-weight="700">8</text>
+<text x="489.72" y="277.11" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#2c2c2c" text-anchor="start">Large-print shelf</text>
+<text x="489.72" y="289.61" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="start">Quick wins</text>
+</g>
+<text x="4" y="474.09" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="start" font-style="italic">Sample figures, for illustration only.</text>
+</svg>

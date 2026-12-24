@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="277.41" viewBox="0 0 720 277.41" role="img">
+<title>Waraq infographic: treemap</title>
+<desc>خريطة شجرية: الإعارات حسب الفرع، المركزي، 51.3 ألف، مفتوح 7 أيام، الضفة، 33.9 ألف، مفتوح 7 أيام، التلة، 27.4 ألف، مفتوح 6 أيام، الشرقي، 19.6 ألف، مفتوح 6 أيام، البستان، 14.2 ألف، مفتوح 5 أيام، الشمالي، 11.7 ألف، الميناء، 8.3 ألف، مفتوح 5 أيام، الغربي، 6.1 ألف، 1، 2، 29%، المركزي، مفتوح 7 أيام، 19%، الضفة، مفتوح 7 أيام، 15%، التلة، مفتوح 6 أيام، 11%، الشرقي، مفتوح 6 أيام، 1، البحيرة · 4.4 ألف، 2، الطاحونة · 2.9 ألف، أرقام تجريبية للتوضيح فقط.</desc>
+<text x="716" y="13.09" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="end" font-weight="700" direction="rtl">‏الإعارات حسب الفرع‏</text>
+<g data-name="Treemap">
+<g data-name="Box 1">
+<rect x="591.05" y="24.88" width="123.95" height="196.65" fill="#1473e6"/>
+<text x="711" y="40.99" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11" fill="#ffffff" text-anchor="end" font-weight="700" direction="rtl">‏المركزي‏</text>
+<text x="711" y="54.5" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#ffffff" text-anchor="end" direction="rtl">‏⁦51.3⁩ ألف‏</text>
+<text x="711" y="66.69" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9" fill="#ffffff" text-anchor="end" direction="rtl">‏مفتوح ⁦7⁩ أيام‏</text>
+</g>
+<g data-name="Box 2">
+<rect x="440.55" y="24.88" width="148.5" height="107.86" fill="#3084e9"/>
+<text x="585.05" y="40.99" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11" fill="#0f1219" text-anchor="end" font-weight="700" direction="rtl">‏الضفة‏</text>
+<text x="585.05" y="54.5" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#0f1219" text-anchor="end" direction="rtl">‏⁦33.9⁩ ألف‏</text>
+<text x="585.05" y="66.69" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9" fill="#0f1219" text-anchor="end" direction="rtl">‏مفتوح ⁦7⁩ أيام‏</text>
+</g>
+<g data-name="Box 3">
+<rect x="440.55" y="134.74" width="148.5" height="86.79" fill="#4c95ec"/>
+<text x="585.05" y="150.85" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11" fill="#0f1219" text-anchor="end" font-weight="700" direction="rtl">‏التلة‏</text>
+<text x="585.05" y="164.36" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#182639" text-anchor="end" direction="rtl">‏⁦27.4⁩ ألف‏</text>
+<text x="585.05" y="176.55" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9" fill="#182639" text-anchor="end" direction="rtl">‏مفتوح ⁦6⁩ أيام‏</text>
+</g>
+<g data-name="Box 4">
+<rect x="344.87" y="24.88" width="93.67" height="97.92" fill="#69a5ef"/>
+<text x="434.55" y="40.99" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11" fill="#0f1219" text-anchor="end" font-weight="700" direction="rtl">‏الشرقي‏</text>
+<text x="434.55" y="54.5" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#1d2839" text-anchor="end" direction="rtl">‏⁦19.6⁩ ألف‏</text>
+<text x="434.55" y="66.69" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9" fill="#1d2839" text-anchor="end" direction="rtl">‏مفتوح ⁦6⁩ أيام‏</text>
+</g>
+<g data-name="Box 5">
+<rect x="275.56" y="24.88" width="67.31" height="97.92" fill="#85b6f2"/>
+<text x="338.87" y="40.99" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11" fill="#0f1219" text-anchor="end" font-weight="700" direction="rtl">‏البستان‏</text>
+<text x="338.87" y="54.5" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#212b3a" text-anchor="end" direction="rtl">‏⁦14.2⁩ ألف‏</text>
+<text x="338.87" y="66.69" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9" fill="#212b3a" text-anchor="end" direction="rtl">‏مفتوح ⁦5⁩ أيام‏</text>
+</g>
+<g data-name="Box 6">
+<rect x="382.75" y="124.8" width="55.8" height="96.73" fill="#a1c7f5"/>
+<text x="434.55" y="140.91" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11" fill="#0f1219" text-anchor="end" font-weight="700" direction="rtl">‏الشمالي‏</text>
+<text x="434.55" y="154.42" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#252d3a" text-anchor="end" direction="rtl">‏⁦11.7⁩ ألف‏</text>
+</g>
+<g data-name="Box 7">
+<rect x="311.62" y="124.8" width="69.13" height="54.91" fill="#a1c7f5"/>
+<text x="376.75" y="140.91" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11" fill="#0f1219" text-anchor="end" font-weight="700" direction="rtl">‏الميناء‏</text>
+<text x="376.75" y="154.42" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#252d3a" text-anchor="end" direction="rtl">‏⁦8.3⁩ ألف‏</text>
+<text x="376.75" y="166.61" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9" fill="#252d3a" text-anchor="end" direction="rtl">‏مفتوح ⁦5⁩ أيام‏</text>
+</g>
+<g data-name="Box 8">
+<rect x="311.62" y="181.7" width="69.13" height="39.82" fill="#a1c7f5"/>
+<text x="376.75" y="197.81" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11" fill="#0f1219" text-anchor="end" font-weight="700" direction="rtl">‏الغربي‏</text>
+<text x="376.75" y="211.32" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#252d3a" text-anchor="end" direction="rtl">‏⁦6.1⁩ ألف‏</text>
+</g>
+<g data-name="Box 9">
+<rect x="275.56" y="124.8" width="34.06" height="57.51" fill="#a1c7f5"/>
+<text x="292.59" y="156.7" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#0f1219" text-anchor="middle" font-weight="700" direction="rtl">‏⁦1⁩‏</text>
+</g>
+<g data-name="Box 10">
+<rect x="275.56" y="184.31" width="34.06" height="37.22" fill="#a1c7f5"/>
+<text x="292.59" y="206.07" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#0f1219" text-anchor="middle" font-weight="700" direction="rtl">‏⁦2⁩‏</text>
+</g>
+</g>
+<g data-name="Ranked">
+<text x="250.56" y="56.41" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="22" fill="#1473e6" text-anchor="end" font-weight="700" direction="rtl">‏⁦29%⁩‏</text>
+<text x="186.56" y="46.62" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11" fill="#2c2c2c" text-anchor="end" font-weight="700" direction="rtl">‏المركزي‏</text>
+<text x="186.56" y="59.12" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="end" direction="rtl">‏مفتوح ⁦7⁩ أيام‏</text>
+<text x="250.56" y="106.07" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="22" fill="#1473e6" text-anchor="end" font-weight="700" direction="rtl">‏⁦19%⁩‏</text>
+<text x="186.56" y="96.28" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11" fill="#2c2c2c" text-anchor="end" font-weight="700" direction="rtl">‏الضفة‏</text>
+<text x="186.56" y="108.78" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="end" direction="rtl">‏مفتوح ⁦7⁩ أيام‏</text>
+<text x="250.56" y="155.74" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="22" fill="#1473e6" text-anchor="end" font-weight="700" direction="rtl">‏⁦15%⁩‏</text>
+<text x="186.56" y="145.94" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11" fill="#2c2c2c" text-anchor="end" font-weight="700" direction="rtl">‏التلة‏</text>
+<text x="186.56" y="158.44" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="end" direction="rtl">‏مفتوح ⁦6⁩ أيام‏</text>
+<text x="250.56" y="205.4" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="22" fill="#1473e6" text-anchor="end" font-weight="700" direction="rtl">‏⁦11%⁩‏</text>
+<text x="186.56" y="195.61" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11" fill="#2c2c2c" text-anchor="end" font-weight="700" direction="rtl">‏الشرقي‏</text>
+<text x="186.56" y="208.11" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="end" direction="rtl">‏مفتوح ⁦6⁩ أيام‏</text>
+</g>
+<g data-name="Key">
+<text x="716" y="243.03" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#5e5e5e" text-anchor="end" font-weight="700" direction="rtl">‏⁦1⁩‏</text>
+<text x="694" y="243.03" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#2c2c2c" text-anchor="end" direction="rtl">‏البحيرة · ⁦4.4⁩ ألف‏</text>
+<text x="360" y="243.03" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#5e5e5e" text-anchor="end" font-weight="700" direction="rtl">‏⁦2⁩‏</text>
+<text x="338" y="243.03" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#2c2c2c" text-anchor="end" direction="rtl">‏الطاحونة · ⁦2.9⁩ ألف‏</text>
+</g>
+<text x="716" y="267.62" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="end" direction="rtl">‏أرقام تجريبية للتوضيح فقط.‏</text>
+</svg>

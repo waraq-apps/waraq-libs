@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="191.12" viewBox="0 0 720 191.12" role="img">
+<title>Waraq infographic: scenario_cards</title>
+<desc>Scenario Cards: Keep current hours, Open 6 days, closing at 5 pm, 3480, visits a month, 214, new members a month, Open on Sundays, Open 7 days, same hours, 3860, visits a month, 223, new members a month, Late close on Thursdays, Open until 8 pm once a week, 3710, visits a month, 220, new members a month, Sample figures, for illustration only.</desc>
+<g data-name="Card 1">
+<rect x="4" y="4" width="228" height="158.24" rx="8" fill="#ffffff" stroke="#e1e1e1" stroke-width="1"/>
+<rect x="4" y="4" width="228" height="4" fill="#57606a"/>
+<text x="18" y="35.13" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="13" fill="#2c2c2c" text-anchor="start" font-weight="700">Keep current hours</text>
+<text x="18" y="50.25" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="start">Open 6 days, closing at 5 pm</text>
+<text x="18" y="93.34" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="30" fill="#57606a" text-anchor="start" font-weight="700">3480</text>
+<text x="104.32" y="86.34" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#5e5e5e" text-anchor="start">visits a month</text>
+<text x="18" y="138.94" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="30" fill="#2c2c2c" text-anchor="start" font-weight="700">214</text>
+<text x="85.24" y="131.94" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#5e5e5e" text-anchor="start">new members a month</text>
+</g>
+<g data-name="Card 2">
+<rect x="246" y="4" width="228" height="158.24" rx="8" fill="#ffffff" stroke="#e1e1e1" stroke-width="1"/>
+<rect x="246" y="4" width="228" height="4" fill="#1473e6"/>
+<text x="260" y="35.13" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="13" fill="#2c2c2c" text-anchor="start" font-weight="700">Open on Sundays</text>
+<text x="260" y="50.25" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="start">Open 7 days, same hours</text>
+<text x="260" y="93.34" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="30" fill="#1473e6" text-anchor="start" font-weight="700">3860</text>
+<text x="346.32" y="86.34" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#5e5e5e" text-anchor="start">visits a month</text>
+<text x="260" y="138.94" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="30" fill="#2c2c2c" text-anchor="start" font-weight="700">223</text>
+<text x="327.24" y="131.94" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#5e5e5e" text-anchor="start">new members a month</text>
+</g>
+<g data-name="Card 3">
+<rect x="488" y="4" width="228" height="158.24" rx="8" fill="#ffffff" stroke="#e1e1e1" stroke-width="1"/>
+<rect x="488" y="4" width="228" height="4" fill="#1b7f4a"/>
+<text x="502" y="35.13" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="13" fill="#2c2c2c" text-anchor="start" font-weight="700">Late close on Thursdays</text>
+<text x="502" y="50.25" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="start">Open until 8 pm once a week</text>
+<text x="502" y="93.34" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="30" fill="#1b7f4a" text-anchor="start" font-weight="700">3710</text>
+<text x="588.32" y="86.34" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#5e5e5e" text-anchor="start">visits a month</text>
+<text x="502" y="138.94" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="30" fill="#2c2c2c" text-anchor="start" font-weight="700">220</text>
+<text x="569.24" y="131.94" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#5e5e5e" text-anchor="start">new members a month</text>
+</g>
+<text x="4" y="181.33" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="start" font-style="italic">Sample figures, for illustration only.</text>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="116.88" viewBox="0 0 720 116.88" role="img">
+<title>Waraq infographic: process_cards</title>
+<desc>بطاقات العملية: 3480، الزيارات، هذا الشهر، 214، أعضاء جدد، انضموا عند المكتب، 37، فعاليات محجوزة، من الأعضاء، أرقام تجريبية للتوضيح فقط.</desc>
+<g data-name="Card 1">
+<rect x="502.67" y="4" width="213.33" height="84" rx="8" fill="#5aa9fa"/>
+<text x="702" y="50.32" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="32" fill="#0f1219" text-anchor="end" font-weight="700" direction="rtl">‏⁦3480⁩‏</text>
+<text x="608.59" y="31.13" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="13" fill="#0f1219" text-anchor="end" font-weight="700" direction="rtl">‏الزيارات‏</text>
+<text x="608.59" y="49.26" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#1a293b" text-anchor="end" direction="rtl">‏هذا الشهر‏</text>
+</g>
+<polygon points="496.67,41.5 483.47,41.5 483.47,37 472.67,46 483.47,55 483.47,50.5 496.67,50.5" fill="#4b5366"/>
+<g data-name="Card 2">
+<rect x="253.33" y="4" width="213.33" height="84" rx="8" fill="#5eead4"/>
+<text x="452.67" y="52.34" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="34" fill="#0f1219" text-anchor="end" font-weight="700" direction="rtl">‏⁦214⁩‏</text>
+<text x="375.79" y="31.13" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="13" fill="#0f1219" text-anchor="end" font-weight="700" direction="rtl">‏أعضاء جدد‏</text>
+<text x="375.79" y="49.26" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#1b3235" text-anchor="end" direction="rtl">‏انضموا عند المكتب‏</text>
+</g>
+<polygon points="247.33,41.5 234.13,41.5 234.13,37 223.33,46 234.13,55 234.13,50.5 247.33,50.5" fill="#4b5366"/>
+<g data-name="Card 3">
+<rect x="4" y="4" width="213.33" height="84" rx="8" fill="#4cc38a"/>
+<text x="203.33" y="52.34" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="34" fill="#0f1219" text-anchor="end" font-weight="700" direction="rtl">‏⁦37⁩‏</text>
+<text x="148.09" y="31.13" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="13" fill="#0f1219" text-anchor="end" font-weight="700" direction="rtl">‏فعاليات محجوزة‏</text>
+<text x="148.09" y="49.26" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#182d2a" text-anchor="end" direction="rtl">‏من الأعضاء‏</text>
+</g>
+<text x="716" y="107.09" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9" fill="#a3abc0" text-anchor="end" direction="rtl">‏أرقام تجريبية للتوضيح فقط.‏</text>
+</svg>

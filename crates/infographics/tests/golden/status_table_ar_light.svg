@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="232.88" viewBox="0 0 720 232.88" role="img">
+<title>Waraq infographic: status_table</title>
+<desc>جدول الحالة: المهمة، الحالة، ملاحظة، وضع ملصق على كل رف في قاعات القراءة، تم، اكتملت القاعات الست، استبدال حسّاس باب المدخل، تم، جُرِّب مرتين في مارس، تحديث لافتة ساعات الدوام، قيد التنفيذ، اعتُمدت المسودة والطباعة معلّقة، نقل مجموعة الأطالس إلى الطابق العلوي، قيد التنفيذ، نُقل رفّان من خمسة، تركيب خزانة الإعادة الجديدة، لم يبدأ، بانتظار المورّد، أرقام تجريبية للتوضيح فقط.</desc>
+<g data-name="Header">
+<rect x="4" y="4" width="712" height="30" fill="#2c2c2c"/>
+<text x="706" y="22.5" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#ffffff" text-anchor="end" font-weight="700" direction="rtl">‏المهمة‏</text>
+<text x="406.96" y="22.5" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#ffffff" text-anchor="end" font-weight="700" direction="rtl">‏الحالة‏</text>
+<text x="293.04" y="22.5" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#ffffff" text-anchor="end" font-weight="700" direction="rtl">‏ملاحظة‏</text>
+</g>
+<g data-name="Rows">
+<text x="706" y="54.85" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11" fill="#2c2c2c" text-anchor="end" font-weight="700" direction="rtl">‏وضع ملصق على كل رف في قاعات القراءة‏</text>
+<rect x="308.04" y="40" width="103.92" height="22" rx="4" fill="#1b7f4a"/>
+<text x="360" y="54.15" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9" fill="#ffffff" text-anchor="middle" font-weight="700" direction="rtl">‏تم‏</text>
+<text x="293.04" y="54.5" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#5e5e5e" text-anchor="end" direction="rtl">‏اكتملت القاعات الست‏</text>
+<line x1="716" y1="68" x2="4" y2="68" stroke="#e1e1e1" stroke-width="1"/>
+<text x="706" y="88.85" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11" fill="#2c2c2c" text-anchor="end" font-weight="700" direction="rtl">‏استبدال حسّاس باب المدخل‏</text>
+<rect x="308.04" y="74" width="103.92" height="22" rx="4" fill="#1b7f4a"/>
+<text x="360" y="88.15" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9" fill="#ffffff" text-anchor="middle" font-weight="700" direction="rtl">‏تم‏</text>
+<text x="293.04" y="88.5" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#5e5e5e" text-anchor="end" direction="rtl">‏جُرِّب مرتين في مارس‏</text>
+<line x1="716" y1="102" x2="4" y2="102" stroke="#e1e1e1" stroke-width="1"/>
+<text x="706" y="122.85" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11" fill="#2c2c2c" text-anchor="end" font-weight="700" direction="rtl">‏تحديث لافتة ساعات الدوام‏</text>
+<rect x="308.04" y="108" width="103.92" height="22" rx="4" fill="#d97706"/>
+<text x="360" y="122.15" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9" fill="#0f1219" text-anchor="middle" font-weight="700" direction="rtl">‏قيد التنفيذ‏</text>
+<text x="293.04" y="122.5" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#5e5e5e" text-anchor="end" direction="rtl">‏اعتُمدت المسودة والطباعة معلّقة‏</text>
+<line x1="716" y1="136" x2="4" y2="136" stroke="#e1e1e1" stroke-width="1"/>
+<text x="706" y="156.85" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11" fill="#2c2c2c" text-anchor="end" font-weight="700" direction="rtl">‏نقل مجموعة الأطالس إلى الطابق العلوي‏</text>
+<rect x="308.04" y="142" width="103.92" height="22" rx="4" fill="#d97706"/>
+<text x="360" y="156.15" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9" fill="#0f1219" text-anchor="middle" font-weight="700" direction="rtl">‏قيد التنفيذ‏</text>
+<text x="293.04" y="156.5" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#5e5e5e" text-anchor="end" direction="rtl">‏نُقل رفّان من خمسة‏</text>
+<line x1="716" y1="170" x2="4" y2="170" stroke="#e1e1e1" stroke-width="1"/>
+<text x="706" y="190.85" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11" fill="#2c2c2c" text-anchor="end" font-weight="700" direction="rtl">‏تركيب خزانة الإعادة الجديدة‏</text>
+<rect x="308.04" y="176" width="103.92" height="22" rx="4" fill="#ffffff" stroke="#8f8f8f" stroke-width="1.5"/>
+<text x="360" y="190.15" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9" fill="#2c2c2c" text-anchor="middle" font-weight="700" direction="rtl">‏لم يبدأ‏</text>
+<text x="293.04" y="190.5" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#5e5e5e" text-anchor="end" direction="rtl">‏بانتظار المورّد‏</text>
+<line x1="716" y1="204" x2="4" y2="204" stroke="#e1e1e1" stroke-width="1"/>
+</g>
+<text x="716" y="223.09" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="end" direction="rtl">‏أرقام تجريبية للتوضيح فقط.‏</text>
+</svg>

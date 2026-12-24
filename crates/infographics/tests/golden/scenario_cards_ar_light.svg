@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="191.12" viewBox="0 0 720 191.12" role="img">
+<title>Waraq infographic: scenario_cards</title>
+<desc>بطاقات السيناريوهات: إبقاء ساعات الدوام، مفتوح 6 أيام ويُغلق عند الخامسة مساءً، 3480، زيارة في الشهر، 214، عضوًا جديدًا في الشهر، الفتح أيام الأحد، مفتوح 7 أيام بالساعات نفسها، 3860، زيارة في الشهر، 223، عضوًا جديدًا في الشهر، إغلاق متأخر أيام الخميس، مفتوح حتى الثامنة مساءً مرة في الأسبوع، 3710، زيارة في الشهر، 220، عضوًا جديدًا في الشهر، أرقام تجريبية للتوضيح فقط.</desc>
+<g data-name="Card 1">
+<rect x="488" y="4" width="228" height="158.24" rx="8" fill="#ffffff" stroke="#e1e1e1" stroke-width="1"/>
+<rect x="488" y="4" width="228" height="4" fill="#57606a"/>
+<text x="702" y="35.13" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="13" fill="#2c2c2c" text-anchor="end" font-weight="700" direction="rtl">‏إبقاء ساعات الدوام‏</text>
+<text x="702" y="50.25" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="end" direction="rtl">‏مفتوح ⁦6⁩ أيام ويُغلق عند الخامسة مساءً‏</text>
+<text x="702" y="93.34" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="30" fill="#57606a" text-anchor="end" font-weight="700" direction="rtl">‏⁦3480⁩‏</text>
+<text x="615.68" y="86.34" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#5e5e5e" text-anchor="end" direction="rtl">‏زيارة في الشهر‏</text>
+<text x="702" y="138.94" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="30" fill="#2c2c2c" text-anchor="end" font-weight="700" direction="rtl">‏⁦214⁩‏</text>
+<text x="634.76" y="131.94" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#5e5e5e" text-anchor="end" direction="rtl">‏عضوًا جديدًا في الشهر‏</text>
+</g>
+<g data-name="Card 2">
+<rect x="246" y="4" width="228" height="158.24" rx="8" fill="#ffffff" stroke="#e1e1e1" stroke-width="1"/>
+<rect x="246" y="4" width="228" height="4" fill="#1473e6"/>
+<text x="460" y="35.13" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="13" fill="#2c2c2c" text-anchor="end" font-weight="700" direction="rtl">‏الفتح أيام الأحد‏</text>
+<text x="460" y="50.25" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="end" direction="rtl">‏مفتوح ⁦7⁩ أيام بالساعات نفسها‏</text>
+<text x="460" y="93.34" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="30" fill="#1473e6" text-anchor="end" font-weight="700" direction="rtl">‏⁦3860⁩‏</text>
+<text x="373.68" y="86.34" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#5e5e5e" text-anchor="end" direction="rtl">‏زيارة في الشهر‏</text>
+<text x="460" y="138.94" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="30" fill="#2c2c2c" text-anchor="end" font-weight="700" direction="rtl">‏⁦223⁩‏</text>
+<text x="392.76" y="131.94" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#5e5e5e" text-anchor="end" direction="rtl">‏عضوًا جديدًا في الشهر‏</text>
+</g>
+<g data-name="Card 3">
+<rect x="4" y="4" width="228" height="158.24" rx="8" fill="#ffffff" stroke="#e1e1e1" stroke-width="1"/>
+<rect x="4" y="4" width="228" height="4" fill="#1b7f4a"/>
+<text x="218" y="35.13" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="13" fill="#2c2c2c" text-anchor="end" font-weight="700" direction="rtl">‏إغلاق متأخر أيام الخميس‏</text>
+<text x="218" y="50.25" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="end" direction="rtl">‏مفتوح حتى الثامنة مساءً مرة في الأسبوع‏</text>
+<text x="218" y="93.34" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="30" fill="#1b7f4a" text-anchor="end" font-weight="700" direction="rtl">‏⁦3710⁩‏</text>
+<text x="131.68" y="86.34" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#5e5e5e" text-anchor="end" direction="rtl">‏زيارة في الشهر‏</text>
+<text x="218" y="138.94" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="30" fill="#2c2c2c" text-anchor="end" font-weight="700" direction="rtl">‏⁦220⁩‏</text>
+<text x="150.76" y="131.94" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#5e5e5e" text-anchor="end" direction="rtl">‏عضوًا جديدًا في الشهر‏</text>
+</g>
+<text x="716" y="181.33" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="end" direction="rtl">‏أرقام تجريبية للتوضيح فقط.‏</text>
+</svg>

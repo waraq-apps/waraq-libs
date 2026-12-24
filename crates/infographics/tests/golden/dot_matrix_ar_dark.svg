@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="235.84" viewBox="0 0 720 235.84" role="img">
+<title>Waraq infographic: dot_matrix</title>
+<desc>مصفوفة النقاط: فحص السلامة، جرد المخزون، إحاطة الموظفين، فتح الأبواب، المركزي، مفتوح منذ مارس، الضفة، يفتح الأسبوع القادم، التلة، إحاطة الموظفين يوم الاثنين، الشرقي، موعد الجرد محجوز، البستان، بانتظار فحص السلامة، تم، لم يتم بعد، أرقام تجريبية للتوضيح فقط.</desc>
+<text x="463.4" y="13.09" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9" fill="#a3abc0" text-anchor="middle" font-weight="700" direction="rtl">‏فحص‏</text>
+<text x="463.4" y="24.97" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9" fill="#a3abc0" text-anchor="middle" font-weight="700" direction="rtl">‏السلامة‏</text>
+<text x="409.4" y="13.09" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9" fill="#a3abc0" text-anchor="middle" font-weight="700" direction="rtl">‏جرد‏</text>
+<text x="409.4" y="24.97" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9" fill="#a3abc0" text-anchor="middle" font-weight="700" direction="rtl">‏المخزون‏</text>
+<text x="355.4" y="13.09" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9" fill="#a3abc0" text-anchor="middle" font-weight="700" direction="rtl">‏إحاطة‏</text>
+<text x="355.4" y="24.97" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9" fill="#a3abc0" text-anchor="middle" font-weight="700" direction="rtl">‏الموظفين‏</text>
+<text x="301.4" y="13.09" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9" fill="#a3abc0" text-anchor="middle" font-weight="700" direction="rtl">‏فتح‏</text>
+<text x="301.4" y="24.97" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9" fill="#a3abc0" text-anchor="middle" font-weight="700" direction="rtl">‏الأبواب‏</text>
+<line x1="716" y1="33.76" x2="4" y2="33.76" stroke="#39425a" stroke-width="1"/>
+<g data-name="Row">
+<text x="716" y="52.61" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11" fill="#e6e9f2" text-anchor="end" font-weight="700" direction="rtl">‏المركزي‏</text>
+<ellipse cx="463.4" cy="48.76" rx="7.5" ry="7.5" fill="#5aa9fa"/>
+<polyline points="459.62,48.89 462.33,51.6 466.87,46.24" fill="none" stroke="#0f1219" stroke-width="1.76" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="409.4" cy="48.76" rx="7.5" ry="7.5" fill="#5aa9fa"/>
+<polyline points="405.62,48.89 408.33,51.6 412.87,46.24" fill="none" stroke="#0f1219" stroke-width="1.76" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="355.4" cy="48.76" rx="7.5" ry="7.5" fill="#5aa9fa"/>
+<polyline points="351.62,48.89 354.33,51.6 358.87,46.24" fill="none" stroke="#0f1219" stroke-width="1.76" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="301.4" cy="48.76" rx="7.5" ry="7.5" fill="#5aa9fa"/>
+<polyline points="297.62,48.89 300.33,51.6 304.87,46.24" fill="none" stroke="#0f1219" stroke-width="1.76" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="262.4" y="52.26" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#a3abc0" text-anchor="end" direction="rtl">‏مفتوح منذ مارس‏</text>
+</g>
+<line x1="716" y1="63.76" x2="4" y2="63.76" stroke="#39425a" stroke-width="1"/>
+<g data-name="Row">
+<text x="716" y="82.61" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11" fill="#e6e9f2" text-anchor="end" font-weight="700" direction="rtl">‏الضفة‏</text>
+<ellipse cx="463.4" cy="78.76" rx="7.5" ry="7.5" fill="#5aa9fa"/>
+<polyline points="459.62,78.89 462.33,81.6 466.87,76.24" fill="none" stroke="#0f1219" stroke-width="1.76" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="409.4" cy="78.76" rx="7.5" ry="7.5" fill="#5aa9fa"/>
+<polyline points="405.62,78.89 408.33,81.6 412.87,76.24" fill="none" stroke="#0f1219" stroke-width="1.76" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="355.4" cy="78.76" rx="7.5" ry="7.5" fill="#5aa9fa"/>
+<polyline points="351.62,78.89 354.33,81.6 358.87,76.24" fill="none" stroke="#0f1219" stroke-width="1.76" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="305.4" y1="78.76" x2="297.4" y2="78.76" stroke="#a3abc0" stroke-width="2"/>
+<text x="262.4" y="82.26" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#a3abc0" text-anchor="end" direction="rtl">‏يفتح الأسبوع القادم‏</text>
+</g>
+<line x1="716" y1="93.76" x2="4" y2="93.76" stroke="#39425a" stroke-width="1"/>
+<g data-name="Row">
+<text x="716" y="112.61" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11" fill="#e6e9f2" text-anchor="end" font-weight="700" direction="rtl">‏التلة‏</text>
+<ellipse cx="463.4" cy="108.76" rx="7.5" ry="7.5" fill="#5aa9fa"/>
+<polyline points="459.62,108.89 462.33,111.6 466.87,106.24" fill="none" stroke="#0f1219" stroke-width="1.76" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="409.4" cy="108.76" rx="7.5" ry="7.5" fill="#5aa9fa"/>
+<polyline points="405.62,108.89 408.33,111.6 412.87,106.24" fill="none" stroke="#0f1219" stroke-width="1.76" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="359.4" y1="108.76" x2="351.4" y2="108.76" stroke="#a3abc0" stroke-width="2"/>
+<line x1="305.4" y1="108.76" x2="297.4" y2="108.76" stroke="#a3abc0" stroke-width="2"/>
+<text x="262.4" y="112.26" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#a3abc0" text-anchor="end" direction="rtl">‏إحاطة الموظفين يوم الاثنين‏</text>
+</g>
+<line x1="716" y1="123.76" x2="4" y2="123.76" stroke="#39425a" stroke-width="1"/>
+<g data-name="Row">
+<text x="716" y="142.61" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11" fill="#e6e9f2" text-anchor="end" font-weight="700" direction="rtl">‏الشرقي‏</text>
+<ellipse cx="463.4" cy="138.76" rx="7.5" ry="7.5" fill="#5aa9fa"/>
+<polyline points="459.62,138.89 462.33,141.6 466.87,136.24" fill="none" stroke="#0f1219" stroke-width="1.76" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="413.4" y1="138.76" x2="405.4" y2="138.76" stroke="#a3abc0" stroke-width="2"/>
+<line x1="359.4" y1="138.76" x2="351.4" y2="138.76" stroke="#a3abc0" stroke-width="2"/>
+<line x1="305.4" y1="138.76" x2="297.4" y2="138.76" stroke="#a3abc0" stroke-width="2"/>
+<text x="262.4" y="142.26" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#a3abc0" text-anchor="end" direction="rtl">‏موعد الجرد محجوز‏</text>
+</g>
+<line x1="716" y1="153.76" x2="4" y2="153.76" stroke="#39425a" stroke-width="1"/>
+<g data-name="Row">
+<text x="716" y="172.61" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11" fill="#e6e9f2" text-anchor="end" font-weight="700" direction="rtl">‏البستان‏</text>
+<line x1="467.4" y1="168.76" x2="459.4" y2="168.76" stroke="#a3abc0" stroke-width="2"/>
+<line x1="413.4" y1="168.76" x2="405.4" y2="168.76" stroke="#a3abc0" stroke-width="2"/>
+<line x1="359.4" y1="168.76" x2="351.4" y2="168.76" stroke="#a3abc0" stroke-width="2"/>
+<line x1="305.4" y1="168.76" x2="297.4" y2="168.76" stroke="#a3abc0" stroke-width="2"/>
+<text x="262.4" y="172.26" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#a3abc0" text-anchor="end" direction="rtl">‏بانتظار فحص السلامة‏</text>
+</g>
+<line x1="716" y1="183.76" x2="4" y2="183.76" stroke="#39425a" stroke-width="1"/>
+<ellipse cx="709.5" cy="200.36" rx="6.5" ry="6.5" fill="#5aa9fa"/>
+<polyline points="706.22,200.47 708.57,202.82 712.5,198.18" fill="none" stroke="#0f1219" stroke-width="1.53" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="697" y="203.86" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#a3abc0" text-anchor="end" direction="rtl">‏تم‏</text>
+<line x1="664.36" y1="200.36" x2="653.36" y2="200.36" stroke="#a3abc0" stroke-width="2"/>
+<text x="646.36" y="203.86" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#a3abc0" text-anchor="end" direction="rtl">‏لم يتم بعد‏</text>
+<text x="716" y="226.05" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9" fill="#a3abc0" text-anchor="end" direction="rtl">‏أرقام تجريبية للتوضيح فقط.‏</text>
+</svg>

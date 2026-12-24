@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="370.76" viewBox="0 0 720 370.76" role="img">
+<title>Waraq infographic: flow_rows</title>
+<desc>Flow Rows: TOPIC, FACT, RESULT, Late returns, RISK, 69 items are more than a week late, Send a reminder this Friday, Study desks, WATCH, Desks are full after 3 pm, Open the side room on weekdays, Children&apos;s corner, ON TRACK, Story hour is booked out, Keep the current plan, Old catalogue, NEW, A scanner arrived this week, Name a volunteer to scan it, Sample figures, for illustration only.</desc>
+<text x="4" y="13.09" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#a3abc0" text-anchor="start" font-weight="700">TOPIC</text>
+<text x="215.36" y="13.09" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#a3abc0" text-anchor="start" font-weight="700">FACT</text>
+<text x="487.44" y="13.09" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#a3abc0" text-anchor="start" font-weight="700">RESULT</text>
+<g data-name="Row">
+<rect x="4" y="23.88" width="199.36" height="72" rx="8" fill="#171b26" stroke="#39425a" stroke-width="1"/>
+<rect x="5" y="31.88" width="4" height="56" rx="2" fill="#ff7b72"/>
+<text x="20" y="52.14" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="12" fill="#e6e9f2" text-anchor="start" font-weight="700">Late returns</text>
+<rect x="20" y="61.86" width="38.36" height="17.88" rx="8.94" fill="#ff7b72"/>
+<text x="39.18" y="73.95" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#0f1219" text-anchor="middle" font-weight="700">RISK</text>
+<text x="215.36" y="64.08" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="12" fill="#e6e9f2" text-anchor="start">69 items are more than a week late</text>
+<polygon points="463.44,56.88 473.34,56.88 473.34,53.88 481.44,59.88 473.34,65.88 473.34,62.88 463.44,62.88" fill="#a3abc0"/>
+<rect x="487.44" y="23.88" width="228.56" height="72" rx="8" fill="#33272f"/>
+<text x="499.44" y="64.08" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="12" fill="#e6e9f2" text-anchor="start" font-weight="700">Send a reminder this Friday</text>
+</g>
+<g data-name="Row">
+<rect x="4" y="105.88" width="199.36" height="72" rx="8" fill="#171b26" stroke="#39425a" stroke-width="1"/>
+<rect x="5" y="113.88" width="4" height="56" rx="2" fill="#f5b14a"/>
+<text x="20" y="134.14" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="12" fill="#e6e9f2" text-anchor="start" font-weight="700">Study desks</text>
+<rect x="20" y="143.86" width="50.33" height="17.88" rx="8.94" fill="#f5b14a"/>
+<text x="45.17" y="155.95" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#0f1219" text-anchor="middle" font-weight="700">WATCH</text>
+<text x="215.36" y="146.08" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="12" fill="#e6e9f2" text-anchor="start">Desks are full after 3 pm</text>
+<polygon points="463.44,138.88 473.34,138.88 473.34,135.88 481.44,141.88 473.34,147.88 473.34,144.88 463.44,144.88" fill="#a3abc0"/>
+<rect x="487.44" y="105.88" width="228.56" height="72" rx="8" fill="#322d2a"/>
+<text x="499.44" y="146.08" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="12" fill="#e6e9f2" text-anchor="start" font-weight="700">Open the side room on weekdays</text>
+</g>
+<g data-name="Row">
+<rect x="4" y="187.88" width="199.36" height="72" rx="8" fill="#171b26" stroke="#39425a" stroke-width="1"/>
+<rect x="5" y="195.88" width="4" height="56" rx="2" fill="#4cc38a"/>
+<text x="20" y="216.14" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="12" fill="#e6e9f2" text-anchor="start" font-weight="700">Children&apos;s corner</text>
+<rect x="20" y="225.86" width="65.05" height="17.88" rx="8.94" fill="#4cc38a"/>
+<text x="52.52" y="237.95" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#0f1219" text-anchor="middle" font-weight="700">ON TRACK</text>
+<text x="215.36" y="228.08" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="12" fill="#e6e9f2" text-anchor="start">Story hour is booked out</text>
+<polygon points="463.44,220.88 473.34,220.88 473.34,217.88 481.44,223.88 473.34,229.88 473.34,226.88 463.44,226.88" fill="#a3abc0"/>
+<rect x="487.44" y="187.88" width="228.56" height="72" rx="8" fill="#1d2f32"/>
+<text x="499.44" y="228.08" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="12" fill="#e6e9f2" text-anchor="start" font-weight="700">Keep the current plan</text>
+</g>
+<g data-name="Row">
+<rect x="4" y="269.88" width="199.36" height="72" rx="8" fill="#171b26" stroke="#39425a" stroke-width="1"/>
+<rect x="5" y="277.88" width="4" height="56" rx="2" fill="#5aa9fa"/>
+<text x="20" y="298.14" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="12" fill="#e6e9f2" text-anchor="start" font-weight="700">Old catalogue</text>
+<rect x="20" y="307.86" width="36.53" height="17.88" rx="8.94" fill="#5aa9fa"/>
+<text x="38.27" y="319.95" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#0f1219" text-anchor="middle" font-weight="700">NEW</text>
+<text x="215.36" y="310.08" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="12" fill="#e6e9f2" text-anchor="start">A scanner arrived this week</text>
+<polygon points="463.44,302.88 473.34,302.88 473.34,299.88 481.44,305.88 473.34,311.88 473.34,308.88 463.44,308.88" fill="#a3abc0"/>
+<rect x="487.44" y="269.88" width="228.56" height="72" rx="8" fill="#1f2c3f"/>
+<text x="499.44" y="310.08" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="12" fill="#e6e9f2" text-anchor="start" font-weight="700">Name a volunteer to scan it</text>
+</g>
+<text x="4" y="360.97" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#a3abc0" text-anchor="start" font-style="italic">Sample figures, for illustration only.</text>
+</svg>

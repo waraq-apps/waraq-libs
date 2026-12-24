@@ -13,6 +13,8 @@ repository = "https://github.com/waraq-apps/waraq-libs"
 [workspace.dependencies]
 waraq-android-res = { path = "crates/android-res" }
 waraq-audio-dsp = { path = "crates/audio-dsp" }
+waraq-infographics = { path = "crates/infographics" }
+waraq-infographics-pptx = { path = "crates/infographics-pptx" }
 waraq-xfa = { path = "crates/xfa" }
 waraq-evm = { path = "crates/evm" }
 waraq-java-class = { path = "crates/java-class" }

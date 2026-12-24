@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="228.88" viewBox="0 0 720 228.88" role="img">
+<title>Waraq infographic: roadmap</title>
+<desc>Roadmap: This week, This month, This term, Later, Name a lead for each task, Try the Sunday opening, Add eight study desks, Open the new branch, Check the shelf labels, Train the front desk, Sample figures, for illustration only.</desc>
+<g data-name="Column head">
+<rect x="4" y="4" width="166" height="30" rx="15" fill="#1473e6"/>
+<text x="87" y="22.85" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="700">This week</text>
+</g>
+<g data-name="Column head">
+<rect x="186" y="4" width="166" height="30" rx="15" fill="#1b7f4a"/>
+<text x="269" y="22.85" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="700">This month</text>
+</g>
+<g data-name="Column head">
+<rect x="368" y="4" width="166" height="30" rx="15" fill="#0f766e"/>
+<text x="451" y="22.85" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="700">This term</text>
+</g>
+<g data-name="Column head">
+<rect x="550" y="4" width="166" height="30" rx="15" fill="#4fb3e8"/>
+<text x="633" y="22.85" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#0f1219" text-anchor="middle" font-weight="700">Later</text>
+</g>
+<g data-name="Card">
+<rect x="4" y="46" width="166" height="72" rx="8" fill="#ffffff" stroke="#e1e1e1" stroke-width="1"/>
+<text x="14" y="85.85" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#2c2c2c" text-anchor="start">Name a lead for each task</text>
+</g>
+<g data-name="Card">
+<rect x="186" y="46" width="166" height="72" rx="8" fill="#ffffff" stroke="#e1e1e1" stroke-width="1"/>
+<text x="196" y="85.85" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#2c2c2c" text-anchor="start">Try the Sunday opening</text>
+</g>
+<g data-name="Card">
+<rect x="368" y="46" width="166" height="72" rx="8" fill="#ffffff" stroke="#e1e1e1" stroke-width="1"/>
+<text x="378" y="85.85" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#2c2c2c" text-anchor="start">Add eight study desks</text>
+</g>
+<g data-name="Card">
+<rect x="550" y="46" width="166" height="72" rx="8" fill="#ffffff" stroke="#e1e1e1" stroke-width="1"/>
+<text x="560" y="85.85" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#2c2c2c" text-anchor="start">Open the new branch</text>
+</g>
+<g data-name="Card">
+<rect x="4" y="128" width="166" height="72" rx="8" fill="#ffffff" stroke="#e1e1e1" stroke-width="1"/>
+<text x="14" y="167.85" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#2c2c2c" text-anchor="start">Check the shelf labels</text>
+</g>
+<g data-name="Card">
+<rect x="186" y="128" width="166" height="72" rx="8" fill="#ffffff" stroke="#e1e1e1" stroke-width="1"/>
+<text x="196" y="167.85" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#2c2c2c" text-anchor="start">Train the front desk</text>
+</g>
+<text x="4" y="219.09" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="start" font-style="italic">Sample figures, for illustration only.</text>
+</svg>

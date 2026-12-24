@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="242.08" viewBox="0 0 720 242.08" role="img">
+<title>Waraq infographic: heat_table</title>
+<desc>جدول حراري: الأطفال، المراهقون، البالغون، مكان دراسة هادئ، 85%، 52%، غير متوفر، ساعات الدوام، 68%، 73%، 49%، اختيار الكتب، 45%، 28%، 58%، الحواسيب، 28%، 9%، 6%، الفعاليات، 91%، 69%، 53%، المقهى، 40%، غير متوفر، 8%، 65% فأكثر، 33 إلى 64%، أرقام تجريبية للتوضيح فقط.</desc>
+<g data-name="Header">
+<rect x="4" y="4" width="712" height="30" fill="#2c2c2c"/>
+<text x="395.6" y="22.5" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#ffffff" text-anchor="middle" font-weight="700" direction="rtl">‏الأطفال (ن = ⁦53⁩)‏</text>
+<text x="238.96" y="22.5" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#ffffff" text-anchor="middle" font-weight="700" direction="rtl">‏المراهقون (ن = ⁦67⁩)‏</text>
+<text x="82.32" y="22.5" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#ffffff" text-anchor="middle" font-weight="700" direction="rtl">‏البالغون (ن = ⁦89⁩)‏</text>
+</g>
+<g data-name="Row">
+<text x="710" y="50.85" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11" fill="#2c2c2c" text-anchor="end" direction="rtl">‏مكان دراسة هادئ‏</text>
+<rect x="319.28" y="36" width="152.64" height="22" rx="3" fill="#1b7f4a"/>
+<text x="395.6" y="50.85" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="700" direction="rtl">‏⁦85%⁩‏</text>
+<rect x="162.64" y="36" width="152.64" height="22" rx="3" fill="#e4f0e9"/>
+<text x="238.96" y="50.85" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#2c2c2c" text-anchor="middle" font-weight="700" direction="rtl">‏⁦52%⁩‏</text>
+<text x="82.32" y="50.5" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#5e5e5e" text-anchor="middle" direction="rtl">‏غير متوفر‏</text>
+</g>
+<line x1="716" y1="60" x2="4" y2="60" stroke="#e1e1e1" stroke-width="1"/>
+<g data-name="Row">
+<text x="710" y="76.85" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11" fill="#2c2c2c" text-anchor="end" direction="rtl">‏ساعات الدوام‏</text>
+<rect x="319.28" y="62" width="152.64" height="22" rx="3" fill="#1b7f4a"/>
+<text x="395.6" y="76.85" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="700" direction="rtl">‏⁦68%⁩‏</text>
+<rect x="162.64" y="62" width="152.64" height="22" rx="3" fill="#1b7f4a"/>
+<text x="238.96" y="76.85" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="700" direction="rtl">‏⁦73%⁩‏</text>
+<rect x="6" y="62" width="152.64" height="22" rx="3" fill="#e4f0e9"/>
+<text x="82.32" y="76.85" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#2c2c2c" text-anchor="middle" font-weight="700" direction="rtl">‏⁦49%⁩‏</text>
+</g>
+<line x1="716" y1="86" x2="4" y2="86" stroke="#e1e1e1" stroke-width="1"/>
+<g data-name="Row">
+<text x="710" y="102.85" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11" fill="#2c2c2c" text-anchor="end" direction="rtl">‏اختيار الكتب‏</text>
+<rect x="319.28" y="88" width="152.64" height="22" rx="3" fill="#e4f0e9"/>
+<text x="395.6" y="102.85" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#2c2c2c" text-anchor="middle" font-weight="700" direction="rtl">‏⁦45%⁩‏</text>
+<text x="238.96" y="102.85" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#5e5e5e" text-anchor="middle" direction="rtl">‏⁦28%⁩‏</text>
+<rect x="6" y="88" width="152.64" height="22" rx="3" fill="#e4f0e9"/>
+<text x="82.32" y="102.85" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#2c2c2c" text-anchor="middle" font-weight="700" direction="rtl">‏⁦58%⁩‏</text>
+</g>
+<line x1="716" y1="112" x2="4" y2="112" stroke="#e1e1e1" stroke-width="1"/>
+<g data-name="Row">
+<text x="710" y="128.85" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11" fill="#2c2c2c" text-anchor="end" direction="rtl">‏الحواسيب‏</text>
+<text x="395.6" y="128.85" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#5e5e5e" text-anchor="middle" direction="rtl">‏⁦28%⁩‏</text>
+<text x="238.96" y="128.85" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#5e5e5e" text-anchor="middle" direction="rtl">‏⁦9%⁩‏</text>
+<text x="82.32" y="128.85" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#5e5e5e" text-anchor="middle" direction="rtl">‏⁦6%⁩‏</text>
+</g>
+<line x1="716" y1="138" x2="4" y2="138" stroke="#e1e1e1" stroke-width="1"/>
+<g data-name="Row">
+<text x="710" y="154.85" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11" fill="#2c2c2c" text-anchor="end" direction="rtl">‏الفعاليات‏</text>
+<rect x="319.28" y="140" width="152.64" height="22" rx="3" fill="#1b7f4a"/>
+<text x="395.6" y="154.85" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="700" direction="rtl">‏⁦91%⁩‏</text>
+<rect x="162.64" y="140" width="152.64" height="22" rx="3" fill="#1b7f4a"/>
+<text x="238.96" y="154.85" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="700" direction="rtl">‏⁦69%⁩‏</text>
+<rect x="6" y="140" width="152.64" height="22" rx="3" fill="#e4f0e9"/>
+<text x="82.32" y="154.85" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#2c2c2c" text-anchor="middle" font-weight="700" direction="rtl">‏⁦53%⁩‏</text>
+</g>
+<line x1="716" y1="164" x2="4" y2="164" stroke="#e1e1e1" stroke-width="1"/>
+<g data-name="Row">
+<text x="710" y="180.85" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11" fill="#2c2c2c" text-anchor="end" direction="rtl">‏المقهى‏</text>
+<rect x="319.28" y="166" width="152.64" height="22" rx="3" fill="#e4f0e9"/>
+<text x="395.6" y="180.85" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#2c2c2c" text-anchor="middle" font-weight="700" direction="rtl">‏⁦40%⁩‏</text>
+<text x="238.96" y="180.5" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#5e5e5e" text-anchor="middle" direction="rtl">‏غير متوفر‏</text>
+<text x="82.32" y="180.85" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#5e5e5e" text-anchor="middle" direction="rtl">‏⁦8%⁩‏</text>
+</g>
+<line x1="716" y1="190" x2="4" y2="190" stroke="#e1e1e1" stroke-width="1"/>
+<rect x="704" y="200.6" width="12" height="12" rx="2" fill="#1b7f4a"/>
+<text x="698" y="210.1" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#5e5e5e" text-anchor="end" direction="rtl">‏⁦65%⁩ فأكثر‏</text>
+<rect x="613.62" y="200.6" width="12" height="12" rx="2" fill="#e4f0e9" stroke="#1b7f4a" stroke-width="1.2"/>
+<text x="607.62" y="210.1" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#5e5e5e" text-anchor="end" direction="rtl">‏⁦33⁩ إلى ⁦64%⁩‏</text>
+<text x="716" y="232.29" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="end" direction="rtl">‏أرقام تجريبية للتوضيح فقط.‏</text>
+</svg>

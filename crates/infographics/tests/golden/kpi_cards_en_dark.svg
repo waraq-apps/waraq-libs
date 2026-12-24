@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="113.68" viewBox="0 0 720 113.68" role="img">
+<title>Waraq infographic: kpi_cards</title>
+<desc>KPI Cards: 3480, visits to the library this month, 1926, books borrowed, 214, new members joined, 86%, of loans returned on time, Sample figures, for illustration only.</desc>
+<g data-name="Card 1">
+<rect x="4" y="4" width="169" height="80.8" rx="8" fill="#171b26" stroke="#39425a" stroke-width="1"/>
+<text x="16" y="46.3" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="30" fill="#e6e9f2" text-anchor="start" font-weight="700">3480</text>
+<text x="16" y="69.7" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#a3abc0" text-anchor="start">visits to the library this month</text>
+</g>
+<g data-name="Card 2">
+<rect x="185" y="4" width="169" height="80.8" rx="8" fill="#171b26" stroke="#39425a" stroke-width="1"/>
+<text x="197" y="46.3" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="30" fill="#e6e9f2" text-anchor="start" font-weight="700">1926</text>
+<text x="197" y="69.7" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#a3abc0" text-anchor="start">books borrowed</text>
+</g>
+<g data-name="Card 3">
+<rect x="366" y="4" width="169" height="80.8" rx="8" fill="#171b26" stroke="#39425a" stroke-width="1"/>
+<text x="378" y="46.3" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="30" fill="#4cc38a" text-anchor="start" font-weight="700">214</text>
+<text x="378" y="69.7" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#a3abc0" text-anchor="start">new members joined</text>
+</g>
+<g data-name="Card 4">
+<rect x="547" y="4" width="169" height="80.8" rx="8" fill="#171b26" stroke="#39425a" stroke-width="1"/>
+<text x="559" y="46.3" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="30" fill="#4cc38a" text-anchor="start" font-weight="700">86%</text>
+<text x="559" y="69.7" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#a3abc0" text-anchor="start">of loans returned on time</text>
+</g>
+<text x="4" y="103.89" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#a3abc0" text-anchor="start" font-style="italic">Sample figures, for illustration only.</text>
+</svg>

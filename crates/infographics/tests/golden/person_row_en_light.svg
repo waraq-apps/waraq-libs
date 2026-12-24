@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="118.86" viewBox="0 0 560 118.86" role="img">
+<title>Waraq infographic: person_row</title>
+<desc>Team Row: Head, Lending, Reference, Digital, Events, Archive, Outreach, Filled, Vacant, Sample figures, for illustration only.</desc>
+<g data-name="Team">
+<g data-name="Person 1">
+<ellipse cx="34.22" cy="10.11" rx="7" ry="7" fill="#1473e6"/>
+<rect x="21.78" y="19.44" width="24.89" height="22.56" rx="10.11" fill="#1473e6"/>
+<text x="34.22" y="55.76" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#2c2c2c" text-anchor="middle">Head</text>
+</g>
+<g data-name="Person 2">
+<ellipse cx="96.44" cy="10.11" rx="7" ry="7" fill="#1473e6"/>
+<rect x="84" y="19.44" width="24.89" height="22.56" rx="10.11" fill="#1473e6"/>
+<text x="96.44" y="55.76" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#2c2c2c" text-anchor="middle">Lending</text>
+</g>
+<g data-name="Person 3">
+<ellipse cx="158.67" cy="10.11" rx="7" ry="7" fill="#1473e6"/>
+<rect x="146.22" y="19.44" width="24.89" height="22.56" rx="10.11" fill="#1473e6"/>
+<text x="158.67" y="55.76" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#2c2c2c" text-anchor="middle">Reference</text>
+</g>
+<g data-name="Person 4">
+<ellipse cx="220.89" cy="10.11" rx="7" ry="7" fill="#1473e6"/>
+<rect x="208.44" y="19.44" width="24.89" height="22.56" rx="10.11" fill="#1473e6"/>
+<text x="220.89" y="55.76" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#2c2c2c" text-anchor="middle">Digital</text>
+</g>
+<g data-name="Person 5">
+<ellipse cx="283.11" cy="10.11" rx="7" ry="7" fill="#1473e6"/>
+<rect x="270.67" y="19.44" width="24.89" height="22.56" rx="10.11" fill="#1473e6"/>
+<text x="283.11" y="55.76" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#2c2c2c" text-anchor="middle">Events</text>
+</g>
+<g data-name="Person 6">
+<ellipse cx="345.33" cy="10.11" rx="7" ry="7" fill="none" stroke="#b3191f" stroke-width="1.5" stroke-dasharray="6 4.5"/>
+<rect x="332.89" y="19.44" width="24.89" height="22.56" rx="10.11" fill="none" stroke="#b3191f" stroke-width="1.5" stroke-dasharray="6 4.5"/>
+<text x="345.33" y="55.76" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#2c2c2c" text-anchor="middle">Archive</text>
+</g>
+<g data-name="Person 7">
+<ellipse cx="407.56" cy="10.11" rx="7" ry="7" fill="none" stroke="#b3191f" stroke-width="1.5" stroke-dasharray="6 4.5"/>
+<rect x="395.11" y="19.44" width="24.89" height="22.56" rx="10.11" fill="none" stroke="#b3191f" stroke-width="1.5" stroke-dasharray="6 4.5"/>
+<text x="407.56" y="55.76" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#2c2c2c" text-anchor="middle">Outreach</text>
+</g>
+</g>
+<ellipse cx="7" cy="85.98" rx="3.89" ry="3.89" fill="#1473e6"/>
+<text x="15.56" y="89.13" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="start">Filled</text>
+<ellipse cx="61.92" cy="85.98" rx="4.96" ry="4.96" fill="none" stroke="#b3191f" stroke-width="1.5" stroke-dasharray="6 4.5"/>
+<text x="72.42" y="89.13" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="start">Vacant</text>
+<text x="3.11" y="110.63" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="start" font-style="italic">Sample figures, for illustration only.</text>
+</svg>

@@ -1,0 +1,22 @@
+[package]
+name = "waraq-infographics-pptx"
+description = "Infographics as native PowerPoint shapes: a laid-out infographic becomes an editable group in a waraq-pptx slide, carrying its data in a shape tag so it can be edited again."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[package.metadata.waraq]
+reads = []
+
+[dependencies]
+waraq-infographics = { workspace = true }
+waraq-pptx = { workspace = true }
+waraq-zip = { workspace = true }
+
+[dev-dependencies]
+serde_json = { workspace = true }

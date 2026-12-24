@@ -47,9 +47,11 @@ jobs:
         shell: bash
         run: |
           args=""
-          for c in i18n ui update automation control dialogs nightly fonts-build svg print cms gridwaraq-format deckwaraq-format ai-panel; do
+          for c in i18n ui update automation control dialogs nightly fonts-build svg print cms gridwaraq-format deckwaraq-format ai-panel menu infographics infographics-pptx; do
             [ -d "crates/$c" ] && args="$args -p waraq-$c"
           done
           cargo test --locked --no-fail-fast $args
+      - name: Infographics with the egui painter and gallery
+        run: cargo test --locked -p waraq-infographics --all-features --no-fail-fast
       - name: AI panel with the Credential Manager and the web chat
         run: cargo test --locked -p waraq-ai-panel --features keystore,web

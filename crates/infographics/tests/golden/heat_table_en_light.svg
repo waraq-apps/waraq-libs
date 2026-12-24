@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="242.08" viewBox="0 0 720 242.08" role="img">
+<title>Waraq infographic: heat_table</title>
+<desc>Heat Table: Children, Teens, Adults, Quiet study space, 85%, 52%, n/a, Opening hours, 68%, 73%, 49%, Book choice, 45%, 28%, 58%, Computers, 28%, 9%, 6%, Events, 91%, 69%, 53%, Café, 40%, n/a, 8%, 65% and above, 33 to 64%, Sample figures, for illustration only.</desc>
+<g data-name="Header">
+<rect x="4" y="4" width="712" height="30" fill="#2c2c2c"/>
+<text x="324.4" y="22.5" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#ffffff" text-anchor="middle" font-weight="700">Children (n = 53)</text>
+<text x="481.04" y="22.5" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#ffffff" text-anchor="middle" font-weight="700">Teens (n = 67)</text>
+<text x="637.68" y="22.5" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#ffffff" text-anchor="middle" font-weight="700">Adults (n = 89)</text>
+</g>
+<g data-name="Row">
+<text x="10" y="50.85" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#2c2c2c" text-anchor="start">Quiet study space</text>
+<rect x="248.08" y="36" width="152.64" height="22" rx="3" fill="#1b7f4a"/>
+<text x="324.4" y="50.85" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="700">85%</text>
+<rect x="404.72" y="36" width="152.64" height="22" rx="3" fill="#e4f0e9"/>
+<text x="481.04" y="50.85" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#2c2c2c" text-anchor="middle" font-weight="700">52%</text>
+<text x="637.68" y="50.5" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#5e5e5e" text-anchor="middle">n/a</text>
+</g>
+<line x1="4" y1="60" x2="716" y2="60" stroke="#e1e1e1" stroke-width="1"/>
+<g data-name="Row">
+<text x="10" y="76.85" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#2c2c2c" text-anchor="start">Opening hours</text>
+<rect x="248.08" y="62" width="152.64" height="22" rx="3" fill="#1b7f4a"/>
+<text x="324.4" y="76.85" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="700">68%</text>
+<rect x="404.72" y="62" width="152.64" height="22" rx="3" fill="#1b7f4a"/>
+<text x="481.04" y="76.85" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="700">73%</text>
+<rect x="561.36" y="62" width="152.64" height="22" rx="3" fill="#e4f0e9"/>
+<text x="637.68" y="76.85" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#2c2c2c" text-anchor="middle" font-weight="700">49%</text>
+</g>
+<line x1="4" y1="86" x2="716" y2="86" stroke="#e1e1e1" stroke-width="1"/>
+<g data-name="Row">
+<text x="10" y="102.85" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#2c2c2c" text-anchor="start">Book choice</text>
+<rect x="248.08" y="88" width="152.64" height="22" rx="3" fill="#e4f0e9"/>
+<text x="324.4" y="102.85" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#2c2c2c" text-anchor="middle" font-weight="700">45%</text>
+<text x="481.04" y="102.85" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#5e5e5e" text-anchor="middle">28%</text>
+<rect x="561.36" y="88" width="152.64" height="22" rx="3" fill="#e4f0e9"/>
+<text x="637.68" y="102.85" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#2c2c2c" text-anchor="middle" font-weight="700">58%</text>
+</g>
+<line x1="4" y1="112" x2="716" y2="112" stroke="#e1e1e1" stroke-width="1"/>
+<g data-name="Row">
+<text x="10" y="128.85" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#2c2c2c" text-anchor="start">Computers</text>
+<text x="324.4" y="128.85" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#5e5e5e" text-anchor="middle">28%</text>
+<text x="481.04" y="128.85" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#5e5e5e" text-anchor="middle">9%</text>
+<text x="637.68" y="128.85" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#5e5e5e" text-anchor="middle">6%</text>
+</g>
+<line x1="4" y1="138" x2="716" y2="138" stroke="#e1e1e1" stroke-width="1"/>
+<g data-name="Row">
+<text x="10" y="154.85" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#2c2c2c" text-anchor="start">Events</text>
+<rect x="248.08" y="140" width="152.64" height="22" rx="3" fill="#1b7f4a"/>
+<text x="324.4" y="154.85" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="700">91%</text>
+<rect x="404.72" y="140" width="152.64" height="22" rx="3" fill="#1b7f4a"/>
+<text x="481.04" y="154.85" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="700">69%</text>
+<rect x="561.36" y="140" width="152.64" height="22" rx="3" fill="#e4f0e9"/>
+<text x="637.68" y="154.85" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#2c2c2c" text-anchor="middle" font-weight="700">53%</text>
+</g>
+<line x1="4" y1="164" x2="716" y2="164" stroke="#e1e1e1" stroke-width="1"/>
+<g data-name="Row">
+<text x="10" y="180.85" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#2c2c2c" text-anchor="start">Café</text>
+<rect x="248.08" y="166" width="152.64" height="22" rx="3" fill="#e4f0e9"/>
+<text x="324.4" y="180.85" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#2c2c2c" text-anchor="middle" font-weight="700">40%</text>
+<text x="481.04" y="180.5" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#5e5e5e" text-anchor="middle">n/a</text>
+<text x="637.68" y="180.85" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#5e5e5e" text-anchor="middle">8%</text>
+</g>
+<line x1="4" y1="190" x2="716" y2="190" stroke="#e1e1e1" stroke-width="1"/>
+<rect x="4" y="200.6" width="12" height="12" rx="2" fill="#1b7f4a"/>
+<text x="22" y="210.1" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#5e5e5e" text-anchor="start">65% and above</text>
+<rect x="117.47" y="200.6" width="12" height="12" rx="2" fill="#e4f0e9" stroke="#1b7f4a" stroke-width="1.2"/>
+<text x="135.47" y="210.1" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#5e5e5e" text-anchor="start">33 to 64%</text>
+<text x="4" y="232.29" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="start" font-style="italic">Sample figures, for illustration only.</text>
+</svg>

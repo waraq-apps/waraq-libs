@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="221.84" viewBox="0 0 720 221.84" role="img">
+<title>Waraq infographic: statement_panel</title>
+<desc>Statement Panel: KEY POINT, Quiet hours are the library&apos;s best-kept resource., A supporting line gives the reason, or the figure behind it., Visitor survey, spring term, Sample figures, for illustration only.</desc>
+<g data-name="Statement">
+<rect x="4" y="4" width="712" height="188.96" rx="12" fill="#343843"/>
+<text x="32" y="42.1" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#5aa9fa" text-anchor="start" font-weight="700">KEY POINT</text>
+<text x="32" y="75.4" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="20" fill="#e6e9f2" text-anchor="start" font-weight="700">Quiet hours are the library&apos;s best-kept resource.</text>
+<rect x="32" y="95.6" width="40" height="3" fill="#5aa9fa"/>
+<text x="32" y="123.73" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="13" fill="#b1b4be" text-anchor="start">A supporting line gives the reason, or the figure behind it.</text>
+<line x1="32" y1="143.76" x2="688" y2="143.76" stroke="#61646f" stroke-width="1"/>
+<text x="32" y="161.86" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#b1b4be" text-anchor="start">Visitor survey, spring term</text>
+</g>
+<text x="4" y="212.05" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#a3abc0" text-anchor="start" font-style="italic">Sample figures, for illustration only.</text>
+</svg>

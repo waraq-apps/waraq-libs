@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="242.88" viewBox="0 0 720 242.88" role="img">
+<title>Waraq infographic: stacked_100</title>
+<desc>أشرطة مكدّسة ١٠٠٪: الإعارات، متوسط الأيام، روايات، 162، 10، 10، 186، 16.4، كتب الأطفال، 140، 12، 164، 9.6، كتب المعرفة، 118، 12، 8، 139، 19.3، كتب صوتية، 64، 4، 73، 11.8، قصص مصورة، 82، 5، 6، 98، غير متوفر، في الموعد، متأخرة، مجدّدة، مفقودة، تالفة، أرقام تجريبية للتوضيح فقط.</desc>
+<text x="85" y="19.15" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9" fill="#a3abc0" text-anchor="middle" direction="rtl">‏الإعارات‏</text>
+<text x="31" y="13.21" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9" fill="#a3abc0" text-anchor="middle" direction="rtl">‏متوسط‏</text>
+<text x="31" y="25.09" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9" fill="#a3abc0" text-anchor="middle" direction="rtl">‏الأيام‏</text>
+<g data-name="Bars">
+<text x="716" y="47.85" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11" fill="#e6e9f2" text-anchor="end" font-weight="700" direction="rtl">‏روايات‏</text>
+<rect x="120" y="35" width="431.36" height="18" fill="#2e364b"/>
+<rect x="176.66" y="35" width="374.7" height="18" fill="#4cc38a"/>
+<text x="363.51" y="47.15" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#0f1219" text-anchor="middle" font-weight="700" direction="rtl">‏⁦162⁩‏</text>
+<rect x="153.47" y="35" width="22.19" height="18" fill="#ff7b72"/>
+<text x="164.06" y="47.15" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#0f1219" text-anchor="middle" font-weight="700" direction="rtl">‏⁦10⁩‏</text>
+<rect x="130.28" y="35" width="22.19" height="18" fill="#5aa9fa"/>
+<text x="140.87" y="47.15" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#0f1219" text-anchor="middle" font-weight="700" direction="rtl">‏⁦10⁩‏</text>
+<rect x="123.32" y="35" width="5.96" height="18" fill="#a3abc0"/>
+<rect x="120" y="35" width="2.32" height="18" fill="#f5b14a"/>
+<text x="85" y="47.85" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#e6e9f2" text-anchor="middle" direction="rtl">‏⁦186⁩‏</text>
+<text x="31" y="47.85" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#e6e9f2" text-anchor="middle" direction="rtl">‏⁦16.4⁩‏</text>
+<text x="716" y="79.85" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11" fill="#e6e9f2" text-anchor="end" font-weight="700" direction="rtl">‏كتب الأطفال‏</text>
+<rect x="120" y="67" width="431.36" height="18" fill="#2e364b"/>
+<rect x="184.13" y="67" width="367.23" height="18" fill="#4cc38a"/>
+<text x="367.24" y="79.15" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#0f1219" text-anchor="middle" font-weight="700" direction="rtl">‏⁦140⁩‏</text>
+<rect x="168.34" y="67" width="14.78" height="18" fill="#ff7b72"/>
+<rect x="136.78" y="67" width="30.56" height="18" fill="#5aa9fa"/>
+<text x="151.56" y="79.15" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#0f1219" text-anchor="middle" font-weight="700" direction="rtl">‏⁦12⁩‏</text>
+<rect x="131.52" y="67" width="4.26" height="18" fill="#a3abc0"/>
+<rect x="120" y="67" width="10.52" height="18" fill="#f5b14a"/>
+<text x="85" y="79.85" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#e6e9f2" text-anchor="middle" direction="rtl">‏⁦164⁩‏</text>
+<text x="31" y="79.85" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#e6e9f2" text-anchor="middle" direction="rtl">‏⁦9.6⁩‏</text>
+<text x="716" y="111.85" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11" fill="#e6e9f2" text-anchor="end" font-weight="700" direction="rtl">‏كتب المعرفة‏</text>
+<rect x="120" y="99" width="431.36" height="18" fill="#2e364b"/>
+<rect x="186.17" y="99" width="365.19" height="18" fill="#4cc38a"/>
+<text x="368.26" y="111.15" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#0f1219" text-anchor="middle" font-weight="700" direction="rtl">‏⁦118⁩‏</text>
+<rect x="148.93" y="99" width="36.24" height="18" fill="#ff7b72"/>
+<text x="166.55" y="111.15" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#0f1219" text-anchor="middle" font-weight="700" direction="rtl">‏⁦12⁩‏</text>
+<rect x="124.1" y="99" width="23.83" height="18" fill="#5aa9fa"/>
+<text x="135.52" y="111.15" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#0f1219" text-anchor="middle" font-weight="700" direction="rtl">‏⁦8⁩‏</text>
+<rect x="120" y="99" width="3.1" height="18" fill="#a3abc0"/>
+<text x="85" y="111.85" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#e6e9f2" text-anchor="middle" direction="rtl">‏⁦139⁩‏</text>
+<text x="31" y="111.85" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#e6e9f2" text-anchor="middle" direction="rtl">‏⁦19.3⁩‏</text>
+<text x="716" y="143.85" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11" fill="#e6e9f2" text-anchor="end" font-weight="700" direction="rtl">‏كتب صوتية‏</text>
+<rect x="120" y="131" width="431.36" height="18" fill="#2e364b"/>
+<rect x="174.18" y="131" width="377.18" height="18" fill="#4cc38a"/>
+<text x="362.27" y="143.15" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#0f1219" text-anchor="middle" font-weight="700" direction="rtl">‏⁦64⁩‏</text>
+<rect x="150.55" y="131" width="22.64" height="18" fill="#ff7b72"/>
+<text x="161.36" y="143.15" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#0f1219" text-anchor="middle" font-weight="700" direction="rtl">‏⁦4⁩‏</text>
+<rect x="132.82" y="131" width="16.73" height="18" fill="#5aa9fa"/>
+<rect x="120" y="131" width="11.82" height="18" fill="#f5b14a"/>
+<text x="85" y="143.85" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#e6e9f2" text-anchor="middle" direction="rtl">‏⁦73⁩‏</text>
+<text x="31" y="143.85" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#e6e9f2" text-anchor="middle" direction="rtl">‏⁦11.8⁩‏</text>
+<text x="716" y="175.85" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11" fill="#e6e9f2" text-anchor="end" font-weight="700" direction="rtl">‏قصص مصورة‏</text>
+<rect x="120" y="163" width="431.36" height="18" fill="#2e364b"/>
+<rect x="191.43" y="163" width="359.93" height="18" fill="#4cc38a"/>
+<text x="370.89" y="175.15" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#0f1219" text-anchor="middle" font-weight="700" direction="rtl">‏⁦82⁩‏</text>
+<rect x="169.42" y="163" width="21.01" height="18" fill="#ff7b72"/>
+<text x="179.42" y="175.15" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#0f1219" text-anchor="middle" font-weight="700" direction="rtl">‏⁦5⁩‏</text>
+<rect x="156.21" y="163" width="12.2" height="18" fill="#5aa9fa"/>
+<rect x="147.41" y="163" width="7.8" height="18" fill="#a3abc0"/>
+<rect x="120" y="163" width="26.41" height="18" fill="#f5b14a"/>
+<text x="133.2" y="175.15" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#0f1219" text-anchor="middle" font-weight="700" direction="rtl">‏⁦6⁩‏</text>
+<text x="85" y="175.85" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#e6e9f2" text-anchor="middle" direction="rtl">‏⁦98⁩‏</text>
+<text x="31" y="175.85" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11" fill="#e6e9f2" text-anchor="middle" direction="rtl">‏غير متوفر‏</text>
+</g>
+<ellipse cx="546.36" cy="204" rx="5" ry="5" fill="#4cc38a"/>
+<text x="535.36" y="207.5" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#a3abc0" text-anchor="end" direction="rtl">‏في الموعد‏</text>
+<ellipse cx="465.93" cy="204" rx="5" ry="5" fill="#ff7b72"/>
+<text x="454.93" y="207.5" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#a3abc0" text-anchor="end" direction="rtl">‏متأخرة‏</text>
+<ellipse cx="399.02" cy="204" rx="5" ry="5" fill="#5aa9fa"/>
+<text x="388.02" y="207.5" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#a3abc0" text-anchor="end" direction="rtl">‏مجدّدة‏</text>
+<ellipse cx="337.42" cy="204" rx="5" ry="5" fill="#a3abc0"/>
+<text x="326.42" y="207.5" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#a3abc0" text-anchor="end" direction="rtl">‏مفقودة‏</text>
+<ellipse cx="270.51" cy="204" rx="5" ry="5" fill="#f5b14a"/>
+<text x="259.51" y="207.5" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#a3abc0" text-anchor="end" direction="rtl">‏تالفة‏</text>
+<text x="716" y="233.09" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9" fill="#a3abc0" text-anchor="end" direction="rtl">‏أرقام تجريبية للتوضيح فقط.‏</text>
+</svg>

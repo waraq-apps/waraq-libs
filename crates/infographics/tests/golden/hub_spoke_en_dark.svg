@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="353.52" viewBox="0 0 720 353.52" role="img">
+<title>Waraq infographic: hub_spoke</title>
+<desc>Hub and Spokes: Reading programme, Children, Story hour and picture-book mornings, Teens, Film club and writing group, Adults, Reading clubs and author talks, Seniors, Large-print corner and tea afternoons, Schools, Class visits and book boxes, Sample figures, for illustration only.</desc>
+<g data-name="Spokes">
+<line x1="360" y1="164.32" x2="360" y2="37" stroke="#76809a" stroke-width="3"/>
+<line x1="360" y1="164.32" x2="606.74" y2="124.98" stroke="#76809a" stroke-width="3"/>
+<line x1="360" y1="164.32" x2="512.5" y2="267.32" stroke="#76809a" stroke-width="3"/>
+<line x1="360" y1="164.32" x2="207.51" y2="267.32" stroke="#76809a" stroke-width="3"/>
+<line x1="360" y1="164.32" x2="113.26" y2="124.98" stroke="#76809a" stroke-width="3"/>
+</g>
+<g data-name="Hub">
+<ellipse cx="360" cy="164.32" rx="78.32" ry="78.32" fill="#343843"/>
+<text x="360" y="160.6" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="12" fill="#e6e9f2" text-anchor="middle" font-weight="700">Reading</text>
+<text x="360" y="176.44" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="12" fill="#e6e9f2" text-anchor="middle" font-weight="700">programme</text>
+</g>
+<g data-name="Node">
+<rect x="267.44" y="4" width="185.12" height="66" rx="8" fill="#171b26" stroke="#39425a" stroke-width="1"/>
+<rect x="267.44" y="4" width="185.12" height="26.52" rx="8" fill="#5aa9fa"/>
+<rect x="267.44" y="17.26" width="185.12" height="13.26" fill="#5aa9fa"/>
+<text x="275.44" y="21.11" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#0f1219" text-anchor="start" font-weight="700">Children</text>
+<text x="275.44" y="46.62" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#e6e9f2" text-anchor="start">Story hour and picture-book</text>
+<text x="275.44" y="59.82" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#e6e9f2" text-anchor="start">mornings</text>
+</g>
+<g data-name="Node">
+<rect x="514.18" y="91.98" width="185.12" height="66" rx="8" fill="#171b26" stroke="#39425a" stroke-width="1"/>
+<rect x="514.18" y="91.98" width="185.12" height="26.52" rx="8" fill="#5eead4"/>
+<rect x="514.18" y="105.24" width="185.12" height="13.26" fill="#5eead4"/>
+<text x="522.18" y="109.09" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#0f1219" text-anchor="start" font-weight="700">Teens</text>
+<text x="522.18" y="134.6" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#e6e9f2" text-anchor="start">Film club and writing group</text>
+</g>
+<g data-name="Node">
+<rect x="419.94" y="234.32" width="185.12" height="66" rx="8" fill="#171b26" stroke="#39425a" stroke-width="1"/>
+<rect x="419.94" y="234.32" width="185.12" height="26.52" rx="8" fill="#4cc38a"/>
+<rect x="419.94" y="247.58" width="185.12" height="13.26" fill="#4cc38a"/>
+<text x="427.94" y="251.43" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#0f1219" text-anchor="start" font-weight="700">Adults</text>
+<text x="427.94" y="276.94" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#e6e9f2" text-anchor="start">Reading clubs and author talks</text>
+</g>
+<g data-name="Node">
+<rect x="114.95" y="234.32" width="185.12" height="66" rx="8" fill="#171b26" stroke="#39425a" stroke-width="1"/>
+<rect x="114.95" y="234.32" width="185.12" height="26.52" rx="8" fill="#b79cff"/>
+<rect x="114.95" y="247.58" width="185.12" height="13.26" fill="#b79cff"/>
+<text x="122.95" y="251.43" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#0f1219" text-anchor="start" font-weight="700">Seniors</text>
+<text x="122.95" y="276.94" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#e6e9f2" text-anchor="start">Large-print corner and tea</text>
+<text x="122.95" y="290.14" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#e6e9f2" text-anchor="start">afternoons</text>
+</g>
+<g data-name="Node">
+<rect x="20.7" y="91.98" width="185.12" height="66" rx="8" fill="#171b26" stroke="#39425a" stroke-width="1"/>
+<rect x="20.7" y="91.98" width="185.12" height="26.52" rx="8" fill="#f06aa5"/>
+<rect x="20.7" y="105.24" width="185.12" height="13.26" fill="#f06aa5"/>
+<text x="28.7" y="109.09" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#0f1219" text-anchor="start" font-weight="700">Schools</text>
+<text x="28.7" y="134.6" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#e6e9f2" text-anchor="start">Class visits and book boxes</text>
+</g>
+<text x="4" y="343.73" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#a3abc0" text-anchor="start" font-style="italic">Sample figures, for illustration only.</text>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="292.76" viewBox="0 0 720 292.76" role="img">
+<title>Waraq infographic: h_bars</title>
+<desc>Horizontal Bars: LOANS BY CATEGORY, Fiction, 186 loans, Children&apos;s books, 164 loans, Non-fiction, 139 loans, Comics and graphic novels, 98 loans, Audio books, 73 loans, Reference, 51 loans, Local history, 29 loans, 7 other shelves, 7 loans each, Sample figures, for illustration only.</desc>
+<text x="4" y="13.09" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="start" font-weight="700">LOANS BY CATEGORY</text>
+<g data-name="Bars">
+<text x="4" y="42.73" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#2c2c2c" text-anchor="start">Fiction</text>
+<rect x="229.6" y="30.88" width="402.21" height="16" rx="3" fill="#1473e6"/>
+<text x="639.81" y="42.73" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#2c2c2c" text-anchor="start" font-weight="700">186 loans</text>
+<text x="4" y="72.73" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#2c2c2c" text-anchor="start">Children&apos;s books</text>
+<rect x="229.6" y="60.88" width="354.63" height="16" rx="3" fill="#1473e6"/>
+<text x="592.23" y="72.73" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#2c2c2c" text-anchor="start" font-weight="700">164 loans</text>
+<text x="4" y="102.73" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#2c2c2c" text-anchor="start">Non-fiction</text>
+<rect x="229.6" y="90.88" width="300.57" height="16" rx="3" fill="#1473e6"/>
+<text x="538.17" y="102.73" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#2c2c2c" text-anchor="start" font-weight="700">139 loans</text>
+<text x="4" y="132.73" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#2c2c2c" text-anchor="start">Comics and graphic novels</text>
+<rect x="229.6" y="120.88" width="211.92" height="16" rx="3" fill="#1473e6"/>
+<text x="449.52" y="132.73" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#2c2c2c" text-anchor="start" font-weight="700">98 loans</text>
+<text x="4" y="162.73" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#2c2c2c" text-anchor="start">Audio books</text>
+<rect x="229.6" y="150.88" width="157.86" height="16" rx="3" fill="#1473e6"/>
+<text x="395.46" y="162.73" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#2c2c2c" text-anchor="start" font-weight="700">73 loans</text>
+<text x="4" y="192.73" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#2c2c2c" text-anchor="start">Reference</text>
+<rect x="229.6" y="180.88" width="110.28" height="16" rx="3" fill="#1473e6"/>
+<text x="347.88" y="192.73" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#2c2c2c" text-anchor="start" font-weight="700">51 loans</text>
+<text x="4" y="222.73" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#2c2c2c" text-anchor="start">Local history</text>
+<rect x="229.6" y="210.88" width="62.71" height="16" rx="3" fill="#1473e6"/>
+<text x="300.31" y="222.73" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#2c2c2c" text-anchor="start" font-weight="700">29 loans</text>
+<text x="4" y="252.73" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#2c2c2c" text-anchor="start">7 other shelves</text>
+<rect x="229.6" y="240.88" width="15.14" height="16" rx="3" fill="#1473e6"/>
+<text x="252.74" y="252.73" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#2c2c2c" text-anchor="start" font-weight="700">7 loans each</text>
+</g>
+<text x="4" y="282.97" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="start" font-style="italic">Sample figures, for illustration only.</text>
+</svg>

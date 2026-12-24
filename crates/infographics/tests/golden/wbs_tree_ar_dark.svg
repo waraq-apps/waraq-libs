@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="259.24" viewBox="0 0 720 259.24" role="img">
+<title>Waraq infographic: wbs_tree</title>
+<desc>شجرة التفرّع: برنامج القراءة الربيعي، المكان، على المسار، حجز القاعة، وصول المقاعد، اختبار الصوت، المحتوى، معرّض للخطر، قائمة الكتب، المؤلفون الضيوف، الملصقات، النشرات، الأشخاص، متعثر، المتطوعون، التدريب، الميزانية، مخطط، العرض الأول، العرض الثاني، الاعتماد النهائي، تم، تم جزئيًا، متعثر، مخطط، أرقام تجريبية للتوضيح فقط.</desc>
+<g data-name="Root">
+<rect x="210.48" y="4" width="299.04" height="35.16" rx="8" fill="#343843"/>
+<text x="360" y="26.13" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="13" fill="#e6e9f2" text-anchor="middle" font-weight="700" direction="rtl">‏برنامج القراءة الربيعي‏</text>
+</g>
+<g data-name="Connectors">
+<line x1="360" y1="39.16" x2="360" y2="57.16" stroke="#76809a" stroke-width="1.5"/>
+<line x1="630.75" y1="57.16" x2="89.25" y2="57.16" stroke="#76809a" stroke-width="1.5"/>
+<line x1="630.75" y1="57.16" x2="630.75" y2="71.16" stroke="#76809a" stroke-width="1.5"/>
+<line x1="450.25" y1="57.16" x2="450.25" y2="71.16" stroke="#76809a" stroke-width="1.5"/>
+<line x1="269.75" y1="57.16" x2="269.75" y2="71.16" stroke="#76809a" stroke-width="1.5"/>
+<line x1="89.25" y1="57.16" x2="89.25" y2="71.16" stroke="#76809a" stroke-width="1.5"/>
+</g>
+<g data-name="Branch">
+<rect x="545.5" y="71.16" width="170.5" height="44.4" rx="8" fill="#4cc38a"/>
+<text x="630.75" y="90.27" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11" fill="#0f1219" text-anchor="middle" font-weight="700" direction="rtl">‏المكان‏</text>
+<text x="630.75" y="104.77" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9" fill="#182d2a" text-anchor="middle" direction="rtl">‏على المسار‏</text>
+<ellipse cx="710.5" cy="132.16" rx="5.5" ry="5.5" fill="#4cc38a"/>
+<polyline points="707.73,132.25 709.71,134.24 713.04,130.31" fill="none" stroke="#0f1219" stroke-width="1.29" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="699" y="135.66" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#e6e9f2" text-anchor="end" direction="rtl">‏حجز القاعة‏</text>
+<ellipse cx="710.5" cy="151.36" rx="5.5" ry="5.5" fill="#4cc38a"/>
+<polyline points="707.73,151.45 709.71,153.44 713.04,149.51" fill="none" stroke="#0f1219" stroke-width="1.29" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="699" y="154.86" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#e6e9f2" text-anchor="end" direction="rtl">‏وصول المقاعد‏</text>
+<ellipse cx="710.5" cy="170.56" rx="5.5" ry="5.5" fill="#171b26" stroke="#f5b14a" stroke-width="2"/>
+<polygon points="710.5,175.06 711.66,174.91 712.75,174.46 713.68,173.74 714.4,172.81 714.85,171.72 715,170.56 714.85,169.4 714.4,168.31 713.68,167.38 712.75,166.66 711.66,166.21 710.5,166.06" fill="#f5b14a"/>
+<text x="699" y="174.06" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#e6e9f2" text-anchor="end" direction="rtl">‏اختبار الصوت‏</text>
+</g>
+<g data-name="Branch">
+<rect x="365" y="71.16" width="170.5" height="44.4" rx="8" fill="#f5b14a"/>
+<text x="450.25" y="90.27" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11" fill="#0f1219" text-anchor="middle" font-weight="700" direction="rtl">‏المحتوى‏</text>
+<text x="450.25" y="104.77" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9" fill="#322a20" text-anchor="middle" direction="rtl">‏معرّض للخطر‏</text>
+<ellipse cx="530" cy="132.16" rx="5.5" ry="5.5" fill="#171b26" stroke="#f5b14a" stroke-width="2"/>
+<polygon points="530,136.66 531.16,136.51 532.25,136.06 533.18,135.34 533.9,134.41 534.35,133.32 534.5,132.16 534.35,131 533.9,129.91 533.18,128.98 532.25,128.26 531.16,127.81 530,127.66" fill="#f5b14a"/>
+<text x="518.5" y="135.66" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#e6e9f2" text-anchor="end" direction="rtl">‏قائمة الكتب‏</text>
+<ellipse cx="530" cy="151.36" rx="5.5" ry="5.5" fill="#ff7b72"/>
+<line x1="532.42" y1="148.94" x2="527.58" y2="153.78" stroke="#0f1219" stroke-width="1.54"/>
+<line x1="532.42" y1="153.78" x2="527.58" y2="148.94" stroke="#0f1219" stroke-width="1.54"/>
+<text x="518.5" y="154.86" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#e6e9f2" text-anchor="end" direction="rtl">‏المؤلفون الضيوف‏</text>
+<ellipse cx="530" cy="170.56" rx="5.5" ry="5.5" fill="#4cc38a"/>
+<polyline points="527.23,170.65 529.21,172.64 532.54,168.71" fill="none" stroke="#0f1219" stroke-width="1.29" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="518.5" y="174.06" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#e6e9f2" text-anchor="end" direction="rtl">‏الملصقات‏</text>
+<ellipse cx="530" cy="189.76" rx="5.5" ry="5.5" fill="#4cc38a"/>
+<polyline points="527.23,189.85 529.21,191.84 532.54,187.91" fill="none" stroke="#0f1219" stroke-width="1.29" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="518.5" y="193.26" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#e6e9f2" text-anchor="end" direction="rtl">‏النشرات‏</text>
+</g>
+<g data-name="Branch">
+<rect x="184.5" y="71.16" width="170.5" height="44.4" rx="8" fill="#ff7b72"/>
+<text x="269.75" y="90.27" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11" fill="#0f1219" text-anchor="middle" font-weight="700" direction="rtl">‏الأشخاص‏</text>
+<text x="269.75" y="104.77" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9" fill="#332226" text-anchor="middle" direction="rtl">‏متعثر‏</text>
+<ellipse cx="349.5" cy="132.16" rx="5.5" ry="5.5" fill="#ff7b72"/>
+<line x1="351.92" y1="129.74" x2="347.08" y2="134.58" stroke="#0f1219" stroke-width="1.54"/>
+<line x1="351.92" y1="134.58" x2="347.08" y2="129.74" stroke="#0f1219" stroke-width="1.54"/>
+<text x="338" y="135.66" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#e6e9f2" text-anchor="end" direction="rtl">‏المتطوعون‏</text>
+<ellipse cx="349.5" cy="151.36" rx="5.5" ry="5.5" fill="#171b26" stroke="#f5b14a" stroke-width="2"/>
+<polygon points="349.5,155.86 350.66,155.71 351.75,155.26 352.68,154.54 353.4,153.61 353.85,152.52 354,151.36 353.85,150.2 353.4,149.11 352.68,148.18 351.75,147.46 350.66,147.01 349.5,146.86" fill="#f5b14a"/>
+<text x="338" y="154.86" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#e6e9f2" text-anchor="end" direction="rtl">‏التدريب‏</text>
+</g>
+<g data-name="Branch">
+<rect x="4" y="71.16" width="170.5" height="44.4" rx="8" fill="#a3abc0"/>
+<text x="89.25" y="90.27" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="11" fill="#0f1219" text-anchor="middle" font-weight="700" direction="rtl">‏الميزانية‏</text>
+<text x="89.25" y="104.77" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9" fill="#252932" text-anchor="middle" direction="rtl">‏مخطط‏</text>
+<ellipse cx="169" cy="132.16" rx="4.4" ry="4.4" fill="#a3abc0"/>
+<text x="157.5" y="135.66" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#e6e9f2" text-anchor="end" direction="rtl">‏العرض الأول‏</text>
+<ellipse cx="169" cy="151.36" rx="4.4" ry="4.4" fill="#a3abc0"/>
+<text x="157.5" y="154.86" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#e6e9f2" text-anchor="end" direction="rtl">‏العرض الثاني‏</text>
+<ellipse cx="169" cy="170.56" rx="4.4" ry="4.4" fill="#a3abc0"/>
+<text x="157.5" y="174.06" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#e6e9f2" text-anchor="end" direction="rtl">‏الاعتماد النهائي‏</text>
+</g>
+<ellipse cx="708.5" cy="220.36" rx="7.5" ry="7.5" fill="#4cc38a"/>
+<polyline points="704.72,220.49 707.43,223.2 711.97,217.84" fill="none" stroke="#0f1219" stroke-width="1.76" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="695" y="223.86" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#a3abc0" text-anchor="end" direction="rtl">‏تم‏</text>
+<ellipse cx="657.86" cy="220.36" rx="7.5" ry="7.5" fill="#171b26" stroke="#f5b14a" stroke-width="2"/>
+<polygon points="657.86,226.86 659.54,226.64 661.11,225.99 662.46,224.96 663.49,223.61 664.14,222.04 664.36,220.36 664.14,218.68 663.49,217.11 662.46,215.76 661.11,214.73 659.54,214.08 657.86,213.86" fill="#f5b14a"/>
+<text x="644.36" y="223.86" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#a3abc0" text-anchor="end" direction="rtl">‏تم جزئيًا‏</text>
+<ellipse cx="577.76" cy="220.36" rx="7.5" ry="7.5" fill="#ff7b72"/>
+<line x1="581.06" y1="217.06" x2="574.46" y2="223.66" stroke="#0f1219" stroke-width="2.1"/>
+<line x1="581.06" y1="223.66" x2="574.46" y2="217.06" stroke="#0f1219" stroke-width="2.1"/>
+<text x="564.26" y="223.86" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#a3abc0" text-anchor="end" direction="rtl">‏متعثر‏</text>
+<ellipse cx="513.66" cy="220.36" rx="5" ry="5" fill="#a3abc0"/>
+<text x="502.66" y="223.86" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="10" fill="#a3abc0" text-anchor="end" direction="rtl">‏مخطط‏</text>
+<text x="716" y="249.45" font-family="IBM Plex Sans Arabic, Inter, sans-serif" font-size="9" fill="#a3abc0" text-anchor="end" direction="rtl">‏أرقام تجريبية للتوضيح فقط.‏</text>
+</svg>

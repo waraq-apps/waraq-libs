@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="116.88" viewBox="0 0 720 116.88" role="img">
+<title>Waraq infographic: process_cards</title>
+<desc>Process Cards: 3480, Visits, this month, 214, New members, joined at the desk, 37, Events booked, by members, Sample figures, for illustration only.</desc>
+<g data-name="Card 1">
+<rect x="4" y="4" width="213.33" height="84" rx="8" fill="#1473e6"/>
+<text x="18" y="50.32" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="32" fill="#ffffff" text-anchor="start" font-weight="700">3480</text>
+<text x="111.41" y="31.13" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="13" fill="#ffffff" text-anchor="start" font-weight="700">Visits</text>
+<text x="111.41" y="49.26" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#ffffff" text-anchor="start">this month</text>
+</g>
+<polygon points="223.33,41.5 236.53,41.5 236.53,37 247.33,46 236.53,55 236.53,50.5 223.33,50.5" fill="#c1c1c1"/>
+<g data-name="Card 2">
+<rect x="253.33" y="4" width="213.33" height="84" rx="8" fill="#0f766e"/>
+<text x="267.33" y="52.34" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="34" fill="#ffffff" text-anchor="start" font-weight="700">214</text>
+<text x="344.21" y="31.13" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="13" fill="#ffffff" text-anchor="start" font-weight="700">New members</text>
+<text x="344.21" y="49.26" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#ffffff" text-anchor="start">joined at the desk</text>
+</g>
+<polygon points="472.67,41.5 485.87,41.5 485.87,37 496.67,46 485.87,55 485.87,50.5 472.67,50.5" fill="#c1c1c1"/>
+<g data-name="Card 3">
+<rect x="502.67" y="4" width="213.33" height="84" rx="8" fill="#1b7f4a"/>
+<text x="516.67" y="52.34" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="34" fill="#ffffff" text-anchor="start" font-weight="700">37</text>
+<text x="571.91" y="31.13" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="13" fill="#ffffff" text-anchor="start" font-weight="700">Events booked</text>
+<text x="571.91" y="49.26" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#ffffff" text-anchor="start">by members</text>
+</g>
+<text x="4" y="107.09" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#5e5e5e" text-anchor="start" font-style="italic">Sample figures, for illustration only.</text>
+</svg>

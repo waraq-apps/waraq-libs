@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="259.24" viewBox="0 0 720 259.24" role="img">
+<title>Waraq infographic: wbs_tree</title>
+<desc>Tree: Spring reading programme, Venue, On track, Hall booked, Chairs delivered, Sound check, Content, At risk, Book list, Guest authors, Posters, Leaflets, People, Blocked, Volunteers, Training, Budget, Planned, First quote, Second quote, Final sign-off, Done, Partly done, Blocked, Planned, Sample figures, for illustration only.</desc>
+<g data-name="Root">
+<rect x="210.48" y="4" width="299.04" height="35.16" rx="8" fill="#343843"/>
+<text x="360" y="26.13" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="13" fill="#e6e9f2" text-anchor="middle" font-weight="700">Spring reading programme</text>
+</g>
+<g data-name="Connectors">
+<line x1="360" y1="39.16" x2="360" y2="57.16" stroke="#76809a" stroke-width="1.5"/>
+<line x1="89.25" y1="57.16" x2="630.75" y2="57.16" stroke="#76809a" stroke-width="1.5"/>
+<line x1="89.25" y1="57.16" x2="89.25" y2="71.16" stroke="#76809a" stroke-width="1.5"/>
+<line x1="269.75" y1="57.16" x2="269.75" y2="71.16" stroke="#76809a" stroke-width="1.5"/>
+<line x1="450.25" y1="57.16" x2="450.25" y2="71.16" stroke="#76809a" stroke-width="1.5"/>
+<line x1="630.75" y1="57.16" x2="630.75" y2="71.16" stroke="#76809a" stroke-width="1.5"/>
+</g>
+<g data-name="Branch">
+<rect x="4" y="71.16" width="170.5" height="44.4" rx="8" fill="#4cc38a"/>
+<text x="89.25" y="90.27" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#0f1219" text-anchor="middle" font-weight="700">Venue</text>
+<text x="89.25" y="104.77" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#182d2a" text-anchor="middle">On track</text>
+<ellipse cx="9.5" cy="132.16" rx="5.5" ry="5.5" fill="#4cc38a"/>
+<polyline points="6.96,132.25 8.95,134.24 12.27,130.31" fill="none" stroke="#0f1219" stroke-width="1.29" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="21" y="135.66" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#e6e9f2" text-anchor="start">Hall booked</text>
+<ellipse cx="9.5" cy="151.36" rx="5.5" ry="5.5" fill="#4cc38a"/>
+<polyline points="6.96,151.45 8.95,153.44 12.27,149.51" fill="none" stroke="#0f1219" stroke-width="1.29" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="21" y="154.86" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#e6e9f2" text-anchor="start">Chairs delivered</text>
+<ellipse cx="9.5" cy="170.56" rx="5.5" ry="5.5" fill="#171b26" stroke="#f5b14a" stroke-width="2"/>
+<polygon points="9.5,175.06 8.34,174.91 7.25,174.46 6.32,173.74 5.6,172.81 5.15,171.72 5,170.56 5.15,169.4 5.6,168.31 6.32,167.38 7.25,166.66 8.34,166.21 9.5,166.06" fill="#f5b14a"/>
+<text x="21" y="174.06" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#e6e9f2" text-anchor="start">Sound check</text>
+</g>
+<g data-name="Branch">
+<rect x="184.5" y="71.16" width="170.5" height="44.4" rx="8" fill="#f5b14a"/>
+<text x="269.75" y="90.27" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#0f1219" text-anchor="middle" font-weight="700">Content</text>
+<text x="269.75" y="104.77" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#322a20" text-anchor="middle">At risk</text>
+<ellipse cx="190" cy="132.16" rx="5.5" ry="5.5" fill="#171b26" stroke="#f5b14a" stroke-width="2"/>
+<polygon points="190,136.66 188.84,136.51 187.75,136.06 186.82,135.34 186.1,134.41 185.65,133.32 185.5,132.16 185.65,131 186.1,129.91 186.82,128.98 187.75,128.26 188.84,127.81 190,127.66" fill="#f5b14a"/>
+<text x="201.5" y="135.66" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#e6e9f2" text-anchor="start">Book list</text>
+<ellipse cx="190" cy="151.36" rx="5.5" ry="5.5" fill="#ff7b72"/>
+<line x1="187.58" y1="148.94" x2="192.42" y2="153.78" stroke="#0f1219" stroke-width="1.54"/>
+<line x1="187.58" y1="153.78" x2="192.42" y2="148.94" stroke="#0f1219" stroke-width="1.54"/>
+<text x="201.5" y="154.86" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#e6e9f2" text-anchor="start">Guest authors</text>
+<ellipse cx="190" cy="170.56" rx="5.5" ry="5.5" fill="#4cc38a"/>
+<polyline points="187.46,170.65 189.45,172.64 192.77,168.71" fill="none" stroke="#0f1219" stroke-width="1.29" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="201.5" y="174.06" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#e6e9f2" text-anchor="start">Posters</text>
+<ellipse cx="190" cy="189.76" rx="5.5" ry="5.5" fill="#4cc38a"/>
+<polyline points="187.46,189.85 189.45,191.84 192.77,187.91" fill="none" stroke="#0f1219" stroke-width="1.29" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="201.5" y="193.26" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#e6e9f2" text-anchor="start">Leaflets</text>
+</g>
+<g data-name="Branch">
+<rect x="365" y="71.16" width="170.5" height="44.4" rx="8" fill="#ff7b72"/>
+<text x="450.25" y="90.27" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#0f1219" text-anchor="middle" font-weight="700">People</text>
+<text x="450.25" y="104.77" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#332226" text-anchor="middle">Blocked</text>
+<ellipse cx="370.5" cy="132.16" rx="5.5" ry="5.5" fill="#ff7b72"/>
+<line x1="368.08" y1="129.74" x2="372.92" y2="134.58" stroke="#0f1219" stroke-width="1.54"/>
+<line x1="368.08" y1="134.58" x2="372.92" y2="129.74" stroke="#0f1219" stroke-width="1.54"/>
+<text x="382" y="135.66" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#e6e9f2" text-anchor="start">Volunteers</text>
+<ellipse cx="370.5" cy="151.36" rx="5.5" ry="5.5" fill="#171b26" stroke="#f5b14a" stroke-width="2"/>
+<polygon points="370.5,155.86 369.34,155.71 368.25,155.26 367.32,154.54 366.6,153.61 366.15,152.52 366,151.36 366.15,150.2 366.6,149.11 367.32,148.18 368.25,147.46 369.34,147.01 370.5,146.86" fill="#f5b14a"/>
+<text x="382" y="154.86" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#e6e9f2" text-anchor="start">Training</text>
+</g>
+<g data-name="Branch">
+<rect x="545.5" y="71.16" width="170.5" height="44.4" rx="8" fill="#a3abc0"/>
+<text x="630.75" y="90.27" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#0f1219" text-anchor="middle" font-weight="700">Budget</text>
+<text x="630.75" y="104.77" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#252932" text-anchor="middle">Planned</text>
+<ellipse cx="551" cy="132.16" rx="4.4" ry="4.4" fill="#a3abc0"/>
+<text x="562.5" y="135.66" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#e6e9f2" text-anchor="start">First quote</text>
+<ellipse cx="551" cy="151.36" rx="4.4" ry="4.4" fill="#a3abc0"/>
+<text x="562.5" y="154.86" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#e6e9f2" text-anchor="start">Second quote</text>
+<ellipse cx="551" cy="170.56" rx="4.4" ry="4.4" fill="#a3abc0"/>
+<text x="562.5" y="174.06" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#e6e9f2" text-anchor="start">Final sign-off</text>
+</g>
+<ellipse cx="11.5" cy="220.36" rx="7.5" ry="7.5" fill="#4cc38a"/>
+<polyline points="8.04,220.49 10.74,223.2 15.28,217.84" fill="none" stroke="#0f1219" stroke-width="1.76" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="25" y="223.86" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#a3abc0" text-anchor="start">Done</text>
+<ellipse cx="76.29" cy="220.36" rx="7.5" ry="7.5" fill="#171b26" stroke="#f5b14a" stroke-width="2"/>
+<polygon points="76.29,226.86 74.6,226.64 73.04,225.99 71.69,224.96 70.66,223.61 70.01,222.04 69.79,220.36 70.01,218.68 70.66,217.11 71.69,215.76 73.04,214.73 74.6,214.08 76.29,213.86" fill="#f5b14a"/>
+<text x="89.79" y="223.86" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#a3abc0" text-anchor="start">Partly done</text>
+<ellipse cx="172.14" cy="220.36" rx="7.5" ry="7.5" fill="#ff7b72"/>
+<line x1="168.84" y1="217.06" x2="175.44" y2="223.66" stroke="#0f1219" stroke-width="2.1"/>
+<line x1="168.84" y1="223.66" x2="175.44" y2="217.06" stroke="#0f1219" stroke-width="2.1"/>
+<text x="185.64" y="223.86" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#a3abc0" text-anchor="start">Blocked</text>
+<ellipse cx="249.11" cy="220.36" rx="5" ry="5" fill="#a3abc0"/>
+<text x="260.11" y="223.86" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#a3abc0" text-anchor="start">Planned</text>
+<text x="4" y="249.45" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#a3abc0" text-anchor="start" font-style="italic">Sample figures, for illustration only.</text>
+</svg>

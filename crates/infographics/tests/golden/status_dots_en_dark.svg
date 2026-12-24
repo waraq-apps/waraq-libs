@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="230.88" viewBox="0 0 720 230.88" role="img">
+<title>Waraq infographic: status_dots</title>
+<desc>Status Dots List: Put the new-books list online, Web team, Live since March, Answer messages within a day, Front desk, Met on weekdays; weekends slower, Check every shelf label, Floor staff, Not started, Offer large-print copies, Lending, Ordered; half have arrived, Publish the term calendar, Events, Posted in all branches, Done, Partly done, Not started, Sample figures, for illustration only.</desc>
+<g data-name="Rows">
+<text x="4" y="24.85" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#e6e9f2" text-anchor="start" font-weight="700">Put the new-books list online</text>
+<text x="272.32" y="24.5" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#a3abc0" text-anchor="start">Web team</text>
+<ellipse cx="407.24" cy="21" rx="9" ry="9" fill="#4cc38a"/>
+<polyline points="403.08,21.15 406.33,24.4 411.78,17.98" fill="none" stroke="#0f1219" stroke-width="2.12" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="428.24" y="24.5" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#a3abc0" text-anchor="start">Live since March</text>
+<line x1="4" y1="38" x2="716" y2="38" stroke="#39425a" stroke-width="1"/>
+<text x="4" y="58.85" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#e6e9f2" text-anchor="start" font-weight="700">Answer messages within a day</text>
+<text x="272.32" y="58.5" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#a3abc0" text-anchor="start">Front desk</text>
+<ellipse cx="407.24" cy="55" rx="9" ry="9" fill="#171b26" stroke="#f5b14a" stroke-width="2"/>
+<polygon points="407.24,63 405.17,62.73 403.24,61.93 401.58,60.66 400.31,59 399.51,57.07 399.24,55 399.51,52.93 400.31,51 401.58,49.34 403.24,48.07 405.17,47.27 407.24,47" fill="#f5b14a"/>
+<text x="428.24" y="58.5" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#a3abc0" text-anchor="start">Met on weekdays; weekends slower</text>
+<line x1="4" y1="72" x2="716" y2="72" stroke="#39425a" stroke-width="1"/>
+<text x="4" y="92.85" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#e6e9f2" text-anchor="start" font-weight="700">Check every shelf label</text>
+<text x="272.32" y="92.5" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#a3abc0" text-anchor="start">Floor staff</text>
+<ellipse cx="407.24" cy="89" rx="9" ry="9" fill="#171b26" stroke="#76809a" stroke-width="1.5"/>
+<text x="428.24" y="92.5" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#a3abc0" text-anchor="start">Not started</text>
+<line x1="4" y1="106" x2="716" y2="106" stroke="#39425a" stroke-width="1"/>
+<text x="4" y="126.85" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#e6e9f2" text-anchor="start" font-weight="700">Offer large-print copies</text>
+<text x="272.32" y="126.5" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#a3abc0" text-anchor="start">Lending</text>
+<ellipse cx="407.24" cy="123" rx="9" ry="9" fill="#171b26" stroke="#f5b14a" stroke-width="2"/>
+<polygon points="407.24,131 405.17,130.73 403.24,129.93 401.58,128.66 400.31,127 399.51,125.07 399.24,123 399.51,120.93 400.31,119 401.58,117.34 403.24,116.07 405.17,115.27 407.24,115" fill="#f5b14a"/>
+<text x="428.24" y="126.5" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#a3abc0" text-anchor="start">Ordered; half have arrived</text>
+<line x1="4" y1="140" x2="716" y2="140" stroke="#39425a" stroke-width="1"/>
+<text x="4" y="160.85" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#e6e9f2" text-anchor="start" font-weight="700">Publish the term calendar</text>
+<text x="272.32" y="160.5" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#a3abc0" text-anchor="start">Events</text>
+<ellipse cx="407.24" cy="157" rx="9" ry="9" fill="#4cc38a"/>
+<polyline points="403.08,157.15 406.33,160.4 411.78,153.98" fill="none" stroke="#0f1219" stroke-width="2.12" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="428.24" y="160.5" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#a3abc0" text-anchor="start">Posted in all branches</text>
+<line x1="4" y1="174" x2="716" y2="174" stroke="#39425a" stroke-width="1"/>
+</g>
+<ellipse cx="11.5" cy="192" rx="7.5" ry="7.5" fill="#4cc38a"/>
+<polyline points="8.04,192.13 10.74,194.84 15.28,189.48" fill="none" stroke="#0f1219" stroke-width="1.76" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="25" y="195.5" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#a3abc0" text-anchor="start">Done</text>
+<ellipse cx="76.29" cy="192" rx="7.5" ry="7.5" fill="#171b26" stroke="#f5b14a" stroke-width="2"/>
+<polygon points="76.29,198.5 74.6,198.28 73.04,197.63 71.69,196.6 70.66,195.25 70.01,193.68 69.79,192 70.01,190.32 70.66,188.75 71.69,187.4 73.04,186.37 74.6,185.72 76.29,185.5" fill="#f5b14a"/>
+<text x="89.79" y="195.5" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#a3abc0" text-anchor="start">Partly done</text>
+<ellipse cx="172.14" cy="192" rx="7.5" ry="7.5" fill="#171b26" stroke="#76809a" stroke-width="1.5"/>
+<text x="185.64" y="195.5" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#a3abc0" text-anchor="start">Not started</text>
+<text x="4" y="221.09" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#a3abc0" text-anchor="start" font-style="italic">Sample figures, for illustration only.</text>
+</svg>

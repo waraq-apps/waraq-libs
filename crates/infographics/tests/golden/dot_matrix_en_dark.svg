@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="235.84" viewBox="0 0 720 235.84" role="img">
+<title>Waraq infographic: dot_matrix</title>
+<desc>Dot Matrix: Safety check, Stock count, Staff briefed, Doors open, Central, Open since March, Riverside, Opening next week, Hillview, Staff briefing on Monday, Eastgate, Stock count booked, Oakfield, Waiting for the safety check, Done, Not yet, Sample figures, for illustration only.</desc>
+<text x="256.6" y="13.09" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#a3abc0" text-anchor="middle" font-weight="700">Safety</text>
+<text x="256.6" y="24.97" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#a3abc0" text-anchor="middle" font-weight="700">check</text>
+<text x="310.6" y="13.09" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#a3abc0" text-anchor="middle" font-weight="700">Stock</text>
+<text x="310.6" y="24.97" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#a3abc0" text-anchor="middle" font-weight="700">count</text>
+<text x="364.6" y="13.09" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#a3abc0" text-anchor="middle" font-weight="700">Staff</text>
+<text x="364.6" y="24.97" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#a3abc0" text-anchor="middle" font-weight="700">briefed</text>
+<text x="418.6" y="13.09" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#a3abc0" text-anchor="middle" font-weight="700">Doors</text>
+<text x="418.6" y="24.97" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#a3abc0" text-anchor="middle" font-weight="700">open</text>
+<line x1="4" y1="33.76" x2="716" y2="33.76" stroke="#39425a" stroke-width="1"/>
+<g data-name="Row">
+<text x="4" y="52.61" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#e6e9f2" text-anchor="start" font-weight="700">Central</text>
+<ellipse cx="256.6" cy="48.76" rx="7.5" ry="7.5" fill="#5aa9fa"/>
+<polyline points="253.14,48.89 255.84,51.6 260.38,46.24" fill="none" stroke="#0f1219" stroke-width="1.76" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="310.6" cy="48.76" rx="7.5" ry="7.5" fill="#5aa9fa"/>
+<polyline points="307.14,48.89 309.84,51.6 314.38,46.24" fill="none" stroke="#0f1219" stroke-width="1.76" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="364.6" cy="48.76" rx="7.5" ry="7.5" fill="#5aa9fa"/>
+<polyline points="361.14,48.89 363.84,51.6 368.38,46.24" fill="none" stroke="#0f1219" stroke-width="1.76" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="418.6" cy="48.76" rx="7.5" ry="7.5" fill="#5aa9fa"/>
+<polyline points="415.14,48.89 417.84,51.6 422.38,46.24" fill="none" stroke="#0f1219" stroke-width="1.76" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="457.6" y="52.26" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#a3abc0" text-anchor="start">Open since March</text>
+</g>
+<line x1="4" y1="63.76" x2="716" y2="63.76" stroke="#39425a" stroke-width="1"/>
+<g data-name="Row">
+<text x="4" y="82.61" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#e6e9f2" text-anchor="start" font-weight="700">Riverside</text>
+<ellipse cx="256.6" cy="78.76" rx="7.5" ry="7.5" fill="#5aa9fa"/>
+<polyline points="253.14,78.89 255.84,81.6 260.38,76.24" fill="none" stroke="#0f1219" stroke-width="1.76" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="310.6" cy="78.76" rx="7.5" ry="7.5" fill="#5aa9fa"/>
+<polyline points="307.14,78.89 309.84,81.6 314.38,76.24" fill="none" stroke="#0f1219" stroke-width="1.76" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="364.6" cy="78.76" rx="7.5" ry="7.5" fill="#5aa9fa"/>
+<polyline points="361.14,78.89 363.84,81.6 368.38,76.24" fill="none" stroke="#0f1219" stroke-width="1.76" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="414.6" y1="78.76" x2="422.6" y2="78.76" stroke="#a3abc0" stroke-width="2"/>
+<text x="457.6" y="82.26" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#a3abc0" text-anchor="start">Opening next week</text>
+</g>
+<line x1="4" y1="93.76" x2="716" y2="93.76" stroke="#39425a" stroke-width="1"/>
+<g data-name="Row">
+<text x="4" y="112.61" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#e6e9f2" text-anchor="start" font-weight="700">Hillview</text>
+<ellipse cx="256.6" cy="108.76" rx="7.5" ry="7.5" fill="#5aa9fa"/>
+<polyline points="253.14,108.89 255.84,111.6 260.38,106.24" fill="none" stroke="#0f1219" stroke-width="1.76" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="310.6" cy="108.76" rx="7.5" ry="7.5" fill="#5aa9fa"/>
+<polyline points="307.14,108.89 309.84,111.6 314.38,106.24" fill="none" stroke="#0f1219" stroke-width="1.76" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="360.6" y1="108.76" x2="368.6" y2="108.76" stroke="#a3abc0" stroke-width="2"/>
+<line x1="414.6" y1="108.76" x2="422.6" y2="108.76" stroke="#a3abc0" stroke-width="2"/>
+<text x="457.6" y="112.26" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#a3abc0" text-anchor="start">Staff briefing on Monday</text>
+</g>
+<line x1="4" y1="123.76" x2="716" y2="123.76" stroke="#39425a" stroke-width="1"/>
+<g data-name="Row">
+<text x="4" y="142.61" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#e6e9f2" text-anchor="start" font-weight="700">Eastgate</text>
+<ellipse cx="256.6" cy="138.76" rx="7.5" ry="7.5" fill="#5aa9fa"/>
+<polyline points="253.14,138.89 255.84,141.6 260.38,136.24" fill="none" stroke="#0f1219" stroke-width="1.76" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="306.6" y1="138.76" x2="314.6" y2="138.76" stroke="#a3abc0" stroke-width="2"/>
+<line x1="360.6" y1="138.76" x2="368.6" y2="138.76" stroke="#a3abc0" stroke-width="2"/>
+<line x1="414.6" y1="138.76" x2="422.6" y2="138.76" stroke="#a3abc0" stroke-width="2"/>
+<text x="457.6" y="142.26" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#a3abc0" text-anchor="start">Stock count booked</text>
+</g>
+<line x1="4" y1="153.76" x2="716" y2="153.76" stroke="#39425a" stroke-width="1"/>
+<g data-name="Row">
+<text x="4" y="172.61" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="11" fill="#e6e9f2" text-anchor="start" font-weight="700">Oakfield</text>
+<line x1="252.6" y1="168.76" x2="260.6" y2="168.76" stroke="#a3abc0" stroke-width="2"/>
+<line x1="306.6" y1="168.76" x2="314.6" y2="168.76" stroke="#a3abc0" stroke-width="2"/>
+<line x1="360.6" y1="168.76" x2="368.6" y2="168.76" stroke="#a3abc0" stroke-width="2"/>
+<line x1="414.6" y1="168.76" x2="422.6" y2="168.76" stroke="#a3abc0" stroke-width="2"/>
+<text x="457.6" y="172.26" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#a3abc0" text-anchor="start">Waiting for the safety check</text>
+</g>
+<line x1="4" y1="183.76" x2="716" y2="183.76" stroke="#39425a" stroke-width="1"/>
+<ellipse cx="10.5" cy="200.36" rx="6.5" ry="6.5" fill="#5aa9fa"/>
+<polyline points="7.5,200.47 9.84,202.82 13.78,198.18" fill="none" stroke="#0f1219" stroke-width="1.53" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="23" y="203.86" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#a3abc0" text-anchor="start">Done</text>
+<line x1="69.79" y1="200.36" x2="80.79" y2="200.36" stroke="#a3abc0" stroke-width="2"/>
+<text x="87.79" y="203.86" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="10" fill="#a3abc0" text-anchor="start">Not yet</text>
+<text x="4" y="226.05" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-size="9" fill="#a3abc0" text-anchor="start" font-style="italic">Sample figures, for illustration only.</text>
+</svg>

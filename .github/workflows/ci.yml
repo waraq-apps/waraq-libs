@@ -44,6 +44,6 @@ jobs:
         shell: bash
         run: |
           cp proof/tools/gallery_sizes.rs.proof crates/menu/tests/it/gallery_sizes.rs
-          sed -i '0,/^\(pub(crate) \)\?mod /s//pub(crate) mod gallery_sizes;\n&/' crates/menu/tests/it/main.rs
+          sed -i 's/^pub(crate) mod ribbon_gallery;/&\npub(crate) mod gallery_sizes;/' crates/menu/tests/it/main.rs
           mv proof "$RUNNER_TEMP/proof"
       - run: cargo test --locked -p waraq-menu --features screen-testing --test it gallery_sizes -- --nocapture

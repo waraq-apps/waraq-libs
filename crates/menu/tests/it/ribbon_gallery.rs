@@ -321,7 +321,8 @@ fn a_rendered_gallery_tile_paints_a_checker_unless_it_opts_out() {
     assert!(with > without, "the default paints {with} shapes, the opt-out {without}: the grid is the difference");
 }
 
-/// A tile at a thumbnail size in points paints its picture that many points high, the size it was measured at.
+/// A captioned tile at a thumbnail size in points paints its picture that many points high, the size it was measured
+/// at. Without captions the picture takes the tile's whole height at every size.
 #[trial]
 fn a_gallery_paints_a_custom_thumbnail_at_its_own_size() {
     let painted = Rc::new(Cell::new(0.0_f32));
@@ -330,7 +331,7 @@ fn a_gallery_paints_a_custom_thumbnail_at_its_own_size() {
         let paint = |_: &ContentPainterCx, rect: Rect| seen.set(rect.height());
         let items: Vec<GalleryItem<'_, usize>> =
             (0..3).map(|at| GalleryItem { key: at, label: Label::from(format!("Tile {at}")), face: GalleryFace::Paint(&paint) }).collect();
-        let _ = Gallery::new("Styles", &items, None).tiles(3, 3).thumb(ThumbSize::Custom(ThumbPoints::new(60))).show(ui);
+        let _ = Gallery::new("Styles", &items, None).tiles(3, 3).caption(CaptionPlace::Below).thumb(ThumbSize::Custom(ThumbPoints::new(60))).show(ui);
     });
     fixture.settle();
     assert!((painted.get() - 60.0).abs() < 1.0, "painted {} points high", painted.get());

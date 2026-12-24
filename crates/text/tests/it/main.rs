@@ -19,6 +19,7 @@ pub(crate) mod paragraph;
 pub(crate) mod path_text;
 
 pub(crate) mod ruler;
+pub(crate) mod ruler_drag;
 pub(crate) mod spelling;
 pub(crate) mod style_options;
 pub(crate) mod style_panel;

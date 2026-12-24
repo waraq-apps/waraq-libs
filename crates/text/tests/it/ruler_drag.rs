@@ -1,0 +1,180 @@
+//! Each marker of the text ruler moves alone when dragged, as in Word and PowerPoint: the first-line triangle, the
+//! hanging triangle, the left box, the right marker and a tab stop.
+
+use egui::{Pos2, Vec2, pos2};
+use std::cell::RefCell;
+use std::rc::Rc;
+use waraq_behavior::EditEvent;
+use waraq_text::ui::ruler::{ParagraphModel, RulerValues, TabAlign, TabLeader, TabStop, TextRuler};
+use waraq_ui::buttons::Button;
+use waraq_ui::contract::{Bind, Props as _, Show as _, ShowContainer as _};
+use waraq_ui::layout_components::Stack;
+use waraq_ui::testing::{Fixture, trial};
+
+const WIDTH: f32 = 300.0;
+/// How far each drag goes, in the ruler's points, towards the paragraph's end.
+const BY: f32 = 36.0;
+const NAMES: [&str; 4] = ["First Line Indent", "Hanging Indent", "Left Indent", "Right Indent"];
+
+/// The values after one drag, as `[first line from the column's start, left, right, stop]`.
+fn places(values: &RulerValues) -> [f32; 4] {
+    [values.left_indent + values.first_line_indent, values.left_indent, values.right_indent, values.stops[0].position]
+}
+
+/// Drags once on a fresh ruler and gives the places before and after. `from` picks the press point from the fixture, the
+/// ruler's strip and the screen x of a distance from the start edge.
+fn dragged(
+    first_line_indent: f32,
+    rtl: bool,
+    scale: f32,
+    towards_end: f32,
+    from: &dyn Fn(&Fixture, egui::Rect, &dyn Fn(f32) -> f32) -> Pos2,
+) -> ([f32; 4], [f32; 4]) {
+    let start = RulerValues {
+        stops: vec![TabStop::new(200.0, TabAlign::Left, TabLeader::None)],
+        left_indent: 72.0,
+        first_line_indent,
+        right_indent: 36.0,
+    };
+    let before = places(&start);
+    let values = Rc::new(RefCell::new(start));
+    let shown = values.clone();
+    let mut fixture = Fixture::new(move |ui| {
+        Stack::new().show(ui, |ui, _| {
+            Button::new("Before").show(ui);
+            TextRuler::new("Ruler", Bind::bound(&mut *shown.borrow_mut()), WIDTH).right_to_left(rtl).show(ui);
+        });
+    });
+    fixture.pixels_per_point(scale).idle(6);
+    let strip = fixture.by_label("Ruler").expect("the ruler is named").rect;
+    let per_point = strip.width() / WIDTH;
+    let x = move |distance: f32| if rtl { strip.max.x - distance * per_point } else { strip.min.x + distance * per_point };
+    let press = from(&fixture, strip, &x);
+    let by = towards_end * per_point * if rtl { -1.0 } else { 1.0 };
+    fixture.drag_at(press, Vec2::new(by, 0.0)).idle(4);
+    let after = places(&values.borrow());
+    (before, after)
+}
+
+/// What differs from the wanted change, or nothing.
+fn check(case: &str, (before, after): ([f32; 4], [f32; 4]), moved: [f32; 4], failures: &mut Vec<String>) {
+    let change: Vec<f32> = after.iter().zip(before).map(|(after, before)| after - before).collect();
+    if change.iter().zip(moved).any(|(got, want)| (got - want).abs() > 7.0) {
+        failures.push(format!("{case}: [first line, left, right, stop] moved {change:?}, not {moved:?}"));
+    }
+}
+
+/// Pressed on the drawn shape: the marker pressed moves, and only it (the left box takes the first line along; the
+/// hanging marker leaves the first line where it is).
+#[trial]
+fn each_ruler_marker_moves_alone_when_its_shape_is_dragged() {
+    let mut failures = Vec::new();
+    for scale in [1.0, 1.25, 1.5] {
+        for rtl in [false, true] {
+            for first in [36.0, 0.0] {
+                let case = |marker: &str| format!("{marker} (first line {first:+}, rtl {rtl}, {scale}x)");
+                let line = 72.0 + first;
+                check(
+                    &case("first line"),
+                    dragged(first, rtl, scale, BY, &|_, strip, x| pos2(x(line), strip.min.y + 2.0)),
+                    [BY, 0.0, 0.0, 0.0],
+                    &mut failures,
+                );
+                check(
+                    &case("hanging"),
+                    dragged(first, rtl, scale, BY, &|_, strip, x| pos2(x(72.0), strip.max.y - 8.0)),
+                    [0.0, BY, 0.0, 0.0],
+                    &mut failures,
+                );
+                check(
+                    &case("left box"),
+                    dragged(first, rtl, scale, BY, &|_, strip, x| pos2(x(72.0), strip.max.y - 2.0)),
+                    [BY, BY, 0.0, 0.0],
+                    &mut failures,
+                );
+                check(
+                    &case("right"),
+                    dragged(first, rtl, scale, -BY, &|_, strip, x| pos2(x(WIDTH - 36.0), strip.max.y - 3.0)),
+                    [0.0, 0.0, BY, 0.0],
+                    &mut failures,
+                );
+                check(
+                    &case("tab stop"),
+                    dragged(first, rtl, scale, -BY, &|_, strip, x| pos2(x(200.0), strip.max.y - 3.0)),
+                    [0.0, 0.0, 0.0, -BY],
+                    &mut failures,
+                );
+            }
+        }
+    }
+    assert!(failures.is_empty(), "{} wrong drags:\n{}", failures.len(), failures.join("\n"));
+}
+
+/// Pressed at the centre of the marker's accessible rect, as a screen reader's click or a test does.
+#[trial]
+fn each_indent_marker_moves_alone_when_dragged_from_its_named_rect() {
+    let mut failures = Vec::new();
+    let moved = [[BY, 0.0, 0.0, 0.0], [0.0, BY, 0.0, 0.0], [BY, BY, 0.0, 0.0], [0.0, 0.0, BY, 0.0]];
+    for scale in [1.0, 1.25, 1.5] {
+        for rtl in [false, true] {
+            for first in [36.0, 0.0] {
+                for (name, moved) in NAMES.into_iter().zip(moved) {
+                    let towards_end = if name == "Right Indent" { -BY } else { BY };
+                    check(
+                        &format!("{name} (first line {first:+}, rtl {rtl}, {scale}x)"),
+                        dragged(first, rtl, scale, towards_end, &|fixture, _, _| fixture.by_label(name).expect("the marker is a part").rect.center()),
+                        moved,
+                        &mut failures,
+                    );
+                }
+            }
+        }
+    }
+    assert!(failures.is_empty(), "{} wrong drags:\n{}", failures.len(), failures.join("\n"));
+}
+
+/// Hosted as a slide editor does it: given values that change only by the events, a text box, a corner, a zoom, an
+/// origin inside the strip, `show_at` over a canvas, and no indents to begin with.
+#[trial]
+fn a_hosted_text_box_ruler_drags_its_first_line_marker() {
+    let mut failures = Vec::new();
+    for scale in [1.0, 1.25, 1.5] {
+        for zoom in [0.75_f32, 1.0, 1.33] {
+            let model = Rc::new(RefCell::new(RulerValues::default()));
+            let shown = model.clone();
+            let seen = Rc::new(RefCell::new(Vec::<String>::new()));
+            let log = seen.clone();
+            let mut fixture = Fixture::new(move |ui| {
+                let full = ui.available_rect_before_wrap();
+                let top = egui::Rect::from_min_size(pos2(full.min.x + 18.0, full.min.y + 40.0), Vec2::new(600.0, 18.0));
+                let corner = egui::Rect::from_min_size(pos2(full.min.x, full.min.y + 40.0), Vec2::new(18.0, 18.0));
+                let values = shown.borrow().clone();
+                let out = TextRuler::new("Ruler", Bind::given(values), WIDTH)
+                    .model(ParagraphModel::TextBox)
+                    .corner(corner)
+                    .scale(zoom)
+                    .origin(full.min.x + 120.0)
+                    .show_at(ui, top.union(corner));
+                for event in &out.edit.events {
+                    log.borrow_mut().push(format!("{event:?}").chars().take(160).collect());
+                    if let EditEvent::Commit { after, .. } | EditEvent::Set { after, .. } = event {
+                        *shown.borrow_mut() = after.clone();
+                    }
+                }
+            });
+            fixture.pixels_per_point(scale).idle(6);
+            let marker = fixture.by_label("First Line Indent").expect("the marker is a part").rect;
+            fixture.drag_at(marker.center(), Vec2::new(36.0 * zoom, 0.0)).idle(4);
+            let after = model.borrow().clone();
+            if (after.first_line_indent - 36.0).abs() > 7.0 || after.left_indent.abs() > 0.5 {
+                failures.push(format!(
+                    "{scale}x zoom {zoom}: marker {marker:?}, first {} left {}, events {:?}",
+                    after.first_line_indent,
+                    after.left_indent,
+                    seen.borrow()
+                ));
+            }
+        }
+    }
+    assert!(failures.is_empty(), "{} wrong:\n{}", failures.len(), failures.join("\n"));
+}

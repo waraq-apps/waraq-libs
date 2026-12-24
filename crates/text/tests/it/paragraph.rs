@@ -22,7 +22,7 @@ fn toggled(fixture: &Fixture, label: &str) -> Option<Mixed<bool>> {
 #[trial]
 fn word_paragraph_tabs_leave_mixed_boxes_unset_until_clicked() {
     let format = ParagraphFormat { breaks: Some(LineBreakOptions::default()), asian: Some(AsianTypography::default()), ..ParagraphFormat::default() };
-    let dialog = Rc::new(RefCell::new(ParagraphDialog::new(format).word(true).held_ok().tab(ParagraphTab::LineAndPageBreaks)));
+    let dialog = Rc::new(RefCell::new(ParagraphDialog::new(format).word(true).asian_typography(true).held_ok().tab(ParagraphTab::LineAndPageBreaks)));
     let shown = dialog.clone();
     let mut fixture = Fixture::new(move |ui| {
         let _ = shown.borrow_mut().show(ui, &DialogStack::default());

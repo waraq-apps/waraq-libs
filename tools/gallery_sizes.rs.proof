@@ -1,0 +1,32 @@
+//! Prints the picture height a gallery paints at each size, with and without captions.
+use std::cell::Cell;
+use std::rc::Rc;
+
+use egui::Rect;
+use waraq_menu::{Gallery, GalleryFace, GalleryItem};
+use waraq_ui::contract::Show as _;
+use waraq_ui::list::{ThumbPoints, ThumbSize};
+use waraq_ui::primitives::ContentPainterCx;
+use waraq_ui::runtime::env::Label;
+use waraq_ui::testing::{Fixture, trial};
+use waraq_ui::tile_grid::CaptionPlace;
+
+#[trial]
+fn print_gallery_sizes() {
+    for captioned in [false, true] {
+        for size in [ThumbSize::Small, ThumbSize::Medium, ThumbSize::Large, ThumbSize::Custom(ThumbPoints::new(35)), ThumbSize::Custom(ThumbPoints::new(60))] {
+            let painted = Rc::new(Cell::new((0.0_f32, 0.0_f32)));
+            let seen = Rc::clone(&painted);
+            let mut fixture = Fixture::new(move |ui| {
+                let paint = |_: &ContentPainterCx, rect: Rect| seen.set((rect.width(), rect.height()));
+                let items: Vec<GalleryItem<'_, usize>> =
+                    (0..3).map(|at| GalleryItem { key: at, label: Label::from(format!("Tile {at}")), face: GalleryFace::Paint(&paint) }).collect();
+                let gallery = Gallery::new("Styles", &items, None).tiles(3, 3).thumb(size);
+                let gallery = if captioned { gallery.caption(CaptionPlace::Below) } else { gallery };
+                let _ = gallery.show(ui);
+            });
+            fixture.settle();
+            println!("SIZE captioned={captioned} {size:?} painted={:?} tile={:?}", painted.get(), fixture.by_label("Tile 0").map(|n| n.rect.size()));
+        }
+    }
+}

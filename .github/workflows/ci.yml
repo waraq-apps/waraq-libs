@@ -40,11 +40,10 @@ jobs:
             git -C "$dir" checkout -q "$(tr -d '[:space:]' < waraq-i18n.rev)"
             echo "WARAQ_I18N_DIR=$(cygpath -m "$dir")" >> "$GITHUB_ENV"
           fi
-      - name: Add the marker drag test
+      - name: Add the size printer
         shell: bash
         run: |
-          cp proof/tools/ruler_drag.rs.proof crates/text/tests/it/ruler_drag.rs
-          sed -i 's/^pub(crate) mod ruler;/pub(crate) mod ruler;\npub(crate) mod ruler_drag;/' crates/text/tests/it/main.rs
-          grep -n ruler crates/text/tests/it/main.rs
+          cp proof/tools/gallery_sizes.rs.proof crates/menu/tests/it/gallery_sizes.rs
+          sed -i '0,/^\(pub(crate) \)\?mod /s//pub(crate) mod gallery_sizes;\n&/' crates/menu/tests/it/main.rs
           mv proof "$RUNNER_TEMP/proof"
-      - run: cargo test --locked -p waraq-text --features screen-testing --lib --no-fail-fast ruler
+      - run: cargo test --locked -p waraq-menu --features screen-testing --test it gallery_sizes -- --nocapture

@@ -62,7 +62,13 @@ pub(crate) fn body(ui: &mut Ui, cx: &mut BodyCx<'_>, env: &mut Env<'_>, state: &
     // bar that appears (the Delete Set question, a message) pushes the table up instead of running under the footer.
     // The dialog's body itself gives a filling child all the room left below it.
     let lists = env.options.layout == Layout::CommandLists;
-    Stack::new().fill().show(ui, |ui, cx| column(ui, cx, now, env, state));
+    // Not the import review: inside the shared column a short window leaves its list less than no height, and then
+    // Import and Cancel Import cannot be pressed.
+    if state.review.is_some() {
+        column(ui, cx, now, env, state);
+    } else {
+        Stack::new().fill().show(ui, |ui, cx| column(ui, cx, now, env, state));
+    }
     if !lists {
         // The request outlives every run of the table's body in this frame; the frame's last line spends it.
         state.reveal = false;

@@ -427,6 +427,8 @@ impl GalleryTileStyle {
         match size {
             ThumbSize::Small => small,
             ThumbSize::Large => large,
+            // A size in points is painted at the size its tile was measured at.
+            ThumbSize::Custom(points) => points.length(),
             _ => medium,
         }
     }

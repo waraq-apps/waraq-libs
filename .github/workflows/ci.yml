@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ref: [a0ed5c2ec1db243ed49bc46a3bf0218432618980, c19a88c42dcb8dad996ec14aae958ba056f914ae]
+        ref: [a0ed5c2ec1db243ed49bc46a3bf0218432618980, 3346af6c00b3d001be831a221952895ca43181ef]
     runs-on: windows-latest
     timeout-minutes: 90
     env:

@@ -1,4 +1,4 @@
-name: Ruler proof
+name: Six crates
 on:
   push:
     branches: [ruler-proof]
@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ref: [a0ed5c2ec1db243ed49bc46a3bf0218432618980, 3346af6c00b3d001be831a221952895ca43181ef]
+        ref: [v1.0.33-menus, f6d49415f6968bd3f1dce9be0e28618278824fd8]
     runs-on: windows-latest
     timeout-minutes: 90
     env:
@@ -40,9 +40,12 @@ jobs:
             git -C "$dir" checkout -q "$(tr -d '[:space:]' < waraq-i18n.rev)"
             echo "WARAQ_I18N_DIR=$(cygpath -m "$dir")" >> "$GITHUB_ENV"
           fi
-      - name: Add the marker drag test
+      - name: The six crates with their features
         shell: bash
         run: |
-          cp proof/tools/ruler_drag.rs.proof crates/text/tests/it/ruler_drag.rs
           mv proof "$RUNNER_TEMP/proof"
-      - run: cargo test --locked -p waraq-text --features screen-testing --lib --no-fail-fast ruler
+          for c in "update screen-testing" "dialogs screen-testing" "print screen-testing" "control agents" "automation screen-testing,ui" "svg tree,tree-render"; do
+            set -- $c
+            echo "CRATE $1"
+            cargo test --locked --no-fail-fast -p waraq-$1 --features $2 2>&1 || echo "CRATE $1 exit $?"
+          done

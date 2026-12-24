@@ -579,6 +579,23 @@ fn grown(rect: Rect, side: f32) -> Rect {
     Rect::from_center_size(rect.center(), rect.size().max(Vec2::splat(side)))
 }
 
+/// The press area of each item from its drawn rect: grown to `side`. The three indent markers are drawn one above the
+/// other (first line, hanging, left box), so where two of their grown areas would overlap, each ends halfway between the
+/// drawn shapes: the marker under the pointer is the one pressed, also where the clip cuts the top one off.
+fn press_areas(drawn: &[(RulerItem, Rect)], side: f32) -> Vec<Rect> {
+    let mut areas: Vec<Rect> = drawn.iter().map(|&(_, rect)| grown(rect, side)).collect();
+    let find = |item: RulerItem| drawn.iter().position(|&(other, _)| other == item);
+    for (upper, lower) in [(RulerItem::FirstLine, RulerItem::Hanging), (RulerItem::Hanging, RulerItem::LeftBox)] {
+        let (Some(upper), Some(lower)) = (find(upper), find(lower)) else { continue };
+        if areas[upper].intersects(areas[lower]) {
+            let middle = (drawn[upper].1.max.y + drawn[lower].1.min.y) * 0.5;
+            areas[upper].max.y = areas[upper].max.y.min(middle);
+            areas[lower].min.y = areas[lower].min.y.max(middle);
+        }
+    }
+    areas
+}
+
 /// The host's corner, the strip with its column and the marker sizes.
 pub(super) struct Layout {
     g: Geometry,
@@ -656,9 +673,11 @@ impl Component for TextRuler<'_> {
         let handle = HitPriority::new(HitLevel::Handle, MARKER_RANK);
         let below = HitPriority::new(HitLevel::Handle, GAP_RANK);
         cx.part(STRIP, layout.g.strip).sense(Sense::CLICK | Sense::DRAG).pointer_only("the Tabs dialog sets a stop by number");
-        for item in RulerItem::all(&values, self.model) {
+        let drawn: Vec<(RulerItem, Rect)> =
+            RulerItem::all(&values, self.model).into_iter().map(|item| (item, layout.shapes.rect(&layout.g, item, &values))).collect();
+        for (&(item, _), area) in drawn.iter().zip(press_areas(&drawn, cx.style.grab)) {
             let part = cx
-                .part(item.part(), grown(layout.shapes.rect(&layout.g, item, &values), cx.style.grab))
+                .part(item.part(), area)
                 .sense(Sense::DRAG | Sense::CLICK)
                 .priority(handle)
                 .cursor(waraq_behavior::CursorIcon::ResizeHorizontal)

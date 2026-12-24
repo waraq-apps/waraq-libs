@@ -58,8 +58,14 @@ fn a_review_in_a_short_window_keeps_its_buttons_above_the_bars() {
     }
     assert!(!rig.has("Search by key"), "the browsing header is not shown during a review");
 
+    let cancel = rig.find("Cancel Import").rect;
     rig.click("Cancel Import");
-    assert!(rig.has("Search by key"), "Cancel Import, pressed in the short window, goes back to browsing");
+    assert!(
+        rig.has("Search by key"),
+        "Cancel Import, pressed in the short window, goes back to browsing; pressed {cancel:?}; still reviewing {}; buttons {:?}",
+        rig.has("Cancel Import"),
+        rig.names_with(Role::BUTTON, "")
+    );
 
     let mut rig = review_rig();
     rig.fixture.window(egui::vec2(1000.0, 180.0));

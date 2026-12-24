@@ -16,6 +16,15 @@ fn profiles_with(names: &[&str]) -> Profiles {
     profiles
 }
 
+/// A set row action that the row has moved under More: its entry there. A command row can carry the same name, so the
+/// entry is taken by its role.
+fn overflow(rig: &mut Rig, label: &str) {
+    rig.click("More");
+    let item = rig.named(label, Role::MENU_ITEM);
+    rig.fixture.click(&item);
+    rig.fixture.settle();
+}
+
 fn new_set(rig: &mut Rig, name: &str) {
     rig.action("New Set…");
     let field = rig.named("Name:", Role::TEXT_INPUT);
@@ -52,7 +61,7 @@ fn a_stale_delete_prompt_neither_reloads_nor_drops_edits() {
     let mut rig = Rig::mac_with_sets(profiles_with(&["Mine", "Other"]));
     rig.click("Save: ⌘S");
     rig.press(Modifiers::NONE, Key::F2);
-    rig.click("Delete");
+    overflow(&mut rig, "Delete");
     assert!(rig.has("Delete the set “Other”?"));
     {
         let mut shared = rig.shared.borrow_mut();
@@ -77,7 +86,7 @@ fn set_export_import_round_trip() {
     new_set(&mut rig, "Name");
     rig.click("Save: ⌘S");
     rig.press(Modifiers::NONE, Key::F2);
-    rig.click("Export…");
+    overflow(&mut rig, "Export…");
     let (name, json) = rig
         .outcomes()
         .into_iter()

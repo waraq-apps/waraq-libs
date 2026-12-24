@@ -43,19 +43,5 @@ jobs:
             echo "WARAQ_I18N_DIR=$(cygpath -m "$dir")" >> "$GITHUB_ENV"
           fi
       - run: cargo check --workspace --all-targets --locked
-      - name: Tests of the shared app crates
-        shell: bash
-        run: |
-          args=""
-          for c in i18n ui update automation control dialogs nightly fonts-build svg print cms gridwaraq-format deckwaraq-format ai-panel menu infographics infographics-pptx; do
-            [ -d "crates/$c" ] && args="$args -p waraq-$c"
-          done
-          cargo test --locked --no-fail-fast $args
-      - name: Menu screen tests (they need a feature, so the step above skips them)
-        run: cargo test --locked -p waraq-menu --features screen-testing --test it --no-fail-fast
-      - name: Text screen tests
-        run: cargo test --locked -p waraq-text --features screen-testing --lib --no-fail-fast
-      - name: Infographics with the egui painter and gallery
-        run: cargo test --locked -p waraq-infographics --all-features --no-fail-fast
-      - name: AI panel with the Credential Manager and the web chat
-        run: cargo test --locked -p waraq-ai-panel --features keystore,web
+      - name: Tests of the named crates (fails when one of them would be skipped)
+        run: python tools/test-crates.py

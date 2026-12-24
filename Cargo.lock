@@ -12036,6 +12036,10 @@ version = "0.1.0"
 source = "git+https://github.com/waraq-apps/waraq-libs?tag=v1.7.2#60568aa75e3edd4b2e58cee07b1ba8dcc902f62e"
 
 [[package]]
+name = "waraq-icons"
+version = "0.1.0"
+
+[[package]]
 name = "waraq-idml"
 version = "0.1.0"
 dependencies = [

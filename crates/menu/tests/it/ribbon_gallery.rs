@@ -6,7 +6,7 @@ use std::rc::Rc;
 use egui::Rect;
 use waraq_menu::{Gallery, GalleryFace, GalleryItem, GroupLevel};
 use waraq_ui::contract::Show as _;
-use waraq_ui::list::{ThumbAspect, ThumbSize};
+use waraq_ui::list::{ThumbAspect, ThumbPoints, ThumbSize};
 use waraq_ui::primitives::ContentPainterCx;
 use waraq_ui::runtime::env::{Label, with_env};
 use waraq_ui::testing::{Fixture, trial};
@@ -319,4 +319,19 @@ fn shapes_of_rendered(opt_out: bool) -> usize {
 fn a_rendered_gallery_tile_paints_a_checker_unless_it_opts_out() {
     let (with, without) = (shapes_of_rendered(false), shapes_of_rendered(true));
     assert!(with > without, "the default paints {with} shapes, the opt-out {without}: the grid is the difference");
+}
+
+/// A tile at a thumbnail size in points paints its picture that many points high, the size it was measured at.
+#[trial]
+fn a_gallery_paints_a_custom_thumbnail_at_its_own_size() {
+    let painted = Rc::new(Cell::new(0.0_f32));
+    let seen = Rc::clone(&painted);
+    let mut fixture = Fixture::new(move |ui| {
+        let paint = |_: &ContentPainterCx, rect: Rect| seen.set(rect.height());
+        let items: Vec<GalleryItem<'_, usize>> =
+            (0..3).map(|at| GalleryItem { key: at, label: Label::from(format!("Tile {at}")), face: GalleryFace::Paint(&paint) }).collect();
+        let _ = Gallery::new("Styles", &items, None).tiles(3, 3).thumb(ThumbSize::Custom(ThumbPoints::new(60))).show(ui);
+    });
+    fixture.settle();
+    assert!((painted.get() - 60.0).abs() < 1.0, "painted {} points high", painted.get());
 }

@@ -130,3 +130,23 @@ fn a_held_ok_stays_open_until_answered_and_a_refusal_shows_until_a_value_changes
     let answer = result.borrow().clone().expect("the accepted answer closes the dialog");
     assert_eq!(answer.stops.len(), 1, "the dialog closes with the answer it filed");
 }
+
+/// The Position column is at least as wide as its header, with no stops and with one, at 100% and 150%.
+#[trial]
+fn the_position_header_shows_whole() {
+    for stops in [Vec::new(), vec![stop(36.0, TabAlign::Left, TabLeader::None)]] {
+        for scale in [1.0, 1.5] {
+            let count = stops.len();
+            let (mut fixture, _, _) = shown(TabStopsDialog::new(stops.clone(), 36.0));
+            fixture.pixels_per_point(scale).idle(10);
+            let header = fixture.texts().iter().find(|run| run.text == "Position").unwrap_or_else(|| panic!("the header shows, {count} stops"));
+            assert!(
+                !header.elided && header.clip.width() + 0.5 >= header.rect.width(),
+                "{count} stops at {scale}: elided {}, text {:?} in {:?}",
+                header.elided,
+                header.rect,
+                header.clip
+            );
+        }
+    }
+}

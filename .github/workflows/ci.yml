@@ -51,6 +51,10 @@ jobs:
             [ -d "crates/$c" ] && args="$args -p waraq-$c"
           done
           cargo test --locked --no-fail-fast $args
+      - name: Menu screen tests (they need a feature, so the step above skips them)
+        run: cargo test --locked -p waraq-menu --features screen-testing --test it --no-fail-fast
+      - name: Text screen tests
+        run: cargo test --locked -p waraq-text --features screen-testing --lib --no-fail-fast
       - name: Infographics with the egui painter and gallery
         run: cargo test --locked -p waraq-infographics --all-features --no-fail-fast
       - name: AI panel with the Credential Manager and the web chat

@@ -24,13 +24,14 @@
 pub(crate) mod stories;
 
 use super::view::PageSource;
-use egui::{Id, Pos2, Response, Ui};
+use egui::{CornerRadius, Id, Pos2, Response, Ui};
 use waraq_behavior::{CopyKeys, EditEvent, IconId, MiddleButton, Selection, SelectionChange, SelectionModel as _, keyed};
 use waraq_ui::contract::{
     Bind, CollectionEvent, ContextMenuRequest, DropAt, DropKind, DropPlace, IdSource, NoValue, OsFiles, Outcome, PendingDrop, Props as _,
     ReorderMove, ReorderRule, Show as _, ShowCollection as _, Sizing,
 };
 use waraq_ui::list::{ThumbAspect, ToggleState};
+use waraq_ui::primitives::{PaintShape, StrokeWidth};
 use waraq_ui::primitives::textures::{Priority, ThumbPaint, ThumbRequest, ThumbnailOptions, Thumbnails, texture_side};
 use waraq_ui::runtime::commands::CommandRef;
 use waraq_ui::runtime::drag::OsFile;
@@ -514,6 +515,10 @@ impl<'a> PageThumbnails<'a> {
                 let request = ThumbRequest::for_cell(rect.width().max(rect.height()), cx.painter.pixels_per_point());
                 let state = thumbs.state(&ctx, source, &page, &request, Priority::VISIBLE);
                 thumbs.paint(cx, rect, &state, &ThumbPaint::default().paper(paper));
+                // A white page on a white panel has no edge of its own.
+                let style = cx.style_cx();
+                let edge = style.color(style.tokens.color.line.border);
+                cx.with_draw(|draw| draw.stroke(&PaintShape::Rect(rect, CornerRadius::ZERO), StrokeWidth::Thin, edge));
             })
         });
 

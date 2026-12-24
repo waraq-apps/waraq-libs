@@ -11,6 +11,7 @@ jobs:
       max-parallel: 1
       matrix:
         ref: [menu-tests]
+        variant: [as-is, without-column-stack]
     runs-on: windows-latest
     timeout-minutes: 90
     env:
@@ -37,4 +38,9 @@ jobs:
             git -C "$dir" checkout -q "$(tr -d '[:space:]' < waraq-i18n.rev)"
             echo "WARAQ_I18N_DIR=$(cygpath -m "$dir")" >> "$GITHUB_ENV"
           fi
-      - run: cargo test --locked -p waraq-menu --features screen-testing --test it --no-fail-fast
+      - if: matrix.variant == 'without-column-stack'
+        shell: bash
+        run: |
+          sed -i 's/Stack::new().fill().show(ui, |ui, cx| column(ui, cx, now, env, state));/column(ui, cx, now, env, state);/' crates/menu/src/shortcuts/view.rs
+          git diff --stat
+      - run: cargo test --locked -p waraq-menu --features screen-testing --test it --no-fail-fast shortcuts -- --nocapture

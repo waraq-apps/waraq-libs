@@ -59,6 +59,11 @@ fn a_review_in_a_short_window_keeps_its_buttons_above_the_bars() {
     assert!(!rig.has("Search by key"), "the browsing header is not shown during a review");
 
     let cancel = rig.find("Cancel Import").rect;
+    for run in rig.fixture.texts() {
+        if ["Cancel Import", "Import", "Undo", "OK", "Cancel"].contains(&run.text.as_str()) {
+            eprintln!("DIAG {:?} rect {:?} clip {:?}", run.text, run.rect, run.clip);
+        }
+    }
     rig.click("Cancel Import");
     assert!(
         rig.has("Search by key"),

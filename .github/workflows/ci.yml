@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ref: [895aaa192c760c5197f091579bf1e66aba68dde3]
+        ref: [v1.0.33-menus, 895aaa192c760c5197f091579bf1e66aba68dde3]
     runs-on: windows-latest
     timeout-minutes: 90
     env:

@@ -222,3 +222,56 @@ fn each_indent_marker_moves_as_itself_when_the_ruler_is_at_the_top_of_its_clip()
     }
     assert!(failures.is_empty(), "{} wrong:\n{}", failures.len(), failures.join("\n"));
 }
+
+/// Table column markers close together, apart, and beside the indent markers: the one under the pointer is dragged, and
+/// an indent marker drawn over the first border stays the indent's.
+#[trial]
+fn each_column_marker_and_each_indent_marker_over_one_moves_as_itself() {
+    /// Borders at the column's start, two 12 pt apart, and one alone.
+    const BORDERS: [f32; 4] = [0.0, 100.0, 112.0, 200.0];
+    let mut failures = Vec::new();
+    for scale in [1.0, 1.25, 1.5] {
+        for rtl in [false, true] {
+            // A border to press, or an indent marker by where its shape is drawn in the strip.
+            for target in [Ok(1_usize), Ok(2), Ok(3), Err("first line"), Err("hanging"), Err("left box")] {
+                let values = Rc::new(RefCell::new(RulerValues::default()));
+                let reported = Rc::new(RefCell::new(Vec::<usize>::new()));
+                let (shown, seen) = (values.clone(), reported.clone());
+                let mut fixture = Fixture::new(move |ui| {
+                    let out = TextRuler::new("Ruler", Bind::bound(&mut *shown.borrow_mut()), WIDTH)
+                        .columns(&BORDERS)
+                        .right_to_left(rtl)
+                        .show(ui);
+                    seen.borrow_mut().extend(out.column.map(|drag| drag.border.index));
+                });
+                fixture.pixels_per_point(scale).idle(6);
+                let strip = fixture.by_label("Ruler").expect("the ruler is named").rect;
+                let per_point = strip.width() / WIDTH;
+                let x = |distance: f32| if rtl { strip.max.x - distance * per_point } else { strip.min.x + distance * per_point };
+                let press = match target {
+                    Ok(border) => pos2(x(BORDERS[border]), strip.center().y),
+                    Err("first line") => pos2(x(0.0), strip.min.y + 2.0),
+                    Err("hanging") => pos2(x(0.0), strip.max.y - 8.0),
+                    Err(_) => pos2(x(0.0), strip.max.y - 2.0),
+                };
+                let by = 36.0 * per_point * if rtl { -1.0 } else { 1.0 };
+                fixture.drag_at(press, Vec2::new(by, 0.0)).idle(4);
+                let mut got = reported.borrow().clone();
+                got.dedup();
+                let after = values.borrow().clone();
+                let indented = after.left_indent != 0.0 || after.first_line_indent != 0.0;
+                let right = match target {
+                    Ok(border) => got == [border] && !indented,
+                    Err(_) => got.is_empty() && indented,
+                };
+                if !right {
+                    failures.push(format!(
+                        "{target:?} rtl {rtl} {scale}x: borders {got:?}, left {} first {}",
+                        after.left_indent, after.first_line_indent
+                    ));
+                }
+            }
+        }
+    }
+    assert!(failures.is_empty(), "{} wrong:\n{}", failures.len(), failures.join("\n"));
+}

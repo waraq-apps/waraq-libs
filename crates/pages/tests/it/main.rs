@@ -4,6 +4,7 @@ pub(crate) mod access;
 pub(crate) mod list;
 pub(crate) mod range;
 pub(crate) mod rulers;
+pub(crate) mod rulers_drag;
 pub(crate) mod setup;
 pub(crate) mod size_picker;
 pub(crate) mod sync_views;

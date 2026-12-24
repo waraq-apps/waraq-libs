@@ -751,6 +751,7 @@ impl Component for CropOverlay<'_> {
                 cx.part(OUTSIDE, HitShape::Rect(rect))
                     .sense(Sense::CLICK | Sense::CONTEXT_CLICK)
                     .priority(HitPriority::new(HitLevel::Background, u8::MAX - 1))
+                    .cursor(CursorIcon::Default)
                     .pointer_only("Enter applies the crop");
                 // One step stronger than the outside, below the frame's parts: a press between the frame and the
                 // area's outline lands here.
@@ -758,6 +759,7 @@ impl Component for CropOverlay<'_> {
                     cx.part(CUT, HitShape::Polygon(cut.to_vec()))
                         .sense(Sense::DRAG | Sense::CLICK)
                         .priority(outside)
+                        .cursor(CursorIcon::Default)
                         .pointer_only("a press on the cut-away area does nothing, so it has no keyboard path");
                 }
             }

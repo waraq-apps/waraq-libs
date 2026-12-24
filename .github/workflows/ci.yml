@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ref: [v1.0.33-menus, 895aaa192c760c5197f091579bf1e66aba68dde3]
+        ref: [a0ed5c2ec1db243ed49bc46a3bf0218432618980, c19a88c42dcb8dad996ec14aae958ba056f914ae]
     runs-on: windows-latest
     timeout-minutes: 90
     env:
@@ -40,10 +40,9 @@ jobs:
             git -C "$dir" checkout -q "$(tr -d '[:space:]' < waraq-i18n.rev)"
             echo "WARAQ_I18N_DIR=$(cygpath -m "$dir")" >> "$GITHUB_ENV"
           fi
-      - name: Add the size printer
+      - name: Add the marker drag test
         shell: bash
         run: |
-          cp proof/tools/gallery_sizes.rs.proof crates/menu/tests/it/gallery_sizes.rs
-          sed -i 's/^pub(crate) mod ribbon_gallery;/&\npub(crate) mod gallery_sizes;/' crates/menu/tests/it/main.rs
+          cp proof/tools/ruler_drag.rs.proof crates/text/tests/it/ruler_drag.rs
           mv proof "$RUNNER_TEMP/proof"
-      - run: cargo test --locked -p waraq-menu --features screen-testing --test it gallery_sizes -- --nocapture
+      - run: cargo test --locked -p waraq-text --features screen-testing --lib --no-fail-fast ruler

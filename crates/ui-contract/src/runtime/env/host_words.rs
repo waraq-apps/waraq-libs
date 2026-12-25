@@ -49,7 +49,8 @@ pub(super) fn host_dates(ctx: &Context, host: Option<&Arc<Host>>, words: &Words,
         None => Service::<System>::of(ctx)
             .with(|system| Arc::clone(system.0.get_or_insert_with(|| Arc::new(DateFormat::new(&waraq_i18n::Region::system()))))),
     };
-    let Some(language) = words.language() else { return region };
+    // An app's own date language stays; otherwise the words follow the interface.
+    let Some(language) = words.language().filter(|_| !region.keeps_words()) else { return region };
     // Built once per (region format, language, digits): a new one rebuilds its formatters.
     #[derive(Default)]
     struct Spoken(Option<((u64, String, String), Arc<DateFormat>)>);

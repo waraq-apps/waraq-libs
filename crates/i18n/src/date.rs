@@ -289,6 +289,8 @@ pub struct DateFormat {
     gregorian: bool,
     /// The digits to write in place of the locale's own.
     numbering: Option<icu_locale_core::extensions::unicode::Value>,
+    /// The app chose the language of the words ([`DateFormat::keeping_words`]).
+    keeps_words: bool,
 }
 
 /// One ICU formatter per field set the styles need.
@@ -392,6 +394,7 @@ impl DateFormat {
             words_locale: None,
             gregorian: false,
             numbering: None,
+            keeps_words: false,
             hour_cycle: region.hour_cycle,
             latin_digits: false,
             week_start: None,
@@ -433,6 +436,17 @@ impl DateFormat {
     /// are rebuilt on first use.
     pub fn with_digits(self, digits: Digits) -> DateFormat {
         DateFormat { latin_digits: digits == Digits::Latin, cache: Arc::default(), generation: crate::words::next_generation(), ..self }
+    }
+
+    /// This format with its words as they are whatever the interface language is: for an app with a date language
+    /// of its own, `DateFormat::from_tag("en").keeping_words()` under a Lithuanian interface.
+    pub fn keeping_words(self) -> DateFormat {
+        DateFormat { keeps_words: true, generation: crate::words::next_generation(), ..self }
+    }
+
+    /// Whether the app chose the language of the words, so the interface language must not replace it.
+    pub fn keeps_words(&self) -> bool {
+        self.keeps_words
     }
 
     /// Which format this is: a format and its clones write every date the same, and one built anew gets a new
@@ -883,6 +897,14 @@ mod tests {
 
     fn style(date: Option<DateLength>, time: Option<TimePrecision>) -> DateStyle {
         DateStyle { date, time }
+    }
+
+    #[test]
+    fn an_apps_own_date_language_is_marked_and_stays_marked() {
+        let own = DateFormat::from_tag("en").keeping_words();
+        assert!(own.keeps_words());
+        assert!(own.clone().with_digits(Digits::Latin).with_first_weekday(Weekday::Monday).keeps_words());
+        assert!(!DateFormat::from_tag("en").keeps_words(), "a region's format follows the interface");
     }
 
     #[test]

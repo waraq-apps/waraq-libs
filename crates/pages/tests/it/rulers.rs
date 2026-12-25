@@ -310,7 +310,9 @@ fn the_margin_edge_is_grabbable_beside_indent_markers_at_the_margin() {
     fixture.room(vec2(900.0, 600.0));
     fixture.settle();
     let marker = fixture.by_label(TextRulerWords::default().left_indent.as_str()).expect("the left indent marker").rect;
-    fixture.drag_at(pos2(marker.left() - 4.0, marker.center().y), vec2(20.0, 0.0));
+    // The press areas reach below the strip, where the edge is not: press at the edge's own height.
+    let height = fixture.by_label(MarginHandlesWords::default().left.as_str()).expect("the left margin edge").rect.center().y;
+    fixture.drag_at(pos2(marker.left() - 4.0, height), vec2(20.0, 0.0));
     assert!(edges.borrow().margins.left > 72.0, "the margin edge moved: {}", edges.borrow().margins.left);
 }
 

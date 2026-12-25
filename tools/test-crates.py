@@ -18,7 +18,7 @@ CRATES = {
     "update": ["screen-testing"], "dialogs": ["screen-testing"], "print": ["screen-testing"],
     "menu": ["screen-testing"], "automation": ["screen-testing", "ui"], "control": ["agents"],
     "svg": ["tree", "tree-render"], "ai-panel": ["net", "keystore", "web"],
-    "infographics": ["egui"], "text": ["screen-testing", "find", "spell", "font-picker"],
+    "infographics": ["egui"], "text": ["screen-testing", "find", "spell", "font-picker"], "pages": ["screen-testing"],
 }
 
 

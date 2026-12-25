@@ -38,7 +38,7 @@ pub use run::{nudge_size, ruler_text, snap_step};
 
 use geometry::{Geometry, Shapes};
 pub use items::RulerItem;
-use items::{COLUMN, GAP, GAP_RANK, MARKER_RANK, SELECTOR, STRIP, gap_part};
+use items::{COLUMN, COLUMN_RANK, GAP, GAP_RANK, MARKER_RANK, SELECTOR, STRIP, gap_part};
 
 waraq_ui::words! {
     /// The ruler's AccessKit names and readout (Word's).
@@ -581,8 +581,10 @@ fn grown(rect: Rect, side: f32) -> Rect {
 
 /// The press area of each item from its drawn rect: grown to `side`. The three indent markers are drawn one above the
 /// other (first line, hanging, left box), so where two of their grown areas would overlap, each ends halfway between the
-/// drawn shapes: the marker under the pointer is the one pressed, also where the clip cuts the top one off.
-fn press_areas(drawn: &[(RulerItem, Rect)], side: f32) -> Vec<Rect> {
+/// drawn shapes: the marker under the pointer is the one pressed, also where the clip cuts the top one off. Where a table
+/// column marker's area (`columns`) overlaps, a marker keeps only its drawn width: a press on the drawn shape moves the
+/// marker, one beside it the column.
+fn press_areas(drawn: &[(RulerItem, Rect)], columns: &[Rect], side: f32) -> Vec<Rect> {
     let mut areas: Vec<Rect> = drawn.iter().map(|&(_, rect)| grown(rect, side)).collect();
     let find = |item: RulerItem| drawn.iter().position(|&(other, _)| other == item);
     for (upper, lower) in [(RulerItem::FirstLine, RulerItem::Hanging), (RulerItem::Hanging, RulerItem::LeftBox)] {
@@ -591,6 +593,11 @@ fn press_areas(drawn: &[(RulerItem, Rect)], side: f32) -> Vec<Rect> {
             let middle = (drawn[upper].1.max.y + drawn[lower].1.min.y) * 0.5;
             areas[upper].max.y = areas[upper].max.y.min(middle);
             areas[lower].min.y = areas[lower].min.y.max(middle);
+        }
+    }
+    for (area, &(_, shape)) in areas.iter_mut().zip(drawn) {
+        if columns.iter().any(|&column| grown(column, side).intersects(*area)) {
+            (area.min.x, area.max.x) = (shape.min.x, shape.max.x);
         }
     }
     areas
@@ -675,7 +682,8 @@ impl Component for TextRuler<'_> {
         cx.part(STRIP, layout.g.strip).sense(Sense::CLICK | Sense::DRAG).pointer_only("the Tabs dialog sets a stop by number");
         let drawn: Vec<(RulerItem, Rect)> =
             RulerItem::all(&values, self.model).into_iter().map(|item| (item, layout.shapes.rect(&layout.g, item, &values))).collect();
-        for (&(item, _), area) in drawn.iter().zip(press_areas(&drawn, cx.style.grab)) {
+        let columns: Vec<Rect> = self.columns.iter().map(|position| layout.shapes.column_marker(layout.g.strip, layout.g.x(*position))).collect();
+        for (&(item, _), area) in drawn.iter().zip(press_areas(&drawn, &columns, cx.style.grab)) {
             let part = cx
                 .part(item.part(), area)
                 .sense(Sense::DRAG | Sense::CLICK)
@@ -690,11 +698,11 @@ impl Component for TextRuler<'_> {
                 part.selected().flags(Flags::SELECTED);
             }
         }
-        for (index, position) in self.columns.iter().enumerate() {
-            let marker = layout.shapes.column_marker(layout.g.strip, layout.g.x(*position));
+        let column = HitPriority::new(HitLevel::Handle, COLUMN_RANK);
+        for (index, marker) in columns.into_iter().enumerate() {
             cx.part(COLUMN.at(index as u64), grown(marker, cx.style.grab))
                 .sense(Sense::DRAG)
-                .priority(handle)
+                .priority(column)
                 .cursor(waraq_behavior::CursorIcon::ResizeHorizontal)
                 .focusable()
                 .deletes()

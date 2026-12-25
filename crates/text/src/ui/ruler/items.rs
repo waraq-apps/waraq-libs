@@ -21,8 +21,10 @@ pub(super) const COLUMN: PartKey = PartKey::new("column");
 pub(super) const GAP: PartKey = PartKey::new("gap");
 /// The rank of a gap edge among the handles.
 pub(super) const GAP_RANK: u8 = 0;
-/// The rank of the markers, stops and table column borders, above [`GAP_RANK`].
-pub(super) const MARKER_RANK: u8 = 1;
+/// The rank of the table column borders, above [`GAP_RANK`] and below the markers lying on them.
+pub(super) const COLUMN_RANK: u8 = 1;
+/// The rank of the markers and stops.
+pub(super) const MARKER_RANK: u8 = 2;
 /// The tab selector in the corner.
 pub(super) const SELECTOR: PartKey = PartKey::new("selector");
 /// The strip: a press on the empty column places a stop.

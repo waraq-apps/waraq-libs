@@ -233,7 +233,7 @@ fn each_column_marker_and_each_indent_marker_over_one_moves_as_itself() {
     for scale in [1.0, 1.25, 1.5] {
         for rtl in [false, true] {
             // A border to press, or an indent marker by where its shape is drawn in the strip.
-            for target in [Ok(1_usize), Ok(2), Ok(3), Err("first line"), Err("hanging"), Err("left box")] {
+            for target in [Ok(0_usize), Ok(1), Ok(2), Ok(3), Err("first line"), Err("hanging"), Err("left box")] {
                 let values = Rc::new(RefCell::new(RulerValues::default()));
                 let reported = Rc::new(RefCell::new(Vec::<usize>::new()));
                 let (shown, seen) = (values.clone(), reported.clone());
@@ -249,6 +249,8 @@ fn each_column_marker_and_each_indent_marker_over_one_moves_as_itself() {
                 let per_point = strip.width() / WIDTH;
                 let x = |distance: f32| if rtl { strip.max.x - distance * per_point } else { strip.min.x + distance * per_point };
                 let press = match target {
+                    // The border under the indent markers is pressed beside their drawn shapes.
+                    Ok(0) => pos2(x(9.0), strip.center().y),
                     Ok(border) => pos2(x(BORDERS[border]), strip.center().y),
                     Err("first line") => pos2(x(0.0), strip.min.y + 2.0),
                     Err("hanging") => pos2(x(0.0), strip.max.y - 8.0),

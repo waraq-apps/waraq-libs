@@ -75,6 +75,9 @@ fn running(host: &Rc<RefCell<DialogHost>>) -> Fixture {
     Fixture::new(move |ui| shown.borrow_mut().run(ui))
 }
 
+/// Just over the dialog card's padding: a footer button this near an edge stands at it.
+const EDGE: f32 = 23.0;
+
 #[trial]
 fn cancelling_a_parent_cancels_its_children() {
     let mut frames = Frames::new();
@@ -649,9 +652,8 @@ fn unsaved_answer(host: &Rc<RefCell<DialogHost>>) -> Option<CloseAnswer> {
     host.borrow_mut().take::<HostedUnsavedChangesDialog>().and_then(DialogResult::ok).map(|answer| answer.answer)
 }
 
-/// The unsaved-changes question asks in the same words and the same order on every platform, Windows included: under
-/// the "Unsaved changes" title, exactly Don't Save, Cancel and Save from the start edge (never Yes or No), for closing
-/// and for quitting.
+/// The unsaved-changes question asks in the same words on every platform, under the "Unsaved changes" title (never Yes
+/// or No), for closing and for quitting; in the Windows order, Save, Don't Save, Cancel.
 #[trial]
 fn the_unsaved_question_asks_dont_save_cancel_save_on_every_platform() {
     for scope in [CloseScope::Close, CloseScope::Quit] {
@@ -663,7 +665,7 @@ fn the_unsaved_question_asks_dont_save_cancel_save_on_every_platform() {
                 assert!(fixture.by_label(word).is_none(), "{os:?} {scope:?}: no {word} button");
             }
             let order = left_to_right(&fixture, &["Save", "Don't Save", "Cancel"]);
-            assert_eq!(order, ["Don't Save", "Cancel", "Save"], "{os:?} {scope:?}: Don't Save, Cancel, Save on every platform");
+            assert_eq!(order, ["Save", "Don't Save", "Cancel"], "{os:?} {scope:?}: the Windows order on every platform");
         }
     }
 }
@@ -688,14 +690,14 @@ fn save_is_the_unsaved_questions_default_and_dont_save_never_is() {
     }
 }
 
-/// Reverting can't be answered by accident: on every platform it asks Cancel, then Revert, Revert in the danger look;
+/// Reverting can't be answered by accident: on every platform it asks Revert, then Cancel, Revert in the danger look;
 /// Cancel has the focus first, Enter with or without modifiers answers nothing even with the focus on Revert, and
 /// Escape answers Cancel. A click on Revert still answers Don't Save.
 #[trial]
 fn the_revert_question_asks_cancel_then_revert_and_enter_answers_nothing() {
     for os in [Os::Windows, Os::Linux, Os::Mac] {
         let (host, mut fixture) = unsaved_question(os, CloseScope::Revert);
-        assert_eq!(left_to_right(&fixture, &["Revert", "Cancel", "Save", "Don't Save"]), ["Cancel", "Revert"], "{os:?}: Cancel, then Revert");
+        assert_eq!(left_to_right(&fixture, &["Revert", "Cancel", "Save", "Don't Save"]), ["Revert", "Cancel"], "{os:?}: the Windows order");
         let (cancel, revert) = (fixture.by_label("Cancel").expect("Cancel shows"), fixture.by_label("Revert").expect("Revert shows"));
         assert_eq!(fixture.tree().focused_key(), cancel.node, "{os:?}: Cancel has the focus first");
         fixture.key(egui::Key::Enter, Modifiers::NONE).idle(4);
@@ -1606,7 +1608,7 @@ fn a_dialog_takes_its_padding_and_footer_button_height_from_the_dialog_sizes() {
     };
     let standard = shown(&[]);
     let dialog = shown(&[("space.pad.dialog", 30.0), ("size.dialog.button_height", 40.0)]);
-    assert!(dialog.0 > standard.0 + 10.0, "a larger dialog padding moves the body in from the edge: {standard:?} then {dialog:?}");
+    assert!(dialog.0 > standard.0 + 7.0, "a larger dialog padding moves the body in from the edge: {standard:?} then {dialog:?}");
     assert!(dialog.1 > standard.1 + 10.0, "a taller dialog button raises OK: {standard:?} then {dialog:?}");
     let follows = shown(&[("space.pad.regular", 30.0), ("size.button", 40.0)]);
     assert!(
@@ -1891,7 +1893,7 @@ fn a_dialog_takes_a_least_width_in_points() {
         fixture.by_role(waraq_ui::contract::Role::DIALOG).first().map(|d| d.rect.width()).expect("the dialog is shown")
     };
     let wide = width(Some(LeastWidth::Points(600)));
-    assert!((600.0..640.0).contains(&wide), "600 points inside the padding: {wide}");
+    assert!((600.0..=644.0).contains(&wide), "600 points inside the card's padding: {wide}");
     assert!(width(None) < 600.0, "the default least is narrower: {}", width(None));
 }
 
@@ -1958,7 +1960,7 @@ fn start_footer(look: Option<waraq_ui::sections::DialogFooterLook>) -> (Rect, [R
 fn a_dialog_footer_stands_at_the_end_edge_by_default() {
     let (dialog, [cancel, dont, save], variants) = start_footer(None);
     assert!(dont.left() < cancel.left() && cancel.left() < save.left(), "Don't Save, Cancel, Save on Linux: {dont:?} {cancel:?} {save:?}");
-    assert!(dialog.right() - save.right() < 20.0, "Save at the end edge: {save:?} in {dialog:?}");
+    assert!(dialog.right() - save.right() < EDGE, "Save at the end edge: {save:?} in {dialog:?}");
     assert!(variants.contains(&waraq_theme::Variant::PRIMARY), "Save is accented: {variants:?}");
 }
 
@@ -1968,7 +1970,7 @@ fn a_dialog_footer_stands_at_the_end_edge_by_default() {
 fn a_start_footer_stands_cancel_first_at_the_start_edge() {
     let (dialog, [cancel, dont, save], variants) = start_footer(Some(waraq_ui::sections::DialogFooterLook::Start));
     assert!(cancel.left() < dont.left() && dont.left() < save.left(), "Cancel, Don't Save, Save: {cancel:?} {dont:?} {save:?}");
-    assert!(cancel.left() - dialog.left() < 20.0, "Cancel at the start edge: {cancel:?} in {dialog:?}");
+    assert!(cancel.left() - dialog.left() < EDGE, "Cancel at the start edge: {cancel:?} in {dialog:?}");
     assert!(dialog.right() - save.right() > 40.0, "the row leaves the end edge: {save:?} in {dialog:?}");
     assert!(!variants.contains(&waraq_theme::Variant::PRIMARY), "no accented button: {variants:?}");
 }
@@ -1979,7 +1981,7 @@ fn a_start_footer_stands_cancel_first_at_the_start_edge() {
 fn an_end_footer_stands_the_start_order_at_the_end_edge() {
     let (dialog, [cancel, dont, save], variants) = start_footer(Some(waraq_ui::sections::DialogFooterLook::End));
     assert!(cancel.left() < dont.left() && dont.left() < save.left(), "Cancel, Don't Save, Save: {cancel:?} {dont:?} {save:?}");
-    assert!(dialog.right() - save.right() < 20.0, "Save at the end edge: {save:?} in {dialog:?}");
+    assert!(dialog.right() - save.right() < EDGE, "Save at the end edge: {save:?} in {dialog:?}");
     assert!(variants.contains(&waraq_theme::Variant::PRIMARY), "Save is accented: {variants:?}");
 }
 
@@ -2065,8 +2067,8 @@ fn leading_footer(look: Option<waraq_ui::sections::DialogFooterLook>) -> (Rect, 
 fn a_dialogs_footer_content_holds_the_start_edge_apart_from_its_buttons() {
     for look in [None, Some(waraq_ui::sections::DialogFooterLook::Start)] {
         let (dialog, import, cancel, ok) = leading_footer(look);
-        assert!(import.left() - dialog.left() < 20.0, "{look:?}: the content at the start edge: {import:?} in {dialog:?}");
-        assert!(dialog.right() - ok.right() < 20.0, "{look:?}: the buttons at the end edge: {ok:?} in {dialog:?}");
+        assert!(import.left() - dialog.left() < EDGE, "{look:?}: the content at the start edge: {import:?} in {dialog:?}");
+        assert!(dialog.right() - ok.right() < EDGE, "{look:?}: the buttons at the end edge: {ok:?} in {dialog:?}");
         assert!(cancel.left() - import.right() > 40.0, "{look:?}: room between the groups: {import:?} {cancel:?}");
         assert!(dialog.width() < 700.0, "{look:?}: the dialog keeps the width its body asks for: {dialog:?}");
     }

@@ -78,5 +78,6 @@ fn a_dialog_with_a_filling_scroll_body_keeps_to_its_room_with_the_footer_last() 
     let ok = fixture.by_label("OK").expect("the footer's OK").rect;
     assert!(screen.contains_rect(dialog), "the dialog is inside the screen: {dialog:?} in {screen:?}");
     assert!(dialog.height() <= 0.9 * screen.height() + 1.0, "the dialog keeps to its share of the screen: {dialog:?} in {screen:?}");
-    assert!(dialog.bottom() - ok.bottom() < 20.0, "OK is the dialog's last row: {ok:?} in {dialog:?}");
+    assert!(dialog.bottom() - ok.bottom() < 23.0, // the card's 22 points of padding
+        "OK is the dialog's last row: {ok:?} in {dialog:?}");
 }

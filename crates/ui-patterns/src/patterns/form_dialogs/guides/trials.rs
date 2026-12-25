@@ -18,7 +18,7 @@ use waraq_theme::Rgba;
 
 /// The owner-less Preview box starts on at every open: turned off, it stays off while the dialog is open only.
 #[trial]
-fn the_preview_check_box_under_the_side_buttons_starts_on_at_every_open() {
+fn the_preview_check_box_on_the_foot_line_starts_on_at_every_open() {
     let open = Rc::new(Cell::new(true));
     let previewing = Rc::new(Cell::new(false));
     let (opened, seen) = (Rc::clone(&open), Rc::clone(&previewing));
@@ -36,7 +36,7 @@ fn the_preview_check_box_under_the_side_buttons_starts_on_at_every_open() {
     let (Some(preview), Some(ok)) = (fixture.by_label("Preview"), fixture.by_label("OK")) else {
         panic!("the Preview check box and OK are shown");
     };
-    assert!(grows_with(ok.rect.max.y, preview.rect.min.y) && aligned_left(ok.rect, preview.rect), "Preview sits under the buttons");
+    assert!(preview.rect.max.x < ok.rect.min.x && preview.rect.center().y > ok.rect.min.y && preview.rect.center().y < ok.rect.max.y, "Preview sits before OK on the foot line");
     fixture.click(&preview);
     fixture.settle();
     assert!(!previewing.get(), "with Preview off the dialog previews nothing");

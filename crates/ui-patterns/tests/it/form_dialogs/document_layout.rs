@@ -37,7 +37,7 @@ fn a_document_dialog_sets_controls_after_their_captions_and_the_buttons_across_t
     let ok = rect_of(&document, "OK");
     assert!(ok.min.y > long.max.y, "the buttons sit under the rows: {ok:?} {long:?}");
     let ok_beside = rect_of(&beside, "OK");
-    assert!(ok_beside.min.y < rect_of(&beside, "Corner radius").max.y, "the other layouts keep the buttons beside the rows");
+    assert!(ok_beside.min.y > rect_of(&beside, "Corner radius").max.y, "and so in the other layouts: no dialog draws a side column");
 }
 
 /// The rows of a section of a document dialog sit on a card inside the dialog's text column; elsewhere they do not.

@@ -23,4 +23,4 @@ jobs:
           save-if: false
       - shell: bash
         run: |
-          cargo test --locked -p waraq-ui-widgets --test it ink_probe -- --nocapture 2>&1 | grep -E "PROBE|^error|^ *--> |test result|panicked" -A3 | head -80 || true
+          CARGO_TERM_COLOR=never cargo test --locked -p waraq-ui-widgets --test it ink_probe -- --nocapture 2>&1 | grep -E "PROBE|^error|^ *--> |test result|panicked" -A8 | head -90 || true

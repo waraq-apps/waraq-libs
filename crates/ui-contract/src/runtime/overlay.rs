@@ -183,6 +183,8 @@ pub struct OpenEntry {
     pub(crate) closes_on_commands: bool,
     /// A modal opened above it closes it (`Dismiss::modal`).
     pub(crate) closes_under_modal: bool,
+    /// The app's close closes it and is not refused for it (`Dismiss::with_app`).
+    pub(crate) closes_with_app: bool,
     /// The entry is an OS window of the integration: it takes its place in the stack's order and facts, and no egui
     /// layer is shown for it.
     pub(crate) window: bool,
@@ -247,6 +249,7 @@ impl OpenEntry {
             absorbs: false,
             closes_on_commands: true,
             closes_under_modal: true,
+            closes_with_app: false,
             window: false,
             popup: false,
             region: None,
@@ -330,6 +333,10 @@ pub(crate) struct Persist {
     /// form one level and block none of each other: the screen picker opens a capture window over each monitor in one
     /// pass, and each must take its click. When the top modal closes, the one under it keeps its own first frame.
     modal: Option<u64>,
+    /// A live modal layer over the whole window here holds the app's close (one without `Dismiss::with_app`).
+    holds_close: bool,
+    /// The live layers here that close with the app, as of the last finished pass.
+    with_app: Vec<Id>,
     /// The layers of the last pass, bottom to top, as `end_pass` handed them to egui.
     stack: Vec<Id>,
     /// A press the modal drop removed, for the window host to raise the modal's window.
@@ -1269,6 +1276,8 @@ pub(crate) fn end_pass(ctx: &Context) {
         let top = current.iter().rev().find(|entry| entry.blocks_window() && !entry.exiting);
         persist.modal = top.map(|entry| persist.appeared.get(&entry.id).map_or(now, |(frame, _)| *frame));
         persist.top_modal = top.map(|entry| TopModal { id: entry.id, cover: entry.cover });
+        persist.holds_close = current.iter().any(|entry| entry.blocks_window() && !entry.exiting && !entry.closes_with_app);
+        persist.with_app = current.iter().filter(|entry| entry.closes_with_app && !entry.exiting).map(|entry| entry.id).collect();
         persist.modals = current
             .iter()
             .filter(|entry| entry.blocks_window() && !entry.exiting)
@@ -1441,6 +1450,28 @@ pub(crate) fn modal_viewport(ctx: &Context, viewport: ViewportId) -> Option<View
         .filter(|(other, opened)| *other != viewport && own.is_none_or(|own| *opened > own))
         .max_by_key(|(_, opened)| *opened)
         .map(|(other, _)| other)
+}
+
+/// The viewport that holds back a close of `viewport`'s window: of those whose modals block it (`modal_viewport`),
+/// the one opened last that has a modal the app's close may not close, the app's own egui modal included.
+pub(crate) fn close_holder(ctx: &Context, viewport: ViewportId) -> Option<ViewportId> {
+    let app_modal = crate::runtime::frame::app_modal(ctx).map(|(shown, _)| shown);
+    let own = modal_viewports(ctx).find(|(shown, _)| *shown == viewport).map(|(_, opened)| opened);
+    modal_viewports(ctx)
+        .filter(|(other, opened)| *other != viewport && own.is_none_or(|own| *opened > own))
+        .filter(|(other, _)| app_modal == Some(*other) || with_persist(ctx, *other, |persist| persist.holds_close))
+        .max_by_key(|(_, opened)| *opened)
+        .map(|(other, _)| other)
+}
+
+/// Closes every layer that closes with the app (`Dismiss::with_app`), in whichever window it shows.
+pub(crate) fn close_with_app(ctx: &Context) {
+    for viewport in pass::live_viewports(ctx) {
+        for id in with_persist(ctx, viewport, |persist| persist.with_app.clone()) {
+            request_close(ctx, id, CloseReason::Requested);
+            crate::runtime::egui::repaint::request_of(ctx, viewport);
+        }
+    }
 }
 
 /// The viewport at the top of the modal stack (`modal_viewports`): the window that blocks the app's other windows.

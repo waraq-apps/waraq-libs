@@ -345,7 +345,8 @@ impl<'a> AboutDialog<'a> {
             AboutLayout::Centred => common.ok.clone(),
             AboutLayout::Listed | AboutLayout::Column => words.close.clone(),
         };
-        let mut dialog = Dialog::new(title.clone()).collection_body().close_on_enter(true).buttons([FooterButton::new(button, DialogRole::Accept)]);
+        // About only informs, so a close of the app closes it rather than waiting for its button.
+        let mut dialog = Dialog::new(title.clone()).collection_body().close_on_enter(true).closes_with_app(true).buttons([FooterButton::new(button, DialogRole::Accept)]);
         if let Some(open) = open {
             dialog = dialog.opened(open);
         }

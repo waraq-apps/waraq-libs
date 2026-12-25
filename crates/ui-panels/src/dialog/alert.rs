@@ -45,6 +45,8 @@ pub struct Alert<'a> {
     ok_label: Option<Label>,
     tone: Option<(Tone, Label)>,
     details: Option<(Label, Label)>,
+    /// The alert holds back a close of the app ([`closes_with_app`](Alert::closes_with_app) off).
+    holds_close: bool,
     /// Binds the open state to `open`.
     #[prop(name = "opened")]
     open: Option<Bind<'a, bool>>,
@@ -53,7 +55,15 @@ pub struct Alert<'a> {
 impl<'a> Alert<'a> {
     /// An alert titled `title` with `message` and one OK button.
     pub fn new(title: impl Into<Label>, message: impl Into<Label>) -> Self {
-        Alert { title: title.into(), message: message.into(), ok_label: None, tone: None, details: None, open: None }
+        Alert { title: title.into(), message: message.into(), ok_label: None, tone: None, details: None, holds_close: false, open: None }
+    }
+
+    /// Whether the alert closes when the app is closed. On by default, as an alert only informs; off for one the
+    /// user must have seen before the app may go.
+    #[must_use]
+    pub fn closes_with_app(mut self, on: bool) -> Self {
+        self.holds_close = !on;
+        self
     }
 
     /// A line under the message in the colour of `tone`, with the tone's icon.
@@ -110,8 +120,8 @@ impl<'a> Alert<'a> {
 
     /// What the alert shows, and its open state.
     fn split(self) -> (AlertContent, Option<Bind<'a, bool>>) {
-        let Alert { title, message, ok_label, tone, details, open } = self;
-        (AlertContent { title, message, ok_label, tone, details }, open)
+        let Alert { title, message, ok_label, tone, details, holds_close, open } = self;
+        (AlertContent { title, message, ok_label, tone, details, holds_close }, open)
     }
 }
 
@@ -122,6 +132,7 @@ struct AlertContent {
     ok_label: Option<Label>,
     tone: Option<(Tone, Label)>,
     details: Option<(Label, Label)>,
+    holds_close: bool,
 }
 
 impl AlertContent {
@@ -129,7 +140,7 @@ impl AlertContent {
     fn prompt<'p>(&self, env: &Env) -> Prompt<'p> {
         let ok = self.ok_label.clone().unwrap_or_else(|| env.words::<CommonWords>().ok.clone());
         let mut prompt =
-            Prompt::new(self.title.clone(), self.message.clone()).alert().answers(buttons(env, vec![Reply::plain(ok, DialogRole::Accept)]));
+            Prompt::new(self.title.clone(), self.message.clone()).alert().with_app(!self.holds_close).answers(buttons(env, vec![Reply::plain(ok, DialogRole::Accept)]));
         if let Some((tone, text)) = &self.tone {
             prompt = prompt.tone(*tone, text.clone());
         }

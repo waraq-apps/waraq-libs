@@ -260,6 +260,8 @@ pub struct Prompt<'a> {
     no_default: bool,
     /// With `no_default`, the focus starts on no button rather than on Cancel.
     no_first_focus: bool,
+    /// The prompt closes with the app (`Dialog::closes_with_app`): an alert, which only informs.
+    with_app: bool,
     /// The least width of the prompt's content in place of its look's (`Dialog::least_width`): a prompt an app keeps at
     /// the width its old interface gave it.
     #[prop]
@@ -291,6 +293,7 @@ impl<'a> Prompt<'a> {
             layer_role: LayerRole::Plain,
             no_default: false,
             no_first_focus: false,
+            with_app: false,
             box_width: None,
         }
     }
@@ -318,6 +321,13 @@ impl<'a> Prompt<'a> {
     #[must_use]
     pub(super) fn alert(mut self) -> Self {
         self.alert = true;
+        self
+    }
+
+    /// Whether the prompt closes with the app, for the configurations that only inform.
+    #[must_use]
+    pub(super) fn with_app(mut self, on: bool) -> Self {
+        self.with_app = on;
         self
     }
 
@@ -386,6 +396,7 @@ impl<'a> Prompt<'a> {
             layer_role,
             no_default,
             no_first_focus,
+            with_app,
             box_width,
         } = self;
         let escape_at = escape_answer(&answers, escape);
@@ -402,6 +413,7 @@ impl<'a> Prompt<'a> {
             .buttons(answers)
             .initial_focus(initial)
             .close_on_enter(enter_at.is_some())
+            .closes_with_app(with_app)
             .overlay(|overlay| overlay.role(layer_role));
         if let Some(key) = automation_key {
             dialog = dialog.automation_key(key);

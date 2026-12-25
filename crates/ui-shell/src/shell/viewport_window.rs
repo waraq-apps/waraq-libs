@@ -87,6 +87,7 @@ pub struct ViewportWindow {
     /// What kind of OS window it opens: by its rank (the default), or an ordinary window of the app.
     #[prop]
     kind: ViewportWindowKind,
+    closes_with_app: bool,
 }
 
 impl ViewportWindow {
@@ -100,7 +101,15 @@ impl ViewportWindow {
             takes_unfocused_keys: false,
             opens_over_full_screen: false,
             kind: ViewportWindowKind::Tool,
+            closes_with_app: false,
         }
+    }
+
+    /// Whether the window closes when the app is closed (`Dialog::closes_with_app`): only for one that informs.
+    /// Off by default, so an app-modal window holds the close back and is raised.
+    pub fn closes_with_app(mut self, on: bool) -> Self {
+        self.closes_with_app = on;
+        self
     }
 
     /// Changes the layer the window falls back to, which starts as the resizable dialog layer: the smallest and
@@ -116,8 +125,8 @@ impl ViewportWindow {
 
     /// Shows the window for this pass with `body` as its content.
     pub fn show(self, ui: &mut Ui, mut body: impl FnMut(&mut Ui, &mut BodyCx<'_>)) -> ViewportWindowOutput {
-        let ViewportWindow { title, modal, overlay, remember, takes_unfocused_keys, opens_over_full_screen, kind } = self;
-        let mut dialog = Dialog::new(title).resizable(true);
+        let ViewportWindow { title, modal, overlay, remember, takes_unfocused_keys, opens_over_full_screen, kind, closes_with_app } = self;
+        let mut dialog = Dialog::new(title).resizable(true).closes_with_app(closes_with_app);
         if let Some(change) = overlay {
             dialog = dialog.overlay(change);
         }

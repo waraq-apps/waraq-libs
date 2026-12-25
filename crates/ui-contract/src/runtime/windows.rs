@@ -846,10 +846,19 @@ pub(crate) fn app_away(ctx: &Context) -> bool {
     shared(ctx, |shared| shared.app.away)
 }
 
-/// Refuses the close request of the running viewport while an app-modal layer blocks it, and raises the modal's
-/// window. True when it refused.
+/// The window whose modal holds back a close of the running viewport. A modal that closes with the app
+/// (`Dismiss::with_app`) holds none.
+fn close_holder(ctx: &Context) -> Option<ViewportId> {
+    overlay::close_holder(ctx, pass::current_viewport(ctx))
+}
+
+/// Refuses the close request of the running viewport while an app-modal layer holds it, and raises the modal's
+/// window. True when it refused. A close it lets go closes the layers that close with the app.
 fn refuse_close_under_modal(ctx: &Context) -> bool {
-    let Some(modal) = blocking_modal(ctx) else { return false };
+    let Some(modal) = close_holder(ctx) else {
+        overlay::close_with_app(ctx);
+        return false;
+    };
     if root::windowless(ctx) && pass::current_viewport(ctx) == ViewportId::ROOT {
         // A close that ends a windowless root for its last document window is asked again once the modal is gone.
         shared(ctx, |shared| shared.end_pending |= !shared.had_documents);
@@ -922,10 +931,14 @@ const LET_FRAMES: u64 = 2;
 /// sees the draft in its document.
 #[doc(hidden)]
 pub fn root_close_requested(ctx: &Context) -> bool {
-    if pass::current_viewport(ctx) != ViewportId::ROOT || blocking_modal(ctx).is_some() {
+    if pass::current_viewport(ctx) != ViewportId::ROOT || close_holder(ctx).is_some() {
         return false;
     }
     let asked = root_close_asked(ctx);
+    // Before the app's decision, so its save question, when it asks one, is what the user sees.
+    if asked {
+        overlay::close_with_app(ctx);
+    }
     match shared(ctx, |shared| shared.close_commit.clone()) {
         // No pass has applied a commit yet (a hidden window runs only `logic`): the document lacks the draft.
         CloseCommit::Deferred(held) if held.iter().any(|&viewport| crate::runtime::focus::commit_pending_in(ctx, viewport)) => false,
@@ -1032,7 +1045,7 @@ fn follow_documents(ctx: &Context) {
         return;
     }
     let documents = shared(ctx, |shared| shared.shown.clone()).into_iter().any(|viewport| is_document(ctx, viewport));
-    let blocked = blocking_modal(ctx).is_some();
+    let blocked = close_holder(ctx).is_some();
     let due = shared(ctx, |shared| {
         let ended = std::mem::replace(&mut shared.had_documents, documents) && !documents;
         shared.end_pending = !documents && (shared.end_pending || ended);

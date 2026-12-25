@@ -900,6 +900,6 @@ mod tests {
         assert!(short.starts_with("10/6/"), "the region's month before day: {short}");
         let long = american.format(at(), style(Some(DateLength::Long), None));
         assert!(long.contains("أكتوبر") && long.contains("2026"), "Arabic words, Latin digits: {long}");
-        assert_eq!(american.month_name(10, NameLength::Long), "أكتوبر");
+        assert_eq!(american.month_name(10, NameLength::Wide), "أكتوبر");
     }
 }

@@ -1247,7 +1247,8 @@ impl Panel {
         }
         let ppp = ctx.pixels_per_point();
         let rect = [(room.min.x * ppp) as i32, (room.min.y * ppp) as i32, (room.width() * ppp) as i32, (room.height() * ppp) as i32];
-        match self.web.show(parent, self.provider, rect, lang == Lang::Ar, Self::wake(ctx)) {
+        let join = joins(self.page_tries);
+        match self.web.show(parent, self.provider, rect, lang == Lang::Ar, join, Self::wake(ctx)) {
             Ok(()) => self.page_tries = 0,
             Err(why) => {
                 // Right after the pages are let go (another interface language, a closed window) the browser may
@@ -1282,6 +1283,13 @@ impl Panel {
 #[cfg(feature = "web")]
 fn retry_wait(tries: u32) -> Option<f64> {
     (tries <= 5).then(|| 0.25 * f64::from(1u32 << tries.saturating_sub(1)))
+}
+
+/// Whether the try after `tries` failed ones gives up on the interface's language for the page and takes the
+/// other: by then an old browser has had time to close, so one that still refuses is staying.
+#[cfg(feature = "web")]
+fn joins(tries: u32) -> bool {
+    tries >= 4
 }
 
 /// What the clipboard watch knows. It looks at the clipboard twice a second while the web panel is on screen, and
@@ -1572,5 +1580,7 @@ mod tests {
         let waits: Vec<f64> = (1..).map_while(retry_wait).collect();
         assert!(waits.windows(2).all(|w| w[1] > w[0]), "each wait is longer: {waits:?}");
         assert!(waits.iter().sum::<f64>() > 5.0);
+        // The first tries ask for the interface's language, and at least one asks for the other before giving up.
+        assert!(!joins(0) && joins(waits.len() as u32));
     }
 }

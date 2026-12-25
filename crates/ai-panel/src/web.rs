@@ -189,7 +189,10 @@ fn watch_load(view: &WebView, failed: Arc<AtomicBool>, wake: Wake) {
 impl Views {
     /// Shows `provider`'s page in `rect` (physical pixels, parent client area) and hides the others. A page made in
     /// another window moves to this one; one that can't move (its window is gone) is made again.
-    pub fn show(&mut self, parent: &Parent, provider: Provider, rect: [i32; 4], arabic: bool, wake: Wake) -> Result<(), String> {
+    ///
+    /// `join` makes a new page with the other language's switches. A browser already running on the same profile
+    /// (another copy of the program in the other language) refuses any other, and the sign-in lives in that profile.
+    pub fn show(&mut self, parent: &Parent, provider: Provider, rect: [i32; 4], arabic: bool, join: bool, wake: Wake) -> Result<(), String> {
         if self.arabic != arabic {
             self.drop_all();
             self.arabic = arabic;
@@ -215,7 +218,7 @@ impl Views {
                 // The keyboard stays where the person had it until they click into the page.
                 .with_focused(false)
                 .with_visible(false)
-                .with_additional_browser_args(browser_args(arabic))
+                .with_additional_browser_args(browser_args(arabic != join))
                 .build_as_child(parent)
                 .map_err(|e| e.to_string())?;
             let failed = Arc::new(AtomicBool::new(false));

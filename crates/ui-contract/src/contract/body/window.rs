@@ -848,7 +848,12 @@ impl BodyHooks<'_> {
         };
         // A layer's band reaches its frame's edges; an OS window's stays in its header, clear of the edges the
         // platform hit-tests for resizing.
-        let band = move_band(props, regions, rect, os.is_none() && !moves_window);
+        let mut band = move_band(props, regions, rect, os.is_none() && !moves_window);
+        // An OS window's band also takes the padding above and beside its title, which would otherwise drag nothing;
+        // the platform still hit-tests the window's own edges first.
+        if os.is_some() && !moves_window && props.header.is_some_and(|header| !header.inline) && band.is_positive() {
+            band = Rect::from_min_max(rect.min, Pos2::new(rect.max.x, band.max.y));
+        }
         if props.header.is_some() && movable && band.is_positive() {
             // The band lies under the line's own parts and children, like the reorder band, so they keep their presses.
             // On a window the OS frames (macOS `Inset`) it keeps the arrow, as an OS title bar does: the OS's resize

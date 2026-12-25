@@ -11,7 +11,7 @@ use webview2_com::Microsoft::Web::WebView2::Win32::{
     COREWEBVIEW2_WEB_ERROR_STATUS_CONNECTION_RESET, COREWEBVIEW2_WEB_ERROR_STATUS_DISCONNECTED, COREWEBVIEW2_WEB_ERROR_STATUS_HOST_NAME_NOT_RESOLVED,
     COREWEBVIEW2_WEB_ERROR_STATUS_SERVER_UNREACHABLE, COREWEBVIEW2_WEB_ERROR_STATUS_TIMEOUT,
 };
-use webview2_com::NavigationCompletedEventHandler;
+use webview2_com::{FocusChangedEventHandler, NavigationCompletedEventHandler};
 use wry::dpi::{PhysicalPosition, PhysicalSize};
 use wry::raw_window_handle::HasWindowHandle;
 use wry::{Rect, WebContext, WebView, WebViewBuilder, WebViewBuilderExtWindows, WebViewExtWindows};
@@ -69,8 +69,64 @@ struct Page {
     view: WebView,
     /// Set when the site could not be reached: the app then shows its own words in place of the browser's page.
     failed: Arc<AtomicBool>,
+    /// Whether the keyboard is in the page now, as the engine reports it.
+    keyboard: Arc<AtomicBool>,
+    /// The keyboard was in the page when it was hidden, so it goes back there when the page does.
+    give_back: bool,
+    /// Where the page shows now; `None` while it is hidden. The window is only touched when this changes.
+    at: Option<[i32; 4]>,
     // Kept alive as long as its view, and dropped after it.
     _context: Box<WebContext>,
+}
+
+impl Page {
+    fn hide(&mut self) {
+        if self.at.take().is_none() {
+            return;
+        }
+        if self.keyboard.load(Ordering::SeqCst) {
+            self.give_back = true;
+            let _ = self.view.focus_parent();
+        }
+        let _ = self.view.set_visible(false);
+    }
+
+    fn show(&mut self, rect: [i32; 4]) {
+        if self.at == Some(rect) {
+            return;
+        }
+        let hidden = self.at.is_none();
+        self.at = Some(rect);
+        let _ = self.view.set_bounds(bounds(rect));
+        if hidden {
+            let _ = self.view.set_visible(true);
+            if std::mem::take(&mut self.give_back) {
+                let _ = self.view.focus();
+            }
+        }
+    }
+}
+
+fn bounds(rect: [i32; 4]) -> Rect {
+    Rect { position: PhysicalPosition::new(rect[0], rect[1]).into(), size: PhysicalSize::new(rect[2].max(1) as u32, rect[3].max(1) as u32).into() }
+}
+
+/// Follows whether the keyboard is in the page: the engine's own two focus events, nothing of the page.
+#[allow(unsafe_code)]
+fn watch_focus(view: &WebView, keyboard: Arc<AtomicBool>) {
+    let set = |value: bool| {
+        let keyboard = keyboard.clone();
+        FocusChangedEventHandler::create(Box::new(move |_, _| {
+            keyboard.store(value, Ordering::SeqCst);
+            Ok(())
+        }))
+    };
+    let (got, lost) = (set(true), set(false));
+    let controller = view.controller();
+    let mut token = 0;
+    // SAFETY: registers two event handlers on the view's own controller, on the thread that made it.
+    let registered = unsafe { controller.add_GotFocus(&got, &mut token).and_then(|()| controller.add_LostFocus(&lost, &mut token)) };
+    let _ = registered;
 }
 
 /// The embedded pages, one per provider, created when first shown.
@@ -143,33 +199,37 @@ impl Views {
                 if page.as_ref().is_some_and(|p| p.view.reparent(parent.key()).is_err()) {
                     *page = None;
                 }
+                if let Some(page) = page {
+                    // Its place is in another window's measure now.
+                    page.hide();
+                }
             }
             self.parent = parent.key();
         }
         let i = slot(provider);
-        let bounds = Rect {
-            position: PhysicalPosition::new(rect[0], rect[1]).into(),
-            size: PhysicalSize::new(rect[2].max(1) as u32, rect[3].max(1) as u32).into(),
-        };
         if self.views[i].is_none() {
             let mut context = Box::new(WebContext::new(profile_dir(provider)));
             let view = WebViewBuilder::new_with_web_context(&mut context)
                 .with_url(provider.home_url())
-                .with_bounds(bounds)
+                .with_bounds(bounds(rect))
+                // The keyboard stays where the person had it until they click into the page.
+                .with_focused(false)
+                .with_visible(false)
                 .with_additional_browser_args(browser_args(arabic))
                 .build_as_child(parent)
                 .map_err(|e| e.to_string())?;
             let failed = Arc::new(AtomicBool::new(false));
             watch_load(&view, failed.clone(), wake);
-            self.views[i] = Some(Page { view, failed, _context: context });
+            let keyboard = Arc::new(AtomicBool::new(false));
+            watch_focus(&view, keyboard.clone());
+            self.views[i] = Some(Page { view, failed, keyboard, give_back: false, at: None, _context: context });
         }
-        for (n, page) in self.views.iter().enumerate() {
+        for (n, page) in self.views.iter_mut().enumerate() {
             if let Some(page) = page {
                 if n == i && !page.failed.load(Ordering::SeqCst) {
-                    let _ = page.view.set_visible(true);
-                    let _ = page.view.set_bounds(bounds);
+                    page.show(rect);
                 } else {
-                    let _ = page.view.set_visible(false);
+                    page.hide();
                 }
             }
         }
@@ -189,10 +249,20 @@ impl Views {
         }
     }
 
-    /// Hides every page and keeps it, so its conversation is there when it is shown again.
-    pub fn hide(&self) {
+    /// The person clicked in the app: the keyboard comes back from a page that has it. A click on the page itself
+    /// never reaches the app, so any click the app sees is outside it.
+    pub fn release_keyboard(&self) {
         for page in self.views.iter().flatten() {
-            let _ = page.view.set_visible(false);
+            if page.keyboard.load(Ordering::SeqCst) {
+                let _ = page.view.focus_parent();
+            }
+        }
+    }
+
+    /// Hides every page and keeps it, so its conversation is there when it is shown again.
+    pub fn hide(&mut self) {
+        for page in self.views.iter_mut().flatten() {
+            page.hide();
         }
     }
 

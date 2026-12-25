@@ -1173,6 +1173,9 @@ impl Panel {
     /// hides the page, and so does `covered` (a dialog, a list or a screen of the app over that room). The page is
     /// only moved once the same room has been drawn twice, so what is above it is on screen before it moves.
     pub fn place_page(&mut self, ctx: &egui::Context, parent: Option<&crate::web::Parent>, lang: Lang, covered: impl FnOnce(Rect) -> bool) {
+        if ctx.input(|i| i.pointer.any_pressed()) {
+            self.web.release_keyboard();
+        }
         let room = self.page.take();
         let (Some(room), Some(parent)) = (room, parent) else {
             self.web.hide();

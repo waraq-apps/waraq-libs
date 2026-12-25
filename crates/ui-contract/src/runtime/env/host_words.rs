@@ -41,13 +41,27 @@ pub(super) fn host_format(ctx: &Context, host: Option<&Arc<Host>>) -> Arc<Format
 }
 
 /// The date format of `host`'s catalogs, else the system region's, built once.
-pub(super) fn host_dates(ctx: &Context, host: Option<&Arc<Host>>) -> Arc<DateFormat> {
-    if let Some(i18n) = host.and_then(|host| host.i18n_shared()) {
-        return i18n.dates();
-    }
+pub(super) fn host_dates(ctx: &Context, host: Option<&Arc<Host>>, words: &Words, format: &Format) -> Arc<DateFormat> {
     #[derive(Default)]
     struct System(Option<Arc<DateFormat>>);
-    Service::<System>::of(ctx).with(|system| Arc::clone(system.0.get_or_insert_with(|| Arc::new(DateFormat::new(&waraq_i18n::Region::system())))))
+    let region = match host.and_then(|host| host.i18n_shared()) {
+        Some(i18n) => i18n.dates(),
+        None => Service::<System>::of(ctx)
+            .with(|system| Arc::clone(system.0.get_or_insert_with(|| Arc::new(DateFormat::new(&waraq_i18n::Region::system()))))),
+    };
+    let Some(language) = words.language() else { return region };
+    // Built once per (region format, language, digits): a new one rebuilds its formatters.
+    #[derive(Default)]
+    struct Spoken(Option<((u64, String, String), Arc<DateFormat>)>);
+    let key = (region.generation(), language.to_owned(), format.integer(0));
+    Service::<Spoken>::run(ctx, |cache| match &cache.0 {
+        Some((held, dates)) if *held == key => Arc::clone(dates),
+        _ => {
+            let dates = Arc::new(region.in_language(language, format));
+            cache.0 = Some((key, Arc::clone(&dates)));
+            dates
+        }
+    })
 }
 
 /// `words` with `rows` over them, built once per (inherited words, rows): a clone of a `Words` starts with an

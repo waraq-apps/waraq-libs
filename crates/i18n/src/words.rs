@@ -102,6 +102,8 @@ impl WordRows {
 pub struct Words {
     lookup: Option<Arc<Lookup>>,
     plural: Option<Plural>,
+    /// The catalog code of the language these words are in, when it is known.
+    language: Option<Arc<str>>,
     sets: SetCache,
     /// Unique per translator: equal words have equal generations (`generation`).
     generation: u64,
@@ -173,7 +175,20 @@ impl Words {
             };
             (text != word.english).then(|| text.to_owned())
         };
-        Words::new(lookup).with_plural(move |_, n, one, other| Some(i18n.trn(lang, n, one, other)))
+        let language = Arc::from(i18n.code(lang));
+        let mut words = Words::new(lookup).with_plural(move |_, n, one, other| Some(i18n.trn(lang, n, one, other)));
+        words.language = Some(language);
+        words
+    }
+
+    /// The language dates and names are written in beside these words: the catalog's code, `en` for untranslated
+    /// words, and `None` for words of an app's own lookup.
+    pub fn language(&self) -> Option<&str> {
+        match &self.language {
+            Some(code) if &**code == "pseudo" => Some("en"),
+            Some(code) => Some(code),
+            None => self.lookup.is_none().then_some("en"),
+        }
     }
 
     /// These words with `rows` over them: a row's text wins, every other word reads as before.
@@ -186,6 +201,7 @@ impl Words {
             None => inner.lookup.as_ref().and_then(|lookup| (lookup.translate)(word)),
         });
         over.plural = self.plural.clone();
+        over.language = self.language().map(Arc::from);
         over
     }
 

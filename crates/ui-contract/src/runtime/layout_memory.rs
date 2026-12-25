@@ -2305,6 +2305,7 @@ pub(crate) mod guard {
         ("runtime::env::tokens::RootTokenCache", "root tokens: cache"),
         ("runtime::env::host_words::HostWords", "host words: cache"),
         ("runtime::env::host_words::host_format::System", "host number format: cache"),
+        ("runtime::env::host_words::host_dates::Spoken", "host dates in the interface language: cache"),
         ("runtime::env::host_words::host_dates::System", "host dates: cache"),
         ("fonts::stack::install::State", "installed fonts: cache"),
         ("primitives::textures::Loaded", "textures: cache"),

@@ -950,6 +950,8 @@ impl Env {
         crate::runtime::inputs::observe(ctx, crate::runtime::inputs::Input::Shell, ((*shell).clone(), safe));
         crate::runtime::inputs::observe(ctx, crate::runtime::inputs::Input::Keyboard, (*keyboard).clone());
         let words = host_words(ctx, host.as_ref());
+        let format = host_format(ctx, host.as_ref());
+        let dates = host_dates(ctx, host.as_ref(), &words, &format);
         let key = EnvKey::new(tokens.key(), root.direction, scale, os, active, root.values.style_hash())
             .with_line(line_ratio)
             .with_words(words.generation());
@@ -967,8 +969,8 @@ impl Env {
                     scale,
                     commands: CommandChain::default(),
                     words,
-                    format: host_format(ctx, host.as_ref()),
-                    dates: host_dates(ctx, host.as_ref()),
+                    format,
+                    dates,
                     today: root.today,
                     tab_toggles_chrome: root.tab_toggles_chrome,
                     escape_leaves_fields: root.escape_leaves_fields,

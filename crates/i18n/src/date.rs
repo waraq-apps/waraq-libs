@@ -283,6 +283,12 @@ pub struct DateFormat {
     cache: Arc<Cache>,
     /// Unique per format built; a clone keeps it (`generation`).
     generation: u64,
+    /// The locale words are written in when the interface language is not the region's.
+    words_locale: Option<String>,
+    /// Gregorian whatever the region's default calendar.
+    gregorian: bool,
+    /// The digits to write in place of the locale's own.
+    numbering: Option<icu_locale_core::extensions::unicode::Value>,
 }
 
 /// One ICU formatter per field set the styles need.
@@ -383,11 +389,43 @@ impl DateFormat {
     pub fn new(region: &Region) -> DateFormat {
         Self {
             locale: region.time.clone(),
+            words_locale: None,
+            gregorian: false,
+            numbering: None,
             hour_cycle: region.hour_cycle,
             latin_digits: false,
             week_start: None,
             cache: Arc::default(),
             generation: crate::words::next_generation(),
+        }
+    }
+
+    /// This format as an interface in `language` (`ar`, `en`, `pt-BR`) writes dates:
+    /// - words and month names are the language's, not the region's;
+    /// - the numeric short date keeps the region's order, and times its clock;
+    /// - the calendar is Gregorian whatever the region's default, as stored dates are;
+    /// - digits are those `numbers` writes with.
+    pub fn in_language(&self, language: &str, numbers: &crate::Format) -> DateFormat {
+        let region = Locale::try_from_str(&self.locale).unwrap_or(Locale::UNKNOWN);
+        let words_locale = Locale::try_from_str(language).ok().filter(|asked| asked.id.language != region.id.language).map(|mut asked| {
+            asked.id.region = region.id.region;
+            asked.to_string()
+        });
+        let numbering = match numbers.integer(0).chars().find(|c| c.is_numeric()) {
+            Some('\u{660}') => Some(value!("arab")),
+            Some('\u{6f0}') => Some(value!("arabext")),
+            Some('\u{966}') => Some(value!("deva")),
+            Some('\u{9e6}') => Some(value!("beng")),
+            Some('0') => Some(value!("latn")),
+            _ => None,
+        };
+        DateFormat {
+            words_locale,
+            gregorian: true,
+            numbering,
+            cache: Arc::default(),
+            generation: crate::words::next_generation(),
+            ..self.clone()
         }
     }
 
@@ -416,12 +454,14 @@ impl DateFormat {
 
     /// The time locale with the region's clock as a `-u-hc-` keyword.
     fn icu_locale(&self, latin_digits: bool) -> Locale {
-        self.icu_locale_in(latin_digits, false)
+        self.icu_locale_in(latin_digits, false, false)
     }
 
     /// As [`Self::icu_locale`], with the calendar forced to Gregorian when `gregorian` is set.
-    fn icu_locale_in(&self, latin_digits: bool, gregorian: bool) -> Locale {
-        let mut locale = Locale::try_from_str(&self.locale).unwrap_or(Locale::UNKNOWN);
+    fn icu_locale_in(&self, latin_digits: bool, gregorian: bool, numeric: bool) -> Locale {
+        // A numeric date has no words, only the region's order.
+        let tag = self.words_locale.as_ref().filter(|_| !numeric).unwrap_or(&self.locale);
+        let mut locale = Locale::try_from_str(tag).unwrap_or(Locale::UNKNOWN);
         match self.hour_cycle {
             Some(HourCycle::H12) => locale.extensions.unicode.keywords.set(key!("hc"), value!("h12")),
             Some(HourCycle::H23) => locale.extensions.unicode.keywords.set(key!("hc"), value!("h23")),
@@ -429,8 +469,10 @@ impl DateFormat {
         };
         if latin_digits {
             locale.extensions.unicode.keywords.set(key!("nu"), value!("latn"));
+        } else if let Some(numbering) = &self.numbering {
+            locale.extensions.unicode.keywords.set(key!("nu"), numbering.clone());
         }
-        if gregorian {
+        if gregorian || self.gregorian {
             locale.extensions.unicode.keywords.set(key!("ca"), value!("gregory"));
         }
         locale
@@ -439,8 +481,9 @@ impl DateFormat {
     /// The formatter in the locale's calendar, or in the Gregorian one when `gregorian` is set or
     /// the locale names a calendar whose data isn't bundled.
     fn load_formatter(&self, date: Option<DateLength>, time: Option<TimePrecision>, latin_digits: bool, gregorian: bool) -> Option<Formatter> {
-        let own = (!gregorian).then(|| self.load_formatter_in(date, time, self.icu_locale_in(latin_digits, false)));
-        own.flatten().or_else(|| self.load_formatter_in(date, time, self.icu_locale_in(latin_digits, true)))
+        let numeric = date == Some(DateLength::Short) && time.is_none();
+        let own = (!gregorian).then(|| self.load_formatter_in(date, time, self.icu_locale_in(latin_digits, false, numeric)));
+        own.flatten().or_else(|| self.load_formatter_in(date, time, self.icu_locale_in(latin_digits, true, numeric)))
     }
 
     fn load_formatter_in(&self, date: Option<DateLength>, time: Option<TimePrecision>, locale: Locale) -> Option<Formatter> {
@@ -489,6 +532,28 @@ impl DateFormat {
         if style.date.is_none() && style.time.is_none() {
             return String::new();
         }
+        if self.words_locale.is_some() && style.date == Some(DateLength::Short) {
+            if let Some(time) = style.time {
+                // The region writes the numeric date and the interface language the time's words.
+                let date = self.format(at, DateStyle { date: style.date, time: None });
+                return format!("{date} {}", self.format(at, DateStyle { date: None, time: Some(time) }));
+            }
+            let written = self.written(at, style);
+            // A region's era or calendar word (`م`) is not the interface's: write the digits in its order.
+            if written.chars().any(char::is_alphabetic) {
+                let fields = self.field_order().map(|field| match field {
+                    Field::Year => at.date.year.to_string(),
+                    Field::Month => format!("{:02}", at.date.month),
+                    Field::Day => format!("{:02}", at.date.day),
+                });
+                return fields.join("/");
+            }
+            return written.replace(['\u{200e}', '\u{200f}', '\u{61c}'], "");
+        }
+        self.written(at, style)
+    }
+
+    fn written(&self, at: DateTime, style: DateStyle) -> String {
         let slot = style.date.map_or(0, |d| d as usize + 1) * 3 + style.time.map_or(0, |t| t as usize + 1);
         let formatter = self
             .cache
@@ -810,5 +875,31 @@ mod tests {
         assert_eq!(dates.weekday_name(Weekday::Sunday, NameLength::Short), "Su");
         assert_eq!(dates.weekday_name(Weekday::Monday, NameLength::Short), "Mo");
         assert_eq!(dates.month_name(11, NameLength::Short), "Nov");
+    }
+
+    fn at() -> DateTime {
+        DateTime { date: CalendarDate { year: 2026, month: 10, day: 6 }, hour: 14, minute: 5, second: 0 }
+    }
+
+    fn style(date: Option<DateLength>, time: Option<TimePrecision>) -> DateStyle {
+        DateStyle { date, time }
+    }
+
+    #[test]
+    fn an_interface_language_writes_the_words_and_the_region_keeps_order_clock_and_digits() {
+        let latin = crate::Format::from_tag("en-US");
+        let saudi = DateFormat::from_tag("ar-SA").in_language("en", &latin);
+        let long = saudi.format(at(), style(Some(DateLength::Long), None));
+        assert!(long.contains("October") && long.contains("2026"), "English words, Gregorian: {long}");
+        let short = saudi.format(at(), style(Some(DateLength::Short), None));
+        assert!(short.chars().all(|c| c.is_ascii_digit() || c == '/'), "numbers only, Latin digits: {short}");
+        assert!(short.find("06").or_else(|| short.find('6')) < short.find("10"), "the region's day before month: {short}");
+
+        let american = DateFormat::from_tag("en-US").in_language("ar", &latin);
+        let short = american.format(at(), style(Some(DateLength::Short), None));
+        assert!(short.starts_with("10/6/"), "the region's month before day: {short}");
+        let long = american.format(at(), style(Some(DateLength::Long), None));
+        assert!(long.contains("أكتوبر") && long.contains("2026"), "Arabic words, Latin digits: {long}");
+        assert_eq!(american.month_name(10, NameLength::Long), "أكتوبر");
     }
 }

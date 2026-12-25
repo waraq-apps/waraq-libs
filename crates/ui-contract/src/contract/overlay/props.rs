@@ -71,6 +71,10 @@ pub struct Dismiss {
     /// modal, and the presses and the focus the modal takes do not close it either (a picker whose field raised a
     /// range alert, open again for the next value after OK).
     pub modal: bool,
+    /// The app is closing: the layer closes with it and holds the close back no longer. For a layer that only
+    /// informs; one that asks, holds unsaved values or shows work that still runs stays off, and a close of the app
+    /// is then refused and the layer's window raised.
+    pub with_app: bool,
     /// Seconds after opening.
     pub timeout: Option<f32>,
 }
@@ -87,8 +91,15 @@ impl Dismiss {
             anchor_gone: true,
             commands: true,
             modal: true,
+            with_app: false,
             timeout: None,
         }
+    }
+
+    /// Closes with the app ([`with_app`](Dismiss::with_app)).
+    pub const fn with_app(mut self, on: bool) -> Self {
+        self.with_app = on;
+        self
     }
 
     /// Sets what an outside press does.

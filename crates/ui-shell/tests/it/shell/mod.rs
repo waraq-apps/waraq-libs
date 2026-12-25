@@ -3,6 +3,7 @@
 pub(crate) mod app_shell;
 pub(crate) mod canvas_panel;
 pub(crate) mod caption_button;
+pub(crate) mod closes_with_app;
 pub(crate) mod document_window;
 pub(crate) mod embed;
 pub(crate) mod f6;

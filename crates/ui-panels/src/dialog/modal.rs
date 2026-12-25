@@ -292,6 +292,18 @@ impl<'a> Dialog<'a> {
         self
     }
 
+    /// Whether the dialog closes when the app is closed, instead of holding the close back until the user answers
+    /// it. Only for a dialog that informs: one that asks a question, holds settings not yet applied or shows a save,
+    /// print or export that still runs stays off (the default), and the app's close is refused and the dialog raised.
+    /// The app's own close decision still runs, so a changed document is still asked about.
+    #[must_use]
+    pub fn closes_with_app(self, on: bool) -> Self {
+        self.overlay(|mut overlay| {
+            overlay.dismiss = overlay.dismiss.with_app(on);
+            overlay
+        })
+    }
+
     /// Whether Enter, pressed with the focus inside and left untaken by the focused part, is the OK of the dialog.
     /// With an enabled `Accept` button in the footer, Enter activates that button, so a click and Enter take the same
     /// way (`close_guard` included) and `DialogOutput::picked` says so. Without one, Enter closes the dialog with

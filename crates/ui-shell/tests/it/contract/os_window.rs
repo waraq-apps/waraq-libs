@@ -107,6 +107,7 @@ fn a_dialog_in_its_own_window_moves_it_by_its_title_row() {
     let on_title = Pos2::new(title.get().center().x + 60.0, title.get().top() + 16.0);
     assert_eq!(regions.hit(on_title), Some(WindowHit::Move), "the title row is a drag area for the sink at {on_title:?}: {regions:?}");
     // The close action at the row's end keeps its press: the platform does not move the window from it.
-    let on_close = Pos2::new(title.get().right() - 20.0, title.get().top() + 16.0);
+    // The card's padding puts the close action 24 points down; above it the band drags.
+    let on_close = Pos2::new(title.get().right() - 34.0, title.get().top() + 36.0);
     assert_eq!(regions.hit(on_close), None, "the close action is no drag area at {on_close:?}: {regions:?}");
 }

@@ -347,6 +347,14 @@ pub struct Panel {
     api: bool,
     #[cfg(feature = "web")]
     web: crate::web::Views,
+    /// Web mode: the room the last draw left for the page, the room the page was last moved to, and whether
+    /// making the page failed.
+    #[cfg(feature = "web")]
+    page: Option<Rect>,
+    #[cfg(feature = "web")]
+    placed: Option<Rect>,
+    #[cfg(feature = "web")]
+    page_error: bool,
     /// Web mode: the clipboard text last seen, when it was last looked at (egui time), and a new text the person
     /// may want in the document. Only ever held in memory; dropped on «تجاهل», on use, and on switching assistant.
     clip: ClipWatch,
@@ -412,6 +420,12 @@ impl Panel {
             api: false,
             #[cfg(feature = "web")]
             web: Default::default(),
+            #[cfg(feature = "web")]
+            page: None,
+            #[cfg(feature = "web")]
+            placed: None,
+            #[cfg(feature = "web")]
+            page_error: false,
             clip: ClipWatch::default(),
             hint: false,
             tail: 150.0,
@@ -1019,19 +1033,20 @@ impl Panel {
         self.api = on;
     }
 
-    /// The panel in its main mode: the provider's own web chat under our bar. `parent` is the app window.
+    /// The panel in its main mode: the provider's own web chat under our bar. It leaves room for the page, which
+    /// [`Panel::place_page`] puts there.
     /// The page is a native child, so everything we draw (bar, preview, note) sits above it, never over it.
-    pub fn ui_web(&mut self, ui: &mut Ui, host: &mut dyn Host, lang: Lang, dark: bool, parent: Option<&crate::web::Parent>) -> Events {
+    pub fn ui_web(&mut self, ui: &mut Ui, host: &mut dyn Host, lang: Lang, dark: bool) -> Events {
         self.forget_stale_undo(host);
         let look = Look { lang, skin: Skin::of(self.provider, dark), provider: self.provider, dark };
         let mut events = Events::default();
         apply_skin(ui, &look);
+        // The page is placed by `place_page`, after everything else in the window is drawn.
+        self.page = None;
         if !host.allowed() {
-            self.web.hide();
             return self.ui(ui, host, lang, dark, false);
         }
         if self.api {
-            self.web.hide();
             return self.ui(ui, host, lang, dark, false);
         }
         let ctx = ui.ctx().clone();
@@ -1092,16 +1107,15 @@ impl Panel {
                 return events;
             }
             Some(WebAct::Send) => {
-                let c = host.context();
-                let (text, n) = crate::web::outgoing(&host.app_name(), lang == Lang::Ar, &c);
-                host.copy(&text);
-                self.clip.base = Some(clip_norm(&text));
-                self.clip.offer = None;
+                let (text, n) = crate::web::outgoing(&host.context());
                 if n > 0 {
+                    host.copy(&text);
+                    self.clip.base = Some(clip_norm(&text));
+                    self.clip.offer = None;
                     self.web.focus(self.provider);
                 }
                 self.hint = n > 0;
-                self.toast = (n == 0).then(|| look.t("لا يوجد نص لنسخه.", "There is no text to copy.").to_string());
+                self.toast = (n == 0).then(|| look.t("حدّد نصًا في المستند أولًا.", "Select some text in the document first.").to_string());
             }
             Some(WebAct::Insert) | Some(WebAct::Replace) => {
                 let replace = matches!(act, Some(WebAct::Replace));
@@ -1128,16 +1142,67 @@ impl Panel {
         let free = ui.available_rect_before_wrap();
         ui.allocate_rect(free, Sense::hover());
         ui.painter().rect_filled(free, 0.0, look.skin.bg);
-        let ppp = ctx.pixels_per_point();
-        let rect = [(free.min.x * ppp) as i32, (free.min.y * ppp) as i32, (free.width() * ppp) as i32, (free.height() * ppp) as i32];
-        let shown = match parent {
-            Some(p) => self.web.show(p, self.provider, rect),
-            None => Err(String::new()),
-        };
-        if shown.is_err() {
+        if self.web.failed(self.provider) {
+            self.offline(ui, &look, free);
+        } else if self.page_error {
             ui.painter().text(free.center(), egui::Align2::CENTER_CENTER, look.t("تعذّر عرض الصفحة هنا. استخدم «فتح في المتصفح».", "The page can't be shown here. Use “Open in browser”."), egui::FontId::proportional(14.0), look.skin.ink);
+        } else {
+            self.page = Some(free);
         }
         events
+    }
+
+    /// Our own words when the site can't be reached, in place of the browser's error page.
+    fn offline(&mut self, ui: &mut Ui, look: &Look, free: Rect) {
+        let mut child = ui.new_child(egui::UiBuilder::new().max_rect(free.shrink(16.0)).layout(Layout::top_down(egui::Align::Center)));
+        child.add_space(24.0);
+        child.label(RichText::new(look.t("تعذّر الوصول إلى الموقع. تحقق من اتصال الإنترنت.", "The site could not be reached. Check your internet connection.")).color(look.skin.ink));
+        child.add_space(10.0);
+        if child.add(Button::new(RichText::new(look.t("فتح في المتصفح", "Open in browser")).color(look.skin.send_ink)).fill(look.skin.send)).clicked() {
+            child.ctx().open_url(egui::OpenUrl::new_tab(self.provider.home_url()));
+        }
+        child.add_space(6.0);
+        if child.add(Button::new(RichText::new(look.t("أعد المحاولة", "Try again")).color(look.skin.ink))).clicked() {
+            self.web.reload(self.provider);
+            child.ctx().request_repaint();
+        }
+    }
+
+    /// Puts the page where the last [`Panel::ui_web`] left room for it, or hides it. Call it once in every frame of
+    /// the window the panel belongs to, after everything else there is drawn: a frame that did not draw the panel
+    /// hides the page, and so does `covered` (a dialog, a list or a screen of the app over that room). The page is
+    /// only moved once the same room has been drawn twice, so what is above it is on screen before it moves.
+    pub fn place_page(&mut self, ctx: &egui::Context, parent: Option<&crate::web::Parent>, lang: Lang, covered: impl FnOnce(Rect) -> bool) {
+        let room = self.page.take();
+        let (Some(room), Some(parent)) = (room, parent) else {
+            self.web.hide();
+            self.placed = None;
+            return;
+        };
+        if covered(room) {
+            self.web.hide();
+            self.placed = None;
+            return;
+        }
+        if self.placed != Some(room) {
+            self.placed = Some(room);
+            ctx.request_repaint();
+            return;
+        }
+        let ppp = ctx.pixels_per_point();
+        let rect = [(room.min.x * ppp) as i32, (room.min.y * ppp) as i32, (room.width() * ppp) as i32, (room.height() * ppp) as i32];
+        let shown = self.web.show(parent, self.provider, rect, lang == Lang::Ar, Self::wake(ctx));
+        if shown.is_err() != self.page_error {
+            self.page_error = shown.is_err();
+            ctx.request_repaint();
+        }
+    }
+
+    /// Lets the pages go: the window they were in has closed.
+    pub fn drop_pages(&mut self) {
+        self.web.drop_all();
+        self.page = None;
+        self.placed = None;
     }
 }
 

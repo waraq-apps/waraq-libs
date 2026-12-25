@@ -17,7 +17,7 @@ ui = ["dep:egui"]
 # Windows Credential Manager for the user's own key.
 keystore = ["dep:keyring"]
 # The provider's own web chat inside the panel (WebView2 through wry, Windows).
-web = ["ui", "dep:wry"]
+web = ["ui", "dep:wry", "dep:webview2-com"]
 
 [dependencies]
 serde_json = { workspace = true }
@@ -28,6 +28,8 @@ egui = { workspace = true, optional = true, features = ["default_fonts"] }
 [target.'cfg(windows)'.dependencies]
 keyring = { version = "3", optional = true, default-features = false, features = ["windows-native"] }
 wry = { version = "0.58", optional = true }
+# The version wry itself uses, for the one event that tells a failed load.
+webview2-com = { version = "0.39", optional = true }
 
 # Not the workspace lints: the web panel borrows its parent window's raw handle in one place (`web::Parent`), which
 # `unsafe_code = "forbid"` would not allow even with a reason. `deny` plus that one `allow` keeps every other place out.

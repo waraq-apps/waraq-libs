@@ -3,10 +3,18 @@
 //! on the clipboard when the person asks, and what comes back is what the person copies from the chat.
 
 use std::path::PathBuf;
+use std::sync::Arc;
+use std::sync::atomic::{AtomicBool, Ordering};
 
+use webview2_com::Microsoft::Web::WebView2::Win32::{
+    COREWEBVIEW2_WEB_ERROR_STATUS, COREWEBVIEW2_WEB_ERROR_STATUS_CANNOT_CONNECT, COREWEBVIEW2_WEB_ERROR_STATUS_CONNECTION_ABORTED,
+    COREWEBVIEW2_WEB_ERROR_STATUS_CONNECTION_RESET, COREWEBVIEW2_WEB_ERROR_STATUS_DISCONNECTED, COREWEBVIEW2_WEB_ERROR_STATUS_HOST_NAME_NOT_RESOLVED,
+    COREWEBVIEW2_WEB_ERROR_STATUS_SERVER_UNREACHABLE, COREWEBVIEW2_WEB_ERROR_STATUS_TIMEOUT,
+};
+use webview2_com::NavigationCompletedEventHandler;
 use wry::dpi::{PhysicalPosition, PhysicalSize};
 use wry::raw_window_handle::HasWindowHandle;
-use wry::{Rect, WebContext, WebView, WebViewBuilder};
+use wry::{Rect, WebContext, WebView, WebViewBuilder, WebViewBuilderExtWindows, WebViewExtWindows};
 
 use crate::chat::{Context, MAX_DOCUMENT_CHARS, cut};
 use crate::provider::Provider;
@@ -16,30 +24,33 @@ pub fn profile_dir(provider: Provider) -> Option<PathBuf> {
     std::env::var_os("LOCALAPPDATA").map(|base| PathBuf::from(base).join("Waraq").join("ai").join(provider.id()))
 }
 
-/// What goes on the clipboard for «إرسال المحدد»: a short instruction, then the selection, or the document when
-/// nothing is selected. Returns the text and how many characters of the document or selection it carries.
-pub fn outgoing(app: &str, arabic: bool, ctx: &Context) -> (String, usize) {
-    let (body, what) = if ctx.selection.trim().is_empty() { (ctx.document.as_str(), "document") } else { (ctx.selection.as_str(), "selection") };
-    let (body, _) = cut(body, MAX_DOCUMENT_CHARS);
-    // The whole instruction travels with the text, so the person only pastes and sends.
-    let lead = match (arabic, what) {
-        (true, "selection") => format!("حسّن صياغة هذا النص المحدد من {app} مع إبقاء المعنى واللغة. أجب بالنص المعدَّل فقط، دون شرح ودون مقدمة:"),
-        (true, _) => format!("حسّن صياغة نص هذا المستند المفتوح في {app} مع إبقاء المعنى واللغة. أجب بالنص المعدَّل فقط، دون شرح ودون مقدمة:"),
-        (false, "selection") => format!("Improve the wording of this selection from {app}, keeping its meaning and language. Reply with the revised text only, no explanation and no introduction:"),
-        (false, _) => format!("Improve the wording of this document open in {app}, keeping its meaning and language. Reply with the revised text only, no explanation and no introduction:"),
-    };
+/// What goes on the clipboard for «نسخ المحدد»: the selection and nothing else, no instruction the person can't
+/// see. Returns the text and how many characters it has; an empty text when nothing is selected.
+pub fn outgoing(ctx: &Context) -> (String, usize) {
+    if ctx.selection.trim().is_empty() {
+        return (String::new(), 0);
+    }
+    let (body, _) = cut(&ctx.selection, MAX_DOCUMENT_CHARS);
     let n = body.chars().count();
-    (format!("{lead}\n\n{body}"), n)
+    (body.to_string(), n)
 }
 
-/// The app window the pages sit in, kept as its raw handle. The window outlives the panel (the panel is
-/// drawn inside it), so the handle stays valid for every call made while the panel is drawn.
+/// The app window the pages sit in, kept as its raw handle. The window outlives the call that uses it (the app
+/// hands it over while drawing that window), so the handle is valid for every call made with it.
 #[derive(Clone, Copy)]
 pub struct Parent(wry::raw_window_handle::RawWindowHandle);
 
 impl Parent {
     pub fn new(handle: wry::raw_window_handle::RawWindowHandle) -> Parent {
         Parent(handle)
+    }
+
+    /// The window as a number, to tell one window from another.
+    fn key(&self) -> isize {
+        match self.0 {
+            wry::raw_window_handle::RawWindowHandle::Win32(h) => h.hwnd.get(),
+            _ => 0,
+        }
     }
 }
 
@@ -51,20 +62,90 @@ impl HasWindowHandle for Parent {
     }
 }
 
+/// Called when a page's load state changes, so the app draws again.
+pub type Wake = Arc<dyn Fn() + Send + Sync>;
+
+struct Page {
+    view: WebView,
+    /// Set when the site could not be reached: the app then shows its own words in place of the browser's page.
+    failed: Arc<AtomicBool>,
+    // Kept alive as long as its view, and dropped after it.
+    _context: Box<WebContext>,
+}
+
 /// The embedded pages, one per provider, created when first shown.
 #[derive(Default)]
 pub struct Views {
-    views: [Option<(Box<WebContext>, WebView)>; 3],
-    shown: Option<usize>,
+    views: [Option<Page>; 3],
+    /// The window the pages are children of.
+    parent: isize,
+    /// The interface language the pages were made with.
+    arabic: bool,
 }
 
 fn slot(p: Provider) -> usize {
     Provider::ALL.iter().position(|x| *x == p).unwrap_or(0)
 }
 
+/// The browser switches. The library's own default also turns SmartScreen protection off; ours leaves it on. The
+/// language is the interface's, so the browser's own words match the app's.
+pub(crate) fn browser_args(arabic: bool) -> String {
+    format!("--disable-features=msWebOOUI,msPdfOOUI --lang={}", if arabic { "ar" } else { "en-US" })
+}
+
+/// Reports a load that failed for want of a connection. Only the engine's success flag and error kind are read,
+/// nothing of the page.
+#[allow(unsafe_code)]
+fn watch_load(view: &WebView, failed: Arc<AtomicBool>, wake: Wake) {
+    let handler = NavigationCompletedEventHandler::create(Box::new(move |_, args| {
+        let Some(args) = args else { return Ok(()) };
+        let mut ok = Default::default();
+        let mut status = COREWEBVIEW2_WEB_ERROR_STATUS::default();
+        // SAFETY: both are plain out-parameters of the event's own arguments, valid for this call.
+        unsafe {
+            args.IsSuccess(&mut ok)?;
+            args.WebErrorStatus(&mut status)?;
+        }
+        // An answer from the site, even a refusal, is the site's to show; only no connection is ours.
+        let unreachable = !ok.as_bool()
+            && [
+                COREWEBVIEW2_WEB_ERROR_STATUS_SERVER_UNREACHABLE,
+                COREWEBVIEW2_WEB_ERROR_STATUS_TIMEOUT,
+                COREWEBVIEW2_WEB_ERROR_STATUS_CONNECTION_ABORTED,
+                COREWEBVIEW2_WEB_ERROR_STATUS_CONNECTION_RESET,
+                COREWEBVIEW2_WEB_ERROR_STATUS_DISCONNECTED,
+                COREWEBVIEW2_WEB_ERROR_STATUS_CANNOT_CONNECT,
+                COREWEBVIEW2_WEB_ERROR_STATUS_HOST_NAME_NOT_RESOLVED,
+            ]
+            .contains(&status);
+        if unreachable {
+            failed.store(true, Ordering::SeqCst);
+            wake();
+        }
+        Ok(())
+    }));
+    let mut token = 0;
+    // SAFETY: registers an event handler on the view's own engine object, on the thread that made it.
+    let registered = unsafe { view.webview().add_NavigationCompleted(&handler, &mut token) };
+    let _ = registered;
+}
+
 impl Views {
-    /// Shows `provider`'s page in `rect` (physical pixels, parent client area) and hides the others.
-    pub fn show<W: HasWindowHandle>(&mut self, parent: &W, provider: Provider, rect: [i32; 4]) -> Result<(), String> {
+    /// Shows `provider`'s page in `rect` (physical pixels, parent client area) and hides the others. A page made in
+    /// another window moves to this one; one that can't move (its window is gone) is made again.
+    pub fn show(&mut self, parent: &Parent, provider: Provider, rect: [i32; 4], arabic: bool, wake: Wake) -> Result<(), String> {
+        if self.arabic != arabic {
+            self.drop_all();
+            self.arabic = arabic;
+        }
+        if self.parent != parent.key() {
+            for page in &mut self.views {
+                if page.as_ref().is_some_and(|p| p.view.reparent(parent.key()).is_err()) {
+                    *page = None;
+                }
+            }
+            self.parent = parent.key();
+        }
         let i = slot(provider);
         let bounds = Rect {
             position: PhysicalPosition::new(rect[0], rect[1]).into(),
@@ -75,44 +156,56 @@ impl Views {
             let view = WebViewBuilder::new_with_web_context(&mut context)
                 .with_url(provider.home_url())
                 .with_bounds(bounds)
+                .with_additional_browser_args(browser_args(arabic))
                 .build_as_child(parent)
                 .map_err(|e| e.to_string())?;
-            self.views[i] = Some((context, view));
+            let failed = Arc::new(AtomicBool::new(false));
+            watch_load(&view, failed.clone(), wake);
+            self.views[i] = Some(Page { view, failed, _context: context });
         }
-        for (n, v) in self.views.iter().enumerate() {
-            if let Some((_, view)) = v {
-                if n == i {
-                    let _ = view.set_visible(true);
-                    let _ = view.set_bounds(bounds);
+        for (n, page) in self.views.iter().enumerate() {
+            if let Some(page) = page {
+                if n == i && !page.failed.load(Ordering::SeqCst) {
+                    let _ = page.view.set_visible(true);
+                    let _ = page.view.set_bounds(bounds);
                 } else {
-                    let _ = view.set_visible(false);
+                    let _ = page.view.set_visible(false);
                 }
             }
         }
-        self.shown = Some(i);
         Ok(())
+    }
+
+    /// Whether `provider`'s site could not be reached.
+    pub fn failed(&self, provider: Provider) -> bool {
+        self.views[slot(provider)].as_ref().is_some_and(|p| p.failed.load(Ordering::SeqCst))
     }
 
     /// Gives the keyboard to `provider`'s page (the window's own call, nothing is run in the page), so the next
     /// Ctrl+V lands where the page last had the cursor, normally its message box.
     pub fn focus(&self, provider: Provider) {
-        if let Some((_, view)) = &self.views[slot(provider)] {
-            let _ = view.focus();
+        if let Some(page) = &self.views[slot(provider)] {
+            let _ = page.view.focus();
         }
     }
 
-    /// Hides every page (when the panel is closed or another screen covers it).
-    pub fn hide(&mut self) {
-        for (_, view) in self.views.iter().flatten() {
-            let _ = view.set_visible(false);
+    /// Hides every page and keeps it, so its conversation is there when it is shown again.
+    pub fn hide(&self) {
+        for page in self.views.iter().flatten() {
+            let _ = page.view.set_visible(false);
         }
-        self.shown = None;
     }
 
-    /// Opens the provider's page again from the start (after a sign-in problem).
+    /// Lets every page go (its window closed). The sign-in stays in the profile folder.
+    pub fn drop_all(&mut self) {
+        self.views = Default::default();
+    }
+
+    /// Opens the provider's page again from the start.
     pub fn reload(&self, provider: Provider) {
-        if let Some((_, view)) = &self.views[slot(provider)] {
-            let _ = view.load_url(provider.home_url());
+        if let Some(page) = &self.views[slot(provider)] {
+            page.failed.store(false, Ordering::SeqCst);
+            let _ = page.view.load_url(provider.home_url());
         }
     }
 }
@@ -122,13 +215,19 @@ mod tests {
     use super::*;
 
     #[test]
-    fn the_selection_goes_when_there_is_one_and_the_document_when_there_is_not() {
+    fn only_the_selection_is_copied_and_nothing_is_added_to_it() {
         let c = Context { document: "كل المستند".into(), selection: "الجزء".into() };
-        let (t, n) = outgoing("WriteWaraq", true, &c);
-        assert!(t.ends_with("الجزء") && !t.contains("كل المستند") && n == 5);
+        assert_eq!(outgoing(&c), ("الجزء".to_string(), 5));
         let c = Context { document: "Whole text".into(), selection: "  ".into() };
-        let (t, n) = outgoing("WriteWaraq", false, &c);
-        assert!(t.ends_with("Whole text") && t.contains("document") && t.contains("revised text only") && n == 10);
+        assert_eq!(outgoing(&c), (String::new(), 0));
+    }
+
+    #[test]
+    fn smartscreen_is_left_on_and_the_language_is_the_interfaces() {
+        for arabic in [true, false] {
+            assert!(!browser_args(arabic).contains("SmartScreen"));
+        }
+        assert!(browser_args(true).ends_with("--lang=ar") && browser_args(false).ends_with("--lang=en-US"));
     }
 
     /// The page is never read or scripted: no script call, no init script, no cookie access in this crate's source.

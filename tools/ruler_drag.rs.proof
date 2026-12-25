@@ -314,8 +314,9 @@ fn pressing_the_centre_of_every_named_marker_rect_drags_that_marker() {
                 fixture.pixels_per_point(scale).idle(6);
                 let strip = fixture.by_label("Ruler").expect("the ruler is named").rect;
                 let mut named: Vec<(String, Rect)> = fixture
-                    .by_role(Role::SPLITTER)
+                    .by_role(Role::SLIDER)
                     .into_iter()
+                    .chain(fixture.by_role(Role::SPLITTER))
                     .filter_map(|found| access::name(fixture.tree(), found.node).map(|name| (name.to_owned(), found.rect)))
                     .collect();
                 named.sort_by(|a, b| {

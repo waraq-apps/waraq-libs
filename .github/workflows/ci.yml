@@ -5,11 +5,16 @@ on:
 permissions:
   contents: read
 jobs:
-  ruler:
+  drags:
     strategy:
       fail-fast: false
       matrix:
-        ref: [v1.0.33-menus, f6d49415f6968bd3f1dce9be0e28618278824fd8]
+        leg: [published, repaired]
+        include:
+          - leg: published
+            ref: v1.0.33-menus
+          - leg: repaired
+            ref: v1.0.36-menus
     runs-on: windows-latest
     timeout-minutes: 90
     env:
@@ -22,48 +27,6 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ matrix.ref }}
-          fetch-depth: 0
-      - uses: actions/checkout@v4
-        with:
-          path: proof
-      - uses: dtolnay/rust-toolchain@stable
-      - uses: Swatinem/rust-cache@v2
-        with:
-          shared-key: waraq-libs
-          save-if: false
-      - name: Translation catalogs
-        shell: bash
-        run: |
-          if [ -f waraq-i18n.rev ]; then
-            dir="$RUNNER_TEMP/waraq-i18n"
-            git clone -q https://github.com/waraq-apps/waraq-i18n "$dir"
-            git -C "$dir" checkout -q "$(tr -d '[:space:]' < waraq-i18n.rev)"
-            echo "WARAQ_I18N_DIR=$(cygpath -m "$dir")" >> "$GITHUB_ENV"
-          fi
-      - name: The six crates with their features
-        shell: bash
-        run: |
-          mv proof "$RUNNER_TEMP/proof"
-          for c in "update screen-testing" "dialogs screen-testing" "print screen-testing" "control agents" "automation screen-testing,ui" "svg tree,tree-render"; do
-            set -- $c
-            echo "CRATE $1"
-            cargo test --locked --no-fail-fast -p waraq-$1 --features $2 2>&1 || echo "CRATE $1 exit $?"
-          done
-  drags:
-    needs: ruler
-    if: always()
-    runs-on: windows-latest
-    timeout-minutes: 90
-    env:
-      CARGO_PROFILE_DEV_DEBUG: "0"
-      CARGO_INCREMENTAL: "0"
-    steps:
-      - run: |
-          git config --global core.longpaths true
-          git config --global core.autocrlf false
-      - uses: actions/checkout@v4
-        with:
-          ref: v1.0.36-menus
       - uses: actions/checkout@v4
         with:
           path: proof
@@ -86,10 +49,18 @@ jobs:
         run: |
           cp proof/tools/ruler_drag.rs.proof crates/text/tests/it/ruler_drag.rs
           cp proof/tools/rulers_drag.rs.proof crates/pages/tests/it/rulers_drag.rs
-          sed -i 's/^pub(crate) mod rulers;/&\npub(crate) mod rulers_drag;/' crates/pages/tests/it/main.rs
+          grep -q 'mod ruler_drag;' crates/text/tests/it/main.rs || sed -i 's/^pub(crate) mod ruler;/&\npub(crate) mod ruler_drag;/' crates/text/tests/it/main.rs
+          grep -q 'mod rulers_drag;' crates/pages/tests/it/main.rs || sed -i 's/^pub(crate) mod rulers;/&\npub(crate) mod rulers_drag;/' crates/pages/tests/it/main.rs
+          if [ "${{ matrix.leg }}" = repaired ]; then
+            cp proof/tools/ruler.rs.proof crates/text/src/ui/ruler.rs
+            cp proof/tools/items.rs.proof crates/text/src/ui/ruler/items.rs
+            cp proof/tools/rulers.rs.proof crates/pages/tests/it/rulers.rs
+          fi
+          grep -n 'mod ruler' crates/text/tests/it/main.rs crates/pages/tests/it/main.rs
           mv proof "$RUNNER_TEMP/proof"
       - shell: bash
         run: |
-          cargo test --locked -p waraq-text --features screen-testing --lib --no-fail-fast column_marker || a=$?
-          cargo test --locked -p waraq-pages --features screen-testing --lib --no-fail-fast rulers || b=$?
+          if [ "${{ matrix.leg }}" = repaired ]; then text=ruler; pages=; else text=column_marker; pages=rulers; fi
+          cargo test --locked -p waraq-text --features screen-testing --lib --no-fail-fast $text || a=$?
+          cargo test --locked -p waraq-pages --features screen-testing --lib --no-fail-fast $pages || b=$?
           exit $((${a:-0} + ${b:-0}))

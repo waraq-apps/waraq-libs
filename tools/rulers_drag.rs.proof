@@ -98,7 +98,9 @@ fn a_margin_edge_and_the_markers_lying_on_it_move_as_themselves() {
                         pos2(edge.x + out, edge.y)
                     }
                 };
-                fixture.drag_at(press, vec2(24.0, 0.0)).idle(4);
+                // An indent marker goes into the text: rightwards, or leftwards in a right-to-left page.
+                let by = if target.is_ok() && direction == Direction::Rtl { -24.0 } else { 24.0 };
+                fixture.drag_at(press, vec2(by, 0.0)).idle(4);
                 let margins = edges.borrow().margins;
                 let margin_moved = margins.left != 72.0 || margins.right != 72.0;
                 let indent = values.borrow().clone();

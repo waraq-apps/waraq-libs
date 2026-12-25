@@ -235,7 +235,7 @@ fn a_control_menu_taller_than_the_window_stays_inside_it_and_scrolls() {
 #[trial]
 fn a_control_menu_that_fits_neither_side_stays_below_its_opener_and_scrolls() {
     let rows = 18;
-    let (fixture, menu, opener) = control_menu(100.0, rows);
+    let (fixture, menu, opener) = control_menu(200.0, rows);
     let room = fixture.ctx().content_rect();
     let rect = menu_rect(&fixture);
     assert!(room.height() < 900.0, "a short window: {room:?}");
@@ -250,7 +250,7 @@ fn a_plain_click_on_the_opener_of_a_tall_menu_runs_no_row() {
     let ran = Rc::new(Cell::new(0));
     let count = Rc::clone(&ran);
     let mut fixture = Fixture::new(move |ui| {
-        ui.add_space(100.0);
+        ui.add_space(200.0);
         let opener = Button::new("Open").show(ui);
         Menu::new("Control menu").opened_by(&opener, Trigger::Click).show(ui, |ui, _| {
             for at in 0..18 {

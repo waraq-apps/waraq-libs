@@ -5,11 +5,7 @@ on:
 permissions:
   contents: read
 jobs:
-  setup-rows:
-    strategy:
-      fail-fast: false
-      matrix:
-        ref: [v1.0.33-menus, v1.0.36-menus]
+  tests:
     runs-on: windows-latest
     timeout-minutes: 90
     env:
@@ -21,7 +17,7 @@ jobs:
           git config --global core.autocrlf false
       - uses: actions/checkout@v4
         with:
-          ref: ${{ matrix.ref }}
+          ref: v1.0.36-menus
       - uses: actions/checkout@v4
         with:
           path: proof
@@ -30,44 +26,61 @@ jobs:
         with:
           shared-key: waraq-libs
           save-if: false
-      - name: Translation catalogs
+      - name: The repairs and their tests
         shell: bash
         run: |
-          if [ -f waraq-i18n.rev ]; then
-            dir="$RUNNER_TEMP/waraq-i18n"
-            git clone -q https://github.com/waraq-apps/waraq-i18n "$dir"
-            git -C "$dir" checkout -q "$(tr -d '[:space:]' < waraq-i18n.rev)"
-            echo "WARAQ_I18N_DIR=$(cygpath -m "$dir")" >> "$GITHUB_ENV"
-          fi
-      - name: Print the rects, then run the test
-        shell: bash
+          t=proof/tools
+          cp $t/ruler.rs.proof crates/text/src/ui/ruler.rs
+          cp $t/items.rs.proof crates/text/src/ui/ruler/items.rs
+          cp $t/setup.rs.proof crates/pages/src/ui/setup.rs
+          cp $t/ruler_drag.rs.proof crates/text/tests/it/ruler_drag.rs
+          cp $t/rulers_drag.rs.proof crates/pages/tests/it/rulers_drag.rs
+          cp $t/rulers.rs.proof crates/pages/tests/it/rulers.rs
+          grep -q 'mod rulers_drag;' crates/pages/tests/it/main.rs || sed -i 's/^pub(crate) mod rulers;/&\npub(crate) mod rulers_drag;/' crates/pages/tests/it/main.rs
+          mv proof "$RUNNER_TEMP/proof"
+      - shell: bash
         run: |
-          sed -i 's/^    let (bottom, right, height) = (rect("Bottom"), rect("Right"), rect("Height"));/&\n    for name in ["Top", "Bottom", "Left", "Right", "Width", "Height", "Gutter", "Portrait", "Landscape"] { let found = fixture.by_label(name).map(|target| target.rect); println!("RECT {name} {found:?}"); }/' crates/pages/tests/it/setup.rs
-          cargo test --locked -p waraq-pages --features screen-testing --lib page_setup_rows_stand_two_to_a_line -- --nocapture
+          cargo test --locked -p waraq-text --features screen-testing,find,spell,font-picker --lib --no-fail-fast || a=$?
+          cargo test --locked -p waraq-pages --features screen-testing --lib --no-fail-fast || b=$?
+          exit $((${a:-0} + ${b:-0}))
   pictures:
+    strategy:
+      fail-fast: false
+      matrix:
+        when: [before, after]
     runs-on: windows-latest
     timeout-minutes: 60
     env:
       CARGO_PROFILE_DEV_DEBUG: "0"
     steps:
-      - run: git config --global core.longpaths true
+      - run: |
+          git config --global core.longpaths true
+          git config --global core.autocrlf false
       - uses: actions/checkout@v4
         with:
           ref: v1.0.36-menus
+      - uses: actions/checkout@v4
+        with:
+          path: proof
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:
           save-if: false
-      - name: Rulers at 100% and 150%, left to right and right to left
+      - name: Page Setup, English and Arabic, 100% and 150%
         shell: bash
         run: |
-          cargo build --release --locked -p story-render --features text,pages
-          for dir in ltr rtl; do for scale in 1 1.5; do
-            flag=""; [ $dir = rtl ] && flag="--rtl"
-            ./target/release/story-render --only TextRuler,PageRulers --mode light --scale $scale --threads 1 $flag --out "ruler-shots/$dir-${scale/./}" || exit 1
+          git clone -q --depth 1 https://github.com/waraq-apps/waraq-i18n "$RUNNER_TEMP/i18n"
+          export ARABIC="$(cygpath -m "$RUNNER_TEMP/i18n")/locales/ar"
+          [ "${{ matrix.when }}" = after ] && cp proof/tools/setup.rs.proof crates/pages/src/ui/setup.rs
+          python proof/tools/arabic_shots.py
+          mv proof "$RUNNER_TEMP/proof"
+          cargo build --release -p story-render --features pages
+          for lang in en ar; do for scale in 1 1.5; do
+            flag=""; [ $lang = ar ] && flag="--rtl"
+            ./target/release/story-render --only PageSetupDialog --mode light --scale $scale --threads 1 $flag --out "shots/$lang-${scale/./}" || exit 1
           done; done
       - uses: actions/upload-artifact@v4
         with:
-          name: ruler-shots
-          path: ruler-shots
+          name: page-setup-${{ matrix.when }}
+          path: shots
           retention-days: 7

@@ -15,7 +15,7 @@
 //! ```
 
 use super::length::DocUnit;
-use egui::{CornerRadius, Rect, Response, Vec2};
+use egui::{CornerRadius, Rangef, Rect, Response, Vec2};
 use waraq_behavior::{Axis, GesturePhase, HitLevel, HitPriority, Metrics, NavShape, Roving, Sense};
 use waraq_theme::over;
 use waraq_ui::contract::{
@@ -456,7 +456,7 @@ pub struct TextRuler<'a> {
     origin: Option<f32>,
     /// The screen x range the ruler covers (the page's); the ruler is cut to it. Unset, the whole strip.
     #[prop]
-    extent: Option<egui::Rangef>,
+    extent: Option<Rangef>,
     /// The unit the markers' values and the ticks show.
     #[prop]
     unit: DocUnit,
@@ -544,7 +544,7 @@ impl<'a> TextRuler<'a> {
         let origin = self.origin.filter(|x| x.is_finite()).map_or(0.0, from_start);
         let extent = self.extent.map(|extent| {
             let (a, b) = (from_start(extent.min), from_start(extent.max));
-            egui::Rangef::new(a.min(b), a.max(b))
+            Rangef::new(a.min(b), a.max(b))
         });
         Layout {
             g: Geometry { strip, scale, right_to_left, width: self.width, origin, extent },
@@ -579,12 +579,18 @@ fn grown(rect: Rect, side: f32) -> Rect {
     Rect::from_center_size(rect.center(), rect.size().max(Vec2::splat(side)))
 }
 
+/// `area` cut at the strip's top and bottom edges.
+fn within(area: Rect, strip: Rangef) -> Rect {
+    Rect::from_x_y_ranges(area.x_range(), area.min.y.max(strip.min)..=area.max.y.min(strip.max))
+}
+
 /// The press area of each item from its drawn rect: grown to `side`. The three indent markers are drawn one above the
 /// other (first line, hanging, left box), so where two of their grown areas would overlap, each ends halfway between the
 /// drawn shapes: the marker under the pointer is the one pressed, also where the clip cuts the top one off. Where a table
 /// column marker's area (`columns`) overlaps, a marker keeps only its drawn width: a press on the drawn shape moves the
-/// marker, one beside it the column.
-fn press_areas(drawn: &[(RulerItem, Rect)], columns: &[Rect], side: f32) -> Vec<Rect> {
+/// marker, one beside it the column. Every area ends at the strip's edges (`strip`), so its centre is a point a press
+/// reaches whatever a host draws beside the strip.
+fn press_areas(drawn: &[(RulerItem, Rect)], columns: &[Rect], side: f32, strip: Rangef) -> Vec<Rect> {
     let mut areas: Vec<Rect> = drawn.iter().map(|&(_, rect)| grown(rect, side)).collect();
     let find = |item: RulerItem| drawn.iter().position(|&(other, _)| other == item);
     for (upper, lower) in [(RulerItem::FirstLine, RulerItem::Hanging), (RulerItem::Hanging, RulerItem::LeftBox)] {
@@ -599,6 +605,9 @@ fn press_areas(drawn: &[(RulerItem, Rect)], columns: &[Rect], side: f32) -> Vec<
         if columns.iter().any(|&column| grown(column, side).intersects(*area)) {
             (area.min.x, area.max.x) = (shape.min.x, shape.max.x);
         }
+    }
+    for area in &mut areas {
+        *area = within(*area, strip);
     }
     areas
 }
@@ -683,7 +692,7 @@ impl Component for TextRuler<'_> {
         let drawn: Vec<(RulerItem, Rect)> =
             RulerItem::all(&values, self.model).into_iter().map(|item| (item, layout.shapes.rect(&layout.g, item, &values))).collect();
         let columns: Vec<Rect> = self.columns.iter().map(|position| layout.shapes.column_marker(layout.g.strip, layout.g.x(*position))).collect();
-        for (&(item, _), area) in drawn.iter().zip(press_areas(&drawn, &columns, cx.style.grab)) {
+        for (&(item, _), area) in drawn.iter().zip(press_areas(&drawn, &columns, cx.style.grab, layout.g.strip.y_range())) {
             let part = cx
                 .part(item.part(), area)
                 .sense(Sense::DRAG | Sense::CLICK)
@@ -700,7 +709,7 @@ impl Component for TextRuler<'_> {
         }
         let column = HitPriority::new(HitLevel::Handle, COLUMN_RANK);
         for (index, marker) in columns.into_iter().enumerate() {
-            cx.part(COLUMN.at(index as u64), grown(marker, cx.style.grab))
+            cx.part(COLUMN.at(index as u64), within(grown(marker, cx.style.grab), layout.g.strip.y_range()))
                 .sense(Sense::DRAG)
                 .priority(column)
                 .cursor(waraq_behavior::CursorIcon::ResizeHorizontal)

@@ -1,15 +1,15 @@
 //! Each marker of the text ruler moves alone when dragged, as in Word and PowerPoint: the first-line triangle, the
 //! hanging triangle, the left box, the right marker and a tab stop.
 
-use egui::{Pos2, Vec2, pos2};
+use egui::{Pos2, Rect, Vec2, pos2};
 use std::cell::RefCell;
 use std::rc::Rc;
 use waraq_behavior::EditEvent;
-use waraq_text::ui::ruler::{ParagraphModel, RulerValues, TabAlign, TabLeader, TabStop, TextRuler};
+use waraq_text::ui::ruler::{ParagraphModel, RulerValues, TabAlign, TabLeader, TabStop, TextRuler, TextRulerWords};
 use waraq_ui::buttons::Button;
-use waraq_ui::contract::{Bind, Props as _, Show as _, ShowContainer as _};
+use waraq_ui::contract::{Bind, Props as _, Role, Show as _, ShowContainer as _};
 use waraq_ui::layout_components::Stack;
-use waraq_ui::testing::{Fixture, trial};
+use waraq_ui::testing::{Fixture, access, trial};
 
 const WIDTH: f32 = 300.0;
 /// How far each drag goes, in the ruler's points, towards the paragraph's end.
@@ -271,6 +271,90 @@ fn each_column_marker_and_each_indent_marker_over_one_moves_as_itself() {
                         "{target:?} rtl {rtl} {scale}x: borders {got:?}, left {} first {}",
                         after.left_indent, after.first_line_indent
                     ));
+                }
+            }
+        }
+    }
+    assert!(failures.is_empty(), "{} wrong:\n{}", failures.len(), failures.join("\n"));
+}
+
+/// The press area of every marker ends inside the strip, so a press at the centre of its named rect starts its drag.
+#[trial]
+fn pressing_the_centre_of_every_named_marker_rect_drags_that_marker() {
+    /// Borders clear of the markers: one lying under a marker leaves it the middle.
+    const BORDERS: [f32; 2] = [130.0, 230.0];
+    let words = TextRulerWords::default();
+    let indents = [
+        words.first_line_indent.as_str().to_owned(),
+        words.hanging_indent.as_str().to_owned(),
+        words.left_indent.as_str().to_owned(),
+        words.right_indent.as_str().to_owned(),
+    ];
+    let column_name = words.table_column.as_str().to_owned();
+    let start = || RulerValues {
+        stops: vec![TabStop::new(80.0, TabAlign::Left, TabLeader::None), TabStop::new(180.0, TabAlign::Right, TabLeader::None)],
+        right_indent: 36.0,
+        ..RulerValues::default()
+    };
+    let mut failures = Vec::new();
+    for scale in [1.0, 1.25, 1.5] {
+        for rtl in [false, true] {
+            // Four indents, two stops, two borders.
+            for target in 0..8 {
+                let values = Rc::new(RefCell::new(start()));
+                let reported = Rc::new(RefCell::new(Vec::<usize>::new()));
+                let (shown, seen) = (values.clone(), reported.clone());
+                let mut fixture = Fixture::new(move |ui| {
+                    let out = TextRuler::new("Ruler", Bind::bound(&mut *shown.borrow_mut()), WIDTH)
+                        .columns(&BORDERS)
+                        .right_to_left(rtl)
+                        .show(ui);
+                    seen.borrow_mut().extend(out.column.map(|drag| drag.border.index));
+                });
+                fixture.pixels_per_point(scale).idle(6);
+                let strip = fixture.by_label("Ruler").expect("the ruler is named").rect;
+                let mut named: Vec<(String, Rect)> = fixture
+                    .by_role(Role::SLIDER)
+                    .into_iter()
+                    .chain(fixture.by_role(Role::SPLITTER))
+                    .filter_map(|found| access::name(fixture.tree(), found.node).map(|name| (name.to_owned(), found.rect)))
+                    .collect();
+                named.sort_by(|a, b| {
+                    let along = |rect: Rect| if rtl { -rect.center().x } else { rect.center().x };
+                    along(a.1).total_cmp(&along(b.1))
+                });
+                let of = |wanted: &str| named.iter().find(|(name, _)| name == wanted).map(|(_, rect)| *rect);
+                let stops: Vec<Rect> =
+                    named.iter().filter(|(name, _)| *name != column_name && !indents.contains(name)).map(|(_, rect)| *rect).collect();
+                let columns: Vec<Rect> = named.iter().filter(|(name, _)| *name == column_name).map(|(_, rect)| *rect).collect();
+                assert_eq!((stops.len(), columns.len()), (2, 2), "{named:?}");
+                let rect = match target {
+                    0..=3 => of(&indents[target]).expect("the indent marker is named"),
+                    4 | 5 => stops[target - 4],
+                    _ => columns[target - 6],
+                };
+                assert!(rect.min.y >= strip.min.y - 0.01 && rect.max.y <= strip.max.y + 0.01, "{rect:?} leaves {strip:?}");
+                // The right indent goes back toward the start, the others away from it.
+                let sign = if rtl { -1.0 } else { 1.0 } * if target == 3 { -1.0 } else { 1.0 };
+                fixture.drag_at(rect.center(), Vec2::new(18.0 * sign * strip.width() / WIDTH, 0.0)).idle(4);
+                let (before, after) = (start(), values.borrow().clone());
+                let mut got = reported.borrow().clone();
+                got.dedup();
+                let first = after.first_line_indent != before.first_line_indent;
+                let left = after.left_indent != before.left_indent;
+                let right = after.right_indent != before.right_indent;
+                let moved: Vec<usize> = (0..2).filter(|&i| after.stops.get(i).map(|s| s.position) != Some(before.stops[i].position)).collect();
+                let expected = match target {
+                    0 => (true, false, false, vec![], vec![]),
+                    1 => (true, true, false, vec![], vec![]),
+                    2 => (false, true, false, vec![], vec![]),
+                    3 => (false, false, true, vec![], vec![]),
+                    4 | 5 => (false, false, false, vec![target - 4], vec![]),
+                    _ => (false, false, false, vec![], vec![target - 6]),
+                };
+                let was = (first, left, right, moved, got);
+                if was != expected {
+                    failures.push(format!("target {target} rtl {rtl} {scale}x at {rect:?}: {was:?}"));
                 }
             }
         }

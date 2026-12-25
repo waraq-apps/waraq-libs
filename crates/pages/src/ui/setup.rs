@@ -20,6 +20,7 @@ use waraq_ui::choice::{Checkbox, Radio, RadioGroup};
 use waraq_ui::contract::{Bind, EditResponse, Entry, FieldLayout, Pattern, Props, Remember as _, Show as _, ShowContainer as _, SideLabel, Trigger};
 use waraq_ui::display::{Divider, Text};
 use waraq_ui::form::{Field, FieldGroup};
+use waraq_ui::layout::measure_slot;
 use waraq_ui::layout_components::{Grid, Row};
 use waraq_ui::menu::{Menu, MenuItem};
 use waraq_ui::notices::{Notice, NoticeLayout};
@@ -275,6 +276,23 @@ impl Rows<'_> {
         !field.edit.unparsed
     }
 
+    /// The columns of the Margins and Paper grids: [`PAIRS`] with each caption column as wide as the widest caption
+    /// either section puts in it, so the fields of both stand in the same two columns.
+    fn aligned_pairs(&self, ui: &mut Ui, setup: &PageSetup, document_setup: bool) -> Vec<ColumnWidth> {
+        let words = self.words;
+        let (left, right) = if setup.mirrored { (&words.inside, &words.outside) } else { (&words.left, &words.right) };
+        let mut widest = |labels: &[&Label]| {
+            labels.iter().fold(0.0_f32, |widest, label| widest.max(measure_slot(ui, f32::from(u16::MAX), |ui| self.caption(ui, label, true)).x.ceil()))
+        };
+        let mut first = vec![&words.top, left, &words.width];
+        if !document_setup {
+            first.push(&words.gutter);
+        }
+        let first = widest(&first);
+        let third = widest(&[&words.bottom, right, &words.height]);
+        vec![ColumnWidth::Fixed(first), ColumnWidth::Content, ColumnWidth::Fixed(third), ColumnWidth::Content]
+    }
+
     /// The Margins section: Top and Bottom, Left and Right, then the gutter, two to a line; the notice under them while
     /// the margins do not fit.
     fn margins(&self, ui: &mut Ui, form: &mut FormCx<'_, '_>, setup: &mut PageSetup, document_setup: bool) -> bool {
@@ -282,9 +300,10 @@ impl Rows<'_> {
         let (left, right) = if setup.mirrored { (&words.inside, &words.outside) } else { (&words.left, &words.right) };
         let side = 0.0..=MAX_PAGE_SIDE;
         let (left, right) = (left.clone(), right.clone());
+        let columns = self.aligned_pairs(ui, setup, document_setup);
         section(ui, &words.margins, |ui| {
             let mut valid = true;
-            Grid::new(&PAIRS).show(ui, |ui, _| {
+            Grid::of_columns(columns.clone()).show(ui, |ui, _| {
                 let mut side_cells = |ui: &mut Ui, key: &'static str, label: Label, get: fn(&PageSetup) -> f64, set: fn(&mut PageSetup, f64)| {
                     valid &= self.length(ui, form, setup, Length { key, label, get, set, range: side.clone() });
                 };
@@ -351,7 +370,7 @@ impl Rows<'_> {
                 FieldGroup::new(title.clone())
                     .show(ui, |ui, _| {
                         if !document_setup {
-                            return self.paper_rows(ui, form, setup, papers);
+                            return self.paper_rows(ui, form, setup, papers, false);
                         }
                         self.page_count(ui, form, setup)
                     })
@@ -387,11 +406,11 @@ impl Rows<'_> {
 
     /// The Paper section of Document Setup.
     fn paper(&self, ui: &mut Ui, form: &mut FormCx<'_, '_>, setup: &mut PageSetup, papers: &[PaperSize]) -> bool {
-        section(ui, &self.words.paper, |ui| self.paper_rows(ui, form, setup, papers)).unwrap_or(true)
+        section(ui, &self.words.paper, |ui| self.paper_rows(ui, form, setup, papers, true)).unwrap_or(true)
     }
 
     /// The Paper rows: the list of papers plus Custom size, then Width and Height on one line.
-    fn paper_rows(&self, ui: &mut Ui, form: &mut FormCx<'_, '_>, setup: &mut PageSetup, papers: &[PaperSize]) -> bool {
+    fn paper_rows(&self, ui: &mut Ui, form: &mut FormCx<'_, '_>, setup: &mut PageSetup, papers: &[PaperSize], document_setup: bool) -> bool {
         let words = self.words;
         let named = paper_named(papers, setup.width, setup.height).and_then(|paper| papers.iter().position(|other| other == paper));
         let custom = form.memory::<CustomSize>().0;
@@ -420,7 +439,8 @@ impl Rows<'_> {
         let width = Length { key: "width", label: words.width.clone(), get: |s| s.width, set: |s, v| s.set_size(v, s.height), range: sides.clone() };
         let height = Length { key: "height", label: words.height.clone(), get: |s| s.height, set: |s, v| s.set_size(s.width, v), range: sides };
         let mut valid = true;
-        Grid::new(&PAIRS).show(ui, |ui, _| {
+        let columns = self.aligned_pairs(ui, setup, document_setup);
+        Grid::of_columns(columns).show(ui, |ui, _| {
             let wide = self.length(ui, form, setup, width.clone());
             valid = self.length(ui, form, setup, height.clone()) && wide;
         });

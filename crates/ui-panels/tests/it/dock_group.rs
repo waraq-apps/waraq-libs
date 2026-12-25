@@ -215,7 +215,7 @@ fn a_floating_window_names_each_resize_grip() {
 }
 
 // A toolbar's marked grip is a handle (photowaraq#16467): the grab cursor over it and grabbing while it is held, as
-// the grips of a collapsed column show. An unmarked band and a grip that does not move keep the plain arrow.
+// the grips of a collapsed column show. An unmarked band and a grip that does not move show the hand every button does.
 #[trial]
 fn a_marked_grip_shows_the_grab_cursor() {
     let strip = Rect::from_min_size(Pos2::new(10.0, 10.0), Vec2::new(60.0, 16.0));
@@ -230,7 +230,7 @@ fn a_marked_grip_shows_the_grab_cursor() {
         let (over, held) = if ticks && movable {
             (egui::CursorIcon::Grab, egui::CursorIcon::Grabbing)
         } else {
-            (egui::CursorIcon::Default, egui::CursorIcon::Default)
+            (egui::CursorIcon::PointingHand, egui::CursorIcon::PointingHand)
         };
         assert_eq!(frames.cursor_icon(), over, "over the grip (ticks {ticks}, movable {movable})");
         frames.frame(vec![pointer::press(strip.center())], &mut show);

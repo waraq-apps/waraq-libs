@@ -320,7 +320,8 @@ impl StackDialog for StopPopover {
 
 /// With Auto-Collapse Iconic Panels on, a popover that a button in the open flyout opens on the dialog host is a child
 /// of the flyout: the flyout stays open while the popover opens, takes the focus and takes a press, and Escape closes
-/// only the popover. A press away from both then closes the flyout. The popover closes only through the host: closing
+/// only the popover. A press away from the flyout closes it; with a popover open the first such press
+/// closes only the popover. The popover closes only through the host: closing
 /// the flyout leaves it open.
 #[trial]
 fn a_popover_a_flyout_opens_on_the_dialog_host_leaves_the_flyout_open() {
@@ -375,7 +376,9 @@ fn a_popover_a_flyout_opens_on_the_dialog_host_leaves_the_flyout_open() {
     assert!(host.borrow().is_open::<StopPopover>(), "the button opens the popover again");
     fixture.click_at(away).settle();
     assert!(!host.borrow().is_open::<StopPopover>(), "a press away from both closes the popover");
-    assert_eq!(open.get(), None, "and the flyout");
+    assert_eq!(open.get(), Some(1), "which keeps that press, as every popover does");
+    fixture.click_at(away).settle();
+    assert_eq!(open.get(), None, "the next press closes the flyout");
     fixture.click_at(icon).settle();
     fixture.click_at(button).settle();
     assert!(host.borrow().is_open::<StopPopover>(), "a popover opened after both closed together stays open");

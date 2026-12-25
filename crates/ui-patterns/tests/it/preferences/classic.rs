@@ -119,7 +119,7 @@ fn a_rows_control_is_keyed_under_the_window_and_edits_the_row() {
 }
 
 #[trial]
-fn the_buttons_stand_in_a_column_beside_the_page_with_no_apply() {
+fn the_buttons_stand_in_a_row_at_the_foot_with_no_apply() {
     let (fixture, _, _) = classic("tools");
     assert!(fixture.by_label("Apply").is_none(), "the classic window steps through pages instead of applying in place");
     let ok = fixture.by_label("OK").expect("OK").rect;
@@ -128,10 +128,9 @@ fn the_buttons_stand_in_a_column_beside_the_page_with_no_apply() {
     let next = fixture.by_label("Next").expect("Next").rect;
     let row = fixture.by_label("Show Tips").expect("the row").rect;
     for (name, button) in [("Cancel", cancel), ("Prev", prev), ("Next", next)] {
-        assert!((button.left() - ok.left()).abs() < 1.0, "{name} stands under OK: {button:?} vs {ok:?}");
+        assert!((button.top() - ok.top()).abs() < 1.0, "{name} stands in OK's row: {button:?} vs {ok:?}");
     }
-    assert!(ok.top() < cancel.top() && cancel.top() < prev.top() && prev.top() < next.top(), "OK, Cancel, Prev, Next top to bottom");
-    assert!(ok.left() > row.right(), "the buttons stand beside the page, not under it");
+    assert!(ok.top() > row.bottom(), "the buttons stand under the page, not beside it");
 }
 
 #[trial]

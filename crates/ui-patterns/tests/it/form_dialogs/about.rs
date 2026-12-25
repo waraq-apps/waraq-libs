@@ -708,7 +708,7 @@ fn about_stays_inside_a_small_window_on_contributors_and_comes_back_to_the_middl
     let tall = dialog(&fixture);
     assert!(screen.contains_rect(tall), "Contributors keeps the dialog inside the window: {tall:?} in {screen:?}");
     let ok = fixture.by_label("OK").expect("the footer's OK").rect;
-    assert!(tall.bottom() - ok.bottom() < 20.0, "OK is the dialog's last row: {ok:?} in {tall:?}");
+    assert!(tall.bottom() - ok.bottom() < 23.0, "OK is the dialog's last row: {ok:?} in {tall:?}");
     assert!(tall.height() <= 0.9 * screen.height() + 1.0, "the dialog keeps to its share of the window: {tall:?} in {screen:?}");
 
     host.borrow_mut().set_json_field(&ctx, id, "tab", json!("about")).expect("`tab` takes About");

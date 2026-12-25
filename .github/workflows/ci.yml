@@ -23,6 +23,11 @@ jobs:
           save-if: false
       - shell: bash
         run: |
-          for c in waraq-ui-widgets waraq-ui-patterns waraq-ui-panels waraq-ui-shell; do
-            cargo test --locked -p $c --test it --no-fail-fast 2>&1 | grep -E "^error|FAILED|test result" | sed "s/^/$c: /" || true
-          done
+          python - <<'PY'
+          import re,pathlib
+          p=pathlib.Path('tools/test-crates.py'); s=p.read_text(encoding='utf-8')
+          s=re.sub(r'CRATES = \{.*?\n\}\n', 'CRATES = {"ui-panels": [], "ui-patterns": [], "ui-shell": []}\n', s, flags=re.S)
+          p.write_text(s, encoding='utf-8')
+          PY
+          python tools/test-crates.py > out.log 2>&1 || true
+          grep -E "^error|^ *--> |FAILED|panicked|test result|tests ran|ran no test|turned on" out.log

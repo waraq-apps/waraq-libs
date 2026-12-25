@@ -30,15 +30,11 @@ jobs:
         shell: bash
         run: |
           t=proof/tools
-          cp $t/ruler.rs.proof crates/text/src/ui/ruler.rs
-          cp $t/items.rs.proof crates/text/src/ui/ruler/items.rs
-          cp $t/setup.rs.proof crates/pages/src/ui/setup.rs
-          cp $t/ruler_drag.rs.proof crates/text/tests/it/ruler_drag.rs
-          cp $t/rulers_drag.rs.proof crates/pages/tests/it/rulers_drag.rs
-          cp $t/rulers.rs.proof crates/pages/tests/it/rulers.rs
-          grep -q 'mod rulers_drag;' crates/pages/tests/it/main.rs || sed -i 's/^pub(crate) mod rulers;/&\npub(crate) mod rulers_drag;/' crates/pages/tests/it/main.rs
+          cp $t/placement.rs.proof crates/ui-contract/src/contract/overlay/placement.rs
+          cp $t/overflow.rs.proof crates/ui-widgets/tests/it/menu/overflow.rs
           mv proof "$RUNNER_TEMP/proof"
       - shell: bash
         run: |
-          cargo test --locked -p waraq-text --features screen-testing,find,spell,font-picker --lib --no-fail-fast || a=$?
-          exit ${a:-0}
+          cargo test --locked -p waraq-ui-widgets --test it --no-fail-fast || a=$?
+          cargo test --locked -p waraq-ui-contract --no-fail-fast || b=$?
+          exit $((${a:-0} + ${b:-0}))

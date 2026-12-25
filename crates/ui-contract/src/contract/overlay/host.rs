@@ -623,6 +623,7 @@ pub(crate) fn host_window(ctx: &Context, layer: &Layer<'_>, rect: Rect) -> Layer
     entry.role = overlay.role;
     entry.opened = overlay.opener.is_some();
     entry.scoped = scope.is_some();
+    entry.closes_with_app = overlay.dismiss.with_app;
     entry.window = true;
     overlay::record(ctx, entry);
     let dismissed = dismissal(ctx, layer, rect, Rect::ZERO, scope, &mut memory);

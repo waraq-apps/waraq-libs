@@ -1,14 +1,13 @@
 //! Each marker of the text ruler moves alone when dragged, as in Word and PowerPoint: the first-line triangle, the
 //! hanging triangle, the left box, the right marker and a tab stop.
 
-use egui::accesskit::Role;
 use egui::{Pos2, Rect, Vec2, pos2};
 use std::cell::RefCell;
 use std::rc::Rc;
 use waraq_behavior::EditEvent;
 use waraq_text::ui::ruler::{ParagraphModel, RulerValues, TabAlign, TabLeader, TabStop, TextRuler, TextRulerWords};
 use waraq_ui::buttons::Button;
-use waraq_ui::contract::{Bind, Props as _, Show as _, ShowContainer as _};
+use waraq_ui::contract::{Bind, Props as _, Role, Show as _, ShowContainer as _};
 use waraq_ui::layout_components::Stack;
 use waraq_ui::testing::{Fixture, access, trial};
 
@@ -315,7 +314,7 @@ fn pressing_the_centre_of_every_named_marker_rect_drags_that_marker() {
                 fixture.pixels_per_point(scale).idle(6);
                 let strip = fixture.by_label("Ruler").expect("the ruler is named").rect;
                 let mut named: Vec<(String, Rect)> = fixture
-                    .by_role(Role::Splitter)
+                    .by_role(Role::SPLITTER)
                     .into_iter()
                     .filter_map(|found| access::name(fixture.tree(), found.node).map(|name| (name.to_owned(), found.rect)))
                     .collect();

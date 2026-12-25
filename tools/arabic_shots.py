@@ -12,6 +12,13 @@ edit("crates/story-render/src/main.rs", ".record_paint();\n    fixture\n}", """.
         let lang = i18n.from_code("ar").expect("Arabic");
         let app = waraq_host::AppInfo { id: "shots", name: "Shots", version: "0" };
         fixture.host(std::sync::Arc::new(waraq_host::Host::builder(app).i18n(std::sync::Arc::new(i18n)).lang(lang).build()));
+        fixture.idle(2);
+        let plex = include_bytes!("../../infographics/tests/fonts/IBMPlexSansArabic-400.ttf");
+        UiFonts::new(&I18nScripts)
+            .ui_language("ar")
+            .app_scripts(&["Latn", "Arab"])
+            .app_face("plex-arabic", egui::FontData::from_static(plex), &[waraq_ui::fonts::FontRef::proportional()])
+            .install(fixture.ctx());
     }
     fixture
 }""")

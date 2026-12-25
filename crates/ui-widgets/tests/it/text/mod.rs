@@ -36,3 +36,4 @@ pub(crate) mod word_run;
 pub(crate) mod zoom_field;
 pub(crate) mod zoom_field_range_alert;
 pub(crate) mod zoom_field_ratio;
+pub(crate) mod ink_probe;

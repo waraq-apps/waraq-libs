@@ -16,7 +16,7 @@ fn ink_probe() {
                 let _ = Text::new("خطوط مستطيلات gjpqy").show(ui);
                 let _ = MenuItem::heading("أشكال أساسية gjpqy").show(ui);
                 let _ = MenuItem::new("شريحة جديدة gjpqy").show(ui);
-                let _ = waraq_ui::actions::Button::new("مربع نص gjpqy").show(ui);
+                let _ = waraq_ui::buttons::Button::new("مربع نص gjpqy").show(ui);
             });
             let egui_face = |name: &str| (**deflated_default_definitions().font_data.get(name).expect("an egui default face")).clone();
             let fonts = UiFonts::new(&I18nScripts);

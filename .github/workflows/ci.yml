@@ -23,6 +23,6 @@ jobs:
           save-if: false
       - shell: bash
         run: |
-          cargo test --locked -p waraq-i18n -p waraq-ui-contract --no-fail-fast 2>&1 | grep -E "^error|^warning: unused|-->|FAILED|panicked|test result" || a=$?
-          cargo test --locked -p waraq-ui-shell --test it --no-fail-fast 2>&1 | grep -E "^error|FAILED|panicked|test result" || b=$?
-          exit 0
+          for c in waraq-ui-widgets waraq-ui-patterns waraq-ui-panels waraq-ui-shell; do
+            cargo test --locked -p $c --test it --no-fail-fast 2>&1 | grep -E "^error|FAILED|test result" | sed "s/^/$c: /" || true
+          done

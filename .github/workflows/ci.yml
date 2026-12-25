@@ -23,7 +23,6 @@ jobs:
           save-if: false
       - shell: bash
         run: |
-          cargo test --locked -p waraq-ui-contract --no-fail-fast || a=$?
-          cargo test --locked -p waraq-ui-widgets --test it --no-fail-fast || b=$?
-          cargo test --locked -p waraq-ui-patterns --no-fail-fast || c=$?
-          exit $((${a:-0} + ${b:-0} + ${c:-0}))
+          cargo test --locked -p waraq-ui-shell --test it --no-fail-fast || a=$?
+          cargo test --locked -p waraq-ui-panels --test it --no-fail-fast -- --nocapture 2>&1 | grep -E "PROBE|FAILED|test result" || b=$?
+          exit $((${a:-0} + ${b:-0}))

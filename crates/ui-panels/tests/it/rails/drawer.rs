@@ -319,7 +319,9 @@ fn revealing_a_filtered_tool_clears_search_once_and_keeps_later_typing() {
     use waraq_ui::contract::Role;
 
     let SearchableDrawer { mut fixture, open, reveal } = searchable_drawer(None);
+    eprintln!("PROBE before: open {} inputs {} dialogs {:?} room {:?}", open.get(), fixture.by_role(Role::TEXT_INPUT).len(), fixture.by_role(Role::DIALOG).iter().map(|d| d.rect).collect::<Vec<_>>(), fixture.ctx().content_rect());
     fixture.room(Vec2::new(960.0, 720.0)).settle();
+    eprintln!("PROBE after: open {} inputs {} dialogs {:?} room {:?}", open.get(), fixture.by_role(Role::TEXT_INPUT).len(), fixture.by_role(Role::DIALOG).iter().map(|d| d.rect).collect::<Vec<_>>(), fixture.ctx().content_rect());
     let search = fixture.by_role(Role::TEXT_INPUT).first().cloned().expect("the drawer's own search");
     fixture.click(&search).type_text("undo").settle();
     assert!(fixture.by_label("Cut").is_none(), "the old query really hides the requested tool");

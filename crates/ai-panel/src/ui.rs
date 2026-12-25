@@ -355,6 +355,17 @@ pub struct Panel {
     placed: Option<Rect>,
     #[cfg(feature = "web")]
     page_error: bool,
+    #[cfg(feature = "web")]
+    /// Which page the tries below are for (provider, Arabic); another one starts over.
+    page_key: Option<(Provider, bool)>,
+    #[cfg(feature = "web")]
+    /// Failed tries to make the page, and when the next one is due.
+    page_tries: u32,
+    #[cfg(feature = "web")]
+    page_retry_at: f64,
+    #[cfg(feature = "web")]
+    /// Why the last try failed, until the app takes it for its log.
+    page_problem: Option<String>,
     /// Web mode: the clipboard text last seen, when it was last looked at (egui time), and a new text the person
     /// may want in the document. Only ever held in memory; dropped on «تجاهل», on use, and on switching assistant.
     clip: ClipWatch,
@@ -426,6 +437,14 @@ impl Panel {
             placed: None,
             #[cfg(feature = "web")]
             page_error: false,
+            #[cfg(feature = "web")]
+            page_key: None,
+            #[cfg(feature = "web")]
+            page_tries: 0,
+            #[cfg(feature = "web")]
+            page_retry_at: 0.0,
+            #[cfg(feature = "web")]
+            page_problem: None,
             clip: ClipWatch::default(),
             hint: false,
             tail: 150.0,
@@ -1043,6 +1062,11 @@ impl Panel {
         apply_skin(ui, &look);
         // The page is placed by `place_page`, after everything else in the window is drawn.
         self.page = None;
+        let key = (self.provider, lang == Lang::Ar);
+        if self.page_key != Some(key) {
+            self.page_key = Some(key);
+            self.try_page_again();
+        }
         if !host.allowed() {
             return self.ui(ui, host, lang, dark, false);
         }
@@ -1145,7 +1169,7 @@ impl Panel {
         if self.web.failed(self.provider) {
             self.offline(ui, &look, free);
         } else if self.page_error {
-            ui.painter().text(free.center(), egui::Align2::CENTER_CENTER, look.t("تعذّر عرض الصفحة هنا. استخدم «فتح في المتصفح».", "The page can't be shown here. Use “Open in browser”."), egui::FontId::proportional(14.0), look.skin.ink);
+            self.unshown(ui, &look, free);
         } else {
             self.page = Some(free);
         }
@@ -1166,6 +1190,29 @@ impl Panel {
             self.web.reload(self.provider);
             child.ctx().request_repaint();
         }
+    }
+
+    /// Our own words when the page could not be made at all, with another try.
+    fn unshown(&mut self, ui: &mut Ui, look: &Look, free: Rect) {
+        let mut child = ui.new_child(egui::UiBuilder::new().max_rect(free.shrink(16.0)).layout(Layout::top_down(egui::Align::Center)));
+        child.add_space(24.0);
+        child.label(RichText::new(look.t("تعذّر عرض الصفحة هنا. استخدم «فتح في المتصفح».", "The page can't be shown here. Use “Open in browser”.")).color(look.skin.ink));
+        child.add_space(10.0);
+        if child.add(Button::new(RichText::new(look.t("أعد المحاولة", "Try again")).color(look.skin.ink))).clicked() {
+            self.try_page_again();
+            child.ctx().request_repaint();
+        }
+    }
+
+    fn try_page_again(&mut self) {
+        self.page_error = false;
+        self.page_tries = 0;
+        self.page_retry_at = 0.0;
+    }
+
+    /// Why the page could not be made, once per failed try, for the app's log.
+    pub fn take_page_problem(&mut self) -> Option<String> {
+        self.page_problem.take()
     }
 
     /// Puts the page where the last [`Panel::ui_web`] left room for it, or hides it. Call it once in every frame of
@@ -1192,12 +1239,33 @@ impl Panel {
             ctx.request_repaint();
             return;
         }
+        let now = ctx.input(|i| i.time);
+        if now < self.page_retry_at {
+            self.web.hide();
+            ctx.request_repaint_after(std::time::Duration::from_secs_f64(self.page_retry_at - now));
+            return;
+        }
         let ppp = ctx.pixels_per_point();
         let rect = [(room.min.x * ppp) as i32, (room.min.y * ppp) as i32, (room.width() * ppp) as i32, (room.height() * ppp) as i32];
-        let shown = self.web.show(parent, self.provider, rect, lang == Lang::Ar, Self::wake(ctx));
-        if shown.is_err() != self.page_error {
-            self.page_error = shown.is_err();
-            ctx.request_repaint();
+        match self.web.show(parent, self.provider, rect, lang == Lang::Ar, Self::wake(ctx)) {
+            Ok(()) => self.page_tries = 0,
+            Err(why) => {
+                // Right after the pages are let go (another interface language, a closed window) the browser may
+                // still be shutting down and refuse a new one for a moment.
+                self.web.hide();
+                self.page_problem = Some(why);
+                self.page_tries += 1;
+                match retry_wait(self.page_tries) {
+                    Some(wait) => {
+                        self.page_retry_at = now + wait;
+                        ctx.request_repaint_after(std::time::Duration::from_secs_f64(wait));
+                    }
+                    None => {
+                        self.page_error = true;
+                        ctx.request_repaint();
+                    }
+                }
+            }
         }
     }
 
@@ -1207,6 +1275,13 @@ impl Panel {
         self.page = None;
         self.placed = None;
     }
+}
+
+/// How long to wait before the next try to make a page, after `tries` failed ones: longer each time, about eight
+/// seconds in all, then `None` and the person is told.
+#[cfg(feature = "web")]
+fn retry_wait(tries: u32) -> Option<f64> {
+    (tries <= 5).then(|| 0.25 * f64::from(1u32 << tries.saturating_sub(1)))
 }
 
 /// What the clipboard watch knows. It looks at the clipboard twice a second while the web panel is on screen, and
@@ -1489,5 +1564,13 @@ mod tests {
                 assert!(ratio(s.mute, s.input) >= 4.5, "{p:?} dark={dark} the hint in an empty box");
             }
         }
+    }
+
+    #[cfg(feature = "web")]
+    #[test]
+    fn a_page_that_cannot_be_made_is_tried_again_for_a_while_then_given_up() {
+        let waits: Vec<f64> = (1..).map_while(retry_wait).collect();
+        assert!(waits.windows(2).all(|w| w[1] > w[0]), "each wait is longer: {waits:?}");
+        assert!(waits.iter().sum::<f64>() > 5.0);
     }
 }

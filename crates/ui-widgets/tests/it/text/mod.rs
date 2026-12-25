@@ -10,7 +10,6 @@ pub(crate) mod hex;
 pub(crate) mod hex_short_input;
 pub(crate) mod idle_fields;
 pub(crate) mod ime_delete;
-mod ink_probe;
 mod kit;
 pub(crate) mod line_breaks;
 pub(crate) mod linked;

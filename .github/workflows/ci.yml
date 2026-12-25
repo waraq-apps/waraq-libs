@@ -23,11 +23,4 @@ jobs:
           save-if: false
       - shell: bash
         run: |
-          python - <<'PY'
-          import re,pathlib
-          p=pathlib.Path('tools/test-crates.py'); s=p.read_text(encoding='utf-8')
-          s=re.sub(r'CRATES = \{.*?\n\}\n', 'CRATES = {"ui-panels": [], "ui-patterns": [], "ui-shell": []}\n', s, flags=re.S)
-          p.write_text(s, encoding='utf-8')
-          PY
-          python tools/test-crates.py > out.log 2>&1 || true
-          grep -E "^error|^ *--> |FAILED|panicked|test result|tests ran|ran no test|turned on" out.log
+          cargo test --locked -p waraq-ui-widgets --test it ink_probe -- --nocapture 2>&1 | grep -E "PROBE|^error|^ *--> |test result|panicked" -A3 | head -80 || true

@@ -293,7 +293,7 @@ fn pressing_the_centre_of_every_named_marker_rect_drags_that_marker() {
     ];
     let column_name = words.table_column.as_str().to_owned();
     let start = || RulerValues {
-        stops: vec![TabStop::new(80.0, TabAlign::Left), TabStop::new(180.0, TabAlign::Right)],
+        stops: vec![TabStop::new(80.0, TabAlign::Left, TabLeader::None), TabStop::new(180.0, TabAlign::Right, TabLeader::None)],
         right_indent: 36.0,
         ..RulerValues::default()
     };
@@ -315,7 +315,7 @@ fn pressing_the_centre_of_every_named_marker_rect_drags_that_marker() {
                 fixture.pixels_per_point(scale).idle(6);
                 let strip = fixture.by_label("Ruler").expect("the ruler is named").rect;
                 let mut named: Vec<(String, Rect)> = fixture
-                    .by_role(Role::SPLITTER)
+                    .by_role(Role::Splitter)
                     .into_iter()
                     .filter_map(|found| access::name(fixture.tree(), found.node).map(|name| (name.to_owned(), found.rect)))
                     .collect();

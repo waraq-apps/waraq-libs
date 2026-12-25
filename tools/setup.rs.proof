@@ -215,9 +215,9 @@ const PAIRS: [ColumnWidth; 4] = [ColumnWidth::Content; 4];
 struct Captions([f32; 2]);
 
 /// The columns of the Margins and Paper grids: [`PAIRS`] with the caption columns as wide as the widest of both.
-fn aligned_pairs(Captions([first, third]): Captions) -> [ColumnWidth; 4] {
+fn aligned_pairs(Captions([first, third]): Captions) -> Vec<ColumnWidth> {
     let caption = |width: f32| if width > 0.0 { ColumnWidth::Fixed(width) } else { ColumnWidth::Content };
-    [caption(first), ColumnWidth::Content, caption(third), ColumnWidth::Content]
+    vec![caption(first), ColumnWidth::Content, caption(third), ColumnWidth::Content]
 }
 
 /// One length of the setup: where it is and which values it takes (points).
@@ -299,7 +299,7 @@ impl Rows<'_> {
         let captions = *form.memory::<Captions>();
         section(ui, &words.margins, |ui| {
             let mut valid = true;
-            Grid::new(&aligned_pairs(captions)).show(ui, |ui, _| {
+            Grid::of_columns(aligned_pairs(captions)).show(ui, |ui, _| {
                 let mut side_cells = |ui: &mut Ui, key: &'static str, label: Label, get: fn(&PageSetup) -> f64, set: fn(&mut PageSetup, f64)| {
                     valid &= self.length(ui, form, setup, Length { key, label, get, set, range: side.clone() });
                 };
@@ -436,7 +436,7 @@ impl Rows<'_> {
         let height = Length { key: "height", label: words.height.clone(), get: |s| s.height, set: |s, v| s.set_size(s.width, v), range: sides };
         let mut valid = true;
         let captions = *form.memory::<Captions>();
-        Grid::new(&aligned_pairs(captions)).show(ui, |ui, _| {
+        Grid::of_columns(aligned_pairs(captions)).show(ui, |ui, _| {
             let wide = self.length(ui, form, setup, width.clone());
             valid = self.length(ui, form, setup, height.clone()) && wide;
         });

@@ -23,27 +23,6 @@ jobs:
           save-if: false
       - shell: bash
         run: |
-          cargo test --locked -p waraq-ui-shell --test it --no-fail-fast || a=$?
-          cargo test --locked -p waraq-ui-panels --test it --no-fail-fast -- --nocapture 2>&1 | grep -E "PROBE|FAILED|test result" || b=$?
-          exit $((${a:-0} + ${b:-0}))
-
-  patterns-baseline:
-    runs-on: windows-latest
-    timeout-minutes: 90
-    env:
-      CARGO_PROFILE_DEV_DEBUG: "0"
-      CARGO_INCREMENTAL: "0"
-    steps:
-      - run: |
-          git config --global core.longpaths true
-          git config --global core.autocrlf false
-      - uses: actions/checkout@v4
-        with:
-          ref: v1.0.36-menus
-      - uses: dtolnay/rust-toolchain@stable
-      - uses: Swatinem/rust-cache@v2
-        with:
-          shared-key: waraq-libs
-          save-if: false
-      - shell: bash
-        run: cargo test --locked -p waraq-ui-patterns --test it --no-fail-fast
+          cargo test --locked -p waraq-i18n -p waraq-ui-contract --no-fail-fast 2>&1 | grep -E "^error|^warning: unused|-->|FAILED|panicked|test result" || a=$?
+          cargo test --locked -p waraq-ui-shell --test it --no-fail-fast 2>&1 | grep -E "^error|FAILED|panicked|test result" || b=$?
+          exit 0

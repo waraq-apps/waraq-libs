@@ -55,12 +55,17 @@ pub fn before_input(ctx: &Context, app: impl FnOnce(FrameOutput) -> FrameInput) 
 /// Each frame, from eframe's `App::logic`, after the app's own logic: runs the root window's close path. When the
 /// root window was asked to close and no modal layer refuses it, `close_requested` decides; then the platform quit
 /// takes the close where the platform has one. eframe runs `logic` while the window is minimized or hidden too, so
-/// the close path runs there and nowhere else.
+/// the close path runs there and nowhere else. A close let go writes the window's place to its file first, so an app
+/// needs no exit hook for it.
 pub fn logic(ctx: &Context, close_requested: impl FnOnce() -> CloseDecision) {
     if windows::root_close_requested(ctx) {
         match close_requested() {
             CloseDecision::Hold => windows::hold_close(ctx),
-            _ => windows::let_close(ctx),
+            _ => {
+                // The window is going: a placement the write interval still holds back would be lost with the process.
+                windows::finish_placement_writes(ctx);
+                windows::let_close(ctx);
+            }
         }
     }
     windows::logic(ctx);

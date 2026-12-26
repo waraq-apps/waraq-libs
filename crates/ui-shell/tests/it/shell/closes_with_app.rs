@@ -1,9 +1,9 @@
 //! A close of the app while app-modal windows are open: a window that closes with the app goes and lets the close on
 //! into the app's own decision; any other holds it back.
 
-use egui::{ViewportCommand, ViewportId, ViewportInfo};
+use egui::{Pos2, Rect, Vec2, ViewportCommand, ViewportId, ViewportInfo};
 use std::cell::{Cell, RefCell};
-use std::sync::Arc;
+use std::sync::{Arc, Mutex};
 use waraq_host::target::ShellInfo;
 use waraq_ui::runtime::InstallSpec;
 use waraq_ui::runtime::overlay::Backdrop;
@@ -11,6 +11,7 @@ use waraq_ui::shell::ViewportWindow;
 use waraq_ui::shell::embed::{self, CloseDecision};
 use waraq_ui::testing::trial;
 use waraq_ui::testing::windows::FakeSystem;
+use waraq_window::restore::{FILE_NAME, MAIN, Store};
 use waraq_ui_test_kit::windows::{Out, Windows};
 
 /// One app: whether its document has unsaved changes, the windows it has open and what was asked of them.
@@ -118,4 +119,27 @@ fn an_unmarked_window_holds_the_close_beside_a_marked_one() {
     assert!(cancelled(&outs), "the close is refused");
     assert!(app.decisions.borrow().is_empty());
     assert_eq!(app.titles(), ["Settings", "About"], "nothing closes on a refused close");
+}
+
+/// A close the app lets go writes where the window was, with no exit hook of the app's: the process may end before the
+/// write interval does.
+#[trial]
+fn a_close_let_go_writes_the_windows_place() {
+    let dir = std::env::temp_dir().join(format!("waraq-placement-close-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    let path = dir.join(FILE_NAME);
+    let store = Arc::new(Mutex::new(Store::at(&path)));
+    let windows = Windows::with(InstallSpec::new(ShellInfo::default(), Arc::new(FakeSystem::new())).placement(store));
+    let rect = Rect::from_min_size(Pos2::new(120.0, 80.0), Vec2::new(900.0, 700.0));
+    let placed = ViewportInfo { inner_rect: Some(rect), outer_rect: Some(rect), native_pixels_per_point: Some(1.0), ..ViewportInfo::default() };
+    windows.root_info(placed.clone());
+    let app = App::default();
+    for _ in 0..30 {
+        app.frame(&windows);
+    }
+    windows.root_info(ViewportInfo { events: vec![egui::ViewportEvent::Close], ..placed });
+    app.frame(&windows);
+    assert_eq!(*app.decisions.borrow(), [false], "the app let the window close");
+    assert_eq!(Store::at(&path).get(MAIN).map(|placement| placement.normal.size[0]), Some(900.0));
+    let _ = std::fs::remove_dir_all(&dir);
 }

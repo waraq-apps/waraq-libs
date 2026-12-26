@@ -39,10 +39,16 @@ pub enum SlotSize {
 impl SlotSize {
     /// The size in logical pixels under the tokens of `cx`.
     pub fn px(self, cx: &StyleCx<'_>) -> f32 {
-        self.resolve(cx.tokens)
+        let token = self.resolve(cx.tokens);
+        // A bar or rail grows with the controls it holds under a face whose line is taller than the label's. The title
+        // bar keeps its height: the window's own buttons set it.
+        match self {
+            SlotSize::TitleBar => token,
+            _ => cx.line_grown(token),
+        }
     }
 
-    /// The size in logical pixels under `tokens`.
+    /// The token's size in logical pixels under `tokens`, before [`px`](Self::px) grows it for the leading face.
     pub(crate) fn resolve(self, tokens: &UiTokens) -> f32 {
         let size = &tokens.size;
         match self {

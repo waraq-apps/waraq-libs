@@ -63,6 +63,12 @@ impl RailDensity {
             RailDensity::Dense => tokens.size.control.md,
         }
     }
+
+    /// The side of a rail button under `cx`: [`button`](Self::button), grown with the controls under a face whose line
+    /// is taller than the label's.
+    pub(crate) fn button_in(self, cx: &StyleCx<'_>) -> f32 {
+        cx.line_grown(self.button(cx.tokens))
+    }
 }
 
 /// What the footer closure of [`ToolRail::show_rail`] is told.

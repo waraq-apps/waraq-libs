@@ -451,6 +451,13 @@ impl<'a> StyleCx<'a> {
         }
     }
 
+    /// `token`, a length around a control (a bar's height, a rail button's side), grown by what the leading face's
+    /// label line takes beyond the label's line height, as a control's height is: a box that holds a control grows with
+    /// it under a tall script's face.
+    pub fn line_grown(&self, token: f32) -> f32 {
+        grown(self.tokens, token, self.line_ratio)
+    }
+
     /// The height of a row the user picks from in a list, tree or table at the ambient size: `size.row.item` at the
     /// medium size, grown as a control's height is; a small collection's row stands a small control high.
     pub fn item_row_height(&self) -> f32 {

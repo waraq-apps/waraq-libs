@@ -146,7 +146,7 @@ impl DockSizes {
     pub fn style(cx: &StyleCx<'_>) -> Self {
         let size = &cx.tokens.size;
         let rail = |density: RailDensity| {
-            let button = density.button(cx.tokens);
+            let button = density.button_in(cx);
             (button + 2.0 * cx.tokens.space.pad.control, button + cx.tokens.space.gap.tight)
         };
         let ((rail_first, rail_step), (dense_rail_first, dense_rail_step)) = (rail(RailDensity::Regular), rail(RailDensity::Dense));

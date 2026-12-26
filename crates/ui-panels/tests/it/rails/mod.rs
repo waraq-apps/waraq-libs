@@ -5,6 +5,7 @@ pub(crate) mod drawer;
 pub(crate) mod extras;
 pub(crate) mod flyout_hold_threshold;
 pub(crate) mod locate;
+pub(crate) mod tall_script;
 pub(crate) mod work;
 
 use egui::{Key, Modifiers, Pos2, Rect, Vec2};

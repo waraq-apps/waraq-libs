@@ -341,7 +341,7 @@ impl<T: Value + 'static> Component for FlyoutButton<'_, T> {
     type Output = FlyoutOutput<T>;
 
     fn style(cx: &StyleCx<'_>, _: FlyoutButtonStyleKey<T>) -> FlyoutButtonStyle {
-        let side = cx.env::<RailDensity>().button(cx.tokens);
+        let side = cx.env::<RailDensity>().button_in(cx);
         FlyoutButtonStyle {
             metrics: Metrics::new().min_size(Vec2::splat(side)),
             focus: cx.focus_look(),

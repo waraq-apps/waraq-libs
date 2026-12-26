@@ -36,6 +36,8 @@ def gates(crate):
 
 
 def main():
+    # test messages hold text in every script; the console's own encoding on Windows does not
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     problems = []
     for name, features in CRATES.items():
         crate = pathlib.Path("crates") / name

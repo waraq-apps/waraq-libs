@@ -653,7 +653,7 @@ fn unsaved_answer(host: &Rc<RefCell<DialogHost>>) -> Option<CloseAnswer> {
 }
 
 /// The unsaved-changes question asks in the same words on every platform, under the "Unsaved changes" title (never Yes
-/// or No), for closing and for quitting; Windows orders Save, Don't Save, Cancel, the others Don't Save, Cancel, Save.
+/// or No), for closing and for quitting; in the Windows order, Save, Don't Save, Cancel.
 #[trial]
 fn the_unsaved_question_asks_dont_save_cancel_save_on_every_platform() {
     for scope in [CloseScope::Close, CloseScope::Quit] {
@@ -665,8 +665,7 @@ fn the_unsaved_question_asks_dont_save_cancel_save_on_every_platform() {
                 assert!(fixture.by_label(word).is_none(), "{os:?} {scope:?}: no {word} button");
             }
             let order = left_to_right(&fixture, &["Save", "Don't Save", "Cancel"]);
-            let expected = if os == Os::Windows { ["Save", "Don't Save", "Cancel"] } else { ["Don't Save", "Cancel", "Save"] };
-            assert_eq!(order, expected, "{os:?} {scope:?}: the platform's button order");
+            assert_eq!(order, ["Save", "Don't Save", "Cancel"], "{os:?} {scope:?}: the Windows order on every platform");
         }
     }
 }
@@ -691,15 +690,14 @@ fn save_is_the_unsaved_questions_default_and_dont_save_never_is() {
     }
 }
 
-/// Reverting can't be answered by accident: on every platform it asks Cancel, then Revert, Revert in the danger look;
+/// Reverting can't be answered by accident: on every platform it asks Revert, then Cancel, Revert in the danger look;
 /// Cancel has the focus first, Enter with or without modifiers answers nothing even with the focus on Revert, and
 /// Escape answers Cancel. A click on Revert still answers Don't Save.
 #[trial]
 fn the_revert_question_asks_cancel_then_revert_and_enter_answers_nothing() {
     for os in [Os::Windows, Os::Linux, Os::Mac] {
         let (host, mut fixture) = unsaved_question(os, CloseScope::Revert);
-        let expected = if os == Os::Windows { ["Revert", "Cancel"] } else { ["Cancel", "Revert"] };
-        assert_eq!(left_to_right(&fixture, &["Revert", "Cancel", "Save", "Don't Save"]), expected, "{os:?}: the platform's button order");
+        assert_eq!(left_to_right(&fixture, &["Revert", "Cancel", "Save", "Don't Save"]), ["Revert", "Cancel"], "{os:?}: the Windows order");
         let (cancel, revert) = (fixture.by_label("Cancel").expect("Cancel shows"), fixture.by_label("Revert").expect("Revert shows"));
         assert_eq!(fixture.tree().focused_key(), cancel.node, "{os:?}: Cancel has the focus first");
         fixture.key(egui::Key::Enter, Modifiers::NONE).idle(4);

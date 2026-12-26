@@ -19,7 +19,7 @@ CRATES = {
     "menu": ["screen-testing"], "automation": ["screen-testing", "ui"], "control": ["agents"],
     "svg": ["tree", "tree-render"], "ai-panel": ["net", "keystore", "web"],
     "infographics": ["egui"], "text": ["screen-testing", "find", "spell", "font-picker"], "pages": ["screen-testing"],
-    "ui-panels": [], "ui-patterns": [], "ui-shell": [],
+    "ui-widgets": [], "ui-panels": [], "ui-patterns": [], "ui-shell": [],
 }
 
 
@@ -36,6 +36,8 @@ def gates(crate):
 
 
 def main():
+    # test messages hold text in every script; the console's own encoding on Windows does not
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     problems = []
     for name, features in CRATES.items():
         crate = pathlib.Path("crates") / name

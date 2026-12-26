@@ -23,4 +23,6 @@ jobs:
           save-if: false
       - shell: bash
         run: |
-          CARGO_TERM_COLOR=never cargo test --locked -p waraq-ui-widgets --test it ink_probe -- --nocapture 2>&1 | grep -E "PROBE|^error|^ *--> |test result|panicked" -A8 | head -90 || true
+          export CARGO_TERM_COLOR=never
+          cargo test --locked -p waraq-ui-widgets --test it descenders 2>&1 | grep -E "^error|panicked|test result|^ *(the |assertion|left|right)|:" -A4 | grep -E "error|panicked|tails|tops|result|scale" | head -20 || true
+          cargo test --locked -p waraq-i18n 2>&1 | grep -E "^error|panicked|test result" -A4 | head -30 || true

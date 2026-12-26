@@ -22,5 +22,34 @@ pub(crate) fn layout_with(fonts: &mut FontsView<'_>, mut job: LayoutJob) -> Arc<
             section.format.line_height = Some(fonts.row_height(&section.format.font_id).ceil());
         }
     }
+    if !job.text.chars().any(hangs_below) {
+        return fonts.layout_job(job);
+    }
+    let galley = fonts.layout_job(job.clone());
+    // A face deeper than the line it draws in is a fallback under a shallower leading face: its tails and dots would
+    // fall below the row, where whatever is cut to the text's box loses them.
+    let shallow = galley
+        .rows
+        .iter()
+        .flat_map(|row| &row.glyphs)
+        .any(|glyph| hangs_below(glyph.chr) && glyph.font_face_height > glyph.line_height + 0.5);
+    if !shallow {
+        return galley;
+    }
+    for section in &mut job.sections {
+        let format = &mut section.format;
+        format.line_height = format.line_height.map(|height| height + (TAIL_ROOM * format.font_id.size).ceil());
+        // The room goes under the glyphs, so the baseline keeps its distance from the row's top.
+        format.valign = egui::Align::TOP;
+    }
     fonts.layout_job(job)
+}
+
+/// The room, in ems, a line gets under a leading face that is shallower than the face of a script with low tails.
+const TAIL_ROOM: f32 = 0.25;
+
+/// Whether `chr` is of a script whose letters and marks reach further below the baseline than Latin ones: Hebrew,
+/// Arabic and the scripts of south and south-east Asia.
+fn hangs_below(chr: char) -> bool {
+    matches!(chr, '\u{0590}'..='\u{109F}' | '\u{1780}'..='\u{17FF}' | '\u{FB1D}'..='\u{FDFF}' | '\u{FE70}'..='\u{FEFF}')
 }

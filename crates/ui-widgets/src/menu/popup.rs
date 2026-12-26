@@ -95,6 +95,12 @@ pub fn layer(submenu: bool) -> Overlay {
     base.dismiss(Dismiss::new().outside(Outside::Absorb).on_activate(true)).focus(FocusPolicy::MENU.initial(Initial::Default))
 }
 
+/// The layer of a popup that hosts a [`Menu::inline`]: the menu scrolls its rows by its own strips, so the popup
+/// around it has no bar of its own beside them.
+pub(crate) fn host_layer() -> Overlay {
+    layer(false).body_scroll(false)
+}
+
 /// A row of a menu that picks a caller's value: an entry, or a submenu of rows.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]

@@ -946,7 +946,7 @@ impl<'a, K: Clone + Eq + Hash + Send + Sync + std::fmt::Debug + 'static> TabStri
         for slot in self.report().ends {
             let Some(end) = self.trailing.get(slot.item).filter(|end| end.opens_menu()) else { continue };
             let popup = cx.popup(ENDS).at(slot.item);
-            let layer = crate::menu::layer(false).anchor(ui.anchor_part(END.at(slot.item as u64)));
+            let layer = crate::menu::host_layer().anchor(ui.anchor_part(END.at(slot.item as u64)));
             let name = end.label().clone();
             let ran = ui.show(popup, layer, |ui, _| Menu::inline(name.clone()).show(ui, |ui, _| end.menu_rows(ui)).inner.flatten()).flatten();
             if let Some(command) = ran {
@@ -1157,7 +1157,7 @@ impl<K: Clone + Eq + Hash + Send + Sync + std::fmt::Debug + 'static> Component f
         let name = cx.label();
         // The list is the strip's `<key>.list` part: its entries are `<key>.list.<entry key>`.
         let list_key = self.automation_key_ref().map(|key| crate::runtime::access::part_key(key, "list"));
-        let layer = crate::menu::layer(false).anchor(ui.anchor_part(OVERFLOW));
+        let layer = crate::menu::host_layer().anchor(ui.anchor_part(OVERFLOW));
         if let Some(pick) = ui.show(popup, layer, |ui, _| {
             let menu = match &list_key {
                 Some(key) => Menu::inline(name.clone()).automation_key(key.clone()),

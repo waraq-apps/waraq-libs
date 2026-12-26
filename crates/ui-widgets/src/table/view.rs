@@ -203,7 +203,7 @@ impl<K: Clone + Eq + Hash + Send + Sync + 'static> Component for Table<'_, K> {
         let ctx = cx.core.ctx.clone();
         let words = cx.words::<TableWords>();
         let mut picks = Vec::new();
-        let layer = crate::menu::layer(false).anchor(Anchor::Point(at));
+        let layer = crate::menu::host_layer().anchor(Anchor::Point(at));
         ui.show(popup, layer, |ui, _| {
             Menu::inline(words.columns.clone()).show(ui, |ui, _| {
                 if !self.header_commands.is_empty() {

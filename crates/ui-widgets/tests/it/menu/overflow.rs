@@ -11,6 +11,7 @@ use std::rc::Rc;
 use waraq_host::target::Os;
 use waraq_ui::buttons::Button;
 use waraq_ui::contract::tooltip::DELAY;
+use waraq_ui::buttons::SplitButton;
 use waraq_ui::contract::{Bind, Entry, Props as _, Role, STRIP_BACK, STRIP_FORWARD, Show as _, ShowContainer as _, TooltipAt, TooltipSpec, Trigger};
 use waraq_ui::menu::bar::{MenuBar, MenuTitle};
 use waraq_ui::menu::{Menu, MenuItem};
@@ -450,4 +451,26 @@ fn a_long_menu_and_its_submenu_keep_their_rects_from_frame_to_frame() {
         fixture.frame(vec![]);
         assert_eq!(rects(&fixture), settled, "frame {frame}: the menu and its submenu keep their rects");
     }
+}
+
+#[trial]
+fn a_tall_menu_a_split_button_hosts_scrolls_by_its_strips_with_no_bar_beside_them() {
+    let mut fixture = Fixture::new(|ui| {
+        let _ = SplitButton::<usize>::body("Shapes", |ui, _| {
+            for at in 0..ROWS {
+                MenuItem::new(row(at)).show(ui);
+            }
+        })
+        .arrow_label("More shapes")
+        .show(ui);
+    });
+    fixture.settle();
+    let arrow = fixture.by_label("More shapes").expect("the arrow");
+    fixture.click(&arrow).settle();
+    let room = fixture.ctx().content_rect();
+    let menu = menu_rect(&fixture);
+    assert!(room.expand(0.5).contains_rect(menu), "the menu {menu:?} stays inside the window {room:?}");
+    let last = fixture.by_label(&row(ROWS - 1));
+    assert!(last.is_none_or(|last| !menu.contains_rect(last.rect)), "the rows overflow");
+    assert!(fixture.by_role(Role::SCROLL_BAR).is_empty(), "strips only, no bar beside them");
 }

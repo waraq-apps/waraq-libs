@@ -459,7 +459,7 @@ impl Component for ChipField<'_> {
         }
         let hidden: Vec<Entry<usize>> = (shown..chips.len()).map(|at| Entry::new(at, Label::from(chips[at].clone()))).collect();
         let name = cx.words::<ChipWords>().hidden.clone();
-        let picked = ui.show(popup, crate::menu::layer(false), |ui, _| Menu::inline(name.clone()).pick(ui, &hidden).picked).flatten();
+        let picked = ui.show(popup, crate::menu::host_layer(), |ui, _| Menu::inline(name.clone()).pick(ui, &hidden).picked).flatten();
         if let Some(at) = picked {
             let mut rest = chips;
             rest.remove(at);

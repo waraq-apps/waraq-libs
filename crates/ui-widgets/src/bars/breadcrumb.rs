@@ -315,7 +315,7 @@ impl<K: Value + 'static> Component for BreadcrumbBar<'_, K> {
         let popup = cx.popup("hidden");
         let hidden = &self.crumbs[..self.laid.hidden];
         let name = cx.words::<BarWords>().breadcrumb_hidden.clone();
-        let picked = ui.show(popup, crate::menu::layer(false), |ui, _| Menu::inline(name.clone()).pick(ui, hidden).picked).flatten();
+        let picked = ui.show(popup, crate::menu::host_layer(), |ui, _| Menu::inline(name.clone()).pick(ui, hidden).picked).flatten();
         if picked.is_some() {
             self.picked = picked;
         }

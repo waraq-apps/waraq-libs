@@ -324,7 +324,7 @@ impl<T: Value + 'static> Component for SplitButton<'_, T> {
                 // the popup is, so its close is the popup's. Its own open slot would stay closed and leave the layer
                 // open around an empty body. Its focus scope ignores Escape, so the binding takes no Escape from the
                 // layer's own rule.
-                let closed = ui.show(popup, menu::layer(false), |ui, _| {
+                let closed = ui.show(popup, menu::host_layer(), |ui, _| {
                     Menu::inline(name.clone()).open(Bind::given(true)).show(ui, |ui, cx| body(ui, cx)).output.closed
                 });
                 if closed.flatten().is_some() {
@@ -333,7 +333,7 @@ impl<T: Value + 'static> Component for SplitButton<'_, T> {
                 return;
             }
         };
-        let ran = ui.show(popup, menu::layer(false), |ui, _| {
+        let ran = ui.show(popup, menu::host_layer(), |ui, _| {
             Menu::inline(name.clone()).values().show(ui, |ui, _| menu::entry_rows(ui, entries)).inner.flatten()
         });
         if let Some(value) = ran.flatten().and_then(|at| entries.get(at)).and_then(Entry::value) {

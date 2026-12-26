@@ -29,6 +29,7 @@ pub use panel::{GroupItem, PanelMenu, PanelMenuOutput, PanelRow};
 pub use popup::entry_rows;
 #[doc(hidden)]
 pub use popup::layer;
+pub(crate) use popup::host_layer;
 pub(crate) use popup::pick_values_from;
 pub use popup::{Menu, MenuOutput, MenuPick, MenuRow, MenuStep, MenuStyle, menu_rows};
 pub use radial::{

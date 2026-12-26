@@ -14,6 +14,8 @@ use webview2_com::Microsoft::Web::WebView2::Win32::{
 };
 use webview2_com::{BrowserProcessExitedEventHandler, FocusChangedEventHandler, NavigationCompletedEventHandler};
 use windows_core::Interface;
+use windows_sys::Win32::Foundation::{HWND, LPARAM, LRESULT, WPARAM};
+use windows_sys::Win32::UI::Shell::{DefSubclassProc, RemoveWindowSubclass, SetWindowSubclass};
 use wry::dpi::{PhysicalPosition, PhysicalSize};
 use wry::raw_window_handle::HasWindowHandle;
 use wry::{Rect, WebContext, WebView, WebViewBuilder, WebViewBuilderExtWindows, WebViewExtWindows};
@@ -131,6 +133,35 @@ fn watch_focus(view: &WebView, keyboard: Arc<AtomicBool>) {
     let _ = registered;
 }
 
+/// Takes the keyboard back as a mouse button goes down on the app window, before the next key is read: a letter
+/// typed straight after the click must not reach the page, however long the next frame takes. A click on the page
+/// itself goes to the page's own window and never arrives here.
+#[allow(unsafe_code)]
+unsafe extern "system" fn keyboard_on_press(window: HWND, message: u32, wparam: WPARAM, lparam: LPARAM, id: usize, _data: usize) -> LRESULT {
+    use windows_sys::Win32::UI::Input::KeyboardAndMouse::{GetFocus, SetFocus};
+    use windows_sys::Win32::UI::WindowsAndMessaging::{WM_LBUTTONDOWN, WM_MBUTTONDOWN, WM_NCDESTROY, WM_RBUTTONDOWN};
+    // SAFETY: the system calls this for `window`, on the thread that owns it, with that window's own message.
+    unsafe {
+        match message {
+            WM_LBUTTONDOWN | WM_MBUTTONDOWN | WM_RBUTTONDOWN if GetFocus() != window => {
+                SetFocus(window);
+            }
+            WM_NCDESTROY => {
+                RemoveWindowSubclass(window, Some(keyboard_on_press), id);
+            }
+            _ => {}
+        }
+        DefSubclassProc(window, message, wparam, lparam)
+    }
+}
+
+/// Puts [`keyboard_on_press`] on the window the pages sit in; doing it again changes nothing.
+#[allow(unsafe_code)]
+fn watch_presses(window: isize) {
+    // SAFETY: the handle is the live window that is drawing the panel, and this is its thread.
+    unsafe { SetWindowSubclass(window as HWND, Some(keyboard_on_press), 0x5751, 0) };
+}
+
 /// Counts the browser process of `view` once it has exited. Returns the environment that reports it, which has to be
 /// kept until then; `None` when the engine can't report it.
 #[allow(unsafe_code)]
@@ -239,6 +270,7 @@ impl Views {
                 }
             }
             self.parent = parent.key();
+            watch_presses(self.parent);
         }
         let i = slot(provider);
         if self.views[i].is_none() {

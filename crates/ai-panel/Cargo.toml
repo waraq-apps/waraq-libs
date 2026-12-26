@@ -32,7 +32,7 @@ wry = { version = "0.58", optional = true }
 webview2-com = { version = "0.39", optional = true }
 # The versions already in the tree, for the wait at exit: one interface cast and the window's own message loop.
 windows-core = { version = "0.62", optional = true }
-windows-sys = { version = "0.61", optional = true, features = ["Win32_Foundation", "Win32_UI_WindowsAndMessaging"] }
+windows-sys = { version = "0.61", optional = true, features = ["Win32_Foundation", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }
 
 # Not the workspace lints: the web panel borrows its parent window's raw handle in one place (`web::Parent`), which
 # `unsafe_code = "forbid"` would not allow even with a reason. `deny` plus that one `allow` keeps every other place out.

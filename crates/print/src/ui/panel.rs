@@ -271,7 +271,9 @@ impl<'a> PrintPanel<'a> {
         let group = FieldGroup::new(words.title.clone()).enabled(!busy);
         let group = if inline { group.labels(LabelScheme::Inline) } else { group };
         // A settings page, as Office's Print page: every label starts its row, on the reading side.
-        let start = |overrides: &mut waraq_ui::runtime::env::Overrides| overrides.values.set(CaptionAlign::Start);
+        let start = |overrides: &mut waraq_ui::runtime::env::Overrides| {
+            overrides.values.set(CaptionAlign::Start);
+        };
         let mut shown = with_env(ui, start, |ui| group.show(ui, |ui, cx| {
             let before = held.read(cx)?;
             let mut now = before.clone();

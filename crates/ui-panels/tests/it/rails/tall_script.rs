@@ -1,7 +1,7 @@
 //! A rail grows with its buttons under a face whose line is taller than the label's.
 
 use egui::Vec2;
-use waraq_ui::contract::{Show as _, Tracked};
+use waraq_ui::contract::Tracked;
 use waraq_ui::docking::DockSizes;
 use waraq_ui::fonts::{FontRef, I18nScripts, SystemFonts, UiFonts, deflated_default_definitions};
 use waraq_ui::rails::{LastUsed, ToolRail, ToolSlot};

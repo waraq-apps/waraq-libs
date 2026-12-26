@@ -27,9 +27,6 @@ waraq_ui::words! {
     }
 }
 
-/// The room over a titled group's content, so the top row's border shows whole.
-const TOP_MARGIN: f32 = 2.0;
-
 /// The arrow of a collapsed group's button where the look sets menu arrows: the small filled triangle.
 const COLLAPSED_ARROW: waraq_ui::controls::disclosure::DisclosureGlyph = waraq_ui::controls::disclosure::DisclosureGlyph::new(1.0);
 
@@ -59,8 +56,8 @@ impl<'a> RibbonGroup<'a> {
         self
     }
 
-    /// The group's content over its title, with no gap between them. The content sits [`TOP_MARGIN`] under the
-    /// group's top and the title at its foot, on a line `line` high in every group, so the titles of groups with and without a launcher share one
+    /// The group's content over its title, with no gap between them. The content sits in the middle of the room over
+    /// the title and the title at the group's foot, on a line `line` high in every group, so the titles of groups with and without a launcher share one
     /// line; the room between them fills. A group fills the line of the ribbon's row (`unit`), so every group's title
     /// sits at the foot of the row.
     fn open(&self, ui: &mut Ui, add: &mut dyn FnMut(&mut Ui), room: &TitleRoom) {
@@ -85,8 +82,9 @@ impl<'a> RibbonGroup<'a> {
                 });
                 return;
             }
-            // A field's border must not lie on the ribbon's edge.
-            waraq_ui::layout::place_in_flow(ui, Vec2::new(0.0, TOP_MARGIN));
+            // Content lower than the group's room sits in its middle, as in Office, so a field's border never lies
+            // on the ribbon's edge: the room above it and below it is shared.
+            Stack::new().sizing(Sizing::FillHeight).show(ui, |_, _| {});
             Row::new().gap(columns).show(ui, |ui, _| add(ui));
             // The room between the content and the title.
             Stack::new().sizing(Sizing::FillHeight).show(ui, |_, _| {});

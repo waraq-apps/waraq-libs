@@ -38,6 +38,8 @@ fn a_rails_column_holds_its_button_whole_under_a_tall_scripts_face() {
         let column = DockSizes::of(fixture.ctx()).rail_first;
         fixture.room(Vec2::new(column, 400.0)).settle();
         let button = fixture.by_label("Cut").expect("the tool").rect;
+        // A node's rect is what is visible of it, so a button its column cut shows narrower than it is high.
+        assert!((button.width() - button.height()).abs() <= 0.5, "Arabic {arabic}: the square button is whole: {button:?}");
         assert!(button.left() >= -0.5 && button.right() <= width.get() + 0.5, "Arabic {arabic}: {button:?} in {}", width.get());
     }
 }

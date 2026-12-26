@@ -22,31 +22,29 @@ pub(crate) fn layout_with(fonts: &mut FontsView<'_>, mut job: LayoutJob) -> Arc<
             section.format.line_height = Some(fonts.row_height(&section.format.font_id).ceil());
         }
     }
-    if !job.text.chars().any(hangs_below) {
-        return fonts.layout_job(job);
+    let may_hang = job.text.chars().any(hangs_below);
+    let mut galley = fonts.layout_job(job);
+    if may_hang {
+        leave_tail_room(&mut galley);
     }
-    let galley = fonts.layout_job(job.clone());
-    // A face deeper than the line it draws in is a fallback under a shallower leading face: its tails and dots would
-    // fall below the row, where whatever is cut to the text's box loses them.
-    let shallow = galley
-        .rows
-        .iter()
-        .flat_map(|row| &row.glyphs)
-        .any(|glyph| hangs_below(glyph.chr) && glyph.font_face_height > glyph.line_height + 0.5);
-    if !shallow {
-        return galley;
-    }
-    for section in &mut job.sections {
-        let format = &mut section.format;
-        format.line_height = format.line_height.map(|height| height + (TAIL_ROOM * format.font_id.size).ceil());
-        // The room goes under the glyphs, so the baseline keeps its distance from the row's top.
-        format.valign = egui::Align::TOP;
-    }
-    fonts.layout_job(job)
+    galley
 }
 
-/// The room, in ems, a line gets under a leading face that is shallower than the face of a script with low tails.
+/// The room, in ems, kept under a line whose leading face is shallower than the face that draws some of its letters.
 const TAIL_ROOM: f32 = 0.25;
+
+/// A face deeper than the line it draws in is a fallback under a shallower leading face: the tails and dots of its
+/// letters fall below the row. Rows above the last have the next row's space for them; under the last one the galley
+/// is made taller, so whatever is sized or cut to the text's box keeps them. No glyph moves.
+fn leave_tail_room(galley: &mut Arc<Galley>) {
+    let shallow = galley.rows.last().is_some_and(|row| {
+        row.glyphs.iter().any(|glyph| hangs_below(glyph.chr) && glyph.font_face_height > glyph.line_height + 0.5)
+    });
+    if shallow {
+        let size = galley.job.sections.iter().map(|section| section.format.font_id.size).fold(0.0, f32::max);
+        Arc::make_mut(galley).rect.max.y += (TAIL_ROOM * size).ceil();
+    }
+}
 
 /// Whether `chr` is of a script whose letters and marks reach further below the baseline than Latin ones: Hebrew,
 /// Arabic and the scripts of south and south-east Asia.

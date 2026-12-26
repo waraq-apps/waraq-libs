@@ -4,14 +4,16 @@
 
 use std::path::PathBuf;
 use std::sync::Arc;
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
+use std::time::{Duration, Instant};
 
 use webview2_com::Microsoft::Web::WebView2::Win32::{
     COREWEBVIEW2_WEB_ERROR_STATUS, COREWEBVIEW2_WEB_ERROR_STATUS_CANNOT_CONNECT, COREWEBVIEW2_WEB_ERROR_STATUS_CONNECTION_ABORTED,
     COREWEBVIEW2_WEB_ERROR_STATUS_CONNECTION_RESET, COREWEBVIEW2_WEB_ERROR_STATUS_DISCONNECTED, COREWEBVIEW2_WEB_ERROR_STATUS_HOST_NAME_NOT_RESOLVED,
-    COREWEBVIEW2_WEB_ERROR_STATUS_SERVER_UNREACHABLE, COREWEBVIEW2_WEB_ERROR_STATUS_TIMEOUT,
+    COREWEBVIEW2_WEB_ERROR_STATUS_SERVER_UNREACHABLE, COREWEBVIEW2_WEB_ERROR_STATUS_TIMEOUT, ICoreWebView2Environment5,
 };
-use webview2_com::{FocusChangedEventHandler, NavigationCompletedEventHandler};
+use webview2_com::{BrowserProcessExitedEventHandler, FocusChangedEventHandler, NavigationCompletedEventHandler};
+use windows_core::Interface;
 use wry::dpi::{PhysicalPosition, PhysicalSize};
 use wry::raw_window_handle::HasWindowHandle;
 use wry::{Rect, WebContext, WebView, WebViewBuilder, WebViewBuilderExtWindows, WebViewExtWindows};
@@ -127,6 +129,35 @@ fn watch_focus(view: &WebView, keyboard: Arc<AtomicBool>) {
     // SAFETY: registers two event handlers on the view's own controller, on the thread that made it.
     let registered = unsafe { controller.add_GotFocus(&got, &mut token).and_then(|()| controller.add_LostFocus(&lost, &mut token)) };
     let _ = registered;
+}
+
+/// Counts the browser process of `view` once it has exited. Returns the environment that reports it, which has to be
+/// kept until then; `None` when the engine can't report it.
+#[allow(unsafe_code)]
+fn watch_exit(view: &WebView, exited: Arc<AtomicUsize>) -> Option<ICoreWebView2Environment5> {
+    let environment: ICoreWebView2Environment5 = view.environment().cast().ok()?;
+    let handler = BrowserProcessExitedEventHandler::create(Box::new(move |_, _| {
+        exited.fetch_add(1, Ordering::SeqCst);
+        Ok(())
+    }));
+    let mut token = 0;
+    // SAFETY: registers an event handler on the view's own environment, on the thread that made it.
+    unsafe { environment.add_BrowserProcessExited(&handler, &mut token) }.ok()?;
+    Some(environment)
+}
+
+/// Delivers what waits in this thread's message queue: the engine's events arrive through it.
+#[allow(unsafe_code)]
+fn pump() {
+    use windows_sys::Win32::UI::WindowsAndMessaging::{DispatchMessageW, MSG, PM_REMOVE, PeekMessageW, TranslateMessage};
+    // SAFETY: a zeroed MSG is a valid one to be written into, and each call gets that same local.
+    unsafe {
+        let mut message: MSG = std::mem::zeroed();
+        while PeekMessageW(&mut message, std::ptr::null_mut(), 0, 0, PM_REMOVE) != 0 {
+            TranslateMessage(&message);
+            DispatchMessageW(&message);
+        }
+    }
 }
 
 /// The embedded pages, one per provider, created when first shown.
@@ -272,6 +303,24 @@ impl Views {
     /// Lets every page go (its window closed). The sign-in stays in the profile folder.
     pub fn drop_all(&mut self) {
         self.views = Default::default();
+    }
+
+    /// Lets every page go and waits, up to `limit`, for each one's browser process to exit: by then what the page
+    /// keeps (the sign-in) is on disk. For the end of the app, on the thread the pages were made on. `false` when the
+    /// limit ran out, or a browser is shared with another copy of the program and so stays.
+    pub fn close(&mut self, limit: Duration) -> bool {
+        let exited = Arc::new(AtomicUsize::new(0));
+        let waiting: Vec<_> = self.views.iter().flatten().filter_map(|page| watch_exit(&page.view, exited.clone())).collect();
+        self.drop_all();
+        let deadline = Instant::now() + limit;
+        while exited.load(Ordering::SeqCst) < waiting.len() {
+            if Instant::now() >= deadline {
+                return false;
+            }
+            pump();
+            std::thread::sleep(Duration::from_millis(10));
+        }
+        true
     }
 
     /// Opens the provider's page again from the start.

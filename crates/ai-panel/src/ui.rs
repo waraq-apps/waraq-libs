@@ -1270,6 +1270,15 @@ impl Panel {
         }
     }
 
+    /// Closes the pages at the end of the app and waits up to `limit` for their browser processes, so the sign-in is
+    /// on disk before the process ends. `false` when the limit ran out.
+    pub fn close_pages(&mut self, limit: std::time::Duration) -> bool {
+        let closed = self.web.close(limit);
+        self.page = None;
+        self.placed = None;
+        closed
+    }
+
     /// Lets the pages go: the window they were in has closed.
     pub fn drop_pages(&mut self) {
         self.web.drop_all();

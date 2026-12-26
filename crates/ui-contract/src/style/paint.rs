@@ -269,13 +269,8 @@ pub(crate) fn scroll_bar_look_of(tokens: &UiTokens, kind: ScrollBarKind) -> Scro
     let clear = style_color(Rgba::TRANSPARENT);
     let disabled = style_color(c.state.disabled_fill);
     let thumb = match kind {
-        ScrollBarKind::Floating => Stateful::new(style_color(c.text.faint)).off(waraq_theme::States::new(
-            style_color(c.text.faint),
-            style_color(c.text.muted),
-            style_color(c.text.normal),
-            disabled,
-        )),
-        ScrollBarKind::Docked => Stateful::new(style_color(c.line.control_edge)).off(waraq_theme::States::new(
+        // Both kinds: a quiet grey at rest, darker only under the pointer or while pressed.
+        ScrollBarKind::Floating | ScrollBarKind::Docked => Stateful::new(style_color(c.line.control_edge)).off(waraq_theme::States::new(
             style_color(c.line.control_edge),
             style_color(c.text.faint),
             style_color(c.text.muted),

@@ -5,13 +5,13 @@ use egui::{Response, Ui};
 use waraq_ui::buttons::Button;
 use waraq_ui::choice::Checkbox;
 use waraq_ui::contract::{
-    Bind, Entry, FieldLayout, Held, LabelScheme, NoValue, Outcome, Props as _, Show as _, ShowContainer as _, SideLabel, clicked,
+    Bind, CaptionAlign, Entry, FieldLayout, Held, LabelScheme, NoValue, Outcome, Props as _, Show as _, ShowContainer as _, SideLabel, clicked,
 };
 use waraq_ui::display::{Shade, Text};
 use waraq_ui::form::{Field, FieldGroup};
 use waraq_ui::layout_components::Row;
 use waraq_ui::pickers::Select;
-use waraq_ui::runtime::env::{Env, Label};
+use waraq_ui::runtime::env::{Env, Label, with_env};
 use waraq_ui::text::NumberField;
 
 /// The most copies one job may ask for.
@@ -270,7 +270,9 @@ impl<'a> PrintPanel<'a> {
         let mut turned = None;
         let group = FieldGroup::new(words.title.clone()).enabled(!busy);
         let group = if inline { group.labels(LabelScheme::Inline) } else { group };
-        let mut shown = group.show(ui, |ui, cx| {
+        // A settings page, as Office's Print page: every label starts its row, on the reading side.
+        let start = |overrides: &mut waraq_ui::runtime::env::Overrides| overrides.values.set(CaptionAlign::Start);
+        let mut shown = with_env(ui, start, |ui| group.show(ui, |ui, cx| {
             let before = held.read(cx)?;
             let mut now = before.clone();
             Field::new(words.printer.clone()).id_salt("printer").show(ui, |ui, _| {
@@ -380,7 +382,7 @@ impl<'a> PrintPanel<'a> {
                 });
             }
             (now != before).then_some((before, now))
-        });
+        }));
         // Once per pass, after the real run: the edit the body decided is written.
         shown.settle(|cx, edit| {
             if let Some((before, now)) = edit.take() {

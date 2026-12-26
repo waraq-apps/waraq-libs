@@ -262,7 +262,10 @@ impl Component for Kbd {
                     .collect()
             };
             let mut x = cx.content_rect.min.x;
+            // A row lower than the cap would cut its top and bottom edges off: the cap takes the row, a point short.
+            let tallest = (cx.content_rect.height() - 2.0).max(0.0);
             for (at, (part, size)) in keys.parts.iter().zip(sizes).enumerate() {
+                let size = Vec2::new(size.x, size.y.min(tallest));
                 let top = cx.content_rect.center().y - size.y / 2.0;
                 ui.child(at, Rect::from_min_size(pos2(x, top), size), Kbd::key(part));
                 x += size.x + cx.style.key_gap;

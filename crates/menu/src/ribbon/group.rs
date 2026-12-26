@@ -56,8 +56,8 @@ impl<'a> RibbonGroup<'a> {
         self
     }
 
-    /// The group's content over its title, with no gap between them. The content sits at the group's top and the title
-    /// at its foot, on a line `line` high in every group, so the titles of groups with and without a launcher share one
+    /// The group's content over its title, with no gap between them. The content sits in the middle of the room over
+    /// the title and the title at the group's foot, on a line `line` high in every group, so the titles of groups with and without a launcher share one
     /// line; the room between them fills. A group fills the line of the ribbon's row (`unit`), so every group's title
     /// sits at the foot of the row.
     fn open(&self, ui: &mut Ui, add: &mut dyn FnMut(&mut Ui), room: &TitleRoom) {
@@ -82,6 +82,9 @@ impl<'a> RibbonGroup<'a> {
                 });
                 return;
             }
+            // Content lower than the group's room sits in its middle, so a field's border never lies on the ribbon's
+            // edge: the room above it and below it is shared.
+            Stack::new().sizing(Sizing::FillHeight).show(ui, |_, _| {});
             Row::new().gap(columns).show(ui, |ui, _| add(ui));
             // The room between the content and the title.
             Stack::new().sizing(Sizing::FillHeight).show(ui, |_, _| {});

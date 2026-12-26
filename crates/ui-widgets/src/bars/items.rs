@@ -543,7 +543,7 @@ impl Component for BarItems {
         let popup = cx.popup("menu");
         let (present, overflow) = (&laid.present, &laid.overflow);
         let name = cx.label();
-        ui.show(popup, crate::menu::layer(false), |ui, _| {
+        ui.show(popup, crate::menu::host_layer(), |ui, _| {
             Menu::inline(name.clone()).show(ui, |ui, _| {
                 let mut previous: Option<u16> = None;
                 for &index in overflow {

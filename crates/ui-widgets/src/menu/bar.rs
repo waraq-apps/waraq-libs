@@ -644,7 +644,7 @@ impl Component for MenuBar<'_> {
         let mut stepped = None;
         for slot in &slots {
             let popup = Self::popup(cx, *slot, found);
-            let layer = super::layer(false).anchor(ui.anchor_part(Self::slot_part(*slot)));
+            let layer = super::popup::host_layer().anchor(ui.anchor_part(Self::slot_part(*slot)));
             let name = match slot {
                 Open::Title(at) => texts[*at].0.clone(),
                 Open::More => Self::more_text(&words, found.shown),

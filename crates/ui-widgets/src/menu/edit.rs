@@ -60,6 +60,6 @@ pub(crate) fn text_menu<C: Component>(ui: &mut OverlayUi<'_>, cx: &mut Cx<'_, C>
         popup.open(cx);
     }
     let name = cx.words::<MenuWords>().edit.clone();
-    let layer = super::layer(false).opened_by(&cx.core.response, Trigger::Context);
+    let layer = super::popup::host_layer().opened_by(&cx.core.response, Trigger::Context);
     ui.show(popup, layer, |ui, _| Menu::inline(name.clone()).show(ui, |ui, _| EditMenu.show(ui)));
 }

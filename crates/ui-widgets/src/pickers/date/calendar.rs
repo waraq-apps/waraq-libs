@@ -846,8 +846,12 @@ impl Component for Calendar {
         centred(geometry.title, &self.view.title(&numbers, &dates), &style.title, self.lines[0]);
         if let Some(row) = geometry.weekdays {
             let first = dates.first_weekday() as usize;
+            // A column holds about three letters. A language whose short names are whole words (Arabic) heads its
+            // columns with the narrow ones, every column alike.
+            let long = Weekday::ALL.iter().any(|day| dates.weekday_name(*day, NameLength::Short).chars().count() > 3);
+            let length = if long { NameLength::Narrow } else { NameLength::Short };
             for column in 0..DAY_COLUMNS {
-                let name = dates.weekday_name(Weekday::ALL[(first + column) % 7], NameLength::Short);
+                let name = dates.weekday_name(Weekday::ALL[(first + column) % 7], length);
                 let x = geometry.column(column);
                 centred(Rect::from_min_max(egui::pos2(x.min.x, row.min.y), egui::pos2(x.max.x, row.max.y)), &name, &style.weekday, self.lines[1]);
             }
